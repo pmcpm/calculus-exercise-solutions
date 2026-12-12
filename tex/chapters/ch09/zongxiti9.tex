@@ -1,0 +1,316 @@
+% !TEX root = ../../preview/zongxiti9.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 总习题九 —— 参考 PDF p.450 下部–p.463 上部
+%% 总习题九 —— 教材 p.297–299（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{2}{九}{By.wjz}
+
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{计算下列曲线积分\gsqstop{}}
+\gsqgridtwo{1}{$\displaystyle \int_{C}\sqrt{2y^{2}+z^{2}}\mathrm{d}s$，其中 $C$ 为球面 $x^{2}+y^{2}+z^{2}=a^{2}(a>0)$ 与平面 $x=y$ 相交的圆周；}{2}{$\displaystyle \int_{C}|y|\mathrm{d}s$，其中 $C$ 为双纽线 $(x^{2}+y^{2})^{2}=a^{2}(x^{2}-y^{2})$；}
+\gsqgridone{3}{$\displaystyle \int_{C}\frac{y}{\sqrt{x}}\mathrm{d}s$，其中 $C$ 为半立方抛物线 $y^{2}=\frac{4}{9}x^{3}$ 的一段，起点为 $A(3,2\sqrt{3})$，终点为 $B(8,32\sqrt{2}/3)$；}
+\gsqgridone{4}{$\displaystyle \int_{\Gamma}\frac{1}{x^{2}+y^{2}+z^{2}}\mathrm{d}s$，$\Gamma$ 为空间螺旋线 $x=a\cos t$，$y=a\sin t$，$z=bt\;(0\le t\le 2\pi, a>0, b>0)$；}
+\gsqgridone{5}{$\displaystyle \int_{C}y\mathrm{d}x-(y+x^{2})\mathrm{d}y$，$C$ 为抛物线 $y=2x-x^{2}$ 位于 $x$ 轴上方的弧段，取逆时针方向；}
+\gsqgridone{6}{$\displaystyle \int_{C}2x\mathrm{d}y-3y\mathrm{d}x$，其中 $C$ 是以 $A(1,2)$，$B(3,1)$，$C(2,5)$ 为顶点的三角形，取逆时针方向；}
+\gsqgridone{7}{$\displaystyle \int_{C}(2a-y)\mathrm{d}x+x\mathrm{d}y$，其中 $C$ 为摆线 $x=a(t-\sin t)$，$y=a(1-\cos t)$ 从 $t=0$ 到 $t=2\pi$ 的一段弧；}
+\gsqgridone{8}{$\displaystyle \int_{\Gamma}(y^{2}-z^{2})\mathrm{d}x+2yz\mathrm{d}y-x^{2}\mathrm{d}z$，其中 $\Gamma$ 为曲线 $x=t$，$y=t^{2}$，$z=t^{3}$ 上由 $t=0$ 到 $t=1$ 的一段；}
+\gsqgridone{9}{$\displaystyle \oint_{\Gamma}xyz\mathrm{d}z$，其中 $\Gamma$ 是用平面 $y=z$ 截球面 $x^{2}+y^{2}+z^{2}=1$ 所得截痕，从 $z$ 轴正向看去，沿逆时针方向\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$C:\dm{\begin{cases}x^2+y^2+z^2=a^2\\ x=y\end{cases}}\Rightarrow\dm{\begin{cases}2y^2+z^2=a^2\\ x=y\end{cases}}$，$\displaystyle \mathrm{HS}=\int\sqrt{a^2}\,\mathrm{d}s=a\int\mathrm{d}s=2\pi a^2$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{\gsqred{看到双扭线我们一般都会想到用极坐标去算}，令$x=r\cos\theta$，$y=r\sin\theta$，代入直角坐标系下的方程，得到$r^2=a^2\cos2\theta$\gsqstop{} 同时注意极坐标系下的$\mathrm{d}s=\sqrt{r^2+r'^2}\,\mathrm{d}\theta$\gsqstop{} 于是}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\int_0^{2\pi}|r\sin\theta|\frac{a^2}{r}\,\mathrm{d}\theta=2a^2\int_{-\frac{\pi}{4}}^{\frac{\pi}{4}}|\sin\theta|\,\mathrm{d}\theta\\&=4a^2\int_0^{\frac{\pi}{4}}\sin\theta\,\mathrm{d}\theta=(4-2\sqrt2)a^2.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(3)}{积分弧段只包含图像在$x$轴的上半部分，即$y=\dfrac23x^{\frac32}$，则$\mathrm{d}s=\sqrt{1+y'^2}\,\mathrm{d}x=\sqrt{1+x}\,\mathrm{d}x$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{S=\int_3^8\frac{y}{\sqrt x}\sqrt{1+x}\,\mathrm{d}x=\int_3^8\frac23x^{\frac32}\sqrt{1+x}\,\mathrm{d}x=\frac23\int_3^8x\sqrt{1+x}\,\mathrm{d}x=\frac{2152}{45}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(4)}{\begin{aligned}[t]\mathrm{HS}&=\int_0^{2\pi}\frac{\sqrt{a^2+b^2}}{(a\cos t)^2+(a\sin t)^2+(bt)^2}\,\mathrm{d}t=\frac{\sqrt{a^2+b^2}}{ab}\int_0^{2\pi}\frac{\mathrm{d}\left(\frac{bt}{a}\right)}{1+\left(\frac{bt}{a}\right)^2}\\&=\frac{\sqrt{a^2+b^2}}{ab}\arctan\left(\frac{2\pi b}{a}\right)\gsqstop{}\end{aligned}}
+\gsqsub{(5)}{补边$L:(0,0)\to(2,0)$，$D=\{(x,y)\mid0\leqslant y\leqslant2x-x^2\}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\int_Ly\,\mathrm{d}x-(y+x^2)\mathrm{d}y=\int_0^20\,\mathrm{d}x=0.}
+\gsqdisp{\oint_{C+L}y\,\mathrm{d}x-(y+x^2)\mathrm{d}y=-\iint_D(2x+1)\mathrm{d}x\mathrm{d}y=-\int_0^2(2x+1)\mathrm{d}x\int_0^{2x-x^2}\mathrm{d}y=-4.}
+\gsqpara{所以$\displaystyle \mathrm{HS}=\oint_{C+L}-\int_L=-4$\gsqstop{}}
+\gsqfig[166.2bp]{p451_00_399c0ee16e.png}
+\end{gsqsubflow}
+\gsqsubdisp{(6)}{\mathrm{HS}\xlongequal{\text{Green}}\iint_{S_{\triangle ABC}}\left[\frac{\partial(2x)}{\partial x}-\frac{\partial(-3y)}{\partial y}\right]\mathrm{d}x\mathrm{d}y=\iint_{S_{\triangle ABC}}(2+3)\,\mathrm{d}x\mathrm{d}y=5S_{\triangle ABC}\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{其中 $S_{\triangle ABC}=\frac12\begin{vmatrix}3-1&1-2\\2-1&5-2\end{vmatrix}=\frac12\begin{vmatrix}2&-1\\1&3\end{vmatrix}=\frac72$；又 $C$ 取逆时针方向，恰为 Green 公式的正向，故}
+\gsqdisp{\mathrm{HS}=5\times\frac72=\frac{35}{2}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(7)}{\mathrm{HS}=\int_0^{2\pi}\left\{\left[2a-a(1-\cos t)\right]\cdot a(1-\cos t)+a(t-\sin t)\cdot a\sin t\right\}\mathrm{d}t=a^2\int_0^{2\pi}t\sin t\,\mathrm{d}t=-2\pi a^2.}
+\gsqsubdisp{(8)}{\mathrm{HS}=\int_0^1\left[(t^4-t^6)+2t^2\cdot t^3\cdot 2t-t^2\cdot3t^2\right]\mathrm{d}t=\int_0^1(3t^6-2t^4)\mathrm{d}t=\frac{1}{35}\gsqstop{}}
+\gsqsub{(9)}{\gsqmethodinline{法一：Stokes 公式\gsqstop{}}}
+\begin{gsqsubflow}
+\gsqpara{联立$\Gamma$消去$y$可得，$D:x^2+2z^2\leqslant1$\gsqstop{}}
+\gsqpara{设$\Sigma:\dm{\begin{cases}x^2+y^2+z^2\leqslant1\\ y=z\end{cases}}$，取左侧\gsqstop{} (对应于法向量与$z$轴正向成锐角)}
+\gsqpara{由 Stokes 公式，有}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\iint_\Sigma\begin{vmatrix}\mathrm{d}y\mathrm{d}z&\mathrm{d}z\mathrm{d}x&\mathrm{d}x\mathrm{d}y\\ \frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\ 0&0&xyz\end{vmatrix}=\iint_\Sigma xz\,\mathrm{d}y\mathrm{d}z-yz\,\mathrm{d}z\mathrm{d}x\\&\xlongequal{\text{令 }y=z\text{ 垂直于 }yOz}-\iint_\Sigma yz\,\mathrm{d}z\mathrm{d}x=-\iint_\Sigma z^2\,\mathrm{d}z\mathrm{d}x=\iint_Dz^2\,\mathrm{d}z\mathrm{d}x\xlongequal{\text{广义极坐标}}\int_0^{2\pi}\mathrm{d}\theta\int_0^1\frac{r^3}{2\sqrt2}\sin^2\theta\,\mathrm{d}r=\frac{\pi}{8\sqrt2}\gsqstop{}\end{aligned}}
+\gsqmethod{法二：参数方程\gsqstop{}}
+\gsqpara{参数化曲线，得到$\Gamma:\dm{\begin{cases}x=\cos t\\ y=\frac{1}{\sqrt2}\sin t\\ z=\frac{1}{\sqrt2}\sin t\end{cases}}$，$t:0\to2\pi$\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqkeep}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\frac12\int_0^{2\pi}\cos t\sin^2t\,\mathrm{d}\left(\frac{1}{\sqrt2}\sin t\right)=\frac{1}{2\sqrt2}\int_0^{2\pi}\cos^2t\sin^2t\,\mathrm{d}t=\frac{\pi}{8\sqrt2}\gsqstop{}}
+\gsqfig[186bp]{p451_01_bcaf7e1bb2.png}
+\end{gsqsubflow}
+\end{gsqkeep}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{求螺旋线 $x=\cos t$，$y=\sin t$，$z=t$ 第一圈的质量，已知它在每一点的线密度等于该点之向径的长\gsqstop{}}
+\gsqanswer{$\displaystyle \frac{\sqrt2}2\left[\ln\left(\sqrt{1+4\pi^2}+2\pi\right)+2\pi\sqrt{1+4\pi^2}\right]$\gsqstop{}}
+\gsqsolutiondisp{\rho=\sqrt{x^2+y^2+z^2}=\sqrt{1+t^2},}
+\end{gsqpairstart}
+\gsqdisp{m=\int_C\rho\,\mathrm{d}s=\int_0^{2\pi}\sqrt{1+t^2}\cdot\sqrt{1+\sin^2t+\cos^2t}\,\mathrm{d}t=\sqrt2\int_0^{2\pi}\sqrt{1+t^2}\,\mathrm{d}t=\frac{\sqrt2}{2}\left[\ln\left(\sqrt{1+4\pi^2}+2\pi\right)+2\pi\sqrt{1+4\pi^2}\right]\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设 $\Gamma$ 是四分之一圆周，$x=\cos t$，$y=\sin t$，$z=1$，$0\le t\le \frac{\pi}{2}$，以参数 $t$ 递增的方向为正向，求 $\displaystyle \int_{\Gamma}xy\mathrm{d}x+yz\mathrm{d}y+zx\mathrm{d}z$\gsqstop{}}
+\gsqanswer{$\dfrac16$\gsqstop{}}
+\gsqsolutiondisp{\mathrm{HS}=\int_0^{\frac{\pi}{2}}\left[(\cos t\cdot\sin t)(-\sin t)+\sin t\cdot\cos t\right]\mathrm{d}t=\int_0^{\frac{\pi}{2}}(\sin t-\sin^2t)\,\mathrm{d}\sin t=\frac16.}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{利用格林公式计算曲线积分\gsqstop{}
+\gsqdisp{\int_{C}\sqrt{x^{2}+y^{2}+1}\mathrm{d}x+y[xy+\ln(x+\sqrt{x^{2}+y^{2}+1})]\mathrm{d}y\mbox{.}}}
+\gsqgridtwo{1}{设 $C$ 为矩形 $1\le x\le 4$，$0\le y\le 2$ 的边界，取正向；}{2}{$C$ 为圆周 $x^{2}+y^{2}=a^{2}$ 的正向\gsqstop{}}
+\gsqeditornote{用对称性化简后使用参数方程最简单，但题目非要用 Green，那就不得不顺从他了\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{Green 内无奇点，可放心使用 Green 公式\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\frac{\partial Q}{\partial x}=\frac{1+\frac{x}{\sqrt{x^2+y^2}}}{x+\sqrt{x^2+y^2}}=y^2+\frac{y}{\sqrt{x^2+y^2}},\quad\frac{\partial P}{\partial y}=\frac{y}{\sqrt{x^2+y^2}},\quad\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=y^2.}
+\gsqdisp{\mathrm{HS}=\iint_Dy^2\,\mathrm{d}x\mathrm{d}y=\int_1^4\mathrm{d}x\int_0^2y^2\,\mathrm{d}y=8.}
+\end{gsqsubflow}
+\gsqsub{(2)}{在$(0,0)$处偏导数不连续，需要先代入积分曲线的方程避免奇点问题\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\oint_C\sqrt{a^2+1}\,\mathrm{d}x+y\left[xy+\ln\left(x+\sqrt{a^2+1}\right)\right]\mathrm{d}y\xlongequal{\text{对称性}}\oint_Cxy^2\,\mathrm{d}y\\&\xlongequal{\text{Green}}\iint_{x^2+y^2\leqslant a^2}y^2\,\mathrm{d}x\mathrm{d}y=\frac12\iint_{x^2+y^2\leqslant a^2}(x^2+y^2)\mathrm{d}x\mathrm{d}y=\frac12\int_0^{2\pi}\mathrm{d}\theta\int_0^ar^3\,\mathrm{d}r=\frac{a^4}{4}\pi.\end{aligned}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{计算圆柱面 $x^{2}+y^{2}=ax$ 被曲面 $x^{2}+y^{2}+z^{2}=a^{2}$ 所截的部分的面积\gsqstop{}}
+\gsqanswer{$4a^2$\gsqstop{}}
+\gsqeditornote{这个交线叫做维维亚尼曲线\gsqstop{}}
+\gsqsolutionmarknote{\gsqmethodinline{法一：视为柱体的侧面积，使用曲线积分\gsqstop{}}}
+\gsqpara{设}
+\end{gsqpairstart}
+\gsqdisp{x^2+y^2=ax\Rightarrow\rho=a\cos\theta,\quad\mathrm{d}s=\sqrt{\rho^2+\rho'^2}\,\mathrm{d}\theta=a\,\mathrm{d}\theta,\quad\theta\in\left[-\frac{\pi}{2},\frac{\pi}{2}\right]\gsqstop{}}
+\gsqpara{由于该曲面是上下对称的，因此计算侧面积时应乘以 2，故}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqdisp{S=2\oint_Cz\,\mathrm{d}s=2a^2\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}|\sin\theta|\,\mathrm{d}\theta=4a^2.}
+\gsqbigfigtrim[.51\linewidth]{p453_00_8c5e9475e2.png}{78bp 55bp 87bp 11bp}
+\end{gsqkeep}
+\gsqmethod{法二：使用曲面积分\gsqstop{}}
+\gsqpara{将曲面$\Sigma$投影到$xOz$上，由对称性得到$D=\left\{(x,z)\mid0\leqslant x\leqslant a,\ 0\leqslant z\leqslant\sqrt{a^2-ax}\right\}$\gsqstop{}}
+\gsqpara{而$y=\sqrt{ax-x^2}\Rightarrow\mathrm{d}S=\sqrt{1+y_x^2+y_z^2}\,\mathrm{d}z\mathrm{d}x=\dfrac{a}{2\sqrt{ax-x^2}}\,\mathrm{d}z\mathrm{d}x$\gsqstop{}}
+\gsqdisp{S=\iint_\Sigma\mathrm{d}S=4\iint_D\frac{a}{2\sqrt{ax-x^2}}\,\mathrm{d}z\mathrm{d}x=2a\int_0^a\frac{\mathrm{d}x}{\sqrt{ax-x^2}}\int_0^{\sqrt{a^2-ax}}\mathrm{d}z=4a^2.}
+\gsqmethod{法三：使用曲面积分，借助参数方程计算\gsqstop{}}
+\gsqdisp{x^2+y^2=ax\Rightarrow\begin{cases}x=\frac a2+\frac a2\cos\theta\\ y=\frac a2\sin\theta\end{cases},\quad\theta\in[0,2\pi],}
+\gsqpara{而$x^2+y^2+z^2=a^2\Rightarrow z=\pm\sqrt{a^2-ax}=\pm a\sin\dfrac{\theta}{2}\Rightarrow z\in\left[-a\sin\dfrac{\theta}{2},a\sin\dfrac{\theta}{2}\right]$\gsqstop{}}
+\gsqpara{所以截面的参数方程为$\dm{\begin{cases}x=\dfrac a2+\dfrac a2\cos\theta\\ y=\dfrac a2\sin\theta\\ z=z\end{cases}}$，$\theta\in[0,2\pi]$，$z\in\left[-a\sin\dfrac{\theta}{2},a\sin\dfrac{\theta}{2}\right]$\gsqstop{}}
+\gsqpara{记$\vec{r}_\theta=\{x_\theta,y_\theta,z_\theta\}=\dfrac a2\{-\sin\theta,\cos\theta,0\}$，$\vec{r}_z=\{0,0,1\}$，则面积微元为}
+\gsqdisp{\mathrm{d}S=\left|\vec{r}_\theta\times\vec{r}_z\right|\mathrm{d}\theta\mathrm{d}z=\frac a2\left|\begin{matrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ -\sin\theta&\cos\theta&0\\ 0&0&1\end{matrix}\right|=\frac a2\,\mathrm{d}\theta\mathrm{d}z.}
+\gsqpara{故}
+\gsqdisp{S=\iint_\Sigma\mathrm{d}S=\frac a2\int_0^{2\pi}\mathrm{d}\theta\int_{-a\sin\frac{\theta}{2}}^{a\sin\frac{\theta}{2}}\mathrm{d}z=a^2\int_0^{2\pi}\sin\frac{\theta}{2}\,\mathrm{d}\theta=4a^2.}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{计算曲线积分 $\displaystyle \oint_{C}(y-z)\mathrm{d}x+(z-x)\mathrm{d}y+(x-y)\mathrm{d}z$，其中 $C$ 为圆柱面 $x^{2}+y^{2}=a^{2}$ 与平面 $\frac{x}{a}+\frac{z}{h}=1$（$a>0$，$h>0$）的交线，从 $x$ 轴正向看去，$C$ 为逆时针方向\gsqstop{}}
+\gsqanswer{$-2\pi a(a+h)$\gsqstop{}}
+\gsqsolutionmarknote{设$\Sigma:\dm{\begin{cases}\dfrac xa+\dfrac zh=1\\ x^2+y^2\leqslant a^2\end{cases}}$，易知$\Sigma$的方向余弦与平面$\dfrac xa+\dfrac zh=1$相同，并且取上侧\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{所以$\cos\alpha=\dfrac{h}{\sqrt{a^2+h^2}}$，$\cos\beta=0$，$\cos\gamma=\dfrac{a}{\sqrt{a^2+h^2}}$\gsqstop{} 由 Stokes 公式，则}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\frac{1}{\sqrt{a^2+h^2}}\iint_\Sigma\begin{vmatrix}h&0&a\\ \frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\ y-z&z-x&x-y\end{vmatrix}\mathrm{d}S=\frac{-2(a+h)}{\sqrt{a^2+h^2}}\iint_\Sigma\mathrm{d}S\\&\xlongequal{\text{简单の几何学}}\frac{-2(a+h)}{\sqrt{a^2+h^2}}\cdot\pi a\cdot\sqrt{a^2+h^2}=-2\pi a(a+h)\gsqstop{}\end{aligned}}
+\gsqpara{如果你看不出交线是个椭圆，也不会算长短半轴，也可以将其投影到$xOy$计算二重积分，即}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqdisp{\iint_\Sigma\mathrm{d}S=\iint_{x^2+y^2\leqslant a^2}\sqrt{1+\left(\frac ha\right)^2}\,\mathrm{d}x\mathrm{d}y=\sqrt{a^2+h^2}\pi a.\quad\text{where }z=h-\frac hax}
+\gsqbigfigtrim[.55\linewidth]{p454_00_8db2a23b9c.png}{15bp 19bp 39bp 23bp}
+\end{gsqkeep}
+
+\begin{gsqpairstart}
+\gsqquestion{7}{计算下列曲面积分\gsqstop{}}
+\gsqgridone{1}{$\displaystyle \iint_{\Sigma}(y^{2}-z)\mathrm{d}y\mathrm{d}z+(z^{2}-x)\mathrm{d}z\mathrm{d}x+(x^{2}-y)\mathrm{d}x\mathrm{d}y$，其中 $\Sigma$ 为锥面 $z=\sqrt{x^{2}+y^{2}}\;(0\le z\le h)$ 的外侧；}
+\gsqgridone{2}{$\displaystyle \iint_{\Sigma}\frac{\mathrm{e}^{z}}{\sqrt{x^{2}+y^{2}}}\mathrm{d}S$，其中 $\Sigma$ 为锥面 $z=\sqrt{x^{2}+y^{2}}$ 介于 $1\le z\le 2$ 的部分；}
+\gsqgridone{3}{$\displaystyle \iint_{\Sigma}\frac{x\mathrm{d}y\mathrm{d}z+y\mathrm{d}z\mathrm{d}x+z\mathrm{d}x\mathrm{d}y}{\sqrt{(x^{2}+y^{2}+z^{2})^{3}}}$，其中 $\Sigma$ 为曲面 $1-\frac{z}{5}=\frac{(x-2)^{2}}{16}+\frac{(y-1)^{2}}{9}\;(z\ge 0)$ 的上侧；}
+\gsqgridone{4}{计算 $\displaystyle \iint_{\Sigma}\frac{x^{2}}{z}\mathrm{d}S$，其中 $\Sigma$ 为柱面 $x^{2}+z^{2}=2az$ 被锥面 $z=\sqrt{x^{2}+y^{2}}$ 所截下的部分；}
+\gsqgridone{5}{$\displaystyle \iint_{\Sigma}\frac{ax\mathrm{d}y\mathrm{d}z+(z+a)^{2}\mathrm{d}x\mathrm{d}y}{(x^{2}+y^{2}+z^{2})^{\frac{1}{2}}}$，其中 $\Sigma$ 为下半球面 $z=-\sqrt{a^{2}-x^{2}-y^{2}}\;(a>0)$ 的上侧\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{补面$\Sigma_1:\dm{\begin{cases}z=h\\ x^2+y^2\leqslant h^2\end{cases}}$，取上侧；$\Omega=\left\{(x,y,z)\mid z\geqslant\sqrt{x^2+y^2},\ 0\leqslant z\leqslant h\right\}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\iint_{\Sigma+\Sigma_1}(y^2-z)\mathrm{d}y\mathrm{d}z+(z^2-x)\mathrm{d}z\mathrm{d}x+(x^2-y)\mathrm{d}x\mathrm{d}y=\iiint_\Omega0\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=0.}
+\gsqdisp{\iint_{\Sigma_1}(y^2-z)\mathrm{d}y\mathrm{d}z+(z^2-x)\mathrm{d}z\mathrm{d}x+(x^2-y)\mathrm{d}x\mathrm{d}y=\iint_{\Sigma_1}(x^2-y)\mathrm{d}x\mathrm{d}y=\int_0^{2\pi}\mathrm{d}\theta\int_0^h(\rho^2\cos^2\theta-\rho\sin\theta)\rho\,\mathrm{d}\rho=\frac{\pi h^4}{4}\gsqstop{}}
+\gsqdisp{\text{所以}\ \mathrm{HS}=\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}=-\frac{\pi h^4}{4}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{\gsqmethodinline{法一：投影法}}
+\begin{gsqsubflow}
+\gsqpara{将$\Sigma$投影到$xOy$上，有$D:1\leqslant x^2+y^2\leqslant4$，从而$\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\,\mathrm{d}x\mathrm{d}y=\sqrt2\,\mathrm{d}x\mathrm{d}y$\gsqstop{}}
+\gsqdisp{\mathrm{HS}=\sqrt2\iint_D\frac{{\mathrm{e}}^{\sqrt{x^2+y^2}}}{\sqrt{x^2+y^2}}\,\mathrm{d}x\mathrm{d}y=\sqrt2\int_0^{2\pi}\mathrm{d}\theta\int_1^2{\mathrm{e}}^{\rho}\,\mathrm{d}\rho=2\sqrt2\pi {\mathrm{e}}({\mathrm{e}}-1)\gsqstop{}}
+\gsqmethod{法二：微元法}
+\gsqpara{由图易知$\mathrm{d}S$为高$\mathrm{d}z$，母线长$\sqrt2\,\mathrm{d}z$，上下半径为$z,z+\mathrm{d}z$的圆台\gsqstop{} 由圆台的侧面积公式，}
+\gsqdisp{\mathrm{d}S=\pi\sqrt2\,\mathrm{d}z(z+z+\mathrm{d}z)=2\sqrt2\pi z\,\mathrm{d}z+\sqrt2\pi(\mathrm{d}z)^2.}
+\gsqpara{这里$\mathrm{d}z^2$是$\mathrm{d}S$的高阶无穷小，计算时可以近似为}
+\gsqdisp{\mathrm{d}S\approx2\sqrt2\pi z\,\mathrm{d}z.}
+\gsqpara{所以原曲面积分可降维成定积分，而$1\leqslant z\leqslant2$，所以}
+\gsqdisp{\mathrm{HS}=\int_1^2\frac{{\mathrm{e}}^z}{z}2\sqrt2\pi z\,\mathrm{d}z=2\sqrt2\pi {\mathrm{e}}({\mathrm{e}}-1)\gsqstop{}}
+\gsqpara{实际上\gsqbblue{\gsqsuppref{80}}的球面可以推广至圆锥面\gsqstop{}}
+\gsqbigfigtrim[.59\linewidth]{p455_01_a8a63105fc.png}{17bp 0bp 47bp 21bp}
+\end{gsqsubflow}
+\gsqsub{(3)}{$(0,0,0)$是奇点，注意挖去；以及易知曲面非闭合，需要补一个底面\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{设$r=\sqrt{x^2+y^2+z^2}$，$P=\dfrac{x}{r^3}$，$Q=\dfrac{y}{r^3}$，$R=\dfrac{z}{r^3}$，则$\dfrac{\partial P}{\partial x}=\dfrac{\partial P}{\partial r}\cdot\dfrac{\partial r}{\partial x}+\dfrac{\partial P}{\partial x}=\dfrac{1}{r^3}-\dfrac{3x^2}{r^5}$，}
+\gsqdisp{\frac{\partial Q}{\partial y}=\frac{\partial Q}{\partial r}\cdot\frac{\partial r}{\partial y}+\frac{\partial Q}{\partial y}=\frac{1}{r^3}-\frac{3y^2}{r^5},\quad\frac{\partial R}{\partial z}=\frac{\partial R}{\partial r}\cdot\frac{\partial r}{\partial z}+\frac{\partial R}{\partial z}=\frac{1}{r^3}-\frac{3z^2}{r^5}\gsqstop{}}
+\gsqpara{容易验证$\dfrac{\partial P}{\partial x}+\dfrac{\partial Q}{\partial y}+\dfrac{\partial R}{\partial z}=0$\gsqstop{}}
+\gsqpara{补面$\Sigma_1:\dm{\begin{cases}z=0\\ \dfrac{(x-2)^2}{16}+\dfrac{(y-1)^2}{9}\leqslant1\end{cases}}$取下侧；$\Sigma_\varepsilon:z=\sqrt{\varepsilon^2-x^2-y^2}(\varepsilon\to0^+)$取下侧\gsqstop{} 于是}
+\gsqdisp{\iint_{\Sigma+\Sigma_1+\Sigma_\varepsilon}=\iiint_\Omega0\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=0,\quad\iint_{\Sigma_1}\frac{0}{\sqrt{(x^2+y^2+z^2)^3}}\,\mathrm{d}x\mathrm{d}y=0.}
+\gsqpara{这里$\Omega$为$\Sigma,\Sigma_1,\Sigma_\varepsilon$所围闭区域\gsqstop{}}
+\gsqdisp{\iint_{\Sigma_\varepsilon}\frac{x\,\mathrm{d}y\mathrm{d}z+y\,\mathrm{d}z\mathrm{d}x+z\,\mathrm{d}x\mathrm{d}y}{\varepsilon^3}=\frac{1}{\varepsilon^3}\iint_{\Sigma_\varepsilon}x\,\mathrm{d}y\mathrm{d}z+y\,\mathrm{d}z\mathrm{d}x+z\,\mathrm{d}x\mathrm{d}y=-\frac{1}{\varepsilon^3}\iiint_{z\leqslant\sqrt{\varepsilon^2-x^2-y^2}}3\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=-2\pi.}
+\gsqdisp{\mathrm{HS}=\iint_{\Sigma+\Sigma_1+\Sigma_\varepsilon}-\iint_{\Sigma_1}-\iint_{\Sigma_\varepsilon}=0-(-2\pi)=2\pi.}
+\gsqnotice{这里$\Sigma_\varepsilon$补下侧是因为，包含奇点的闭曲面整体是外侧，若是补整个球的话则应该取内侧；但由于本题的椭圆抛物面只有上半部分，故此处补的上半球对应的就是下侧\gsqstop{}}
+\gsqfig[326.9bp]{p455_00_e6d3117b51.png}
+\end{gsqsubflow}
+\gsqsub{(4)}{$x^2+z^2=2az\Rightarrow\dfrac{\partial z}{\partial x}=\dfrac{x}{a-z}$\gsqstop{} 联立得到交线在$xOy$上的投影正向边界$\partial D$为}
+\begin{gsqsubflow}
+\gsqdisp{\begin{cases}x^2+z^2=2az\\ z=\sqrt{x^2+y^2}\end{cases}\Rightarrow y^2=2a^2+2a\sqrt{a^2-x^2}-2x^2\Rightarrow\frac{\partial z}{\partial y}=0.}
+\gsqpara{因此$\mathrm{d}S=\sqrt{1+\left(\dfrac{\partial z}{\partial x}\right)^2+\left(\dfrac{\partial z}{\partial y}\right)^2}\,\mathrm{d}x\mathrm{d}y=\dfrac{a}{\sqrt{a^2-x^2}}\,\mathrm{d}x\mathrm{d}y$\gsqstop{}}
+\gsqdisp{\begin{aligned}\text{故}\ \mathrm{HS}&=\iint_D\frac{x^2}{a+\sqrt{a^2-x^2}}\cdot\frac{a}{\sqrt{a^2-x^2}}\,\mathrm{d}x\mathrm{d}y=a\iint_D\left(\frac{a}{\sqrt{a^2-x^2}}-1\right)\mathrm{d}x\mathrm{d}y\\&=4a\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{\frac{2a}{1+\cos^2\theta}}\left(\frac{a}{\sqrt{a^2-r^2\cos^2\theta}}-1\right)r\,\mathrm{d}r=8a^3\int_0^{\frac{\pi}{2}}\frac{\cos^2\theta}{(1+\cos^2\theta)^2}\,\mathrm{d}\theta\\&\xlongequal{\text{令 }t=\tan\theta}8a^3\int_0^{+\infty}\frac{\mathrm{d}t}{(t^2+2)^2}=8a^3\left[\frac14\left(\frac{t}{2-t^2}+\frac{1}{\sqrt2}\arctan\frac{t}{\sqrt2}\right)\right]_0^{+\infty}=\frac{\pi a^3}{\sqrt2}\gsqstop{}\end{aligned}}
+\gsqfig[320.8bp]{p456_00_d4cf42a469.png}
+\end{gsqsubflow}
+\gsqsub{(5)}{补底面$\Sigma_1:\dm{\begin{cases}z=0\\ x^2+y^2\leqslant a^2\end{cases}}$，取下侧\gsqstop{} 设$\Omega=\left\{(x,y,z)\mid z\geqslant-\sqrt{a^2-x^2-y^2},\ z\leqslant0\right\}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{由于$(0,0,0)$为奇点，不可直接使用 Gauss 公式，所以先代入积分曲面方程\gsqstop{}}
+\gsqdisp{\begin{aligned}\iint_{\Sigma+\Sigma_1}&=-\frac1a\iiint_\Omega(3a+2z)\mathrm{d}x\mathrm{d}y\mathrm{d}z=-\frac1a\left(3\cdot\frac23\pi a^4+2\iiint_\Omega z\,\mathrm{d}x\mathrm{d}y\mathrm{d}z\right)=-\frac2a\left(\pi a^4+\iiint_\Omega z\,\mathrm{d}x\mathrm{d}y\mathrm{d}z\right)\\&=-\frac2a\left(\pi a^4+\int_{-a}^0z\,\mathrm{d}z\iint_{x^2+y^2\leqslant a^2-z^2}\mathrm{d}x\mathrm{d}y\right)=-\frac2a\left[\pi a^4+\pi\int_{-a}^0(a^2z-z^3)\mathrm{d}z\right]=-\frac32\pi a^3.\end{aligned}}
+\gsqdisp{\iint_{\Sigma_1}=\frac1a\iint_{\Sigma_1}(z+a)^2\,\mathrm{d}x\mathrm{d}y=\frac1a\iint_{\Sigma_1}a^2\,\mathrm{d}x\mathrm{d}y=-\pi a^3.}
+\gsqdisp{\text{故}\ \mathrm{HS}=\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}=-\frac32\pi a^3-(-\pi a^3)=-\frac12\pi a^3.}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{应用斯托克斯公式计算曲面积分\gsqstop{}}
+\gsqgridone{1}{$\displaystyle I=\int_{\Gamma}y\mathrm{d}x+z\mathrm{d}y+x\mathrm{d}z$，其中 $\Gamma$ 为曲线 $\begin{cases}x^{2}+y^{2}+z^{2}=1,\\ x+y+z=1,\end{cases}$ 其方向是从 $y$ 轴正向看取逆时针方向；}
+\gsqgridone{2}{$\displaystyle I=\int_{\Gamma}y^{2}\mathrm{d}x+x^{2}\mathrm{d}z$，其中 $\Gamma$ 为曲线 $\begin{cases}z=x^{2}+y^{2},\\ x^{2}+y^{2}=2ay,\end{cases}$ 其方向是从 $z$ 轴正向看取顺时针方向\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{设$\Sigma:\dm{\begin{cases}x+y+z=1\\ x^2+y^2+z^2\leqslant1\end{cases}}$\gsqstop{} 易知$\Sigma$为一个圆，并且内接一个边长$a=\sqrt2$的等边三角形\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{由平面方程的截距和勾股定理不难计算得到这个边长，从而$\Sigma$的面积为$\dfrac{\pi a^2}{3}$\gsqstop{}}
+\gsqpara{而$\Sigma$的单位外法向量与$x+y+z=1$相同，为$\vec{n}=\dfrac{1}{\sqrt3}\{1,1,1\}$\gsqstop{}}
+\gsqpara{由 Stokes 公式，有}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\begin{gsqsubflow}
+\gsqdisp{I=\frac{1}{\sqrt3}\iint_\Sigma\begin{vmatrix}1&1&1\\ \frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\ y&z&x\end{vmatrix}\mathrm{d}S=-\sqrt3\iint_\Sigma\mathrm{d}S=-\frac{2\sqrt3}{3}\pi.}
+\gsqfig[326.9bp]{p457_00_06cc83f8bc.png}
+\end{gsqsubflow}
+\end{gsqkeep}
+\gsqsub{(2)}{取$\Sigma$为抛物面位于圆柱面里面的部分，\gsqred{取下侧}\gsqstop{} (因为是顺时针方向)}
+\begin{gsqsubflow}
+\gsqpara{注意到$\Gamma$的方程组关于$x$为偶函数，从而考察被积函数中关于$x$的奇偶性，进而有}
+\gsqdisp{\begin{aligned}I&=\oint_\Gamma y^2\,\mathrm{d}x\xlongequal{\text{Stokes}}\iint_\Sigma\begin{vmatrix}\mathrm{d}y\mathrm{d}z&\mathrm{d}z\mathrm{d}x&\mathrm{d}x\mathrm{d}y\\ \frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\ y^2&0&0\end{vmatrix}=-2\iint_\Sigma y\,\mathrm{d}x\mathrm{d}y=2\iint_Dy\,\mathrm{d}x\mathrm{d}y\\&=2\int_0^{\pi}\sin\theta\,\mathrm{d}\theta\int_0^{2a\sin\theta}r^2\,\mathrm{d}r=2\pi a^3.\end{aligned}}
+\gsqpara{这里的投影域为$\dm{\begin{cases}z=x^2+y^2\\ x^2+y^2=2ay\end{cases}}\Rightarrow D\colon x^2+y^2\leqslant2ay$}
+
+\end{gsqsubflow}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{证明 $\displaystyle \iint_{D}\left(\frac{\partial^{2}f}{\partial x^{2}}+\frac{\partial^{2}f}{\partial y^{2}}\right)\mathrm{d}x\mathrm{d}y=\oint_{C}\frac{\partial f}{\partial n}\mathrm{d}s$，其中 $C$ 为围成区域 $D$ 的边界闭曲线，$\frac{\partial f}{\partial n}$ 表示函数 $f(x,y)$ 在曲线 $C$ 上点 $M(x,y)$ 处沿曲线 $C$ 的外法向 $\boldsymbol{n}$ 的方向导数\gsqstop{}}
+\gsqeditornote{印象里这题快班讲过\gsqstop{}}
+\gsqsolutionmarknote{画图易知，$\mathrm{d}y=\cos\left(\gsqangle{\boldsymbol{\tau},\mathbf{j}}\right)\,\mathrm{d}s=\cos\left(\gsqangle{\boldsymbol{n},\mathbf{i}}\right)\mathrm{d}s$，$\mathrm{d}x=\cos\left(\gsqangle{\boldsymbol{\tau},\mathbf{i}}\right)\,\mathrm{d}s=-\cos\left(\gsqangle{\boldsymbol{n},\mathbf{j}}\right)\mathrm{d}s$\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{\mathrm{RHS}=\oint_C\left[\frac{\partial f}{\partial x}\cos\left(\gsqangle{\boldsymbol{n},\mathbf{i}}\right)+\frac{\partial f}{\partial y}\cos\left(\gsqangle{\boldsymbol{n},\mathbf{j}}\right)\right]\mathrm{d}s=\oint_C\left(-\frac{\partial f}{\partial y}\,\mathrm{d}x+\frac{\partial f}{\partial x}\,\mathrm{d}y\right)\gsqstop{}}
+\gsqpara{又$\dfrac{\partial f}{\partial x}$，$\dfrac{\partial f}{\partial y}$在$D$上有连续偏导数，由 Green 公式，有}
+\gsqdisp{\oint_C\left(-\frac{\partial f}{\partial y}\,\mathrm{d}x+\frac{\partial f}{\partial x}\,\mathrm{d}y\right)=\iint_D\left(\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}\right)\mathrm{d}x\mathrm{d}y=\mathrm{LHS}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{证明空间格林第一、第二公式：其中 $G$ 是由曲面 $\Sigma$ 围成的空间闭区域，$\boldsymbol{n}$ 是曲面 $\Sigma$ 的外法线方向，$\frac{\partial}{\partial n}$ 表示沿曲面 $\Sigma$ 的外法线方向 $\boldsymbol{n}$ 的方向导数\gsqstop{}}
+\gsqgridone{1}{$\dm{\iiint_{G}V\Delta U\mathrm{d}x\mathrm{d}y\mathrm{d}z=\iint_{\Sigma}V\frac{\partial U}{\partial n}\mathrm{d}S-\iiint_{G}(\mathrm{grad}\,U\cdot\mathrm{grad}\,V)\mathrm{d}x\mathrm{d}y\mathrm{d}z}$；}
+\gsqgridone{2}{$\dm{\iiint_{G}(V\Delta U-U\Delta V)\mathrm{d}x\mathrm{d}y\mathrm{d}z=\iint_{\Sigma}\left(V\frac{\partial U}{\partial n}-U\frac{\partial V}{\partial n}\right)\mathrm{d}S}$\gsqstop{}}
+\gsqeditornote{这题快班也讲过\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{设$\Sigma$在点$(x,y,z)$处的外法向量的单位余弦为$\cos\alpha$，$\cos\beta$，$\cos\gamma$，于是}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\frac{\partial U}{\partial\boldsymbol{n}}=\frac{\partial U}{\partial x}\cos\alpha+\frac{\partial U}{\partial y}\cos\beta+\frac{\partial U}{\partial z}\cos\gamma}
+\gsqpara{那么}
+\gsqdisp{\begin{aligned}\iint_\Sigma V\frac{\partial U}{\partial\boldsymbol{n}}\,\mathrm{d}S&=\iint_\Sigma V\left(\frac{\partial U}{\partial x}\cos\alpha+\frac{\partial U}{\partial y}\cos\beta+\frac{\partial U}{\partial z}\cos\gamma\right)\mathrm{d}S\\&=\iint_\Sigma V\frac{\partial U}{\partial x}\,\mathrm{d}y\mathrm{d}z+V\frac{\partial U}{\partial y}\,\mathrm{d}z\mathrm{d}x+V\frac{\partial U}{\partial z}\,\mathrm{d}x\mathrm{d}y\\&=\iiint_G\left[\frac{\partial}{\partial x}\left(V\frac{\partial U}{\partial x}\right)+\frac{\partial}{\partial y}\left(V\frac{\partial U}{\partial y}\right)+\frac{\partial}{\partial z}\left(V\frac{\partial U}{\partial z}\right)\right]\mathrm{d}x\mathrm{d}y\mathrm{d}z\\&=\iiint_GV\Delta U\,\mathrm{d}x\mathrm{d}y\mathrm{d}z+\iiint_G\left(\frac{\partial V}{\partial x}\cdot\frac{\partial U}{\partial x}+\frac{\partial V}{\partial y}\cdot\frac{\partial U}{\partial y}+\frac{\partial V}{\partial z}\cdot\frac{\partial U}{\partial z}\right)\mathrm{d}x\mathrm{d}y\mathrm{d}z\\&=\iiint_GV\Delta U\,\mathrm{d}x\mathrm{d}y\mathrm{d}z+\iiint_G(\nabla U\cdot\nabla V)\mathrm{d}x\mathrm{d}y\mathrm{d}z\end{aligned}}
+\gsqpara{即}
+\gsqdisp{\iiint_GV\Delta U\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=\iint_\Sigma V\frac{\partial U}{\partial\boldsymbol{n}}\,\mathrm{d}S-\iiint_G(\nabla U\cdot\nabla V)\mathrm{d}x\mathrm{d}y\mathrm{d}z.}
+\end{gsqsubflow}
+\gsqsub{(2)}{由 Green 第一公式，有}
+\begin{gsqsubflow}
+\gsqdisp{\iiint_GV\Delta U\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=\iint_\Sigma V\frac{\partial U}{\partial\boldsymbol{n}}\,\mathrm{d}S-\iiint_G(\nabla U\cdot\nabla V)\mathrm{d}x\mathrm{d}y\mathrm{d}z}
+\gsqpara{互换$U,V$，得到}
+\gsqdisp{\iiint_GU\Delta V\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=\iint_\Sigma U\frac{\partial V}{\partial\boldsymbol{n}}\,\mathrm{d}S-\iiint_G(\nabla V\cdot\nabla U)\mathrm{d}x\mathrm{d}y\mathrm{d}z}
+\gsqpara{两式相减，得到}
+\gsqdisp{\iiint_G(V\Delta U-U\Delta V)\mathrm{d}x\mathrm{d}y\mathrm{d}z=\iint_\Sigma\left(V\frac{\partial U}{\partial\boldsymbol{n}}-U\frac{\partial V}{\partial\boldsymbol{n}}\right)\mathrm{d}S.}
+
+\par\gsqclearwrap
+\end{gsqsubflow}
+\begin{gsqconclusion}[89]{重积分的分部积分法}
+\gsqpara{通过上题的空间 Green 第一公式，我们可以得到二重积分与三重积分的分部积分公式\gsqstop{}}
+\gsqdisp{\iint_Du\frac{\partial v}{\partial x}\,\mathrm{d}x\mathrm{d}y=\oint_{\partial D}uv\,\mathrm{d}y-\iint_Dv\frac{\partial u}{\partial x}\,\mathrm{d}x\mathrm{d}y}
+\gsqdisp{\iint_Du\frac{\partial v}{\partial y}\,\mathrm{d}x\mathrm{d}y=-\int_{\partial D}uv\,\mathrm{d}x-\iint_Dv\frac{\partial u}{\partial y}\,\mathrm{d}x\mathrm{d}y}
+\gsqdisp{\iiint_Gu\frac{\partial v}{\partial x}\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=\iint_{\partial G}uv\,\mathrm{d}y\mathrm{d}z-\iiint_Gv\frac{\partial u}{\partial x}\,\mathrm{d}x\mathrm{d}y\mathrm{d}z}
+\gsqdisp{\iiint_Gu\frac{\partial v}{\partial y}\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=\iint_{\partial G}uv\,\mathrm{d}z\mathrm{d}x-\iiint_Gv\frac{\partial u}{\partial y}\,\mathrm{d}x\mathrm{d}y\mathrm{d}z}
+\gsqdisp{\iiint_Gu\frac{\partial v}{\partial z}\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=\iint_{\partial G}uv\,\mathrm{d}x\mathrm{d}y-\iiint_Gv\frac{\partial u}{\partial z}\,\mathrm{d}x\mathrm{d}y\mathrm{d}z}
+\gsqpara{其中，$\partial D,\partial G$表示$D,G$的正向边界；$u,v$具有连续偏导数\gsqstop{}}
+\gsqpara{上述公式也可以合并为下面这个优美的形式：}
+\gsqdisp{\int_\Omega v\Delta u\,\mathrm{d}v=\int_{\partial\Omega}v\frac{\partial u}{\partial\boldsymbol{n}}\,\mathrm{d}s-\int_\Omega\nabla u\cdot\nabla v\,\mathrm{d}v.}
+\gsqsuppexample{01}{重积分分部积分}{设$f(x,y)$在闭区域$D:x^2+y^2\leqslant1$上有二阶连续偏导数，且$\dfrac{\partial^2f}{\partial x^2}+\dfrac{\partial^2f}{\partial y^2}={\mathrm{e}}^{-(x^2+y^2)}$，证明：}
+\gsqdisp{\iint_D\left(x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}\right)\mathrm{d}x\mathrm{d}y=\frac{\pi}{2{\mathrm{e}}}\gsqstop{}}
+\gsqpara{这种\gsqred{二重积分里面带偏导数}的，十有八九是 Green 与 Green 公式有关，因为 Green 公式涉及偏导\gsqstop{}}
+\gsqmethod{法一：极坐标}
+\gsqdisp{\begin{aligned}I:&=\iint_D\left(x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}\right)\mathrm{d}x\mathrm{d}y=\int_0^{2\pi}\mathrm{d}\theta\int_0^1\left(r\cos\theta\frac{\partial f}{\partial x}+r\sin\theta\frac{\partial f}{\partial y}\right)r\,\mathrm{d}r\\&=\int_0^1r\,\mathrm{d}r\int_0^{2\pi}\left(r\cos\theta\frac{\partial f}{\partial x}+r\sin\theta\frac{\partial f}{\partial y}\right)\mathrm{d}\theta\end{aligned}}
+\gsqpara{通过参数方程代换，上式积分可视为沿闭曲线$L:x^2+y^2\leqslant r^2$逆时针方向的曲线积分}
+\gsqdisp{\int_0^{2\pi}\left(r\cos\theta\frac{\partial f}{\partial x}+r\sin\theta\frac{\partial f}{\partial y}\right)\mathrm{d}\theta=\oint_L-\frac{\partial f}{\partial y}\,\mathrm{d}(r\cos\theta)+\frac{\partial f}{\partial x}\,\mathrm{d}(r\sin\theta)=\oint_L-\frac{\partial f}{\partial y}\,\mathrm{d}x+\frac{\partial f}{\partial x}\,\mathrm{d}y}
+\gsqpara{由 Green 公式，所以}
+\gsqdisp{\begin{aligned}\oint_L-\frac{\partial f}{\partial y}\,\mathrm{d}x+\frac{\partial f}{\partial x}\,\mathrm{d}y&=\iint_{x^2+y^2\leqslant r^2}\left(\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}\right)\mathrm{d}x\mathrm{d}y=\iint_{x^2+y^2\leqslant r^2}{\mathrm{e}}^{-(x^2+y^2)}\,\mathrm{d}x\mathrm{d}y\\&=\int_0^{2\pi}\mathrm{d}\theta\int_0^r{\mathrm{e}}^{-\rho^2}\rho\,\mathrm{d}\rho=\pi(1-{\mathrm{e}}^{-r^2})\gsqstop{}\end{aligned}}
+\gsqpara{故$\displaystyle I=\int_0^1\pi(1-{\mathrm{e}}^{-r^2})r\,\mathrm{d}r=\dfrac{\pi}{2{\mathrm{e}}}$\gsqstop{}}
+\gsqmethod{法二：分部积分法}
+\gsqpara{先对左式进行改写，凑出$x^2+y^2$，方便后续在曲线积分中代入方程，从而有}
+\gsqdisp{\mathrm{LHS}=\frac12\iint_D\frac{\partial(x^2+y^2)}{\partial x}\cdot\frac{\partial f}{\partial x}\,\mathrm{d}x\mathrm{d}y+\frac12\iint_D\frac{\partial(x^2+y^2)}{\partial y}\cdot\frac{\partial f}{\partial y}\,\mathrm{d}x\mathrm{d}y}
+\gsqpara{进行分部积分，进而}
+\gsqdisp{\begin{aligned}\iint_D\frac{\partial(x^2+y^2)}{\partial x}\cdot\frac{\partial f}{\partial x}\,\mathrm{d}x\mathrm{d}y&=\oint_{\partial D}(x^2+y^2)\frac{\partial f}{\partial x}\,\mathrm{d}y-\iint_D(x^2+y^2)\frac{\partial^2f}{\partial x^2}\,\mathrm{d}x\mathrm{d}y\\&=\oint_{\partial D}\frac{\partial f}{\partial x}\,\mathrm{d}y-\iint_D(x^2+y^2)\frac{\partial^2f}{\partial x^2}\,\mathrm{d}x\mathrm{d}y\end{aligned}}
+\gsqdisp{\begin{aligned}\iint_D\frac{\partial(x^2+y^2)}{\partial y}\cdot\frac{\partial f}{\partial y}\,\mathrm{d}x\mathrm{d}y&=-\oint_{\partial D}(x^2+y^2)\frac{\partial f}{\partial y}\,\mathrm{d}x-\iint_D(x^2+y^2)\frac{\partial^2f}{\partial y^2}\,\mathrm{d}x\mathrm{d}y\\&=-\int_{\partial D}\frac{\partial f}{\partial y}\,\mathrm{d}x-\iint_D(x^2+y^2)\frac{\partial^2f}{\partial y^2}\,\mathrm{d}x\mathrm{d}y\end{aligned}}
+\gsqpara{所以}
+\gsqdisp{\begin{aligned}\mathrm{LHS}&=\frac12\left[-\oint\frac{\partial f}{\partial y}\,\mathrm{d}x+\frac{\partial f}{\partial x}\,\mathrm{d}y-\iint_D(x^2+y^2)\left(\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}\right)\mathrm{d}x\mathrm{d}y\right]\\&\xlongequal{\text{Green}}\frac12\iint_D\left(\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}\right)(1-x^2-y^2)\,\mathrm{d}x\mathrm{d}y=\frac12\iint_D{\mathrm{e}}^{-(x^2+y^2)}(1-x^2-y^2)\mathrm{d}x\mathrm{d}y\\&=\frac12\int_0^{2\pi}\mathrm{d}\theta\int_0^1{\mathrm{e}}^{-\rho^2}(1-\rho^2)\rho\,\mathrm{d}\rho=\frac{\pi}{2{\mathrm{e}}}\gsqstop{}\end{aligned}}
+\gsqpara{当然，本题也可以仿照总习题九的$T_9$这个结论来证明，详见\gsqsuppref{90} 中的等值线法\gsqstop{}}
+
+\gsqsuppexample{02}{第九届决赛 第 6 题}{设$f(x,y)$在$D:x^2+y^2\leqslant a^2$上有一阶连续偏导数，在$\partial D$上有$f(x,y)=a^2$，且$\forall(x,y)\in D$，$\left(\dfrac{\partial f}{\partial x}\right)^2+\left(\dfrac{\partial f}{\partial y}\right)^2\leqslant a^2$\gsqstop{} 证明：$\displaystyle \left|\iint_Df(x,y)\mathrm{d}x\mathrm{d}y\right|\leqslant\dfrac43\pi a^4$\gsqstop{}}
+\gsqpara{构造待证结论左式的形式，并分部积分，于是}
+\gsqdisp{\begin{aligned}\iint_Df(x,y)\mathrm{d}x\mathrm{d}y&=\iint_Df(x,y)\frac{\partial x}{\partial x}\,\mathrm{d}x\mathrm{d}y=\oint_{\partial D}xf(x,y)\,\mathrm{d}y-\iint_Dx\frac{\partial f}{\partial x}\,\mathrm{d}x\mathrm{d}y\\&=a^2\oint_{\partial D}x\,\mathrm{d}y-\iint_Dx\frac{\partial f}{\partial x}\,\mathrm{d}x\mathrm{d}y\end{aligned}}
+\gsqdisp{\begin{aligned}\iint_Df(x,y)\mathrm{d}x\mathrm{d}y&=\iint_Df(x,y)\frac{\partial y}{\partial y}\,\mathrm{d}x\mathrm{d}y=-\oint_{\partial D}yf(x,y)\,\mathrm{d}x-\iint_Dy\frac{\partial f}{\partial y}\,\mathrm{d}x\mathrm{d}y\\&=-a^2\oint_{\partial D}y\,\mathrm{d}x-\iint_Dy\frac{\partial f}{\partial y}\,\mathrm{d}x\mathrm{d}y\end{aligned}}
+\gsqpara{两式相加，从而有}
+\gsqdisp{\iint_Df(x,y)\mathrm{d}x\mathrm{d}y=\frac{a^2}{2}\oint_{\partial D}-y\,\mathrm{d}x+x\,\mathrm{d}y-\frac12\iint_D\left(x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}\right)\mathrm{d}x\mathrm{d}y:=I_1+I_2}
+\gsqpara{由绝对值不等式，得到}
+\gsqdisp{\left|\iint_Df(x,y)\mathrm{d}x\mathrm{d}y\right|\leqslant|I_1|+|I_2|.}
+\gsqpara{对$I_1$使用 Green 公式，于是有$\displaystyle \left|I_1\right|=\left|\dfrac{a^2}{2}\iint_D2\,\mathrm{d}x\mathrm{d}y\right|=\pi a^4$\gsqstop{}}
+\gsqpara{对$I_2$的被积函数使用 Cauchy 不等式，于是有}
+\gsqdisp{\begin{aligned}|I_2|&=\frac12\left|\iint_D\left(x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}\right)\mathrm{d}x\mathrm{d}y\right|\leqslant\frac12\left|\iint_D\sqrt{x^2+y^2}\sqrt{\left(\frac{\partial f}{\partial x}\right)^2+\left(\frac{\partial f}{\partial y}\right)^2}\,\mathrm{d}x\mathrm{d}y\right|=\frac a2\left|\iint_D\sqrt{x^2+y^2}\,\mathrm{d}x\mathrm{d}y\right|\\&=\frac a2\left|\int_0^{2\pi}\mathrm{d}\theta\int_0^a\rho^2\,\mathrm{d}\rho\right|=\frac{\pi a^4}{3}\gsqstop{}\end{aligned}}
+\gsqpara{故}
+\gsqdisp{\left|\iint_Df(x,y)\mathrm{d}x\mathrm{d}y\right|\leqslant|I_1|+|I_2|=\pi a^4+\frac{\pi a^4}{3}=\frac43\pi a^4.}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[90]{等值线/等值面法计算重积分}
+\gsqpara{其实前面很多题目都铺垫了等值线法积分的思想，只不过没有明确点出，下面给出该方法的定理\gsqstop{}}
+\gsqpara{\gsqred{在二重积分中}：设函数$f(x,y)$的等值线是简单封闭曲线，$D(t_1,t_2)$是由曲线$f(x,y)=t_1$与$f(x,y)=t_2$所围成的区域，$f(x,y)$在$D(t_1,t_2)$上连续，$F(t)$为$D(t_1,t)$的面积，且$h(t)$，$F'(t)$在$[t_1,t_2]$中存在且可积，则}
+\gsqdisp{\iint_{D(t_1,t_2)}h\left(f(x,y)\right)\mathrm{d}x\mathrm{d}y=\int_{t_1}^{t_2}h(t)\,\mathrm{d}F(t)=\int_{t_1}^{t_2}h(t)F'(t)\,\mathrm{d}t.}
+\gsqpara{\gsqred{在三重积分中}：设函数$f(x,y,z)$的等值面是简单封闭曲面，$G(t_1,t_2)$是由曲面$f(x,y,z)=t_1$与$f(x,y,z)=t_2$所围成的区域，$f(x,y,z)$在$G(t_1,t_2)$上连续，$F(t)$为$G(t_1,t)$的体积，且$h(t)$，$F'(t)$在$[t_1,t_2]$中存在且可积，则}
+\gsqdisp{\iiint_{G(t_1,t_2)}h\left(f(x,y,z)\right)\mathrm{d}x\mathrm{d}y\mathrm{d}z=\int_{t_1}^{t_2}h(t)\,\mathrm{d}F(t)=\int_{t_1}^{t_2}h(t)F'(t)\,\mathrm{d}t.}
+\gsqpara{等值线法的思想和\gsqred{切片法}实际上十分相似，以二重积分的等值线法为例\gsqstop{} 二重积分的积分域可视为一条曲线逐渐向外拓展构成的，我们在各个状态上的曲线上进行积分就可以得到最终的二重积分结果\gsqstop{} 只不过切片法我们切的是平面，这里我们切曲线和曲面而已，那么相对地，先积分的部分就改为曲线积分和曲面积分\gsqstop{}}
+\gsqpara{现在，我们使用这个方法来解决一下上面分部积分的题目\gsqstop{}}
+\gsqsuppexample{01}{等值线法·另解}{已知$\dfrac{\partial^2f}{\partial x^2}+\dfrac{\partial^2f}{\partial y^2}={\mathrm{e}}^{-(x^2+y^2)}$，证明：$\displaystyle \iint_{x^2+y^2\leqslant1}\left(x\dfrac{\partial f}{\partial x}+y\dfrac{\partial f}{\partial y}\right)\mathrm{d}x\mathrm{d}y=\dfrac{\pi}{2{\mathrm{e}}}$}
+\gsqpara{对于$t\in(0,1]$，设$D_t\colon x^2+y^2\leqslant t^2$，其边界记为$\partial D_t$}
+\gsqpara{易知$\partial D_t$的单位外法向量为$\boldsymbol{n}=\dfrac1t\{x,y\}=\left\{\cos\left(\gsqangle{\boldsymbol{n},\mathbf{i}}\right),\cos\left(\gsqangle{\boldsymbol{n},\mathbf{j}}\right)\right\}$；}
+\gsqpara{进而$\partial D_t$的单位切向量为$\boldsymbol{\tau}=\left\{-\cos\left(\gsqangle{\boldsymbol{n},\mathbf{j}}\right),\cos\left(\gsqangle{\boldsymbol{n},\mathbf{i}}\right)\right\}=\dfrac1t\{-y,x\}=\{\cos\alpha,\cos\beta\}$\gsqstop{}}
+\gsqpara{由第一、二型曲线积分的关系可知，}
+\gsqdisp{\mathrm{d}\boldsymbol{s}=\{\mathrm{d}x,\mathrm{d}y\}=\boldsymbol{\tau}\,\mathrm{d}s=\{\cos\alpha,\cos\beta\}\,\mathrm{d}s.}
+\gsqpara{故}
+\gsqdisp{\begin{aligned}\mathrm{LHS}&=\int_0^1\mathrm{d}t\oint_{\partial D_t}\left(x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}\right)\mathrm{d}s=\int_0^1t\,\mathrm{d}t\oint_{\partial D_t}\left\{\frac xt,\frac yt\right\}\cdot\left\{\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\right\}\mathrm{d}s\\&=\int_0^1t\,\mathrm{d}t\oint_{\partial D_t}-\frac{\partial f}{\partial y}\,\mathrm{d}x+\frac{\partial f}{\partial x}\,\mathrm{d}y\xlongequal{\text{Green}}\int_0^1t\,\mathrm{d}t\iint_{D_t}\left(\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}\right)\mathrm{d}x\mathrm{d}y\\&=\int_0^1t\,\mathrm{d}t\iint {\mathrm{e}}^{-(x^2+y^2)}\,\mathrm{d}x\mathrm{d}y=\int_0^1t\,\mathrm{d}t\int_0^{2\pi}\mathrm{d}\theta\int_0^t{\mathrm{e}}^{-\rho^2}\rho\,\mathrm{d}\rho=\frac{\pi}{2{\mathrm{e}}}\gsqstop{}\end{aligned}}
+\end{gsqconclusion}

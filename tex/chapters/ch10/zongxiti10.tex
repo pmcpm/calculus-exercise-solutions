@@ -1,0 +1,209 @@
+% !TEX root = ../../preview/zongxiti10.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 总习题十 —— 参考 PDF p.495 中部–p.501（全书末）
+%% 总习题十 —— 教材 p.343–344（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{2}{十}{By.wjz}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{求下列方程的通解\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\frac{\mathrm{d}y}{\mathrm{d}x}=4\mathrm{e}^{-y}\sin x-1}$；}{2}{$\dm{(xy\mathrm{e}^{\frac{x}{y}}+y^{2})\mathrm{d}x-x^{2}\mathrm{e}^{\frac{x}{y}}\mathrm{d}y=0}$；}
+\gsqgridtwo{3}{$\dm{\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{y}{x}+\frac{y^{2}}{x^{2}}}$；}{4}{$\dm{yy''-y'^{2}-1=0}$；}
+\gsqgridtwo{5}{$\dm{y''+2y'+5y=\sin 2x}$；}{6}{$\dm{(y^{4}-3x^{2})\mathrm{d}y+xy\mathrm{d}x=0}$；}
+\gsqgridtwo{7}{$\dm{\left(2xy+x^{2}y+\frac{1}{3}y^{3}\right)\mathrm{d}x+(x^{2}+y^{2})\mathrm{d}y=0}$；}{8}{$\dm{x\frac{\mathrm{d}y}{\mathrm{d}x}-y=2x^{2}y(y^{2}-x^{2})}$；}
+\gsqgridtwo{9}{$\dm{\frac{\mathrm{d}y}{\mathrm{d}x}+\frac{1+xy^{3}}{1+x^{3}y}=0}$；}{10}{$\dm{y'''+y''-2y'=x(\mathrm{e}^{x}+4)}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{原方程化为${\mathrm{e}}^y\dfrac{\mathrm{d}y}{\mathrm{d}x}=4\sin x-{\mathrm{e}}^y\Rightarrow\dfrac{\mathrm{d}{\mathrm{e}}^y}{\mathrm{d}x}=4\sin x-{\mathrm{e}}^y$，从而令$u={\mathrm{e}}^y$，于是$\dfrac{\mathrm{d}u}{\mathrm{d}x}+u=4\sin x$，由公式可得，}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{u={\mathrm{e}}^{-{\displaystyle \int}\,\mathrm{d}x}\left(4\int\sin x{\mathrm{e}}^{{\displaystyle \int}\,\mathrm{d}x}\mathrm{d}x+C\right)=C{\mathrm{e}}^{-x}+2(\sin x-\cos x)\Rightarrow {\mathrm{e}}^y=C{\mathrm{e}}^{-x}+2(\sin x-\cos x)\gsqstop{}}
+\gsqnotice{\ 本题也可以使用积分因子法化为恰当方程求解，但显然不如上述方便\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{令$z=\dfrac{x}{y}$，则$\dfrac{\mathrm{d}z}{\mathrm{d}x}=\dfrac{1}{y}-\dfrac{x}{y^2}\dfrac{\mathrm{d}y}{\mathrm{d}x}$，从而原方程化为$(z{\mathrm{e}}^z+1)\mathrm{d}x+{\mathrm{e}}^z(x\,\mathrm{d}z-z\,\mathrm{d}x)=0$，分离变量得${\mathrm{e}}^z\mathrm{d}z=-\dfrac{\mathrm{d}x}{x}$，}
+\begin{gsqsubflow}
+\gsqpara*{两边积分得到${\mathrm{e}}^z+\ln|x|=C\Rightarrow {\mathrm{e}}^{\frac{x}{y}}+\ln|x|=C$，并且此方程另有解$x=0$，$y=0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{令$u=\dfrac{y}{x}$，则$\dfrac{\mathrm{d}y}{\mathrm{d}x}=x\dfrac{\mathrm{d}u}{\mathrm{d}x}+u$，从而原方程化为$\dfrac{1}{u^2}\dfrac{\mathrm{d}u}{\mathrm{d}x}=\dfrac{1}{x}\ (y\neq0)$，即$\dfrac{\mathrm{d}}{\mathrm{d}x}\left(-\dfrac{1}{u}\right)=\dfrac{1}{x}$，两边积分得到}
+\begin{gsqsubflow}
+\gsqpara*{$-\dfrac{1}{u}=\ln C|x|\Rightarrow y=-\dfrac{x}{\ln C|x|}$，并且方程另有解$y=0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{令$z=y'$，$y''=zz'$，从而原方程化为$yzz'-z^2-1=0\Rightarrow\dfrac{\mathrm{d}z^2}{\mathrm{d}y}-\dfrac{2}{y}\gsqblue{z^2}=\dfrac{2}{y}$，由公式可得此方程通解为}
+\begin{gsqsubflow}
+\gsqpara*{$\displaystyle z^2={\mathrm{e}}^{{\displaystyle \int}\,\frac{2}{y}\mathrm{d}y}\left(\int\dfrac{2}{y}{\mathrm{e}}^{-{\displaystyle \int}\,\frac{2}{y}\mathrm{d}y}\mathrm{d}y+C\right)=Cy^2-1\Rightarrow\dfrac{\mathrm{d}y}{\mathrm{d}x}=\pm\sqrt{Cy^2-1}$，分离变量得$\dfrac{\mathrm{d}y}{\sqrt{(C_1y)^2-1}}=\pm\mathrm{d}x$，}
+\gsqpara*{两边积分得到$\dfrac{1}{C_1}\ln\left[C_1y+\sqrt{(C_1y)^2-1}\right]=\pm x+C_2'\Rightarrow y=\dfrac{1}{C_1}\cosh(\pm C_1x+C_2')=\dfrac{1}{C_1}\cosh(C_1x+C_2)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{特征方程$r^2+2r+5=0\Rightarrow r_{1,2}=-1\pm2i$，齐次通解$\tilde y={\mathrm{e}}^{-x}(C_1\cos2x+C_2\sin2x)$\gsqstop{} 非齐次特解为}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}y^*&=\dfrac{1}{D^2+2D+5}(\sin2x)=\dfrac{1}{-2^2+2D+5}(\sin2x)=\dfrac{1}{2D+1}(\sin2x)=\dfrac{2D-1}{4D^2-1}(\sin2x)\\&=-\dfrac{2D-1}{4\times(-2^2)-1}(\sin2x)=-\dfrac{2D-1}{17}(\sin2x)=-\dfrac{1}{17}(4\cos2x-\sin2x)\gsqstop{}\end{aligned}}
+\gsqpara*{因此非齐次通解为$y=\tilde y+y^*={\mathrm{e}}^{-x}(C_1\cos2x+C_2\sin2x)-\dfrac{1}{17}(4\cos2x-\sin2x)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{$\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}=7x$，非恰当方程；注意到$\varphi(y)=-\dfrac{1}{P}\left(\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}\right)=-\dfrac{7x}{xy}=-\dfrac{7}{y}$，从而该方程有积分因子}
+\begin{gsqsubflow}
+\gsqpara*{$\mu={\mathrm{e}}^{{\displaystyle \int}\,\varphi(y)\mathrm{d}y}=\dfrac{1}{y^7}$，方程两边乘以积分因子，化为恰当方程$\left(\dfrac{1}{y^3}-\dfrac{3x^2}{y^7}\right)\mathrm{d}y+\dfrac{x}{y^6}\mathrm{d}x=0$，从而有}
+\gsqpara*{$\displaystyle u(x,y)=\int\dfrac{x}{y^6}\mathrm{d}x=\dfrac{x^2}{2y^6}+C(y)\Rightarrow\dfrac{\partial u}{\partial y}=-\dfrac{3x^2}{y^7}+C'(y)=\dfrac{1}{y^3}-\dfrac{3x^2}{y^7}$，即$\dfrac{y^7C'(y)-3x^2}{y^7}=\dfrac{y^4-3x^2}{y^7}$，}
+\gsqpara*{对比可得$C'(y)=\dfrac{1}{y^3}\Rightarrow C(y)=-\dfrac{1}{2y^2}+C_1$，所以$u(x,y)=\dfrac{x^2}{2y^6}-\dfrac{1}{2y^2}+C_1\Rightarrow x^2=Cy^6+y^4$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(7)}{$\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}=x^2+y^2\neq0$，非恰当方程；注意到$\psi(x)=\dfrac{1}{Q}\left(\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}\right)=\dfrac{x^2+y^2}{x^2+y^2}=1$，从而原方程有积分}
+\begin{gsqsubflow}
+\gsqpara*{因子$\mu={\mathrm{e}}^{{\displaystyle \int}\,\mathrm{d}x}={\mathrm{e}}^x$，方程两边乘以积分因子，得到${\mathrm{e}}^x\left(2xy+x^2y+\dfrac{y^3}{3}\right)\mathrm{d}x+{\mathrm{e}}^x(x^2+y^2)\mathrm{d}y=0$，所以}
+\gsqpara*{$\displaystyle u(x,y)-u(0,0)=\int_0^x{\mathrm{e}}^x\cdot0\,\mathrm{d}x+\int_0^y{\mathrm{e}}^x(x^2+y^2)\mathrm{d}y=x^2y{\mathrm{e}}^x+\dfrac{{\mathrm{e}}^x}{3}y^3\Rightarrow(3x^2y+y^3){\mathrm{e}}^x=C$\gsqstop{}}
+\gsqnotice{\ 化恰当方程后不难注意到$2xy{\mathrm{e}}^x\mathrm{d}x+x^2y{\mathrm{e}}^x\mathrm{d}x+x^2{\mathrm{e}}^x\mathrm{d}y+\dfrac{y^3}{3}{\mathrm{e}}^x\mathrm{d}x+y^2{\mathrm{e}}^x\mathrm{d}y=\mathrm{d}(yx^2{\mathrm{e}}^x)+\mathrm{d}\left(\dfrac{y^3}{3}{\mathrm{e}}^x\right)=0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(8)}{令$u=x^2y$，化为伯努利方程$\dfrac{\mathrm{d}u}{\mathrm{d}x}=\left(\dfrac{3}{x}-2x^3\right)u+\dfrac{2u^3}{x^3}$，再作代换$z=u^{-2}$，从而方程进一步化为线性方程}
+\begin{gsqsubflow}
+\gsqpara*{$\dfrac{\mathrm{d}z}{\mathrm{d}x}=\left(-\dfrac{6}{x}+4x^3\right)z-\dfrac{4}{x^3}\Rightarrow\dfrac{\mathrm{d}}{\mathrm{d}x}(zx^6{\mathrm{e}}^{-x^4})=-4x^3{\mathrm{e}}^{-x^4}$，两边积分后整理得到$z=\dfrac{{\mathrm{e}}^{x^4}}{x^6}(C+{\mathrm{e}}^{-x^4})$，回代整理}
+\gsqpara*{得到$x^2=y^2(C{\mathrm{e}}^{x^4}+1)$；此外方程还有解$y=0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(9)}{原方程化为$(1+xy^3)\mathrm{d}x+(1+x^3y)\mathrm{d}y=0$，并注意到}
+\begin{gsqsubflow}
+\gsqdisp{(\mathrm{d}x+\mathrm{d}y)+xy^2(y\,\mathrm{d}x+x\,\mathrm{d}y-x\,\mathrm{d}y)+xy^2(x\,\mathrm{d}y+y\,\mathrm{d}x-y\,\mathrm{d}x)=\mathrm{d}(x+y)+xy(x+y)\mathrm{d}(xy)-x^2y^2\mathrm{d}(x+y)}
+\gsqpara*{令$u=x+y$，$v=xy$，则上式化为$\mathrm{d}u+uv\,\mathrm{d}v-v^2\mathrm{d}u=0$，分离变量得$\dfrac{\mathrm{d}u}{u}=\dfrac{v}{v^2-1}\mathrm{d}v$，}
+\gsqpara*{两边积分得到$2\ln|u|=\ln C|v^2-1|\Rightarrow u^2=C(v^2-1)$，$C\neq0$；此外$C=0$经验证亦成立，回代得到原方程的}
+\gsqpara*{通解为$(x+y)^2=C(x^2y^2-1)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(10)}{特征方程$r^3+r^2-2r=0\Rightarrow r_1=1$，$r_2=-2$，$r_3=0$，从而齐次通解为$\tilde y=C_1{\mathrm{e}}^x+C_2{\mathrm{e}}^{-2x}+C_3$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{非齐次特解}
+\gsqdisp{\begin{aligned}y^*&=\dfrac{1}{D^3+D^2-2D}\left[x({\mathrm{e}}^x+4)\right]=\dfrac{1}{D^3+D^2-2D}(x{\mathrm{e}}^x)+4\dfrac{1}{D^3+D^2-2D}(x)\\&=\dfrac{{\mathrm{e}}^x}{3}\dfrac{1}{D}\cdot\dfrac{1}{1+\frac{1}{3}(D^2+4D)}(x)-\dfrac{2}{D}\cdot\dfrac{1}{1-\frac{1}{2}(D^2+D)}(x)\\&=\dfrac{{\mathrm{e}}^x}{3}\dfrac{1}{D}\left(1-\dfrac{4}{3}D\right)(x)-\dfrac{2}{D}\left(1+\dfrac{D}{2}\right)(x)=\dfrac{{\mathrm{e}}^x}{3}\dfrac{1}{D}\left(x-\dfrac{4}{3}\right)-\dfrac{2}{D}\left(x+\dfrac{1}{2}\right)\\&={\mathrm{e}}^x\left(\dfrac{x^2}{6}-\dfrac{4}{9}x\right)-x^2-x.\end{aligned}}
+\gsqpara*{故非齐次通解为$y=\tilde y+y^*=C_1{\mathrm{e}}^x+C_2{\mathrm{e}}^{-2x}+C_3+{\mathrm{e}}^x\left(\dfrac{x^2}{6}-\dfrac{4}{9}x\right)-x^2-x$\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{2}{求下列方程满足初值条件的特解\gsqstop{}}
+\gsqgridtwo{1}{$y''+2y'+y=\cos x$，$y|_{x=0}=0$，$y'|_{x=0}=\frac{3}{2}$；}{2}{$y''+y=x+3\sin 2x+2\cos x$，$y|_{x=0}=0$，$y'|_{x=0}=0$；}
+\gsqgridtwo{3}{$y'''+6y''+11y'+6y=1-\mathrm{e}^{-4x}$，$y|_{x=0}=5$，$y'|_{x=0}=y''|_{x=0}=0$；}{4}{$y''-\frac{y'}{x-1}=x(x-1)$，$y(2)=1$，$y'(2)=-1$；}
+\gsqgridone{5}{$(x-1)y'''-y''=0$，$y|_{x=2}=2$，$y'|_{x=2}=1$，$y''|_{x=2}=1$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{特征方程$r^2+2r+1=0\Rightarrow r_{1,2}=-1$，从而齐次通解为$\tilde y=(C_1+xC_2){\mathrm{e}}^{-x}$\gsqstop{} 非齐次特解为}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{y^*=\dfrac{1}{D^2+2D+1}(\cos x)=\dfrac{1}{2D}(\cos x)=\dfrac{\sin x}{2},} 从而原方程通解为$y=\tilde y+y^*=(C_1+xC_2){\mathrm{e}}^{-x}+\dfrac{\sin x}{2}$\gsqstop{}
+\gsqpara*{代入初值可得$C_1=0$，$C_2=1$，故原方程的特解为$y=x{\mathrm{e}}^{-x}+\dfrac{\sin x}{2}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{特征方程$r^2+1=0\Rightarrow r_{1,2}=\pm i$，从而齐次通解为$\tilde y=C_1\cos x+C_2\sin x$\gsqstop{} 非齐次特解为}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}y^*&=\dfrac{1}{D^2+1}(x+3\sin2x+2\cos x)=\dfrac{1}{D^2+1}(x)+\dfrac{1}{D^2+1}(3\sin2x)+\dfrac{1}{D^2+1}(2\cos x),\\&=(1-D^2)(x)-\sin2x+x\dfrac{1}{2D}(2\cos x)=x-\sin2x+x\sin x.\end{aligned}}
+\gsqpara*{从而原方程通解为$y=\tilde y+y^*=C_1\cos x+C_2\sin x+x-\sin2x+x\sin x$\gsqstop{}}
+\gsqpara*{代入初值可得$C_1=0$，$C_2=1$，故原方程的特解为$y=\sin x+x-\sin2x+x\sin x$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{特征方程$r^3+6r^2+11r+6=0\Rightarrow r_1=-1$，$r_2=-2$，$r_3=-3$，从而齐次通解为$C_1{\mathrm{e}}^{-x}+C_2{\mathrm{e}}^{-2x}+C_3{\mathrm{e}}^{-3x}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{非齐次特解为}
+\gsqdisp{\begin{aligned}y^*&=\dfrac{1}{D^3+6D^2+11D+6}(1-{\mathrm{e}}^{-4x})=\dfrac{1}{D^3+6D^2+11D+6}(1)+\dfrac{1}{D^3+6D^2+11D+6}(-{\mathrm{e}}^{-4x})\\&=\dfrac{1}{6}\dfrac{1}{1+\frac{1}{6}(D^3+6D^2+11D)}(1)+\dfrac{1}{(-4)^3+6\times(-4)^2+11\times(-4)+6}(-{\mathrm{e}}^{-4x})\\&=\dfrac{1}{6}\left[1-\dfrac{1}{6}(D^3+6D^2+11D)\right](1)+\dfrac{{\mathrm{e}}^{-4x}}{6}=\dfrac{1+{\mathrm{e}}^{-4x}}{6}\gsqstop{}\end{aligned}}
+\gsqpara*{从而原方程通解为$y=\tilde y+y^*=C_1{\mathrm{e}}^{-x}+C_2{\mathrm{e}}^{-2x}+C_3{\mathrm{e}}^{-3x}+\dfrac{1+{\mathrm{e}}^{-4x}}{6}$}
+\gsqpara*{代入初值可得$C_1=\dfrac{43}{3}$，$C_2=-14$，$C_3=\dfrac{13}{3}$，故原方程的特解为$y=\dfrac{43}{3}{\mathrm{e}}^{-x}-14{\mathrm{e}}^{-2x}+\dfrac{13}{3}{\mathrm{e}}^{-3x}+\dfrac{1+{\mathrm{e}}^{-4x}}{6}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{令$u=y'$，$y''=u'$，则$\displaystyle u'-\dfrac{u}{x-1}=x(x-1)\Rightarrow u={\mathrm{e}}^{{\displaystyle \int}\,\frac{\mathrm{d}x}{x-1}}\left(\int x(x-1){\mathrm{e}}^{-{\displaystyle \int}\,\frac{\mathrm{d}x}{x-1}}\mathrm{d}x+C_1\right)=(x-1)\left(\dfrac{x^2}{2}+C_1\right)$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{进而$\displaystyle y'=(x-1)\left(\dfrac{x^2}{2}+C_1\right)\Rightarrow y=\int(x-1)\left(\dfrac{x^2}{2}+C_1\right)\mathrm{d}x=\dfrac{x^4}{8}-\dfrac{x^3}{6}+\dfrac{C_1}{2}x^2-C_1x+C_2$\gsqstop{}}
+\gsqpara*{代入初值解得$C_1=-3$，$C_2=\dfrac{1}{3}$，故特解为$y=\dfrac{1}{24}(3x^4-4x^3-36x^2+72x+8)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{令$u=y''$，$y'''=u'$，从而$(x-1)u'-u=0\Rightarrow u'-\dfrac{u}{x-1}=0\Rightarrow u=C_1{\mathrm{e}}^{{\displaystyle \int}\,\frac{\mathrm{d}x}{x-1}}=C_1(x-1)$，进而}
+\begin{gsqsubflow}
+\gsqpara*{$\displaystyle y''=C_1(x-1)\Rightarrow y'=\int C_1(x-1)\mathrm{d}x=\dfrac{C_1}{2}x^2-C_1x+C_2$；同理可得$y=\dfrac{C_1}{6}x^3-\dfrac{C_1}{2}x^2+C_2x+C_3$\gsqstop{}}
+\gsqpara*{由初值可解得$C_1=1$，$C_2=1$，$C_3=\dfrac{2}{3}$，故特解为$y=\dfrac{1}{6}(x^3-3x^2+6x+4)$\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$3}{设 $\varphi(x)$ 为方程 $y''+k^{2}y=f(x)$ 的解，其中 $k$ 为常数，函数 $f(x)$ 在 $0\le x<+\infty$ 连续，证明}
+\gsqsub{(1)}{当 $k\ne 0$ 时，能够选取常数 $C_{1},C_{2}$，使得
+\gsqdisp{\varphi(x)=C_{1}\cos kx+\frac{C_{2}}{k}\sin kx+\frac{1}{k}\int_{0}^{x}\sin k(x-s)\cdot f(s)\mathrm{d}s,\qquad 0\le x<+\infty\mbox{；}}}
+\gsqsub{(2)}{当 $k=0$ 时，方程的通解可以表示为
+\gsqdisp{y=C_{1}+C_{2}x+\int_{0}^{x}(x-s)f(s)\mathrm{d}s\quad(0\le x<+\infty)\mbox{，}}
+其中 $C_{1},C_{2}$ 为任意常数\gsqstop{}}
+\gsqeditornote{抽象函数的 CLDE 并不适合用算子法，还是从更本质上的常数变易法考察较为合适\gsqstop{}}
+\gsqsolutionmarknote{方程为二阶常系数线性微分方程\gsqstop{} 特征方程$r^2+k^2=0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(1)}{当$k\neq0$时，有特征根$r_{1,2}=\pm ki$，利用常数变易法，此时齐次通解为$y_p(x)=C_1(x)\cos kx+C_2(x)\sin kx$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{则该通解满足方程组}
+\gsqdisp{\begin{cases}C_1'(x)\cos kx+C_2'(x)\sin kx=0\\-kC_1'(x)\sin kx+kC_2'(x)\cos kx=f(x)\end{cases}}
+\gsqpara*{解得}
+\gsqdisp{C_1'(x)=-\dfrac{1}{k}f(x)\sin kx,\ C_2'(x)=\dfrac{1}{k}f(x)\cos kx.}
+\gsqpara*{分别积分，得到}
+\gsqdisp{C_1(x)=-\dfrac{1}{k}\int_0^xf(s)\sin ks\,\mathrm{d}s,\ C_2(x)=\dfrac{1}{k}\int_0^xf(s)\cos ks\,\mathrm{d}s.}
+\gsqpara*{上式代入非齐次方程，并进行和差化积，从而得到}
+\gsqdisp{\varphi(x)=C_1\cos kx+\dfrac{C_2}{k}\sin kx+\dfrac{1}{k}\int_0^xf(s)\sin k(x-s)\mathrm{d}s.}
+\end{gsqsubflow}
+\gsqsub{(2)}{当$k=0$时，同理由常数变易法易知，齐次通解为$y_h(x)=C_1(x)+xC_2(x)$，并满足方程组}
+\begin{gsqsubflow}
+\gsqdisp{\begin{cases}C_1'(x)+xC_2'(x)=0\\C_2'(x)=f(x)\end{cases}}
+\gsqpara*{积分之，得到}
+\gsqdisp{C_1(x)=-\int_0^xsf(s)\mathrm{d}s,\ C_2(x)=\int_0^xf(s)\mathrm{d}s.}
+\gsqpara*{上式代入非齐次方程，容易得到特解}
+\gsqdisp{y_p(x)=\int_0^x(x-s)f(s)\mathrm{d}s.}
+\gsqpara*{选取常数$C_1$，$C_2$，那么非齐次方程的通解为}
+\gsqdisp{y=C_1+C_2x+\int_0^x(x-s)f(s)\mathrm{d}s.}
+\par\gsqclearwrap
+\end{gsqsubflow}
+\begin{gsqconclusion}[93]{矩阵与行列式的求导法则}
+\gsqeditornote{说实话，这个补充结论在高数课程、甚至是线性代数课程都不会涉及到，然而这个部分的内容在后续的运筹学和机器学习课程中常会见到，但是鲜有授课教师说明矩阵的求导法则，都默认大家会了，因此这里作一个补充\gsqstop{}}
+\gsqpara*{\gsqbblue{1. 对于向量变元的实值标量函数}}
+\gsqdisp{f(\boldsymbol{x}),\ \boldsymbol{x}=[x_1,x_2,\cdots,x_n]^T}
+\gsqpara{我们规定梯度向量为}
+\gsqdisp{\nabla_xf(\boldsymbol{x})=\dfrac{\partial f(\boldsymbol{x})}{\partial\boldsymbol{x}}=\left[\dfrac{\partial f}{\partial x_1},\dfrac{\partial f}{\partial x_2},\cdots,\dfrac{\partial f}{\partial x_n}\right]^T.}
+\gsqpara{我们不加证明地给出下面的法则，实际上与多元函数的求导法则是完全类似的\gsqstop{}}
+\begin{gsqbox}
+\gsqpara*{1.1. 常数求导：$\dfrac{\partial c}{\partial x}=\boldsymbol{0}_{n\times1}$\gsqstop{} 这里$c$为常数\gsqstop{}}
+\gsqpara*{1.2. 线性法则：$\dfrac{\partial[c_1f(\boldsymbol{x})+c_2f(\boldsymbol{x})]}{\partial\boldsymbol{x}}=c_1\dfrac{\partial f(\boldsymbol{x})}{\partial\boldsymbol{x}}+c_2\dfrac{\partial f(\boldsymbol{x})}{\partial\boldsymbol{x}}$\gsqstop{} 这里$c_1,c_2$为常数\gsqstop{}}
+\gsqpara*{1.3. 乘法法则：$\dfrac{\partial[f(\boldsymbol{x})g(\boldsymbol{x})]}{\partial\boldsymbol{x}}=\dfrac{\partial[f(\boldsymbol{x})]}{\partial\boldsymbol{x}}g(\boldsymbol{x})+\dfrac{\partial[g(\boldsymbol{x})]}{\partial\boldsymbol{x}}f(\boldsymbol{x})\gsqstop{} $}
+\gsqpara*{1.4. 除法法则：$\dfrac{\partial}{\partial x}\left[\dfrac{f(x)}{g(x)}\right]=\dfrac{\frac{\partial f(x)}{\partial x}g(x)-\frac{\partial g(x)}{\partial x}f(x)}{g^2(x)}$\gsqstop{} 这里$g(x)\neq0$\gsqstop{}}
+\gsqpara*{1.5. $\dfrac{\partial(\boldsymbol{x}^T\boldsymbol{a})}{\partial\boldsymbol{x}}=\dfrac{\partial(\boldsymbol{a}^T\boldsymbol{x})}{\partial\boldsymbol{x}}=\boldsymbol{a}\gsqstop{} $}
+\gsqpara*{1.6. $\dfrac{\partial(\boldsymbol{x}^T\boldsymbol{x})}{\partial\boldsymbol{x}}=2\boldsymbol{x}\gsqstop{} $}
+\gsqpara*{1.7. $\dfrac{\partial(\boldsymbol{x}^T\boldsymbol{A}\boldsymbol{x})}{\partial\boldsymbol{x}}=\boldsymbol{A}\boldsymbol{x}+\boldsymbol{A}^T\boldsymbol{x}\gsqstop{} $ 其中，$\boldsymbol{A}_{n\times n}$是常数矩阵\gsqstop{}}
+\gsqpara*{1.8. $\dfrac{\partial(\boldsymbol{a}^T\boldsymbol{x}\boldsymbol{x}^T\boldsymbol{b})}{\partial\boldsymbol{x}}=\boldsymbol{a}\boldsymbol{b}^T\boldsymbol{x}+\boldsymbol{b}\boldsymbol{a}^T\boldsymbol{x}$\gsqstop{} 其中，$\boldsymbol{a},\boldsymbol{b}$为常数向量，即$\boldsymbol{a}=(a_1,\cdots,a_n)^T$，$\boldsymbol{b}=(b_1,\cdots,b_n)^T$\gsqstop{}}
+\end{gsqbox}
+\gsqpara*{\gsqbblue{2. 对于矩阵变元的实值标量函数}}
+\gsqdisp{f(\boldsymbol{X}),\ \boldsymbol{X}_{m\times n}=(x_{ij})_{i=1,j=1}^{m,n}\gsqstop{}}
+\gsqdisp{\nabla_xf(\boldsymbol{X})=\dfrac{\partial f(\boldsymbol{X})}{\partial\boldsymbol{X}_{m\times n}}=\begin{bmatrix}\dfrac{\partial f}{\partial x_{11}}&\dfrac{\partial f}{\partial x_{12}}&\cdots&\dfrac{\partial f}{\partial x_{1n}}\\\dfrac{\partial f}{\partial x_{21}}&\dfrac{\partial f}{\partial x_{22}}&\cdots&\dfrac{\partial f}{\partial x_{2n}}\\\vdots&\vdots&\ddots&\vdots\\\dfrac{\partial f}{\partial x_{m1}}&\dfrac{\partial f}{\partial x_{m2}}&\cdots&\dfrac{\partial f}{\partial x_{mn}}\end{bmatrix}_{m\times n}}
+\gsqpara{我们有如下的运算法则，证明从略\gsqstop{}}
+\begin{gsqbox}
+\gsqpara*{2.1. 常数求导：$\dfrac{\partial c}{\partial\boldsymbol{X}}=\boldsymbol{0}_{m\times n}$\gsqstop{} 这里$c$为常数\gsqstop{}}
+\gsqpara*{2.2. 线性法则：$\dfrac{\partial[c_1f(\boldsymbol{X})+c_2f(\boldsymbol{X})]}{\partial\boldsymbol{X}}=c_1\dfrac{\partial f(\boldsymbol{X})}{\partial\boldsymbol{X}}+c_2\dfrac{\partial f(\boldsymbol{X})}{\partial\boldsymbol{X}}$\gsqstop{} 这里$c_1,c_2$为常数\gsqstop{}}
+\gsqpara*{2.3. 乘法法则：$\dfrac{\partial[f(\boldsymbol{X})g(\boldsymbol{X})]}{\partial\boldsymbol{X}}=\dfrac{\partial[f(\boldsymbol{X})]}{\partial\boldsymbol{X}}g(\boldsymbol{X})+\dfrac{\partial[g(\boldsymbol{X})]}{\partial\boldsymbol{X}}f(\boldsymbol{X})\gsqstop{} $}
+\gsqpara*{2.4. 除法法则：$\dfrac{\partial}{\partial\boldsymbol{X}}\left[\dfrac{f(\boldsymbol{X})}{g(\boldsymbol{X})}\right]=\dfrac{\frac{\partial f(\boldsymbol{X})}{\partial\boldsymbol{X}}g(\boldsymbol{X})-\frac{\partial g(\boldsymbol{X})}{\partial\boldsymbol{X}}f(\boldsymbol{X})}{g^2(\boldsymbol{X})}$\gsqstop{} 这里$g(x)\neq0$\gsqstop{}}
+\gsqpara*{2.5. $\dfrac{\partial(\boldsymbol{a}^T\boldsymbol{X}\boldsymbol{b})}{\partial\boldsymbol{X}}=\boldsymbol{a}\boldsymbol{b}^T$\gsqstop{} 其中，$\boldsymbol{a}_{m\times1},\boldsymbol{b}_{n\times1}$为常数向量\gsqstop{}}
+\gsqpara*{2.6. $\dfrac{\partial(\boldsymbol{a}^T\boldsymbol{X}^T\boldsymbol{b})}{\partial\boldsymbol{X}}=\boldsymbol{b}\boldsymbol{a}^T$\gsqstop{} 其中，$\boldsymbol{a}_{m\times1},\boldsymbol{b}_{n\times1}$为常数向量\gsqstop{}}
+\gsqpara*{2.7. $\dfrac{\partial(\boldsymbol{a}^T\boldsymbol{X}\boldsymbol{X}^T\boldsymbol{b})}{\partial\boldsymbol{X}}=\boldsymbol{a}\boldsymbol{b}^T\boldsymbol{X}+\boldsymbol{b}\boldsymbol{a}^T\boldsymbol{X}$\gsqstop{} 其中，$\boldsymbol{a}_{m\times1},\boldsymbol{b}_{m\times1}$为常数向量\gsqstop{}}
+\gsqpara*{2.8. $\dfrac{\partial(\boldsymbol{a}^T\boldsymbol{X}^T\boldsymbol{X}\boldsymbol{b})}{\partial\boldsymbol{X}}=\boldsymbol{X}\boldsymbol{b}\boldsymbol{a}^T+\boldsymbol{X}\boldsymbol{a}\boldsymbol{b}^T$\gsqstop{} 其中，$\boldsymbol{a}_{n\times1}$，$\boldsymbol{b}_{n\times1}$为常数向量\gsqstop{}}
+\end{gsqbox}
+\gsqpara{实际上，上述求导法则记忆起来是比较容易的，在多元函数的基础上，注意矩阵与向量乘法的维度问题和乘法的顺序即可，而对于向量和矩阵的微分法则，这里注意顺序和维度，仿照上述法则书写即可，不再赘述\gsqstop{}}
+\gsqpara{此外，对于$\boldsymbol{X}$的逆矩阵，我们有}
+\gsqdisp{\dfrac{\mathrm{d}\boldsymbol{X}^{-1}}{\mathrm{d}x}=-\boldsymbol{X}^{-1}\dfrac{\mathrm{d}\boldsymbol{X}}{\mathrm{d}x}\boldsymbol{X}^{-1}\gsqstop{}}
+\gsqpara*{\gsqbblue{3. 行列式的求导法则}}
+\gsqpara{设$\boldsymbol{A}=[a(t)]_{i=1,j=1}^{n,n}$，则}
+\gsqdisp{\dfrac{\mathrm{d}}{\mathrm{d}t}(\det\boldsymbol{A})=\sum_{k=1}^n\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\\vdots&\vdots&\ddots&\vdots\\\dfrac{\mathrm{d}a_{k1}}{\mathrm{d}t}&\dfrac{\mathrm{d}a_{k2}}{\mathrm{d}t}&\cdots&\dfrac{\mathrm{d}a_{kn}}{\mathrm{d}t}\\\vdots&\vdots&\ddots&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}=\det\boldsymbol{A}\operatorname{tr}\left(\boldsymbol{A}^{-1}\dfrac{\mathrm{d}\boldsymbol{A}}{\mathrm{d}t}\right)\gsqstop{}}
+\gsqpara{这个性质在接下来的一题中会用到\gsqstop{} 简单来说就是，求导时遍历行列式的每一行，每次只求导该行，再相加\gsqstop{}}
+\end{gsqconclusion}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$4}{设 $y_{i}(x)(i=1,2,\cdots,n)$ 是齐次线性方程
+\gsqdisp{\frac{\mathrm{d}^{n}y}{\mathrm{d}x^{n}}+a_{1}(x)\frac{\mathrm{d}^{n-1}y}{\mathrm{d}x^{n-1}}+\cdots+a_{n-1}(x)\frac{\mathrm{d}y}{\mathrm{d}x}+a_{n}(x)y=0}的任意 $n$ 个解，它们构成的朗斯基行列式为 $W(x)$，试证明 $W(x)$ 满足一阶线性方程 $\dm{W'(x)+a_{1}(x)W=0}$，因而有 $W(x)=W(x_{0})\mathrm{e}^{-{\displaystyle \int_{x_{0}}^{x}}\,a_{1}(s)\mathrm{d}s}$ $x_{0},x\in(a,b)$\gsqstop{}}
+\gsqsolutionmarknote{这实际上是刘维尔公式\gsqstop{} 由于$y_i(x)$是齐次线性微分方程的任意$n$个解，所以满足方程组}
+\end{gsqpairstart}
+\gsqdisp{\begin{cases}y_1^{(n)}+a_1(x)y_1^{(n-1)}+\cdots+a_n(x)y_1=0\\\cdots\\y_n^{(n)}+a_1(x)y_n^{(n-1)}+\cdots+a_n(x)y_n=0\end{cases}\gsqstop{}}
+\gsqpara*{由行列式求导法则可知，}
+\gsqdisp{W'(x)=\sum_{k=1}^n\begin{vmatrix}y_1&y_2&\cdots&y_n\\\vdots&\vdots&\ddots&\vdots\\\dfrac{\mathrm{d}y_1^{(k)}}{\mathrm{d}x}&\dfrac{\mathrm{d}y_2^{(k)}}{\mathrm{d}x}&\cdots&\dfrac{\mathrm{d}y_n^{(k)}}{\mathrm{d}x}\\\vdots&\vdots&\ddots&\vdots\\y_1^{(n)}&y_2^{(n)}&\cdots&y_n^{(n)}\end{vmatrix}=\begin{vmatrix}y_1&y_2&\cdots&y_n\\y_1'&y_2'&\cdots&y_n'\\\vdots&\vdots&\ddots&\vdots\\y_1^{(n-2)}&y_2^{(n-2)}&\cdots&y_n^{(n-2)}\\y_1^{(n)}&y_2^{(n)}&\cdots&y_n^{(n)}\end{vmatrix}\gsqstop{}}
+\gsqpara*{将$W'(x)$中的第$k$行都乘以$a_{n-k+1}(x)$加到最后一行，则}
+\gsqdisp{W'(x)=\begin{vmatrix}y_1&y_2&\cdots&y_n\\y_1'&y_2'&\cdots&y_n'\\\vdots&\vdots&\ddots&\vdots\\y_1^{(n-2)}&y_2^{(n-2)}&\cdots&y_n^{(n-2)}\\y_1^{(n-1)}&y_2^{(n-1)}&\cdots&y_n^{(n-1)}\end{vmatrix}[-a_1(x)]=-a_1(x)W(x)\gsqstop{}}
+\gsqpara*{即$W'(x)+a_1(x)W(x)=0$，则有$\dfrac{\mathrm{d}W(x)}{W(x)}=-a_1(x)\mathrm{d}x$，积分得}
+\gsqdisp{\ln|W(x)|-\ln|W(x_0)|=-\int_{x_0}^xa_1(s)\mathrm{d}s\Rightarrow W(x)=W(x_0)\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\},\ x\in(a,b)\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$5}{设 $y_{1}(x)\ne 0$ 是二阶齐次线性方程 $y''(x)+a_{1}(x)y'(x)+a_{2}(x)y=0$ 的解，$a_{1}(x),a_{2}(x)$ 在区间 $[a,b]$ 连续，试证}
+\gsqgridone{1}{$y_{2}(x)$ 为方程解的充分必要条件是 $\dm{W'[y_{1},y_{2}]+a_{1}W[y_{1},y_{2}]=0}$；}
+\gsqsub{(2)}{方程的通解可以表示为
+\gsqdisp{y=y_{1}\left[C_{1}\int\frac{1}{y_{1}^{2}}\exp\left(-\int_{x_{0}}^{x}a_{1}(s)\mathrm{d}s\right)\mathrm{d}x+C_{2}\right]\mbox{，}}
+其中 $C_{1},C_{2}$ 为任意常数，$x_{0},x\in[a,b]$\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\begin{aligned}[t]&W'[y_1,y_2]+a_1W[y_1,y_2]=0\\&\Leftrightarrow y_1y_2''-y_1''y_2+a_1y_1y_2'-a_1y_1'y_2=0\\&\Leftrightarrow y_1y_2''-y_1''y_2+a_1y_1y_2'-a_1y_1'y_2+a_2y_1y_2-a_2y_1y_2=0\\&\Leftrightarrow y_1(y_2''+a_1y_2'+a_2y_2)=0\\&\Leftrightarrow y_2''+a_1y_2'+a_2y_2=0\ (y_1\neq0)\gsqstop{}\end{aligned}}
+\end{gsqpairstart}
+\gsqsub{(2)}{由本节$T_4$的刘维尔公式可得，}
+\begin{gsqsubflow}
+\gsqdisp{\begin{vmatrix}y_1&y_2\\y_1'&y_2'\end{vmatrix}=W(x_0)\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}\Rightarrow y_1y_2'-y_1'y_2=W(x_0)\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}\gsqstop{}}
+\gsqpara*{上式两边乘以$\dfrac{1}{y_1^2}$，得到$\displaystyle \dfrac{\mathrm{d}}{\mathrm{d}x}\left(\dfrac{y_2}{y_1}\right)=\dfrac{W(x_0)}{y_1^2}\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}$，于是}
+\gsqdisp{\dfrac{y_2}{y_1}=C_1\int\dfrac{1}{y_1^2}\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}\mathrm{d}x+C_2\Rightarrow y_2=\left[C_1\int\dfrac{1}{y_1^2}\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}\mathrm{d}x+C_2\right]y_1.}
+\gsqpara*{取$C_1=1$，$C_2=0$，得到$\displaystyle y_2=y_1\int\dfrac{1}{y_1^2}\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}\mathrm{d}x$\gsqstop{}}
+\gsqpara*{此时$\displaystyle W(x)=\begin{vmatrix}y_1&y_2\\y_1'&y_2'\end{vmatrix}=\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}\neq0$，因此方程的通解为}
+\gsqdisp{y=y_1\left[C_1\int\dfrac{1}{y_1^2}\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}\mathrm{d}x+C_2\right]\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}

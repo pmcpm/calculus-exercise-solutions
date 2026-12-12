@@ -1,0 +1,274 @@
+% !TEX root = ../../preview/xiti4-8.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 4-8 —— 教材 p.307–308（物理页 321–322）
+%% 习题 4-8 —— 参考 PDF p189 下半–p197 上半
+\gsqsection{1}{4-8}{By.wjz}
+\gsqeditor{本节介绍反常积分\gsqstop{} 反常积分也叫广义积分，分为无穷限的反常积分和瑕积分，有的广义积分也有可能是两者皆有\gsqstop{} 对于\gsqred{学习微积分的同学}来说，只需要掌握辨析\gsqred{什么样的积分是无穷限的反常积分或瑕积分、以及计算简单的反常积分}就可以了，把它当成定积分和极限算就可以(极限存在就是收敛，不存在就发散)；对于\gsqred{学习工科数学分析或者想竞赛和考研的同学}，还需要\gsqred{掌握反常积分的审敛法}(这个和我们第五章要学的级数审敛法有诸多相似之处)；学有余力的同学可以了解一下 Gamma 函数(快班也会讲，但似乎考试考察得并不多)\gsqstop{}}
+\gsqnotice{只有\gsqred{广义积分收敛才能用偶倍奇零}\gsqstop{}}
+\par\gsqclearwrap
+\begin{gsqconclusion}[44]{反常积分的审敛法技巧}
+\gsqpara{反常积分的审敛法教材上给了很多定理，但想必大家都记不住，那姑且就写一个省流版\gsqstop{}}
+\gsqpara{要判断一个反常积分是否收敛，首先需要看看它是什么类型的反常积分，是瑕积分，还是无穷限的反常积分，如果都有，那就先拆积分区间，化为以上两种反常积分，然后分别判断是否收敛\gsqstop{}}
+\gsqpara{无论是级数的审敛还是反常积分的审敛，用的最多的就是比较审敛法\gsqstop{} 因此，大家需要\gsqred{记住两个参照物积分的敛散性：}}
+\gsqdisp{p\text{ 积分：}\int_a^{+\infty}\frac{\mathrm{d}x}{x^p}\begin{dcases}\text{收敛},&p>1\\ \text{发散},&0<p\leqslant1\end{dcases},\ a>0;}
+\gsqdisp{q\text{ 积分：}\int_a^b\frac{\mathrm{d}x}{(x-a)^q}\begin{dcases}\text{收敛},&0<q<1\\ \text{发散},&q\geqslant1\end{dcases}\gsqstop{}}
+\gsqpara{以上两个参照积分的敛散性证明相信课上老师已经讲过了\gsqstop{}}
+\gsqpara{下面再介绍两个常用的参照物积分：}
+\begin{gsqbox}
+\gsqdisp{\text{无穷限 }p,q\text{ 积分：}\int_a^{+\infty}\frac{\mathrm{d}x}{x^p\ln^qx}\begin{dcases}p>1,&\text{收敛}\\ p=1,q>1,&\text{收敛}\ (a>1,\ p,q>0)\\ \text{else},&\text{发散}\end{dcases}}
+\gsqdisp{p,q\text{ 瑕积分：}\int_0^a\frac{\mathrm{d}x}{x^p\ln^qx}\begin{dcases}p<1,&\text{收敛}\\ p=1,q>1,&\text{收敛}\ (a<1,\ p,q>0)\\ \text{else},&\text{发散}\end{dcases}}
+\end{gsqbox}
+\gsqpara{这个积分的敛散性部分证明在 5(16) 题\gsqstop{}}
+\gsqpara{下面我们要进行一般积分的审敛，最后都会\gsqred{通过找等价无穷小、放缩等方式化归成与上述两个积分进行比较审敛}\gsqstop{}}
+\gsqnotice{下面的方法仅针对于被积函数 $f(x)>0$ 的情形，如果是负的可以提负号出来\gsqstop{}}
+\gsqpara{对于无穷限的反常积分：}
+\gsqpara{想要判断 $\displaystyle \int_a^{\infty}f(x)\mathrm{d}x$ 的敛散性，只需要找 $x\to+\infty$ 时被积函数 $f(x)$ 的等价无穷小(或同阶无穷小) $\dfrac{1}{x^p}$，而 $\displaystyle \int_a^{+\infty}f(x)\mathrm{d}x$ 与 $\displaystyle \int_a^{+\infty}\dfrac{\mathrm{d}x}{x^p}$ 敛散性相同，根据上述的参照积分的敛散性即可判断出原积分的敛散性\gsqstop{}}
+\gsqpara{对于瑕积分：}
+\gsqpara{想要判断 $\displaystyle \int_a^bf(x)\mathrm{d}x$ 的敛散性，只需要找趋于瑕点时被积函数 $f(x)$ 的等价无穷大(或同阶无穷大)，换言之就是找 $\dfrac{1}{f(x)}$ 的等价(或同阶)无穷小 $(x-a)^q$，而 $\displaystyle \int_a^bf(x)\mathrm{d}x$ 与 $\displaystyle \int_a^b\dfrac{\mathrm{d}x}{(x-a)^q}$ 敛散性相同，根据上述的参照积分的敛散性即可判断出原积分的敛散性\gsqstop{}}
+\gsqpara{\gsqred{如果等价无穷小不好找，则考虑进行放缩，使用比较审敛法}；如果\gsqred{找不到等价无穷小，则考虑回归教材的 Cauchy 判别法进行审敛}\gsqstop{} (主要针对的是 $\lambda=0$ 的情形)}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{判定下列各反常积分的收敛性，若收敛，则计算其反常积分的值\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\int_{1}^{+\infty}\frac{1}{x^{5}}\,\mathrm{d}x}$；}{2}{$\dm{\int_{1}^{+\infty}\frac{1}{\sqrt[3]{x}}\,\mathrm{d}x}$；}
+\gsqgridtwo{3}{$\dm{\int_{0}^{+\infty}\mathrm{e}^{-ax}\,\mathrm{d}x}$ $(a>0)$；}{4}{$\dm{\int_{0}^{+\infty}\mathrm{e}^{-\sqrt{x}}\,\mathrm{d}x}$；}
+\gsqgridtwo{5}{$\dm{\int_{0}^{+\infty}\frac{\arctan x}{(1+x^{2})^{\frac{3}{2}}}\,\mathrm{d}x}$；}{6}{$\dm{\int_{0}^{+\infty}\mathrm{e}^{-pt}\sin\omega t\,\mathrm{d}t}$ $(p>0,\ \omega>0)$；}
+\gsqgridtwo{7}{$\dm{\int_{-\infty}^{+\infty}\frac{1}{x^{2}+2x+2}\,\mathrm{d}x}$；}{8}{$\dm{\int_{0}^{1}\frac{x}{\sqrt{1-x^{2}}}\,\mathrm{d}x}$；}
+\gsqgridtwo{9}{$\dm{\int_{0}^{2}\frac{1}{x^{2}-4x+3}\,\mathrm{d}x}$；}{10}{$\dm{\int_{1}^{2}\frac{1}{x\sqrt{x^{2}-1}}\,\mathrm{d}x}$；}
+\gsqgridtwo{11}{$\dm{\int_{1}^{2}\frac{x}{\sqrt{x-1}}\,\mathrm{d}x}$；}{12}{$\dm{\int_{1}^{+\infty}\frac{1}{x\sqrt{x^{4}-1}}\,\mathrm{d}x}$；}
+\gsqgridtwo{13}{$\dm{\int_{-\frac{\pi}{4}}^{+\infty}\frac{1}{x^{2}}\sin\frac{1}{x}\,\mathrm{d}x}$；}{14}{$\dm{\int_{1}^{+\infty}\frac{1}{x\sqrt{x-1}}\,\mathrm{d}x}$\gsqstop{}}
+\gsqanswer{(2)、(9)、(13) 发散，其余收敛\gsqstop{}收敛各项按题号依次为 $\tfrac14$、$\tfrac1a$、$2$、$\tfrac\pi2-1$、$\tfrac{\omega}{p^2+\omega^2}$、$\pi$、$1$、$\tfrac\pi3$、$\tfrac83$、$\tfrac\pi4$、$\pi$\gsqstop{}}
+\gsqeditornote{单数题留了作业，所以我们不用审敛法，用计算的方式判断其是否收敛\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{HS}=-\dfrac{1}{4}x^{-4}\Big|_1^{+\infty}=-\dfrac{1}{4}(0-1)=\dfrac{1}{4}$，收敛\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\mathrm{HS}=\dfrac{3}{2}x^{\frac{2}{3}}\Big|_1^{+\infty}=+\infty$，发散\gsqstop{}}
+\gsqsub{(3)}{$\mathrm{HS}=-\dfrac{1}{a}{\mathrm{e}}^{-ax}\Big|_0^{+\infty}=-\dfrac{1}{a}(0-1)=\dfrac{1}{a}$，收敛\gsqstop{}}
+\gsqsub{(4)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }t=\sqrt{x}}\int_0^{+\infty}{\mathrm{e}}^{-t}\mathrm{d}t^2=2\int_0^{+\infty}t{\mathrm{e}}^{-t}\mathrm{d}t\xlongequal{\text{表格法或分部积分}}2$，收敛\gsqstop{}}
+\gsqsub{(5)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }x=\tan t}\int_0^{\frac{\pi}{2}}\dfrac{t}{\sec^3t}\mathrm{d}\tan t=\int_0^{\frac{\pi}{2}}t\cos t\mathrm{d}t\xlongequal{\text{分部积分或表格法}}\dfrac{\pi}{2}-1$，收敛\gsqstop{}}
+\gsqsub{(6)}{$\mathrm{HS}\xlongequal{\text{教材例 4.49}}\dfrac{1}{p^2+\omega^2}{\mathrm{e}}^{-pt}(-p\sin\omega t-\omega\cos\omega t)\Big|_0^{+\infty}\xlongequal{\text{无穷小}\times\text{有界}}\dfrac{\omega}{p^2+\omega^2}$，收敛\gsqstop{}}
+\gsqsub{(7)}{$\displaystyle \mathrm{HS}=\int_{-\infty}^{+\infty}\dfrac{\mathrm{d}x}{(x+1)^2+1}=\arctan(x+1)\Big|_{-\infty}^{+\infty}=\pi$，收敛\gsqstop{}}
+\gsqsub{(8)}{$\displaystyle \mathrm{HS}=\dfrac{1}{2}\int_0^1\dfrac{\mathrm{d}x^2}{\sqrt{1-x^2}}=-\sqrt{1-x^2}\Big|_0^1=1$，收敛\gsqstop{}}
+\gsqsub{(9)}{积分域包含瑕点，则瑕点要拆出来\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\int_0^2\frac{\mathrm{d}x}{(x-1)(x-3)}=\frac{1}{2}\int_0^1\Bigl(\frac{1}{x-3}-\frac{1}{x-1}\Bigr)\mathrm{d}x+\frac{1}{2}\int_1^2\Bigl(\frac{1}{x-3}-\frac{1}{x-1}\Bigr)\mathrm{d}x\\&=\frac{1}{2}\ln\Bigl|\frac{x-3}{x-1}\Bigr|_0^{1^-}+\frac{1}{2}\ln\Bigl|\frac{x-3}{x-1}\Bigr|_{1^+}^2\end{aligned}}
+\gsqpara{两侧积分分别趋于 $+\infty$ 和 $-\infty$，因此原积分发散\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(10)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }x=\sec t}\int_0^{\frac{\pi}{3}}\dfrac{\mathrm{d}\sec t}{\sec t\cdot\tan t}=\int_0^{\frac{\pi}{3}}\mathrm{d}t=\dfrac{\pi}{3}$，收敛\gsqstop{}}
+\gsqsub{(11)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }t=\sqrt{x-1}}\int_0^1\dfrac{t^2+1}{t}\mathrm{d}(t^2+1)=2\int_0^1(t^2+1)\mathrm{d}t=\dfrac{8}{3}$，收敛\gsqstop{}}
+\gsqsub{(12)}{$\dm{\begin{aligned}[t]\mathrm{HS}&\xlongequal{\text{令 }t=x^4}\int_1^{+\infty}\frac{\mathrm{d}t^{\frac{1}{4}}}{t^{\frac{1}{4}}\sqrt{t-1}}=\frac{1}{4}\int_1^{+\infty}\frac{\mathrm{d}t}{t\sqrt{t-1}}\xlongequal{\text{令 }u=\sqrt{t-1}}\frac{1}{4}\int_0^{+\infty}\frac{\mathrm{d}(u^2+1)}{(u^2+1)u}\\&=\frac{1}{2}\int_0^{+\infty}\frac{\mathrm{d}u}{u^2+1}=\frac{1}{2}\arctan u\Big|_0^{+\infty}=\frac{\pi}{4}\text{，收敛.}\end{aligned}}$}
+\gsqsub{(13)}{这是无穷限反常积分和瑕积分的混合，\gsqred{要先根据瑕点将积分拆成无穷限的反常积分、瑕积分，不能拆完之后还是混合型的}，因为这会对我们后续用审敛法造成困难\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_{-\frac{\pi}{4}}^0\frac{1}{x^2}\sin\frac{1}{x}\mathrm{d}x+\int_0^1\frac{1}{x^2}\sin\frac{1}{x}\mathrm{d}x+\int_1^{+\infty}\frac{1}{x^2}\sin\frac{1}{x}\mathrm{d}x=\cos\frac{1}{x}\Big|_{-\frac{\pi}{4}}^{0^-}+\cos\frac{1}{x}\Big|_{0^+}^1+\cos\frac{1}{x}\Big|_1^{+\infty}}
+\gsqpara{当 $x\to0^\pm$ 时，$\cos(1/x)$ 的极限不存在，因此原积分发散\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(14)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }t=\sqrt{x-1}}\int_0^{+\infty}\dfrac{\mathrm{d}(t^2+1)}{(t^2+1)t}=2\int_0^{+\infty}\dfrac{\mathrm{d}t}{t^2+1}=2\arctan t\Big|_{0^+}^{+\infty}=\pi$，收敛\gsqstop{}}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{利用积分 $\dm{\int_{0}^{\frac{\pi}{2}}\ln\sin x\,\mathrm{d}x=-\frac{\pi}{2}\ln2}$，计算下列积分\gsqstop{}}
+\gsqgridthree{1}{$\dm{\int_{0}^{\frac{\pi}{2}}\frac{x\,\mathrm{d}x}{\tan x}}$；}{2}{$\dm{\int_{0}^{1}\frac{\ln x\,\mathrm{d}x}{\sqrt{1-x^{2}}}}$；}{3}{$\dm{\int_{0}^{\pi}\frac{x\sin x}{1-\cos x}\,\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{\int_0^{\frac{\pi}{2}}\frac{x\mathrm{d}x}{\tan x}=\int_0^{\frac{\pi}{2}}x\mathrm{d}(\ln\sin x)=x\ln\sin x\Big|_{0^+}^{\frac{\pi}{2}}-\int_0^{\frac{\pi}{2}}\ln\sin x\mathrm{d}x=-\lim_{x\to0^+}x\ln\sin x+\frac{\pi}{2}\ln2}$}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\text{而}\ \lim_{x\to0^+}x\ln\sin x=\lim_{x\to0^+}\frac{\ln\sin x}{\frac{1}{x}}\xlongequal{\text{洛必达}}\lim_{x\to0^+}\frac{\frac{\cos x}{\sin x}}{-\frac{1}{x^2}}=-\lim_{x\to0^+}\frac{x^2\cos x}{\sin x}\xlongequal{\cos x\to1}-\lim_{x\to0^+}\frac{x^2}{x}=0.}
+\gsqpara{所以 $\mathrm{HS}=0+\dfrac{\pi}{2}\ln2=\dfrac{\pi}{2}\ln2$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$\dm{\int_0^1\frac{\ln x\mathrm{d}x}{\sqrt{1-x^2}}\xlongequal{\text{令 }x=\sin t}\int_0^{\frac{\pi}{2}}\ln\sin t\mathrm{d}t=-\frac{\pi}{2}\ln2.}$}
+\gsqsub{(3)}{$\dm{\int_0^{\pi}\frac{x\sin x}{1-\cos x}\mathrm{d}x=\int_0^{\pi}\frac{2x\sin\frac{x}{2}\cos\frac{x}{2}}{2\sin^2\frac{x}{2}}\mathrm{d}x=\int_0^{\pi}\frac{x\cos\frac{x}{2}}{\sin\frac{x}{2}}\mathrm{d}x\xlongequal{\text{令 }t=\frac{x}{2}}4\int_0^{\frac{\pi}{2}}\frac{t}{\tan t}\mathrm{d}t=2\pi\ln2.}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{当 $k$ 为何值时，反常积分 $\dm{\int_{4}^{+\infty}\frac{\mathrm{d}x}{x(\ln x)\ln^{k}(\ln x)}}$ 收敛？当 $k$ 为何值时，该反常积分发散？又当 $k$ 为何值时，该反常积分取最小值？}
+\gsqsolutionlead{令 $u=\ln\ln x$，$u_0=\ln\ln4\in(0,1)$\gsqstop{}}{原积分化为 $\displaystyle\int_{u_0}^{+\infty}u^{-k}\,\mathrm{d}u$\gsqstop{} 由幂函数反常积分的判别，$k\leqslant1$ 时发散，$k>1$ 时收敛，积分值为}
+\end{gsqpairstart}
+\gsqdisp{I(k)=\frac{u_0^{1-k}}{k-1},\quad k>1.}
+\gsqpara{在 $k>1$ 时 $I(k)>0$，且 $\dfrac{\mathrm{d}}{\mathrm{d}k}\ln I(k)=-\ln u_0-\dfrac{1}{k-1}$\gsqstop{} 这个量随 $k$ 严格增加，从负变正，因而积分值在 $k=1-\frac{1}{\ln u_0}=1-\frac{1}{\ln\ln\ln4}$ 时最小\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{计算下列反常积分\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\int_{0}^{+\infty}\frac{1}{(1+x^{2})^{2}}\,\mathrm{d}x}$；}{2}{$\dm{\int_{0}^{\frac{\pi}{2}}\frac{\mathrm{d}x}{\sqrt{\tan x}}}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }x=\tan t}\int_0^{\frac{\pi}{2}}\dfrac{\mathrm{d}\tan t}{\sec^4t}=\int_0^{\frac{\pi}{2}}\cos^2t\mathrm{d}t=\dfrac{\pi}{4}\gsqstop{} $}
+\end{gsqpairstart}
+\gsqsubdisp{(2)}{\displaystyle \mathrm{HS}\xlongequal{\text{令 }t=\sqrt{\tan x}}\int_0^{+\infty}\dfrac{\mathrm{d}\arctan t^2}{t}=2\int_0^{+\infty}\dfrac{\mathrm{d}t}{1+t^4}\gsqstop{}}
+\begin{gsqsubflow}\gsqpara{设 $\displaystyle I\coloneqq \int_0^{+\infty}\dfrac{\mathrm{d}t}{1+t^4}\xlongequal{\text{令 }u=\frac{1}{t}}\int_0^{+\infty}\dfrac{u^2}{1+u^4}\mathrm{d}u$\gsqstop{}}\end{gsqsubflow}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}2I&=\int_0^{+\infty}\frac{\mathrm{d}t}{1+t^4}+\int_0^{+\infty}\frac{t^2\mathrm{d}t}{1+t^4}=\int_0^{+\infty}\frac{1+t^2}{1+t^4}\mathrm{d}t=\int_0^{+\infty}\frac{1+\frac{1}{t^2}}{t^2+\frac{1}{t^2}}\mathrm{d}t=\int_0^{+\infty}\frac{\mathrm{d}\bigl(t-\frac{1}{t}\bigr)}{\bigl(t-\frac{1}{t}\bigr)^2+2}\\&=\frac{1}{\sqrt{2}}\arctan\frac{t-\frac{1}{t}}{\sqrt{2}}\Big|_0^{+\infty}=\frac{1}{\sqrt{2}}\Bigl[\frac{\pi}{2}-\Bigl(-\frac{\pi}{2}\Bigr)\Bigr]=\frac{\pi}{\sqrt{2}}\gsqstop{}\end{aligned}}
+\gsqpara{所以 $\mathrm{HS}=2I=\dfrac{\pi}{\sqrt{2}}$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$5}{利用判别法，讨论下列反常积分的收敛性\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\int_{0}^{+\infty}\frac{1}{x^{3}+x^{2}+1}\,\mathrm{d}x}$；}{2}{$\dm{\int_{1}^{+\infty}\frac{1}{x\sqrt{x+2}}\,\mathrm{d}x}$；}
+\gsqgridtwo{3}{$\dm{\int_{1}^{+\infty}\frac{1}{\sqrt{x\sqrt{x}}}\,\mathrm{d}x}$；}{4}{$\dm{\int_{0}^{+\infty}\mathrm{e}^{-ax}\cos x\,\mathrm{d}x}$ $(a>0)$；}
+\gsqgridtwo{5}{$\dm{\int_{1}^{+\infty}\frac{\arctan x}{x^{p}}\,\mathrm{d}x}$；}{6}{$\dm{\int_{1}^{+\infty}\frac{x\arctan x}{1+x^{3}}\,\mathrm{d}x}$；}
+\gsqgridtwo{7}{$\dm{\int_{0}^{2}\frac{\mathrm{d}x}{\ln x}}$；}{8}{$\dm{\int_{0}^{1}\frac{\mathrm{d}x}{\sqrt{1-x^{4}}}}$；}
+\gsqgridtwo{9}{$\dm{\int_{0}^{1}\frac{\mathrm{d}x}{\sqrt{x}\sqrt{1-x^{2}}}}$；}{10}{$\dm{\int_{0}^{1}\frac{\mathrm{d}x}{\sqrt[3]{x}(1-x)^{2}}}$；}
+\gsqgridtwo{11}{$\dm{\int_{2}^{+\infty}\frac{1}{x^{3}\sqrt{x^{2}-3x+2}}\,\mathrm{d}x}$；}{12}{$\dm{\int_{0}^{1}\frac{\sqrt{x}}{\sqrt{1-x^{4}}}\cos\frac{1}{x}\,\mathrm{d}x}$；}
+\gsqgridtwo{13}{$\dm{\int_{0}^{+\infty}\frac{x\sin x}{x^{3}+2x^{2}+5}\,\mathrm{d}x}$；}{14}{$\dm{\int_{0}^{\frac{\pi}{2}}\frac{\mathrm{d}x}{\sin^{p}x\cos^{q}x}}$ $(p>0,\ q>0)$；}
+\gsqgridtwo{15}{$\dm{\int_{0}^{\frac{\pi}{2}}\frac{\ln\sin x}{\sqrt{x}}\,\mathrm{d}x}$；}{16}{$\dm{\int_{1}^{+\infty}\frac{1}{x^{p}\ln^{q}x}\,\mathrm{d}x}$ $(p>0,\ q>0)$；}
+\gsqgridtwo{17}{$\dm{\int_{0}^{+\infty}\frac{\ln(1+x)}{x^{n}}\,\mathrm{d}x}$ $(n>0)$；}{18}{$\dm{\int_{0}^{1}\frac{\ln x}{1-x^{2}}\,\mathrm{d}x}$\gsqstop{}}
+\gsqanswer{(3)、(7)、(10) 发散；(5) 当且仅当 $p>1$ 时收敛；(14) 当且仅当 $p<1$ 且 $q<1$ 时收敛；(16) 当且仅当 $p>1$ 且 $q<1$ 时收敛；(17) 当且仅当 $1<n<2$ 时收敛；其余各项均收敛\gsqstop{}}
+\gsqsolutionmarknote{利用\gsqsuppref{44}，会找等价无穷小即可\gsqstop{}}
+\gsqeditornote{此类型不考大题，会判断即可\gsqstop{}}
+\gsqsubdisp{(1)}{\dfrac{1}{x^3+x^2+1}\sim\dfrac{1}{(x+1)^3}(x\to+\infty).}
+\begin{gsqsubflow}\gsqpara{而 $\displaystyle \int_0^{+\infty}\dfrac{\mathrm{d}x}{(x+1)^3}=\int_1^{+\infty}\dfrac{\mathrm{d}x}{x^3}$，$p=3>1$，收敛\gsqstop{}}\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{这里等价为 $\dfrac{1}{(x+1)^3}$ 而不是 $\dfrac{1}{x^3}$ 是因为避免出现瑕点\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$\dfrac{1}{x(x+2)^{\frac{1}{2}}}\sim\dfrac{1}{x^{\frac{3}{2}}}$，$p=\dfrac{3}{2}>1$，收敛\gsqstop{}}
+\gsqsub{(3)}{$\dfrac{1}{\sqrt{x\sqrt{x}}}\sim\dfrac{1}{x^{\frac{3}{4}}}$，$p=\dfrac{3}{4}\leqslant1$，发散\gsqstop{}}
+\gsqsubdisp{(4)}{0\leqslant\left|\mathrm{e}^{-ax}\cos x\right|\leqslant\mathrm{e}^{-ax}.}
+\begin{gsqsubflow}\gsqpara{而 $\displaystyle \int_0^{+\infty}{\mathrm{e}}^{-ax}\mathrm{d}x=\dfrac{1}{a}$ 收敛，所以原积分绝对收敛\gsqstop{}}\end{gsqsubflow}
+\gsqsubdisp{(5)}{\dfrac{\arctan x}{x^p}\sim\dfrac{\frac{\pi}{2}}{x^p}.}
+\begin{gsqsubflow}\gsqpara{所以 $p>1$ 收敛，$p\leqslant1$ 发散\gsqstop{}}\end{gsqsubflow}
+\gsqsub{(6)}{$\dfrac{x\arctan x}{1+x^3}\sim\dfrac{\pi}{2}\cdot\dfrac{x}{1+x^3}\sim\dfrac{\pi}{2x^2}$，$p=2>1$，收敛\gsqstop{}}
+\gsqsub{(7)}{当 $x\to1$ 时，$\ln x\sim x-1$，所以 $\dfrac1{\ln x}\sim\dfrac1{x-1}$\gsqstop{} 在 $x=1$ 两侧分别积分，左侧趋于 $-\infty$，右侧趋于 $+\infty$，故原积分发散\gsqstop{}}
+\gsqsub{(8)}{$x\to1^-$，$\sqrt{1-x^4}=\sqrt{(1+x^2)(1+x)(1-x)}\sim2\sqrt{1-x}$，$q=\dfrac{1}{2}<1$，收敛\gsqstop{}}
+\gsqsub{(9)}{本题有 2 个瑕点，需要先拆区间\gsqstop{} $\displaystyle \mathrm{HS}=\int_0^{0.114514}\dfrac{\mathrm{d}x}{\sqrt{x}\sqrt{1-x^2}}+\int_{0.114514}^1\dfrac{\mathrm{d}x}{\sqrt{x}\sqrt{1-x^2}}$}
+\begin{gsqsubflow}
+\gsqpara{$x\to0^+$，$\sqrt{x}\sqrt{1-x^2}=\sqrt{x(1-x)(1+x)}\sim\sqrt{x}$，$q=\dfrac{1}{2}<1$ 收敛；}
+\gsqpara{$x\to1^-$，$\sqrt{x}\sqrt{1-x^2}=\sqrt{x(1-x)(1+x)}\sim\sqrt{2}\sqrt{1-x}$，$q=\dfrac{1}{2}<1$ 收敛\gsqstop{}}
+\gsqpara{综上原积分收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(10)}{本题也是 2 个瑕点，需要先拆区间\gsqstop{} $\displaystyle \mathrm{HS}=\int_0^{\frac{1}{114514}}\dfrac{\mathrm{d}x}{\sqrt[3]{x}(1-x)^2}+\int_{\frac{1}{114514}}^1\dfrac{\mathrm{d}x}{\sqrt[3]{x}(1-x)^2}\gsqstop{} $}
+\begin{gsqsubflow}
+\gsqpara{$x\to0^+$，$x^{\frac{1}{3}}(1-x)^2\sim x^{\frac{1}{3}}$，$q=\dfrac{1}{3}<1$，收敛；$x\to1^-$，$x^{\frac{1}{3}}(1-x)^2\sim(1-x)^2$，$q=2\geqslant1$，发散\gsqstop{}}
+\gsqpara{综上原积分发散\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(11)}{本题 $x=2$ 是瑕点，需要拆区间\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_2^3\frac{\mathrm{d}x}{x^3\sqrt{(x-2)(x-1)}}+\int_3^{+\infty}\frac{\mathrm{d}x}{x^3\sqrt{(x-2)(x-1)}}}
+\gsqpara{对于第一项的瑕积分，$x\to2^+$，$x^3\sqrt{(x-2)(x-1)}\sim8\sqrt{x-2}$，$q=\dfrac{1}{2}<1$，收敛；}
+\gsqpara{对于第二项的无穷限反常积分，$x\to+\infty$，$\dfrac{1}{x^3\sqrt{(x-2)(x-1)}}\sim\dfrac{1}{x^4}$，$p=4>1$，收敛\gsqstop{}}
+\gsqpara{综上原积分收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(12)}{上下限都是瑕点，拆！}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^{\frac{1}{114514}}\frac{\sqrt{x}}{\sqrt{1-x^4}}\cos\frac{1}{x}\mathrm{d}x+\int_{\frac{1}{114514}}^1\frac{\sqrt{x}}{\sqrt{1-x^4}}\cos\frac{1}{x}\mathrm{d}x}
+\gsqpara{对于第一项的瑕积分，用 Cauchy 审敛法比较简单\gsqstop{}}
+\gsqpara{${\displaystyle \lim\limits_{x\to0^+}}\,x^q\dfrac{\sqrt{x}}{\sqrt{1-x^4}}\cos\dfrac{1}{x}={\displaystyle \lim\limits_{x\to0^+}}\,x^{q+\frac{1}{2}}\cos\dfrac{1}{x}=0=\lambda$，此时不妨就令 $q=\dfrac{1}{2}<1$，由 Cauchy 审敛法知收敛；}
+\gsqpara{对于第二项，$x\to1^-$，$\dfrac{\sqrt{1-x^4}}{\sqrt{x}\cos\frac{1}{x}}\sim\sec1\cdot\sqrt{1-x^4}\sim2\sec1\cdot\sqrt{1-x}$，$q=\dfrac{1}{2}<1$，收敛\gsqstop{}}
+\gsqpara{综上原积分收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(13)}{$x\to+\infty$，$\dfrac{x\sin x}{x^3+2x^2+5}\sim\dfrac{1}{(x+1)^2}$，$p=2>1$ 收敛\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{这里这样等价还是为了避免瑕点的出现，此外这里 $\sin x$ 是有界的，不影响抓大头\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(14)}{$x=0$，$x=\dfrac{\pi}{2}$ 都是瑕点\gsqstop{} $\displaystyle \mathrm{HS}=\int_0^{\frac{\pi}{6}}\dfrac{\mathrm{d}x}{\sin^px\cos^qx}+\int_{\frac{\pi}{6}}^{\frac{\pi}{2}}\dfrac{\mathrm{d}x}{\sin^px\cos^qx}$}
+\begin{gsqsubflow}
+\gsqpara{对于第一项，$x\to0^+$，$\sin^px\cos^qx\sim x^p$，$p<1$ 收敛，$p\geqslant1$ 发散；}
+\gsqpara{对于第二项，$x\to\dfrac{\pi}{2}^-$，$\sin^px\cos^qx\sim\cos^qx$，$x\coloneqq \dfrac{\pi}{2}-t$，进而 $\cos^qx\sim t^q=\Bigl(\dfrac{\pi}{2}-x\Bigr)^q$，$q<1$ 收敛，$q\geqslant1$ 发散\gsqstop{} 综上，$p<1$，$q<1$ 时收敛，其余情形发散\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(15)}{上下限都是瑕点\gsqstop{} $\displaystyle \mathrm{HS}=\int_0^{\frac{1}{2}}\dfrac{\ln\sin x}{\sqrt{x}}\mathrm{d}x+\int_{\frac{1}{2}}^{\frac{\pi}{2}}\dfrac{\ln\sin x}{\sqrt{x}}\mathrm{d}x$}
+\begin{gsqsubflow}
+\gsqpara{先考察绝对收敛情况，用经典不等式进行简单放缩：}
+\gsqdisp{\int_0^{\frac{1}{2}}\Bigl|\frac{\ln\sin x}{\sqrt{x}}\Bigr|\mathrm{d}x<\int_0^{\frac{1}{2}}\frac{|\ln x|+1}{\sqrt{x}}\mathrm{d}x,}
+\gsqpara{这里用了 $|\ln\sin x|\leqslant|\ln x|+|\ln\frac{\sin x}{x}|$，而 $|\ln\frac{\sin x}{x}|$ 在 $(0,\frac{1}{2}]$ 上有界（$\frac{\sin x}{x}$ 连续且趋于 $1$）\gsqstop{} 而 $\displaystyle \int_0^{\frac{1}{2}}\frac{|\ln x|}{\sqrt{x}}\mathrm{d}x$ 收敛：令 $u=\sqrt{x}$，则 $\displaystyle \int_0^{\frac{1}{2}}\frac{|\ln x|}{\sqrt{x}}\mathrm{d}x=4\int_0^{\frac{1}{\sqrt{2}}}|\ln u|\,\mathrm{d}u<+\infty$；又 $\displaystyle \int_0^{\frac{1}{2}}\frac{1}{\sqrt{x}}\mathrm{d}x$ 收敛\gsqstop{} 故第一项绝对收敛\gsqstop{}}
+\gsqpara{对于第二项，用 Cauchy 审敛法，于是}
+\gsqdisp{\lim_{x\to\frac{\pi}{2}^-}\Bigl(\frac{\pi}{2}-x\Bigr)^q\frac{\ln\sin x}{\sqrt{x}}=\sqrt{\frac{2}{\pi}}\lim_{x\to\frac{\pi}{2}^-}\Bigl(\frac{\pi}{2}-x\Bigr)^q(\sin x-1)\xlongequal{\text{令 }t=\frac{\pi}{2}-x}\sqrt{\frac{2}{\pi}}\lim_{t\to0^+}t^q(\cos t-1)=-\frac{1}{2}\sqrt{\frac{2}{\pi}}\lim_{t\to0^+}t^{q+2}=0=\lambda}
+\gsqpara{此时不妨取 $q=\dfrac{1}{2}<1$，则有 Cauchy 审敛法知第二项收敛\gsqstop{}}
+\gsqpara{综上原积分收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(16)}{$p,q$ 积分的结论是要记住的，这里下限是 $1$，我们给出的结论中下限并不是瑕点\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_1^{114514}\frac{\mathrm{d}x}{x^p\ln^qx}+\int_{114514}^{+\infty}\frac{\mathrm{d}x}{x^p\ln^qx}}
+\gsqpara{$x\to1^+$，$x^p\ln^qx\sim\ln^qx\sim(x-1)^q$，$q<1$ 收敛，$q\geqslant1$ 发散；}
+\gsqpara{当 $p>1$ 时，${\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{\frac{1}{x^p\ln^qx}}{\frac{1}{x^p}}={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{1}{\ln^qx}=0$，而 $\displaystyle \int_{114514}^{+\infty}\dfrac{\mathrm{d}x}{x^p}$ 在 $p>1$ 时收敛，所以第二项积分在 $p>1$ 时收敛；}
+\gsqpara{当 $0<p\leqslant1$，$q<1$ 时，$0<x^p\ln^qx\leqslant x\ln^qx$，$\forall x\geqslant114514\Rightarrow\dfrac{1}{x\ln^qx}\leqslant\dfrac{1}{x^p\ln^qx}$，}
+\gsqpara{而 $\displaystyle \int_{114514}^{+\infty}\dfrac{\mathrm{d}x}{x\ln^qx}=\dfrac{\ln^{1-q}x}{1-q}\Big|_{114514}^{+\infty}=+\infty$，所以 $0<p\leqslant1$，$q<1$ 时第二项积分发散\gsqstop{}}
+\gsqpara{综上，当 $p>1\land q<1$ 时原积分收敛，其余情况发散\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(17)}{有瑕点，拆！$\displaystyle \mathrm{HS}=\int_0^{114514}\dfrac{\ln(1+x)}{x^n}\mathrm{d}x+\int_{114514}^{+\infty}\dfrac{\ln(1+x)}{x^n}\mathrm{d}x$}
+\begin{gsqsubflow}
+\gsqpara{当 $x\to0^+$ 时，$\dfrac{\ln(1+x)}{x^n}\sim x^{1-n}$，故第一项当且仅当 $n<2$ 时收敛\gsqstop{}当 $x\to+\infty$ 时，若 $n>1$，取 $\varepsilon=(n-1)/2$，由 $\ln(1+x)=o(x^\varepsilon)$ 可知第二项收敛；若 $n\le1$，被积函数最终不小于 $1/x$，第二项发散\gsqstop{}}
+\gsqpara{综上，$1<n<2$ 时原积分收敛，其余情形发散\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(18)}{上下限都是瑕点，拆！$\displaystyle \mathrm{HS}=\int_0^{\frac{1}{114514}}\dfrac{\ln x}{1-x^2}\mathrm{d}x+\int_{\frac{1}{114514}}^1\dfrac{\ln x}{1-x^2}\mathrm{d}x$}
+\begin{gsqsubflow}
+\gsqpara{用 Cauchy 审敛法\gsqstop{} 注意到 ${\displaystyle \lim\limits_{x\to0^+}}\,x^{\frac{1}{2}}\Bigl(\dfrac{\ln x}{1-x^2}\Bigr)=0$，$p=\dfrac{1}{2}<1$，$\lambda=0$，所以第一项收敛；}
+\gsqpara{而 ${\displaystyle \lim\limits_{x\to1^-}}\,(1-x)^{\frac{1}{2}}\Bigl(\dfrac{\ln x}{1-x^2}\Bigr)=0$，$p=\dfrac{1}{2}<1$，$\lambda=0$，所以第二项收敛\gsqstop{}}
+\gsqpara{综上原积分收敛\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{求位于曲线 $y=\mathrm{e}^{x}$ 下方，该曲线过原点的切线的左方以及 $x$ 轴上方之间的图形的面积\gsqstop{}}
+\gsqsolutionlead{设切点 $(x_0,y_0)$，则切线方程 $y={\mathrm{e}}^{x_0}(x-x_0)+{\mathrm{e}}^{x_0}$，此切线过原点，则有 $0={\mathrm{e}}^{x_0}(0-x_0)+{\mathrm{e}}^{x_0}$，解得 $x_0=1$，$y_0={\mathrm{e}}$，那么切线为 $y={\mathrm{e}}x$，因此所求面积为}{}
+\end{gsqpairstart}
+\gsqdisp{S=\int_{-\infty}^0{\mathrm{e}}^x\mathrm{d}x+\int_0^1({\mathrm{e}}^x-{\mathrm{e}}x)\mathrm{d}x=\frac{{\mathrm{e}}}{2}\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{求 $\dm{\int_{3}^{+\infty}\frac{1}{(x-1)^{4}\sqrt{x^{2}-2x}}\,\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionlead{令 $x-1=\sec t$，$\mathrm{d}x=\sec t\tan t\,\mathrm{d}t$，所以}{}
+\end{gsqpairstart}
+\gsqdisp{\mathrm{HS}=\int_{\frac{\pi}{3}}^{\frac{\pi}{2}}\frac{\sec t\tan t}{\sec^4t\tan t}\mathrm{d}t=\int_{\frac{\pi}{3}}^{\frac{\pi}{2}}\cos^3t\mathrm{d}t=\int_{\frac{\pi}{3}}^{\frac{\pi}{2}}(1-\sin^2t)\cos t\mathrm{d}t=\int_{\frac{\pi}{3}}^{\frac{\pi}{2}}(1-\sin^2t)\mathrm{d}\sin t=\frac{2}{3}-\frac{3\sqrt{3}}{8}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{试证 $\dm{\int_{0}^{+\infty}\frac{1}{1+x^{4}}\,\mathrm{d}x=\int_{0}^{+\infty}\frac{x^{2}}{1+x^{4}}\,\mathrm{d}x}$，并求其值\gsqstop{}}
+\gsqsolutionmarknote{这个我们在 4(2) 证过了，作倒代换即可\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{已知 $\dm{\int_{0}^{+\infty}\frac{\sin x}{x}\,\mathrm{d}x=\frac{\pi}{2}}$，求 $\dm{\int_{0}^{+\infty}\frac{\sin^{2}x}{x^{2}}\,\mathrm{d}x}$\gsqstop{}}
+\gsqeditornote{其实第一个积分用费曼积分法也能算出来\gsqstop{}}
+\gsqsolutiondisp{\mathrm{HS}=-\int_0^{+\infty}\sin^2x\mathrm{d}\Bigl(\frac{1}{x}\Bigr)=\int_0^{+\infty}\frac{\sin2x}{x}\mathrm{d}x-\frac{\sin^2x}{x}\Big|_{0^+}^{+\infty}=\int_0^{+\infty}\frac{\sin2x}{2x}\mathrm{d}(2x)=\frac{\pi}{2}\gsqstop{}}
+
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{证明 $\dm{\int_{0}^{+\infty}\frac{1}{(1+x^{2})(1+x^{\alpha})}\,\mathrm{d}x}$ 与 $\alpha$ 无关，并求其值\gsqstop{}}
+\gsqsolutionmarknote{作倒代换\gsqstop{}}
+\gsqpara{记原积分为 $I$\gsqstop{} 被积函数为正且不超过 $\frac{1}{(1+x^2)}$，故积分收敛\gsqstop{} 作倒代换 $x=\frac{1}{t}$ 后，}
+\end{gsqpairstart}
+\gsqdisp{I=\int_0^{+\infty}\frac{t^\alpha}{(1+t^2)(1+t^\alpha)}\,\mathrm{d}t.}
+\gsqpara{将上式与原式相加再取平均，得}
+\gsqdisp{I=\frac{1}{2}\int_0^{+\infty}\frac{1+t^\alpha}{(1+t^2)(1+t^\alpha)}\,\mathrm{d}t=\frac{\pi}{4}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{设 $f(x)$ 在 $[a,+\infty)$ 上非负连续且单调递减，$\dm{\int_{a}^{+\infty}f(x)\,\mathrm{d}x}$ 收敛，证明：$\dm{\lim_{x\to+\infty}f(x)=0}$\gsqstop{}}
+\gsqsolutionmarknote{用反证法\gsqstop{}}
+\gsqpara{因为 $f$ 在 $[a,+\infty)$ 单调递减且非负，所以 ${\displaystyle \lim\limits_{x\to+\infty}}\,f(x)$ 存在，不妨设为 $A$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{假设 $A\neq0$，则必有 $A>0$\gsqstop{} 此时 $\exists b>a$，s.t. $f(x)>\dfrac{A}{2}$ (when $x>b$)，于是当 $x>b$ 时，}
+\gsqdisp{\int_a^xf(x)\mathrm{d}x=\int_a^bf(x)\mathrm{d}x+\int_b^xf(x)\mathrm{d}x>\int_a^bf(x)\mathrm{d}x+\frac{A}{2}(x-b)}
+\gsqpara{从而 $\displaystyle \lim\limits_{x\to+\infty}\int_a^xf(x)\mathrm{d}x=\int_a^bf(x)\mathrm{d}x+\lim\limits_{x\to+\infty}\dfrac{A}{2}(x-b)=+\infty$，与题中条件矛盾\gsqstop{}}
+\gsqpara{Q.E.D.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$12}{证明：当 $p>0$，$q>0$ 时，反常积分 $\dm{\int_{0}^{1}x^{p-1}(1-x)^{q-1}\,\mathrm{d}x}$ 收敛\gsqstop{} 此时，该积分是参数 $p,q$ 的函数，称为 B(Beta) 函数，记作
+\gsqdisp{\mathrm{B}(p,q)=\int_{0}^{1}x^{p-1}(1-x)^{q-1}\,\mathrm{d}x.}
+进一步证明：B 函数具有下列性质：}
+\gsqgridone{1}{$\mathrm{B}(p,q)=\mathrm{B}(q,p)$；}
+\gsqgridone{2}{当 $q>1$ 时，$\dm{\mathrm{B}(p,q)=\frac{q-1}{p+q-1}\mathrm{B}(p,q-1)}$，当 $p>1$ 时，$\dm{\mathrm{B}(p,q)=\frac{p-1}{p+q-1}\mathrm{B}(p-1,q)}$；}
+\gsqgridone{3}{若 $p,q$ 为正整数，则 $\dm{\mathrm{B}(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}}$\gsqstop{}}
+\gsqeditornote{这题是快班的作业\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(0)}{分别检查 $x=0$ 和 $x=1$ 两端\gsqstop{} 将积分拆为 $\displaystyle B(p,q)=\int_0^{\frac{1}{2}}x^{p-1}(1-x)^{q-1}\mathrm{d}x+\int_{\frac{1}{2}}^1x^{p-1}(1-x)^{q-1}\mathrm{d}x.$}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{x^{p-1}(1-x)^{q-1}\sim x^{p-1}\quad(x\to0^+),\quad p>0\text{ 时第一项收敛；}}
+\gsqdisp{x^{p-1}(1-x)^{q-1}\sim(1-x)^{q-1}\quad(x\to1^-),\quad q>0\text{ 时第二项收敛\gsqstop{}}}
+\gsqpara{综上，$p>0\land q>0$ 时 $B(p,q)$ 收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(1)}{显然用区间再现公式就可以得证\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{B(p,q)=\int_0^1(1-x)^{p-1}[1-(1-x)]^{q-1}\mathrm{d}x=\int_0^1(1-x)^{p-1}x^{q-1}\mathrm{d}x=B(q,p)\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{分部积分即可\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{当 $q>1$ 时，}
+\gsqdisp{\begin{aligned}B(p,q)&=\frac{1}{p}\int_0^1(1-x)^{q-1}\mathrm{d}x^p=\frac{1}{p}(1-x)^{q-1}x^p\Big|_0^1+\frac{q-1}{p}\int_0^1x^p(1-x)^{q-2}\mathrm{d}x\\&=\frac{q-1}{p}\int_0^1x^{p-1}[(x-1)+1](1-x)^{q-2}\mathrm{d}x=\frac{q-1}{p}\Bigl[\int_0^1-x^{p-1}(1-x)^{q-1}\mathrm{d}x+\int_0^1x^{p-1}(1-x)^{q-2}\mathrm{d}x\Bigr]\\&=\frac{q-1}{p}\bigl[-B(p,q)+B(p,q-1)\bigr]\\&\Rightarrow B(p,q)=\frac{q-1}{p+q-1}B(p,q-1)\gsqstop{}\end{aligned}}
+\gsqpara{当 $p>1$ 时，利用 (1) 的结论，$B(q,p)=\dfrac{p-1}{p+q-1}B(q,p-1)=\dfrac{p-1}{p+q-1}B(p-1,q)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{由 Gamma 函数的性质，有 $\Gamma(k+1)=k!$，$k\in \mathbb{N}_+$，}
+\begin{gsqsubflow}
+\gsqpara{当 $p=q=1$ 时，$\displaystyle B(1,1)=\int_0^1\mathrm{d}x=1=\dfrac{\Gamma(1)\Gamma(1)}{\Gamma(1+1)}$；}
+\gsqpara{当 $p,q$ 至少有一个不等于 $1$，不妨设 $q>1$，由 (2) 的结论，则有}
+\gsqdisp{\begin{aligned}B(p,q)&=\frac{q-1}{p+q-1}B(p,q-1)=\frac{q-1}{p+q-1}\cdot\frac{(q-1)-1}{p+(q-1)-1}B(p,q-2)=\cdots\\&=\frac{(q-1)(q-2)\cdots2\cdot1}{(p+q-1)(p+q-2)\cdots(p+1)}B(p,1)=\frac{(q-1)!p!}{(p+q-1)!}B(p,1)=\frac{(q-1)!(p-1)!}{(p+q-1)!}=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}\gsqstop{}\end{aligned}}
+\gsqpara{这里 $\displaystyle B(p,1)=\int_0^1x^{p-1}\mathrm{d}x=\dfrac{1}{p}$\gsqstop{}}
+\end{gsqsubflow}

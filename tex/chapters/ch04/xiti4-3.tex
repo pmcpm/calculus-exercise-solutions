@@ -1,0 +1,371 @@
+% !TEX root = ../../preview/xiti4-3.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 4-3 —— 教材 p.228–231（物理页 242–245）
+%% 习题 4-3 —— 参考 PDF p.129 中部–p.142 上部（页顶/底已截断）
+\gsqsection{1}{4-3}{By.wjz}
+\gsqeditor{本节介绍了牛顿-莱布尼茨公式和变限积分相关性质，很重要！牛顿-莱布尼茨公式的内容比较简单，大家看教材就能看懂；变限积分这块比较重要，\gsqred{一个是要能判别出什么样的函数是变限积分，以及能不能有自己去设变限积分解决问题的意识；另外一个就是变限积分的求导}，这块内容可以玩出很多花活，比如被积函数里塞一个参数不能直接导需要换元等等\gsqstop{} 变限积分求导时要注意上下限中关于 $x$ 的函数也要导一下，此外\gsqred{变限积分求导是除了积分中值定理外唯二能间接脱掉积分号的操作}，在某些证明题和计算题中有妙用\gsqstop{}}
+\gsqindentpara{此外本节习题也出现了用\gsqred{定积分定义计算极限}的新题型，下面用\gsqsuppref{31} 和\gsqsuppref{32} 给大家提供一下解决此类问题的大致思路\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[31]{定积分定义计算数列极限}
+\begin{gsqbox}
+\gsqsub{1.}{把和式整理成带 $\Sigma$ 求和的形式，如果是求积，可以取对数转化为求和；}
+\gsqsub{2.}{提 $\dfrac{1}{n}$，凑 $\dfrac{k}{n}$；}
+\gsqsub{3.}{把 $\dfrac{1}{n}$ 换成 $\mathrm{d}x$，$\dfrac{k}{n}$ 换成 $x$，从 0 积到 1；}
+\gsqsub{4.}{计算定积分\gsqstop{}}
+\end{gsqbox}
+\gsqnotice{如果上述方法凑不出 $\dfrac{k}{n}$，则考虑\gsqred{先放缩}，两侧极限化为定积分后\gsqred{再夹逼}；或者考虑下面的\gsqsuppref{32}\gsqstop{}}
+\gsqsuppexample{01}{}{$\dm{\lim_{n\to\infty}\frac{1}{n^{3}}\left(\sqrt{n^{2}-1^{2}}+2\sqrt{n^{2}-2^{2}}+3\sqrt{n^{2}-3^{2}}+\cdots+n\sqrt{n^{2}-n^{2}}\right)}$\gsqstop{}}
+\gsqpara{Step 0. 把和式整理成带 $\Sigma$ 求和的形式}
+\gsqdisp{\lim_{n\to\infty}\frac{1}{n^{3}}\left(\sqrt{n^{2}-1^{2}}+2\sqrt{n^{2}-2^{2}}+3\sqrt{n^{2}-3^{2}}+\cdots+n\sqrt{n^{2}-n^{2}}\right)=\lim_{n\to\infty}\frac{1}{n^{3}}\sum_{k=1}^{n}k\sqrt{n^{2}-k^{2}}}
+\gsqpara{Step 1. 提 $\dfrac{1}{n}$，凑 $\dfrac{k}{n}$}
+\gsqdisp{\lim_{n\to\infty}\frac{1}{n^{3}}\sum_{k=1}^{n}k\sqrt{n^{2}-k^{2}}=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\frac{k}{n}\sqrt{1-\left(\frac{k}{n}\right)^{2}}}
+\gsqpara{Step 2. 把 $\dfrac{1}{n}$ 换成 $\mathrm{d}x$，$\dfrac{k}{n}$ 换成 $x$，从 0 积到 1}
+\gsqdisp{\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\frac{k}{n}\sqrt{1-\left(\frac{k}{n}\right)^{2}}=\int_{0}^{1}x\sqrt{1-x^{2}}\,\mathrm{d}x}
+\gsqpara{Step 3. 计算定积分(这个定积分大家现在还没学怎么算，但应该能看懂)}
+\gsqdisp{\int_{0}^{1}x\sqrt{1-x^{2}}\,\mathrm{d}x=-\frac{1}{2}\int_{0}^{1}\sqrt{1-x^{2}}\,\mathrm{d}(1-x^{2})=-\left.\frac{1}{3}(1-x^{2})^{\frac{3}{2}}\right|_{0}^{1}=\frac{1}{3}\gsqstop{}}
+\gsqsuppexample{02}{1998 考研数学}{$\dm{\lim_{n\to\infty}\left(\frac{\sin\frac{\pi}{n}}{n+1}+\frac{\sin\frac{2\pi}{n}}{n+\frac{1}{2}}+\cdots+\frac{\sin\pi}{n+\frac{1}{n}}\right)}$}
+\gsqpara{注意到 $\displaystyle \sum\limits_{k=1}^{n}\dfrac{\sin\frac{k\pi}{n}}{n+\frac{1}{k}}$ 这个式子直接提 $\dfrac{1}{n}$ 凑不出 $\dfrac{k}{n}$，所以要考虑先放缩再夹逼\gsqstop{}}
+\gsqdisp{\sum_{k=1}^{n}\frac{\sin\frac{k\pi}{n}}{n+1}\leqslant\sum_{k=1}^{n}\frac{\sin\frac{k\pi}{n}}{n+\frac{1}{k}}\leqslant\frac{1}{n}\sum_{k=1}^{n}\sin\frac{k\pi}{n}}
+\gsqdisp{\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\sin\frac{k}{n}\pi=\int_{0}^{1}\sin\pi x\,\mathrm{d}x=\frac{1}{\pi}\int_{0}^{1}\sin\pi x\,\mathrm{d}(\pi x)=-\left.\frac{\cos\pi x}{\pi}\right|_{0}^{1}=\frac{2}{\pi}\gsqstop{}}
+\gsqdisp{\lim_{n\to\infty}\sum_{k=1}^{n}\frac{\sin\frac{k\pi}{n}}{n+1}=\lim_{n\to\infty}\frac{n}{n+1}\cdot\frac{1}{n}\sum_{k=1}^{n}\sin\frac{k\pi}{n}=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\sin\frac{k\pi}{n}=\int_{0}^{1}\sin\pi x\,\mathrm{d}x=\frac{2}{\pi}\gsqstop{}}
+\gsqpara{由夹逼准则，$\mathrm{HS}=\dfrac{2}{\pi}$\gsqstop{}}
+\gsqpara{如果你的数感不太够，或者做题经验不足，看不出要这么放缩，也可以尝试下面\gsqsuppref{32} 的做法\gsqstop{}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[32]{定积分定义与极限“等价”}
+\gsqpara{先介绍一个引理，主要是服务于接下来的技巧，证明过程相信大家也不爱看，这里就不说了，感兴趣的同学自己留作练习吧\gsqstop{}}
+\gsqpara{设 $f$，$g$ 都是闭区间上的连续函数，若对 $\forall k=1,2,\cdots,n$，$n\in \mathbb{N}_{+}$，都满足}
+\gsqdisp{g(n,k)\neq0,\ \lim_{n\to\infty}\frac{f(n,k)}{g(n,k)}=1,\ \lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}g(n,k)=a}
+\gsqpara{则}
+\gsqdisp{\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}f(n,k)=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}g(n,k)=a.}
+\gsqpara{\gsqred{看不懂也没事，按照接下来的套路做题就可以：}}
+\begin{gsqbox}
+\gsqsub{1.}{把和式整理成带 $\Sigma$ 求和的形式，如果是求积，可以取对数转化为求和；}
+\gsqsub{2.}{提 $\dfrac{1}{n}$，把数列和的形式化为 $\displaystyle \dfrac{1}{n}\sum\limits_{k=1}^{n}f(n,k)$；}
+\gsqsub{3.}{找到 $n\to\infty$ 时，与 $f(n,k)$ 等价的 $g(n,k)$；}
+\gsqsub{4.}{利用定积分定义，化为 $\displaystyle \lim\limits_{n\to\infty}\dfrac{1}{n}\sum\limits_{k=1}^{n}f(n,k)=\lim\limits_{n\to\infty}\dfrac{1}{n}\sum\limits_{k=1}^{n}g(n,k)=\int_{0}^{1}g(x)\mathrm{d}x$；}
+\gsqsub{5.}{计算定积分\gsqstop{}}
+\end{gsqbox}
+\gsqpara*{\gsqred{使用此方法需要注意：(修炼神功是需要代价的！！！)}}
+\begin{gsqbox}
+\gsqsub{(1)}{$f(n,k)\sim g(n,k)$ 是指，$n\to\infty$ 时，对于\gsqred{任意的} $k=1,2,\cdots,n$ 两者都等价；}
+\gsqpara{举个例子，$\dfrac{k}{n}$ 与 $\dfrac{k+1}{n}$ 不等价，因为 ${\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{\frac{k}{n}}{\frac{k+1}{n}}={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{k}{k+1}\neq1$\gsqstop{}}
+\gsqsub{(2)}{$\dfrac{1}{n}\leqslant\dfrac{k}{n}\leqslant1$，$\dfrac{k}{n}$ 是一个遍历了 $[0,1]$ 的量，此处并\gsqred{不是无穷小}，即 $\dfrac{k}{n}\nrightarrow0$\gsqstop{}}
+\gsqpara{这种情况才是无穷小：$\dfrac{k}{n^{2}}=\dfrac{1}{n}\cdot\dfrac{k}{n}\to0$，$\dfrac{k^{2}}{n^{3}}=\dfrac{1}{n}\cdot\left(\dfrac{k}{n}\right)^{2}\to0\Rightarrow\dfrac{k^{a}}{n^{b}}\to0\,(0<a<b)$}
+\gsqpara{\gsqred{所以，不要把 $\sin\dfrac{k}{n}$，$\ln\left(1+\dfrac{k}{n}\right)$ 之属等价成 $\dfrac{k}{n}$，包错的\gsqstop{}}}
+\end{gsqbox}
+\gsqpara{接下来，我们还是拿\gsqsuppref{31} 中的例 02 说明这个方法如何应用\gsqstop{}}
+\gsqsuppexample{02}{续}{$\dm{\lim_{n\to\infty}\left(\frac{\sin\frac{\pi}{n}}{n+1}+\frac{\sin\frac{2\pi}{n}}{n+\frac{1}{2}}+\cdots+\frac{\sin\pi}{n+\frac{1}{n}}\right)}$}
+\gsqpara{Step 1. 把和式整理成带 $\Sigma$ 求和的形式，如果是求积，可以取对数转化为求和}
+\gsqdisp{\lim_{n\to\infty}\left(\frac{\sin\frac{\pi}{n}}{n+1}+\frac{\sin\frac{2\pi}{n}}{n+\frac{1}{2}}+\cdots+\frac{\sin\pi}{n+\frac{1}{n}}\right)=\lim_{n\to\infty}\sum_{k=1}^{n}\frac{\sin\frac{k\pi}{n}}{n+\frac{1}{k}}}
+\gsqpara{Step 2. 提 $\dfrac{1}{n}$，把数列和的形式化为 $\displaystyle \dfrac{1}{n}\sum\limits_{k=1}^{n}f(n,k)$}
+\gsqdisp{\sum_{k=1}^{n}\frac{\sin\frac{k\pi}{n}}{n+\frac{1}{k}}=\frac{1}{n}\sum_{k=1}^{n}\frac{\sin\frac{k\pi}{n}}{1+\frac{1}{nk}}}
+\gsqpara{Step 3. 找到 $n\to\infty$ 时，与 $f(n,k)$ 等价的 $g(n,k)$}
+\gsqdisp{n\to\infty\text{ 时},\ \frac{\sin\frac{k\pi}{n}}{1+\frac{1}{nk}}\sim\sin\frac{k\pi}{n}}
+\gsqpara{(这里 $1+\dfrac{1}{nk}\to1$，相当于非零因子代入\gsqstop{} 前面说过了，不要把 $\sin\dfrac{k\pi}{n}$ 等价成 $\dfrac{k\pi}{n}$)}
+\gsqpara{Step 4. 利用定积分定义，化为 $\displaystyle \lim\limits_{n\to\infty}\dfrac{1}{n}\sum\limits_{k=1}^{n}f(n,k)=\lim\limits_{n\to\infty}\dfrac{1}{n}\sum\limits_{k=1}^{n}g(n,k)=\int_{0}^{1}g(x)\mathrm{d}x$}
+\gsqdisp{\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\frac{\sin\frac{k\pi}{n}}{1+\frac{1}{nk}}=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\sin\frac{k\pi}{n}=\int_{0}^{1}\sin\pi x\,\mathrm{d}x=\frac{2}{\pi}\gsqstop{}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[33]{定积分定义计算极限的本质}
+\gsqpara{往届期末考试或者早年(尤其是 21 年之前的)考研基本都是转化为从 0 到 1 的定积分，不过现在考试和考研的题目也在卷，这就导致了\gsqsuppref{31}的套路快不太行了(不过别担心，至少校内考试应该还是够的)，出现了各种围绕定义的花活(比如区间不等分、微元矩形高的选取位置等)\gsqstop{} \gsqred{追本溯源，还是考察大家对本质定义的掌握，只会无脑背结论和技巧是不行的\gsqstop{}}所以思来想去，还是把这部分内容写上吧\gsqstop{} \gsqgrayC{(ps. 当年我面试学院讲师团讲的就是这个，好怀念啊)}}
+\gsqpara{实际上书上 4-1 节对于定积分的本质定义已经做了很通俗易懂的介绍：大化小，常化变，近似求和，取极限\gsqstop{}}
+\gsqpara{\gsqgrayC{(我测，甚至还很押韵)}}
+\gsqpara{大化小是指将积分区间分割成若干个小区间；常化变是指用代数式表达出每个矩形微元的面积；近似求和是指对所有矩形微元的面积进行相加；取极限则意味着分割的小区间中长度的最大者足够小，此时矩形取得也足够小，则就可以覆盖到图像和坐标轴所围的面积\gsqstop{}}
+\gsqpara{因此，如果想在这里玩出花活，可以动手脚的地方就是大化小和常化变这两个部分\gsqstop{}}
+\gsqpara{下面一图以蔽之来解释为何\gsqsuppref{31}中我们需要提 $\dfrac{1}{n}$ 与凑 $\dfrac{k}{n}$\gsqstop{}}
+\gsqpara{对于 $\displaystyle \int_{0}^{1}f(x)\mathrm{d}x$ 这个积分，我们首先将 $[0,1]$ 的积分区间进行 $n$ 等分，这样就得到了 $n$ 个分点，分别是}
+\gsqdisp{0,\ \frac{1}{n},\ \frac{2}{n},\ \cdots,\ \frac{k}{n},\ \cdots,\ 1.}
+\gsqpara{这里我们取分点的间隔长度 $\dfrac{1}{n}$ 作为小矩形的底；第 $k$ 个分点所对应的函数值 $f\left(\dfrac{k}{n}\right)$ 作为小矩形的高，这样每个小矩形的面积就可以表示为 $S_{\text{矩形}}=\dfrac{1}{n}f\left(\dfrac{k}{n}\right)$\gsqstop{} 由于我们进行了 $n$ 等分区间，因此这个定积分的值可以近似表示为 $\displaystyle \int_{0}^{1}f(x)\mathrm{d}x\approx\sum\limits_{k=1}^{n}\dfrac{1}{n}f\left(\dfrac{k}{n}\right)$，接下来只需要让区间分割得足够细，即 $n\to\infty$ 时，矩形的面积之和就可以覆盖到整个定积分所表示的面积，因此就有 $\displaystyle \int_{0}^{1}f(x)\mathrm{d}x=\lim\limits_{n\to\infty}\dfrac{1}{n}\sum\limits_{k=1}^{n}f\left(\dfrac{k}{n}\right)$\gsqstop{} 这就是\gsqsuppref{31}提 $\dfrac{1}{n}$ 与凑 $\dfrac{k}{n}$ 的原理\gsqstop{}}
+\gsqfig[346.8bp]{p133_00_22e483b8ee.png}
+\gsqpara{上述是最简单的一个情形\gsqstop{} 接下来我们分别讨论大化小和常化变可以有什么花活\gsqstop{}}
+\gsqpara{对于大化小，即\gsqred{区间的分割方法(矩形微元底的选取)}上，我们之前是在 $[0,1]$ 上分割，实际上也可以拓展到 $[a,b]$\gsqstop{} (例如总习题四 $T_{1}(5)$ 就是如此)}
+\gsqpara{仿照前面的微元法思想，我们首先需要对 $[a,b]$ 进行 $n$ 等分，那么每个分割区间的长度就是 $\dfrac{b-a}{n}$，此时的 $n$ 个分点就是}
+\gsqdisp{a,\ a+\frac{b-a}{n}\cdot1,\ a+\frac{b-a}{n}\cdot2,\ \cdots,\ a+\frac{b-a}{n}\cdot k,\ \cdots,\ b.}
+\gsqpara{类似地，每个小矩形微元的面积就可以表示为 $S_{\text{矩形}}=\dfrac{b-a}{n}f\left(a+\dfrac{b-a}{n}\cdot k\right)$，那么此时近似求和再取极限，该积分的值就可以表示为 $\displaystyle \int_{a}^{b}f(x)\mathrm{d}x=\lim\limits_{n\to\infty}\dfrac{b-a}{n}\sum\limits_{k=1}^{n}f\left(a+\dfrac{b-a}{n}\cdot k\right)$\gsqstop{}}
+\gsqpara{特殊地，如果区间是 $[0,1]$，除了 $n$ 等分，我们也可以选择进行 $2n$ 等分，此时的分点为}
+\gsqdisp{0,\ \frac{1}{2n},\ \frac{2}{2n},\ \cdots,\ \frac{k}{2n},\ \cdots,\ 1\ ,}
+\gsqpara{每个矩形微元的面积为 $S_{\text{矩形}}=\dfrac{1}{2n}f\left(\dfrac{k}{2n}\right)$，此时则需要求和到 $2n$，所以 $\displaystyle \int_{0}^{1}f(x)\mathrm{d}x=\lim\limits_{n\to\infty}\dfrac{1}{2n}\sum\limits_{k=1}^{2n}f\left(\dfrac{k}{2n}\right)$\gsqstop{}}
+\gsqpara{除了 $2n$ 等分，脑洞还可以开一下，不妨尝试一下等差数列与等比数列的划分\gsqstop{} 下面以公差为 $l$ 为例说明\gsqstop{}}
+\gsqpara{下图为公差为 $l$ 的划分情况，即每个分割区间的长度为 $l$，$2l$，$\cdots$，$nl$，由于 $l$ 是个中间量，不能出现在最后的表达式中，我们可以通过其与区间总长度的关系来解出具体表达式\gsqstop{} 通过等差数列求和，可以得到}
+\begin{gsqkeep}
+\gsqdisp{l+2l+\cdots+nl=\frac{n(l+nl)}{2}=1\Rightarrow l=\frac{2}{n(n+1)}\gsqstop{}}
+\gsqfig[351.5bp]{p134_00_98c86d36bd.png}
+\end{gsqkeep}
+\gsqpara{此时我们就可以求得第 $k$ 个分点的坐标为 $x=l+2l+\cdots+kl=\dfrac{k(l+kl)}{2}=\dfrac{k(k+1)}{n(n+1)}$，这个分点对应得函数值为 $f\left(\dfrac{k(k+1)}{n(n+1)}\right)$，作为矩形微元的高；而矩形微元的底的长度就是 $kl=\dfrac{2k}{n(n+1)}$，所以定积分的表达式为 $\displaystyle \int_{0}^{1}f(x)\mathrm{d}x=\lim\limits_{n\to\infty}\dfrac{2}{n(n+1)}\sum\limits_{k=1}^{n}kf\left(\dfrac{k(k+1)}{n(n+1)}\right)$\gsqstop{}}
+\gsqpara{对于等比数列划分推导同理，这里不再赘述\gsqstop{} 需要说明的是，之所以这样分割求和取极限后不会损失面积精度，是因为我们保证了分割子区间的最大长度始终趋于零\gsqstop{}}
+\gsqpara{说完了大化小，我们来谈谈常化变，即\gsqred{矩形微元高的选取}\gsqstop{} 之前我们计算矩形微元的面积时，使用的都是区间的端点，例如 $S_{\text{矩形}}=\dfrac{1}{n}f\left(\dfrac{k}{n}\right)$，这里取的是 $\left[\dfrac{k-1}{n},\dfrac{k}{n}\right]$ 区间的右端点，实际上取左端点也是可以的，即 $S_{\text{矩形}}=\dfrac{1}{n}f\left(\dfrac{k-1}{n}\right)$，因为被积函数 $f$ 是连续的，只要保证了分割子区间的最大长度趋于零，那么左右端点取极限时就会靠得无限近，自然取哪个端点都可以\gsqstop{}}
+\gsqpara{除了取区间端点，我们也可以取区间的算术平均值、几何平均值、定比分点\gsqstop{} 例如取区间 $\left[\dfrac{k-1}{n},\dfrac{k}{n}\right]$ 的算术平均值(中点)作为矩形微元的高，即 $S_{\text{矩形}}=\dfrac{1}{n}f\left(\dfrac{2k-1}{2n}\right)$；取几何平均值，则为 $S_{\text{矩形}}=\dfrac{1}{n}f\left(\dfrac{\sqrt{(k-1)k}}{n}\right)$；定比分点，将 $\left[\dfrac{k-1}{n},\dfrac{k}{n}\right]$ 分为 $1:\lambda$ 两段，取分点对应的函数值作为高，则有 $S_{\text{矩形}}=\dfrac{1}{n}f\left(\dfrac{k-1}{n}+\dfrac{1}{(1+\lambda)}\cdot\dfrac{1}{n}\right)$\gsqstop{}}
+\gsqfig[345.9bp]{p135_00_ccabe4a9e6.png}
+\gsqpara{综上所述，定积分定义计算极限的本质涉及到\gsqred{矩形微元底的选取(区间的分割方法)和矩形微元高的选取}\gsqstop{} 上述情形还可以进行排列组合，\gsqred{变化无穷尽也，想要全背下来几乎是不可能的(就算背下来过几天就忘了)}，所以大家需要掌握这种思想\gsqstop{}}
+\gsqpara{接下来放一些\gsqred{根本没有必要背}的结论，大家可以猜一猜这些形式的定积分，它们的区间和矩形的高是怎么划分和选取的\gsqstop{}}
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}l@{\hspace{18bp}}l@{}}
+\gsqrefnumcircle{1} $\dm{\int_{0}^{1}f(x)\mathrm{d}x=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}f\left(\frac{k-1}{n}\right)}$ & \gsqrefnumcircle{2} $\dm{\int_{0}^{1}f(x)\mathrm{d}x=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}f\left(\frac{k}{n}\right)}$ \\[6bp]
+\gsqrefnumcircle{3} $\dm{\int_{0}^{1}f(x)\mathrm{d}x=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}f\left(\frac{2k-1}{2n}\right)}$ & \gsqrefnumcircle{4} $\dm{\int_{0}^{1}f(x)\mathrm{d}x=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}f\left(\frac{\sqrt{(k-1)k}}{n}\right)}$ \\[6bp]
+\gsqrefnumcircle{5} $\dm{\int_{0}^{1}f(x)\mathrm{d}x=\lim_{n\to\infty}\frac{2}{n(n+1)}\sum_{k=1}^{n}kf\left(\frac{k(k+1)}{n(n+1)}\right)}$ & \gsqrefnumcircle{6} $\dm{\int_{0}^{1}f(x)\mathrm{d}x=\lim_{n\to\infty}\frac{2}{n(n+1)}\sum_{k=1}^{n}kf\left(\frac{2k^{2}}{n(n+1)}\right)}$ \\[6bp]
+\gsqrefnumcircle{7} $\dm{\int_{0}^{1}f(x)\mathrm{d}x=\lim_{n\to\infty}\frac{2}{n(n+1)}\sum_{k=1}^{n}kf\left(\frac{k\sqrt{k^{2}-1}}{n(n+1)}\right)}$ & \gsqrefnumcircle{8} $\dm{\int_{0}^{1}f(x)\mathrm{d}x=\lim_{n\to\infty}\frac{1}{2^{n}-1}\sum_{k=1}^{n}2^{k-1}f\left(\frac{2^{k}-1}{2^{n}-1}\right)}$ \\
+\end{tabular}\end{adjustbox}
+\end{center}
+\gsqpara*{\gsqrefnumcircle{9} $\dm{\int_{0}^{1}f(x)\mathrm{d}x=\lim_{n\to\infty}\frac{1}{2^{n}-1}\sum_{k=1}^{n}2^{k-1}f\left(\frac{\sqrt{(2^{k-1}-1)(2^{k}-1)}}{2^{n}-1}\right)}$}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{单项选择题\gsqstop{}}
+\gsqgridone{1}{设 $\dm{f(x)=\int_{0}^{1-\cos x}\sin t^{2}\,\mathrm{d}t}$，$\dm{g(x)=\frac{x^{5}}{5}+\frac{x^{6}}{6}}$，则当 $x\to0$ 时，$f(x)$ 是 $g(x)$ 的（\quad）；}
+\gsqchoices{低阶无穷小}{高阶无穷小}{等价无穷小}{同阶但非等价无穷小}
+\gsqgridone{2}{设 $f(x)$ 有连续一阶导数，$f(0)=0$，$f'(0)\neq0$，$\dm{F(x)=\int_{0}^{x}(x^{2}-t^{2})f(t)\,\mathrm{d}t}$，且当 $x\to0$ 时，$F'(x)$ 与 $x^{k}$ 为同阶无穷小，则 $k$ 等于（\quad）；}
+\gsqchoices{1}{2}{3}{4}
+\gsqgridone{3}{将 $x\to0^{+}$ 时的无穷小 $\dm{\alpha=\int_{0}^{x}\cos t^{2}\,\mathrm{d}t}$，$\dm{\beta=\int_{0}^{x^{2}}\tan\sqrt{t}\,\mathrm{d}t}$，$\dm{\gamma=\int_{0}^{\sqrt{x}}\sin t^{3}\,\mathrm{d}t}$ 排序，使排在后面的是前一个的高阶无穷小，则正确的排列次序是（\quad）\gsqstop{}}
+\gsqchoices{$\alpha,\beta,\gamma$}{$\alpha,\gamma,\beta$}{$\beta,\alpha,\gamma$}{$\beta,\gamma,\alpha$}
+\gsqanswer{(1) B；(2) C；(3) B}
+\gsqsolutionmark
+\gsqsub{(1)}{比较两个函数在原点附近的阶，使用洛必达法则\gsqstop{}}
+\gsqnotice{别忘了上下限也要导}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\lim_{x\to0}\frac{f(x)}{g(x)}&=\lim_{x\to0}\frac{{\displaystyle \int_{0}^{1-\cos x}}\,\sin t^{2}\mathrm{d}t}{\frac{x^{5}}{5}+\frac{x^{6}}{6}}\xlongequal{\text{洛必达}}\lim_{x\to0}\frac{\sin x\sin(1-\cos x)^{2}}{x^{4}+x^{5}}\\&=\lim_{x\to0}\frac{(1-\cos x)^{2}}{x^{3}+x^{4}}=\lim_{x\to0}\frac{\frac{1}{4}x^{4}}{x^{3}+x^{4}}=0.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(2)}{\gsqred{本题是好题}\gsqstop{} 变限积分同时含有 $t,x$，不能直接导，需要稍做处理\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{F(x)=x^{2}\int_{0}^{x}f(t)\mathrm{d}t-\int_{0}^{x}t^{2}f(t)\mathrm{d}t,\ F'(x)=2x\int_{0}^{x}f(t)\mathrm{d}t+x^{2}f(x)-x^{2}f(x)=2x\int_{0}^{x}f(t)\mathrm{d}t.}
+\gsqpara{要想为同阶无穷小，则需要满足}
+\gsqdisp{\lim_{x\to0}\frac{F'(x)}{x^{k}}=\lim_{x\to0}\frac{2x{\displaystyle \int_{0}^{x}}\,f(t)\mathrm{d}t}{x^{k}}=2\lim_{x\to0}\frac{{\displaystyle \int_{0}^{x}}\,f(t)\mathrm{d}t}{x^{k-1}}\xlongequal{\text{洛必达}}2\lim_{x\to0}\frac{f(x)}{(k-1)x^{k-2}}=C\neq0}
+\gsqpara{展开，得到 ${\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)}{(k-1)x^{k-2}}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(0)+f'(0)x}{(k-1)x^{k-2}}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f'(0)}{(k-1)x^{k-3}}$\gsqstop{} 上述极限存在且不为零，则 $k=3$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{\gsqmethodinline{法一：利用无穷小的比较\gsqstop{}}}
+\begin{gsqsubflow}
+\gsqdisp{\lim_{x\to0}\frac{\alpha}{\beta}=\lim_{x\to0}\frac{{\displaystyle \int_{0}^{x}}\,\cos t^{2}\mathrm{d}t}{{\displaystyle \int_{0}^{x^{2}}}\,\tan\sqrt{t}\,\mathrm{d}t}=\lim_{x\to0}\frac{\cos x^{2}}{2x\tan x}=\infty\Rightarrow\beta\text{ 是 }\alpha\text{ 的高阶无穷小；}}
+\gsqdisp{\lim_{x\to0}\frac{\beta}{\gamma}=\lim_{x\to0}\frac{{\displaystyle \int_{0}^{x^{2}}}\,\tan\sqrt{t}\,\mathrm{d}t}{{\displaystyle \int_{0}^{\sqrt{x}}}\,\sin t^{3}\mathrm{d}t}=\lim_{x\to0}\frac{2x\tan x}{\frac{1}{2}x^{-\frac{1}{2}}\sin x^{\frac{3}{2}}}=4\lim_{x\to0}\frac{x^{2}}{x}=0\Rightarrow\beta\text{ 是 }\gamma\text{ 的高阶无穷小\gsqstop{}}}
+\gsqpara{所以 $\beta$ 排在最后，选项只有一个(B)满足题意，直接选，不用比较剩下的了\gsqstop{}}
+\gsqpara{如果你非要比较的话也不是不行，就应试来说做到上一步就可以结束战斗了：}
+\gsqdisp{\lim_{x\to0}\frac{\alpha}{\gamma}=\lim_{x\to0}\frac{{\displaystyle \int_{0}^{x}}\,\cos t^{2}\mathrm{d}t}{{\displaystyle \int_{0}^{\sqrt{x}}}\,\sin t^{3}\mathrm{d}t}=\lim_{x\to0}\frac{\cos x^{2}}{\frac{1}{2}x^{-\frac{1}{2}}\sin x^{\frac{3}{2}}}=\infty\Rightarrow\gamma\text{ 是 }\alpha\text{ 的高阶无穷小\gsqstop{}}}
+\gsqmethod{法二：阶的估计\gsqstop{}}
+\gsqpara{要我说这么做你就慢了\gsqstop{} jpg，下面介绍一种更快的方法\gsqstop{}}
+\par\gsqclearwrap
+\end{gsqsubflow}
+\begin{gsqconclusion}[34]{变限积分阶的估计}
+\gsqpara{只知道被积函数和上限函数的阶数时，可以先估计变限积分的大小\gsqstop{} 这里 $m>0$、$n>-1$，被积函数在相应区间内可积\gsqstop{}}
+\begin{gsqbox}
+\gsqdisp{\text{若 }\varphi(x)=O(|x|^{m}),\quad f(t)=O(|t|^{n}),\quad\text{则 }\int_{0}^{\varphi(x)}f(t)\,\mathrm{d}t=O\!\left(|x|^{m(n+1)}\right).}
+\end{gsqbox}
+\gsqpara{由大 $O$ 的定义，在零点附近可取常数 $C_1,C_2>0$，使 $|\varphi(x)|\leqslant C_1|x|^m$，$|f(t)|\leqslant C_2|t|^n$\gsqstop{} 于是}
+\gsqdisp{\left|\int_0^{\varphi(x)}f(t)\,\mathrm{d}t\right|\leqslant C_2\int_0^{|\varphi(x)|}u^n\,\mathrm{d}u
+=\frac{C_2}{n+1}|\varphi(x)|^{n+1}\leqslant\frac{C_2 C_1^{n+1}}{n+1}|x|^{m(n+1)}.}
+\gsqnotice{大 $O$ 只给出上界，不能直接断言商趋于非零常数\gsqstop{} 若要确定等价无穷小，还需找出首个非零项\gsqstop{}}
+\gsqpara{阶的运算规则可参考\gsqsuppref{21}\gsqstop{}}
+\gsqsuppexample{01}{习题 4-3 第 1(3) 题}{当 $x\to0$ 时，}
+\gsqpara{对于 $\alpha$，$\cos t^2\sim1$，所以 $\alpha\sim x$，是 1 阶无穷小；}
+\gsqpara{对于 $\beta$，$\tan\sqrt{t}\sim t^{1/2}$，上限为 $x^2$，所以 $\beta\sim\dfrac23|x|^3$，是 3 阶无穷小；}
+\gsqpara{对于 $\gamma$，$\sin t^3\sim t^3$，上限为 $\sqrt{x}$，所以 $\gamma\sim\dfrac14x^2$，是 2 阶无穷小\gsqstop{}}
+\gsqpara{这样我们就通过口算快速判断了阶数\gsqstop{}}
+\end{gsqconclusion}
+\begin{gsqpairstart}
+\gsqquestion{2}{设 $f(x)$ 在 $(-\infty,+\infty)$ 上连续，$c$ 为某常数，且对任意 $x\in(-\infty,+\infty)$，有 $\dm{\int_{c}^{x}f(t)\,\mathrm{d}t=5x^{3}+40}$，则 $f(x)=\underline{\hspace{2.5cm}}$，$c=\underline{\hspace{2.5cm}}$\gsqstop{}}
+\gsqanswer{$15x^2$、$-2$}
+\gsqsolutionlead{两边对 $x$ 求导，则有 $f(x)=15x^{2}$，代入 $x=0$，则有 $\displaystyle \int_{c}^{0}f(x)\mathrm{d}x=\int_{c}^{0}15x^{2}\mathrm{d}x=-5c^{3}=40\Rightarrow c=-2$\gsqstop{}}{}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{试求函数 $\dm{y=\int_{0}^{x}\sin t\,\mathrm{d}t}$ 在 $x=0$ 及 $x=\frac{\pi}{4}$ 处的导数\gsqstop{}}
+\gsqanswer{$y'(0)=0$，$y'(\pi/4)=\dfrac{\sqrt{2}}{2}$}
+\gsqsolutiondisp{y'=\sin x,\ y'(0)=0,\ y'\left(\frac{\pi}{4}\right)=\frac{\sqrt{2}}{2}\gsqstop{}}
+
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{证明：$\sin^{2}x$，$-\cos^{2}x$ 与 $-\frac{1}{2}\cos2x$ 都是同一个函数的原函数\gsqstop{} 你能解释为什么同一个函数的原函数在形式上的这种差异吗？}
+\gsqsolutionmarknote{验证积分结果是否正确，只需要看看求导结果是否等于被积函数就可以了\gsqstop{}}
+\gsqdisp{\frac{\mathrm{d}}{\mathrm{d}x}\left(\sin^{2}x\right)=\frac{\mathrm{d}}{\mathrm{d}x}\left(-\cos^{2}x\right)=\frac{\mathrm{d}}{\mathrm{d}x}\left(-\frac{1}{2}\cos2x\right)=\sin2x.}
+\end{gsqpairstart}
+\gsqpara{不定积分的结果是一个函数族，函数族中的函数不一定都相同\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{用牛顿 - 莱布尼茨公式计算下列积分\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\int_{0}^{1}4x^{2}\,\mathrm{d}x}$；}{2}{$\dm{\int_{1}^{\mathrm{e}}\frac{1}{x}\,\mathrm{d}x}$；}
+\gsqgridtwo{3}{$\dm{\int_{0}^{\pi}\sin x\,\mathrm{d}x}$；}{4}{$\dm{\int_{-1}^{1}|x|\,\mathrm{d}x}$；}
+\gsqgridtwo{5}{$\dm{\int_{0}^{a}(3x^{2}-x+1)\,\mathrm{d}x}$；}{6}{$\dm{\int_{1}^{2}\left(x^{2}+\frac{1}{x^{4}}\right)\mathrm{d}x}$；}
+\gsqgridtwo{7}{$\dm{\int_{4}^{9}\sqrt{x}\,(1+\sqrt{x})\,\mathrm{d}x}$；}{8}{$\dm{\int_{\frac{1}{\sqrt{3}}}^{\sqrt{3}}\frac{1}{1+x^{2}}\,\mathrm{d}x}$；}
+\gsqgridtwo{9}{$\dm{\int_{0}^{\sqrt{3}a}\frac{1}{a^{2}+x^{2}}\,\mathrm{d}x}$；}{10}{$\dm{\int_{-1}^{0}\frac{3x^{4}+3x^{2}+1}{1+x^{2}}\,\mathrm{d}x}$；}
+\gsqgridtwo{11}{$\dm{\int_{0}^{\frac{\pi}{4}}\tan^{2}x\,\mathrm{d}x}$；}{12}{$\dm{\int_{0}^{\frac{\pi}{3}}\left(\frac{\sqrt{3}}{2}\cos x-\frac{1}{2}\sin x\right)\mathrm{d}x}$；}
+\gsqgridone{13}{设 $\dm{f(x)=\begin{cases}x,&x\leqslant0,\\x^{2},&x>0,\end{cases}}$ 求 $\dm{\int_{-1}^{1}f(x)\,\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{HS}=\dfrac{4}{3}x^{3}\big|_{0}^{1}=\dfrac{4}{3}$；}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\mathrm{HS}=\ln|x|\big|_{1}^{{\mathrm{e}}}=1$；}
+\gsqsub{(3)}{$\mathrm{HS}=-\cos x\big|_{0}^{\pi}=2$；}
+\gsqsub{(4)}{$\displaystyle \mathrm{HS}\xlongequal{\text{偶倍奇零}}2\int_{0}^{1}x\,\mathrm{d}x=x^{2}\big|_{0}^{1}=1$；}
+\gsqsub{(5)}{$\mathrm{HS}=\left(x^{3}-\dfrac{1}{2}x^{2}+x\right)\big|_{0}^{a}=a^{3}-\dfrac{a^{2}}{2}+a$；}
+\gsqsub{(6)}{$\mathrm{HS}=\left(\dfrac{1}{3}x^{3}-\dfrac{1}{3}x^{-3}\right)\big|_{1}^{2}=\dfrac{21}{8}$；}
+\gsqsub{(7)}{$\displaystyle \mathrm{HS}=\int_{4}^{9}\left(x^{\frac{1}{2}}+x\right)\mathrm{d}x=\left(\dfrac{2}{3}x^{\frac{3}{2}}+\dfrac{1}{2}x^{2}\right)\big|_{4}^{9}=\dfrac{271}{6}$；}
+\gsqsub{(8)}{$\mathrm{HS}=\arctan x\big|_{\frac{1}{\sqrt{3}}}^{\sqrt{3}}=\dfrac{\pi}{6}$；}
+\gsqsub{(9)}{$\displaystyle \mathrm{HS}=\dfrac{1}{a^{2}}\int_{0}^{\sqrt{3}a}\dfrac{1}{1+\left(\frac{x}{a}\right)^{2}}\mathrm{d}x=\dfrac{1}{a}\int_{0}^{\sqrt{3}a}\dfrac{1}{1+\left(\frac{x}{a}\right)^{2}}\mathrm{d}\left(\dfrac{x}{a}\right)=\dfrac{1}{a}\arctan\dfrac{x}{a}\big|_{0}^{\sqrt{3}a}=\dfrac{\pi}{3a}$；}
+\gsqsub{(10)}{$\displaystyle \mathrm{HS}=\int_{-1}^{0}\left(3x^{2}+\dfrac{1}{1+x^{2}}\right)\mathrm{d}x=\left(x^{3}+\arctan x\right)\big|_{-1}^{0}=1+\dfrac{\pi}{4}$；}
+\gsqsub{(11)}{$\displaystyle \mathrm{HS}=\int_{0}^{\frac{\pi}{4}}\left(\sec^{2}x-1\right)\mathrm{d}x=\left(\tan x-x\right)\big|_{0}^{\frac{\pi}{4}}=1-\dfrac{\pi}{4}$；}
+\gsqsub{(12)}{$\displaystyle \mathrm{HS}=\int_{0}^{\frac{\pi}{3}}\cos\left(x+\dfrac{\pi}{6}\right)\mathrm{d}x=\sin\left(x+\dfrac{\pi}{6}\right)\big|_{0}^{\frac{\pi}{3}}=\dfrac{1}{2}$；}
+\gsqsub{(13)}{$\displaystyle \mathrm{HS}=\int_{-1}^{0}x\,\mathrm{d}x+\int_{0}^{1}x^{2}\mathrm{d}x=\dfrac{x^{2}}{2}\big|_{-1}^{0}+\dfrac{x^{3}}{3}\big|_{0}^{1}=-\dfrac{1}{6}$\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{求下列各导数\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\frac{\mathrm{d}}{\mathrm{d}x}\int_{0}^{x}\arctan t\,\mathrm{d}t}$；}{2}{$\dm{\frac{\mathrm{d}}{\mathrm{d}x}\int_{x}^{b}\frac{1}{1+t^{4}}\,\mathrm{d}t}$；}
+\gsqgridtwo{3}{$\dm{\frac{\mathrm{d}}{\mathrm{d}x}\int_{x^{2}}^{x^{3}}\frac{1}{\sqrt{1+t^{4}}}\,\mathrm{d}t}$；}{4}{$\dm{\frac{\mathrm{d}}{\mathrm{d}x}\int_{\sin x}^{\cos x}\cos(\pi t^{2})\,\mathrm{d}t}$；}
+\gsqgridtwo{5}{$\dm{\frac{\mathrm{d}}{\mathrm{d}x}\int_{\sqrt{x}}^{\sqrt[3]{x}}\ln(1+t^{6})\,\mathrm{d}t}$；}{6}{$\dm{\frac{\mathrm{d}}{\mathrm{d}x}\int_{x^{2}}^{x^{3}}(x+t)\varphi(t)\,\mathrm{d}t}$，其中 $\varphi(x)$ 为连续函数\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{HS}=\arctan x$；}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\mathrm{HS}=0-\dfrac{1}{1+x^{4}}=-\dfrac{1}{1+x^{4}}$；}
+\gsqsub{(3)}{$\mathrm{HS}=3x^{2}\cdot\dfrac{1}{\sqrt{1+(x^{3})^{4}}}-2x\cdot\dfrac{1}{\sqrt{1+(x^{2})^{4}}}=\dfrac{3x^{2}}{\sqrt{1+x^{12}}}-\dfrac{2x}{\sqrt{1+x^{8}}}$；}
+\gsqsub{(4)}{$\mathrm{HS}=-\sin x\cos(\pi\cos^{2}x)-\cos x\cos(\pi\sin^{2}x)$；}
+\gsqsub{(5)}{$\mathrm{HS}=\dfrac{1}{3}x^{-\frac{2}{3}}\ln\left[1+\left(x^{\frac{1}{3}}\right)^{6}\right]-\dfrac{1}{2}x^{-\frac{1}{2}}\ln\left[1+\left(x^{\frac{1}{2}}\right)^{6}\right]=\dfrac{1}{3}x^{-\frac{2}{3}}\ln(1+x^{2})-\dfrac{1}{2}x^{-\frac{1}{2}}\ln(1+x^{3})$；}
+\gsqsub{(6)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=\frac{\mathrm{d}}{\mathrm{d}x}\left[x\int_{x^{2}}^{x^{3}}\varphi(t)\mathrm{d}t+\int_{x^{2}}^{x^{3}}t\varphi(t)\mathrm{d}t\right]=\int_{x^{2}}^{x^{3}}\varphi(t)\mathrm{d}t+3x^{3}\varphi(x^{3})-2x^{2}\varphi(x^{2})+3x^{5}\varphi(x^{3})-2x^{3}\varphi(x^{2})\\&=\int_{x^{2}}^{x^{3}}\varphi(t)\mathrm{d}t+3x^{3}(1+x^{2})\varphi(x^{3})-2x^{2}(1+x)\varphi(x^{2})\gsqstop{}\end{aligned}}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{指出下列运算中有无错误，若有错说明错在何处\gsqstop{}}
+\gsqgridone{1}{$\dm{\frac{\mathrm{d}}{\mathrm{d}x}\int_{0}^{x^{3}}\sqrt{1+t}\,\mathrm{d}t=\sqrt{1+x^{3}}}$；}
+\gsqgridone{2}{$\dm{\frac{\mathrm{d}}{\mathrm{d}x}\int_{0}^{x^{3}}\left(\frac{\mathrm{d}}{\mathrm{d}t}\sqrt{1+t}\right)\mathrm{d}t=\sqrt{1+x^{3}}}$；}
+\gsqgridtwo{3}{$\dm{\int_{-1}^{1}\frac{1}{x}\,\mathrm{d}x=\ln|x|\Big|_{-1}^{1}=0}$；}{4}{$\dm{\int_{0}^{2\pi}\sqrt{1-\cos^{2}x}\,\mathrm{d}x=\int_{0}^{2\pi}\sin x\,\mathrm{d}x=-\cos x\Big|_{0}^{2\pi}=0}$\gsqstop{}}
+\gsqanswer{(1)–(4) 均有错误}
+\gsqsolutionmark
+\gsqsub{(1)}{错，上限没导，应为 $3x^{2}\sqrt{1+x^{3}}$；}
+\end{gsqpairstart}
+\gsqsub{(2)}{错，$\displaystyle \mathrm{HS}=\dfrac{\mathrm{d}}{\mathrm{d}x}\int_{0}^{x^{3}}\dfrac{1}{2}(1+t)^{-\frac{1}{2}}\mathrm{d}t=\dfrac{3}{2}x^{2}(1+x^{3})^{-\frac{1}{2}}$；}
+\gsqsub{(3)}{错，发散的瑕积分不能在包含瑕点的积分域内用偶倍奇零，$x=0$ 为瑕点；}
+\gsqsub{(4)}{错，根号开出来要带绝对值\gsqstop{} $\displaystyle \mathrm{HS}=\int_{0}^{2\pi}|\sin x|\mathrm{d}x=\int_{0}^{\pi}\sin x\,\mathrm{d}x-\int_{\pi}^{2\pi}\sin x\,\mathrm{d}x=4$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{设 $k$ 为正整数，试证明下列各题\gsqstop{}}
+\gsqgridfour{1}{$\dm{\int_{-\pi}^{\pi}\cos kx\,\mathrm{d}x=0}$；}{2}{$\dm{\int_{-\pi}^{\pi}\sin kx\,\mathrm{d}x=0}$；}{3}{$\dm{\int_{-\pi}^{\pi}\cos^{2}kx\,\mathrm{d}x=\pi}$；}{4}{$\dm{\int_{-\pi}^{\pi}\sin^{2}kx\,\mathrm{d}x=\pi}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\displaystyle \mathrm{HS}\xlongequal{\text{偶倍奇零}}2\int_{0}^{\pi}\cos kx\,\mathrm{d}x=\dfrac{2}{k}\sin kx\big|_{0}^{\pi}=0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\mathrm{HS}\xlongequal{\text{偶倍奇零}}0$\gsqstop{}}
+\gsqsub{(3)}{$\displaystyle \mathrm{HS}\xlongequal{\text{偶倍奇零}}2\int_{0}^{\pi}\cos^{2}kx\,\mathrm{d}x=\int_{0}^{\pi}(1+\cos2kx)\mathrm{d}x=\pi$\gsqstop{}}
+\gsqsub{(4)}{$\displaystyle \mathrm{HS}\xlongequal{\text{偶倍奇零}}2\int_{0}^{\pi}\sin^{2}kx\,\mathrm{d}x=\int_{0}^{\pi}(1-\cos2kx)\mathrm{d}x=\pi$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{设 $k$ 及 $m$ 为正整数，且 $k\neq m$，试证明下列各题\gsqstop{}}
+\gsqgridthree{1}{$\dm{\int_{-\pi}^{\pi}\cos kx\sin mx\,\mathrm{d}x=0}$；}{2}{$\dm{\int_{-\pi}^{\pi}\sin kx\sin mx\,\mathrm{d}x=0}$；}{3}{$\dm{\int_{-\pi}^{\pi}\cos kx\cos mx\,\mathrm{d}x=0}$\gsqstop{}}
+\gsqsolutionmarknote{用积化和差}
+\gsqsub{(1)}{$\cos kx\sin mx$ 是奇函数，直接用偶倍奇零；}
+\end{gsqpairstart}
+\gsqsub{(2)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=-\frac{1}{2}\int_{-\pi}^{\pi}\left[\cos(k+m)x-\cos(k-m)x\right]\mathrm{d}x\xlongequal{\text{偶倍奇零}}-\int_{0}^{\pi}\left[\cos(k+m)x-\cos(k-m)x\right]\mathrm{d}x\\&=-\left[\frac{\sin(k+m)x}{k+m}-\frac{\sin(k-m)x}{k-m}\right]_{0}^{\pi}=0;\end{aligned}}}
+\gsqsub{(3)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=\frac{1}{2}\int_{-\pi}^{\pi}\left[\cos(k+m)x+\cos(k-m)x\right]\mathrm{d}x\xlongequal{\text{偶倍奇零}}\int_{0}^{\pi}\left[\cos(k+m)x+\cos(k-m)x\right]\mathrm{d}x\\&=\left[\frac{\sin(k+m)x}{k+m}+\frac{\sin(k-m)x}{k-m}\right]_{0}^{\pi}=0.\end{aligned}}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{求由参数方程
+\gsqdisp{x=\int_{0}^{t}\sin^{2}s\,\mathrm{d}s,\qquad y=\int_{0}^{t^{2}}\cos\sqrt{s}\,\mathrm{d}s}
+所确定的函数 $y=f(x)$ 的一阶导数\gsqstop{}}
+\gsqeditornote{真是综综又合合啊\gsqstop{}}
+\gsqsolutiondisp{\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{\frac{\mathrm{d}y}{\mathrm{d}t}}{\frac{\mathrm{d}x}{\mathrm{d}t}}=\frac{2t\cos t}{\sin^{2}t}=2t\cot t\csc t.}
+
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{求由方程
+\gsqdisp{\int_{0}^{x^{2}}t\mathrm{e}^{t}\,\mathrm{d}t+\int_{0}^{y}\mathrm{e}^{t^{2}}\,\mathrm{d}t=0}
+所确定的函数 $y=f(x)$ 的一阶及二阶导数\gsqstop{}}
+\gsqsolutionlead{注意这是一个隐函数方程，两边对 $x$ 求导，$2x^{3}{\mathrm{e}}^{x^{2}}+y'{\mathrm{e}}^{y^{2}}=0\Rightarrow y'=-2x^{3}{\mathrm{e}}^{x^{2}-y^{2}}$，}{}
+\end{gsqpairstart}
+\gsqpara{两边再对 $x$ 求导，$6x^{2}{\mathrm{e}}^{x^{2}}+4x^{4}{\mathrm{e}}^{x^{2}}+y''{\mathrm{e}}^{y^{2}}+2y(y')^{2}{\mathrm{e}}^{y^{2}}=0$，整理得到 $y''=-2x^{2}{\mathrm{e}}^{x^{2}-2y^{2}}\left[(3+2x^{2}){\mathrm{e}}^{y^{2}}+4x^{4}y{\mathrm{e}}^{x^{2}}\right]$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{设
+\gsqdisp{f(x)=\begin{cases}x^{2},&x\in[0,1),\\x,&x\in[1,2]\gsqstop{}\end{cases}}
+求 $\dm{\Phi(x)=\int_{0}^{x}f(t)\,\mathrm{d}t}$ 在 $[0,2]$ 上的表达式，并讨论 $\Phi(x)$ 在 $[0,2]$ 上的连续性\gsqstop{}}
+\gsqnotice{注意要根据分段函数定义域和变限积分的上下限拆区间\gsqstop{}}
+\gsqsolutiondisp{0\leqslant x\leqslant1,\ \Phi(x)=\int_{0}^{x}x^{2}\mathrm{d}x=\frac{x^{3}}{3};\ 1\leqslant x\leqslant2,\ \Phi(x)=\int_{0}^{1}x^{2}\mathrm{d}x+\int_{1}^{x}x\,\mathrm{d}x=\frac{x^{2}}{2}-\frac{1}{6}\gsqstop{}}
+
+\end{gsqpairstart}
+\gsqdisp{\Phi(x)=\begin{dcases}\frac{x^{3}}{3},&x\in[0,1)\\ \frac{x^{2}}{2}-\frac{1}{6},&x\in[1,2]\end{dcases},\ \Phi(1^{-})=\Phi(1)=\Phi(1^{+})=\frac{1}{3},\ \text{所以 }\Phi(x)\in C[0,2]\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{求下列极限\gsqstop{}}
+\gsqgridone{1}{$\dm{\lim_{x\to0}\frac{{\displaystyle \int_{0}^{x}}\,\cos t^{2}\,\mathrm{d}t}{x}}$；}
+\gsqgridone{2}{$\dm{\lim_{x\to0}\frac{\left({\displaystyle \int_{0}^{x}}\,\mathrm{e}^{t^{2}}\,\mathrm{d}t\right)^{2}}{{\displaystyle \int_{0}^{x}}\,t\mathrm{e}^{2t^{2}}\,\mathrm{d}t}}$；}
+\gsqgridone{3}{$\dm{\lim_{x\to0^{+}}\frac{{\displaystyle \int_{0}^{\sin x}}\,\sqrt{\tan t}\,\mathrm{d}t}{{\displaystyle \int_{0}^{\tan x}}\,\sqrt{\sin t}\,\mathrm{d}t}}$；}
+\gsqgridone{4}{$\dm{\lim_{x\to+\infty}\frac{{\displaystyle \int_{0}^{x}}\,\arctan^{2}t\,\mathrm{d}t}{\sqrt{1+x^{2}}}}$；}
+\gsqgridone{5}{$\dm{\lim_{x\to+\infty}\frac{{\displaystyle \int_{0}^{x}}\,\mathrm{e}^{t^{2}}\,\mathrm{d}t}{{\displaystyle \int_{0}^{x}}\,\mathrm{e}^{2t^{2}}\,\mathrm{d}t}}$\gsqstop{}}
+\gsqsolutionmarknote{变限积分也是可以把被积函数展开的，下面以第一题为例说明\gsqstop{}}
+\gsqsub{(1)}{\gsqmethodinline{法一：洛必达法则}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\lim_{x\to0}\cos x^{2}=1;}
+\gsqmethod{法二：Taylor 展开}
+\gsqdisp{\mathrm{HS}=\lim_{x\to0}\frac{{\displaystyle \int_{0}^{x}}\,(1+o(1))\mathrm{d}t}{x}=\lim_{x\to0}\frac{x+o(x)}{x}=1;}
+\end{gsqsubflow}
+\gsqsub{(2)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{2{\mathrm{e}}^{x^{2}}{\displaystyle \int_{0}^{x}}\,{\mathrm{e}}^{t^{2}}\mathrm{d}t}{x{\mathrm{e}}^{2x^{2}}}=2{\displaystyle \lim\limits_{x\to0}}\,\dfrac{{\displaystyle \int_{0}^{x}}\,{\mathrm{e}}^{t^{2}}\mathrm{d}t}{x}\cdot{\displaystyle \lim\limits_{x\to0}}\,\dfrac{1}{{\mathrm{e}}^{x^{2}}}=2\cdot1\cdot1=2$；}
+\gsqsub{(3)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0^{+}}}\,\dfrac{\cos x\sqrt{\tan(\sin x)}}{\sec^{2}x\sqrt{\sin(\tan x)}}={\displaystyle \lim\limits_{x\to0^{+}}}\,\dfrac{\sqrt{\tan(\sin x)}}{\sqrt{\sin(\tan x)}}={\displaystyle \lim\limits_{x\to0^{+}}}\,\dfrac{\sqrt{x}}{\sqrt{x}}=1$；}
+\gsqsub{(4)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{\arctan^{2}x}{\frac{x}{\sqrt{1+x^{2}}}}=\dfrac{\pi^{2}}{4}{\displaystyle \lim\limits_{x\to+\infty}}\,\dfrac{\sqrt{1+x^{2}}}{x}=\dfrac{\pi^{2}}{4}$；}
+\gsqsub{(5)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to+\infty}}\,\dfrac{{\mathrm{e}}^{x^{2}}}{{\mathrm{e}}^{2x^{2}}}={\displaystyle \lim\limits_{x\to+\infty}}\,{\mathrm{e}}^{-x^{2}}=0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导且 $f'(x)\leqslant0$，
+\gsqdisp{F(x)=\frac{1}{x-a}\int_{a}^{x}f(t)\,\mathrm{d}t.}
+证明：在 $(a,b)$ 内有 $F'(x)\leqslant0$\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]F'(x)&=-\frac{1}{(x-a)^{2}}\int_{a}^{x}f(t)\mathrm{d}t+\frac{1}{x-a}f(x)=\frac{(x-a)f(x)-{\displaystyle \int_{a}^{x}}\,f(t)\mathrm{d}t}{(x-a)^{2}}\xlongequal{\text{积分中值定理}}\frac{(x-a)f(x)-(x-a)f(\xi)}{(x-a)^{2}}\\&=\frac{f(x)-f(\xi)}{x-a},\ a\leqslant\xi\leqslant x\end{aligned}}
+
+\end{gsqpairstart}
+\gsqpara{由于 $f'(x)\leqslant0$，所以 $f(\xi)\geqslant f(x)$，进而 $F'(x)\leqslant0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{设函数 $f(x)$ 在 $x=1$ 的某邻域内可导，且 $f(1)=0$，$\dm{\lim_{x\to1}f'(x)=1}$，计算
+\gsqdisp{\lim_{x\to1}\frac{{\displaystyle \int_{1}^{x}}\,\left[t{\displaystyle \int_{t}^{1}}\,f(u)\,\mathrm{d}u\right]\mathrm{d}t}{(1-x)^{3}}\gsqstop{}}}
+\gsqeditornote{本题实际上是累次积分，到下册其实还可以包装一层交换积分次序}
+\gsqsolutionmarknote{记 $\displaystyle g(t)=t\int_{t}^{1}f(u)\mathrm{d}u$，那么}
+
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\lim_{x\to1}\frac{{\displaystyle \int_{1}^{x}}\,g(t)\mathrm{d}t}{(1-x)^{3}}=\lim_{x\to1}\frac{g(x)}{-3(1-x)^{2}}=-\frac{1}{3}\lim_{x\to1}\frac{x{\displaystyle \int_{x}^{1}}\,f(u)\mathrm{d}u}{(1-x)^{2}}=\frac{1}{6}\lim_{x\to1}\frac{{\displaystyle \int_{x}^{1}}\,f(u)\mathrm{d}u-xf(x)}{1-x}\\&=-\frac{1}{6}\lim_{x\to1}\left[-f(x)-f(x)-xf'(x)\right]=\frac{1}{6}\gsqstop{}\end{aligned}}
+\gsqpara{熟练了以后就不用令了，直接洛脱掉最外层的积分，然后再洛脱掉内层积分\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{16}{求下列极限\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\lim_{n\to\infty}\left(\frac{n}{n^{2}+1^{2}}+\frac{n}{n^{2}+2^{2}}+\cdots+\frac{n}{n^{2}+n^{2}}\right)}$；}{2}{$\dm{\lim_{n\to\infty}\left(\frac{1}{n^{2}+1^{2}}+\frac{2}{n^{2}+2^{2}}+\cdots+\frac{n}{n^{2}+n^{2}}\right)}$\gsqstop{}}
+\gsqeditornote{关注\gsqsuppref{31}喵，关注\gsqsuppref{31}谢谢喵\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\displaystyle \mathrm{HS}=\lim\limits_{n\to\infty}\sum\limits_{k=1}^{n}\dfrac{n}{n^{2}+k^{2}}=\lim\limits_{n\to\infty}\dfrac{1}{n}\sum\limits_{k=1}^{n}\dfrac{1}{1+\left(\frac{k}{n}\right)^{2}}=\int_{0}^{1}\dfrac{1}{1+x^{2}}\mathrm{d}x=\arctan x\big|_{0}^{1}=\dfrac{\pi}{4}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=\lim_{n\to\infty}\sum_{k=1}^{n}\frac{k}{n^{2}+k^{2}}=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\frac{\frac{k}{n}}{1+\left(\frac{k}{n}\right)^{2}}=\int_{0}^{1}\frac{x}{1+x^{2}}\mathrm{d}x\\&=\frac{1}{2}\int_{0}^{1}\frac{1}{1+x^{2}}\mathrm{d}x^{2}=\frac{1}{2}\ln(1+x^{2})\big|_{0}^{1}=\frac{\ln2}{2}\gsqstop{}\end{aligned}}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{17}{设 $f(x)$ 在 $[a,b]$ 上可积，证明：至少存在 $\xi\in[a,b]$，使得
+\gsqdisp{\int_{a}^{\xi}f(x)\,\mathrm{d}x=\int_{\xi}^{b}f(x)\,\mathrm{d}x.}}
+\gsqsolutionmarknote{别被吓到了，其实就是大家最熟悉的方程根的存在性问题，要会自己用变限积分\gsqstop{}}
+\gsqdisp{F(x)\coloneqq \int_{a}^{x}f(x)\mathrm{d}x-\int_{x}^{b}f(x)\mathrm{d}x,\ F(a)=-\int_{a}^{b}f(x)\mathrm{d}x,\ F(b)=\int_{a}^{b}f(x)\mathrm{d}x}
+\end{gsqpairstart}
+\gsqdisp{F(a)F(b)=-\left(\int_{a}^{b}f(x)\mathrm{d}x\right)^{2}<0\text{，}\text{显然 }F(x)\in C[a,b]\text{，}\text{由零点定理，}}
+\gsqdisp{\exists\xi\in[a,b],\ \textup{s.t.}\ F(\xi)=0\Rightarrow\int_{a}^{\xi}f(x)\mathrm{d}x=\int_{\xi}^{b}f(x)\mathrm{d}x.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{18}{设 $f(x)$ 在 $[a,b]$ 上连续，且 $f(x)>0$，证明：}
+\gsqsub{(1)}{存在唯一的 $\xi\in(a,b)$，使得
+\gsqdisp{\int_{a}^{\xi}f(x)\,\mathrm{d}x=\int_{\xi}^{b}\frac{1}{f(x)}\,\mathrm{d}x\mbox{；}}}
+\gsqgridone{2}{$\dm{\frac{\mathrm{d}}{\mathrm{d}x}\left(\int_{a}^{x}f(t)\,\mathrm{d}t-\int_{x}^{b}\frac{1}{f(t)}\,\mathrm{d}t\right)\geqslant2}$，$x\in[a,b]$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\displaystyle F(x)\coloneqq \int_{a}^{x}f(x)\mathrm{d}x-\int_{x}^{b}\dfrac{1}{f(x)}\mathrm{d}x$，$\displaystyle F(a)=-\int_{a}^{b}\dfrac{1}{f(x)}\mathrm{d}x$，$\displaystyle F(b)=\int_{a}^{b}f(x)\mathrm{d}x$}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{F'(x)=f(x)+\frac{1}{f(x)}\geqslant2\sqrt{f(x)\cdot\frac{1}{f(x)}}=2>0\text{，}\text{所以 }F(x)\text{ 在 }[a,b]\text{ 单调递增，}}
+\gsqpara{所以 $F(x)$ 在 $[a,b]$ 上至多有 1 根\gsqstop{}}
+\gsqdisp{F(a)F(b)=-\int_{a}^{b}\frac{1}{f(x)}\mathrm{d}x\cdot\int_{a}^{b}f(x)\mathrm{d}x\leqslant-\left(\int_{a}^{b}\frac{1}{\sqrt{f(x)}}\cdot\sqrt{f(x)}\,\mathrm{d}x\right)^{2}=-(b-a)^{2}\leqslant0}
+\gsqpara{显然 $F(x)\in C[a,b]$，由零点定理，$\exists\xi\in[a,b]$，$\textup{s.t.}\ F(\xi)=0$\gsqstop{}}
+\gsqpara{下面证明 $\xi\neq a$，$\xi\neq b$\gsqstop{}}
+\gsqpara{若 $\xi=a$，则有 $\displaystyle F(a)=-\int_{a}^{b}\dfrac{1}{f(x)}\mathrm{d}x=0$，而 $f(x)>0$，所以必有 $\displaystyle \int_{a}^{b}\dfrac{1}{f(x)}\mathrm{d}x>0$，矛盾\gsqstop{}}
+\gsqpara{对于 $\xi=b$ 的情形同理可证\gsqstop{}}
+\gsqpara{综上，存在唯一的 $\xi\in(a,b)$，$\displaystyle \textup{s.t.}\ \int_{a}^{\xi}f(x)\mathrm{d}x=\int_{\xi}^{b}\dfrac{1}{f(x)}\mathrm{d}x$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{咦，好像刚才顺手就把这一问给证完了\gsqstop{}}
+\end{gsqpairstart}

@@ -1,0 +1,230 @@
+% !TEX root = ../../preview/xiti3-2.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 3-2 —— 参考 PDF p.79 下半–p.85 上半
+%% 习题 3-2 —— 教材 p.156–157（扫描页 p170–171）
+\gsqsection{1}{3-2}{By.wjz}
+\gsqeditor{前面的解析 diss 了好多次洛必达法则，就是不希望大家太依赖它\gsqstop{} (GG-Bond，你太依赖洛必达法则了\gsqstop{} jpg)因为洛必达法则应用的条件还是比较苛刻的，比较容易忽视的一点就是它要求 $f$，$g$ 在 $x_0$ 的去心邻域内可导，但这一点有时候经常不满足，尤其是面对抽象函数的时候，经常给的是 $f'(x_0)$ 的存在性，这是一个点态导数，不涉及邻域内的可导性\gsqstop{} 所以经常有同学做题时面对抽象函数没有说邻域可导就直接洛，必然是错的\gsqstop{} 因此这里建议大家，\gsqred{不到实在做不出来的时候，避免用洛必达法则}\gsqstop{}}
+\gsqindentpara{如果实在要用洛必达法则，建议大家先确认是否满足洛必达法则的使用条件，然后\gsqred{适当运用非零因子代入和等价无穷小}，把极限化为 $\dfrac{0}{0}$ 或 $\dfrac{*}{\infty}$(这是洛必达法则的推广形式，不必非要满足 $\dfrac{\infty}{\infty}$)后再洛\gsqstop{}}
+
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{用洛必达法则求下列极限\gsqstop{}}
+\gsqgridtwo{1}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\tan x-x}{x-\sin x}$；}{2}{${\displaystyle \lim\limits_{x\to 0^{+}}}\,\dfrac{\ln\tan(ax)}{\ln\tan(bx)}$（$a>0$，$b>0$）；}
+\gsqgridtwo{3}{${\displaystyle \lim\limits_{x\to\frac{\pi}{2}}}\,\dfrac{\tan 3x}{\tan x}$；}{4}{${\displaystyle \lim\limits_{x\to a}}\,\dfrac{x^{m}-a^{m}}{x^{n}-a^{n}}$（$a\neq 0$）；}
+\gsqgridtwo{5}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{x-(1+x)\ln(1+x)}{x^{2}}$；}{6}{${\displaystyle \lim\limits_{x\to 1}}\,\dfrac{x^{x}-x}{\ln x-x+1}$；}
+\gsqgridtwo{7}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{1-\cos x^{2}}{x^{2}-\tan^{2}x}$；}{8}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{x-\arctan x}{\sin^{3}x}$；}
+\gsqgridtwo{9}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\ln(1+x^{2})}{\sec x-\cos x}$；}{10}{${\displaystyle \lim\limits_{x\to 0}}\,\left(\dfrac{1}{x^{2}}-\dfrac{1}{\tan^{2}x}\right)$；}
+\gsqgridtwo{11}{${\displaystyle \lim\limits_{x\to 1}}\,\left(\dfrac{1}{\ln x}-\dfrac{1}{x-1}\right)$；}{12}{${\displaystyle \lim\limits_{x\to 0}}\,\left(\dfrac{\tan x}{x}\right)^{\frac{1}{x^{2}}}$；}
+\gsqgridtwo{13}{${\displaystyle \lim\limits_{x\to 1}}\,(1-x)\tan\dfrac{\pi x}{2}$；}{14}{${\displaystyle \lim\limits_{x\to 0^{+}}}\,\left(\dfrac{1}{x}\right)^{\tan x}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{\sec^2x-1}{1-\cos x}=\lim_{x\to0}\dfrac{\tan^2x}{1-\cos x}=\lim_{x\to0}\dfrac{x^2}{\frac12x^2}=2}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{\frac{a\sec^2ax}{\tan ax}}{\frac{b\sec^2bx}{\tan bx}}=\lim_{x\to0}\dfrac{a\sec^2ax}{b\sec^2bx}\cdot\dfrac{\tan bx}{\tan ax}=\dfrac ab\lim_{x\to0}\dfrac{bx}{ax}=1}$\gsqstop{}}
+\gsqsub{(3)}{$\mathrm{HS}=\dm{\lim_{x\to\frac{\pi}{2}}\dfrac{3\sec^23x}{\sec^2x}=\lim_{x\to\frac{\pi}{2}}\dfrac{3\cos^2x}{\cos^23x}=\lim_{x\to\frac{\pi}{2}}\dfrac{-6\cos x\sin x}{-6\cos3x\sin3x}=-\lim_{x\to\frac{\pi}{2}}\dfrac{\cos x}{\cos3x}=-\lim_{x\to\frac{\pi}{2}}\dfrac{-\sin x}{-3\sin3x}=\dfrac13}$\gsqstop{}}
+\gsqsub{(4)}{$\mathrm{HS}=\dm{\lim_{x\to a}\dfrac{x^m-a^m}{x^n-a^n}=\lim_{x\to a}\dfrac{mx^{m-1}}{nx^{n-1}}=\dfrac mn a^{m-n}}$\gsqstop{}}
+\gsqsub{(5)}{$\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{1-\ln(1+x)-\frac{1+x}{1+x}}{2x}=\lim_{x\to0}\dfrac{1-\ln(1+x)-\frac{1+x}{1+x}}{2x}=\lim_{x\to0}\dfrac{-\ln(1+x)}{2x}=-\dfrac12}$\gsqstop{}}
+\gsqsub{(6)}{\gsqmethodinline{法一：洛必达(不建议，太麻烦)}}
+\begin{gsqsubflow}
+\gsqpara*{$\mathrm{HS}=\dm{\lim_{x\to1}\dfrac{{\mathrm{e}}^{x\ln x}-x}{\ln x-x+1}\xlongequal{\gsqred{\text{洛必达}}}\lim_{x\to1}\dfrac{{\mathrm{e}}^{x\ln x}(1+\ln x)-1}{\frac1x-1}\xlongequal{\gsqred{\text{洛必达}}}\lim_{x\to1}\dfrac{{\mathrm{e}}^{x\ln x}\bigl[(1+\ln x)^2+\frac1x\bigr]}{-\frac{1}{x^2}}=-2}$\gsqstop{}}
+\gsqmethod{法二：Lagrange 中值定理、Taylor 展开(推荐)}
+\gsqpara*{$\displaystyle \begin{aligned}[t]
+\mathrm{HS}&=\lim_{x\to1}\dfrac{{\mathrm{e}}^{x\ln x}-{\mathrm{e}}^{\ln x}}{\ln x-x+1}=\lim_{x\to1}\dfrac{{\mathrm{e}}^{\xi}(x\ln x-\ln x)}{\ln[1-(1-x)]-x+1}=\lim_{x\to1}\dfrac{(x-1)\ln x}{-(1-x)-\frac{[-(1-x)]^2}{2}-x+1}\\[3pt]
+&=-2\lim_{x\to1}\dfrac{(x-1)\ln x}{(1-x)^2}\xlongequal{\gsqred{\ln x\sim x-1(x\to1)}}-2\lim_{x\to1}\dfrac{(x-1)^2}{(x-1)^2}=-2\gsqstop{}
+\end{aligned}$}
+\gsqpara{这里需要注意，第二步用到了 Lagrange 中值定理，这里 $\xi$ 位于 $x\ln x$，$\ln x$ 之间，由于}
+\gsqpara{$x\to1$，$x\ln x\to0$，$\ln x\to0$，所以能夹出来 $\xi\to0$，由于连续性可以推得 ${\mathrm{e}}^{\xi}\to1$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(7)}{\gsqmethodinline{法一：拆分后再洛(比较难想到这么拆)}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}
+\mathrm{HS}&=\dfrac12\lim_{x\to0}\dfrac{x^4}{(x+\tan x)(x-\tan x)}=\dfrac12\lim_{x\to0}\dfrac{x}{x+\tan x}\cdot\dfrac{x^3}{x-\tan x}\\
+&\xlongequal{\gsqred{\text{第二项洛必达}}}\dfrac12\lim_{x\to0}\dfrac{1}{1+\frac{\tan x}{x}}\cdot\dfrac{3x^2}{1-\sec^2x}=\dfrac34\lim_{x\to0}\dfrac{x^2\cos^2x}{\cos^2x-1}\xlongequal{\gsqred{\cos^2x\to1}}\dfrac34\lim_{x\to0}\dfrac{x^2}{\cos^2x-1}\\
+&=\dfrac34\lim_{x\to0}\dfrac{x^2}{(\cos x+1)(\cos x-1)}\xlongequal{\gsqred{\frac{1}{\cos x+1}\to\frac12}}\dfrac34\lim_{x\to0}\dfrac{x^2}{2\cdot\bigl(-\frac{x^2}{2}\bigr)}=-\dfrac34.
+\end{aligned}}
+\gsqmethod{法二：利用 $x-\tan x\sim-\dfrac{x^3}{3}$\gsqstop{}}
+\gsqpara*{$\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{1-\cos x^2}{(x+\tan x)(x-\tan x)}=\dfrac12\lim_{x\to0}\dfrac{x^4}{(x+\tan x)\cdot\bigl(-\frac{x^3}{3}\bigr)}=-\dfrac32\lim_{x\to0}\dfrac{x}{x+\tan x}=-\dfrac34}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(8)}{\gsqmethodinline{法一：先等价再洛}}
+\begin{gsqsubflow}
+\gsqpara*{$\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{x-\arctan x}{x^3}=\lim_{x\to0}\dfrac{1-\frac{1}{1+x^2}}{3x^2}=\lim_{x\to0}\dfrac{x^2}{3x^2(1+x^2)}=\dfrac13}$\gsqstop{}}
+\gsqmethod{法二：利用 $x-\arctan x\sim\dfrac{x^3}{3}$，秒了！}
+\gsqpara*{$\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{\frac{x^3}{3}}{x^3}=\dfrac13}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(9)}{\gsqmethodinline{法一：洛}}
+\begin{gsqsubflow}
+\gsqpara*{$\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{x^2}{\sec x-\cos x}\xlongequal{\gsqred{\text{洛必达}}}\lim_{x\to0}\dfrac{2x}{\sec x\tan x+\sin x}\xlongequal{\gsqred{\text{洛必达}}}\lim_{x\to0}\dfrac{2}{\sec x\tan^2x+\sec^3x+\cos x}=1}$\gsqstop{}}
+\gsqmethod{法二：非零因子代入和等价无穷小}
+\gsqpara*{$\displaystyle \begin{aligned}[t]
+\mathrm{HS}&=\lim_{x\to0}\dfrac{x^2}{\sec x-\cos x}=\lim_{x\to0}\dfrac{x^2\cos x}{1-\cos^2x}=\lim_{x\to0}\dfrac{x^2\cos x}{(1+\cos x)(1-\cos x)}\\[3pt]
+&\xlongequal{\gsqred{\text{非零因子代入}}}\lim_{x\to0}\dfrac{x^2}{2(1-\cos x)}=\lim_{x\to0}\dfrac{x^2}{2\cdot\frac{x^2}{2}}=1\gsqstop{}
+\end{aligned}$}
+\end{gsqsubflow}
+\gsqsub{(10)}{\gsqmethodinline{法一：恒等变形、洛必达}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}
+\mathrm{HS}&=\lim_{x\to0}\dfrac{\tan^2x-x^2}{x^2\tan^2x}=\lim_{x\to0}\dfrac{(\tan x+x)(\tan x-x)}{x^4}=\lim_{x\to0}\dfrac{\tan x+x}{x}\cdot\dfrac{\tan x-x}{x^3}\\
+&\xlongequal{\gsqred{\text{洛必达}}}2\lim_{x\to0}\dfrac{\sec^2x-1}{3x^2}=2\lim_{x\to0}\dfrac{\tan^2x}{3x^2}=\dfrac23.
+\end{aligned}}
+\gsqmethod{法二：直接等价}
+\gsqpara*{$\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{(\tan x+x)(\tan x-x)}{x^4}=\lim_{x\to0}\dfrac{(\tan x+x)\cdot\frac{x^3}{3}}{x^4}=\dfrac13\lim_{x\to0}\dfrac{\tan x+x}{x}=\dfrac23}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(11)}{\gsqmethodinline{法一：等价无穷小和洛必达}}
+\begin{gsqsubflow}
+\gsqpara*{$\mathrm{HS}=\dm{\lim_{x\to1}\dfrac{x-1-\ln x}{(x-1)\ln x}=\lim_{x\to1}\dfrac{x-1-\ln x}{(x-1)^2}\xlongequal{\gsqred{\text{洛}}}\lim_{x\to1}\dfrac{1-\frac1x}{2(x-1)}=\lim_{x\to1}\dfrac{x-1}{2x(x-1)}=\dfrac12}$\gsqstop{}}
+\gsqmethod{法二：等价无穷小和 Taylor}
+\gsqpara*{$\mathrm{HS}=\dm{\lim_{x\to1}\dfrac{x-1-\ln[1-(1-x)]}{(x-1)\ln x}=\lim_{x\to1}\dfrac{x-1+(1-x)+\frac{(1-x)^2}{2}}{(x-1)^2}=\dfrac12}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(12)}{\begin{aligned}[t]
+\mathrm{HS}&=\lim_{x\to0}\exp\Bigl\{\dfrac{\ln\tan x-\ln x}{x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\frac{\sec^2x}{\tan x}-\frac1x}{2x}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{x-\sin x\cos x}{2x^2\sin x\cos x}\Bigr\}\\[3pt]
+&\xlongequal{\gsqred{\cos x\to1}}\lim_{x\to0}\exp\Bigl\{\dfrac{x-\frac12\sin2x}{2x^3}\Bigr\}\xlongequal{\gsqred{\text{洛必达}}}\lim_{x\to0}\exp\Bigl\{\dfrac{1-\cos2x}{6x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\frac12(2x)^2}{6x^2}\Bigr\}={\mathrm{e}}^{\frac13}\gsqstop{}
+\end{aligned}}
+\begin{gsqsubflow}
+\gsqnotice{\gsqred{常见错解}是\gsqred{\ $\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\exp\Bigl\{\dfrac{\ln(\frac{\tan x}{x})}{x^2}\Bigr\}\xlongequal{\tan x\sim x}{\displaystyle \lim\limits_{x\to0}}\,\exp\Bigl\{\dfrac{\ln(\frac{x}{x})}{x^2}\Bigr\}={\displaystyle \lim\limits_{x\to0}}\,\exp\Bigl\{\dfrac{0}{x^2}\Bigr\}=1$\gsqstop{}}}
+\gsqpara{这是因为在 $\ln(\cdot)$ 中直接等价会损失精度，即}
+\gsqdisp{\lim_{x\to0}\exp\Bigl\{\dfrac{\ln(\frac{\tan x}{x})}{x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\ln(\frac{x+o(x)}{x})}{x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\ln(1+\frac{o(x)}{x})}{x^2}\Bigr\}\xlongequal{\gsqred{\frac{o(x)}{x}\to0}}\lim_{x\to0}\exp\Bigl\{\dfrac{\frac{o(x)}{x}}{x^2}\Bigr\}=\exp\Bigl\{\lim_{x\to0}\frac{o(x)}{x^3}\Bigr\}}
+\gsqnotice{这里 $o(x)$ 是 $x$ 的高阶无穷小，却不一定是 $x^3$ 的高阶无穷小\gsqstop{} 因此，建议大家后面在学 Taylor 展开计算极限时，初学先\gsqred{把高阶无穷小写上，防止精度缺失}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(13)}{$\mathrm{HS}=\dm{\lim_{x\to1}\dfrac{(1-x)\sin\frac{\pi x}{2}}{\cos\frac{\pi x}{2}}\xlongequal{\gsqred{\text{洛必达}}}\lim_{x\to1}\dfrac{-\sin\frac{\pi x}{2}+\frac{\pi}{2}(1-x)\cos\frac{\pi x}{2}}{-\frac{\pi}{2}\sin\frac{\pi x}{2}}=\dfrac{-1+0}{-\frac{\pi}{2}}=\dfrac{2}{\pi}}$\gsqstop{}}
+\gsqsubdisp{(14)}{\begin{aligned}[t]
+\mathrm{HS}&=\lim_{x\to0^+}\exp\Bigl\{\tan x\ln\Bigl(\dfrac1x\Bigr)\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\sin x\ln(\frac1x)}{\cos x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\sin x\ln\Bigl(\dfrac1x\Bigr)\Bigr\}\\[3pt]
+&=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\ln(\frac1x)}{\csc x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{x\cdot\bigl(-\frac{1}{x^2}\bigr)}{-\csc x\cot x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\sin x\tan x}{x}\Bigr\}={\mathrm{e}}^0=1\gsqstop{}
+\end{aligned}}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{验证下列极限存在，但不能由洛必达法则得出\gsqstop{}}
+\gsqgridtwo{1}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{x^{2}\sin\frac{1}{x}}{\sin x}$；}{2}{${\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{x-\sin x}{x+\sin x}$\gsqstop{}}
+\gsqanswer{(1) $0$；(2) $1$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{x^2\sin\frac1x}{x}=\lim_{x\to0}x\sin\dfrac1x=0}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{如果要洛的话，则是 $\mathrm{HS}=\dm{\lim_{x\to0}2x\sin\frac1x-\cos\frac1x}$，此时第二项震荡，极限不存在\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{抓大头易知极限为 1，但分子分母求导后是震荡的，导数之比的极限不存在，不能洛，这个我们前面说过\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设函数 $f(x)$ 具有一阶连续导数，且 $f(0)=0$，$f'(0)=2$，试求 ${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{f(1-\cos x)}{\tan x^{2}}$\gsqstop{}}
+\gsqanswer{$1$\gsqstop{}}
+\gsqnotice{本题条件稍微改一下就有很多坑\gsqstop{}}
+\gsqsolutionmarknote{\gsqmethodinline{法一：洛必达}}
+\gsqpara*{$\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{f(1-\cos x)}{x^2}=\lim_{x\to0}\dfrac{f'(1-\cos x)\cdot\sin x}{2x}=\lim_{x\to0}\dfrac{f'(1-\cos x)}{2}=\dfrac{f'(0)}{2}=1}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqquestion{推广 1}{题中条件改为：$f(x)$ 具有一阶导数，其他条件不变，还用法一，对吗？}
+\gsqanswer{不对\gsqstop{}}
+\gsqsolutionmarknote{问题就出在 $\dm{\lim_{x\to0}\dfrac{f'(1-\cos x)}{2}=\dfrac{f'(0)}{2}}$ 这一步\gsqstop{}}
+\gsqnotice{要直接写出 $\dm{\lim_{x\to0}f'(1-\cos x)=f'(0)}$，需要有相应的连续性保证\gsqstop{} 条件只说明 $f$ 可导，没有说明 $f'$ 在 $0$ 处右连续，不能直接代入\gsqstop{} 此时可以凑导数的定义\gsqstop{}}
+\gsqmethod{法二：凑导数定义}
+\gsqpara*{$\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{f(1-\cos x)}{x^2}=\lim_{x\to0}\dfrac{f(1-\cos x)-f(0)}{(1-\cos x)-0}\cdot\dfrac{1-\cos x}{x^2}=f'(0)\lim_{x\to0}\dfrac{1-\cos x}{x^2}=\dfrac{f'(0)}{2}=1}$\gsqstop{}}
+\gsqquestion{推广 2}{题中条件改为：$f(x)$ 连续，且在 $x=0$ 处可导，其他条件不变，还用法一，对吗？}
+\gsqanswer{不对\gsqstop{}}
+\gsqsolutionmarknote{洛必达法则要求分子分母在 $x=0$ 的去心邻域内必须可导，但题中只告诉我们 $x=0$ 这一点处可导，所以这次连洛都洛不了\gsqstop{} 当然，我们还是可以用法二的方法求的，这里再介绍一种用 Taylor 展开的做法\gsqstop{}}
+\gsqmethod{法三：Taylor 展开}
+\gsqpara*{$\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{f(1-\cos x)}{x^2}\xlongequal{\gsqred{1-\cos x=0\text{处展开}}}\lim_{x\to0}\dfrac{f(0)+f'(0)(1-\cos x)}{x^2}=f'(0)\lim_{x\to0}\dfrac{1-\cos x}{x^2}=1}$\gsqstop{}}
+\gsqeditornote{总的来说，法二和法三是比较通用的做法，考试也推荐大家这样做，不推荐洛必达！！}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{设 $f''(x)$ 连续，试用洛必达法则证明}
+\gsqdisp{\lim_{h\to 0}\frac{f(x+h)-2f(x)+f(x-h)}{h^{2}}=f''(x)\gsqstop{}}
+\gsqsolutiondisp{\mathrm{HS}=\dm{\lim_{h\to0}\dfrac{f'(x+h)-f'(x-h)}{2h}\xlongequal{\gsqred{\text{洛必达}}}\lim_{h\to0}\dfrac{f''(x+h)+f''(x-h)}{2}=f''(x)}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{讨论函数}
+\gsqdisp{f(x)=\begin{cases}\left[\dfrac{(1+x)^{\frac{1}{x}}}{\mathrm{e}}\right]^{\frac{1}{x}},&x>0,\\[2mm] \mathrm{e}^{-\frac{1}{2}},&x\leqslant 0\end{cases}}
+\gsqpara*{在点 $x=0$ 处的连续性\gsqstop{}}
+\gsqanswer{在 $x=0$ 处连续\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]
+f(0^+)&=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\ln\frac{(1+x)^{\frac1x}}{{\mathrm{e}}}}{x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\frac1x\ln(1+x)-1}{x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\ln(1+x)-x}{x^2}\Bigr\}\\[3pt]
+&\xlongequal{\gsqred{\text{洛必达}}}\lim_{x\to0^+}\exp\Bigl\{\dfrac{\frac{1}{1+x}-1}{2x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{-1}{2(1+x)}\Bigr\}={\mathrm{e}}^{-\frac12}=f(0^-)
+\end{aligned}}
+\end{gsqpairstart}
+\gsqpara{故连续\gsqstop{}}
+\gsqnotice{洛的那步直接把分子展开更快\gsqstop{} \gsqred{这里也不能直接在 $\ln(\cdot)$ 里面等价，错误的原因和第 1 题(12)一样，就不赘述了\gsqstop{}}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\gsqquestion{6}{用洛必达法则求下列极限\gsqstop{}}
+\gsqgridtwo{1}{${\displaystyle \lim\limits_{x\to\frac{1}{2}}}\,\dfrac{(2x-1)^{2}}{\mathrm{e}^{\sin\pi x}-\mathrm{e}^{-\sin 3\pi x}}$；}{2}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\sqrt{1+\tan x}-\sqrt{1+\sin x}}{x\ln(1+x)-x^{2}}$；}
+\gsqgridtwo{3}{${\displaystyle \lim\limits_{x\to 0^{+}}}\,\left(2-3^{\arctan^{2}\sqrt{x}}\right)^{\frac{2}{\sin x}}$；}{4}{${\displaystyle \lim\limits_{x\to+\infty}}\,\dfrac{\ln(a+b\mathrm{e}^{x})}{\sqrt{m+nx^{2}}}$（$b>0$，$n>0$）；}
+\gsqgridtwo{5}{${\displaystyle \lim\limits_{n\to+\infty}}\,n^{2}\ln\left(n\sin\dfrac{1}{n}\right)$；}{6}{${\displaystyle \lim\limits_{x\to 0}}\,\left(\dfrac{a^{x}-x\ln a}{b^{x}-x\ln b}\right)^{\frac{1}{x^{2}}}$；}
+\gsqgridtwo{7}{${\displaystyle \lim\limits_{x\to 0}}\,\left(\dfrac{\arcsin x}{x}\right)^{\frac{1}{1-\cos x}}$；}{8}{${\displaystyle \lim\limits_{x\to+\infty}}\,\left[\dfrac{\ln(1+x)}{x}\right]^{\frac{1}{x}}$\gsqstop{}}
+\gsqeditornote{考试不会限定大家做题方法的，只要做出来就行，没必要非得洛\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\begin{aligned}[t]
+\mathrm{HS}&\xlongequal{\text{Lagrange}}\lim_{x\to\frac12}\dfrac{(2x-1)^2}{{\mathrm{e}}^{\xi}(\sin\pi x+\sin3\pi x)}=\dfrac1{\mathrm{e}}\lim_{x\to\frac12}\dfrac{(2x-1)^2}{\sin\pi x+\sin3\pi x}\xlongequal{\gsqred{\text{洛必达}}}\dfrac{4}{{\mathrm{e}}\pi}\lim_{x\to\frac12}\dfrac{2x-1}{\cos\pi x+3\cos3\pi x}\\[3pt]
+&\xlongequal{\gsqred{\text{洛必达}}}-\dfrac{4}{{\mathrm{e}}\pi^2}\lim_{x\to\frac12}\dfrac{2}{\sin\pi x+9\sin3\pi x}=\dfrac{1}{{\mathrm{e}}\pi^2}
+\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{这里 $\xi$ 介于 $\sin\pi x$，$-\sin3\pi x$ 之间，$x\to\dfrac12$ 时可以夹出来 $\xi\to1$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{本题也是用 Lagrange 中值定理的典例，这里就不用洛必达法则做了，反正没留作业\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}
+\mathrm{HS}&\xlongequal{\text{Lagrange}}\lim_{x\to0}\dfrac{\frac{1}{2\sqrt{\xi}}\bigl[(1+\tan x)-(1+\sin x)\bigr]}{x\ln(1+x)-x^2}=\dfrac12\lim_{x\to0}\dfrac{\tan x-\sin x}{x\ln(1+x)-x^2}\\
+&=\dfrac12\lim_{x\to0}\dfrac{\frac12x^3}{x\bigl(x-\frac{x^2}{2}+o(x^2)\bigr)-x^2}=\dfrac12\lim_{x\to0}\dfrac{\frac12x^3}{-\frac12x^3+o(x^3)}=-\dfrac12.
+\end{aligned}}
+\gsqpara{这里 $1+\sin x<\xi<1+\tan x$，$x\to0$，容易夹逼出 $\xi\to1$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{\gsqmethodinline{法一：我的活祖宗，你就洛吧，好难算啊啊\gsqstop{}}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}
+\mathrm{HS}&=\lim_{x\to0^+}\exp\Bigl\{\dfrac{2\ln(2-3^{\arctan^2\sqrt x})}{\sin x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{2\ln(2-3^{\arctan^2\sqrt x})}{x}\Bigr\}\\
+&\xlongequal{\gsqred{\text{洛必达}}}\lim_{x\to0^+}\exp\Bigl\{2\cdot\dfrac{-3^{\arctan^2\sqrt x}\cdot\ln3\cdot2\arctan\sqrt x\cdot\frac{1}{1+x}\cdot\frac{1}{2\sqrt x}}{2-3^{\arctan^2\sqrt x}}\Bigr\}\\
+&\xlongequal{\gsqred{\text{非零因子代入}}}\lim_{x\to0^+}\exp\Bigl\{-2\ln3\cdot\dfrac{\arctan\sqrt x}{\sqrt x}\Bigr\}=\dfrac19.
+\end{aligned}}
+\gsqmethod{法二：能用等价无穷小还洛什么啊\gsqstop{}}
+\gsqdisp{\begin{aligned}
+\mathrm{HS}&=\lim_{x\to0^+}\exp\Bigl\{\dfrac{2\ln(2-3^{\arctan^2\sqrt x})}{\sin x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{2\ln\bigl[1+(1-3^{\arctan^2\sqrt x})\bigr]}{x}\Bigr\}\\
+&\xlongequal{\gsqred{1-3^{\arctan^2\sqrt x}\to0}}\lim_{x\to0^+}\exp\Bigl\{2\cdot\dfrac{(1-3^{\arctan^2\sqrt x})}{x}\Bigr\}\xlongequal{\gsqred{a^x-1\sim x\ln a}}\lim_{x\to0^+}\exp\Bigl\{2\ln3\cdot\dfrac{-\arctan^2\sqrt x}{x}\Bigr\}\\
+&=\lim_{x\to0^+}\exp\Bigl\{2\ln3\cdot\dfrac{-x}{x}\Bigr\}=\dfrac19.
+\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(4)}{抓大头，分子增长速度相当于 $\ln(b{\mathrm{e}}^x)\approx x+\ln b$，分母的增长速度相当于 $\sqrt{m+nx^2}\approx\sqrt n|x|$，抓大头可以知道极限为 $\dfrac{1}{\sqrt n}$\gsqstop{}}
+\gsqsub{(5)}{$\mathrm{HS}=\dm{\lim_{n\to\infty}n^2\Bigl(n\sin\dfrac1n-1\Bigr)=\lim_{n\to\infty}\dfrac{n\sin\frac1n-1}{\frac{1}{n^2}}}$}
+\begin{gsqsubflow}
+\gsqpara*{$f(x)\coloneqq \dfrac{x\sin\frac1x-1}{\frac{1}{x^2}}$，$\dm{\lim_{x\to+\infty}\dfrac{x\sin\frac1x-1}{\frac1{x^2}}\xlongequal{\text{令 }t=\frac1x}\lim_{t\to0^+}\dfrac{\frac{\sin t}{t}-1}{t^2}=\lim_{t\to0^+}\dfrac{\sin t-t}{t^3}=\lim_{t\to0^+}\dfrac{-\frac{t^3}{6}}{t^3}=-\dfrac16}$\gsqstop{}}
+\gsqpara{由归并原则，$\mathrm{HS}=-\dfrac16$\gsqstop{}}
+\gsqnotice{\gsqred{本题不能直接洛，必须先用归并原则}，因为数列是不可导的\gsqstop{}}
+\gsqeditornote{本题直接用了等价无穷小的结论，如果大家实在想洛的话，倒数第二步不用等价无穷小，意思意思洛一下就行了，别上来就洛折磨自己\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{$\mathrm{HS}=\dm{\lim_{x\to0}\exp\Bigl\{\dfrac{\ln(a^x-x\ln a)-\ln(b^x-x\ln b)}{x^2}\Bigr\}\xlongequal{\text{Lagrange}}\lim_{x\to0}\exp\Bigl\{\dfrac{\frac1\xi\bigl[(a^x-x\ln a)-(b^x-x\ln b)\bigr]}{x^2}\Bigr\}}$}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}
+&=\lim_{x\to0}\exp\Bigl\{\dfrac{(a^x-x\ln a)-(b^x-x\ln b)}{x^2}\Bigr\}\xlongequal{\gsqred{\text{洛必达}}}\lim_{x\to0}\exp\Bigl\{\dfrac{(a^x\ln a-\ln a)-(b^x\ln b-\ln b)}{2x}\Bigr\}\\
+&\xlongequal{\gsqred{\text{洛必达}}}\lim_{x\to0}\exp\Bigl\{\dfrac{a^x\ln^2a-b^x\ln^2b}{2}\Bigr\}=\exp\Bigl\{\dfrac{\ln^2a-\ln^2b}{2}\Bigr\}\gsqstop{}
+\end{aligned}}
+\gsqpara{这里 $a^x-x\ln a<\xi<b^x-x\ln b$，$x\to0\Rightarrow\xi\to1$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(7)}{\gsqmethodinline{法一：适当恒等变形结合等价无穷小再洛}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}
+\mathrm{HS}&=\lim_{x\to0}\exp\Bigl\{\dfrac{\ln\bigl(\frac{\arcsin x}{x}\bigr)}{1-\cos x}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\ln\arcsin x-\ln x}{\frac12x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\frac{\frac{1}{\sqrt{1-x^2}}}{\arcsin x}-\frac1x}{x}\Bigr\}\\
+&=\lim_{x\to0}\exp\Bigl\{\dfrac{x-\sqrt{1-x^2}\arcsin x}{x^2\sqrt{1-x^2}\arcsin x}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{x-\sqrt{1-x^2}\arcsin x}{x^3}\Bigr\}\\
+&=\lim_{x\to0}\exp\Bigl\{\dfrac{\frac{x}{\sqrt{1-x^2}}\arcsin x}{3x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{x\arcsin x}{3x^2\sqrt{1-x^2}}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{x^2}{3x^2}\Bigr\}={\mathrm{e}}^{\frac13}\gsqstop{}
+\end{aligned}}
+\gsqnotice{常见错解是直接在 $\ln(\cdot)$ 里面进行等价无穷小替换，这个错误原因在第 1 题(12)和第 5 题已经说过了，这里不再赘述，本质上就是函数展开的精度问题\gsqstop{}}
+\gsqmethod{法二：}
+\gsqnotice{\gsqred{这题不能直接拉，硬要拉的话要注意一些变换技巧}\gsqstop{}}
+\gsqpara*{$\mathrm{HS}=\dm{\lim_{x\to0}\exp\Bigl\{\dfrac{\ln\bigl(\frac{\arcsin x}{x}\bigr)}{1-\cos x}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\ln\arcsin x-\ln x}{\frac12x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\frac{x}{\xi}\cdot(\arcsin x-x)}{\frac12x^3}\Bigr\}}$}
+\gsqpara{这里 $\xi$ 位于 $\dfrac{x}{\arcsin x}$ 和 $\dfrac{x}{x}$ 之间，能夹出 $\dfrac{x}{\xi}\to1$，$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,{\mathrm{e}}^{\frac{\arcsin x-x}{\frac12x^3}}={\displaystyle \lim\limits_{x\to0}}\,{\mathrm{e}}^{\frac{\frac16x^3}{\frac12x^3}}={\mathrm{e}}^{\frac13}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(8)}{\begin{aligned}[t]
+\mathrm{HS}&=\lim_{x\to+\infty}\exp\Bigl\{\dfrac{\ln\ln(1+x)-\ln x}{x}\Bigr\}=\lim_{x\to+\infty}\exp\Bigl\{\frac{1}{1+x}\cdot\frac{1}{\ln(1+x)}-\frac1x\Bigr\}\\[3pt]
+&=\lim_{x\to+\infty}\exp\Bigl\{\dfrac{x-(1+x)\ln(1+x)}{x(1+x)\ln(1+x)}\Bigr\}=1\gsqstop{}
+\end{aligned}}
+\begin{gsqsubflow}
+\gsqpara{最后一步可以抓大头，分子增长速度相当于 $x\ln x$，分母增长速度相当于 $x^2\ln x$，显然分母增长速度快过分子，指数上的极限是 0.}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{7}{设 $f(x)=\dfrac{1}{\pi x}+\dfrac{1}{\sin\pi x}-\dfrac{1}{\pi(1-x)}$，$x\in\left[\dfrac{1}{2},1\right)$，试补充定义 $f(1)$，使得 $f(x)$ 在 $\left[\dfrac{1}{2},1\right]$ 上连续\gsqstop{}}
+\gsqanswer{$f(1)=\dfrac1\pi$\gsqstop{}}
+\gsqsolutionmarknote{只需要该处极限存在即可\gsqstop{}}
+\gsqdisp{\begin{aligned}
+\lim_{x\to1}f(x)&=\dfrac1\pi+\lim_{x\to1}\dfrac{\pi(1-x)-\sin\pi x}{\pi(1-x)\sin\pi x}\xlongequal{\gsqred{\text{洛必达}}}\dfrac1\pi+\lim_{x\to1}\dfrac{1+\cos\pi x}{\sin\pi x-\pi(1-x)\cos\pi x}\\
+&\xlongequal{\gsqred{\text{洛必达}}}\dfrac1\pi+\lim_{x\to1}\dfrac{-\sin\pi x}{2\cos\pi x+\pi(1-x)\sin\pi x}=\dfrac1\pi.\Rightarrow f(1)=\dfrac1\pi.
+\end{aligned}}
+\end{gsqpairstart}

@@ -1,0 +1,301 @@
+% !TEX root = ../../preview/zongxiti6.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 总习题六 —— 参考 PDF p.293–p.301 上部
+\gsqsection{2}{六}{By.wjz}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{单项选择题\gsqstop{}}
+\gsqgridone{1}{非零向量 $\boldsymbol{a},\boldsymbol{b}$ 满足 $\boldsymbol{a}\cdot\boldsymbol{b}=0$，则有（\quad）\gsqstop{}}
+\gsqchoices{$\boldsymbol{a}\parallel\boldsymbol{b}$}{$\boldsymbol{a}=\lambda\boldsymbol{b}$（$\lambda$ 为非零常数）}{$\boldsymbol{a}+\boldsymbol{b}=\boldsymbol{0}$}{$\boldsymbol{a}\perp\boldsymbol{b}$}
+\gsqgridone{2}{设 $|\boldsymbol{a}|=3$，$|\boldsymbol{b}|=26$，$|\boldsymbol{a}\times\boldsymbol{b}|=72$，则 $\boldsymbol{a}\cdot\boldsymbol{b}=$（\quad）\gsqstop{}}
+\gsqchoices{$\pm 30$}{$30$}{$-30$}{$\pm 20$}
+\gsqgridone{3}{设有直线\gsqdisp{L_{1}:\frac{x-1}{1}=\frac{y-5}{-2}=\frac{z+8}{1},\qquad L_{2}:\begin{cases}x-y=6,\\2y+z=3,\end{cases}}则 $L_{1}$ 与 $L_{2}$ 的夹角为（\quad）\gsqstop{}}
+\gsqchoices{$\dm{\frac{\pi}{6}}$}{$\dm{\frac{\pi}{4}}$}{$\dm{\frac{\pi}{3}}$}{$\dm{\frac{\pi}{2}}$}
+\gsqgridone{4}{已知直线 $\dm{L:\begin{cases}3x-y+2z-6=0,\\x+4y-z+d=0\end{cases}}$ 与 $z$ 轴相交，则 $d=$（\quad）\gsqstop{}}
+\gsqchoices{$6$}{$3$}{$2$}{$1$}
+\gsqanswer{(1) D；(2) A；(3) C；(4) B}
+\gsqsolutionmark
+\gsqsub{(1)}{点积为零，向量垂直\gsqstop{}}
+\end{gsqpairstart}
+\gsqsubdisp{(2)}{\begin{aligned}[t]
+\left|\vec a\times\vec b\right|&=|\vec a|\,|\vec b|\sin\left(\gsqangle{\vec a,\vec b}\right)=72,\\
+\sin\left(\gsqangle{\vec a,\vec b}\right)&=\frac{12}{13}
+\ \Rightarrow\ \cos\left(\gsqangle{\vec a,\vec b}\right)=\pm\frac{5}{13}
+\ \Rightarrow\ \vec a\cdot\vec b=\pm30.
+\end{aligned}}
+\gsqsub{(3)}{$\overrightarrow{s_1}=\{1,-2,1\}$, $\overrightarrow{s_2}=\{1,-1,0\}\times\{0,2,1\}=\{-1,-1,2\}$, $\cos\theta=\dfrac{\left|\overrightarrow{s_1}\cdot\overrightarrow{s_2}\right|}{\left|\overrightarrow{s_1}\right|\left|\overrightarrow{s_2}\right|}=\dfrac{1}{2}\Rightarrow\theta=\dfrac{\pi}{3}$}
+\gsqsub{(4)}{直线与 $z$ 轴相交，交点既在直线上又在 $z$ 轴上，设交点为 $(0,0,z)$，则有}
+\begin{gsqsubflow}
+\gsqdisp{\begin{dcases}2z-6=0\\-z+d=0\end{dcases}\Rightarrow d=z=3.}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{填空题\gsqstop{}}
+\gsqgridone{1}{设一平面经过原点与点 $(6,-3,2)$，且与平面 $4x-y+2z=8$ 垂直，则此平面的方程为\underline{\hspace{4cm}}；}
+\gsqgridone{2}{设向量 $\boldsymbol{a}=(1,-1,1)$，$\boldsymbol{b}=(3,-4,5)$，$\boldsymbol{c}=\boldsymbol{a}+k\boldsymbol{b}$，$k$ 为实数，则 $k=$\underline{\hspace{4cm}} 使 $|\boldsymbol{c}|$ 最小；}
+\gsqgridone{3}{设 $\boldsymbol{a}=(2,1,2)$，$\boldsymbol{b}=(4,-1,10)$，$\boldsymbol{c}=\boldsymbol{b}-\lambda\boldsymbol{a}$，且 $\boldsymbol{a}\perp\boldsymbol{c}$，则 $\lambda=$\underline{\hspace{4cm}}；}
+\gsqgridone{4}{设数 $k_{1},k_{2},k_{3}$ 不全为零，且 $k_{1}\boldsymbol{a}+k_{2}\boldsymbol{b}+k_{3}\boldsymbol{c}=\boldsymbol{0}$，则三向量 $\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}$ 是\underline{\hspace{4cm}}\gsqstop{}}
+\gsqanswer{(1) $2x+2y-3z=0$；(2) $-\tfrac6{25}$；(3) $3$；(4) 共面（线性相关）}
+\gsqsolutionmark
+\gsqsub{(1)}{易知该平面过原点与点 $(6,-3,2)$，故平面内有一向量 $\vec s=\{6,-3,2\}$，平面的法向量同时垂直于 $\vec s$ 和平面 $4x-y+2z=8$ 的法向量 $\vec m=\{4,-1,2\}$，故平面的法向量为}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\vec n=\vec m\times\vec s=2\{2,2,-3\}}
+\gsqpara{而该平面过原点，所以一定不含常数，所以可直接写出平面方程为}
+\gsqdisp{2x+2y-3z=0}
+\end{gsqsubflow}
+\gsqsub{(2)}{$\vec c=\vec a+k\vec b=\{1+3k,-1-4k,1+5k\}$, $|\vec c|^2=3+24k+50k^2$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{这是一个二次函数最值问题，显然 $k=-\dfrac{24}{2\times50}=-\dfrac{6}{25}$ 时，$|\vec c|^2$ 最小，也即 $|\vec c|$ 最小，}
+\end{gsqsubflow}
+\gsqsub{(3)}{$\vec c=\vec b-\lambda\vec a=\{4-2\lambda,-1-\lambda,10-2\lambda\}$, $\vec a\perp\vec c\Rightarrow\vec a\cdot\vec c=0$}
+\begin{gsqsubflow}
+\gsqdisp{\Rightarrow2(4-2\lambda)+(-1-\lambda)+2(10-2\lambda)=0\Rightarrow\lambda=3.}
+\end{gsqsubflow}
+\gsqsub{(4)}{这实际上是向量线性相关的定义，也即三向量共面\gsqstop{} 证明详见习题 6-1T$_{12}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设 $|\boldsymbol{a}|=\sqrt{3}$，$|\boldsymbol{b}|=1$，$\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的夹角为 $\dm{\frac{\pi}{6}}$，求 $\boldsymbol{a}-\boldsymbol{b}$ 与 $\boldsymbol{a}+\boldsymbol{b}$ 的夹角\gsqstop{}}
+\gsqanswer{$\arccos\dfrac{2}{\sqrt7}$}
+\gsqeditornote{纯计算\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]
+\cos\frac{\pi}{6}&=\frac{\vec a\cdot\vec b}{|\vec a||\vec b|}\Rightarrow\vec a\cdot\vec b=\frac{3}{2},\\
+|\vec a-\vec b|^2&=|\vec a|^2-2\vec a\cdot\vec b+|\vec b|^2=1\Rightarrow|\vec a-\vec b|=1.
+\end{aligned}}
+
+\end{gsqpairstart}
+\gsqpara*{同理，有}
+\gsqdisp{|\vec a+\vec b|^2=|\vec a|^2+2\vec a\cdot\vec b+|\vec b|^2=7\Rightarrow|\vec a+\vec b|=\sqrt{7}}
+\gsqpara*{从而}
+\gsqdisp{\begin{aligned}
+\cos\left(\gsqangle{\vec a-\vec b,\vec a+\vec b}\right)&=\frac{(\vec a-\vec b)\cdot(\vec a+\vec b)}{|\vec a-\vec b||\vec a+\vec b|}=\frac{2}{\sqrt{7}},\\
+\left(\gsqangle{\vec a-\vec b,\vec a+\vec b}\right)&=\arccos\frac{2}{\sqrt{7}}.
+\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{设 $\boldsymbol{a}=(-1,3,2)$，$\boldsymbol{b}=(2,-3,-4)$，$\boldsymbol{c}=(-3,12,6)$，证明：三向量 $\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}$ 共面，并用 $\boldsymbol{a}$ 和 $\boldsymbol{b}$ 表示 $\boldsymbol{c}$\gsqstop{}}
+\gsqsolutionmarknote{证明向量共面，用混合积为零\gsqstop{}}
+\gsqdisp{\left[\vec a,\vec b,\vec c\right]=\begin{vmatrix}-1&3&2\\2&-3&-4\\-3&12&6\end{vmatrix}=0\quad(r_3=5r_1+r_2\text{，三行线性相关，行列式为零})}
+\end{gsqpairstart}
+\gsqpara*{设 $\vec c=\lambda\vec a+\mu\vec b$，所以}
+\gsqdisp{\begin{dcases}-\lambda+2\mu=-3\\3\lambda-3\mu=12\\2\lambda-4\mu=6\end{dcases}\Rightarrow\lambda=5,\ \mu=1.}
+\gsqpara*{从而 $\vec c=5\vec a+\vec b$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{设两条异面直线为 $L_{1}$ 与 $L_{2}$，其方向向量依次为 $\boldsymbol{s}_{1}$，$\boldsymbol{s}_{2}$，$M_{1}$ 为 $L_{1}$ 上的点，$M_{2}$ 为 $L_{2}$ 上的点，证明：$L_{1}$ 与 $L_{2}$ 的距离为\gsqdisp{d=\frac{|\overrightarrow{M_{1}M_{2}}\cdot(\boldsymbol{s}_{1}\times\boldsymbol{s}_{2})|}{|\boldsymbol{s}_{1}\times\boldsymbol{s}_{2}|}\gsqstop{}}}
+\gsqeditornote{本题结论考试经常用到，建议熟记}
+\gsqsolutionmarknote{把连接两条直线上任意两点的向量投影到公垂线方向\gsqstop{}}
+\end{gsqpairstart}
+\par\gsqclearwrap
+\begin{gsqconclusion}[59]{异面直线的距离公式}
+\gsqpara{设两条异面直线为 $L_1$, $L_2$，其方向向量分别为 $\overrightarrow{s_1}$, $\overrightarrow{s_2}$，且 $M_1\in L_1$, $M_2\in L_2$\gsqstop{} 则 $L_1$ 到 $L_2$ 的距离为}
+\gsqdisp{d(L_1,L_2)=\frac{\left|\overrightarrow{M_1M_2}\cdot\left(\overrightarrow{s_1}\times\overrightarrow{s_2}\right)\right|}{\left|\overrightarrow{s_1}\times\overrightarrow{s_2}\right|}}
+\gsqpara{此结论画图，并且利用少许立体几何的知识即可很容易地理解\gsqstop{}}
+\gsqbigfigtrim[.60\linewidth]{p294_00_aa9adb00cb.png}{64bp 50bp 72bp 44bp}
+\gsqpara{设平面 $\alpha\parallel\beta$，且 $s_1\in\alpha$，$s_2$, $s_3\in\beta$，并有 $M_1H\perp M_2H$，$\overrightarrow{s_3}\parallel\overrightarrow{s_1}$，$\theta=\angle M_1M_2H$\gsqstop{}}
+\gsqpara{这里 $\overrightarrow{s_2}\times\overrightarrow{s_3}$ 所生成的向量与不共线的 $\overrightarrow{s_2},\overrightarrow{s_3}$ 都垂直，而 $\overrightarrow{s_2},\overrightarrow{s_3}\in\alpha$，进而其也与平面 $\beta$ 垂直，}
+\gsqpara{因此 $\theta$ 也可视为向量 $\overrightarrow{s_2}\times\overrightarrow{s_3}$ 与 $\overrightarrow{M_1M_2}$ 的夹角\gsqstop{}}
+\gsqpara{从而异面直线的距离就化为了平行平面的距离，即 $d(L_1,L_2)=|M_2H|$\gsqstop{} 而}
+\gsqdisp{|M_2H|=|M_1M_2||\cos\theta|,\ \cos\theta=\frac{\overrightarrow{M_1M_2}\cdot\left(\overrightarrow{s_1}\times\overrightarrow{s_2}\right)}{\left|\overrightarrow{M_1M_2}\right|\left|\overrightarrow{s_1}\times\overrightarrow{s_2}\right|}}
+\gsqpara{所以}
+\gsqdisp{|M_2H|=\left|M_1M_2\right|\left|\frac{\overrightarrow{M_1M_2}\cdot\left(\overrightarrow{s_1}\times\overrightarrow{s_2}\right)}{\left|\overrightarrow{M_1M_2}\right|\left|\overrightarrow{s_1}\times\overrightarrow{s_2}\right|}\right|=\frac{\left|\overrightarrow{M_1M_2}\cdot\left(\overrightarrow{s_1}\times\overrightarrow{s_2}\right)\right|}{\left|\overrightarrow{s_1}\times\overrightarrow{s_2}\right|}}
+\gsqpara{即}
+\gsqdisp{d(L_1,L_2)=\frac{\left|\overrightarrow{M_1M_2}\cdot\left(\overrightarrow{s_1}\times\overrightarrow{s_2}\right)\right|}{\left|\overrightarrow{s_1}\times\overrightarrow{s_2}\right|}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[60]{空间中的点到直线的距离公式}
+\gsqpara{这个结论也经常会用到，这里一并介绍了吧\gsqstop{} 主要还是用到了叉积的性质和几何意义\gsqstop{}}
+\gsqpara{设空间直线 $L$ 的方向向量为 $\vec s$，$P_0\in L$，则空间内直线外一点 $P$ 到直线 $L$ 的距离为}
+\gsqdisp{d(P,L)=\frac{\left|\vec s\times\overrightarrow{P_0P}\right|}{|\vec s|}}
+\gsqpara{此结论画图也可简单地理解\gsqstop{}}
+\gsqbigfigtrim[.60\linewidth]{p295_00_4c39bac673.png}{42bp 16bp 26bp 60bp}
+\gsqdisp{S_{\mathcal{C}DPP_0C}=\left|\vec s\times\overrightarrow{P_0P}\right|=|\vec s|\cdot d(P,L)\Rightarrow d(P,L)=\frac{\left|\vec s\times\overrightarrow{P_0P}\right|}{|\vec s|}\gsqstop{}}
+\gsqeditornote{二维情形可以给各点补上 $z=0$，再用这个距离公式\gsqstop{}推广到更高维时，可以直接从点到直线上一点的向量中减去沿直线方向的投影，再取模\gsqstop{}}
+\gsqsuppexample{01}{点到直线的距离}{圆柱面的轴线 $L:x=\dfrac{y-1}{2}=\dfrac{z+2}{-2}$，$P_0(1,-1,0)$ 为圆柱面上一点，求圆柱面的方程\gsqstop{}}
+\gsqpara{本题的关键在于利用\gsqred{圆柱面上任意一点到轴线的距离相等}(这个距离实际上就是底面半径)\gsqstop{}}
+\gsqpara{设圆柱面上任意一点 $P(x,y,z)$，从而有}
+\gsqdisp{d(P,L)=d(P_0,L)}
+\gsqpara{由轴线的点向式方程，易知轴线过 $A(0,1,-2)$，且方向向量 $\vec s=\{1,2,-2\}$\gsqstop{} 进而}
+\gsqdisp{\frac{\left|\vec s\times\overrightarrow{AP_0}\right|}{|\vec s|}=\frac{\left|\vec s\times\overrightarrow{PP_0}\right|}{|\vec s|}\Rightarrow\left|\vec s\times\overrightarrow{AP_0}\right|=\left|\vec s\times\overrightarrow{PP_0}\right|}
+\gsqpara{计算上述等式两边的叉积，可以解得圆柱面的方程为}
+\gsqdisp{(2y+2z+2)^2+(2x+z+2)^2+(2x-y+1)^2=32.}
+\end{gsqconclusion}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{已知点 $A(1,0,0)$，$B(0,2,1)$，试在 $z$ 轴上求一点 $C$，使 $\Delta ABC$ 的面积最小\gsqstop{}}
+\gsqsolutionlead{设 $C(0,0,z)$，则 $\overrightarrow{CA}=\{1,0,-z\}$, $\overrightarrow{CB}=\{0,2,1-z\}$，三角形的面积}{}
+\end{gsqpairstart}
+\gsqdisp{S=\frac{1}{2}\left|\overrightarrow{CA}\times\overrightarrow{CB}\right|=\frac{1}{2}\sqrt{5\left(z-\frac{1}{5}\right)^2+\frac{24}{5}}}
+\gsqpara*{所以当 $C\left(0,0,\dfrac{1}{5}\right)$ 时，三角形面积最小\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{求过直线 $\dm{\begin{cases}x=5,\\z=0\end{cases}}$ 且切于球面 $x^{2}+y^{2}+z^{2}=9$ 的平面方程\gsqstop{}}
+\gsqsolutionmarknote{相切则有球心到平面的距离等于球的半径}
+\gsqpara*{设平面方程为 $A(x-5)+Bz=0$，由相切关系有}
+\end{gsqpairstart}
+\gsqdisp{\frac{|-5A|}{\sqrt{A^2+B^2}}=3\Rightarrow\frac{A}{B}=\pm\frac{3}{4}}
+\gsqpara*{所以平面方程为}
+\gsqdisp{3x+4z-15=0\ \text{或}\ 3x-4z-15=0}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{确定 $\lambda$，使直线 $\dm{\frac{x-1}{1}=\frac{y+1}{2}=\frac{z-1}{\lambda}}$ 与直线 $\dm{\frac{x+1}{1}=\frac{y-1}{1}=\frac{z}{1}}$ 相交\gsqstop{}}
+\gsqanswer{$\lambda=\dfrac54$}
+\gsqsolutionmarknote{参考\gsqsuppref{53}\gsqstop{}}
+\gsqpara*{易知两条直线 $L_1$, $L_2$ 的方向向量分别为 $\overrightarrow{s_1}=\{1,2,\lambda\}$, $\overrightarrow{s_2}=\{1,1,1\}$}
+\end{gsqpairstart}
+\gsqpara*{取 $L_1$ 上一点 $A(1,-1,1)$，$L_2$ 上一点 $B(-1,1,0)$，则 $\overrightarrow{AB}=\{-2,2,-1\}$}
+\gsqpara*{因为直线相交，所以有}
+\gsqdisp{\left[\overrightarrow{s_1},\overrightarrow{s_2},\overrightarrow{AB}\right]=0\Rightarrow\begin{vmatrix}1&2&\lambda\\1&1&1\\-2&2&-1\end{vmatrix}=0\Rightarrow\lambda=\frac{5}{4}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{已知空间三个点 $M_{1},M_{2},M_{3}$，而 $M$ 为空间中任意点，记 $\overrightarrow{MM_{1}}=\boldsymbol{a}$，$\overrightarrow{MM_{2}}=\boldsymbol{b}$，$\overrightarrow{MM_{3}}=\boldsymbol{c}$，证明：以 $M_{1},M_{2},M_{3}$ 为顶点的三角形的面积为 $\dm{\frac{1}{2}|\boldsymbol{a}\times\boldsymbol{b}+\boldsymbol{b}\times\boldsymbol{c}+\boldsymbol{c}\times\boldsymbol{a}|}$\gsqstop{}}
+\gsqeditornote{感兴趣的话你也可以试试从\gsqsuppref{51}的角度推导\gsqstop{}}
+\gsqsolutiondisp{\overrightarrow{M_1M_2}=\overrightarrow{MM_2}-\overrightarrow{MM_1}=\vec b-\vec a,\ \overrightarrow{M_1M_3}=\overrightarrow{MM_3}-\overrightarrow{MM_1}=\vec c-\vec a}
+
+\end{gsqpairstart}
+\gsqpara*{所以三角形的面积为}
+\gsqdisp{\frac{1}{2}\left|(\vec b-\vec a)\times(\vec c-\vec a)\right|=\frac{1}{2}\left|\vec a\times\vec b+\vec b\times\vec c+\vec c\times\vec a\right|.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{判断下列两直线\gsqdisp{L_{1}:\frac{x+1}{1}=\frac{y}{1}=\frac{z-1}{2},\qquad L_{2}:\frac{x}{1}=\frac{y+1}{3}=\frac{z-2}{4}}是否在同一平面上，若不在同一平面上，则求其两直线间的距离\gsqstop{}}
+\gsqanswer{不共面，距离为 $\dfrac{1}{\sqrt3}$\gsqstop{}}
+\gsqsolutionmarknote{参考\gsqsuppref{53}\gsqstop{}}
+\gsqpara*{易知 $L_1$ 过点 $A(-1,0,1)$，方向向量为 $\overrightarrow{s_1}=\{1,1,2\}$；$L_2$ 过点 $B(0,-1,2)$，方向向量为 $\overrightarrow{s_2}=\{1,3,4\}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara*{考察}
+\gsqdisp{\left[\overrightarrow{s_1},\overrightarrow{s_2},\overrightarrow{AB}\right]=\begin{vmatrix}1&1&2\\1&3&4\\1&-1&1\end{vmatrix}=2\neq0}
+\gsqpara*{从而 $L_1,L_2$ 不共面，进而由\gsqsuppref{59} 得}
+\gsqdisp{d(L_1,L_2)=\frac{\left|\overrightarrow{AB}\cdot\left(\overrightarrow{s_1}\times\overrightarrow{s_2}\right)\right|}{\left|\overrightarrow{s_1}\times\overrightarrow{s_2}\right|}=\frac{1}{\sqrt{3}}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{已知四面体的顶点 $A(2,3,1)$，$B(4,1,-2)$，$C(6,3,7)$，$D(-5,-4,8)$，求从 $D$ 点所引高线的长度\gsqstop{}}
+\gsqanswer{$11$}
+\gsqeditornote{鉴定为高中题\gsqstop{}}
+\gsqsolutionmarknote{设平面上一点 $B$，平面外一点 $A$，平面法向量为 $\vec n$，则点到平面的距离为 $\mathrm{d}=\dfrac{|\overrightarrow{AB}\cdot\vec n|}{|\vec n|}$\gsqstop{}}
+
+\end{gsqpairstart}
+\gsqpara*{易知 $\overrightarrow{AB}=\{2,-2,-3\}$, $\overrightarrow{AC}=\{4,0,6\}$，所以法向量为 $\vec n=\overrightarrow{AB}\times\overrightarrow{AC}=-4\{3,6,-2\}$}
+\gsqpara*{又 $\overrightarrow{AD}=\{-7,-7,7\}$，因此 $\mathrm{d}=\dfrac{\left|\{-7,-7,7\}\cdot\{3,6,-2\}\right|}{\left|\{3,6,-2\}\right|}=11.$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{设 $\boldsymbol{a},\boldsymbol{b}$ 是两个非零向量，且 $|\boldsymbol{b}|=1$，$\dm{(\gsqangle{\boldsymbol{a},\boldsymbol{b}})=\frac{\pi}{3}}$，$x$ 为实数，求极限 $\dm{\lim_{x\to 0}\frac{|\boldsymbol{a}+x\boldsymbol{b}|-|\boldsymbol{a}|}{x}}$\gsqstop{}}
+\gsqsolutionmarknote{别害怕，见模就平方}
+\gsqdisp{\begin{aligned}\cos\frac{\pi}{3}&=\frac{\vec a\cdot\vec b}{|\vec a||\vec b|}\Rightarrow\vec a\cdot\vec b=\frac{1}{2}|\vec a|,\ |\vec a+x\vec b|^2=|\vec a|^2+2x\vec a\cdot\vec b+x^2|\vec b|^2=|\vec a|^2+x|\vec a|+x^2\\&\Rightarrow|\vec a+x\vec b|=\sqrt{|\vec a|^2+x|\vec a|+x^2}\end{aligned}}
+\end{gsqpairstart}
+\gsqpara*{所以}
+\gsqdisp{\mathrm{HS}=\lim_{x\to0}\frac{\sqrt{|\vec a|^2+x|\vec a|+x^2}-|\vec a|}{x}=|\vec a|\lim_{x\to0}\frac{\sqrt{1+\frac{x}{|\vec a|}+\left(\frac{x}{|\vec a|}\right)^2}-1}{x}}
+\gsqpara*{而 $(1+x)^{\alpha}-1\sim\alpha x\quad(x\to0)$，进而}
+\gsqdisp{\mathrm{HS}=\frac{|\vec a|}{2}\lim_{x\to0}\frac{\frac{x}{|\vec a|}+\left(\frac{x}{|\vec a|}\right)^2}{x}=\frac{1}{2}\lim_{x\to0}\left(1+\frac{x}{|\vec a|}\right)=\frac{1}{2}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{证明：抛物面 $\dm{\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=\frac{z}{c}}$ 被平面 $z=h$ 所围成的立体体积等于其底面积和高的乘积的一半，其中 $a,b,c,h$ 为正常数\gsqstop{}}
+\gsqeditornote{这道题实在太疑惑了，因为不管是哪种方法或多或少都会有点超纲}
+\gsqsolutionmarknote{\gsqmethodinline{法一：平均原理}}
+
+\gsqpara*{当 $z=h$ 时，抛物面的截面为 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=\dfrac{h}{c}$，此截面为椭圆，从而底面积 $A=\pi\cdot a\sqrt{\dfrac{h}{c}}\cdot b\sqrt{\dfrac{h}{c}}=\pi ab\dfrac{h}{c}$\gsqstop{} 对于任意高度 $z$($0\leqslant z\leqslant h$)，抛物面的截面都是椭圆，其面积表达式为 $A(z)=\pi ab\dfrac{z}{c}\propto z$\gsqstop{} 这说明与 $z$ 成正比的截面面积 $A(z)$ 是随 $z$ 线性增加的，从而其平均值 $\overline{A}=\dfrac{0+A}{2}=\dfrac{A}{2}$，故 $V=\dfrac{1}{2}Ah$\gsqstop{}}
+\end{gsqpairstart}
+\gsqmethod{法二：利用切片法计算三重积分}
+\gsqeditornote{实际上法一的平均原理就是切片法的一个特殊情形：由于 $A(z)\propto z$，所以该一重积分可以直接利用中值与区间长度之积来计算\gsqstop{} (想想高中是怎么求匀变速直线运动的位移你就理解了)}
+\gsqdisp{V=\iiint_{\Omega}\mathrm{d}x\mathrm{d}y\mathrm{d}z=\int_0^h\mathrm{d}z\iint_{D_z}\mathrm{d}x\mathrm{d}y=\int_0^hA(z)\mathrm{d}z=\frac{\pi ab}{c}\int_0^hz\,\mathrm{d}z=\frac{1}{2}\pi abh=\frac{1}{2}Ah.}
+\gsqeditornote{顺便提一句，本题若用先一后二法积分会十分复杂\gsqstop{}\gsqred{对于单变量的积分，用切片法较为合适}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{求两直线 $\dm{L_{1}:\begin{cases}x=3z-1,\\y=2z-3\end{cases}}$ 与 $\dm{L_{2}:\begin{cases}y=2x-5,\\z=7x+2\end{cases}}$ 的公垂线方程\gsqstop{}}
+\gsqsolutionmarknote{参考习题 6-4T$_{13}$\gsqstop{}}
+\gsqpara*{先求已知两直线的方向向量\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{\vec l_1=\{1,0,-3\}\times\{0,1,-2\}=\{3,2,1\},\ \vec l_2=\{2,-1,0\}\times\{7,0,-1\}=\{1,2,7\}}
+\gsqpara*{因为公垂线 $L$ 与 $L_1,L_2$ 都垂直，所以其方向向量为 $\vec v=\vec l_1\times\vec l_2=4\{3,-5,1\}$\gsqstop{}}
+\gsqpara*{令 $z=1$，易知 $L_1$ 过点 $(2,-1,1)$；令 $x=1$，易知 $L_2$ 过点 $(1,-3,9)$\gsqstop{}}
+\gsqpara*{因此公垂线方程为}
+\gsqdisp{\begin{dcases}\begin{vmatrix}x-2&y+1&z-1\\3&2&1\\3&-5&1\end{vmatrix}=0\\\begin{vmatrix}x-1&y+3&z-9\\1&2&7\\3&-5&1\end{vmatrix}=0\end{dcases}\Rightarrow\begin{dcases}x-3z+1=0\\37x+20y-11z+122=0\end{dcases}\gsqstop{}}
+\gsqpara*{化为点向式也行：$\dfrac{x+\frac{1}{4}}{3}=\dfrac{y+\frac{11}{2}}{-5}=z-\dfrac{1}{4}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{求直线 $\dm{L:\frac{x-1}{1}=\frac{y}{1}=\frac{z-1}{-1}}$ 在平面 $\pi:x-y+2z-1=0$ 上的投影直线 $l$ 的方程，并求 $l$ 绕 $y$ 轴旋转一周所成曲面的方程\gsqstop{}}
+\gsqsolutionmarknote{参考\gsqsuppref{54}、\gsqsuppref{56}\gsqstop{}}
+\gsqpara*{将直线 $L$ 改写为一般式方程 $\begin{dcases}x-y-1=0\\y+z-1=0\end{dcases}$，于是有平面束}
+\end{gsqpairstart}
+\gsqdisp{x-y-1+\lambda(y+z-1)=0\Rightarrow x+(\lambda-1)y+\lambda z-(1+\lambda)=0}
+\gsqpara*{只需平面束与平面 $\pi$ 垂直即可，所以}
+\gsqdisp{1-(\lambda-1)+2\lambda=0\Rightarrow\lambda=-2}
+\gsqpara*{从而得到过直线 $L$ 且垂直平面 $\pi$ 的平面方程为 $x-3y-2z+1=0$\gsqstop{}}
+\gsqpara*{与平面 $\pi$ 联立得到投影直线的方程}
+\gsqdisp{l:\begin{dcases}x-y+2z-1=0\\x-3y-2z+1=0\end{dcases}\gsqstop{}}
+\gsqpara*{接下来求旋转曲面的方程\gsqstop{}}
+\gsqpara*{设 $L$ 上一点 $A(x_0,y_0,z_0)$，该点绕旋转轴旋转任意角度后得到 $B(x,y,z)$}
+\gsqpara*{由于本题的旋转轴为 $y$ 轴，所以旋转前后点的 $y$ 坐标不变，即 $y=y_0$，故不需要进行参数化，从而很容易根据旋转前后的点到旋转轴的距离相等，得到}
+\gsqdisp{x^2+z^2=x_0^2+z_0^2}
+\gsqpara*{又因为 $A\in L$，满足方程}
+\gsqdisp{\begin{dcases}x_0-y+2z_0-1=0\\x_0-3y-2z_0+1=0\end{dcases}}
+\gsqpara*{于是}
+\gsqdisp{x_0=2y,\ z_0=\frac{1-y}{2}}
+\gsqpara*{所以}
+\gsqdisp{x^2+z^2=(2y)^2+\left(\frac{1-y}{2}\right)^2\Rightarrow4x^2-17y^2+4z^2+2y-1=0.}
+\gsqeditornote{本题是注意到了旋转轴是较为特殊的 $y$ 轴，因此不必完全依照\gsqsuppref{56}的一般情形进行计算\gsqstop{} 当然，如果你没有注意到 $y=y_0$ 这个条件，直接用\gsqsuppref{56}也是可以的\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{16}{在过直线 $\dm{L:\begin{cases}x+y+z+1=0,\\2x+y+z=0\end{cases}}$ 的平面中求一平面，使得它与坐标原点的距离最长\gsqstop{}}
+\gsqanswer{$x-y-z=3$}
+\gsqeditornote{在你第七章学完 Lagrange 乘子法后，其实也可以当成一个 2 重约束的条件极值去做\gsqstop{}}
+\gsqsolutionmarknote{设平面束 $x+y+z+1+\lambda(2x+y+z)=0$，即 $(1+2\lambda)x+(1+\lambda)y+(1+\lambda)z+1=0$\gsqstop{}}
+
+\end{gsqpairstart}
+\gsqpara*{易知原点到平面 $2x+y+z=0$ 的距离为 $0$，所以一定不符合题意\gsqstop{}}
+\gsqpara*{于是，$\mathrm{d}=\dfrac{1}{\sqrt{(1+2\lambda)^2+(1+\lambda)^2+(1+\lambda)^2}}=\dfrac{1}{\sqrt{6\lambda^2+8\lambda+3}}$}
+\gsqpara*{所以当 $\lambda=-\dfrac{2}{3}$ 时，$\mathrm{d}$ 最大，此时平面方程为 $x-y-z=3$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{17}{求曲面 $z=2-x^{2}-y^{2}$ 与 $z=(x-1)^{2}+(y-1)^{2}$ 的交线在三个坐标面上的投影曲线的方程\gsqstop{}}
+\gsqsolutionmarknote{求交线就联立，投谁消谁}
+\gsqpara*{交线方程为 $\begin{dcases}z=2-x^2-y^2\\z=(x-1)^2+(y-1)^2\end{dcases}$，投影到 $xOy$，消去 $z$，得到 $\begin{dcases}x^2+y^2-x-y=0\\z=0\end{dcases}$；}
+\end{gsqpairstart}
+\gsqpara*{投影到 $yOz$，消去 $x$，得到 $\begin{dcases}2y^2+z^2+2yz-4y-3z+2=0\\x=0\end{dcases}$；}
+\gsqpara*{注意到交线方程中 $x$, $y$ 是对称轮换的，所以投影到 $xOz$ 直接将上式的 $x$, $y$ 对换，得到}
+\gsqdisp{\begin{dcases}2x^2+z^2+2xz-4x-3z+2=0\\y=0\end{dcases}}
+\gsqnotice{注意观察式子的\gsqred{对称轮换性}，可以简化很多计算\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{18}{试求顶点在原点，且含有三个正半轴的半圆锥面方程\gsqstop{}}
+\gsqsolutionmarknote{题型属于已知母线与准线求锥面方程，思路参考\gsqsuppref{57}\gsqstop{}}
+\gsqpara*{如果题目所求改为全部的两支圆锥面，而不限制半圆锥面，实际上本题有 $4$ 个符合题意的圆锥面：}
+\end{gsqpairstart}
+\gsqdisp{xy+yz+zx=0,\ -xy+yz+zx=0,\ xy-yz+zx=0,\ xy+yz-zx=0.}
+\gsqpara*{它们都是包含坐标轴正半轴的倾斜圆锥，只不过可能并不是同一支圆锥面包含了全部正半轴\gsqstop{} 接下来我们只以满足题意的系数全为正的 $xy+yz+zx=0$ 为例，其余情形是类似的，你可以自行求解\gsqstop{}}
+\gsqpara*{由于 $Ox$, $Oy$, $Oz$ 的正半轴在圆锥面上，所以三条坐标轴的正半轴就是圆锥面的三条母线，取坐标轴上的三点 $(1,0,0)$, $(0,1,0)$, $(0,0,1)$，则圆锥面的准线 $\Gamma$ 在这三点构成的平面上\gsqstop{}}
+\gsqpara*{\gsqred{本题的难点就在于准线方程的选取}，实际上不难知道圆锥的准线应为圆，且对于本题而言，这个圆应该过 $(1,0,0)$, $(0,1,0)$, $(0,0,1)$ 三点\gsqstop{}}
+\gsqpara*{那么什么样的空间曲线方程能表达上述这个信息呢？我们可以使用下面的球小圆方程来表示该圆锥的准线：(当然，这个准线的取法不是唯一的，以简单为主)}
+\gsqdisp{\Gamma:\begin{dcases}x+y+z=1\\x^2+y^2+z^2=1\end{dcases}}
+\gsqpara*{设准线上一点 $A(x_0,y_0,z_0)$，则点 $A$ 满足准线方程}
+\gsqdisp{\begin{dcases}x_0+y_0+z_0=1\\x_0^2+y_0^2+z_0^2=1\end{dcases}}
+\gsqpara*{已知此锥面过原点，因此母线为 $OA$，用点向式可写出其方程为}
+\gsqdisp{\frac{x-0}{x_0}=\frac{y-0}{y_0}=\frac{z-0}{z_0}:=t\Rightarrow\begin{dcases}x_0=\frac{x}{t}\\y_0=\frac{y}{t}\\z_0=\frac{z}{t}\end{dcases}}
+\gsqpara*{由 $x_0+y_0+z_0=1$，可解出参数 $t=x+y+z$；而 $x_0^2+y_0^2+z_0^2=1$，于是}
+\gsqdisp{\left(\frac{x}{t}\right)^2+\left(\frac{y}{t}\right)^2+\left(\frac{z}{t}\right)^2=\frac{x^2+y^2+z^2}{(x+y+z)^2}=1\Rightarrow xy+yz+xz=0}
+\end{gsqpairstart}
+\gsqquestion{19}{画出下列各曲面所围立体的图形\gsqstop{}}
+\gsqgridtwo{1}{抛物柱面 $2y^{2}=x$，平面 $z=0$ 及 $\dm{\frac{x}{4}+\frac{y}{2}+\frac{z}{2}=1}$；}{2}{旋转抛物面 $x^{2}+y^{2}=z$，柱面 $y^{2}=x$，平面 $z=0$ 及 $x=1$\gsqstop{}}
+\begin{gsqkeep}
+\gsqsolutionlead{两题所围立体分别如图 (1)、(2) 所示\gsqstop{}}{}
+\par\addvspace{4pt}\noindent%
+\begin{minipage}[c]{.482\linewidth}\centering
+\gsqinclude[trim=26bp 28bp 133bp 158bp,clip,width=.997\linewidth,height=.30\textheight,keepaspectratio]{p301_00_abaa192672.png}\par\smallskip (1)
+\end{minipage}\hfill%
+\begin{minipage}[c]{.482\linewidth}\centering
+\gsqinclude[trim=91bp 68bp 91bp 61bp,clip,width=.997\linewidth,height=.30\textheight,keepaspectratio]{p301_01_c029515eec.png}\par\smallskip (2)
+\end{minipage}\par\addvspace{5pt}
+\end{gsqkeep}

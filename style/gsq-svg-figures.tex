@@ -1,0 +1,13 @@
+% Retain the original figure names used by the editing and layout tools.
+\newcommand*\gsqSvgFigure[2]{\@namedef{gsq@svg@#1}{#2}}
+\newcommand*\gsqSvgFigureLabel[2]{\@namedef{gsq@svglabel@#1}{#2}}
+\let\gsq@original@graphics\Ginclude@graphics
+\def\gsq@mapped@graphics#1{%
+  \ifcsname gsq@svg@#1\endcsname
+    \edef\gsq@svg@file{\csname gsq@svg@#1\endcsname}%
+    \expandafter\gsq@original@graphics\expandafter{\gsq@svg@file}%
+  \else
+    \gsq@original@graphics{#1}%
+  \fi
+}
+\InputIfFileExists{gsq-svg-map.tex}{\let\Ginclude@graphics\gsq@mapped@graphics}{}

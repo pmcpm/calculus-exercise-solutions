@@ -1,0 +1,185 @@
+% !TEX root = ../../preview/xiti6-1.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 6-1 —— 参考 PDF p.255–259 上部
+\gsqsection{1}{6-1}{By.wjz}
+\gsqpart{A}
+\gsqquestion{1}{单项选择题\gsqstop{}}
+\gsqgridone{1}{设 $M$ 是平行四边形 $ABCD$ 的中心，$O$ 是任意点，则 $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=$（\quad）\gsqstop{}}
+\gsqchoices{$\overrightarrow{OM}$}{$2\overrightarrow{OM}$}{$3\overrightarrow{OM}$}{$4\overrightarrow{OM}$}
+\gsqgridone{2}{若在四边形 $ABCD$ 中，$\overrightarrow{AB}=\boldsymbol{a}+2\boldsymbol{b}$，$\overrightarrow{BC}=-4\boldsymbol{a}-\boldsymbol{b}$，$\overrightarrow{CD}=-5\boldsymbol{a}-3\boldsymbol{b}$（$\boldsymbol{a}$，$\boldsymbol{b}\ne\boldsymbol{0}$），则四边形 $ABCD$ 是（\quad）\gsqstop{}}
+\gsqchoices{平行四边形}{菱形}{梯形}{A，B，C 都不是}
+\begin{gsqkeep}
+\gsqanswer{(1) D；(2) C}
+\gsqsolutionlead{利用平行四边形的对角线互相平分，并把各边写成向量\gsqstop{}}{}
+\gsqfig[176.6bp]{p255_00_c27df5d264.png}
+\end{gsqkeep}
+\gsqsub{(1)}{由于 $O$ 是任意点，客观题不妨令 $A$, $O$ 两点重合，于是有}
+\begin{gsqsubflow}
+\gsqdisp{\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}=\left(\overrightarrow{OB}+\overrightarrow{OD}\right)+\overrightarrow{OC}=2\overrightarrow{OC}=4\overrightarrow{OM}}
+\end{gsqsubflow}
+\gsqsub{(2)}{由 $\overrightarrow{AD}=\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}=-8\vec a-2\vec b=2\overrightarrow{BC}$ 知 $\overrightarrow{AD}$, $\overrightarrow{BC}$ 共线，但 $\left|\overrightarrow{AD}\right|\neq\left|\overrightarrow{BC}\right|$，所以该四边形为梯形\gsqstop{}}
+
+\begin{gsqpairstart}
+\gsqquestion{2}{设 $\boldsymbol{u}=\boldsymbol{a}-\boldsymbol{b}+2\boldsymbol{c}$，$\boldsymbol{v}=-2\boldsymbol{a}+3\boldsymbol{b}-\boldsymbol{c}$，试用 $\boldsymbol{a}$，$\boldsymbol{b}$，$\boldsymbol{c}$ 表示向量 $2\boldsymbol{u}-3\boldsymbol{v}$\gsqstop{}}
+\gsqanswer{$8\vec a-11\vec b+7\vec c$}
+\gsqsolutiondisp{2\vec u-3\vec v=2\left(\vec a-\vec b+2\vec c\right)-3\left(-2\vec a+3\vec b-\vec c\right)=8\vec a-11\vec b+7\vec c}
+
+\end{gsqpairstart}
+
+\begin{gsqkeep}
+\gsqquestion{3}{证明：三角形 $ABC$ 的两边的中点的连线平行于第三边，且其长度等于第三边（底边）的一半\gsqstop{}}
+\gsqsolutionlead{这里取 $AB$, $AC$ 的中点 $M$, $N$，不失一般性\gsqstop{}}{}
+\gsqfig[172.5bp]{p255_01_a93d4087e4.png}
+\end{gsqkeep}
+
+\gsqpara{由于 $\overrightarrow{MN}=\overrightarrow{MA}+\overrightarrow{AN}=\dfrac{1}{2}\overrightarrow{AC}-\dfrac{1}{2}\overrightarrow{AB}$，$\overrightarrow{BC}=\overrightarrow{BA}+\overrightarrow{AC}=\overrightarrow{AC}-\overrightarrow{AB}$}
+\gsqpara{所以 $\overrightarrow{MN}=\dfrac{1}{2}\overrightarrow{BC}$\gsqstop{}}
+
+\begin{gsqpairstart}
+\gsqquestion{4}{把三角形 $ABC$ 的边 $BC$ 五等分，设分点依次为 $D_1$，$D_2$，$D_3$，$D_4$，再把这些点分别与点 $A$ 连接，记 $\overrightarrow{AB}=\boldsymbol{a}$，$\overrightarrow{BC}=\boldsymbol{b}$，试用 $\boldsymbol{a}$，$\boldsymbol{b}$ 表示 $\overrightarrow{D_1A}$，$\overrightarrow{D_2A}$，$\overrightarrow{D_3A}$ 和 $\overrightarrow{D_4A}$\gsqstop{}}
+\gsqanswer{$\overrightarrow{D_1A}=-\dfrac{1}{5}\left(5\vec a+\vec b\right)$, $\overrightarrow{D_2A}=-\dfrac{1}{5}\left(5\vec a+2\vec b\right)$, $\overrightarrow{D_3A}=-\dfrac{1}{5}\left(5\vec a+3\vec b\right)$, $\overrightarrow{D_4A}=-\dfrac{1}{5}\left(5\vec a+4\vec b\right)$}
+\gsqsolutiondisp{\overrightarrow{D_i A}=-\overrightarrow{AB}-\overrightarrow{BD_i}=-\vec a-\frac{i}{5}\vec b,\qquad i=1,2,3,4.}
+\end{gsqpairstart}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[50]{向量的定比分点}
+\begin{gsqbox}
+\gsqpara{设 $D$ 为 $\triangle ABC$ 一边 $BC$ 上任意一点，若 $\overrightarrow{BD}=\lambda\overrightarrow{DC}$，则}
+\gsqdisp{\overrightarrow{AD}=\frac{\left|\overrightarrow{CD}\right|}{\left|\overrightarrow{BC}\right|}\overrightarrow{AB}+\frac{\left|\overrightarrow{BD}\right|}{\left|\overrightarrow{BC}\right|}\overrightarrow{AC}=\frac{\overrightarrow{AB}+\lambda\overrightarrow{AC}}{1+\lambda}}
+\gsqfig[153.5bp]{p255_02_c8f1aa76fd.png}
+\end{gsqbox}
+
+\gsqpara{大家应该高中做圆锥曲线题的时候应该就学过了，空间解析几何中有时也会用到这个结论，下面简证一下\gsqstop{}}
+\gsqdisp{\overrightarrow{AD}=\overrightarrow{AB}+\overrightarrow{BD}=\overrightarrow{AB}+\frac{\left|\overrightarrow{BD}\right|}{\left|\overrightarrow{BC}\right|}\overrightarrow{BC}=\overrightarrow{AB}+\frac{\left|\overrightarrow{BD}\right|}{\left|\overrightarrow{BC}\right|}\left(\overrightarrow{AC}-\overrightarrow{AB}\right)=\frac{\left|\overrightarrow{CD}\right|}{\left|\overrightarrow{BC}\right|}\overrightarrow{AB}+\frac{\left|\overrightarrow{BD}\right|}{\left|\overrightarrow{BC}\right|}\overrightarrow{AC}}
+\gsqdisp{\frac{\left|\overrightarrow{CD}\right|}{\left|\overrightarrow{BC}\right|}=\frac{1}{1+\lambda}\,,\quad\frac{\left|\overrightarrow{BD}\right|}{\left|\overrightarrow{BC}\right|}=\frac{\lambda}{1+\lambda}\Rightarrow\overrightarrow{AD}=\frac{\overrightarrow{AB}+\lambda\overrightarrow{AC}}{1+\lambda}\gsqstop{}}
+\gsqpara{对于本题，分别取 $\lambda=\dfrac{1}{4}$, $\dfrac{2}{3}$, $\dfrac{3}{2}$, $4$ 即可，注意方向\gsqstop{}}
+\end{gsqconclusion}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{证明下列不等式，并说明等号何时成立\gsqstop{}}
+\gsqgridtwo{1}{$|\boldsymbol{a}|-|\boldsymbol{b}|\le|\boldsymbol{a}-\boldsymbol{b}|$；}{2}{$|\boldsymbol{a}+\boldsymbol{b}+\boldsymbol{c}|\le|\boldsymbol{a}|+|\boldsymbol{b}|+|\boldsymbol{c}|$\gsqstop{}}
+\gsqsolutionmarknote{两个不等式的证明思路都用到了三角形三边的关系，而且结论挺重要的，建议熟记\gsqstop{}}
+\gsqsub{(1)}{由三角不等式，$|\vec a|=|(\vec a-\vec b)+\vec b|\leqslant|\vec a-\vec b|+|\vec b|$，所以 $|\vec a|-|\vec b|\leqslant|\vec a-\vec b|$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{当且仅当 $\vec a$, $\vec b$ 同向共线且 $|\vec a|\geqslant|\vec b|$（或 $\vec b=\vec 0$）时取等\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{连续应用三角不等式，有}
+\begin{gsqsubflow}
+\gsqdisp{\left|\vec a+\vec b+\vec c\right|\leqslant\left|\vec a+\vec b\right|+\left|\vec c\right|\leqslant\left|\vec a\right|+\left|\vec b\right|+\left|\vec c\right|.}
+\gsqpara{当且仅当其中所有非零向量同向时取等\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqquestion{6}{在 $\triangle ABC$ 中，$A_1$，$B_1$，$C_1$ 分别是 $\angle A$，$\angle B$，$\angle C$ 相对边的中点，证明：$\overrightarrow{AA_1}+\overrightarrow{BB_1}+\overrightarrow{CC_1}=\boldsymbol{0}$\gsqstop{}}
+\gsqeditornote{这实际上是高中的经典结论，相信大家应该都没忘干净吧……}
+\gsqsolutionmarknote{分别用三角形的两条边向量表示各条中线\gsqstop{}}
+\gsqfig[170.0bp]{p256_00_7ae8c0eb9c.png}
+\end{gsqkeep}
+\gsqdisp{\overrightarrow{AA_1}=\frac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{AC}\right),\ \overrightarrow{BB_1}=\frac{1}{2}\left(\overrightarrow{BA}+\overrightarrow{BC}\right),\ \overrightarrow{CC_1}=\frac{1}{2}\left(\overrightarrow{CB}+\overrightarrow{CA}\right)}
+\gsqpara{所以 $\overrightarrow{AA_1}+\overrightarrow{BB_1}+\overrightarrow{CC_1}=\vec 0$\gsqstop{}}
+\gsqpara{实际上大家高中应该学过加强的\gsqred{奔驰定理}，将三角形的\gsqred{四心}与\gsqred{向量}连接起来，结论形式与证明这里不做赘述，想了解的同学可以参考该链接：\gsqurlb{https://zhuanlan.zhihu.com/p/447117584}{奔驰定理与四心问题}\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{证明：两向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 平行的充分必要条件是存在不全为零的实数 $\lambda$ 和 $\mu$，使得 $\lambda\boldsymbol{a}+\mu\boldsymbol{b}=\boldsymbol{0}$\gsqstop{}}
+\gsqsolutionmarknote{证明充要条件要想到从必要性和充分性两个方面考虑\gsqstop{}}
+\gsqpara*{\gsqred{必要性\gsqstop{}} 已知 $\vec a\parallel\vec b$，证明：存在不全为零的实数 $\lambda$, $\mu$，使得 $\lambda\vec a+\mu\vec b=\vec 0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{若 $\vec b=\vec 0$，取 $\lambda=0$, $\mu=1$ 即可；否则因为 $\vec a\parallel\vec b$，所以存在唯一的 $\xi$，使得 $\vec a=\xi\vec b$，即 $\lambda\vec a+\mu\vec b=\vec 0$\gsqstop{} 取 $\lambda=1$, $\mu=-\xi$ 即可满足存在性\gsqstop{}}
+\gsqpara*{\gsqred{充分性\gsqstop{}} 已知存在不全为零的实数 $\lambda$, $\mu$，使得 $\lambda\vec a+\mu\vec b=\vec 0$，证明：$\vec a\parallel\vec b$\gsqstop{}}
+\gsqpara{考虑到出现 $\vec a=\xi\vec b$ 的形式会涉及到对 $\lambda$, $\mu$ 的除法，所以必须对 $0$ 进行讨论\gsqstop{}}
+\gsqsub{(1)}{$\lambda\neq0$, $\mu\neq0$, $\lambda\vec a+\mu\vec b=\vec 0\Rightarrow\vec a=-\dfrac{\mu}{\lambda}\vec b\Rightarrow\vec a\parallel\vec b$;}
+\gsqsub{(2)}{$\lambda\neq0$, $\mu=0$，则 $\lambda\vec a=\vec 0$，此时必有 $\vec a=\vec 0$，从而 $\vec a\parallel\vec b$;}
+\gsqsub{(3)}{$\lambda=0$, $\mu\neq0$，则 $\mu\vec b=\vec 0$，此时必有 $\vec b=\vec 0$，从而 $\vec a\parallel\vec b$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{设 $O$ 为定点，证明：任意不同的三点 $A$，$B$ 和 $C$ 共线的充分必要条件是：存在不全为零的实数 $k_1,k_2,k_3$，使得 $k_1\overrightarrow{OA}+k_2\overrightarrow{OB}+k_3\overrightarrow{OC}=\boldsymbol{0}$，且 $k_1+k_2+k_3=0$\gsqstop{}}
+\gsqeditornote{学习线性代数后大家会对这个问题有更深刻的理解\gsqstop{}}
+\gsqsolutionmarknote{\gsqred{对于必要性：}}
+
+\end{gsqpairstart}
+\gsqpara{由于 $A$, $B$, $C$ 三点共线，所以 $\overrightarrow{AB}\parallel\overrightarrow{AC}$\gsqstop{}}
+\gsqpara{由上题结论，存在不全为零的实数 $\lambda$, $\mu$，使得 $\lambda\overrightarrow{AB}+\mu\overrightarrow{AC}=\vec 0$，即}
+\gsqdisp{\lambda\left(\overrightarrow{OB}-\overrightarrow{OA}\right)+\mu\left(\overrightarrow{OC}-\overrightarrow{OA}\right)=\vec 0}
+\gsqpara{整理得到}
+\gsqdisp{\left(-\lambda-\mu\right)\overrightarrow{OA}+\lambda\overrightarrow{OB}+\mu\overrightarrow{OC}=\vec 0}
+\gsqpara{取 $k_1=-\lambda-\mu$, $k_2=\lambda$, $k_3=\mu$ 即可满足存在性，且 $k_1+k_2+k_3=0$\gsqstop{}}
+\gsqpara*{\gsqred{对于充分性：}}
+\gsqpara{不妨设 $k_1\neq0$，不失一般性，则 $k_3=-k_1-k_2$，且}
+\gsqdisp{k_1\overrightarrow{OA}+k_2\overrightarrow{OB}+\left(-k_1-k_2\right)\overrightarrow{OC}=\vec 0}
+\gsqpara{即}
+\gsqdisp{k_1\left(\overrightarrow{OA}-\overrightarrow{OC}\right)+k_2\left(\overrightarrow{OB}-\overrightarrow{OC}\right)=k_1\overrightarrow{CA}+k_2\overrightarrow{CB}=\vec 0}
+\gsqpara{由上题结论可知 $\overrightarrow{CA}$, $\overrightarrow{CB}$ 共线，进而 $A$, $B$, $C$ 三点共线\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{已知 $\triangle ABC$ 及一点 $O$，证明：点 $O$ 是 $\triangle ABC$ 的质心的充分必要条件是 $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\boldsymbol{0}$\gsqstop{}}
+\gsqsolutionmarknote{对于密度均匀分布的几何体，质心其实就是重心\gsqstop{}}
+\gsqpara*{\gsqred{对于必要性：}}
+\end{gsqpairstart}
+\gsqpara{由第 $6$ 题的结论，}
+\gsqdisp{\overrightarrow{AA_1}+\overrightarrow{BB_1}+\overrightarrow{CC_1}=0.}
+\gsqpara{根据中线的性质，有}
+\gsqdisp{\overrightarrow{OA}=-\frac{2}{3}\overrightarrow{AA_1},\ \overrightarrow{OB}=-\frac{2}{3}\overrightarrow{BB_1},\ \overrightarrow{OC}=-\frac{2}{3}\overrightarrow{CC_1},}
+\gsqpara{所以}
+\gsqdisp{\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\vec 0.}
+\gsqpara*{\gsqred{对于充分性：由于重心的唯一性，使用同一法，证明我们设的重心与已知重心重合即可\gsqstop{}}}
+\gsqpara{设 $G$ 是 $\triangle ABC$ 的重心，则由必要性结论，有 $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec 0$\gsqstop{}}
+\gsqpara{而对于任意的点 $O$，有}
+\gsqdisp{\overrightarrow{GA}=\overrightarrow{OA}-\overrightarrow{OG},\ \overrightarrow{GB}=\overrightarrow{OB}-\overrightarrow{OG},\ \overrightarrow{GC}=\overrightarrow{OC}-\overrightarrow{OG},}
+\gsqpara{代入上式，得到}
+\gsqdisp{\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}-3\overrightarrow{OG}=\vec 0.}
+\gsqpara{又已知给出 $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=\vec 0$，从而得到}
+\gsqdisp{\overrightarrow{OG}=\vec 0.}
+\gsqpara{这说明点 $O$, $G$ 重合，因此 $O$ 即为 $\triangle ABC$ 的重心\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{向量 $\boldsymbol{r}$ 的模是 $4$，它与 $u$ 轴的夹角为 $\dm{\frac{\pi}{3}}$，求 $\boldsymbol{r}$ 在 $u$ 轴上的投影\gsqstop{}}
+\gsqanswer{$2$}
+\gsqsolutiondisp{\mathrm{Prj}_{\boldsymbol{u}}\boldsymbol{r}=|\boldsymbol{r}|\cos\theta=4\cos\frac{\pi}{3}=2}
+
+\end{gsqpairstart}
+
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{设平面上一个四边形 $ABCD$ 的对角线相互平分，试用向量证明：它是平行四边形\gsqstop{}}
+\gsqsolutionlead{$\overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}$, $\overrightarrow{CD}=\overrightarrow{OD}-\overrightarrow{OC}$\gsqstop{}}{又因为 $\overrightarrow{OB}=-\overrightarrow{OD}$, $\overrightarrow{OA}=-\overrightarrow{OC}$，}
+\end{gsqpairstart}
+\gsqpara{所以 $\overrightarrow{AB}=-\overrightarrow{CD}$\gsqstop{} 因此四边形 $ABCD$ 为平行四边形\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{证明：三个向量 $\boldsymbol{a}$，$\boldsymbol{b}$ 和 $\boldsymbol{c}$ 共面的充分必要条件是存在不全为零的实数 $k_1,k_2,k_3$，使得 $k_1\boldsymbol{a}+k_2\boldsymbol{b}+k_3\boldsymbol{c}=\boldsymbol{0}$\gsqstop{}}
+\gsqsolutionlead{\gsqred{$\vec a$, $\vec b$, $\vec c$ 共面说明任意一个向量可以由其他两个向量线性表示，也即 $\mathrm{rank}\left\{\vec a,\vec b,\vec c\right\}\leqslant2$\gsqstop{}}}{}
+\end{gsqpairstart}
+\gsqpara*{\gsqred{对于必要性：}}
+\gsqpara{不妨设 $\vec c=\lambda\vec a+\mu\vec b\Rightarrow\lambda\vec a+\mu\vec b-\vec c=\vec 0$，取 $k_1=\lambda$, $k_2=\mu$, $k_3=-1$ 即可得证\gsqstop{}}
+\gsqpara*{\gsqred{对于充分性：}}
+\gsqpara{不妨设 $k_3\neq0$，不失一般性\gsqstop{} 于是 $k_1\vec a+k_2\vec b+k_3\vec c=\vec 0\Rightarrow\vec c=-\dfrac{k_1}{k_3}\vec a-\dfrac{k_2}{k_3}\vec b$，所以 $\vec a$, $\vec b$, $\vec c$ 共面\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{设 $O$ 为定点，证明：点 $M$ 位于不在同一直线上的点 $A$，$B$ 和 $C$ 所确定的平面上的充分必要条件是：存在实数 $k_1,k_2,k_3$，使得 $\overrightarrow{OM}=k_1\overrightarrow{OA}+k_2\overrightarrow{OB}+k_3\overrightarrow{OC}$，且 $k_1+k_2+k_3=1$\gsqstop{}}
+\gsqsolutionmarknote{与第 $8$ 题思路类似}
+\gsqpara*{\gsqred{对于必要性：}}
+\end{gsqpairstart}
+\gsqpara{取基底 $\left\{\overrightarrow{AB},\overrightarrow{AC}\right\}$，则存在 $\lambda$, $\mu$，使得 $\overrightarrow{AM}=\lambda\overrightarrow{AB}+\mu\overrightarrow{AC}$\gsqstop{} 所以 $\overrightarrow{AO}+\overrightarrow{OM}=\lambda\left(\overrightarrow{OB}-\overrightarrow{OA}\right)+\mu\left(\overrightarrow{OC}-\overrightarrow{OA}\right)$，}
+\gsqpara{进而 $\overrightarrow{OM}=(1-\lambda-\mu)\overrightarrow{OA}+\lambda\overrightarrow{OB}+\mu\overrightarrow{OC}$\gsqstop{} 取 $k_1=1-\lambda-\mu$, $k_2=\lambda$, $k_3=\mu$ 即可\gsqstop{}}
+\gsqpara*{\gsqred{对于充分性：}}
+\gsqpara{注意到 $(k_1+k_2+k_3)\left(\overrightarrow{OA}+\overrightarrow{AM}\right)=k_1\overrightarrow{OA}+k_2\left(\overrightarrow{OA}+\overrightarrow{AB}\right)+k_3\left(\overrightarrow{OA}+\overrightarrow{AC}\right)$，}
+\gsqpara{所以 $(k_1+k_2+k_3)\overrightarrow{AM}=k_2\overrightarrow{AB}+k_3\overrightarrow{AC}$\gsqstop{} 而 $k_1+k_2+k_3=1$，从而 $\overrightarrow{AM}=k_2\overrightarrow{AB}+k_3\overrightarrow{AC}$，故 $M$ 在平面 $ABC$ 上\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{证明：三角形各中线交于一点，且该点是每条中线的三分点\gsqstop{}}
+\gsqsolutionmarknote{由于 $BB_1\cap CC_1=M$，因此欲证三条中线交于重心 $M$，只需证明 $M\in AA_1$\gsqstop{}}
+\gsqpara{取基底 $\left\{\overrightarrow{AB}=\overrightarrow{e_1},\overrightarrow{AC}=\overrightarrow{e_2}\right\}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{设 $\overrightarrow{BM}=l\overrightarrow{BB_1}=l\left(\overrightarrow{AB_1}-\overrightarrow{AB}\right)=l\left(\dfrac{1}{2}\overrightarrow{e_2}-\overrightarrow{e_1}\right)$，$\overrightarrow{CM}=m\overrightarrow{CC_1}=m\left(\overrightarrow{AC_1}-\overrightarrow{AC}\right)=m\left(\dfrac{1}{2}\overrightarrow{e_1}-\overrightarrow{e_2}\right)$\gsqstop{}}
+\gsqfig[181.0bp]{p256_00_7ae8c0eb9c.png}
+\gsqpara{因为 $\overrightarrow{BC}=\overrightarrow{AC}-\overrightarrow{AB}=\overrightarrow{BM}-\overrightarrow{CM}$，所以 $\overrightarrow{e_2}-\overrightarrow{e_1}=l\left(\dfrac{1}{2}\overrightarrow{e_2}-\overrightarrow{e_1}\right)-m\left(\dfrac{1}{2}\overrightarrow{e_1}-\overrightarrow{e_2}\right)$，}
+\gsqpara{解得 $l=m=\dfrac{2}{3}$，这证明了重心是三等分点\gsqstop{}}
+\gsqpara{进而 $\overrightarrow{AM}=\dfrac{1}{3}\left(\overrightarrow{e_1}+\overrightarrow{e_2}\right)$，$\overrightarrow{MA_1}=\overrightarrow{BA_1}-\overrightarrow{BM}=\dfrac{1}{2}\overrightarrow{BC}-\dfrac{2}{3}\overrightarrow{BB_1}=\dfrac{1}{6}\left(\overrightarrow{e_1}+\overrightarrow{e_2}\right)$，}
+\gsqpara{所以 $\overrightarrow{AM}=2\overrightarrow{MA_1}$，因此 $AMA_1$ 三点共线\gsqstop{}}

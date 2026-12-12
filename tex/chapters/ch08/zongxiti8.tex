@@ -1,0 +1,208 @@
+% !TEX root = ../../preview/zongxiti8.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 总习题八 —— 参考 PDF p.406 下部–p.411 上部
+%% 总习题八 —— 教材 p.223–226（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{2}{八}{By.wjz}
+\gsqquestion{1}{单项选择题\gsqstop{}}
+\gsqgridone{1}{设 $D$ 是 $xOy$ 平面上以 $(1,1)$、$(-1,1)$ 和 $(-1,-1)$ 为顶点的三角形区域，$D_{1}$ 是 $D$ 在第一象限的部分，则二重积分 $\displaystyle \iint_{D}(xy+\cos x\sin y)\mathrm{d}x\mathrm{d}y$ 等于（\quad）\gsqstop{}}
+\gsqchoices{$\dm{2\iint_{D_{1}}\cos x\sin y\mathrm{d}x\mathrm{d}y}$}{$\dm{2\iint_{D_{1}}xy\mathrm{d}x\mathrm{d}y}$}{$\dm{4\iint_{D_{1}}(xy+\cos x\sin y)\mathrm{d}x\mathrm{d}y}$}{$\dm{0}$}
+\gsqgridone{2}{二重积分 $\displaystyle \iint_{x^{2}+y^{2}\le 1}\sqrt[3]{x^{2}+y^{2}}\mathrm{d}x\mathrm{d}y$ 的值等于（\quad）\gsqstop{}}
+\gsqchoices{$\dm{\frac{3}{4}\pi}$}{$\dm{\frac{6}{7}\pi}$}{$\dm{\frac{6}{5}\pi}$}{$\dm{\frac{1}{2}\pi}$}
+\gsqgridone{3}{球面 $x^{2}+y^{2}+z^{2}=4a^{2}$ 与柱面 $x^{2}+y^{2}=2ax(a>0)$ 所围成的立体体积 $V=$（\quad）\gsqstop{}}
+\gsqchoices{$\dm{4\int_{0}^{\frac{\pi}{2}}\mathrm{d}\theta\int_{0}^{2a\cos\theta}\sqrt{4a^{2}-\rho^{2}}\mathrm{d}\rho}$}{$\dm{8\int_{0}^{\frac{\pi}{2}}\mathrm{d}\theta\int_{0}^{2a\cos\theta}\rho\sqrt{4a^{2}-\rho^{2}}\mathrm{d}\rho}$}{$\dm{4\int_{0}^{\frac{\pi}{2}}\mathrm{d}\theta\int_{0}^{2a\cos\theta}\rho\sqrt{4a^{2}-\rho^{2}}\mathrm{d}\rho}$}{$\dm{\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_{0}^{2a\cos\theta}\rho\sqrt{4a^{2}-\rho^{2}}\mathrm{d}\rho}$}
+\gsqgridone{4}{设 $f(x,y)$ 在原点某邻域 $D$ 连续，区域 $D:x^{2}+y^{2}\le t^{2}$ 在该邻域内，函数 $\displaystyle F(t)=\iint_{D}f(x,y)\mathrm{d}\sigma$，则 ${\displaystyle \lim_{t\to 0^{+}}}\,\frac{F'(t)}{t}$ 的值是（\quad）\gsqstop{}}
+\gsqchoices{$\dm{2\pi f(0,0)}$}{$\dm{2\pi}$}{$2\pi A$，$A$ 为 $D$ 的面积}{不存在}
+\gsqgridone{5}{设 $\Omega$ 为一空间有界闭区域，$f(x,y,z)$ 是一全空间上的连续函数，由积分中值定理，有 $\displaystyle \iiint_{\Omega}f(x,y,z)\mathrm{d}v=f(\xi,\eta,\zeta)\cdot V$，$(\xi,\eta,\zeta)\in\Omega$，而 $V$ 是 $\Omega$ 的体积，则（\quad）\gsqstop{}}
+\gsqchoices{当 $f(x,y,z)$ 分别关于 $x,y,z$ 为奇函数时，$f(\xi,\eta,\zeta)=0$}{必有 $f(\xi,\eta,\zeta)\ne 0$}{当 $\Omega$ 为球体 $x^{2}+y^{2}+z^{2}\le 1$ 时，$f(\xi,\eta,\zeta)=f(0,0,0)$}{$f(\xi,\eta,\zeta)$ 的正负与 $f(x,y,z)$ 关于 $x,y,z$ 的奇偶性无必然联系}
+\gsqgridone{6}{设 $\Omega$ 为半球体 $x^{2}+y^{2}+z^{2}\le R^{2}$，$z\ge 0$，$f(t)$ 是 $(-\infty,+\infty)$ 上递增的奇函数，则（\quad）\gsqstop{}}
+\gsqchoices{$\dm{\iiint_{\Omega}f(x+z)\mathrm{d}v>0}$}{$\dm{\iiint_{\Omega}f(x+z)\mathrm{d}v<0}$}{$\dm{\iiint_{\Omega}f(x+z)\mathrm{d}v=0}$}{$\dm{\iiint_{\Omega}f(x+z)\mathrm{d}v=2\iiint_{\Omega}f(x)\mathrm{d}v}$}
+\gsqgridone{7}{设 $\Omega:x^{2}+y^{2}+z^{2}\le 2az(a>0)$，则三重积分 $\displaystyle I=\iiint_{\Omega}(x^{2}+y^{2})\mathrm{d}v$ 化为球坐标系下的三次积分时，$I=$（\quad）\gsqstop{}}
+\gsqchoices{$\dm{\int_{0}^{2\pi}\mathrm{d}\theta\int_{0}^{\frac{\pi}{2}}\mathrm{d}\varphi\int_{0}^{2a\cos\varphi}r^{2}\cdot r^{2}\sin\varphi\mathrm{d}r}$}{$\dm{\int_{0}^{2\pi}\mathrm{d}\theta\int_{0}^{\frac{\pi}{2}}\mathrm{d}\varphi\int_{0}^{2a}r^{2}\cdot r^{2}\sin\varphi\mathrm{d}r}$}{$\dm{\int_{0}^{2\pi}\mathrm{d}\theta\int_{0}^{\frac{\pi}{2}}\mathrm{d}\varphi\int_{0}^{2a\cos\varphi}r^{4}\sin^{3}\varphi\mathrm{d}r}$}{$\dm{\int_{0}^{2\pi}\mathrm{d}\theta\int_{0}^{\pi}\mathrm{d}\varphi\int_{0}^{2a\cos\varphi}r^{4}\sin^{3}\varphi\mathrm{d}r}$}
+\gsqgridone{8}{设 $\displaystyle I=\iiint_{\Omega}(x^{2}+y^{2})\mathrm{d}v$，其中 $\Omega$ 是由锥面 $z=\sqrt{x^{2}+y^{2}}$，平面 $z=a(a>0)$ 所围成的闭区域，则它在柱坐标系下的三次积分是（\quad）\gsqstop{}}
+\gsqchoices{$\dm{\int_{0}^{\pi}\mathrm{d}\theta\int_{0}^{a}\rho\mathrm{d}\rho\int_{\rho}^{a}\rho^{2}\mathrm{d}z}$}{$\dm{\int_{0}^{2\pi}\mathrm{d}\theta\int_{0}^{a}\rho\mathrm{d}\rho\int_{\rho^{2}}^{a}\rho^{2}\mathrm{d}z}$}{$\dm{\int_{0}^{\pi}\mathrm{d}\theta\int_{0}^{a}\rho\mathrm{d}\rho\int_{0}^{a}\rho^{2}\mathrm{d}z}$}{$\dm{\int_{0}^{2\pi}\mathrm{d}\theta\int_{0}^{a}\rho\mathrm{d}\rho\int_{\rho}^{a}\rho^{2}\mathrm{d}z}$}
+\gsqanswer{(1) A；(2) A；(3) C；(4) A；(5) D；(6) A；(7) C；(8) D}
+\gsqsolutionmark
+\gsqsub{(1)}{设$\triangle OAB$中$y$轴左侧的部分为$D_2$，右侧的部分为$D_1$，$\triangle OBC$所围区域为$D_3$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{由于$xy$关于$x$为奇函数，$D_1$，$D_2$关于$y$轴对称，所以$\dm{\iint_{D_1}xy\mathrm{d}x\mathrm{d}y+\iint_{D_2}xy\mathrm{d}x\mathrm{d}y=0}$\gsqstop{}}
+\gsqpara{同理，$\displaystyle \iint_{D_3}xy\mathrm{d}x\mathrm{d}y=0$，从而$\displaystyle \iint_Dxy\mathrm{d}x\mathrm{d}y=0$\gsqstop{}}
+\gsqpara{又$\cos x\sin y$关于$y$为奇函数，$D_3$关于$x$轴对称，则$\dm{\iint_{D_3}\cos x\sin y\mathrm{d}x\mathrm{d}y=0}$\gsqstop{}}
+\gsqpara{$\cos x\sin y$关于$x$为偶函数，$D_1$，$D_2$关于$y$轴对称，则$\dm{\iint_{D_2}\cos x\sin y\mathrm{d}x\mathrm{d}y=\iint_{D_1}\cos x\sin y\mathrm{d}x\mathrm{d}y}$\gsqstop{}}
+\gsqfig[164.9bp]{p406_00_87004e15b6.png}
+\gsqpara{故$\displaystyle \mathrm{HS}=2\iint_{D_1}\cos x\sin y\mathrm{d}x\mathrm{d}y$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(2)}{\mathrm{HS}=\int_0^{2\pi}\mathrm{d}\theta\int_0^1r^{\frac{2}{3}}\cdot r\mathrm{d}r=\frac{3}{4}\pi.}
+\gsqsub{(3)}{圆柱面在$xOy$上的投影与$y$轴相切，所以$-\frac{\pi}{2}\leqslant\theta\leqslant\frac{\pi}{2}$，$0\leqslant\rho\leqslant2a\cos\theta$\gsqstop{} 使用柱坐标，}
+\begin{gsqsubflow}
+\gsqdisp{V=\iiint_\Omega\mathrm{d}v=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{2a\cos\theta}\rho\mathrm{d}\rho\int_{-\sqrt{4a^2-\rho^2}}^{\sqrt{4a^2-\rho^2}}\mathrm{d}z=4\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{2a\cos\theta}\rho\sqrt{4a^2-\rho^2}\mathrm{d}\rho}
+\end{gsqsubflow}
+\gsqsub{(4)}{\gsqred{逆用洛必达法则}，并由积分中值定理，$\exists(\xi,\eta)\in D$，$\mathrm{s.t.}$}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\lim_{t\to0^+}\frac{F(t)}{\frac{1}{2}t^2}=2\lim_{t\to0^+}\frac{f(\xi,\eta)\cdot\pi t^2}{t^2}=2\pi\lim_{t\to0^+}f(\xi,\eta)}
+\gsqpara{由于$t\to0^+$，所以$(\xi,\eta)\to(0,0)$，故$\mathrm{HS}=2\pi{\displaystyle \lim\limits_{t\to0^+}}\,f(\xi,\eta)=2\pi f(0,0)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{对于A，没有说积分域的对称性，只知道被积函数关于变量是奇函数推不出来；对于BC，理解了积分中值定理后不难推出其错误\gsqstop{}}
+\gsqsub{(6)}{因为$f(t)$在$(-\infty,+\infty)$上是单调递增的奇函数，且$z\geqslant0$，所以有$f(x+z)\geqslant f(x)$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{两边积分，得$\displaystyle \iiint_\Omega f(x+z)\mathrm{d}v>\iiint_\Omega f(x)\mathrm{d}v$\gsqstop{} (二维$z=0$取等不影响三维积分的不等性)}
+\gsqpara{由于积分域是$xOy$面上的上半球，所以积分域关于$yOz$对称，而被积函数关于$x$为奇函数，}
+\gsqpara{所以$\displaystyle \iiint_\Omega f(x)\mathrm{d}v=0$，进而可以得到$\displaystyle \iiint_\Omega f(x+z)\mathrm{d}v>\iiint_\Omega f(x)\mathrm{d}v=0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(7)}{代入法即可，没涉及到的参数就是默认取值范围\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{x^2+y^2+z^2\leqslant2az\Rightarrow r^2\leqslant2ar\cos\varphi\Rightarrow0\leqslant r\leqslant2a\cos\varphi}
+\gsqpara{而$2a\cos\varphi\geqslant0\Rightarrow0\leqslant\varphi\leqslant\frac{\pi}{2}$\gsqstop{} 未涉及$\theta$，则$0\leqslant\theta\leqslant2\pi$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(8)}{易知锥面与平面的交线所围区域在$xOy$的投影为$x^2+y^2\leqslant a^2$，}
+\begin{gsqsubflow}
+\gsqpara{从下往上穿针时先经过锥面，再经过平面，从而$0\leqslant\theta\leqslant2\pi$，$0\leqslant\rho\leqslant a$，$\rho\leqslant z\leqslant a$\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{计算下列二重积分\gsqstop{}}
+\gsqgridthree{1}{$\dm{\iint_{x^{2}+y^{2}\le 9}|x^{2}+y^{2}-4|\mathrm{d}\sigma}$；}{2}{$\displaystyle \iint_{D}|\cos(x+y)|\mathrm{d}\sigma$，其中 $D$ 为直线 $y=x$，$y=0$，$x=\frac{\pi}{2}$ 所围成的区域；}{3}{$\displaystyle \iint_{D}x^{2}\mathrm{d}\sigma$，其中 $D$ 为 $\rho=a(1-\cos\theta)$ 所围成的区域 $(a>0)$；}
+\gsqgridone{4}{$\displaystyle \iint_{D}\frac{x}{(1-x^{2}+y^{2})^{\frac{3}{2}}}\mathrm{d}x\mathrm{d}y$，其中 $D=\left\{(x,y)|0\le y\le 1, x^{2}\le \frac{1}{2}(1+y)\right\}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\mathrm{HS}=\int_0^{2\pi}\mathrm{d}\theta\int_0^3|\rho^2-4|\rho\mathrm{d}\rho=2\pi\left[\int_0^2(4-\rho^2)\rho\mathrm{d}\rho+\int_2^3(\rho^2-4)\rho\mathrm{d}\rho\right]=\frac{41}{2}\pi.}
+\end{gsqpairstart}
+\gsqsub{(2)}{先去绝对值，进行分块讨论\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^{\frac{\pi}{4}}\mathrm{d}y\int_y^{\frac{\pi}{2}-y}\cos(x+y)\mathrm{d}x-\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}\mathrm{d}x\int_{\frac{\pi}{2}-x}^{x}\cos(x+y)\mathrm{d}y=\frac{\pi}{2}-1.}
+\gsqbigfigtrim[.50\linewidth]{p407_00_970280f94c.png}{42bp 27bp 14bp 3bp}
+\end{gsqsubflow}
+\end{gsqkeep}
+\gsqsubdisp{(3)}{\mathrm{HS}=\int_0^{2\pi}\cos^2\theta\mathrm{d}\theta\int_0^{a(1-\cos\theta)}\rho^3\mathrm{d}\rho=\frac{49}{32}\pi a^4.}
+\gsqsub{(4)}{积分域关于$y$轴对称，被积函数关于$x$是奇函数，二重积分的值为零\gsqstop{}}
+
+\begin{gsqpairstart}
+\gsqquestion{3}{设 $f(x)$ 在 $[0,1]$ 上连续，$a$ 为大于 $1$ 的常数，试证明
+\gsqdisp{\int_{0}^{1}\mathrm{d}x\int_{0}^{x}(x-y)^{a-1}f(y)\mathrm{d}y=\frac{1}{a}\int_{0}^{1}y^{a}f(1-y)\mathrm{d}y\mbox{.}}}
+\gsqsolutionmarknote{最后用一次区间再现公式即可\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqdisp{\mathrm{LHS}=\int_0^1f(y)\mathrm{d}y\int_y^1(x-y)^{a-1}\mathrm{d}x=\frac{1}{a}\int_0^1(1-y)^af(y)\mathrm{d}y=\frac{1}{a}\int_0^1y^af(1-y)\mathrm{d}y=\mathrm{RHS}\gsqstop{}}
+\gsqbigfigtrim[.50\linewidth]{p408_00_f5a614dc42.png}{39bp 32bp 7bp 0bp}
+\end{gsqkeep}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{设 $f(x,y)$ 连续，$D$ 关于坐标原点对称，且 $f(-x,-y)=-f(x,y)$，试证明 $\dm{\iint_{D}f(x,y)\mathrm{d}\sigma=0}$\gsqstop{} 根据这一结论，试计算二重积分 $\displaystyle \iint_{D}(1+x^{2}y+xy^{2})\mathrm{d}\sigma$，其中 $D$ 是以 $(2,0)$、$(1,1)$、$(-2,0)$、$(-1,-1)$ 为顶点的平行四边形区域\gsqstop{}}
+\gsqsolutionmarknote{\gsqsuppref{67}の证明与应用\gsqstop{}}
+\gsqpara{由于$D$关于原点对称，设$D_1,D_2\subset D$，则$\forall P(x,y)\in D_1$，对称点$P'(x',y')\in D_2$，}
+\end{gsqpairstart}
+\gsqdisp{D_1=\{(x,y)|a\leqslant x\leqslant b,\ \psi(x)\leqslant y\leqslant\varphi(x)\},\ D_2=\{(x,y)|-b\leqslant x\leqslant-a,\ -\varphi(x)\leqslant y\leqslant-\psi(x)\}}
+\gsqpara{令$x=-u$，$y=-v$，则此时$J=\frac{\partial(x,y)}{\partial(u,v)}=1$，所以}
+\gsqdisp{\iint_{D_2}f(x,y)\mathrm{d}x\mathrm{d}y=\iint_{D_1}f(-u,-v)\mathrm{d}u\mathrm{d}v=\iint_{D_1}f(-x,-y)\mathrm{d}x\mathrm{d}y\text{，}}
+\gsqpara{而$f(-x,-y)=-f(x,y)$，故$\dm{\iint_Df(x,y)\mathrm{d}\sigma=\left\{\iint_{D_1}+\iint_{D_2}\right\}f(x,y)\mathrm{d}\sigma=\iint_{D_1}[f(x,y)+f(-x,-y)]\mathrm{d}\sigma=0}$\gsqstop{}}
+\gsqpara{被积函数的后两项都满足$f(-x,-y)=-f(x,y)$，并且$D$关于原点对称，因此这两项的二重积分值为零\gsqstop{}}
+\gsqpara{所以$\displaystyle \mathrm{HS}=\iint_D\mathrm{d}\sigma=2\times2=4$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{计算下列三重积分\gsqstop{}}
+\gsqgridone{1}{$\displaystyle \iiint_{\Omega}z^{2}\mathrm{d}x\mathrm{d}y\mathrm{d}z$，其中 $\Omega$ 是两个球：$x^{2}+y^{2}+z^{2}\le R^{2}$ 和 $x^{2}+y^{2}+z^{2}\le 2Rz(R>0)$ 的公共部分；}
+\gsqgridone{2}{$\displaystyle \iiint_{\Omega}\frac{z\ln(x^{2}+y^{2}+z^{2}+1)}{x^{2}+y^{2}+z^{2}+1}\mathrm{d}x\mathrm{d}y\mathrm{d}z$，其中 $\Omega$ 是由球面 $x^{2}+y^{2}+z^{2}=1$ 所围成的闭区域；}
+\gsqgridone{3}{$\displaystyle \iiint_{\Omega}(y^{2}+z^{2})\mathrm{d}x\mathrm{d}y\mathrm{d}z$，其中 $\Omega$ 是由 $xOy$ 平面上曲线 $y^{2}=2x$ 绕 $x$ 轴旋转而成的曲面与平面 $x=5$ 所围成的闭区域\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{\gsqmethodinline{法一：球坐标\gsqstop{}}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{\gsqred{本题的积分域并不是光滑的，因此需要分块使用球坐标系\gsqstop{}}}
+\gsqpara{令$x=r\cos\theta\sin\varphi$，$y=r\sin\theta\sin\varphi$，$z=r\cos\varphi$\gsqstop{}}
+\gsqpara{由于我们使用球坐标代换，因此这里作圆锥面$\varphi=\arccos\frac{1}{2}=\frac{\pi}{3}$分割积分域，}
+\gsqdisp{\text{从而}\Omega_1=\left\{(\theta,\varphi,r)\Big|0\leqslant\theta\leqslant2\pi,0\leqslant\varphi\leqslant\frac{\pi}{3},0\leqslant r\leqslant R\right\},}
+\gsqdisp{\Omega_2=\left\{(\theta,\varphi,r)\Big|0\leqslant\theta\leqslant2\pi,\frac{\pi}{3}\leqslant\varphi\leqslant\frac{\pi}{2},0\leqslant r\leqslant2R\cos\varphi\right\}}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\left\{\iiint_{\Omega_1}+\iiint_{\Omega_2}\right\}z^2\mathrm{d}x\mathrm{d}y\mathrm{d}z=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{3}}\cos^2\varphi\sin\varphi\mathrm{d}\varphi\int_0^Rr^4\mathrm{d}r+\int_0^{2\pi}\mathrm{d}\theta\int_{\frac{\pi}{3}}^{\frac{\pi}{2}}\cos^2\varphi\sin\varphi\mathrm{d}\varphi\int_0^{2R\cos\varphi}r^4\mathrm{d}r\\&=\frac{7}{60}\pi R^5+\frac{1}{160}\pi R^5=\frac{59}{480}\pi R^5.\end{aligned}}
+\gsqbigfigtrim[.54\linewidth]{p408_01_4e54702cf7.png}{0bp 0bp 0bp 47bp}
+\gsqmethod{法二：切片法\gsqstop{}}
+\gsqpara{\gsqred{本题为单变量积分，适合用切片法\gsqstop{} 由于积分域不光滑，被$z=\frac{R}{2}$所隔开，因此}}
+\gsqdisp{\Omega_1=\left\{(x,y,z)\Big|x^2+y^2+z^2\leqslant R^2,z\geqslant\frac{R}{2}\right\},\ \Omega_2=\left\{(x,y,z)\Big|x^2+y^2+z^2\leqslant2Rz,z\leqslant\frac{R}{2}\right\}}
+\gsqdisp{D_{z_1}:x^2+y^2\leqslant R^2-z^2,\ D_{z_2}:x^2+y^2\leqslant2Rz-z^2.}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\left\{\iiint_{\Omega_1}+\iiint_{\Omega_2}\right\}z^2\mathrm{d}x\mathrm{d}y\mathrm{d}z=\int_0^{\frac{R}{2}}z^2\mathrm{d}z\iint_{D_{z_2}}\mathrm{d}x\mathrm{d}y+\int_{\frac{R}{2}}^Rz^2\mathrm{d}z\iint_{D_{z_1}}\mathrm{d}x\mathrm{d}y\\&=\int_0^{\frac{R}{2}}z^2\pi(2Rz-z^2)\mathrm{d}z+\int_{\frac{R}{2}}^Rz^2\pi(R^2-z^2)\mathrm{d}z=\frac{1}{40}\pi R^5+\frac{47}{480}\pi R^5=\frac{59}{480}\pi R^5.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(2)}{积分域关于$xOy$对称，被积函数是关于$z$的奇函数，三重积分值为零\gsqstop{}}
+\gsqsub{(3)}{用柱坐标\gsqstop{} 旋转曲面为$x=\frac{1}{2}(y^2+z^2)$，投影面为$D:y^2+z^2\leqslant10$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\iint_D(y^2+z^2)\mathrm{d}y\mathrm{d}z\int_{\frac{1}{2}(y^2+z^2)}^5\mathrm{d}x=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\sqrt{10}}\rho^3\mathrm{d}\rho\int_{\frac{\rho^2}{2}}^5\mathrm{d}x=\frac{250}{3}\pi.}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{6}{证明
+\gsqdisp{\int_{0}^{1}\mathrm{d}x\int_{0}^{x}\mathrm{d}y\int_{0}^{y}f(z)\mathrm{d}z=\frac{1}{2}\int_{0}^{1}(1-z)^{2}f(z)\mathrm{d}z\mbox{.}}}
+\gsqsolutionmarknote{三重积分的交换积分次序要交换两次，使得定积分对应的变量最后积\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqdisp{\mathrm{LHS}=\int_0^1\mathrm{d}x\int_0^xf(z)\mathrm{d}z\int_z^x\mathrm{d}y=\int_0^1f(z)\mathrm{d}z\int_z^1\mathrm{d}x\int_z^x\mathrm{d}y=\int_0^1f(z)\mathrm{d}z\int_z^1(x-z)\mathrm{d}x=\frac{1}{2}\int_0^1(1-z)^2f(z)\mathrm{d}z=\mathrm{RHS}\gsqstop{}}
+\gsqfigpair{}{p409_00_6aff0088a3.png}{}{p409_01_7238e61488.png}
+\end{gsqkeep}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{求平面 $\frac{x}{a}+\frac{y}{b}+\frac{z}{c}=1$ 被三个坐标面所割出的有限部分的面积\gsqstop{}}
+\gsqanswer{$\dfrac12\sqrt{(ab)^2+(bc)^2+(ca)^2}$\gsqstop{}}
+\gsqsolutionlead{设所割平面为$\Sigma$，其在$xOy$的投影为$D=\left\{(x,y)\Big|\frac{x}{a}+\frac{y}{b}\leqslant1,\ x,y\geqslant0\right\}$\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}S&=\iint_\Sigma\mathrm{d}S=\iint_D\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\sqrt{1+\left(\frac{c}{a}\right)^2+\left(\frac{c}{b}\right)^2}\iint_D\mathrm{d}x\mathrm{d}y=\sqrt{1+\left(\frac{c}{a}\right)^2+\left(\frac{c}{b}\right)^2}\cdot\frac{|ab|}{2}\\&=\frac{1}{2}\sqrt{(ab)^2+(bc)^2+(ca)^2}\gsqstop{}\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{求由曲面 $x^{2}+y^{2}=az$，$z=2a-\sqrt{x^{2}+y^{2}}$ 所围立体的表面积 $(a>0)$\gsqstop{}}
+\gsqanswer{$\displaystyle \sqrt2\pi a^2+\frac{\pi a^2}{6}(5\sqrt5-1)$\gsqstop{}}
+\gsqsolutionlead{联立两曲面方程，消去$z$，得到$x^2+y^2=a^2$，从而$D:x^2+y^2\leqslant a^2$\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqpara{设上半部分曲面为$\Sigma_1$，则}
+\gsqdisp{z=2a-\sqrt{x^2+y^2}\Rightarrow\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\sqrt{2}\mathrm{d}x\mathrm{d}y\text{；}}
+\gsqpara{下半部分曲面为$\Sigma_2$，则}
+\gsqdisp{az=x^2+y^2\Rightarrow\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\sqrt{1+\frac{4}{a^2}(x^2+y^2)}\mathrm{d}x\mathrm{d}y}
+\gsqpara{上半部分曲面的表面积$S_1=\dm{\iint_{\Sigma_1}\mathrm{d}S=\iint_D\sqrt{2}\mathrm{d}x\mathrm{d}y=\sqrt{2}\pi a^2}$\gsqstop{}}
+\gsqpara{下半部分曲面的表面积}
+\gsqdisp{S_2=\iint_{\Sigma_2}\mathrm{d}S=\iint_D\sqrt{1+\frac{4}{a^2}(x^2+y^2)}\mathrm{d}x\mathrm{d}y=4\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^a\sqrt{1+\frac{4}{a^2}\rho^2}\cdot\rho\mathrm{d}\rho=\frac{\pi a^2}{6}(5\sqrt{5}-1)\gsqstop{}}
+\gsqpara{综上，总面积$S=S_1+S_2=\sqrt{2}\pi a^2+\frac{\pi a^2}{6}(5\sqrt{5}-1)$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{求高为 $h$ 的正圆锥体的形心\gsqstop{}}
+\gsqanswer{在旋转轴上，距底面 $\dfrac h4$\gsqstop{}}
+\gsqsolutionlead{设锥顶为坐标原点，$z$轴通过圆锥的底面圆中心，设底面半径为$r$，则锥面方程为$z=\frac{h}{r}\sqrt{x^2+y^2}$\gsqstop{}}{由于正圆锥关于$yOz$，$xOz$对称，所以$\bar{x}=\bar{y}=0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{而$V=\frac{\pi}{3}r^2h$，所以}
+\gsqdisp{\bar{z}=\frac{1}{V}\iiint_\Omega z\mathrm{d}v=\frac{1}{V}\int_0^{2\pi}\mathrm{d}\theta\int_0^{r}\rho\mathrm{d}\rho\int_{\frac{h}{r}\rho}^hz\mathrm{d}z=\frac{3}{4}h.}
+\gsqpara{所以形心坐标为$\left(0,0,\frac{3}{4}h\right)$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{求由抛物线 $y=x^{2}$ 及直线 $y=1$ 所围成的均匀薄片（面密度为常数 $\mu$）对于直线 $y=-1$ 的转动惯量\gsqstop{}}
+\gsqanswer{$\dfrac{368}{105}\mu$\gsqstop{}}
+\gsqsolutionlead{积分域$D=\{(x,y)|x^2\leqslant y,\ 0\leqslant y\leqslant1\}$，所以转动惯量为}{}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}I&=\iint_D\mu(y+1)^2\mathrm{d}\sigma=\mu\int_0^1(y+1)^2\mathrm{d}y\int_{-\sqrt{y}}^{\sqrt{y}}\mathrm{d}x=2\mu\int_0^1\sqrt{y}(y+1)^2\mathrm{d}y\\&=2\mu\int_0^1\left(y^{\frac{5}{2}}+2y^{\frac{3}{2}}+y^{\frac{1}{2}}\right)\mathrm{d}y=\frac{368}{105}\mu.\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{设在 $xOy$ 面上有一占有平面闭区域 $D=\{(x,y)|x^{2}+y^{2}\le R^{2},y\ge 0\}$ 的匀质半圆形薄片，质量为 $M$，过圆心 $O$ 垂直于薄片的直线上有一质量为 $m$ 的质点 $P$，$OP=a$，求半圆形薄片对质点 $P$ 的引力\gsqstop{}}
+\gsqsolutionlead{积分域$D=\{(\rho,\theta)|0\leqslant\rho\leqslant R,\ 0\leqslant\theta\leqslant\pi\}$\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqpara{由于$D$关于$y$轴对称，且质量均匀分布，所以$F_x=0$\gsqstop{} 又薄片的面密度$\mu=\frac{M}{\frac{1}{2}\pi R^2}=\frac{2M}{\pi R^2}$，}
+\gsqdisp{\begin{aligned}F_y&=Gm\mu\iint_D\frac{y}{(x^2+y^2+a^2)^{\frac{3}{2}}}\mathrm{d}x\mathrm{d}y=Gm\mu\int_0^{\pi}\mathrm{d}\theta\int_0^R\frac{\rho\sin\theta}{(\rho^2+a^2)^{\frac{3}{2}}}\cdot\rho\mathrm{d}\rho\\&=2Gm\mu\int_0^R\frac{\rho^2}{(\rho^2+a^2)^{\frac{3}{2}}}\mathrm{d}\rho=\frac{4GmM}{\pi R^2}\left(\ln\frac{\sqrt{R^2+a^2}+R}{a}-\frac{R}{\sqrt{R^2+a^2}}\right);\end{aligned}}
+\gsqdisp{F_z=-Gam\mu\iint_D\frac{\mathrm{d}x\mathrm{d}y}{(x^2+y^2+a^2)^{\frac{3}{2}}}=-Gam\mu\int_0^{\pi}\mathrm{d}\theta\int_0^R\frac{\rho}{(\rho^2+a^2)^{\frac{3}{2}}}\mathrm{d}\rho=-\frac{2GmM}{R^2}\left(1-\frac{a}{\sqrt{R^2+a^2}}\right)\gsqstop{}}
+\gsqpara{故引力为$F=\frac{2GmM}{R^2}\left\{0,\frac{2}{\pi}\left(\ln\frac{\sqrt{R^2+a^2}+R}{a}-\frac{R}{\sqrt{R^2+a^2}}\right),-\left(1-\frac{a}{\sqrt{R^2+a^2}}\right)\right\}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{设 $f(x)$ 连续，$\displaystyle F(t)=\iiint_{\Omega}\left[z^{2}+f(x^{2}+y^{2})\right]\mathrm{d}x\mathrm{d}y\mathrm{d}z$，$\Omega:0\le z\le h,x^{2}+y^{2}\le t^{2}$，求 $F'(t)$\gsqstop{}}
+\gsqanswer{$\displaystyle F'(t)=2\pi t\left[\frac{h^3}{3}+hf(t^2)\right]$\gsqstop{}}
+\gsqsolutionmarknote{显然是用柱坐标\gsqstop{}}
+\gsqdisp{F(t)=\int_0^{2\pi}\mathrm{d}\theta\int_0^tr\mathrm{d}r\int_0^h[z^2+f(r^2)]\mathrm{d}z=2\pi\int_0^tr\left[\frac{h^3}{3}+hf(r^2)\right]\mathrm{d}r\Rightarrow F'(t)=2\pi t\left[\frac{h^3}{3}+hf(t^2)\right]\gsqstop{}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{证明：球面 $x^{2}+y^{2}+z^{2}=a^{2}$ 上介于平面 $z=c$ 与 $z=c+h(-a\le c<c+h\le a)$ 之间的球带的面积仅与 $h$ 的值有关\gsqstop{}}
+\gsqeditornote{本题实际上很有意思，但其中的本质原理我们在第九章曲面积分再介绍\gsqstop{}}
+\gsqsolutionmarknote{积分域$D:a^2-(c+h)^2\leqslant x^2+y^2\leqslant a^2-c^2\Rightarrow\sqrt{a^2-(c+h)^2}\leqslant\rho\leqslant\sqrt{a^2-c^2}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{\mathrm{d}S=\sqrt{1+\left(\frac{\partial z}{\partial x}\right)^2+\left(\frac{\partial z}{\partial y}\right)^2}\mathrm{d}x\mathrm{d}y=\sqrt{1+\left(\frac{x}{z}\right)^2+\left(\frac{y}{z}\right)^2}\mathrm{d}x\mathrm{d}y=\frac{a}{\sqrt{a^2-x^2-y^2}}\mathrm{d}x\mathrm{d}y.}
+\gsqdisp{S=\iint_\Sigma\mathrm{d}S=a\iint_D\frac{\mathrm{d}x\mathrm{d}y}{\sqrt{a^2-x^2-y^2}}=a\int_0^{2\pi}\mathrm{d}\theta\int_{\sqrt{a^2-(c+h)^2}}^{\sqrt{a^2-c^2}}\frac{\rho}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho=2\pi ah.}
+\gsqpara{（若$c<0$，球带跨越赤道，可将球带按赤道分成两段：位于下半球的那一段由球面关于$xOy$面的对称性化归为上半球的情形，分别计算后相加，所得面积仍为$2\pi ah$\gsqstop{}）}
+\end{gsqpairstart}

@@ -1,0 +1,297 @@
+% !TEX root = ../../preview/xiti6-3.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 6-3 —— 参考 PDF p.262 下部–p.269 上部
+\gsqsection{1}{6-3}{By.wjz}
+\gsqeditor{本节介绍了向量的乘积，包括点积、叉积和混合积\gsqstop{} 其中向量点积大家在中学阶段就已经学过了，相信对于大家来说必然不在话下；这里需要注意的是\gsqred{叉积和混合积的运算}，由于涉及到二阶和三阶行列式的计算，因此下面简单介绍一下行列式的计算方法\gsqstop{} ({\gsqred{另：微积分课程中最多只会计算三阶的行列式，因此如果目前没开线性代数，没有必要去系统学习线性代数中行列式的各种计算方法，掌握下面的三阶行列式按第一行展开即可！}})这里就不说行列式和矩阵之间的爱恨情仇和实际意义了，只说如何计算，你也不要问我为什么要这样规定了，大家感兴趣学线性代数的时候再去了解，让你的线代老师给你解释\gsqstop{}}
+\gsqindentpara{首先，行列式必须是方的，即 $n\times n$ 的数阵形式，不会出现 $m\times n$ 的阵\gsqstop{}\gsqgrayA{(汤家凤：老师，一个三行四列的行列式怎么算？.jpg)}}
+\gsqindentpara{元素全为常数的行列式的计算结果依然是一个常数\gsqstop{} 我们规定二阶行列式的运算：}
+\begingroup
+\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{5pt}
+\definecolor{minorNegative}{HTML}{CC3131}
+\definecolor{minorViolet}{HTML}{92278F}
+\definecolor{minorExcluded}{HTML}{BDBDBD}
+\gsqdisp{\begin{vmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{vmatrix}=a_{11}a_{22}-a_{12}a_{21}\gsqstop{}}
+\gsqindentpara{这里 $a_{11},a_{22}$ 叫做主对角线上的元素，$a_{12},a_{21}$ 叫做副对角线上的元素\gsqstop{} 二阶行列式的结果就是主对角线元素乘积与副对角线元素乘积之差\gsqstop{}}
+\gsqindentpara{三阶行列式的计算通常不同于二阶行列式，我们使用“按第一行展开”的方法计算：}
+\gsqdisp{\begin{vmatrix}
+\textcolor{gsqaccent}{a_{11}} & \textcolor{minorNegative}{a_{12}} & \textcolor{minorViolet}{a_{13}}\\
+a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}
+\end{vmatrix}
+=\textcolor{gsqaccent}{a_{11}}\begin{vmatrix}a_{22}&a_{23}\\a_{32}&a_{33}\end{vmatrix}
+\mathbin{\textcolor{minorNegative}{-}}\textcolor{minorNegative}{a_{12}\begin{vmatrix}a_{21}&a_{23}\\a_{31}&a_{33}\end{vmatrix}}
++\textcolor{minorViolet}{a_{13}}\begin{vmatrix}a_{21}&a_{22}\\a_{31}&a_{32}\end{vmatrix}}
+\gsqindentpara{这样我们就把一个三阶行列式化为了三个二阶行列式求解\gsqstop{} 注意，\gsqred{第二项的符号是负的}，这点经常容易弄错，一定要注意\gsqstop{} 那么你可能会问，这三个二阶行列式咋来的？其实这三个二阶行列式就分别叫做 $a_{11},a_{12},a_{13}$ 所对应的余子式\gsqstop{}}
+\gsqindentpara{比如我要求 $a_{11}$ 对应的余子式，那就在原来的三阶行列式中，把 $a_{11}$ 所在的行和列都划掉，剩下的 $4$ 个元素构成的方阵就是对应的二阶余子式\gsqstop{}}
+\gsqdisp{\begin{vmatrix}
+\textcolor{gsqaccent}{a_{11}}&\textcolor{minorExcluded}{a_{12}}&\textcolor{minorExcluded}{a_{13}}\\
+\textcolor{minorExcluded}{a_{21}}&a_{22}&a_{23}\\
+\textcolor{minorExcluded}{a_{31}}&a_{32}&a_{33}
+\end{vmatrix}\Rightarrow M_{11}=\begin{vmatrix}a_{22}&a_{23}\\a_{32}&a_{33}\end{vmatrix}}
+\gsqindentpara{$a_{12},a_{13}$ 对应的余子式同理，这里不再赘述\gsqstop{}}
+\gsqindentpara{然而，我们在微积分中计算叉积时经常会遇见以下的三阶行列式，同样是按照第一行展开，只不过第一行是坐标轴方向的单位向量而已\gsqstop{}}
+\gsqindentpara{我们设 $\vec a=\{x_1,y_1,z_1\}$, $\vec b=\{x_2,y_2,z_2\}$，那么 $\vec a$, $\vec b$ 的叉积为}
+\gsqdisp{\begin{aligned}
+\vec a\times\vec b
+&=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\x_1&y_1&z_1\\x_2&y_2&z_2\end{vmatrix}
+=\begin{vmatrix}y_1&z_1\\y_2&z_2\end{vmatrix}\mathbf{i}
+-\begin{vmatrix}x_1&z_1\\x_2&z_2\end{vmatrix}\mathbf{j}
++\begin{vmatrix}x_1&y_1\\x_2&y_2\end{vmatrix}\mathbf{k}\\
+&=\left\{y_1z_2-y_2z_1,-x_1z_2+x_2z_1,x_1y_2-x_2y_1\right\}.
+\end{aligned}}
+\gsqindentpara{你只需要记住叉积怎么用行列式表示就行，不需要记忆最后的坐标结果\gsqstop{} 你可以这样记忆：第一行是坐标轴的单位向量，第二行和第三行依次是参与叉积运算的向量分量\gsqstop{}}
+\gsqindentpara{由此可见，两个向量 $\vec a$, $\vec b$ 进行叉积运算后依然是一个向量，这个向量垂直于 $\vec a$, $\vec b$ 所张成的二维平面，换句话说，\gsqred{叉积所生成的新向量同时垂直于 $\vec a$, $\vec b$}，而这实际上就是我们高中立体几何中提到的\gsqred{法向量}(记住这一点，我们后面解决空间曲面时还会用到)，\gsqred{方向用右手螺旋定则判断}\gsqstop{} \gsqgrayA{(马老师：我打一套混元形意太极拳，三维的啊，都是三维的)}}
+\gsqindentpara{另外，我们规定叉积得到的向量的模为 $|\vec a\times\vec b|=|\vec a||\vec b|\sin\left(\gsqangle{\vec a,\vec b}\right)$，这个\gsqred{模长的几何意义就是 $\vec a$, $\vec b$ 所张成的平行四边形的面积}\gsqstop{}}
+\gsqindentpara{叉积的大多运算律都符合我们的直觉，但请大家记住唯一一个反直觉的叉积交换律，即 $\vec a\times\vec b=-\vec b\times\vec a$，这也称之为反交换律\gsqstop{} (其实用右手螺旋定则看一下方向就不难理解)通过反交换律你也可以推导出 $\vec a\times\vec a=\vec 0$，这实际上不难理解，因为自己和自己是张不出来二维平面的，最多张成一条直线\gsqstop{}}
+\gsqindentpara{最后介绍一下混合积\gsqstop{} \gsqred{混合积是三个向量参与的运算，但混合积的结果是一个数\gsqstop{}}混合积依然是使用三阶行列式计算，三阶行列式的各行依次是参与运算向量的坐标分量\gsqstop{}}
+\gsqindentpara{设 $\vec a=\{x_1,y_1,z_1\}$, $\vec b=\{x_2,y_2,z_2\}$, $\vec c=\{x_3,y_3,z_3\}$，我们规定 $\vec a$, $\vec b$, $\vec c$ 的混合积：}
+\gsqdisp{\left[\vec a,\vec b,\vec c\right]=\vec a\times\vec b\cdot\vec c=\begin{vmatrix}x_1&y_1&z_1\\x_2&y_2&z_2\\x_3&y_3&z_3\end{vmatrix}}
+\gsqindentpara{\gsqred{混合积的几何意义是参与混合积运算的三个向量所张成的平行六面体的体积，}但由于三个向量的方向和排列顺序不同，该体积有“方向”，也就是会出现正负号\gsqstop{} 因此你可以试想，如果三个向量共面，那么他们张成的体积的数量就是零，故\gsqred{混合积等于零也可以作为三个向量共面的判据\gsqstop{}}(此类题型我们之后会有总结)}
+\gsqindentpara{\gsqred{混合积具有对称轮换性\gsqstop{}}通俗来说，就是你把 $\vec a$, $\vec b$, $\vec c$ 排列成一个圈，不管从哪个向量开始，顺时针或逆时针相乘，混合积的结果都相同，即 $\left[\vec a,\vec b,\vec c\right]=\left[\vec b,\vec c,\vec a\right]=\left[\vec c,\vec a,\vec b\right]$\gsqstop{}}
+\gsqindentpara{当然，随着大家学习的深入，后面接触曲线积分的运算时，还会出现类似于下面的行列式：(Stokes 公式)}
+\gsqdisp{\begin{aligned}
+\oint_c P\,\mathrm{d}x+Q\,\mathrm{d}y+R\,\mathrm{d}z
+&=\iint_\Sigma\begin{vmatrix}\mathrm{d}y\,\mathrm{d}z&\mathrm{d}z\,\mathrm{d}x&\mathrm{d}x\,\mathrm{d}y\\[2pt]
+\dfrac{\partial}{\partial x}&\dfrac{\partial}{\partial y}&\dfrac{\partial}{\partial z}\\[2pt]P&Q&R\end{vmatrix}\\
+&=\iint_\Sigma\begin{vmatrix}\cos\alpha&\cos\beta&\cos\gamma\\[2pt]
+\dfrac{\partial}{\partial x}&\dfrac{\partial}{\partial y}&\dfrac{\partial}{\partial z}\\[2pt]P&Q&R\end{vmatrix}\mathrm{d}S.
+\end{aligned}}
+\endgroup
+\gsqindentpara{如果你遇见了这样的行列式，同样也是像上面一样按第一行展开进行计算\gsqstop{} 但至于行列式里面这些看着就吓人的符号都是什么意思，这里暂且按下不表，等我们到第九章再细嗦，大家留一个印象就可以\gsqstop{} (之前让大家记过方向余弦了吧，这里就用上了)}
+
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{单项选择题\gsqstop{}}
+\gsqgridone{1}{设 $\boldsymbol{a}=(2,-1,2)$，$\boldsymbol{b}$ 与 $\boldsymbol{a}$ 平行，且满足 $\boldsymbol{a}\cdot\boldsymbol{b}=-18$，则 $\boldsymbol{b}=$（\quad）\gsqstop{}}
+\gsqchoices{$(-4,2,-4)$}{$(4,-2,4)$}{$(-4,2,4)$}{$(4,2,-4)$}
+\gsqgridone{2}{设 $|\boldsymbol{a}|=3$，$|\boldsymbol{b}|=4$，且 $\boldsymbol{a}\perp\boldsymbol{b}$，则 $|(\boldsymbol{a}+\boldsymbol{b})\times(\boldsymbol{a}-\boldsymbol{b})|=$（\quad）\gsqstop{}}
+\gsqchoices{$4$}{$14$}{$24$}{$25$}
+\gsqanswer{(1) A；(2) C}
+\gsqsolutionmark
+\gsqsub{(1)}{设 $\vec b=\{x,y,z\}$, $\vec b\parallel\vec a\Rightarrow\dfrac{x}{2}=\dfrac{y}{-1}=\dfrac{z}{2}$; $\vec a\cdot\vec b=2x-y+2z=18$，解得 $\vec b=\{-4,2,-4\}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\vec a\perp\vec b\Leftrightarrow\vec a\cdot\vec b=0$, $\mathrm{HS}=\left|\vec a\times\vec a-\vec a\times\vec b+\vec b\times\vec a-\vec b\times\vec b\right|=2\left|\vec a\times\vec b\right|=2|\vec a||\vec b|\sin\dfrac{\pi}{2}=24$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{一质点在力 $\boldsymbol{F}=4\boldsymbol{i}+2\boldsymbol{j}+2\boldsymbol{k}$ 作用下，从点 $A(2,1,0)$ 移动到点 $B(5,-2,6)$，求力 $\boldsymbol{F}$ 所做的功及 $\boldsymbol{F}$ 与 $\overrightarrow{AB}$ 的夹角\gsqstop{}}
+\gsqanswer{$W=18$，$\theta=\dfrac\pi3$}
+\gsqeditornote{我物理很差\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]
+W&=\mathbf{F}\cdot\overrightarrow{AB}=\langle4,2,2\rangle\cdot\langle3,-3,6\rangle=18,\\
+\theta&=\arccos\frac{\mathbf{F}\cdot\overrightarrow{AB}}{|\mathbf{F}|\left|\overrightarrow{AB}\right|}=\frac{\pi}{3}.
+\end{aligned}}
+
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设 $\boldsymbol{a}=(1,-1,2)$，$\boldsymbol{b}=(-1,2,1)$，$\boldsymbol{c}=(-3,1,-2)$，计算}
+\gsqgridtwo{1}{$(2\boldsymbol{a})\cdot(3\boldsymbol{b})$；}{2}{$(2\boldsymbol{a})\times(3\boldsymbol{b})$；}
+\gsqgridtwo{3}{$(\boldsymbol{a}-\boldsymbol{b})\cdot(\boldsymbol{a}+2\boldsymbol{c})$；}{4}{$(\boldsymbol{a}-\boldsymbol{b})\times(\boldsymbol{a}+2\boldsymbol{b})$；}
+\gsqgridone{5}{$(\boldsymbol{a}\times(2\boldsymbol{b}))\cdot\boldsymbol{c}$\gsqstop{}}
+\gsqnotice{注意叉积的分配律一定要按顺序，不要忘记反交换律\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$(2\vec a)\cdot(3\vec b)=6\vec a\cdot\vec b=6[1\times(-1)+(-1)\times2+2\times1]=-6$;}
+\end{gsqpairstart}
+\gsqsub{(2)}{$(2\vec a)\times(3\vec b)=6\vec a\times\vec b=6\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\1&-1&2\\-1&2&1\end{vmatrix}=\{-30,-18,6\}$;}
+\gsqsub{(3)}{$(\vec a-\vec b)\cdot(\vec a+2\vec c)=|\vec a|^2+2\vec a\cdot\vec c-\vec a\cdot\vec b-2\vec b\cdot\vec c=-15$;}
+\gsqsub{(4)}{$(\vec a-\vec b)\times(\vec a+2\vec b)=\vec a\times\vec a+2\vec a\times\vec b-\vec b\times\vec a-2\vec b\times\vec b=3\vec a\times\vec b=\{-15,-9,3\}$}
+\gsqsub{(5)}{$\vec a\times(2\vec b)\cdot\vec c=2\left[\vec a,\vec b,\vec c\right]=2\begin{vmatrix}1&-1&2\\-1&2&1\\-3&1&-2\end{vmatrix}=20$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{设向量 $\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}$ 两两垂直，且 $|\boldsymbol{a}|=2$，$|\boldsymbol{b}|=3$，$|\boldsymbol{c}|=4$，求 $|\boldsymbol{a}+\boldsymbol{b}+\boldsymbol{c}|$\gsqstop{}}
+\gsqanswer{$\sqrt{29}$}
+\gsqeditornote{我的高中老师曾教我：见模就平方\gsqstop{}}
+\gsqsolutionmarknote{因为 $\vec a$, $\vec b$, $\vec c$ 两两垂直，从而 $\vec a\cdot\vec b=\vec a\cdot\vec c=\vec b\cdot\vec c=0$，进而}
+
+\end{gsqpairstart}
+\gsqpara*{$|\vec a+\vec b+\vec c|^2=|\vec a|^2+|\vec b|^2+|\vec c|^2+2\vec a\cdot\vec b+2\vec a\cdot\vec c+2\vec b\cdot\vec c=29$，所以 $|\vec a+\vec b+\vec c|=\sqrt{29}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{已知 $|\boldsymbol{a}|=2$，$|\boldsymbol{b}|=1$，$\dm{(\gsqangle{\boldsymbol{a},\boldsymbol{b}})=\frac{\pi}{3}}$，$k$ 为某实数，向量 $\boldsymbol{u}=k\boldsymbol{a}+\boldsymbol{b}$ 与 $\boldsymbol{v}=-\boldsymbol{a}+3\boldsymbol{b}$ 垂直，求 $k$\gsqstop{}}
+\gsqanswer{$k=2$}
+\gsqeditornote{纯纯的高中题，相信被立体几何折磨了三年的你一定游刃有余\gsqstop{}}
+\gsqsolutionmarknote{两向量垂直，点积为零\gsqstop{}}
+\gsqdisp{(k\vec a+\vec b)\cdot(-\vec a+3\vec b)=-4k+3+2(3k-1)\cos\frac{\pi}{3}=0\Rightarrow k=2.}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{设向量 $\boldsymbol{a}=(3,-1,-2)$，$\boldsymbol{b}=(1,2,-1)$，求}
+\gsqgridthree{1}{$\mathrm{Prj}_{\boldsymbol{a}}\,\boldsymbol{b}$；}{2}{$\mathrm{Prj}_{\boldsymbol{b}}\,\boldsymbol{a}$；}{3}{$(\gsqangle{\boldsymbol{a},\boldsymbol{b}})$\gsqstop{}}
+\gsqeditornote{还是纯纯的高中题，熟记投影的计算方法即可\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{Prj}_{\vec a}\vec b=\dfrac{\vec a\cdot\vec b}{|\vec a|}=\dfrac{3}{\sqrt{14}}$;}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\mathrm{Prj}_{\vec b}\vec a=\dfrac{\vec a\cdot\vec b}{|\vec b|}=\dfrac{3}{\sqrt{6}}$;}
+\gsqsub{(3)}{$\left(\gsqangle{\vec a,\vec b}\right)=\arccos\dfrac{\vec a\cdot\vec b}{|\vec a||\vec b|}=\arccos\dfrac{3}{2\sqrt{21}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{已知三点 $M(1,2,-1)$，$A(-2,3,1)$ 和 $B(1,1,2)$，计算}
+\gsqgridthree{1}{$\triangle MAB$ 的面积；}{2}{以 $\overrightarrow{MA}$，$\overrightarrow{MB}$ 为邻边的平行四边形的面积；}{3}{同时垂直于 $\overrightarrow{MA}$，$\overrightarrow{MB}$ 的单位向量 $\boldsymbol{a}$\gsqstop{}}
+\gsqsolutionmarknote{这是叉积的几何意义}
+\gsqsub{(1)}{$\overrightarrow{MA}=\{-3,1,2\}$, $\overrightarrow{MB}=\{0,-1,3\}$, $S_{\triangle MAB}=\dfrac{1}{2}\left|\overrightarrow{MA}\times\overrightarrow{MB}\right|=\dfrac{\sqrt{115}}{2}$;}
+\end{gsqpairstart}
+\gsqsub{(2)}{$S=\left|\overrightarrow{MA}\times\overrightarrow{MB}\right|=\sqrt{115}$;}
+\gsqsub{(3)}{$\vec\alpha=\pm\dfrac{\overrightarrow{MA}\times\overrightarrow{MB}}{\left|\overrightarrow{MA}\times\overrightarrow{MB}\right|}=\pm\dfrac{1}{\sqrt{115}}\langle5,9,3\rangle$\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[51]{三角形面积的行列式表达}
+\begin{gsqbox}
+\gsqpara{实际上，给出平面内不共线的三点 $A(x_A,y_A)$, $B(x_B,y_B)$, $C(x_C,y_C)$，这三点围成的三角形面积为：}
+\gsqdisp{S_{\triangle ABC}=\frac{1}{2}\left|\begin{vmatrix}x_A&y_A&1\\x_B&y_B&1\\x_C&y_C&1\end{vmatrix}\right|=\frac{1}{2}\left|\begin{vmatrix}x_A&x_B&x_C\\y_A&y_B&y_C\\1&1&1\end{vmatrix}\right|\quad(\text{转置不改变行列式的值})}
+\end{gsqbox}
+\gsqpara{这实际上也很好证明，我们可以利用叉积的几何意义，但叉积运算至少得是个三维向量，因此我们不妨令同一平面内的三点为 $A(x_A,y_A,0)$, $B(x_B,y_B,0)$, $C(x_C,y_C,0)$，从而}
+\gsqdisp{\overrightarrow{AB}=\{x_B-x_A,y_B-y_A,0\},\ \overrightarrow{AC}=\{x_C-x_A,y_C-y_A,0\}\text{，那么根据叉积的几何意义，有}}
+\gsqdisp{S_{\triangle ABC}=\frac{1}{2}\left\|\begin{matrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\x_B-x_A&y_B-y_A&0\\x_C-x_A&y_C-y_A&0\end{matrix}\right\|=\frac{1}{2}\left|\begin{vmatrix}x_B-x_A&y_B-y_A\\x_C-x_A&y_C-y_A\end{vmatrix}\mathbf{k}\right|=\frac{1}{2}\left\|\begin{matrix}x_B-x_A&y_B-y_A\\x_C-x_A&y_C-y_A\end{matrix}\right\|}
+\gsqpara{但上面这个式子实在丑陋难以记忆，接下来我们稍微利用点线性代数的知识处理一下\gsqstop{}}
+\gsqpara{我们将按第一行展开的过程逆着推回去(\gsqred{这实际上是线代里计算行列式的常用方法，称为补边或者升阶})，然后进行初等变换：(\gsqred{初等变换，即把行列式某一行或某一列的倍数加到另一行或者另一列，不改变行列式的值})}
+\gsqdisp{\begin{vmatrix}x_B-x_A&y_B-y_A\\x_C-x_A&y_C-y_A\end{vmatrix}=\begin{vmatrix}0&0&1\\x_B-x_A&y_B-y_A&1\\x_C-x_A&y_C-y_A&1\end{vmatrix}\xrightarrow[c_2\to c_2+y_Ac_3]{c_1\to c_1+x_Ac_3}\begin{vmatrix}x_A&y_A&1\\x_B&y_B&1\\x_C&y_C&1\end{vmatrix}}
+\gsqnotice{初等变换 $c_1\to c_1+x_Ac_3$ 表示把第三列(Column)乘以 $x_A$ 加到第一列\gsqstop{}}
+\gsqpara{这样就得到了我们需要的优雅的三角形面积的行列式形式，这个公式在某些一元函数微分学的证明题中有妙用\gsqstop{} (当然，那道题还涉及到含有一元自变量的行列式的求导，这里先按下不表，我印象里快班会提一嘴这个内容\gsqstop{})}
+\end{gsqconclusion}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{已知 $\boldsymbol{a}=(1,0,2)$，$\boldsymbol{b}=(1,1,3)$，$\boldsymbol{d}=\boldsymbol{a}+k(\boldsymbol{a}\times\boldsymbol{b})\times\boldsymbol{a}$，若 $\boldsymbol{b}\parallel\boldsymbol{d}$，求实数 $k$\gsqstop{}}
+\gsqanswer{$k=\dfrac17$}
+\gsqsolutionmarknote{两向量平行，可考虑对应分量成比例，也可以考虑叉积等于零向量\gsqstop{}}
+\gsqpara*{$\vec a\times\vec b=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\1&0&2\\1&1&3\end{vmatrix}=\{-2,-1,1\}$, $\vec d=\{1,0,2\}+k\{-2,-1,1\}\times\{1,0,2\}=\{1-2k,5k,2+k\}$}
+\end{gsqpairstart}
+\gsqpara*{$\vec b\parallel\vec d\Rightarrow\vec b\times\vec d=\vec 0\Rightarrow\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\1&1&3\\1-2k&5k&2+k\end{vmatrix}=\{2-14k,1-7k,7k-1\}=\vec 0\Rightarrow k=\dfrac{1}{7}$\gsqstop{}}
+\gsqnotice{向量的叉积不满足结合律\gsqstop{}一般情况下，$(\vec a\times\vec b)\times\vec c$ 与 $\vec a\times(\vec b\times\vec c)$ 并不相等\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{用向量的方法证明三角形的正弦定理\gsqstop{}}
+\gsqsolutionmarknote{思路是利用叉积的几何意义，三条边两两组合求面积\gsqstop{}}
+\gsqpara*{$S_{\triangle ABC}=\dfrac{1}{2}\left|\overrightarrow{AB}\times\overrightarrow{AC}\right|=\dfrac{1}{2}\left|\overrightarrow{AB}\times\overrightarrow{BC}\right|=\dfrac{1}{2}\left|\overrightarrow{CA}\times\overrightarrow{CB}\right|\Rightarrow ac\sin B=bc\sin A=ab\sin C$，}
+\end{gsqpairstart}
+\gsqpara*{从而 $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{已知三向量 $\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}$，证明：向量 $(\boldsymbol{b}\cdot\boldsymbol{c})\boldsymbol{a}-(\boldsymbol{a}\cdot\boldsymbol{c})\boldsymbol{b}$ 与向量 $\boldsymbol{c}$ 垂直\gsqstop{}}
+\gsqsolutionmarknote{证明两个向量点积为零即可，没啥技术含量\gsqstop{}}
+\gsqpara*{$\left[\left(\vec b\cdot\vec c\right)\cdot\vec a-\left(\vec a\cdot\vec c\right)\cdot\vec b\right]\cdot\vec c=\left(\vec b\cdot\vec c\right)\left(\vec a\cdot\vec c\right)-\left(\vec a\cdot\vec c\right)\left(\vec b\cdot\vec c\right)=0$，从而得证\gsqstop{}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{试证明：四点 $A(-1,4,1)$，$B(0,1,-1)$，$C(-3,13,5)$，$D(2,-2,-5)$ 在同一个平面上\gsqstop{}}
+\gsqsolutionmarknote{证明四点中任意构成的三个向量混合积为零即可证明四点共面\gsqstop{}}
+\gsqpara*{$\overrightarrow{AB}=\{1,-3,-2\}$, $\overrightarrow{AD}=\{3,-6,-6\}$, $\overrightarrow{AC}=\{-2,9,4\}$，}
+\end{gsqpairstart}
+\gsqpara*{$\left[\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AC}\right]=\begin{vmatrix}1&-3&-2\\3&-6&-6\\-2&9&4\end{vmatrix}=0$，从而 $ABCD$ 四点共面\gsqstop{}}
+\gsqpara*{当然用高中的共面向量的线性表示方法也可以，但显然不如混合积无脑\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{用向量的方法证明圆的直径所对的圆周角是直角\gsqstop{}}
+\gsqeditornote{学数分的几个阶段：这还用证？→这怎么证？→这也能证？}
+\gsqsolutionmarknote{不妨设直径两端点分别为 $(r,0)$, $(-r,0)$，圆上的一点为 $(r\cos\theta,r\sin\theta)$, $r>0$, $0<\theta<2\pi$，}
+
+\end{gsqpairstart}
+\gsqpara*{则直径端点上与圆上一点所成弦的向量坐标为 $\{r(\cos\theta+1),r\sin\theta\}$, $\{r(\cos\theta-1),r\sin\theta\}$}
+\gsqpara*{不难验证 $\{r(\cos\theta+1),r\sin\theta\}\cdot\{r(\cos\theta-1),r\sin\theta\}=0$，于是得证\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{化简下列各式\gsqstop{}}
+\gsqgridone{1}{$(\boldsymbol{a}\times\boldsymbol{b})\cdot(\boldsymbol{a}\times\boldsymbol{b})+(\boldsymbol{a}\cdot\boldsymbol{b})(\boldsymbol{a}\cdot\boldsymbol{b})$；}
+\gsqgridone{2}{$(2\boldsymbol{a}+\boldsymbol{b})\times(\boldsymbol{c}-\boldsymbol{a})+(\boldsymbol{b}+\boldsymbol{c})\times(\boldsymbol{a}+\boldsymbol{b})$\gsqstop{}}
+\gsqeditornote{考验计算基本功，没什么意思\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{HS}=\left|\vec a\times\vec b\right|^2+\left(|\vec a||\vec b|\cos\theta\right)^2=\left(|\vec a||\vec b|\sin\theta\right)^2+\left(|\vec a||\vec b|\cos\theta\right)^2=|\vec a|^2|\vec b|^2$;}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\mathrm{HS}=2\vec a\times\vec c-2\vec a\times\vec a+\vec b\times\vec c-\vec b\times\vec a+\vec b\times\vec a+\vec b\times\vec b+\vec c\times\vec a+\vec c\times\vec b=\vec a\times\vec c$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{设向量 $\boldsymbol{a}+3\boldsymbol{b}$ 与 $7\boldsymbol{a}-5\boldsymbol{b}$ 垂直，向量 $\boldsymbol{a}-4\boldsymbol{b}$ 与 $7\boldsymbol{a}-2\boldsymbol{b}$ 垂直，求向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的夹角\gsqstop{}}
+\gsqanswer{$\dfrac\pi3$}
+\gsqeditornote{我甚至觉得这题应该放在 A 组里\gsqstop{}}
+\gsqsolutiondisp{\begin{dcases}\left(\vec a+3\vec b\right)\cdot\left(7\vec a-5\vec b\right)=7|\vec a|^2+16\vec a\cdot\vec b-15|\vec b|^2=0 & \gsqrefnumcircle{1}\\\left(\vec a-4\vec b\right)\cdot\left(7\vec a-2\vec b\right)=7|\vec a|^2-30\vec a\cdot\vec b+8|\vec b|^2=0 & \gsqrefnumcircle{2}\end{dcases}}
+
+\end{gsqpairstart}
+\gsqpara*{\gsqrefnumcircle{1}$-$\gsqrefnumcircle{2}$\Rightarrow\vec a\cdot\vec b=\dfrac{1}{2}|\vec b|^2$\gsqstop{} 代入\gsqrefnumcircle{1}，则有 $|\vec a|=|\vec b|$，所以 $\cos\left(\gsqangle{\vec a,\vec b}\right)=\dfrac{\vec a\cdot\vec b}{|\vec a||\vec b|}=\dfrac{\frac{1}{2}|\vec b|^2}{|\vec a||\vec b|}=\dfrac{1}{2}\Rightarrow\left(\gsqangle{\vec a,\vec b}\right)=\dfrac{\pi}{3}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{用向量的方法证明三角形的三条高交于一点\gsqstop{}}
+\gsqsolutionmarknote{和习题 6-1 的最后一题里证明了重心的唯一性思路是一样的，只需要证明 $AH\perp BC$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqpara*{设 $\vec a=\overrightarrow{HA}$, $\vec b=\overrightarrow{HB}$, $\vec c=\overrightarrow{HC}$，则 $\overrightarrow{AB}=\vec b-\vec a$, $\overrightarrow{AC}=\vec c-\vec a$, $\overrightarrow{CB}=\vec b-\vec c$\gsqstop{}}
+\gsqpara*{$BH\perp AC$, $CH\perp AB\Rightarrow\vec b\cdot(\vec c-\vec a)=0$, $\vec c\cdot(\vec b-\vec a)=0$，}
+\gsqpara*{进而 $\vec a\cdot\vec b=\vec a\cdot\vec c\Rightarrow\vec a\cdot(\vec b-\vec c)=0\Rightarrow AH\perp BC$\gsqstop{} 即 $AD$, $CF$, $BE$ 交于一点 $H$\gsqstop{}}
+\gsqfig[.43\linewidth]{p267_00_f05f3d0f66.png}
+\end{gsqkeep}
+
+\begin{gsqpairstart}
+\gsqquestion{16}{设 $a_{i},b_{i}(i=1,2,3)$ 为任意给定的实数，利用向量证明不等式$(a_{1}b_{1}+a_{2}b_{2}+a_{3}b_{3})^{2}\le (a_{1}^{2}+a_{2}^{2}+a_{3}^{2})(b_{1}^{2}+b_{2}^{2}+b_{3}^{2})$，并指出等号成立的条件\gsqstop{}}
+\gsqsolutionmarknote{这实际上是三维的 Cauchy 不等式\gsqstop{}}
+\gsqpara*{$\vec a:=\{a_1,a_2,a_3\}$, $\vec b:=\{b_1,b_2,b_3\}$, $\theta:=\left(\gsqangle{\vec a,\vec b}\right)$，于是}
+\end{gsqpairstart}
+\gsqdisp{\vec a\cdot\vec b=a_1b_1+a_2b_2+a_3b_3=|\vec a||\vec b|\cos\theta=\sqrt{a_1^2+a_2^2+a_3^2}\cdot\sqrt{b_1^2+b_2^2+b_3^2}\cos\theta}
+\gsqpara*{所以}
+\gsqdisp{a_1b_1+a_2b_2+a_3b_3\leqslant\sqrt{a_1^2+a_2^2+a_3^2}\sqrt{b_1^2+b_2^2+b_3^2}}
+\gsqpara*{两边平方，得到}
+\gsqdisp{\left(a_1b_1+a_2b_2+a_3b_3\right)^2\leqslant\left(a_1^2+a_2^2+a_3^2\right)\left(b_1^2+b_2^2+b_3^2\right)}
+\gsqpara*{当且仅当 $\vec a\parallel\vec b$，即 $\dfrac{a_1}{b_1}=\dfrac{a_2}{b_2}=\dfrac{a_3}{b_3}$ 时取等\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[52]{$n$ 维 Cauchy 不等式}
+\gsqpara{上述的三维向量我们可以推广至 $n$ 维，$n$ 维向量同样具有类似的模长和点积规则\gsqstop{}}
+\gsqpara{$\vec\alpha=\{a_1,a_2,\cdots,a_n\}$, $\vec\beta=\{b_1,b_2,\cdots,b_n\}$，根据\gsqred{向量在另一向量上的投影的绝对值不超过向量的模}，则有}
+\gsqdisp{\left|\vec\alpha\cdot\vec\beta\right|\leqslant|\vec\alpha||\vec\beta|}
+\gsqpara{两边平方，并代入向量的分量，这就得到了：}
+\begin{gsqbox}
+\gsqdisp{\left(\sum_k a_kb_k\right)^2\leqslant\sum_k a_k^2\cdot\sum_k b_k^2}
+\gsqpara{当且仅当 $\vec\alpha\parallel\vec\beta$，即 $\dfrac{a_i}{b_i}=\dfrac{a_j}{b_j}$($i\neq j$)时取等\gsqstop{}}
+\end{gsqbox}
+\gsqpara{上述就是一般的离散型 Cauchy 不等式\gsqstop{}}
+\gsqpara{在上册，我们还在课后习题中证明过积分形式的 Cauchy 不等式：}
+\begin{gsqbox}
+\gsqdisp{\left(\int_a^b f(x)g(x)\mathrm{d}x\right)^2\leqslant\int_a^b f^2(x)\mathrm{d}x\cdot\int_a^b g^2(x)\mathrm{d}x}
+\end{gsqbox}
+\gsqeditornote{每届总有同学问你是怎么想到用二次函数的判别式这种方法证明积分形式的 Cauchy 不等式的，我只能说这不是我想到的，是柯西本人想到的\gsqstop{} 你想知道为什么的话你就穿越回 $18$ 世纪打个滴滴去法国问问柯西啊，问我干啥，我哪知道天才是怎么想的？？你要是想不到，那就学天才的思路就行了\gsqstop{} 有的时候必须承认普通人和天才的差距真的是很难想象的\gsqstop{} 总之我也不知道为什么想到这么构造的，但你就说这么证明对不对吧\gsqstop{}
+
+不过你可以先把这个方法学会，之后类似的题就难不倒你了：\href{https://mp.weixin.qq.com/s/_J_eyS7WWPSWeohQPvef9A}{\textcolor{gsqaccent}{\nolinkurl{https://mp.weixin.qq.com/s/_J_eyS7WWPSWeohQPvef9A}}}\gsqstop{}}
+\end{gsqconclusion}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{17}{设 $\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}$ 均为单位向量，且满足 $\boldsymbol{a}+\boldsymbol{b}+\boldsymbol{c}=\boldsymbol{0}$，求 $\boldsymbol{a}\cdot\boldsymbol{b}+\boldsymbol{b}\cdot\boldsymbol{c}+\boldsymbol{c}\cdot\boldsymbol{a}$\gsqstop{}}
+\gsqanswer{$-\dfrac32$}
+\gsqsolutionmarknote{要想把向量加法与点积联系在一起，可考虑平方}
+\gsqpara*{$\vec a+\vec b+\vec c=\vec 0\Rightarrow\left|\vec a+\vec b+\vec c\right|^2=|\vec a|^2+|\vec b|^2+|\vec c|^2+2\vec a\cdot\vec b+2\vec a\cdot\vec c+2\vec b\cdot\vec c$}
+\end{gsqpairstart}
+\gsqpara*{$\Rightarrow2\vec a\cdot\vec b+2\vec a\cdot\vec c+2\vec b\cdot\vec c+3=0\Rightarrow\vec a\cdot\vec b+\vec a\cdot\vec c+\vec b\cdot\vec c=-\dfrac{3}{2}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{18}{设 $\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}$ 为不共面的三个非零向量，若向量 $\boldsymbol{p}$ 同时垂直于 $\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}$，则 $\boldsymbol{p}=\boldsymbol{0}$\gsqstop{}}
+\gsqsolutionmarknote{这道题想说的是，你找不到与三个不平行(或重合)的平面同时垂直的直线\gsqstop{}}
+\gsqpara*{反证法\gsqstop{} 假设 $\vec p\neq\vec 0$，由空间向量基本定理，若非零向量 $\vec a$, $\vec b$, $\vec c$ 不共面，则空间内任意向量可由 $\vec a$, $\vec b$, $\vec c$ 线性表示，即 $\vec p=m\vec a+n\vec b+l\vec c$\gsqstop{} 考察 $\vec p$ 与自己的点积，有}
+\end{gsqpairstart}
+\gsqdisp{\vec p\cdot\vec p=\vec p\cdot(m\vec a+n\vec b+l\vec c)=m\vec a\cdot\vec p+n\vec b\cdot\vec p+l\vec c\cdot\vec p}
+\gsqpara*{又由于 $\vec p\perp\vec a$, $\vec p\perp\vec b$, $\vec p\perp\vec c$，所以 $\vec a\cdot\vec p=\vec b\cdot\vec p=\vec c\cdot\vec p=0$\gsqstop{}}
+\gsqpara*{进而}
+\gsqdisp{\vec p\cdot\vec p=m\vec a\cdot\vec p+n\vec b\cdot\vec p+l\vec c\cdot\vec p=0}
+\gsqpara*{这与 $\vec p\neq\vec 0$ 矛盾，因此 $\vec p=\vec 0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{19}{已知向量 $\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}$ 满足 $\boldsymbol{a}\times\boldsymbol{b}+\boldsymbol{b}\times\boldsymbol{c}+\boldsymbol{c}\times\boldsymbol{a}=\boldsymbol{0}$，证明：向量 $\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}$ 共面\gsqstop{}}
+\gsqsolutionmarknote{证明三向量共面，等价于证明它们的混合积为零\gsqstop{}}
+\gsqpara*{等式两边同时点乘 $\vec a$，得到 $\left(\vec a\times\vec b+\vec b\times\vec c+\vec c\times\vec a\right)\cdot\vec a=\vec 0\cdot\vec a\Rightarrow\vec b\times\vec c\cdot\vec a=\left[\vec b,\vec c,\vec a\right]=0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqnotice{两向量叉积得到的向量与这两个向量都垂直\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{20}{已知向量 $\boldsymbol{a},\boldsymbol{b},\boldsymbol{c},\boldsymbol{d}$ 满足 $\boldsymbol{a}\times\boldsymbol{b}=\boldsymbol{c}\times\boldsymbol{d}$，$\boldsymbol{a}\times\boldsymbol{c}=\boldsymbol{b}\times\boldsymbol{d}$，证明：向量 $\boldsymbol{a}-\boldsymbol{d}$ 与 $\boldsymbol{b}-\boldsymbol{c}$ 共线\gsqstop{}}
+\gsqsolutionmarknote{证明向量共线，考虑对应分量成比例或叉积为零，而题中并非坐标形式，而且给了叉积条件，故考虑后者\gsqstop{}}
+\gsqpara*{$(\vec a-\vec d)\times(\vec b-\vec c)=\vec a\times\vec b-\vec a\times\vec c-\vec d\times\vec b+\vec d\times\vec c$，而 $\vec a\times\vec b=\vec c\times\vec d$, $\vec a\times\vec c=\vec b\times\vec d$，}
+\end{gsqpairstart}
+\gsqpara*{所以 $(\vec a-\vec d)\times(\vec b-\vec c)=\vec 0$\gsqstop{} 得证\gsqstop{}}
+\end{gsqpairstart}

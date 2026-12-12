@@ -1,0 +1,138 @@
+% !TEX root = ../../preview/xiti2-4.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 2-4 —— 参考 PDF p.56 中部–p.59 中部
+\gsqsection{1}{2-4}{By.wjz}
+\gsqpart{A}
+
+\begin{gsqpairstart}
+\gsqquestion{1}{填空题\gsqstop{}}
+\gsqgridone{1}{设 $y=y(x)$ 是由 $y^{2}-2xy+9=0$ 所确定的隐函数，则 $\mathrm{d}y=$ \underline{\hspace{4cm}}；}
+\gsqgridone{2}{曲线 $x^{\frac{2}{3}}+y^{\frac{2}{3}}=a^{\frac{2}{3}}$ 在点 $\left(\dfrac{\sqrt{2}}{4}a,\dfrac{\sqrt{2}}{4}a\right)$ 处的切线斜率为 \underline{\hspace{4cm}}；}
+\gsqgridone{3}{曲线 $\begin{cases}x=\dfrac{3at}{1+t^{2}},\\y=\dfrac{3at^{2}}{1+t^{2}}\end{cases}$ 在 $t=2$ 处的切线方程为 \underline{\hspace{4cm}}；}
+\gsqgridone{4}{设 $y=y(x)$ 由 $\mathrm{e}^{xy}+y^{3}-3x=0$ 所确定，则 $\left.\dfrac{\mathrm{d}y}{\mathrm{d}x}\right|_{x=0}=$ \underline{\hspace{4cm}}；}
+\gsqgridone{5}{设 $y=y(x)$ 由 $\ln(x^{2}+y)=x^{3}y+\sin x$ 所确定，则 $\left.\dfrac{\mathrm{d}y}{\mathrm{d}x}\right|_{x=0}=$ \underline{\hspace{4cm}}；}
+\gsqgridone{6}{设 $y=y(x)$ 由 $2^{xy}=x+y$ 所确定，则 $\left.\mathrm{d}y\right|_{x=0}=$ \underline{\hspace{4cm}}\gsqstop{}}
+\gsqanswer{(1) $\dfrac{y}{y-x}\,\mathrm{d}x$；(2) $-1$；(3) $4x+3y=12a$；(4) $\tfrac43$；(5) $1$；(6) $(\ln 2-1)\,\mathrm{d}x$}
+\gsqsolutionmark
+\gsqsub{(1)}{方程两边全微分，有$2y\,\mathrm{d}y-2x\,\mathrm{d}y-2y\,\mathrm{d}x=0\Rightarrow\mathrm{d}y=\dfrac{y}{y-x}\mathrm{d}x$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{方程两边对$x$求导，有$\dfrac{2}{3}x^{-\frac{1}{3}}+\dfrac{2}{3}y^{-\frac{1}{3}}y'=0\Rightarrow y'=-\Bigl(\dfrac{x}{y}\Bigr)^{-\frac{1}{3}}\Rightarrow y'\Bigl(\dfrac{\sqrt{2}a}{4}\Bigr)=-1$\gsqstop{}}
+\gsqsub{(3)}{方程组两边对参数$t$求导，}
+\begin{gsqsubflow}
+\gsqdisp{\begin{dcases}\frac{\mathrm{d}x}{\mathrm{d}t}=\frac{3a[(1+t^2)-t\cdot2t]}{(1+t^2)^2}=\frac{3a(1-t^2)}{(1+t^2)^2}\\[4bp]\frac{\mathrm{d}y}{\mathrm{d}t}=\frac{3a[2t(1+t^2)-t^2\cdot2t]}{(1+t^2)^2}=\frac{6at}{(1+t^2)^2}\end{dcases}\Rightarrow\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{\frac{\mathrm{d}y}{\mathrm{d}t}}{\frac{\mathrm{d}x}{\mathrm{d}t}}=\frac{\frac{6at}{(1+t^2)^2}}{\frac{3a(1-t^2)}{(1+t^2)^2}}=\frac{2t}{1-t^2}\gsqstop{}}
+\gsqdisp{t=2\Rightarrow x=\frac{3a\times2}{1+2^2}=\frac{6a}{5}\,,\quad y=\frac{3a\times2^2}{1+2^2}=\frac{12a}{5}\,,\quad k=\frac{\mathrm{d}y}{\mathrm{d}x}\Big|_{t=2}=-\frac{4}{3}\gsqstop{}}
+\gsqpara{切线方程$y=-\dfrac{4}{3}\Bigl(x-\dfrac{6}{5}a\Bigr)+\dfrac{12a}{5}\Rightarrow4x+3y=12a$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{方程两边对$x$求导，${\mathrm{e}}^{xy}\Bigl(y+x\dfrac{\mathrm{d}y}{\mathrm{d}x}\Bigr)+3y^2\dfrac{\mathrm{d}y}{\mathrm{d}x}-3=0\Rightarrow\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{3-y{\mathrm{e}}^{xy}}{x{\mathrm{e}}^{xy}+3y^2}$}
+\begin{gsqsubflow}
+\gsqdisp{x=0\,,\ {\mathrm{e}}^0+y^3-3\times0=0\Rightarrow y=-1\,,\quad \frac{\mathrm{d}y}{\mathrm{d}x}\Big|_{x=0}=\frac{3+{\mathrm{e}}^0}{3\times(-1)^2}=\frac{4}{3}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{$\dfrac{2x+\frac{\mathrm{d}y}{\mathrm{d}x}}{x^2+y}=3x^2y+x^3\dfrac{\mathrm{d}y}{\mathrm{d}x}+\cos x\Rightarrow\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{(3x^2y+\cos x)(x^2+y)-2x}{1-x^3(x^2+y)}$}
+\begin{gsqsubflow}
+\gsqdisp{x=0\,,\ \ln y=0\Rightarrow y=1\,,\quad \frac{\mathrm{d}y}{\mathrm{d}x}\Big|_{x=0}=1.}
+\end{gsqsubflow}
+\gsqsub{(6)}{$2^{xy}\cdot\ln2\cdot(x\,\mathrm{d}y+y\,\mathrm{d}x)=\mathrm{d}x+\mathrm{d}y\Rightarrow\mathrm{d}y=\dfrac{1-\ln2\cdot y2^{xy}}{\ln2\cdot x2^{xy}-1}\mathrm{d}x$}
+\begin{gsqsubflow}
+\gsqdisp{x=0\,,\ 2^0=0+y\Rightarrow y=1\,,\quad \mathrm{d}y\big|_{x=0}=(\ln2-1)\mathrm{d}x.}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{求由下列方程所确定的隐函数的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$ 和微分 $\mathrm{d}y$\gsqstop{}}
+\gsqgridfour{1}{$x^{3}+y^{3}-3axy=0$；}{2}{$\arctan\dfrac{y}{x}=\ln\sqrt{x^{2}+y^{2}}$；}{3}{$yf(x)+x^{2}f(y)=x^{2}$；}{4}{$x=y^{y}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{方程两边求全微分，}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{3x^2\mathrm{d}x+3y^2\mathrm{d}y-3a(x\,\mathrm{d}y+y\,\mathrm{d}x)=0\Rightarrow\mathrm{d}y=\frac{ay-x^2}{y^2-ax}\mathrm{d}x\Rightarrow\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{ay-x^2}{y^2-ax}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{方程两边全微分，}
+\begin{gsqsubflow}
+\gsqdisp{\frac{1}{1+\bigl(\frac{y}{x}\bigr)^2}\cdot\frac{x\,\mathrm{d}y-y\,\mathrm{d}x}{x^2}=\frac{1}{\sqrt{x^2+y^2}}\cdot\frac{x\,\mathrm{d}x+y\,\mathrm{d}y}{\sqrt{x^2+y^2}}\Rightarrow\mathrm{d}y=\frac{x+y}{x-y}\mathrm{d}x\Rightarrow\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{x+y}{x-y}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(3)}{f(x)\mathrm{d}y+yf'(x)\mathrm{d}x+2xf(y)\mathrm{d}x+x^2f'(y)\mathrm{d}y=2x\,\mathrm{d}x\Rightarrow\mathrm{d}y=\frac{2x-yf'(x)-2xf(y)}{f(x)+x^2f'(y)}\mathrm{d}x}
+\begin{gsqsubflow}
+\gsqdisp{\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{2x-yf'(x)-2xf(y)}{f(x)+x^2f'(y)}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{$\mathrm{d}x=\mathrm{d}({\mathrm{e}}^{y\ln y})=y^y(\ln y+1)\mathrm{d}y\Rightarrow\mathrm{d}y=\dfrac{\mathrm{d}x}{y^y(\ln y+1)}$，$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{1}{y^y(\ln y+1)}=\dfrac{1}{x(\ln y+1)}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{利用对数求导法求下列函数的导数\gsqstop{}}
+\gsqgridtwo{1}{$y=x^{x}$；}{2}{$y=(\sin x)^{\cos x}$；}
+\gsqgridtwo{3}{$y=\mathrm{e}^{x}+\mathrm{e}^{{\mathrm{e}}^{x}}+\mathrm{e}^{x^{{\mathrm{e}}}}$；}{4}{$y=x^{x^{x}}$；}
+\gsqgridtwo{5}{$y=\sqrt{x\sin x\sqrt{1-\mathrm{e}^{x}}}$；}{6}{$y=(x-2)^{2}\sqrt[3]{\dfrac{(x+3)^{2}(3-2x^{2})^{4}}{(1+x^{2})(5-3x^{3})}}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\ln y=x\ln x\Rightarrow\dfrac{y'}{y}=1+\ln x\Rightarrow y'=y(1+\ln x)=x^x(1+\ln x)$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\ln y=\cos x\ln\sin x\Rightarrow\dfrac{y'}{y}=-\sin x\ln\sin x+\cos x\cot x\Rightarrow y'=(\sin x)^{\cos x}(\cos x\cot x-\sin x\ln\sin x)$\gsqstop{}}
+\gsqsub{(3)}{$\ln y=\ln({\mathrm{e}}^x+{\mathrm{e}}^{{\mathrm{e}}^x}+{\mathrm{e}}^{x^{\mathrm{e}}})\Rightarrow\dfrac{y'}{y}=\dfrac{{\mathrm{e}}^x+{\mathrm{e}}^{{\mathrm{e}}^x}{\mathrm{e}}^x+{\mathrm{e}}^{x^{\mathrm{e}}}{\mathrm{e}}x^{{\mathrm{e}}-1}}{{\mathrm{e}}^x+{\mathrm{e}}^{{\mathrm{e}}^x}+{\mathrm{e}}^{x^{\mathrm{e}}}}\Rightarrow y'={\mathrm{e}}^x+{\mathrm{e}}^{{\mathrm{e}}^x}{\mathrm{e}}^x+{\mathrm{e}}^{x^{\mathrm{e}}}{\mathrm{e}}x^{{\mathrm{e}}-1}$\gsqstop{}}
+\gsqsub{(4)}{$\dm{\begin{aligned}[t]\ln(\ln y)&=x\ln x+\ln(\ln x)\Rightarrow\frac{y'}{y\ln y}=1+\ln x+\frac{1}{x\ln x}\Rightarrow y'=x^{x^x}\cdot x^x\ln x\Bigl(1+\ln x+\frac{1}{x\ln x}\Bigr)\\&=x^{x^x}(x^x(\ln x+1)\ln x+x^{x-1})\gsqstop{}\end{aligned}}$}
+\gsqsub{(5)}{$\ln y=\dfrac{1}{2}\ln\bigl(x\sin x\sqrt{1-{\mathrm{e}}^x}\bigr)\Rightarrow\dfrac{y'}{y}=\dfrac{\sin x\sqrt{1-{\mathrm{e}}^x}+x\cos x\sqrt{1-{\mathrm{e}}^x}+x\sin x\frac{-{\mathrm{e}}^x}{2\sqrt{1-{\mathrm{e}}^x}}}{2\bigl(x\sin x\sqrt{1-{\mathrm{e}}^x}\bigr)}$}
+\begin{gsqsubflow}
+\gsqdisp{y'=\Bigl(\frac{1}{2x}+\frac{\cot x}{2}-\frac{{\mathrm{e}}^x}{4(1-{\mathrm{e}}^x)}\Bigr)\sqrt{x\sin x\sqrt{1-{\mathrm{e}}^x}}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{$\ln y=2\ln(x-2)+\dfrac{1}{3}\bigl[2\ln(x+3)+4\ln(3-2x^2)-\ln(1+x^2)-\ln(5-3x^3)\bigr]$}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\frac{y'}{y}&=\frac{2}{x-2}+\frac{1}{3}\Bigl(\frac{2}{x+3}-\frac{4\cdot4x}{3-2x^2}-\frac{2x}{1+x^2}+\frac{9x^2}{5-3x^3}\Bigr)\\&=\frac{2}{x-2}+\frac{2}{3(x+3)}-\frac{16x}{3(3-2x^2)}-\frac{2x}{3(1+x^2)}+\frac{3x^2}{5-3x^3}\gsqstop{}\end{aligned}}
+\gsqdisp{y'=(x-2)^2\sqrt[3]{\frac{(x+3)^2(3-2x^2)^4}{(1+x^2)(5-3x^3)}}\Bigl[\frac{2}{x-2}+\frac{2}{3(x+3)}-\frac{16x}{3(3-2x^2)}-\frac{2x}{3(1+x^2)}+\frac{3x^2}{5-3x^3}\Bigr]\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{求下列参数方程所确定的函数的导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$\gsqstop{}}
+\gsqgridone{1}{$\begin{cases}x=\theta(1-\sin\theta),\\y=\theta\cos\theta;\end{cases}$；}
+\gsqgridone{2}{$\begin{cases}x=\ln(1+t^{2})+1,\\y=2\arctan t-(1+t)^{2}\gsqstop{}\end{cases}$}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\frac{\mathrm{d}y}{\mathrm{d}\theta}}{\frac{\mathrm{d}x}{\mathrm{d}\theta}}=\dfrac{\cos\theta-\theta\sin\theta}{1-\sin\theta-\theta\cos\theta}}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\dm{\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\frac{\mathrm{d}y}{\mathrm{d}t}}{\frac{\mathrm{d}x}{\mathrm{d}t}}=\dfrac{\frac{2}{1+t^2}-2(1+t)}{\frac{2t}{1+t^2}}=-(t^2+t+1)}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{证明题\gsqstop{}}
+\gsqgridone{1}{求证：抛物线 $x^{\frac{1}{2}}+y^{\frac{1}{2}}=a^{\frac{1}{2}}$ 上任一点处的切线在坐标轴上截距之和为常数 $a$；}
+\gsqgridone{2}{求证：双曲线 $xy=a^{2}$ 上任一点处的切线与两坐标轴构成的三角形的面积都等于 $2a^{2}$\gsqstop{}}
+\gsqeditornote{我去，解析几何！}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dfrac{1}{2}x^{-\frac{1}{2}}+\dfrac{1}{2}y^{-\frac{1}{2}}y'=0\Rightarrow y'=-\Bigl(\dfrac{x}{y}\Bigr)^{-\frac{1}{2}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{设抛物线上任意一点为$(x,y)$，则该处切线斜率为$y'(x)=-\Bigl(\dfrac{x}{y}\Bigr)^{-\frac{1}{2}}$，进而有切线方程$Y=-\Bigl(\dfrac{x}{y}\Bigr)^{-\frac{1}{2}}(X-x)+y$，令$Y=0$得横截距为$X=y\Bigl(\dfrac{x}{y}\Bigr)^{\frac{1}{2}}+x$；令$X=0$得纵截距为$Y=\Bigl(\dfrac{x}{y}\Bigr)^{-\frac{1}{2}}x+y$，相加得$X+Y=x+2(xy)^{\frac{1}{2}}+y=\Bigl(x^{\frac{1}{2}}+y^{\frac{1}{2}}\Bigr)^2=a$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$y+xy'=0\Rightarrow y'=-\dfrac{y}{x}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{设双曲线上任意一点为$(x,y)$，则该处切线斜率为$y'(x)=-\dfrac{y}{x}$，进而有切线方程$Y=-\dfrac{y}{x}(X-x)+y$，}
+\gsqpara{令$Y=0$得横截距为$X=2x$；令$X=0$得纵截距为$Y=2y$\gsqstop{}}
+\gsqpara{于是构成的三角形面积为$S=\dfrac{1}{2}(2x)(2y)=2xy=2a^2$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\gsqquestion{6}{设 $\begin{cases}x=f(t)-\pi,\\y=f(\mathrm{e}^{3t}-1),\end{cases}$ 且 $f'(0)\neq 0$，求 $\left.\dfrac{\mathrm{d}y}{\mathrm{d}x}\right|_{t=0}$\gsqstop{}}
+\gsqanswer{$3$\gsqstop{}}
+\gsqsolutiondisp{\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{\frac{\mathrm{d}y}{\mathrm{d}t}}{\frac{\mathrm{d}x}{\mathrm{d}t}}=\frac{f'({\mathrm{e}}^{3t}-1)\cdot3{\mathrm{e}}^{3t}}{f'(t)}\,,\qquad \frac{\mathrm{d}y}{\mathrm{d}x}\Big|_{t=0}=\frac{f'(0)\cdot3{\mathrm{e}}^0}{f'(0)}=3.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{求对数螺线 $r=\mathrm{e}^{\theta}$ 在点 $(r,\theta)=\left(\mathrm{e}^{\frac{\pi}{2}},\dfrac{\pi}{2}\right)$ 处切线的直角坐标方程\gsqstop{}}
+\gsqanswer{$y=-x+\mathrm{e}^{\pi/2}$\gsqstop{}}
+\gsqsolutionmarknote{本题涉及到极坐标的求导\gsqstop{} 极坐标本质上也是参数方程，可以使用参数方程求导\gsqstop{}}
+\gsqpara{由极坐标的定义，$x=r\cos\theta$，$y=r\sin\theta$\gsqstop{} 本题中$r={\mathrm{e}}^\theta$，进而}
+\end{gsqpairstart}
+\gsqdisp{\begin{dcases}x=\mathrm{e}^\theta\cos\theta,\\y=\mathrm{e}^\theta\sin\theta.\end{dcases}}
+\gsqpara{因此，切线斜率为}
+\gsqdisp{\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{\mathrm{d}y/\mathrm{d}\theta}{\mathrm{d}x/\mathrm{d}\theta}=\frac{\mathrm{e}^\theta(\sin\theta+\cos\theta)}{\mathrm{e}^\theta(\cos\theta-\sin\theta)}=\frac{\sin\theta+\cos\theta}{\cos\theta-\sin\theta}.}
+\gsqpara{代入得 $\dfrac{\mathrm{d}y}{\mathrm{d}x}\Big|_{\theta=\frac{\pi}{2}}=\dfrac{1+0}{0-1}=-1$\gsqstop{} 直角坐标系下的切点坐标为$\Bigl(0,{\mathrm{e}}^{\frac{\pi}{2}}\Bigr)$，}
+\gsqpara{故切线为$y=-x+{\mathrm{e}}^{\frac{\pi}{2}}$\gsqstop{}}
+\gsqeditornote{大家可以把这里的$r={\mathrm{e}}^\theta$换成更一般的$r=r(\theta)$，然后再去试试推导直角坐标系下的导数\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{水注入深 8 m，上顶直径 8 m 的正圆锥形容器中，其速率为 4 m$^{3}$/min. 问当水深为 5 m 时，其表面上升的速率是多少？}
+\gsqanswer{$\dfrac{16}{25\pi}\,\mathrm{m/min}$\gsqstop{}}
+\gsqsolutionlead{设$t$时刻水面高度为$x$，水面半径为$r$，则$V=\dfrac{1}{3}\pi r^2x$\gsqstop{}}{我们注意到题中给的增长速率$4\mathrm{m}^3/\mathrm{min}$分子的单位是立方米，因此这是注入水的体积增长速率，所以有$\dfrac{\mathrm{d}V}{\mathrm{d}t}=4$\gsqstop{} 现在我们要推导的是水面上升速率$\dfrac{\mathrm{d}x}{\mathrm{d}t}$\gsqstop{} 由于此时水深$5\mathrm{m}$，根据相似关系可以得到$\dfrac{x}{r}=\dfrac{8}{4}=2$，因此$V=\dfrac{1}{12}\pi x^3$\gsqstop{} 对体积表达式求微分，有$\mathrm{d}V=\dfrac{1}{4}\pi x^2\mathrm{d}x$\gsqstop{} 所以}
+\end{gsqpairstart}
+\gsqdisp{\frac{\mathrm{d}x}{\mathrm{d}t}=\frac{\mathrm{d}x}{\mathrm{d}V}\cdot\frac{\mathrm{d}V}{\mathrm{d}t}=\frac{4}{\pi x^2}\times4=\frac{16}{\pi x^2}\gsqstop{}}
+\gsqpara{故此时的表面上升速率为$\dfrac{\mathrm{d}x}{\mathrm{d}t}\Big|_{x=5}=\dfrac{16}{25\pi}(\mathrm{m}/\mathrm{min})$\gsqstop{}}
+\end{gsqpairstart}

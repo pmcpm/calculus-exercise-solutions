@@ -1,0 +1,60 @@
+% !TEX root = ../../preview/xiti9-7.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 9-7 —— 参考 PDF p.449–p.450
+%% 习题 9-7 —— 教材 p.287（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{1}{9-7}{By.wjz}
+\gsqeditor{本节内容考试考察得很水，\gsqred{记住梯度、散度、旋度的计算公式，会套公式计算即可\gsqstop{}}}
+
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{设 $\boldsymbol{F}$，$\boldsymbol{G}$ 是向量场，$U$ 为标量场，证明}
+\gsqgridfour{1}{$\dm{\mathrm{div}(\boldsymbol{F}+\boldsymbol{G})=\mathrm{div}\boldsymbol{F}+\mathrm{div}\boldsymbol{G}}$；}{2}{$\dm{\mathrm{div}(U\boldsymbol{F})=U\mathrm{div}\boldsymbol{F}+\boldsymbol{F}\,\mathrm{grad}\,U}$；}{3}{$\dm{\mathrm{rot}(\boldsymbol{F}+\boldsymbol{G})=\mathrm{rot}\boldsymbol{F}+\mathrm{rot}\boldsymbol{G}}$；}{4}{$\dm{\mathrm{rot}(U\boldsymbol{F})=U\mathrm{rot}\boldsymbol{F}+\mathrm{grad}\,U\times \boldsymbol{F}}$\gsqstop{}}
+\gsqsolutionmarknote{设$\symbfit{F}=\{x_1,y_1,z_1\}$，$\symbfit{G}=(x_2,y_2,z_2)$，$U=f(x,y,z)$\gsqstop{}}
+\gsqsubdisp{(1)}{\begin{aligned}[t]\operatorname{div}(\symbfit{F}+\symbfit{G})&=\operatorname{div}(x_1+x_2,y_1+y_2,z_1+z_2)\\&=\frac{\partial}{\partial x}(x_1+x_2)+\frac{\partial}{\partial y}(y_1+y_2)+\frac{\partial}{\partial z}(z_1+z_2)\\&=\left(\frac{\partial x_1}{\partial x}+\frac{\partial y_1}{\partial y}+\frac{\partial z_1}{\partial z}\right)+\left(\frac{\partial x_2}{\partial x}+\frac{\partial y_2}{\partial y}+\frac{\partial z_2}{\partial z}\right)=\operatorname{div}\symbfit{F}+\operatorname{div}\symbfit{G}\gsqstop{}\end{aligned}}
+\end{gsqpairstart}
+\gsqsubdisp{(2)}{\begin{aligned}[t]\operatorname{div}(U\symbfit{F})&=\frac{\partial}{\partial x}\left[f(x,y,z)\cdot x_1\right]+\frac{\partial}{\partial y}\left[f(x,y,z)\cdot y_1\right]+\frac{\partial}{\partial z}\left[f(x,y,z)\cdot z_1\right]\\&=x_1\frac{\partial f}{\partial x}+\frac{\partial x_1}{\partial x}f(x,y,z)+y_1\frac{\partial f}{\partial y}+\frac{\partial y_1}{\partial y}f(x,y,z)+z_1\frac{\partial f}{\partial z}+\frac{\partial z_1}{\partial z}f(x,y,z)\\&=f(x,y,z)\left(\frac{\partial x_1}{\partial x}+\frac{\partial y_1}{\partial y}+\frac{\partial z_1}{\partial z}\right)+x_1\frac{\partial f}{\partial x}+y_1\frac{\partial f}{\partial y}+z_1\frac{\partial f}{\partial z}=U\operatorname{div}\symbfit{F}+\symbfit{F}\operatorname{grad}U.\end{aligned}}
+\gsqsubdisp{(3)}{\begin{aligned}[t]\operatorname{rot}(\symbfit{F}+\symbfit{G})&=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ \frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\ x_1+x_2&y_1+y_2&z_1+z_2\end{vmatrix}=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ \frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\ x_1&y_1&z_1\end{vmatrix}+\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ \frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\ x_2&y_2&z_2\end{vmatrix}\\&=\operatorname{rot}\symbfit{F}+\operatorname{rot}\symbfit{G}\gsqstop{}\end{aligned}}
+\begin{gsqsubflow}
+\gsqnotice{这里用到了行列式的性质：$\begin{vmatrix}a_{11}&a_{12}\\ a_{21}+b&a_{22}+c\end{vmatrix}=\begin{vmatrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{vmatrix}+\begin{vmatrix}a_{11}&a_{12}\\ b&c\end{vmatrix}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(4)}{\begin{aligned}[t]
+\operatorname{rot}_x(U\symbfit{F})&=U\left(\frac{\partial z_1}{\partial y}-\frac{\partial y_1}{\partial z}\right)+z_1\frac{\partial f}{\partial y}-y_1\frac{\partial f}{\partial z}\\
+&=U\operatorname{rot}_x\symbfit{F}+(\operatorname{grad}U\times\symbfit{F})_x.
+\end{aligned}}
+\begin{gsqsubflow}
+\gsqpara{同理，$\operatorname{rot}_y(U\symbfit{F})=U\operatorname{rot}_y\symbfit{F}+(\operatorname{grad}U\times\symbfit{F})_y$，$\operatorname{rot}_z(U\symbfit{F})=U\operatorname{rot}_z\symbfit{F}+(\operatorname{grad}U\times\symbfit{F})_z$\gsqstop{}}
+\gsqpara{故$\operatorname{rot}(U\symbfit{F})=U\operatorname{rot}\symbfit{F}+\operatorname{grad}U\times\symbfit{F}$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{设 $\boldsymbol{F}$ 是向量场，$U$ 为标量场，求}
+\gsqgridfour{1}{$\dm{\mathrm{div}(\mathrm{grad}\,U)}$；}{2}{$\dm{\mathrm{div}(U\mathrm{grad}\,U)}$；}{3}{$\dm{\mathrm{rot}(\mathrm{grad}\,U)}$；}{4}{$\dm{\mathrm{div}(\mathrm{rot}\,\boldsymbol{F})}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\operatorname{div}(\operatorname{grad}U)=\nabla\cdot(\nabla U)=\nabla^2U=\Delta U$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\operatorname{div}(U\operatorname{grad}U)=U\operatorname{div}(\operatorname{grad}U)+\operatorname{grad}U\cdot\operatorname{grad}U=U\cdot\nabla\cdot(\nabla U)+(\nabla U)^2=U\Delta U+(\nabla U)^2$\gsqstop{}}
+\gsqsub{(3)}{$\operatorname{rot}(\operatorname{grad}U)=\nabla\times(\nabla U)=\vec{0}$\gsqstop{}}
+\gsqsub{(4)}{$\operatorname{div}(\operatorname{rot}\symbfit{F})=\nabla\cdot(\nabla\times\symbfit{F})=0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设函数 $P(x,y,z)$，$Q(x,y,z)$，$R(x,y,z)$ 都在空间区域 $\Omega$ 内有一阶连续偏导数\gsqstop{} 证明下列两条等价\gsqstop{}}
+\gsqgridone{1}{$\dm{\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}=0}$ 在 $\Omega$ 内处处成立\gsqstop{}}
+\gsqgridone{2}{对于任意不自交的分片光滑闭曲面 $\Sigma$，若 $\Sigma$ 及其所围实体均包含在 $\Omega$ 内，则向外通量为零\gsqstop{}}
+\gsqdisp{\iint_{\Sigma}P\,\mathrm{d}y\,\mathrm{d}z+Q\,\mathrm{d}z\,\mathrm{d}x+R\,\mathrm{d}x\,\mathrm{d}y=0.}
+\gsqsolutionmarknote{设 $\symbfit{F}=(P,Q,R)$、$V$ 为 $\Sigma$ 围成的实体\gsqstop{}}
+\gsqpara{若 $\operatorname{div}\symbfit{F}=0$，对 $V$ 应用高斯公式，得到}
+\end{gsqpairstart}
+\gsqdisp{\iint_\Sigma\symbfit{F}\cdot\symbfit{n}\,\mathrm{d}S=\iiint_V\operatorname{div}\symbfit{F}\,\mathrm{d}V=0.}
+\gsqpara{反之，若散度在 $\Omega$ 内某点不为零，则由连续性，可取以该点为球心且闭球全部位于 $\Omega$ 内的小球，使散度在该球上保持同号且不为零\gsqstop{} 高斯公式给出的球面通量也不为零，与假设矛盾\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$4}{化积分形式的安培环路定理
+\gsqdisp{\oint_{C}\boldsymbol{H}\cdot \mathrm{d}\boldsymbol{r}=4\pi\iint_{\Sigma}\boldsymbol{j}\cdot \boldsymbol{n}\,\mathrm{d}S}
+为微分形式，其中 $\Sigma$ 是以任意的按段光滑的闭曲线 $C$ 为边界的光滑曲面，$\boldsymbol{n}$ 是 $\Sigma$ 上的单位法向量，它与 $C$ 的方向构成右手螺旋系，$\boldsymbol{H}$ 是磁场强度，$\boldsymbol{j}$ 是电流密度\gsqstop{}}
+\gsqanswer{$\operatorname{rot}\symbfit H=4\pi\symbfit j$\gsqstop{}}
+\gsqsolutiondisp{\oint_C\symbfit{H}\cdot\mathrm{d}\symbfit{r}=\iint_\Sigma(\operatorname{rot}\symbfit{H})\cdot\symbfit{n}\,\mathrm{d}S=4\pi\iint_\Sigma\symbfit{j}\cdot\symbfit{n}\,\mathrm{d}S\Rightarrow\operatorname{rot}\symbfit{H}=4\pi\symbfit{j}\gsqstop{}}
+\end{gsqpairstart}

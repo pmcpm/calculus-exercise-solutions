@@ -1,0 +1,152 @@
+% !TEX root = ../../preview/xiti6-2.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 6-2 —— 参考 PDF p.259 中部–p.262 上部
+\gsqsection{1}{6-2}{By.wjz}
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{单项选择题\gsqstop{}}
+\gsqgridone{1}{设 $\triangle ABC$ 的顶点为 $A(3,0,5)$，$B(4,3,-5)$，$C(-4,1,3)$，则 $BC$ 边上中线之长为（\quad）\gsqstop{}}
+\gsqchoices{$4$}{$6$}{$7$}{$9$}
+\gsqgridone{2}{在 $z$ 轴上与两点 $A(1,-2,4)$ 和 $B(-2,2,5)$ 等距离的点的坐标为（\quad）\gsqstop{}}
+\gsqchoices{$(0,0,2)$}{$(0,0,4)$}{$(0,0,5)$}{$(0,0,6)$}
+\gsqanswer{(1) C；(2) D}
+\gsqsolutionmark
+\gsqsub{(1)}{用纯几何方法也可以，不过毕竟这章讲的是向量，那我们就用向量方法做吧\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{设 $BC$ 中点为 $M$，则 $M(0,2,-1)$，从而中线 $\overrightarrow{AM}=\{-3,2,-6\}$，}
+\gsqpara{于是中线长 $\left|\overrightarrow{AM}\right|=\sqrt{(-3)^2+2^2+(-6)^2}=7$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{该点在 $z$ 轴上，横纵坐标都为零，设坐标为 $(0,0,z)$}
+\begin{gsqsubflow}
+\gsqpara{由题有该点到 $A$, $B$ 的距离相等，即}
+\gsqdisp{\sqrt{(0-1)^2+(0+2)^2+(z-4)^2}=\sqrt{(0+2)^2+(0-2)^2+(z-5)^2}}
+\gsqpara{解得 $z=6$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{在空间直角坐标系中，指出下列各点所在的卦限：$A(1,2,3)$，$B(-1,2,3)$，$C(1,-2,4)$，$D(-2,-2,4)$，$E(-2,-1,-4)$\gsqstop{}}
+\gsqanswer{$\mathrm{I}$、$\mathrm{II}$、$\mathrm{IV}$、$\mathrm{III}$、$\mathrm{VII}$\gsqstop{}}
+\gsqsolutionlead{按 $x,y,z$ 的正负号依次判断\gsqstop{}}{}
+\gsqeditornote{我想了很多你这题要是错了的话怎么骂你的恶毒话，但被我憋回去了，因为现在是文明社会\gsqstop{}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{求点 $A(3,-2,5)$ 到各坐标轴和坐标面的距离\gsqstop{}}
+\gsqanswer{到 $x,y,z$ 轴依次为 $\sqrt{29},\sqrt{34},\sqrt{13}$；到 $xOy,yOz,xOz$ 面依次为 $5,3,2$\gsqstop{}}
+\gsqsolutionmarknote{点到哪里的距离，实际上就是把点投影到那里，再求这个点与投影点的距离\gsqstop{}}
+\gsqpara*{将 $A$ 投影到 $x$ 轴，投影点为 $(3,0,0)$，所以 $A$ 到 $x$ 轴的距离为}
+\end{gsqpairstart}
+\gsqdisp{d(A,x)=\sqrt{(3-3)^2+(-2-0)^2+(5-0)^2}=\sqrt{29}}
+\gsqpara*{同理有 $d(A,y)=\sqrt{3^2+5^2}=\sqrt{34}$, $d(A,z)=\sqrt{3^2+(-2)^2}=\sqrt{13}$\gsqstop{}}
+\gsqpara*{将 $A$ 投影到 $xOy$ 面，投影点为 $(3,-2,0)$，所以 $A$ 到 $xOy$ 面的距离为}
+\gsqdisp{d(A,xOy)=\sqrt{(3-3)^2+(-2+2)^2+(5-0)^2}=5}
+\gsqpara*{同理有 $d(A,yOz)=3$, $d(A,xOz)=|-2|=2$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{在 $yOz$ 面上，求与三点 $A(3,1,2)$，$B(4,-2,-2)$，$C(0,5,1)$ 等距离的点的坐标\gsqstop{}}
+\gsqanswer{$(0,1,-2)$}
+\gsqsolutionlead{设 $M(0,y,z)$，由 $|MA|^2=|MB|^2=|MC|^2$ 得}{} 
+\gsqdisp{\begin{cases}3y+4z=-5,\\4y-z=6.\end{cases}\quad\Longrightarrow\quad y=1,\quad z=-2.}
+\gsqpara{代回验证，$|MA|^2=|MB|^2=|MC|^2=25$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{求出点 $A(3,-2,1)$ 关于 (1) 原点；(2) 各坐标轴；(3) 各坐标面对称的对称点的坐标\gsqstop{}}
+\gsqanswer{(1) $(-3,2,-1)$；(2) 关于 $x,y,z$ 轴依次为 $(3,2,-1)$、$(-3,-2,-1)$、$(-3,2,1)$；(3) 关于 $xOy,yOz,xOz$ 面依次为 $(3,-2,-1)$、$(-3,-2,1)$、$(3,2,1)$\gsqstop{}}
+\gsqsolutionmarknote{关于谁对称，谁对应的坐标分量不变，其余的分量变为相反数；关于原点对称，则所有分量都取相反数\gsqstop{}}
+\gsqeditornote{这在后续判断积分域的对称性时还会用到\gsqstop{}
+
+例如，对于点 $(m,n,p)$，关于 $x$ 轴对称，则坐标 $x$ 分量不变，其余的 $y,z$ 分量变为相反数，因此该点关于 $x$ 轴对称的坐标为 $(m,-n,-p)$；若考察关于 $yOz$ 面对称，则坐标的 $y,z$ 分量不变，其余的 $x$ 分量变为相反数，因此该点关于 $yOz$ 面对称的坐标为 $(-m,n,p)$\gsqstop{}}
+
+\end{gsqpairstart}
+
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{一向量的终点为 $B(2,-1,7)$，它在坐标轴上的投影分别为 $4,-4,7$，求该向量的起始点坐标\gsqstop{}}
+\gsqanswer{$(-2,3,0)$}
+\gsqsolutionlead{设起始点坐标 $A(m,n,p)$，从而 $\overrightarrow{AB}=\{2-m,-1-n,7-p\}$\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqpara*{由题易知 $2-m=4$, $-1-n=-4$, $7-p=7\Rightarrow A(-2,3,0)$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{已知两点 $M_1(4,\sqrt{2},1)$ 和 $M_2(3,0,2)$，计算向量 $\overrightarrow{M_1M_2}$ 的模、方向余弦、方向角及与 $\overrightarrow{M_1M_2}$ 同方向的单位向量\gsqstop{}}
+\gsqanswer{模为 $2$；方向余弦及同方向单位向量的分量均为 $\left(-\tfrac12,-\tfrac{\sqrt2}{2},\tfrac12\right)$；方向角依次为 $\tfrac{2\pi}{3},\tfrac{3\pi}{4},\tfrac\pi3$\gsqstop{}}
+\gsqsolutionlead{设非零向量 $\vec a=(x,y,z)$，则方向余弦的计算方法为：}{}
+\end{gsqpairstart}
+\gsqdisp{\cos\alpha=\frac{\vec a_x}{|\vec a|}=\frac{x}{\sqrt{x^2+y^2+z^2}}\,,\ \cos\beta=\frac{\vec a_y}{|\vec a|}=\frac{y}{\sqrt{x^2+y^2+z^2}}\,,\ \cos\gamma=\frac{\vec a_z}{|\vec a|}=\frac{z}{\sqrt{x^2+y^2+z^2}}\gsqstop{}}
+\gsqpara*{\gsqred{方向余弦}实际上就是该向量与坐标轴夹角的余弦值，而三个坐标轴的方向向量可以设为}
+\gsqdisp{\mathbf{i}=\{1,0,0\},\ \mathbf{j}=\{0,1,0\},\ \mathbf{k}=\{0,0,1\},}
+\gsqeditornote{因此实际上用高中向量所学的夹角公式就可以计算方向余弦，但还是\gsqred{建议大家掌握上述方法，因为后续计算曲面积分还会用到}\gsqstop{}}
+\gsqpara*{$\overrightarrow{M_1M_2}=\{-1,-\sqrt{2},1\}$, $\left|\overrightarrow{M_1M_2}\right|=\sqrt{(-1)^2+\left(-\sqrt{2}\right)^2+1^2}=2$,}
+\gsqpara*{$\cos\alpha=\dfrac{x}{\sqrt{x^2+y^2+z^2}}=-\dfrac{1}{2}\Rightarrow\alpha=\dfrac{2}{3}\pi$; $\cos\beta=\dfrac{y}{\sqrt{x^2+y^2+z^2}}=-\dfrac{\sqrt{2}}{2}\Rightarrow\beta=\dfrac{3}{4}\pi$;}
+\gsqpara*{$\cos\gamma=\dfrac{z}{\sqrt{x^2+y^2+z^2}}=\dfrac{1}{2}\Rightarrow\gamma=\dfrac{\pi}{3}$; $\vec e=\dfrac{\overrightarrow{M_1M_2}}{\left|\overrightarrow{M_1M_2}\right|}=\left\{-\dfrac{1}{2},-\dfrac{\sqrt{2}}{2},\dfrac{1}{2}\right\}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{设 $\boldsymbol{a}$ 为单位向量，它在 $x$ 轴，$y$ 轴上的投影分别为 $\dm{-\frac{1}{2}}$，$\dm{\frac{1}{2}}$，求向量 $\boldsymbol{a}$ 与 $z$ 轴正向的夹角 $\gamma$\gsqstop{}}
+\gsqanswer{$\gamma=\dfrac\pi4$ 或 $\dfrac{3\pi}4$}
+\gsqnotice{注意别漏解就行\gsqstop{}}
+\gsqsolutionmarknote{单位向量的模为 $1$，从而 $|\vec a|=\sqrt{\left(-\dfrac{1}{2}\right)^2+\left(\dfrac{1}{2}\right)^2+z^2}=1\Rightarrow z=\pm\dfrac{\sqrt{2}}{2}$，}
+
+\end{gsqpairstart}
+\gsqpara*{所以 $\cos\gamma=\dfrac{z}{\sqrt{x^2+y^2+z^2}}=\pm\dfrac{\sqrt{2}}{2}\Rightarrow\gamma=\dfrac{\pi}{4}$, $\dfrac{3\pi}{4}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{设点 $M$ 把点 $A(1,2,3)$ 和 $B(-1,3,-2)$ 之间的线段 $AB$ 分成 $\dm{\overrightarrow{AM}=\frac{1}{2}\overrightarrow{MB}}$，求点 $M$ 的坐标\gsqstop{}}
+\gsqanswer{$M\left(\dfrac13,\dfrac73,\dfrac43\right)$}
+\gsqsolutionmarknote{把\gsqsuppref{50}的定比分点结论换成坐标分量就得到了坐标的定比分点公式\gsqstop{}}
+\gsqpara*{给出两点 $A(x_1,y_1,z_1)$, $B(x_2,y_2,z_2)$ 以及 $M\in AB$，若 $\overrightarrow{AM}=\lambda\overrightarrow{MB}$，则点 $M$ 的坐标分量为}
+\end{gsqpairstart}
+\gsqdisp{x=\frac{x_1+\lambda x_2}{1+\lambda}\,,\ y=\frac{y_1+\lambda y_2}{1+\lambda}\,,\ z=\frac{z_1+\lambda z_2}{1+\lambda}}
+\gsqpara*{此题 $\lambda=\dfrac{1}{2}$，代入上式易得 $M\left(\dfrac{1}{3},\dfrac{7}{3},\dfrac{4}{3}\right)$\gsqstop{}}
+\gsqeditornote{常规做法是设点坐标，根据向量关系列方程，但是这个方法我寻思你肯定会，一点新意都没有，我就不写了，反正搜题也能搜到\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{设 $\boldsymbol{a}=2\boldsymbol{i}+3\boldsymbol{j}+\boldsymbol{k}$，$\boldsymbol{b}=\boldsymbol{i}-2\boldsymbol{j}+2\boldsymbol{k}$，求以 $\boldsymbol{u}=\boldsymbol{a}+\boldsymbol{b}$，$\boldsymbol{v}=3\boldsymbol{a}-2\boldsymbol{b}$ 为邻边的平行四边形两条对角线的长\gsqstop{}}
+\gsqanswer{$\sqrt{249}$ 和 $\sqrt{161}$}
+\gsqeditornote{纯计算题，没什么意思\gsqstop{}}
+\gsqsolutionmarknote{两条对角线分别对应 $\vec u+\vec v$ 和 $\vec u-\vec v$\gsqstop{}}
+\gsqdisp{\begin{aligned}|\vec u+\vec v|&=|4\vec a-\vec b|=|\langle7,14,2\rangle|=\sqrt{249},\\|\vec u-\vec v|&=|-2\vec a+3\vec b|=|\langle-1,-12,4\rangle|=\sqrt{161}.\end{aligned}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{设 $\overrightarrow{AB}=(1,-2,0)$，$\overrightarrow{BC}=(0,3,1)$，$\overrightarrow{CD}=(5,6,-8)$，四边形 $ABCD$ 的对角线 $AC$ 的中点为 $M$，$BD$ 的中点为 $N$，求向量 $\overrightarrow{MN}$\gsqstop{}}
+\gsqanswer{$\overrightarrow{MN}=(3,2,-4)$}
+\gsqeditornote{还是纯计算题，没什么意思\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]
+\overrightarrow{MN}&=\overrightarrow{AN}-\overrightarrow{AM}\\
+&=\dfrac{1}{2}\left(\overrightarrow{AD}+\overrightarrow{AB}\right)-\dfrac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{BC}\right)\\
+&=\dfrac{1}{2}\left(\overrightarrow{AD}-\overrightarrow{BC}\right).
+\end{aligned}}
+
+\end{gsqpairstart}
+\gsqpara*{$\overrightarrow{AD}=\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}=\{6,7,-7\}$，所以 $\overrightarrow{MN}=\{3,2,-4\}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{设点 $A$ 位于第一卦限，向径 $\overrightarrow{OA}$ 与 $x$ 轴和 $y$ 轴的夹角依次为 $\dm{\frac{\pi}{3}}$ 和 $\dm{\frac{\pi}{4}}$，且 $|\overrightarrow{OA}|=6$，求点 $A$ 的坐标\gsqstop{}}
+\gsqanswer{$A(3,3\sqrt2,3)$}
+\gsqeditornote{又是纯计算\gsqstop{}}
+\gsqsolutionmarknote{设 $A(x,y,z)$, $x,y,z>0$，则 $\overrightarrow{OA}=\{x,y,z\}$，根据 $\overrightarrow{OA}$ 的方向角，结合方向余弦可得}
+
+\end{gsqpairstart}
+\gsqpara*{$\cos\dfrac{\pi}{3}=\dfrac{x}{\left|\overrightarrow{OA}\right|}=\dfrac{1}{2}\Rightarrow x=3$, $\cos\dfrac{\pi}{4}=\dfrac{y}{\left|\overrightarrow{OA}\right|}=\dfrac{\sqrt{2}}{2}\Rightarrow y=3\sqrt{2}$，}
+\gsqpara*{$\left|\overrightarrow{OA}\right|=\sqrt{3^2+\left(3\sqrt{2}\right)^2+z^2}=6\Rightarrow z=3$\gsqstop{} 因此 $A\left(3,3\sqrt{2},3\right)$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\gsqquestion{13}{设 $\boldsymbol{a}$，$\boldsymbol{b}$ 均为非零向量且方向不相反，证明：向量 $\dm{\boldsymbol{c}=\frac{|\boldsymbol{a}|\boldsymbol{b}+|\boldsymbol{b}|\boldsymbol{a}}{|\boldsymbol{a}|+|\boldsymbol{b}|}}$ 指向向量 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 的夹角平分线\gsqstop{}}
+\gsqsolutionmarknote{这其实就是角平分线定理的向量形式\gsqstop{} 推导用到\gsqsuppref{50}的定比分点\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqpara*{若 $\vec a$ 与 $\vec b$ 同向，则 $\vec c$ 是二者的正系数组合，方向相同\gsqstop{} 若二者不共线，令 $\overrightarrow{OA}=\vec a$，$\overrightarrow{OB}=\vec b$，记 $\angle AOB$ 的角平分线与 $AB$ 交于 $C$\gsqstop{} 由角平分线定理，$\dm{\lambda=\dfrac{AC}{CB}=\dfrac{OA}{OB}=\dfrac{|\vec a|}{|\vec b|}}$\gsqstop{}}
+\gsqfig[.43\linewidth]{p262_00_65cee84552.png}
+\end{gsqkeep}
+\gsqpara*{由定比分点，$\vec c=\dfrac{\vec a+\lambda\vec b}{1+\lambda}=\dfrac{\vec a+\dfrac{|\vec a|}{|\vec b|}\vec b}{1+\dfrac{|\vec a|}{|\vec b|}}=\dfrac{|\vec a|\vec b+|\vec b|\vec a}{|\vec a|+|\vec b|}$\gsqstop{}}

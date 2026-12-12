@@ -1,0 +1,87 @@
+% !TEX root = ../../preview/xiti8-1.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 8-1 —— 参考 PDF p.358 下半–p.360
+%% 习题 8-1 —— 教材 p.156–157（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{1}{8-1}{By.wjz}
+\gsqeditor{啊哈哈哈哈哈哈哈积汤来喽(bushi}
+\gsqindentpara{从第八章开始，我们又要开始学习我们最爱的积分了\gsqgrayA{(咬牙切齿)}，不过上册学的是一重积分，这学期我们学二重积分、三重积分以及下一章的曲线积分、曲面积分\gsqstop{} 所以，\gsqred{上册积分基础不太牢固的同学建议赶快去补一下基本的积分的内容，不然从这章开始到第九章结束你会非常吃力\gsqstop{}}}
+\gsqindentpara{对于重积分，大家需要掌握\gsqred{二重积分的计算方法(穿针法、极坐标代换法，快班还要额外掌握一般变量代换)、中值定理，三重积分的计算方法(坐标面投影法、切片法、柱坐标系法、球坐标系法，以及快班要掌握的一般变量代换)，还有交换积分次序的方法，以及一些积分中关于被积函数和积分域对称、轮换的性质\gsqstop{}}}
+\gsqindentpara{本章是重难点内容很多的一章，先和大家预告一下未来会学什么东西，心里有个底\gsqstop{} 但话说回来，经过上学期的考试后，大家估计也会发现了，考试根本不会考得很难\gsqstop{} 只要熟悉套路，多做点题，考试就没什么问题\gsqstop{}}
+
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{将一平面薄板铅直浸没于水中，取 $x$ 轴铅直向下，$y$ 轴位于水面上，并设薄板占有 $xOy$ 面上的闭区域 $D$，试用二重积分表示薄板的一侧所受的水压力\gsqstop{}}
+\gsqanswer{$\displaystyle \rho g\iint_D x\,\mathrm{d}x\,\mathrm{d}y$\gsqstop{}}
+\gsqsolutionmarknote{薄板所受压强为$p=\rho gx$，薄板面积为$\dm{\iint_D\mathrm{d}x\mathrm{d}y}$，所以压力为$\dm{\rho g\iint_D x\mathrm{d}x\mathrm{d}y}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{利用二重积分的几何意义计算下列积分\gsqstop{}}
+\gsqgridtwo{1}{$\displaystyle \iint_{D}\sqrt{R^{2}-x^{2}-y^{2}}\mathrm{d}\sigma$，其中 $D=\{(x,y)|x^{2}+y^{2}\le R^{2}\}$；}{2}{$\displaystyle \iint_{D}\left(H-\frac{H}{R}\sqrt{x^{2}+y^{2}}\right)\mathrm{d}\sigma$，其中 $D=\{(x,y)|x^{2}+y^{2}\le R^{2}\}$\gsqstop{}}
+\gsqsolutionmarknote{二重积分的几何意义就是曲顶柱体的体积\gsqstop{}}
+\end{gsqpairstart}
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}l@{\hspace{46bp}}l@{}}
+\gsqsub{(1)}{$\dm{\iint_D\sqrt{R^2-x^2-y^2}\mathrm{d}\sigma=\frac{2}{3}\pi R^3}$} & \gsqsub{(2)}{$\dm{\iint_D\left(H-\frac{H}{R}\sqrt{x^2+y^2}\right)\mathrm{d}\sigma=\frac{1}{3}\pi R^2h}$}
+\end{tabular}\end{adjustbox}
+\end{center}
+\gsqfigpair{}{p359_01_3150827b93.png}{}{p359_02_f41c640146.png}
+\begin{gsqpairstart}
+\gsqquestion{3}{利用二重积分的性质，比较下列积分的大小\gsqstop{}}
+\gsqgridone{1}{$\displaystyle \iint_{D}\sin^{2}(x+y)\mathrm{d}\sigma$ 与 $\displaystyle \iint_{D}(x+y)^{2}\mathrm{d}\sigma$，其中 $D$ 为任一有界闭区域；}
+\gsqgridone{2}{$\displaystyle \iint_{D}\ln(x+y)\mathrm{d}\sigma$ 与 $\displaystyle \iint_{D}[\ln(x+y)]^{2}\mathrm{d}\sigma$，其中 $D$ 是三角形闭区域，三顶点分别为 $(1,0),(1,1),(2,0)$；}
+\gsqgridone{3}{$\displaystyle \iint_{D}\ln(x+y)\mathrm{d}\sigma$ 与 $\displaystyle \iint_{D}[\ln(x+y)]^{2}\mathrm{d}\sigma$，其中 $D=\{(x,y)|3\le x\le 5, 0\le y\le 1\}$；}
+\gsqgridone{4}{$\displaystyle \iint_{D}\mathrm{e}^{x^{2}+y^{2}}\mathrm{d}\sigma$ 与 $\displaystyle \iint_{D}(1+x^{2}+y^{2})\mathrm{d}\sigma$，其中 $D$ 为任一有界闭区域\gsqstop{}}
+\gsqnotice{被积函数的不等式可以取等，但边缘取等不影响积分的不等式性\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{\sin^2(x+y)\leqslant(x+y)^2\Rightarrow\iint_D\sin^2(x+y)\mathrm{d}\sigma<\iint_D(x+y)^2\mathrm{d}\sigma}$；}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqsub{(2)}{$\dm{\iint_D\ln(x+y)\mathrm{d}\sigma>\iint_D[\ln(x+y)]^2\mathrm{d}\sigma}$；}
+\gsqsub{(3)}{$\dm{\iint_D\ln(x+y)\mathrm{d}\sigma<\iint_D[\ln(x+y)]^2\mathrm{d}\sigma}$；}
+\begin{gsqsubflow}
+\gsqpara{上述两问都是比较被积函数$\ln(x+y)$，$[\ln(x+y)]^2$的大小，画图即可\gsqstop{}}
+\gsqbigfigtrim[.73\linewidth]{p359_00_db86bb4163.png}{19bp 4bp 47bp 0bp}
+\end{gsqsubflow}
+\end{gsqkeep}
+\gsqsub{(4)}{$\dm{{\mathrm{e}}^{x^2+y^2}\geqslant1+(x^2+y^2)\Rightarrow\iint_D {\mathrm{e}}^{x^2+y^2}\mathrm{d}\sigma>\iint_D(1+x^2+y^2)\mathrm{d}\sigma}$\gsqstop{}}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{利用二重积分的性质估计下列积分的值\gsqstop{}}
+\gsqgridfour{1}{$\displaystyle I=\iint_{D}\sin^{2}x\sin^{2}y\mathrm{d}\sigma$，其中 $D=\{(x,y)|0\le x\le \pi, 0\le y\le \pi\}$；}{2}{$\displaystyle I=\iint_{D}(x+y+1)\mathrm{d}\sigma$，其中 $D=\{(x,y)|0\le x\le 1, 0\le y\le 2\}$；}{3}{$\displaystyle I=\iint_{D}\sqrt[4]{xy(x+y)}\mathrm{d}\sigma$，其中 $D=\{(x,y)|0\le x\le 2, 0\le y\le 2\}$；}{4}{$\displaystyle I=\iint_{D}(x^{2}+y^{2}+1)\mathrm{d}\sigma$，其中 $D=\{(x,y)|9x^{2}+16y^{2}\le 144\}$\gsqstop{}}
+\gsqeditornote{后面学会了具体计算，也不要忘了估值的思想，容易出选择题判断\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$0\leqslant\sin^2x\sin^2y\leqslant1\Rightarrow0\leqslant I\leqslant\pi^2$；}
+\end{gsqpairstart}
+\gsqsub{(2)}{$1\leqslant x+y+1\leqslant4\Rightarrow2\leqslant I\leqslant8$；}
+\gsqsub{(3)}{$0\leqslant\sqrt[4]{xy(x+y)}\leqslant2\Rightarrow0\leqslant I\leqslant8$；}
+\gsqsub{(4)}{作代换，令$x=4r\cos\theta$，$y=3r\sin\theta\ (0\leqslant r\leqslant1)$，则$x^2+y^2+1=1+r^2(16\cos^2\theta+9\sin^2\theta)\leqslant17$，}
+\begin{gsqsubflow}
+\gsqpara{又$x^2+y^2+1\geqslant1$，从而$1\leqslant x^2+y^2+1\leqslant17$，而$D$的面积为$12\pi$，所以$12\pi\leqslant I\leqslant204\pi$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{设 $f(x,y)$ 在有界闭区域 $D$ 上连续，且在 $D$ 的任一子区域 $D^{*}$ 上有 $\dm{\iint_{D^{*}} f(x,y)\mathrm{d}\sigma=0}$，试证明在 $D$ 内恒有 $f(x,y)=0$\gsqstop{}}
+\gsqsolutionmarknote{正难则反\gsqstop{}}
+\gsqpara{假设$f(x,y)\not\equiv0$，则不妨设$\exists M_0(x_0,y_0)\in D$，$\mathrm{s.t.}\ f(x_0,y_0)>0$，不失一般性\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{因为$f\in C_D$，由局部保号性，$\exists\delta>0$，$\forall(x,y)\in U(M_0,\delta)\cap D$，有}
+\gsqdisp{f(x,y)>\frac{1}{2}f(x_0,y_0)}
+\gsqpara{由于$f\in\mathbb{R}_D$，所以$f\in\mathbb{R}_{D^*}$，且}
+\gsqdisp{\iint_{D^*}f(x,y)\mathrm{d}\sigma\geqslant\iint_{D^*}\frac{1}{2}f(x_0,y_0)\mathrm{d}\sigma=\frac{1}{2}f(x_0,y_0)S_{D^*}>0}
+\gsqpara{这与$\dm{\iint_{D^*}f(x,y)\mathrm{d}\sigma=0}$矛盾，从而得证\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{设 $f(x,y)$ 是连续函数，试求极限\gsqstop{}
+\gsqdisp{\lim_{t\to 0^{+}}\frac{1}{t^{2}}\iint_{x^{2}+y^{2}\le t^{2}} f(x,y)\mathrm{d}\sigma\mbox{.}}}
+\gsqanswer{$\pi f(0,0)$\gsqstop{}}
+\gsqnotice{处理不下去了就不妨试试积分中值定理\gsqstop{}}
+\gsqsolutionmarknote{由积分中值定理，}
+\end{gsqpairstart}
+\gsqdisp{\exists\xi^2+\eta^2\leqslant t^2,\ \mathrm{s.t.}\ \iint_{x^2+y^2\leqslant t^2}f(x,y)\mathrm{d}\sigma=\pi t^2f(\xi,\eta)}
+\gsqpara{于是}
+\gsqdisp{\mathrm{HS}=\lim_{t\to0^+}\frac{t^2\pi f(\xi,\eta)}{t^2}=\pi f(\xi,\eta)}
+\gsqpara{而当$t\to0^+$时，$\xi$，$\eta\to0$，且$f$是连续函数，故$\dm{\lim_{t\to0^+}\frac{1}{t^2}\iint_{x^2+y^2\leqslant t^2}f(x,y)\mathrm{d}\sigma=\pi f(0,0)}$\gsqstop{}}
+\end{gsqpairstart}

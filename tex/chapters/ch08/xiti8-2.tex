@@ -1,0 +1,598 @@
+% !TEX root = ../../preview/xiti8-2.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 8-2 —— 参考 PDF p.361–382
+%% 习题 8-2 —— 教材 p.172–175（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{1}{8-2}{By.wjz}
+\gsqeditor{本节内容是\gsqred{重难点}，希望大家好好学习\gsqstop{}}
+\gsqindentpara{这节介绍了\gsqred{二重积分的几种计算方法，包括穿针法、极坐标代换法、一般变量代换法(快班要求)，以及交换积分次序的方法\gsqstop{}}}
+\gsqindentpara{拿到一个二重积分，确保可积的前提下，首先要观察\gsqred{积分区域是否有对称性}，可考虑利用对称性以及轮换性进行初步的化简，减少计算量\gsqstop{}}
+\gsqindentpara{其次，观察积分域是否有类似于$x^2+y^2$的形式，如果有，则采用\gsqred{极坐标代换}，不过值得注意的是需要\gsqred{多乘一个$\rho$(这个真的很容易漏掉)}；如果有类似于$ax^2+by^2$的形式，考虑一般变量代换中的\gsqred{广义极坐标代换}；如果\gsqred{积分区域由交叉项、和项组成，但却等于常数，可考虑用一般变量代换}；如果上述条件都不满足，考虑用穿针法\gsqstop{}}
+\gsqindentpara{使用穿针法时，建议将积分区域图像草图画出，划分好区域，注意穿的方向，简单来说，\gsqred{到底是水平穿还是竖直穿积分域，取决于穿的过程中是否只会碰到2个显式方程\gsqstop{} 否则就需要分块讨论\gsqstop{}}以下面这个积分域$D$举例，如果竖着穿，就会碰到3个显式方程，分别是$y=0$、绿色方程、橙色方程；而如果横着穿，就只会碰到绿色方程和橙色方程2个显式方程，所以正确的穿法应该是水平穿\gsqstop{} 显式方程，简单理解就是$x$，$y$必须一一对应，可以是$y=f(x)$，也可以是$x=g(y)$，实际上就是单射关系\gsqstop{}}
+\gsqfig[187.7bp]{p361_00_55ec71ddbf.png}
+\gsqindentpara{使用极坐标代换时，注意参数$\rho$，$\theta$的取值范围，这里有一个确定参数范围的技巧，我个人称之为\gsqred{“代入法”}，可以\gsqred{将$x=\rho\cos\theta$，$y=\rho\sin\theta$代入直角坐标系下的方程，解出的$\rho$，$\theta$就是范围(需要注意利用$\rho\geqslant0$和三角函数有界性这些隐藏的不等关系)\gsqstop{}}}
+\gsqindentpara{使用一般变量代换时，记得乘以$|J|$，以及 Jacobi 行列式的计算方法\gsqstop{}}
+\gsqindentpara{若给定代换$\begin{cases}x=x(u,v)\\y=y(u,v)\end{cases}$，则 Jacobi 行列式应为}
+\gsqdisp{J=\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}\frac{\partial x}{\partial u}&\frac{\partial y}{\partial u}\\[3bp]\frac{\partial x}{\partial v}&\frac{\partial y}{\partial v}\end{vmatrix}=\left[\frac{\partial(u,v)}{\partial(x,y)}\right]^{-1}}
+\gsqindentpara{编者第一次参加市赛时就把$x,y$和$u,v$弄反了，导致那道算二重积分的填空题的结果和答案差了$|J|^2$倍，痛失几分，希望大家警钟长鸣，引以为戒\gsqstop{} 因此，编者总结了一下\gsqred{Jacobi 行列式的记忆技巧：老变量对新变量求导；若这么求导不方便，就用新变量对老变量求导的倒数\gsqstop{}}那么对于上述代换，显然$x,y$是老变量，应对新变量$u,v$求导\gsqstop{}}
+\gsqindentpara{此外，要注意积分次序，如果发现直接积不出来，就要交换积分次序\gsqstop{} \gsqred{交换积分次序的方法也很简单，只要画好积分区域，换一个方向穿针就可以了\gsqstop{}}交换积分次序有时可以简化计算，当然也是考试的一个重要考点，需要大家掌握\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[67]{二重积分的对称性}
+\gsqpara{值得注意的是，不是所有的积分域都能一眼看出对称性，\gsqred{如果画不出来图，就只能从积分域不等式下手}\gsqstop{} 例如二重积分$\dm{I_1=\iint_{x^4+y^3\leqslant3y}(x^2+y^3+1)\mathrm{d}\sigma}$，积分域很难画出形状，但我们把$x$换成$-x$，积分域依然是$x^4+y^3\leqslant3y$，所以积分域就关于$y$轴对称\gsqstop{}}
+\gsqpara{1.\ 若积分域$D$关于$y$轴对称，即把积分域不等式中的$x$换成$-x$仍不变，那么}
+\gsqdisp{\iint_D f(x,y)\mathrm{d}\sigma=\begin{cases}0,&f(-x,y)=-f(x,y)\\2{\displaystyle \iint_{D_1}}\,f(x,y)\mathrm{d}\sigma,&f(-x,y)=f(x,y)\end{cases},\ \text{where }D_1=\{(x,y)|(x,y)\in D,\ x\geqslant0\}}
+\gsqpara{2.\ 若积分域$D$关于$x$轴对称，即把积分域不等式中的$y$换成$-y$仍不变，那么}
+\gsqdisp{\iint_D f(x,y)\mathrm{d}\sigma=\begin{cases}0,&f(x,-y)=-f(x,y)\\2{\displaystyle \iint_{D_1}}\,f(x,y)\mathrm{d}\sigma,&f(x,-y)=f(x,y)\end{cases},\ \text{where }D_1=\{(x,y)|(x,y)\in D,\ y\geqslant0\}}
+\gsqpara{{\gsqtitle\bfseries\color{gsqaccent}[推论]}\ 显然，若$D$关于$x,y$轴都对称，那么就是偶四倍奇零，其中偶四倍的积分域$D_1$是$D$在任意四个象限中的部分，一般取第一象限计算较为简单\gsqstop{}}
+\gsqdisp{\iint_D f(x,y)\mathrm{d}\sigma=\begin{cases}0,&f(\mp x,\pm y)=-f(x,y)\\4{\displaystyle \iint_{D_1}}\,f(x,y)\mathrm{d}\sigma,&f(\mp x,\pm y)=f(x,y)\end{cases},\ \text{where }D_1=\{(x,y)|(x,y)\in D,\ x,y\geqslant0\}}
+\gsqpara{3.\ 若积分域$D$关于原点对称，即把积分域不等式中的$x,y$都换为$-x,-y$仍不变，那么}
+\gsqdisp{\iint_D f(x,y)\mathrm{d}\sigma=\begin{cases}0,&f(-x,-y)=-f(x,y)\\2{\displaystyle \iint_{D_1}}\,f(x,y)\mathrm{d}\sigma,&f(-x,-y)=f(x,y)\end{cases},\ \text{where }D_1=\{(x,y)|(x,y)\in D,\ x\geqslant0\}}
+\gsqpara{简单理解就是，若积分域关于原点对称，被积函数同时关于$x,y$具有奇偶性，则偶倍奇零\gsqstop{}}
+\gsqpara{4.\ 若积分域$D$关于$y=x$对称，即把积分域不等式中的$x,y$互换仍不变，那么}
+\gsqdisp{\iint_D f(x,y)\mathrm{d}\sigma=\iint_D f(y,x)\mathrm{d}\sigma=\frac{1}{2}\left(\iint_D f(x,y)\mathrm{d}\sigma+\iint_D f(y,x)\mathrm{d}\sigma\right)}
+\gsqpara{简单理解就是，若积分域关于$y=x$对称，那么被积函数的$x,y$可以互换\gsqstop{}}
+\gsqpara{\gsqbblue{[推论]}\ 若积分域关于$y=x$对称的同时，被积函数$f(x,y)$也关于$x,y$对称轮换，即$f(x,y)=f(y,x)$那么}
+\gsqdisp{\iint_D f(x,y)\mathrm{d}\sigma=2\iint_{D_1}f(x,y)\mathrm{d}\sigma,\ \text{where }\begin{array}{l}D_1=\{(x,y)|(x,y)\in D,\ y\geqslant x\}\ \text{或者}\\ D_1=\{(x,y)|(x,y)\in D,\ y\leqslant x\}\end{array}}
+\gsqpara{这里的$D_1$就是$D$关于$y=x$对称的一半，至于取哪一半，当然是怎么方便计算怎么来\gsqstop{}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[68]{重积分的一般变量代换}
+\gsqpara{该部分虽然微积分讲台不要求掌握，只有快班会考，但编者觉得这个方法对于竞赛和考研都比较有用，所以建议所有学有余力的同学都掌握一下\gsqstop{} 下面的变量代换都以二重积分为例，三重积分是类似的\gsqstop{} 由于考试、竞赛、考研中的二重积分难题居多，所以三重积分这里不作举例，大家重点掌握二重积分的换元即可\gsqstop{} 下面简单介绍一下二重积分换元法的原理，不感兴趣的同学可以直接跳过这部分，看例题怎么做就可以了\gsqstop{}}
+\gsqpara{在讲述原理之前，这里需要大家掌握一些矩阵和线性变换的基本知识，不过不用担心，有一个形象化的理解就可以了，不需要大家掌握太过理论性的内容，大家可以当作下饭视频看完\gsqurlb{https://www.bilibili.com/video/BV1ib411t7YR}{BV1ib411t7YR} 的 p4(03-矩阵与线性变换)\gsqstop{}}
+\gsqpara{在清楚了矩阵对于空间变换的本质意义后，我们需要知道，为什么我们计算重积分时需要用到换元？这是因为重积分的积分域或者被积函数有时是不利于计算的\gsqstop{} 我们通常喜欢的积分域是矩形域或圆心在原点的圆域，但总不能事事顺遂，因此我们需要借助换元法，通过换元将原本的积分域通过矩阵变换后，化归到我们熟悉的积分域中\gsqstop{}}
+\gsqpara{考虑整个空间的变换有些复杂，因此我们着手于面积微元$\mathrm{d}\sigma$的变换\gsqstop{} 在原本的积分空间(也就是直角坐标系)中，我们有$\mathrm{d}\sigma=\mathrm{d}x\mathrm{d}y$，现在我们希望通过换元}
+\gsqdisp{\begin{cases}x=x(u,v)\\y=y(u,v)\end{cases}}
+\gsqpara{将这个面积微元化为$\mathrm{d}\sigma=?\mathrm{d}u\mathrm{d}v$\gsqstop{}}
+\gsqpara{为推导这个?的形式，方程组两边求全微分，得到}
+\gsqdisp{\begin{cases}\mathrm{d}x=\frac{\partial x}{\partial u}\mathrm{d}u+\frac{\partial x}{\partial v}\mathrm{d}v\\[3bp]\mathrm{d}y=\frac{\partial y}{\partial u}\mathrm{d}u+\frac{\partial y}{\partial v}\mathrm{d}v\end{cases}\gsqstop{}}
+\gsqpara{这个方程组可以改写为矩阵形式，即}
+\gsqdisp{\begin{pmatrix}\mathrm{d}x\\\mathrm{d}y\end{pmatrix}=\begin{pmatrix}\frac{\partial x}{\partial u}&\frac{\partial x}{\partial v}\\[3bp]\frac{\partial y}{\partial u}&\frac{\partial y}{\partial v}\end{pmatrix}\begin{pmatrix}\mathrm{d}u\\\mathrm{d}v\end{pmatrix}}
+\gsqpara{这里$\dm{\begin{pmatrix}\mathrm{d}x\\\mathrm{d}y\end{pmatrix}}$，$\dm{\begin{pmatrix}\mathrm{d}u\\\mathrm{d}v\end{pmatrix}}$是两个列向量，我们关注的是它们的模$\mathrm{d}x\mathrm{d}y$，$\mathrm{d}u\mathrm{d}v$(因为面积微元取得足够小，此时$\sqrt{(\mathrm{d}x)^2+(\mathrm{d}y)^2}\approx\mathrm{d}x\mathrm{d}y$)，然后矩阵方程两边取模，矩阵的“模”实际上对应的就是它的2-范数，所以我们就 有}
+\gsqdisp{\mathrm{d}x\mathrm{d}y=\begin{vmatrix}\frac{\partial x}{\partial u}&\frac{\partial x}{\partial v}\\[3bp]\frac{\partial y}{\partial u}&\frac{\partial y}{\partial v}\end{vmatrix}\mathrm{d}u\mathrm{d}v}
+\gsqpara{这里我们记$J=\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}\frac{\partial x}{\partial u}&\frac{\partial x}{\partial v}\\[3bp]\frac{\partial y}{\partial u}&\frac{\partial y}{\partial v}\end{vmatrix}$，该行列式称之为 Jacobi 行列式\gsqstop{}}
+\gsqpara{不要忘了，行列式的几何意义就是衡量变换前后的空间的基底所张成平行四边形面积的缩放倍数，但绝大多数情况下我们做的是非线性变换，所以差的“倍数”可能就不仅仅是“常数倍”了，一般是和新变量$u,v$有关的“表达式”\gsqstop{}}
+\gsqpara{从整体的几何意义上理解，二重积分的换元实际上就是通过左乘一个变换矩阵(Jacobi)，将原来的空间映射成我们便于计算的空间\gsqstop{} (包括但不限于将圆心挪到原点的平移操作、将平行四边形拉成矩形的剪切操作；将反比例函数扭成直线的非线性变换等等)}
+\gsqfig[387.8bp]{p365_00_d6caace23e.png}
+\gsqpara{现在，如果你回过头来看极坐标换元$\begin{cases}x=r\cos\theta\\y=r\sin\theta\end{cases}$，你就会明白为什么换元时被积函数要乘以$r$了，此时}
+\gsqdisp{J=\begin{vmatrix}\frac{\partial x}{\partial r}&\frac{\partial y}{\partial r}\\[3bp]\frac{\partial x}{\partial\theta}&\frac{\partial y}{\partial\theta}\end{vmatrix}=\begin{vmatrix}\cos\theta&\sin\theta\\-r\sin\theta&r\cos\theta\end{vmatrix}=r}
+\gsqpara{这实际上就是你把直角坐标扭曲成极坐标所需要的“代价”\gsqstop{}}
+\gsqpara{当然，我们也可以自然地引入广义极坐标代换\gsqstop{} 当遇到形如$D:\frac{(x-m)^2}{a^2}+\frac{(y-n)^2}{b^2}\leqslant1$的椭圆积分域时，作换元$\begin{cases}x=m+ar\cos\theta\\y=n+br\sin\theta\end{cases}$，此时}
+\gsqdisp{J=\begin{vmatrix}\frac{\partial x}{\partial r}&\frac{\partial y}{\partial r}\\[3bp]\frac{\partial x}{\partial\theta}&\frac{\partial y}{\partial\theta}\end{vmatrix}=\begin{vmatrix}a\cos\theta&b\sin\theta\\-ar\sin\theta&br\cos\theta\end{vmatrix}=abr}
+\gsqpara{那么变换后的积分域就是$D'=\{(r,\theta)|0\leqslant r\leqslant1,\ 0\leqslant\theta\leqslant2\pi\}$，$\mathrm{d}\sigma=abr\mathrm{d}\theta\mathrm{d}r$\gsqstop{}}
+\gsqpara{不过，我们一般不直接进行广义极坐标代换，而是先通过其他一般变量代换将椭圆域变换为圆域后，再基于变换后的空间进行普通的极坐标代换\gsqstop{}}
+\gsqpara{接下来，我们以2个具体的例子来说明二重积分一般变量代换的使用方法\gsqstop{}}
+\gsqsuppexample{01}{2009 考研数二/数三 第 19 题}{设平面区域$D=\{(x,y)|(x-1)^2+(y-1)^2\leqslant2,\ y\geqslant x\}$，计算$\dm{\iint_D(x-y)\mathrm{d}x\mathrm{d}y}$\gsqstop{}}
+\gsqpara{积分域如下图的蓝色区域所示，易知该积分域的圆心不在原点，考虑平移变换$\begin{cases}u=x-1\\v=y-1\end{cases}$\gsqstop{}}
+\gsqpara{这样就变换成了圆心在原点的圆：$u^2+v^2\leqslant2$；此时$y\geqslant x\Rightarrow v+1\geqslant u+1\Rightarrow v\geqslant u$\gsqstop{}}
+\begin{gsqkeep}
+\gsqpara{从而变换后的积分域为$D'=\{(u,v)|u^2+v^2\leqslant2,\ v\geqslant u\}$，如下图的橙色区域所示\gsqstop{}}
+\gsqfigpair{}{p366_00_5d776fb58c.png}{}{p366_01_63a018c43e.png}
+\end{gsqkeep}
+\gsqpara{此时的 Jacobi 行列式为}
+\gsqdisp{|J|=\begin{vmatrix}\frac{\partial x}{\partial u}&\frac{\partial y}{\partial u}\\[3bp]\frac{\partial x}{\partial v}&\frac{\partial y}{\partial v}\end{vmatrix}=\begin{vmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[3bp]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}1&0\\0&1\end{vmatrix}=1.}
+\gsqpara{将圆心挪回原点后，再进行极坐标代换就方便了许多\gsqstop{}}
+\gsqpara{令$u=r\cos\theta$，$v=r\sin\theta$，于是$D'_{r,\theta}=\left\{(r,\theta)\Big|0\leqslant r\leqslant\sqrt{2},\ \frac{\pi}{4}\leqslant\theta\leqslant\frac{5\pi}{4}\right\}$}
+\gsqpara{所以}
+\gsqdisp{\begin{aligned}\iint_D(x-y)\mathrm{d}x\mathrm{d}y&=\iint_{D'}1\cdot(u-v)\mathrm{d}u\mathrm{d}v=\int_{\frac{\pi}{4}}^{\frac{5\pi}{4}}\mathrm{d}\theta\int_0^{\sqrt{2}}r\cdot r(\cos\theta-\sin\theta)\mathrm{d}r\\&=\int_{\frac{\pi}{4}}^{\frac{5\pi}{4}}(\cos\theta-\sin\theta)\mathrm{d}\theta\int_0^{\sqrt{2}}r^2\mathrm{d}r=-\frac{8}{3}\gsqstop{}\end{aligned}}
+\gsqsuppexample{02}{2018 考研数三 第 16 题}{设平面区域$D$由曲线$y=\sqrt{3(1-x^2)}$与直线$y=\sqrt{3}x$及$y$轴围成，计算$\dm{\iint_D x^2\mathrm{d}x\mathrm{d}y}$\gsqstop{}}
+\gsqpara{$y=\sqrt{3(1-x^2)}$整理可得到$x^2+\frac{y^2}{3}=1$，容易画出积分域的图像，如下图的蓝色区域所示\gsqstop{}}
+\gsqpara{注意到积分域和椭圆相关，考虑剪切变换$\begin{cases}x=u\\y=\sqrt{3}v\end{cases}$，这样就可以把椭圆化为圆$u^2+v^2=1$\gsqstop{}}
+\gsqpara{此时，直线$y=\sqrt{3}x$变换后为$y=\sqrt{3}v=\sqrt{3}x=\sqrt{3}u\Rightarrow u=v$；$y$轴不变\gsqstop{}}
+\gsqpara{由此，我们可以绘制出变换后的积分域$D'=\{(u,v)|u^2+v^2\leqslant1,\ v\geqslant u,\ u\geqslant0\}$，如橙色区域所示\gsqstop{}}
+\gsqfigpair{}{p367_01_7ad0104c9f.png}{}{p367_00_ba8fd048db.png}
+\gsqpara{Jacobi 行列式为}
+\gsqdisp{|J|=\begin{vmatrix}\frac{\partial x}{\partial u}&\frac{\partial y}{\partial u}\\[3bp]\frac{\partial x}{\partial v}&\frac{\partial y}{\partial v}\end{vmatrix}=\begin{vmatrix}1&0\\0&\sqrt{3}\end{vmatrix}=\sqrt{3}\gsqstop{}}
+\gsqpara{此时再使用极坐标代换，令$u=r\cos\theta$，$v=r\sin\theta$，则$D'_{r,\theta}=\left\{(r,\theta)\Big|0\leqslant r\leqslant1,\ \frac{\pi}{4}\leqslant\theta\leqslant\frac{\pi}{2}\right\}$\gsqstop{}}
+\gsqdisp{\begin{aligned}\iint_D x^2\mathrm{d}x\mathrm{d}y&=\iint_{D'}\sqrt{3}u\mathrm{d}u\mathrm{d}v=\sqrt{3}\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^1r(r\cos\theta)^2\mathrm{d}r\\&=\sqrt{3}\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}\cos^2\theta\mathrm{d}\theta\int_0^1r^3\mathrm{d}r=\frac{\sqrt{3}}{8}\left(\frac{\pi}{4}-\frac{1}{2}\right)\gsqstop{}\end{aligned}}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{计算下列二重积分\gsqstop{}}
+\gsqgridfour{1}{$\displaystyle \iint_{D}(x^{2}+y^{2})\mathrm{d}x\mathrm{d}y$，其中 $D=\{(x,y)|\,|x|\le 1,|y|\le 1\}$；}{2}{$\displaystyle \iint_{D}x\cos(x+y)\mathrm{d}x\mathrm{d}y$，其中 $D$ 是顶点分别为 $(0,0)$，$(\pi,0)$，$(\pi,\pi)$ 的三角形闭区域；}{3}{$\displaystyle \iint_{D}x\mathrm{e}^{x^{2}+y}\mathrm{d}\sigma$，其中 $D=\{(x,y)|0\le x\le 4, 1\le y\le 3\}$；}{4}{$\displaystyle \iint_{D}x^{2}y\sin(xy^{2})\mathrm{d}\sigma$，其中 $D=\{(x,y)|0\le x\le \frac{\pi}{2}, 0\le y\le 2\}$\gsqstop{}}
+\gsqeditornote{要学会绘制简单的积分域图像草图\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{积分域$D=[-1,1]\times[-1,1]$是中心在原点，边长为2的正方形区域，显然关于$x,y$轴都对称，且被积函数也都关于$x,y$是偶函数，可使用对称性结论\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=4\iint_{[0,1]^2}(x^2+y^2)\mathrm{d}x\mathrm{d}y=4\int_0^1\mathrm{d}x\int_0^1(x^2+y^2)\mathrm{d}y=4\int_0^1\left(x^2+\frac{1}{3}\right)\mathrm{d}x=4\left(\frac{x^3+x}{3}\right)_0^1=\frac{8}{3}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{水平穿针和竖直穿针都是可以的，这里以竖直穿针为例\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^{\pi}x\mathrm{d}x\int_0^x\cos(x+y)\mathrm{d}y=\int_0^{\pi}(x\sin2x-x\sin x)\mathrm{d}x=\left(-\frac{x}{2}\cos2x+\frac{1}{4}\sin2x+x\cos x-\sin x\right)_0^{\pi}=-\frac{3}{2}\pi.}
+\end{gsqsubflow}
+\gsqsubdisp{(3)}{\mathrm{HS}=\int_0^4x\mathrm{d}x\int_1^3{\mathrm{e}}^{x^2+y}\mathrm{d}y=({\mathrm{e}}^2-1)\int_0^4x{\mathrm{e}}^{x^2+1}\mathrm{d}x=\frac{1}{2}({\mathrm{e}}^2-1)\int_0^4{\mathrm{e}}^{x^2+1}\mathrm{d}x^2=\frac{1}{2}({\mathrm{e}}^2-1)({\mathrm{e}}^{17}-{\mathrm{e}})\gsqstop{}}
+\gsqsubdisp{(4)}{\mathrm{HS}=\int_0^{\frac{\pi}{2}}x^2\mathrm{d}x\int_0^2y\sin(xy^2)\mathrm{d}y=\frac{1}{2}\int_0^{\frac{\pi}{2}}x(1-\cos4x)\mathrm{d}x=\frac{\pi^2}{16}\gsqstop{}}
+\end{gsqpairstart}
+\gsqquestion{2}{画出积分区域，并计算下列二重积分\gsqstop{}}
+\gsqgridfour{1}{$\displaystyle \iint_{D}xy\mathrm{d}x\mathrm{d}y$，其中 $D$ 是由曲线 $y=\sqrt{x}$，$x+y=2$ 和 $y$ 轴围成的闭区域；}{2}{$\displaystyle \iint_{D}x\sqrt{y}\mathrm{d}x\mathrm{d}y$，其中 $D$ 是由两条抛物线 $y=\sqrt{x}, y=x^{2}$ 围成的闭区域；}{3}{$\displaystyle \iint_{D}(x^{2}+y^{2}-y)\mathrm{d}\sigma$，其中 $D$ 是由 $y=x$，$y=\frac{x}{2}$ 和 $y=2$ 围成的闭区域；}{4}{$\displaystyle \iint_{D}xy^{2}\mathrm{d}\sigma$，其中 $D$ 是由 $x^{2}+y^{2}=4$ 和 $y$ 轴围成的右半闭区域\gsqstop{}}
+\gsqsolutionmarknote{先画出各题的积分区域，再确定积分次序和上下限\gsqstop{}}
+\begin{gsqkeep}
+\gsqsub{(1)}{建议从下往上穿，如果从左往右穿就需要分块\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^1x\mathrm{d}x\int_{\sqrt{x}}^{2-x}y\mathrm{d}y=\frac{1}{2}\int_0^1x(x^2-5x+4)\mathrm{d}x=\frac{7}{24}\gsqstop{}}
+\gsqbigfigtrim[.42\linewidth]{p368_06_5fd810db9d.png}{27bp 29bp 10bp 3bp}
+\end{gsqsubflow}
+\end{gsqkeep}
+\begin{gsqkeep}
+\gsqsub{(2)}{建议从左往右穿，先积$x$，因为$x$比较好积\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^1\sqrt{y}\mathrm{d}y\int_{y^2}^{\sqrt{y}}x\mathrm{d}x=\frac{1}{2}\int_0^1\sqrt{y}(y-y^4)\mathrm{d}y=\frac{6}{55}\gsqstop{}}
+\gsqbigfigtrim[.42\linewidth]{p368_04_9bf142f53d.png}{54bp 54bp 30bp 23bp}
+\end{gsqsubflow}
+\end{gsqkeep}
+\begin{gsqkeep}
+\gsqsub{(3)}{从左往右穿\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^2\mathrm{d}y\int_y^{2y}(x^2+y^2-y)\mathrm{d}x=\int_0^2\left(\frac{10y^3}{3}-y^2\right)\mathrm{d}y=\frac{32}{3}\gsqstop{}}
+\gsqbigfigtrim[.47\linewidth]{p368_00_359616043d.png}{37bp 32bp 0bp 8bp}
+\end{gsqsubflow}
+\end{gsqkeep}
+\gsqsub{(4)}{\gsqmethodinline{法一：积分区域是圆域，用极坐标\gsqstop{}}}
+\begin{gsqsubflow}
+\gsqpara{令$x=\rho\cos\theta$，$y=\rho\sin\theta$，则$0\leqslant\rho\leqslant2$，$-\frac{\pi}{2}\leqslant\theta\leqslant\frac{\pi}{2}$\gsqstop{}}
+\gsqpara{所以$\mathrm{HS}=\dm{\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^2(\rho^3\cos\theta\sin^2\theta)\gsqred{\rho}\mathrm{d}\rho=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\cos\theta\sin^2\theta\mathrm{d}\theta\int_0^2\rho^4\mathrm{d}\rho=\frac{64}{15}}$\gsqstop{}}
+\gsqmethod{法二：如果这时候还没讲到极坐标，也可以从左向右穿\gsqstop{}}
+\gsqdisp{\mathrm{HS}=\int_{-2}^2y^2\mathrm{d}y\int_0^{\sqrt{4-y^2}}x\mathrm{d}x=\frac{1}{2}\int_{-2}^2(4y^2-y^4)\mathrm{d}y=\frac{64}{15}\gsqstop{}}
+\gsqmethod{法三：这时候你就要说了，我非要从下往上穿，也彳亍，就是有点累\gsqstop{}}
+\gsqdisp{\mathrm{HS}=\int_0^2x\mathrm{d}x\int_{-\sqrt{4-x^2}}^{\sqrt{4-x^2}}y^2\mathrm{d}y=\frac{64}{15}\gsqstop{}}
+\nopagebreak[3]
+\gsqbigfigtrim[.42\linewidth]{p368_01_f4832963f9.png}{59bp 21bp 13bp 3bp}
+\end{gsqsubflow}
+\gsqquestion{3}{设 $f(x,y)$ 连续，交换下列各二次积分的积分次序\gsqstop{}}
+\gsqgridfour{1}{$\dm{\int_{0}^{2}\mathrm{d}y\int_{y^{2}}^{2y}f(x,y)\mathrm{d}x}$；}{2}{$\dm{\int_{1}^{2}\mathrm{d}x\int_{2-x}^{\sqrt{2x-x^{2}}}f(x,y)\mathrm{d}y}$；}{3}{$\dm{\int_{1}^{\mathrm{e}}\mathrm{d}x\int_{0}^{\ln x}f(x,y)\mathrm{d}y}$；}{4}{$\dm{\int_{0}^{\pi}\mathrm{d}x\int_{-\sin\frac{x}{2}}^{\sin x}f(x,y)\mathrm{d}y}$；}
+\gsqgridone{5}{$\dm{\int_{0}^{1}\mathrm{d}y\int_{0}^{y^{2}}f(x,y)\mathrm{d}x+\int_{1}^{2}\mathrm{d}y\int_{0}^{\sqrt{2-y}}f(x,y)\mathrm{d}x}$；}
+\gsqgridone{6}{$\dm{\int_{-1}^{0}\mathrm{d}y\int_{y^{2}}^{1}f(x,y)\mathrm{d}x+\int_{0}^{1}\mathrm{d}y\int_{y}^{1}f(x,y)\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionmarknote{交换积分次序，首先画出积分域，再换一个方向穿就可以了\gsqstop{}}
+\gsqsub{(1)}{从左往右穿改为从下往上穿\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^4\mathrm{d}x\int_{\frac{1}{2}x}^{\sqrt{x}}f(x,y)\mathrm{d}y.}
+\end{gsqsubflow}
+\gsqsub{(2)}{从下往上穿改为从左往右穿\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^1\mathrm{d}y\int_{2-y}^{\sqrt{1-y^2}+1}f(x,y)\mathrm{d}x.}
+\end{gsqsubflow}
+\nopagebreak[3]
+\gsqcenter{\gsqinclude[trim={54bp 54bp 30bp 23bp},clip,width=.46\linewidth,height=.30\textheight,keepaspectratio]{p368_05_48eb73291b.png}\hspace{.04\linewidth}\gsqinclude[trim={53bp 31bp 50bp 18bp},clip,width=.46\linewidth,height=.30\textheight,keepaspectratio]{p368_02_0a3e2bb3db.png}}
+\gsqsub{(3)}{从下往上穿改为从左往右穿\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^1\mathrm{d}y\int_{{\mathrm{e}}^y}^{{\mathrm{e}}}f(x,y)\mathrm{d}x.}
+\end{gsqsubflow}
+\gsqsub{(4)}{注意$\arcsin$的值域为$\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$，因此在求反函数时，当$x\in\left(\frac{\pi}{2},\pi\right)$时，对应部分应为$x=\pi-\arcsin y$，并且这里交换积分次序必须分块进行\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\gsqorange{{\displaystyle \int_{-1}^0}\,\mathrm{d}y{\displaystyle \int_{-2\arcsin y}^{\pi}}\,f(x,y)\mathrm{d}x}+\gsqred{{\displaystyle \int_0^1}\,\mathrm{d}y{\displaystyle \int_{\arcsin y}^{\pi-\arcsin y}}\,f(x,y)\mathrm{d}x}\gsqstop{}}
+\end{gsqsubflow}
+\nopagebreak[3]
+\gsqcenter{\gsqinclude[trim={54bp 54bp 30bp 23bp},clip,width=.46\linewidth,height=.30\textheight,keepaspectratio]{p368_03_55fc2b30d0.png}\hspace{.04\linewidth}\gsqinclude[trim={26bp 28bp 6bp 5bp},clip,width=.46\linewidth,height=.30\textheight,keepaspectratio]{p369_00_54de48ebe3.png}}
+\gsqsub{(5)}{从左往右穿改为从下往上穿\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^1\mathrm{d}x\int_{\sqrt{x}}^{2-x^2}f(x,y)\mathrm{d}y.}
+\end{gsqsubflow}
+\gsqsub{(6)}{从左往右穿改为从下往上穿\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^1\mathrm{d}x\int_{-\sqrt{x}}^{x}f(x,y)\mathrm{d}y.}
+\end{gsqsubflow}
+\nopagebreak[3]
+\gsqcenter{\gsqinclude[trim={39bp 46bp 9bp 6bp},clip,width=.46\linewidth,height=.30\textheight,keepaspectratio]{p369_02_1de8d77c5f.png}\hspace{.04\linewidth}\gsqinclude[trim={59bp 21bp 0bp 3bp},clip,width=.46\linewidth,height=.30\textheight,keepaspectratio]{p369_01_8bfaac401c.png}}
+\begin{gsqpairstart}
+\gsqquestion{4}{计算下列各二次积分（的和）\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\int_{0}^{\sqrt{\pi}}\mathrm{d}x\int_{x}^{\sqrt{\pi}}\sin(y^{2})\mathrm{d}y}$；}{2}{$\dm{\int_{2}^{4}\mathrm{d}y\int_{\frac{y}{2}}^{2}\mathrm{e}^{x^{2}-2x}\mathrm{d}x}$；}
+\gsqgridone{3}{$\dm{\int_{1}^{2}\mathrm{d}x\int_{\sqrt{x}}^{x}\sin\frac{\pi x}{2y}\mathrm{d}y+\int_{2}^{4}\mathrm{d}x\int_{\sqrt{x}}^{2}\sin\frac{\pi x}{2y}\mathrm{d}y}$；}
+\gsqgridone{4}{$\dm{\int_{\frac{1}{4}}^{\frac{1}{2}}\mathrm{d}y\int_{\frac{1}{2}}^{\sqrt{y}}\mathrm{e}^{\frac{y}{x}}\mathrm{d}x+\int_{\frac{1}{2}}^{1}\mathrm{d}y\int_{y}^{\sqrt{y}}\mathrm{e}^{\frac{y}{x}}\mathrm{d}x}$\gsqstop{}}
+\gsqnotice{直接给累次积分要求计算的，通常要先交换积分次序，否则按照原本的积分次序是积不出来的\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\mathrm{HS}=\int_0^{\sqrt{\pi}}\sin y^2\mathrm{d}y\int_0^y\mathrm{d}x=\int_0^{\sqrt{\pi}}y\sin y^2\mathrm{d}y=\frac{1}{2}\int_0^{\sqrt{\pi}}\sin y^2\mathrm{d}y^2=\frac{1}{2}\cos y^2\Big|_{\sqrt{\pi}}^0=1.}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\begin{gsqsubflow}
+\gsqbigfigtrim[.46\linewidth]{p369_03_055eb8b00c.png}{31bp 39bp 27bp 0bp}
+\end{gsqsubflow}
+\end{gsqkeep}
+\begin{gsqkeep}
+\gsqsubdisp{(2)}{\mathrm{HS}=\int_1^2{\mathrm{e}}^{x^2-2x}\mathrm{d}x\int_2^{2x}\mathrm{d}y=\int_1^2(2x-2){\mathrm{e}}^{x^2-2x}\mathrm{d}x=\int_1^2{\mathrm{e}}^{x^2-2x}\mathrm{d}(x^2-2x)=1-{\mathrm{e}}^{-1}\gsqstop{}}
+\begin{gsqsubflow}
+\gsqbigfigtrim[.46\linewidth]{p369_04_a169316a32.png}{36bp 22bp 8bp 3bp}
+\end{gsqsubflow}
+\end{gsqkeep}
+\gsqsubdisp{(3)}{\mathrm{HS}=\int_1^2\mathrm{d}y\int_y^{y^2}\sin\frac{\pi x}{2y}\mathrm{d}x=-\frac{2}{\pi}\int_1^2y\cos\frac{\pi y}{2}\mathrm{d}y=-\frac{2}{\pi}\left(\frac{2}{\pi}y\sin\frac{\pi y}{2}+\frac{4}{\pi}\cos\frac{\pi y}{2}\right)_1^2=\frac{4}{\pi^3}(\pi+2)\gsqstop{}}
+\begin{gsqsubflow}
+\gsqbigfigtrim[.49\linewidth]{p370_01_370560e116.png}{36bp 36bp 5bp 8bp}
+\end{gsqsubflow}
+\begin{gsqkeep}
+\gsqsubdisp{(4)}{\mathrm{HS}=\int_{\frac{1}{2}}^1\mathrm{d}x\int_{x^2}^x{\mathrm{e}}^{\frac{y}{x}}\mathrm{d}y=\int_{\frac{1}{2}}^1({\mathrm{e}}x-x{\mathrm{e}}^x)\mathrm{d}x=\frac{3{\mathrm{e}}}{8}-\frac{\sqrt{{\mathrm{e}}}}{2}\gsqstop{}}
+\begin{gsqsubflow}
+\gsqbigfigtrim[.46\linewidth]{p370_02_b5e8f77cc3.png}{34bp 26bp 10bp 0bp}
+\end{gsqsubflow}
+\end{gsqkeep}
+
+\begin{gsqpairstart}
+\gsqquestion{5}{如果二重积分 $\displaystyle \iint_{D}f(x,y)\mathrm{d}x\mathrm{d}y$ 的被积函数 $f(x,y)$ 是两个函数 $f_{1}(x)$ 及 $f_{2}(y)$ 的乘积，即 $f(x,y)=f_{1}(x)\cdot f_{2}(y)$，积分区域 $D=\{(x,y)|a\le x\le b, c\le y\le d\}$，证明这个二重积分等于两个单积分的乘积，即
+\gsqdisp{\iint_{D}f_{1}(x)\cdot f_{2}(y)\mathrm{d}x\mathrm{d}y=\left[\int_{a}^{b}f_{1}(x)\mathrm{d}x\right]\cdot\left[\int_{c}^{d}f_{2}(y)\mathrm{d}y\right]\mbox{.}}}
+\gsqnotice{本题结论说明，如果二重积分的积分域为矩形域，且被积函数可分离出仅含$x$和仅含$y$的两部分，则该二重积分的计算可以对这两部分分别单独对该变量积分再相乘\gsqstop{}}
+\gsqsolutiondisp{\mathrm{LHS}=\int_a^b\left[\int_c^df_1(x)\cdot f_2(y)\mathrm{d}y\right]\mathrm{d}x=\int_a^bf_1(x)\left[\int_c^df_2(y)\mathrm{d}y\right]\mathrm{d}x=\int_a^bf_1(x)\mathrm{d}x\cdot\int_c^df_2(y)\mathrm{d}y=\mathrm{RHS}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{利用二重积分计算下列立体的体积\gsqstop{}}
+\gsqgridone{1}{求由平面 $x=0$，$y=0$，$x=1$，$y=1$ 所围成的柱体被平面 $z=0$ 及 $2x+3y+z=6$ 截得的立体的体积；}
+\gsqgridone{2}{求由平面 $x=0, y=0, x+y=1$ 所围成的柱体被平面 $z=0$ 及抛物面 $x^{2}+y^{2}=6-z$ 截得的立体的体积；}
+\gsqgridone{3}{求由曲面 $z=x^{2}+2y^{2}$ 及 $z=6-2x^{2}-y^{2}$ 所围成的立体的体积\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{V=\iint_{[0,1]^2}(6-2x-3y)\mathrm{d}x\mathrm{d}y=\int_0^1\mathrm{d}x\int_0^1(6-2x-3y)\mathrm{d}y=\int_0^1\left(\frac{9}{2}-2x\right)\mathrm{d}x=\frac{7}{2}\gsqstop{}}
+\end{gsqpairstart}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqsub{(2)}{在 $xOy$ 面上的投影为 $D=\{(x,y)\mid x\geqslant0,\ y\geqslant0,\ x+y\leqslant1\}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqfig[138.8bp]{p370_00_ca484a12d5.png}
+\end{gsqsubflow}
+\end{gsqkeep}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}V&=\iint_D(6-x^2-y^2)\mathrm{d}x\mathrm{d}y=\int_0^1\mathrm{d}x\int_0^{1-x}(6-x^2-y^2)\mathrm{d}y\\&=\int_0^1\left[6(1-x)-x^2(1-x)-\frac{(1-x)^3}{3}\right]\mathrm{d}x=\frac{17}{6}\gsqstop{}\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(3)}{先求交线所围成的区域，联立两个曲面消去$z$，得到$D:x^2+y^2\leqslant2$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}V&=\iiint_\Omega\mathrm{d}x\mathrm{d}y\mathrm{d}z=\iint_D\mathrm{d}x\mathrm{d}y\int_{x^2+2y^2}^{6-2x^2-y^2}\mathrm{d}z=\iint_D[6-3(x^2+y^2)]\mathrm{d}x\mathrm{d}y\\&=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\sqrt{2}}(6-3r^2)r\mathrm{d}r=6\pi.\end{aligned}}
+\gsqpara{其中，$\Omega$是两个曲面所围成的立体\gsqstop{}}
+
+\gsqeditornote{这是从三重积分的几何意义的角度来理解这道题，相对来说较为自然；当然，这里大家若没有学到三重积分的话，直接写$V=\dm{\iint_D[6-3(x^2+y^2)]\mathrm{d}x\mathrm{d}y}$就可以，这与三重积分先一后二化简完是一致的\gsqstop{}}
+\end{gsqsubflow}
+\gsqquestion{7}{画出积分区域，把积分 $\displaystyle \iint_{D}f(x,y)\mathrm{d}x\mathrm{d}y$ 表示为极坐标形式的二次积分，其中积分区域 $D$ 是}
+\gsqgridtwo{1}{$\dm{D=\{(x,y)|1\le x^{2}+y^{2}\le 4\}}$；}{2}{$\dm{D=\{(x,y)|0\le y\le 1-x, 0\le x\le 1\}}$；}
+\gsqgridtwo{3}{$\dm{D=\{(x,y)|x^{2}+y^{2}\le 2(x+y)\}}$；}{4}{$\dm{D=\{(x,y)|2x\le x^{2}+y^{2}\le 4\}}$；}
+\gsqgridtwo{5}{$\dm{D=\{(x,y)|x\le y\le \sqrt{3}x, 0\le x\le 2\}}$；}{6}{$\dm{D=\{(x,y)|0\le y\le x^{2}, 0\le x\le 1\}}$\gsqstop{}}
+\begin{gsqkeep}
+\gsqnotice{要学会用代入法求解极坐标代换中$\rho$,$\theta$的参数范围\gsqstop{}}
+\gsqsolutionmarknote{根据各积分区域确定极角与极径的取值范围\gsqstop{}}
+\gsqfig[129.0bp]{p371_00_0e706b796e.png}
+\end{gsqkeep}
+\gsqsub{(1)}{圆环域，显然有$1\leqslant r\leqslant2$，$0\leqslant\theta\leqslant2\pi$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{所以$\dm{\iint_Df(x,y)\mathrm{d}x\mathrm{d}y=\int_0^{2\pi}\mathrm{d}\theta\int_1^2f(r\cos\theta,r\sin\theta)r\mathrm{d}r}$\gsqstop{}}
+\gsqfig[138.7bp]{p371_03_b374e1d09b.png}
+\end{gsqsubflow}
+\gsqsub{(2)}{该三角形区域的边界是$x,y$正半轴，因此有$0\leqslant\theta\leqslant\frac{\pi}{2}$；}
+\begin{gsqsubflow}
+\gsqpara{而$0\leqslant y\leqslant1-x$，$0\leqslant x\leqslant1$，所以$r\sin\theta\leqslant1-r\cos\theta$，$r\cos\theta\leqslant1$}
+\gsqpara{进而有$r\leqslant\frac{1}{\cos\theta+\sin\theta}$，$r\leqslant\frac{1}{\cos\theta}$，不等式组右边小中取小，则}
+\gsqdisp{r\leqslant\min\left\{\frac{1}{\cos\theta+\sin\theta},\frac{1}{\cos\theta}\right\}=\frac{1}{\cos\theta+\sin\theta}}
+\gsqpara{这样就得到了$r,\theta$的取值范围\gsqstop{}}
+\gsqpara{所以$\dm{\iint_Df(x,y)\mathrm{d}x\mathrm{d}y=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{\frac{1}{\cos\theta+\sin\theta}}f(r\cos\theta,r\sin\theta)r\mathrm{d}r}$\gsqstop{}}
+\gsqfig[163.4bp]{p371_01_c219eae891.png}
+\end{gsqsubflow}
+\gsqsub{(3)}{整理得到$(x-1)^2+(y-1)^2\leqslant2$\gsqstop{} 这个圆不与坐标轴相切，要注意$\theta,r$的范围\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{于是$x^2+y^2\leqslant2(x+y)\Rightarrow r^2\leqslant2r(\cos\theta+\sin\theta)\Rightarrow0\leqslant r\leqslant2(\cos\theta+\sin\theta)$\gsqstop{}}
+\gsqpara{由$r\geqslant0$可知需$2(\cos\theta+\sin\theta)\geqslant0$，即$\cos\theta+\sin\theta\geqslant0$，解得$-\frac{\pi}{4}\leqslant\theta\leqslant\frac{3\pi}{4}$\gsqstop{}}
+\gsqpara{另外，不难注意到该圆与$y=-x$相切，对应的两个边界角正好就是$-\frac{\pi}{4}$，$\frac{3\pi}{4}$\gsqstop{}}
+\gsqpara{故$\dm{\iint_Df(x,y)\mathrm{d}x\mathrm{d}y=\int_{-\frac{\pi}{4}}^{\frac{3\pi}{4}}\mathrm{d}\theta\int_0^{2(\cos\theta+\sin\theta)}f(r\cos\theta,r\sin\theta)r\mathrm{d}r}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{\gsqmethodinline{法一：积分域分块讨论}}
+\begin{gsqsubflow}
+\gsqpara{对于$D_1$，不难发现其与$y$轴相切，所以有$-\frac{\pi}{2}\leqslant\theta\leqslant\frac{\pi}{2}$；}
+\gsqpara{而对于小圆$x^2+y^2=2x$，有$2r\cos\theta=r^2\Rightarrow r=2\cos\theta$，}
+\gsqpara{由连续性可得到小圆半径的范围为$0\leqslant r\leqslant2\cos\theta$\gsqstop{}}
+\gsqpara{又大圆$x^2+y^2=4$的半径范围为$0\leqslant r\leqslant2$，而$D_1$区域位于小圆外部、大圆内部，应满足$2\cos\theta\leqslant r\leqslant2$\gsqstop{}}
+\gsqpara{因此$D_1=\left\{(r,\theta)\Big|2\cos\theta\leqslant r\leqslant2,\ -\frac{\pi}{2}\leqslant\theta\leqslant\frac{\pi}{2}\right\}$\gsqstop{}}
+\gsqpara{对于$D_2$，也就是大圆的左半部分区域，显然有$D_2=\left\{(r,\theta)\Big|0\leqslant r\leqslant2,\ \frac{\pi}{2}\leqslant\theta\leqslant\frac{3\pi}{2}\right\}$\gsqstop{}}
+\gsqfig[156.5bp]{p371_02_040bbc41a9.png}
+\gsqdisp{\begin{aligned}\iint_Df(x,y)\mathrm{d}x\mathrm{d}y&=\left\{\iint_{D_1}+\iint_{D_2}\right\}f(x,y)\mathrm{d}x\mathrm{d}y\\&=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_{2\cos\theta}^2f(r\cos\theta,r\sin\theta)r\mathrm{d}r+\int_{\frac{\pi}{2}}^{\frac{3\pi}{2}}\mathrm{d}\theta\int_0^2f(r\cos\theta,r\sin\theta)r\mathrm{d}r.\end{aligned}}
+\gsqmethod{法二：大圆减小圆}
+\gsqpara{也可以用$f$在大圆区域上的积分减去在小圆区域上的积分，即}
+\gsqdisp{\int_0^{2\pi}\mathrm{d}\theta\int_0^2f(r\cos\theta,r\sin\theta)r\mathrm{d}r-\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{2\cos\theta}f(r\cos\theta,r\sin\theta)r\mathrm{d}r.}
+\gsqpara{这样做也是正确的\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{积分域的边界直线为$y=x$，$y=\sqrt{3}x$，所以$\frac{\pi}{4}\leqslant\theta\leqslant\frac{\pi}{3}$\gsqstop{}}
+\begin{gsqkeep}
+\begin{gsqsubflow}
+\gsqpara{$0\leqslant x\leqslant2\Rightarrow0\leqslant r\cos\theta\leqslant2\Rightarrow0\leqslant r\leqslant2\sec\theta$\gsqstop{}}
+\gsqfig[.43\linewidth]{p372_00_7753ea2c84.png}
+\end{gsqsubflow}
+\end{gsqkeep}
+\begin{gsqsubflow}
+\gsqpara{所以$\dm{\iint_Df(x,y)\mathrm{d}x\mathrm{d}y=\int_{\frac{\pi}{4}}^{\frac{\pi}{3}}\mathrm{d}\theta\int_0^{2\sec\theta}f(r\cos\theta,r\sin\theta)r\mathrm{d}r}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{积分域包含$(1,1)$，极坐标$(r,\theta)$下对应坐标为$\left(\sqrt{2},\frac{\pi}{4}\right)$，}
+\begin{gsqkeep}
+\begin{gsqsubflow}
+\gsqpara{所以由连续性可知，$0\leqslant\theta\leqslant\frac{\pi}{4}$\gsqstop{}}
+\gsqpara{而$0\leqslant y\leqslant x^2$，$0\leqslant x\leqslant1$，所以}
+\gsqpara{$r\sin\theta\leqslant r^2\cos^2\theta$，$r\cos\theta\leqslant1\Rightarrow\sec\theta\tan\theta\leqslant r\leqslant\sec\theta$\gsqstop{}}
+\gsqfig[.43\linewidth]{p372_01_427a6543ba.png}
+\end{gsqsubflow}
+\end{gsqkeep}
+\begin{gsqsubflow}
+\gsqpara{故$\dm{\iint_Df(x,y)\mathrm{d}x\mathrm{d}y=\int_0^{\frac{\pi}{4}}\mathrm{d}\theta\int_{\sec\theta\tan\theta}^{\sec\theta}f(r\cos\theta,r\sin\theta)r\mathrm{d}r}$\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{把下列积分化为极坐标形式，并计算积分值\gsqstop{}}
+\gsqgridfour{1}{$\dm{\int_{0}^{2}\mathrm{d}x\int_{0}^{\sqrt{2x-x^{2}}}(x^{2}+y^{2})\mathrm{d}y}$；}{2}{$\dm{\int_{0}^{a}\mathrm{d}x\int_{0}^{x}\sqrt{x^{2}+y^{2}}\mathrm{d}y}$；}{3}{$\dm{\int_{0}^{1}\mathrm{d}x\int_{x^{2}}^{x}(x^{2}+y^{2})^{-\frac{1}{2}}\mathrm{d}y}$；}{4}{$\dm{\int_{0}^{a}\mathrm{d}y\int_{0}^{\sqrt{a^{2}-y^{2}}}(x^{2}+y^{2})\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{积分域是圆心在$(1,0)$，半径为1的上半圆域，所以$0\leqslant\theta\leqslant\frac{\pi}{2}$；}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{而$0\leqslant y\leqslant\sqrt{2x-x^2}\Rightarrow x^2+y^2\leqslant2x$，所以有$r^2\leqslant2r\cos\theta\Rightarrow r\leqslant2\cos\theta$\gsqstop{}}
+\gsqdisp{\mathrm{HS}=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{2\cos\theta}r^3\mathrm{d}r=4\int_0^{\frac{\pi}{2}}\cos^4\theta\mathrm{d}\theta=4\times\frac{3}{4}\times\frac{1}{2}\times\frac{\pi}{2}=\frac{3\pi}{4}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{由累次积分可得，$0\leqslant x\leqslant a$，$0\leqslant y\leqslant x$，易知其为下三角区域，}
+\begin{gsqsubflow}
+\gsqpara{边界直线为$y=x$，$y=0$，由连续性，有$0\leqslant\theta\leqslant\frac{\pi}{4}$\gsqstop{}}
+\gsqpara{实际上，由$y\leqslant x\Rightarrow r\sin\theta\leqslant r\cos\theta$，也可以通过代入法得到$0\leqslant\theta\leqslant\frac{\pi}{4}$\gsqstop{}}
+\gsqpara{而$0\leqslant x\leqslant a$，所以$r\cos\theta\leqslant a\Rightarrow r\leqslant a\sec\theta$\gsqstop{}}
+\gsqdisp{\mathrm{HS}=\int_0^{\frac{\pi}{4}}\mathrm{d}\theta\int_0^{a\sec\theta}r^2\mathrm{d}r=\frac{a^3}{3}\int_0^{\frac{\pi}{4}}\sec^3\theta\mathrm{d}\theta\xlongequal{\text{教材 4-4 例 4.50}}\frac{a^3}{6}\left[\sqrt{2}+\ln(\sqrt{2}+1)\right]\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$y\leqslant x\Rightarrow r\sin\theta\leqslant r\cos\theta\Rightarrow0\leqslant\theta\leqslant\frac{\pi}{4}$；$x^2\leqslant y\Rightarrow r^2\cos^2\theta\leqslant r\sin\theta\Rightarrow r\leqslant\tan\theta\sec\theta$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^{\frac{\pi}{4}}\mathrm{d}\theta\int_0^{\tan\theta\sec\theta}\mathrm{d}r=\frac{a^3}{3}\int_0^{\frac{\pi}{4}}\tan\theta\sec\theta\mathrm{d}\theta=\sec\theta\Big|_0^{\frac{\pi}{4}}=\sqrt{2}-1.}
+\end{gsqsubflow}
+\gsqsub{(4)}{显然积分域为$x^2+y^2\leqslant a^2$的第一象限部分，所以$\mathrm{HS}=\dm{\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^ar^3\mathrm{d}r=\frac{\pi a^4}{8}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{利用极坐标计算下列各题\gsqstop{}}
+\gsqgridone{1}{$\displaystyle \iint_{D}\ln(1+x^{2}+y^{2})\mathrm{d}\sigma$，其中 $D$ 是由圆周 $x^{2}+y^{2}=1$ 及坐标轴所围成的在第一象限内的闭区域；}
+\gsqgridone{2}{$\displaystyle \iint_{D}\arctan\frac{y}{x}\mathrm{d}\sigma$，其中 $D$ 是由圆周 $x^{2}+y^{2}=4$，$x^{2}+y^{2}=1$ 及直线 $y=0$，$y=x$ 所围成的在第一象限内的闭区域；}
+\gsqgridone{3}{$\displaystyle \iint_{D}\frac{x+y}{x^{2}+y^{2}}\mathrm{d}\sigma$，其中 $D$ 是由 $x^{2}+y^{2}\le 1$ 和 $x+y\ge 1$ 围成的闭区域；}
+\gsqgridone{4}{$\displaystyle \iint_{D}\left(\frac{1-x^{2}-y^{2}}{1+x^{2}+y^{2}}\right)^{\frac{1}{2}}\mathrm{d}\sigma$，其中 $D$ 是由圆周 $x^{2}+y^{2}=1$ 及坐标轴所围成的在第一象限内的闭区域\gsqstop{}}
+\gsqnotice{遇$x^2+y^2$的形式，没告诉你也要想到用极坐标去做，参数范围的确定这里不再赘述\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\mathrm{HS}=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^1\ln(1+r^2)r\mathrm{d}r=\frac{\pi}{4}(2\ln2-1)\gsqstop{}}
+\end{gsqpairstart}
+\gsqsubdisp{(2)}{\mathrm{HS}=\int_0^{\frac{\pi}{4}}\mathrm{d}\theta\int_1^2\arctan(\tan\theta)r\mathrm{d}r=\int_0^{\frac{\pi}{4}}\theta\mathrm{d}\theta\int_1^2r\mathrm{d}r=\frac{3\pi^2}{64}\gsqstop{}}
+\gsqsubdisp{(3)}{\mathrm{HS}=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_{\frac{1}{\cos\theta+\sin\theta}}^1\frac{r(\cos\theta+\sin\theta)}{r^2}r\mathrm{d}r=\int_0^{\frac{\pi}{2}}(\cos\theta+\sin\theta-1)\mathrm{d}\theta=2-\frac{\pi}{2}\gsqstop{}}
+\gsqsubdisp{(4)}{\begin{aligned}[t]\mathrm{HS}&=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^1\sqrt{\frac{1-r^2}{1+r^2}}r\mathrm{d}r\xlongequal{\text{令 }t=r^2}\frac{1}{2}\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^1\frac{\sqrt{1-t^2}}{1+t}\mathrm{d}t\\&\xlongequal{\text{令 }t=\sin m}\frac{1}{2}\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{\frac{\pi}{2}}(1-\sin m)\mathrm{d}m=\frac{1}{2}\left(\frac{\pi}{2}-1\right)\int_0^{\frac{\pi}{2}}\mathrm{d}\theta=\frac{\pi}{4}\left(\frac{\pi}{2}-1\right)\gsqstop{}\end{aligned}}
+\par\gsqclearwrap
+\begin{gsqconclusion}[69]{极坐标的交换积分次序}
+\gsqpara{教材和考试只涉及到直角坐标系下的交换积分次序，但二重积分的极坐标交换积分次序却少有涉及，以防未来考试或竞赛可能会出此类题型，这里作补充\gsqstop{}}
+\gsqpara{极坐标交换积分次序的关键就在于，由于积分结果与积分变量无关，所以\gsqred{交换极坐标的积分次序时，只需要将$r,\theta$换为$x,y$，再使用直角坐标系的交换次序方法即可}\gsqstop{} 不必非得把极坐标方程的图像画在直角坐标系中，可以直接在\gsqred{正交}的极坐标系中绘制类似于直角坐标系的图像\gsqstop{}}
+\gsqsuppexample{01}{极坐标交换积分次序}{设$D=\{(x,y)|x^2+y^2\geqslant y,\ x^2+y^2\leqslant1,\ x,y\geqslant0\}$，计算二重积分}
+\gsqdisp{\iint_D\frac{1}{\arcsin\sqrt{x^2+y^2}}\mathrm{d}x\mathrm{d}y.}
+\gsqpara{不难画出积分域的图像如下图所示\gsqstop{} 积分域包含$(0,0)$，$(0,1)$两点，}
+\gsqpara{对应于极坐标系$(r,\theta)$下的坐标为$(0,0)$，$\left(1,\frac{\pi}{2}\right)$，由连续性可知，$0\leqslant\theta\leqslant\frac{\pi}{2}$\gsqstop{}}
+\gsqpara{而$x^2+y^2\geqslant y$，所以$r^2\geqslant r\sin\theta\Rightarrow r\geqslant\sin\theta$；又$x^2+y^2\leqslant1$，所以$r\leqslant1$\gsqstop{}}
+\gsqpara{因此，$\sin\theta\leqslant r\leqslant1$\gsqstop{} 所以}
+\gsqdisp{\iint_D\frac{1}{\arcsin\sqrt{x^2+y^2}}\mathrm{d}x\mathrm{d}y=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_{\sin\theta}^1\frac{r}{\arcsin r}\mathrm{d}r.}
+\gsqmethod{法一：交换积分次序\gsqstop{}}
+\gsqpara{注意到$\displaystyle \int_{\sin\theta}^1\frac{r}{\arcsin r}\mathrm{d}r$直接积分比较困难，这里可以考虑交换$\theta,r$的积分次序\gsqstop{}}
+\gsqpara{由于积分值与积分变量无关，所以}
+\gsqdisp{\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_{\sin\theta}^1\frac{r}{\arcsin r}\mathrm{d}r=\int_0^{\frac{\pi}{2}}\mathrm{d}x\int_{\sin x}^1\frac{y}{\arcsin y}\mathrm{d}y}
+\gsqpara{在直角坐标系下交换这个积分次序较为简单，于是}
+\begin{gsqkeep}
+\gsqdisp{\int_0^{\frac{\pi}{2}}\mathrm{d}x\int_{\sin x}^1\frac{y}{\arcsin y}\mathrm{d}y=\int_0^1\mathrm{d}y\int_0^{\arcsin y}\frac{y}{\arcsin y}\mathrm{d}x=\int_0^1y\mathrm{d}y=\frac{1}{2}\gsqstop{}}
+\gsqfigpair{}{p374_00_015f4251e3.png}{}{p374_01_be28f01cc9.png}
+\end{gsqkeep}
+\gsqpara{左图是极坐标方程在直角坐标系中的图像，如果把极坐标系中弯曲的$r$轴“拧直”成正交的$r,\theta$轴(至于这个“拧直”映射的具体矩阵表达式是什么，我们并不关心)，图像就如右图所示，实际上也就相当于在直角坐标系中绘制了，为了方便大家理解，同时摆脱大家对$r,\theta$就得是极坐标的刻板印象，才让大家换成$x,y$变量\gsqstop{}}
+\gsqmethod{法二：分部积分\gsqstop{}}
+\gsqpara{当然，对于$\dm{\int_{\sin\theta}^1\frac{r}{\arcsin r}\mathrm{d}r}$这个积分，前面说的是“直接积分较为困难”，也没说并不能积出来，注意力好的同学应该不难发现可以\gsqbblue{en 分部积分}去做：$\dm{F(\theta):=\int_{\sin\theta}^1\frac{r}{\arcsin r}\mathrm{d}r}$，$\dm{F'(\theta)=-\frac{\sin\theta\cos\theta}{\theta}}$，}
+\gsqdisp{I:=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_{\sin\theta}^1\frac{r}{\arcsin r}\mathrm{d}r=\int_0^{\frac{\pi}{2}}F(\theta)\mathrm{d}\theta=\theta F(\theta)\Big|_0^{\frac{\pi}{2}}-\int_0^{\frac{\pi}{2}}\theta F'(\theta)\,\mathrm{d}\theta=\int_0^{\frac{\pi}{2}}\sin\theta\cos\theta\mathrm{d}\theta=\frac{1}{2}\gsqstop{}}
+\end{gsqconclusion}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{利用极坐标计算下列立体 $\Omega$ 的体积\gsqstop{}}
+\gsqgridtwo{1}{$\Omega$ 由柱面 $x^{2}+y^{2}=ax$ 和曲面 $z=x^{2}+y^{2}$ 及 $xOy$ 坐标面围成；}{2}{$\Omega$ 由锥面 $z=\sqrt{x^{2}+y^{2}}$ 和半球面 $z=\sqrt{1-x^{2}-y^{2}}$ 所围成\gsqstop{}}
+\gsqeditornote{学完三重积分再回来看这个二重积分就自然得多了\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{由柱面$x^2+y^2=ax$与抛物面$z=x^2+y^2$的交线可得投影的积分域为$D:x^2+y^2\leqslant ax$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{显然$r^2\leqslant ar\cos\theta\Rightarrow0\leqslant r\leqslant a\cos\theta$，$-\frac{\pi}{2}\leqslant\theta\leqslant\frac{\pi}{2}$\gsqstop{}}
+\gsqdisp{V=\iint_D(x^2+y^2)\mathrm{d}x\mathrm{d}y=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}r^3\mathrm{d}r=\frac{a^4}{4}\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\cos^4\theta\mathrm{d}\theta=\frac{a^4}{2}\int_0^{\frac{\pi}{2}}\cos^4\theta\mathrm{d}\theta\xlongequal{\text{点火}}\frac{3\pi a^4}{32}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{先求交线围成的闭区域，联立消去$z$，得到$D:x^2+y^2\leqslant\frac{1}{2}$\gsqstop{} 显然$0\leqslant r\leqslant\frac{\sqrt{2}}{2}$，$0\leqslant\theta\leqslant2\pi$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}V&=\iint_D\left(\sqrt{1-x^2-y^2}-\sqrt{x^2+y^2}\right)\mathrm{d}x\mathrm{d}y=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\sqrt{2}}{2}}\left(\sqrt{1-r^2}-r\right)r\mathrm{d}r\\&=2\pi\left(\frac{1}{2}\int_0^{\frac{\sqrt{2}}{2}}\sqrt{1-r^2}\mathrm{d}r^2-\int_0^{\frac{\sqrt{2}}{2}}r^2\mathrm{d}r\right)=\frac{\pi}{3}(2-\sqrt{2})\gsqstop{}\end{aligned}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$11}{作适当变换，计算下列二重积分\gsqstop{}}
+\gsqgridone{1}{$\displaystyle \iint_{D}(x-y)^{2}\sin^{2}(x+y)\mathrm{d}x\mathrm{d}y$，其中 $D$ 是平行四边形闭区域，四个顶点是 $(\pi,0)$，$(2\pi,\pi)$，$(\pi,2\pi)$ 和 $(0,\pi)$；}
+\gsqgridone{2}{$\displaystyle \iint_{D}\left(\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}\right)\mathrm{d}x\mathrm{d}y$，其中 $D$ 为椭圆域 $\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}\le 1$；}
+\gsqgridone{3}{$\displaystyle \iint_{D}x^{2}y^{2}\mathrm{d}x\mathrm{d}y$，其中 $D$ 是由双曲线 $xy=1$，$xy=2$ 和直线 $y=x$，$y=4x$ 所围成的在第一象限内的闭区域；}
+\gsqgridone{4}{$\displaystyle \iint_{D}\mathrm{e}^{\frac{y}{x+y}}\mathrm{d}x\mathrm{d}y$，其中 $D$ 是由 $x$ 轴，$y$ 轴和直线 $x+y=1$ 围成的闭区域\gsqstop{}}
+\gsqeditornote{做一下这几道题熟悉一下变换的套路，也要熟悉变换后参数范围的求法\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{被积函数有$x+y$，$x-y$，经常会考虑这对\gsqbblue{对偶式}的变换$\begin{cases}u=x-y\\v=x+y\end{cases}\Rightarrow\begin{cases}x=\frac{u+v}{2}\\y=\frac{u-v}{2}\end{cases}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{所以$|J|=\begin{vmatrix}\frac{\partial x}{\partial u}&\frac{\partial y}{\partial u}\\[3bp]\frac{\partial x}{\partial v}&\frac{\partial y}{\partial v}\end{vmatrix}=\begin{vmatrix}\frac{1}{2}&\frac{1}{2}\\[3bp]\frac{1}{2}&-\frac{1}{2}\end{vmatrix}=\frac{1}{2}$；从而$D'=[-\pi,\pi]\times[\pi,3\pi]$\gsqstop{}}
+\gsqdisp{\mathrm{HS}=\iint_{D'}\frac{1}{2}u^2\sin^2v\mathrm{d}u\mathrm{d}v=\frac{1}{2}\int_{-\pi}^{\pi}u^2\mathrm{d}u\int_{\pi}^{3\pi}\sin^2v\mathrm{d}v=\frac{\pi^4}{3}\gsqstop{}}
+
+\end{gsqsubflow}
+\gsqsub{(2)}{前面推导过广义极坐标代换，令$x=ar\cos\theta$，$y=br\sin\theta$，$|J|=abr$，从而$D':r\leqslant1$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\text{故}\mathrm{HS}=\iint_{D'}abr\cdot r^2\mathrm{d}r\mathrm{d}\theta=ab\int_0^{2\pi}\mathrm{d}\theta\int_0^1r^3\mathrm{d}r=\frac{ab\pi}{2}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{看到\gsqbblue{反比例函数和正比例函数}，要想到这对常见的对偶式变换：$\begin{cases}u=xy\\v=\frac{y}{x}\end{cases}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\text{于是}|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[3bp]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}y&x\\[3bp]-\frac{y}{x^2}&\frac{1}{x}\end{vmatrix}^{-1}=\frac{x}{2y}=\frac{1}{2v}\gsqstop{}}
+\gsqpara{进而$xy=1$，$xy=2\Rightarrow u=xy:1\to2$；$y=x$，$y=4x\Rightarrow v=\frac{y}{x}:1\to4$，}
+\gsqpara{所以$D'=[1,2]\times[1,4]$\gsqstop{} 故$\mathrm{HS}=\dm{\iint_{D'}\frac{u^2}{2v}\mathrm{d}u\mathrm{d}v=\frac{1}{2}\int_1^2u^2\mathrm{d}u\int_1^4\frac{1}{v}\mathrm{d}v=\frac{7\ln2}{3}}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{积分域有$x+y$，被积函数有$\frac{y}{x+y}$，可以简单粗暴地换元$\begin{cases}u=x+y\\v=\frac{y}{x+y}\end{cases}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\text{于是}|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[3bp]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}1&1\\[3bp]-\frac{y}{(x+y)^2}&\frac{x}{(x+y)^2}\end{vmatrix}^{-1}=x+y=u.}
+\gsqpara{积分域的表达式为$\begin{cases}x+y\leqslant1\\x\geqslant0\\y\geqslant0\end{cases}$，而$\begin{cases}u=x+y\\v=\frac{y}{x+y}\end{cases}\Rightarrow\begin{cases}x=u-uv\\y=uv\end{cases}$，}
+\gsqpara{代入有$\begin{cases}u\leqslant1\\u-uv\geqslant0\\uv\geqslant0\end{cases}\Rightarrow\begin{cases}0\leqslant u\leqslant1\\0\leqslant v\leqslant1\end{cases}$，这样就得到了$D'=[0,1]\times[0,1]$\gsqstop{}}
+\gsqpara{所以$\mathrm{HS}=\dm{\iint_{D'}u{\mathrm{e}}^v\mathrm{d}u\mathrm{d}v=\int_0^1u\mathrm{d}u\int_0^1{\mathrm{e}}^v\mathrm{d}v=\frac{{\mathrm{e}}-1}{2}}$\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$12}{求下列平面区域 $D$ 的面积\gsqstop{}}
+\gsqgridone{1}{$D$ 是由曲线 $y=x^{3}, y=4x^{3}, x=y^{3}, x=4y^{3}$ 所围成的在第一象限内的闭区域；}
+\gsqgridone{2}{$D$ 由椭圆 $(2x+3y+4)^{2}+(5x+6y+7)^{2}=9$ 围成\gsqstop{}}
+\gsqeditornote{不用管这些积分域长什么样，只管狠狠积之\gsqstop{}}
+\gsqsolutionmarknote{平面内封闭区域$D$的面积为$S=\dm{\iint_D\mathrm{d}\sigma}$\gsqstop{}}
+\gsqsub{(1)}{积分域的直线方程可以显然分离出$\frac{y}{x^3}$，$\frac{x^3}{y}$，所以令$\begin{cases}u=\frac{x^3}{y}\\v=\frac{y^3}{x}\end{cases}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\text{那么}|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[3bp]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}\frac{3x^2}{y}&-\frac{x^3}{y^2}\\[3bp]-\frac{y^3}{x^2}&\frac{3y^2}{x}\end{vmatrix}^{-1}=\frac{1}{8xy}=\frac{1}{8\sqrt{uv}}\gsqstop{}\text{显然 }D'=\left[\frac{1}{4},1\right]^2.}
+\gsqdisp{\text{故}S=\iint_D\mathrm{d}\sigma=\iint_{D'}\frac{1}{8\sqrt{uv}}\mathrm{d}u\mathrm{d}v=\frac{1}{8}\int_{\frac{1}{4}}^1\frac{1}{\sqrt{u}}\mathrm{d}u\int_{\frac{1}{4}}^1\frac{1}{\sqrt{v}}\mathrm{d}v=\frac{1}{8}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{这显然是一个椭圆域，不难知道需要令$\begin{cases}u=2x+3y+4\\v=5x+6y+7\end{cases}$，$|J|=\frac{1}{3}\Rightarrow D':u^2+v^2\leqslant9$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\text{故}S=\iint_D\mathrm{d}\sigma=\iint_{D'}\frac{1}{3}\mathrm{d}u\mathrm{d}v=\frac{1}{3}\int_0^{2\pi}\mathrm{d}\theta\int_0^3r\mathrm{d}r=3\pi.}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\begin{gsqsubflow}
+\gsqpara{本题方法很多，可以通过二次型化归出标准的椭圆方程(这其实和本题方法有异曲同工之妙)；也可以通过Lagrange乘数法求出长短半轴(也许计算量爆炸)，再利用椭圆面积来求解\gsqstop{} 本题丑陋の椭圆图像如下图所示\gsqstop{}}
+\gsqfig[159.4bp]{p377_00_1c5f9eeb6f.png}
+\end{gsqsubflow}
+\end{gsqkeep}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$13}{选取适当变换，证明下列等式\gsqstop{}}
+\gsqgridone{1}{$\displaystyle \iint_{D}f(x+y)\mathrm{d}x\mathrm{d}y=\int_{-1}^{1}f(u)\mathrm{d}u$，其中闭区域 $D=\{(x,y)|\,|x|+|y|\le 1\}$；}
+\gsqgridone{2}{$\displaystyle \iint_{D}f(ax+by+c)\mathrm{d}x\mathrm{d}y=2\int_{-1}^{1}\sqrt{1-u^{2}}f(u\sqrt{a^{2}+b^{2}}+c)\mathrm{d}u$，其中闭区域 $D=\{(x,y)|x^{2}+y^{2}\le 1\}$，且 $a^{2}+b^{2}\ne 0$\gsqstop{}}
+\gsqeditornote{本题或许是让大家大胆地尝试变量代换\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{被积函数中含有$x+y$，所以我们猜测另一个代换可以是它的对偶式，故令$\begin{cases}u=x+y\\v=x-y\end{cases}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{那么$|J|=\frac{1}{2}$\gsqstop{} 我们把这个变换改写为矩阵方程形式，则有$\begin{pmatrix}u\\v\end{pmatrix}=\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}$\gsqstop{}}
+\gsqpara{这个矩阵方程表示的意义是，通过左乘$\begin{pmatrix}1&1\\1&-1\end{pmatrix}$这个线性变换，把原坐标系$\begin{pmatrix}x\\y\end{pmatrix}$的基底$\mathbf{i}=\begin{pmatrix}1\\0\end{pmatrix}$，$\mathbf{j}=\begin{pmatrix}0\\1\end{pmatrix}$变换到了$\mathbf{i}'=\begin{pmatrix}1\\1\end{pmatrix}$，$\mathbf{j}'=\begin{pmatrix}1\\-1\end{pmatrix}$，从而构成了新坐标系$\begin{pmatrix}u\\v\end{pmatrix}$的基底\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\begin{gsqsubflow}
+\gsqpara{因此，这个矩阵的意义就是，将原坐标系的$\mathbf{i}=\begin{pmatrix}1\\0\end{pmatrix}$逆时针旋转$45^\circ$并拉长至原来的$\sqrt{2}$倍；将原坐标系的$\mathbf{j}=\begin{pmatrix}0\\1\end{pmatrix}$顺时针旋转$135^\circ$并拉长至原来的$\sqrt{2}$倍，如下图所示\gsqstop{}}
+\gsqfig[225.8bp]{p377_01_4a461ee763.png}
+\end{gsqsubflow}
+\end{gsqkeep}
+\begin{gsqsubflow}
+\gsqpara{所以变换后的$D$在新的坐标系中就变为了规则的正方形域$D'=[-1,1]\times[-1,1]$\gsqstop{}}
+\gsqpara{当然，这是从矩阵的几何意义来考虑，如果你并没学过线性代数，也可以通过纯代数方法来解决\gsqstop{} 原积分域$D$}
+\gsqpara{可改写为$\begin{cases}x+y\leqslant1,&x\geqslant0,\ y\geqslant0\\x-y\leqslant1,&x\geqslant0,\ y\leqslant0\\-x+y\leqslant1,&x\leqslant0,\ y\geqslant0\\-x-y\leqslant1,&x\leqslant0,\ y\leqslant0\end{cases}\Rightarrow\begin{cases}-1\leqslant u=x+y\leqslant1\\-1\leqslant v=x-y\leqslant1\end{cases}$\gsqstop{}}
+\gsqpara{这样同样可以得到$D'=[-1,1]\times[-1,1]$\gsqstop{}}
+\gsqdisp{\text{故}\mathrm{LHS}=\iint_{D'}\frac{1}{2}f(u)\mathrm{d}u\mathrm{d}v=\frac{1}{2}\int_{-1}^1f(u)\mathrm{d}u\int_{-1}^1\mathrm{d}v=\int_{-1}^1f(u)\mathrm{d}u=\mathrm{RHS}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{注意到待证结论的函数体中有$ax+by+c\to u\sqrt{a^2+b^2}+c$，所以猜测$u=\frac{ax+by}{\sqrt{a^2+b^2}}$，}
+\begin{gsqsubflow}
+\gsqpara{这样可以刚好还原回去；那么与之对应的对偶式可尝试$v=\frac{by-ax}{\sqrt{a^2+b^2}}$\gsqstop{}}
+\gsqdisp{\text{令}\begin{cases}u=\dfrac{ax+by}{\sqrt{a^2+b^2}}\\[5bp]v=\dfrac{bx-ay}{\sqrt{a^2+b^2}}\end{cases}\Rightarrow\begin{cases}x=\dfrac{au+bv}{\sqrt{a^2+b^2}}\\[5bp]y=\dfrac{bu-av}{\sqrt{a^2+b^2}}\end{cases}\text{\text{，}则 }|J|=\begin{vmatrix}\dfrac{a}{\sqrt{a^2+b^2}}&\dfrac{b}{\sqrt{a^2+b^2}}\\[5bp]\dfrac{b}{\sqrt{a^2+b^2}}&-\dfrac{a}{\sqrt{a^2+b^2}}\end{vmatrix}=1.}
+\gsqpara{而$x^2+y^2\leqslant1\Rightarrow u^2+v^2\leqslant1$，所以$D'=\{(u,v)|u^2+v^2\leqslant1\}$\gsqstop{}}
+\gsqdisp{\begin{aligned}\text{故}\mathrm{LHS}&=\iint_{D'}f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u\mathrm{d}v=\int_{-1}^1f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u\int_{-\sqrt{1-u^2}}^{\sqrt{1-u^2}}\mathrm{d}v\\&=2\int_{-1}^1\sqrt{1-u^2}f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u=\mathrm{RHS}\gsqstop{}\end{aligned}}
+\gsqpara{现在我们来“马后炮”地看一下作的这个变换的几何意义\gsqstop{}}
+\gsqpara{还是先把变换改写为矩阵方程形式，则有$\begin{pmatrix}u\\v\end{pmatrix}=\frac{1}{\sqrt{a^2+b^2}}\begin{pmatrix}a&b\\b&-a\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}$\gsqstop{} 你发现了吗？脱了马甲，不难发现这道题所作的变换和(1)中的$\begin{pmatrix}1&1\\1&-1\end{pmatrix}$是大差不差的，基底旋转的方法完全一样，只不过把基底拉伸的长度改了一下，变成了$\frac{a}{\sqrt{a^2+b^2}}$，$\frac{b}{\sqrt{a^2+b^2}}$倍而已\gsqstop{}}
+\gsqeditornote{所以说，(2)实际上是(1)的一般情形，在此类问题中，这个变换也是更为普适的方法\gsqstop{} 值得注意的是，(1)的积分域可视为1-范数；(2)的积分域可视为2-范数，感兴趣的同学可以自行了解一下有关范数的知识\gsqstop{}}
+
+\end{gsqsubflow}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{设 $D$ 为圆域 $x^{2}+y^{2}\le R^{2}$，计算 $\displaystyle \iint_{D}\left(\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}\right)\mathrm{d}x\mathrm{d}y$\gsqstop{}}
+\gsqanswer{$\displaystyle\frac{(a^2+b^2)\pi R^4}{4a^2b^2}$\gsqstop{}}
+\gsqeditornote{一眼鉴定为使用极坐标计算，不要因为表达式复杂就被吓到了\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]\mathrm{HS}&=\int_0^{2\pi}\mathrm{d}\theta\int_0^Rr\left(\frac{r^2\cos^2\theta}{a^2}+\frac{r^2\sin^2\theta}{b^2}\right)\mathrm{d}r\\&=\int_0^{2\pi}\left(\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2}\right)\mathrm{d}\theta\int_0^Rr^3\mathrm{d}r=\frac{R^4}{4}\int_0^{2\pi}\left(\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2}\right)\mathrm{d}\theta\end{aligned}}
+\end{gsqpairstart}
+\gsqpara{注意到$\cos^2\theta$，$\sin^2\theta$的周期都是$\pi$，且为偶函数，结合$\displaystyle \int_0^{\frac{\pi}{2}}f(\sin\theta)\mathrm{d}\theta=\int_0^{\frac{\pi}{2}}f(\cos\theta)\mathrm{d}\theta$，有}
+\gsqdisp{\begin{aligned}\int_0^{2\pi}\left(\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2}\right)\mathrm{d}\theta&=2\int_0^{\pi}\left(\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2}\right)\mathrm{d}\theta=2\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\left(\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2}\right)\mathrm{d}\theta\\&\xlongequal{\text{偶倍奇零}}4\int_0^{\frac{\pi}{2}}\left(\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2}\right)\mathrm{d}\theta=\frac{4(a^2+b^2)}{a^2b^2}\int_0^{\frac{\pi}{2}}\cos^2\theta\mathrm{d}\theta=\frac{(a^2+b^2)\pi}{a^2b^2}\gsqstop{}\end{aligned}}
+\gsqpara{故$\mathrm{HS}=\frac{(a^2+b^2)\pi R^4}{4a^2b^2}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{设 $f(x,y)$ 连续，且 $\displaystyle f(x,y)=xy+\iint_{D}f(u,v)\mathrm{d}u\mathrm{d}v$，其中 $D$ 是由 $y=0$，$y=x^{2}$ 及 $x=1$ 所围成的区域，求连续函数 $f(x,y)$\gsqstop{}}
+\gsqanswer{$f(x,y)=xy+\dfrac18$\gsqstop{}}
+\gsqeditornote{二重积分的值是一个常数，上册时大家应该已经见过不少此类题型了\gsqstop{}}
+\gsqsolutionmarknote{设$\displaystyle A=\iint_Df(u,v)\mathrm{d}u\mathrm{d}v$，等式两边在$D$上积分，于是}
+\end{gsqpairstart}
+\gsqdisp{\iint_Df(x,y)\mathrm{d}x\mathrm{d}y=\iint_Dxy\mathrm{d}x\mathrm{d}y+\iint_DA\mathrm{d}x\mathrm{d}y=\int_0^1x\mathrm{d}x\int_0^{x^2}y\mathrm{d}y+A\int_0^1\mathrm{d}x\int_0^{x^2}\mathrm{d}y=\frac{1}{12}+\frac{1}{3}A}
+\gsqpara{由此得到方程}
+\gsqdisp{A=\frac{1}{12}+\frac{1}{3}A\Rightarrow A=\frac{1}{8}\gsqstop{}}
+\gsqpara{所以$f(x,y)=xy+\frac{1}{8}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{16}{利用对称性计算\gsqstop{}}
+\gsqgridone{1}{计算 $\displaystyle \iint_{D}(x+y)^{2}\mathrm{d}\sigma$，其中 $D$ 为圆域 $x^{2}+y^{2}\le a^{2}$；}
+\gsqgridone{2}{$\displaystyle \iint_{D}\frac{\ln[(1+x^{2})^{y}(1+y^{2})^{x}]}{1+\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}}\mathrm{d}x\mathrm{d}y$，其中 $D$ 为椭圆域 $\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}\le 1$\gsqstop{}}
+\gsqeditornote{好题，值得一做，考察对称性\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\displaystyle \mathrm{HS}=\iint_D(x^2+2xy+y^2)\mathrm{d}x\mathrm{d}y$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{注意到积分域关于$x$轴对称，且$xy$是关于$y$的奇函数，}
+\gsqpara{所以$\displaystyle \iint_Dxy\mathrm{d}x\mathrm{d}y=0$，从而$\displaystyle \mathrm{HS}=\iint_D(x^2+y^2)\mathrm{d}x\mathrm{d}y$\gsqstop{}}
+\gsqpara{同理，积分域关于$x,y$轴对称，且$x^2+y^2$是关于$y,x$的偶函数，所以}
+\gsqdisp{\mathrm{HS}=4\iint_{D_1}(x^2+y^2)\mathrm{d}x\mathrm{d}y=4\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^ar^3\mathrm{d}r=\frac{\pi a^4}{2}\gsqstop{}\quad \text{where }D_1=\{(x,y)|x^2+y^2\leqslant a^2,\ x,y\geqslant0\}}
+\end{gsqsubflow}
+\gsqsub{(2)}{积分域关于原点对称，且被积函数同时关于$x,y$是奇函数，即$f(-x,-y)+f(x,y)=0$，}
+\begin{gsqsubflow}
+\gsqpara{所以该二重积分的值为零\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqquestion{17}{$\displaystyle \iint_{D}(x+y)\mathrm{d}x\mathrm{d}y$，其中 $D$ 是由 $y^{2}=2x$，$x+y=4$，$x+y=12$ 所围成的闭区域\gsqstop{}}
+\gsqanswer{$\dfrac{8156}{15}$\gsqstop{}}
+\gsqsolutionmarknote{无论怎么穿都需要分块，既然要分块，那么竖直分割较为简单\gsqstop{}}
+\gsqbigfigtrim[.64\linewidth]{p380_00_2973f67f35.png}{25bp 34bp 0bp 15bp}
+\end{gsqkeep}
+\gsqmethod{法一：分块，使用直角坐标系计算\gsqstop{}}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\left\{\iint_{D_1}+\iint_{D_2}\right\}(x+y)\mathrm{d}x\mathrm{d}y\\&=\int_2^8\mathrm{d}x\int_{4-x}^{\sqrt{2x}}(x+y)\mathrm{d}y+\int_8^{18}\mathrm{d}x\int_{-\sqrt{2x}}^{12-x}(x+y)\mathrm{d}y=543\frac{11}{15}\gsqstop{}\end{aligned}}
+\gsqmethod{法二：一般变量代换\gsqstop{}}
+\gsqpara{作代换$u=x+y$，$v=y$，则变换后的积分域为$4\leqslant u\leqslant12$，$-1-\sqrt{2u+1}\leqslant v\leqslant-1+\sqrt{2u+1}$，且}
+\gsqdisp{J=\begin{vmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[3bp]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}1&1\\0&1\end{vmatrix}^{-1}=1.}
+\gsqpara{于是}
+\gsqdisp{\mathrm{HS}=\int_4^{12}u\mathrm{d}u\int_{-1-\sqrt{2u+1}}^{-1+\sqrt{2u+1}}|J|\mathrm{d}v=\int_4^{12}2u\sqrt{2u+1}\mathrm{d}u\xlongequal{\text{令 }t=\sqrt{2u+1}}\int_3^5(t^2-1)t^2\mathrm{d}t=543\frac{11}{15}\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{18}{设 $f(x)$ 是 $[a,b]$ 上恒取正值的连续函数，试用二重积分证明
+\gsqdisp{\int_{a}^{b}f(x)\mathrm{d}x\int_{a}^{b}\frac{1}{f(x)}\mathrm{d}x\ge (b-a)^{2}\mbox{.}}}
+\gsqeditornote{这个题可以拓展\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]\mathrm{LHS}&=\int_a^bf(x)\mathrm{d}x\int_a^b\frac{1}{f(y)}\mathrm{d}y=\iint_{[a,b]^2}\frac{f(x)}{f(y)}\mathrm{d}x\mathrm{d}y\xlongequal{\text{对称轮换性}}\frac{1}{2}\iint_{[a,b]^2}\left[\frac{f(x)}{f(y)}+\frac{f(y)}{f(x)}\right]\mathrm{d}x\mathrm{d}y\\&\geqslant\frac{1}{2}\iint_{[a,b]^2}2\sqrt{\frac{f(x)}{f(y)}\cdot\frac{f(y)}{f(x)}}\mathrm{d}x\mathrm{d}y=\iint_{[a,b]^2}\mathrm{d}x\mathrm{d}y=(b-a)^2.\end{aligned}}
+\end{gsqpairstart}
+\gsqpara{实际上用积分形式的 Cauchy 不等式就可以解决了：}
+\gsqdisp{\int_a^b\left(\sqrt{f(x)}\right)^2\mathrm{d}x\cdot\int_a^b\frac{1}{\left(\sqrt{f(x)}\right)^2}\mathrm{d}x\geqslant\left(\int_a^b\sqrt{f(x)}\cdot\frac{1}{\sqrt{f(x)}}\mathrm{d}x\right)^2=(b-a)^2.}
+\end{gsqpairstart}
+\gsqexamquestion{拓展·第十届预赛}
+\gsqpara{\ 设$f\in C_{[0,1]}$，且$\forall x\in[0,1]$，有$0<m\leqslant f(x)\leqslant M$\gsqstop{} 证明：}
+\gsqdisp{1\leqslant\int_0^1f(x)\mathrm{d}x\cdot\int_0^1\frac{1}{f(x)}\mathrm{d}x\leqslant\frac{(m+M)^2}{4mM}\gsqstop{}}
+\gsqpara{对于$\mathrm{LHS}$的不等式，很容易用 Cauchy 不等式或上题结论得到}
+\gsqdisp{\int_0^1f(x)\mathrm{d}x\cdot\int_0^1\frac{1}{f(x)}\mathrm{d}x=\int_0^1\left(\sqrt{f(x)}\right)^2\mathrm{d}x\cdot\int_0^1\frac{1}{\left(\sqrt{f(x)}\right)^2}\mathrm{d}x\geqslant\left(\int_0^1\sqrt{f(x)}\cdot\frac{1}{\sqrt{f(x)}}\mathrm{d}x\right)^2=1.}
+\gsqpara{对于$\mathrm{RHS}$的不等式，实际上是 Kantorovich 不等式\gsqstop{}}
+\gsqpara{要利用好$0<m\leqslant f(x)\leqslant M$这个条件，将其转化为等式乘积进而用均值不等式，可注意到}
+\gsqdisp{(f(x)-m)(f(x)-M)\leqslant0}
+\gsqpara{两边除以$f(x)$，得到}
+\gsqdisp{\left(1-\frac{m}{f(x)}\right)(f(x)-M)\leqslant0\Rightarrow f(x)+\frac{mM}{f(x)}\leqslant m+M}
+\gsqpara{两边从0积到1，则有}
+\gsqdisp{\int_0^1f(x)\mathrm{d}x+\int_0^1\frac{mM}{f(x)}\mathrm{d}x\leqslant m+M}
+\gsqpara{对于上式的$\mathrm{LHS}$，由均值不等式，有}
+\gsqdisp{\int_0^1f(x)\mathrm{d}x+\int_0^1\frac{mM}{f(x)}\mathrm{d}x\geqslant2\sqrt{{\displaystyle \int_0^1}\,f(x)\mathrm{d}x\cdot{\displaystyle \int_0^1}\,\frac{mM}{f(x)}\mathrm{d}x}}
+\gsqpara{整理得到}
+\gsqdisp{\int_0^1f(x)\mathrm{d}x\cdot\int_0^1\frac{1}{f(x)}\mathrm{d}x\leqslant\frac{1}{4mM}\left(\int_0^1f(x)\mathrm{d}x+\int_0^1\frac{mM}{f(x)}\mathrm{d}x\right)^2\leqslant\frac{(m+M)^2}{4mM}\gsqstop{}}
+\gsqpara{Q.E.D.}
+\gsqpara{印象里这题快班的工科数学分析选讲课讲过\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[70]{Kantorovich 不等式}
+\gsqpara{Kantorovich 不等式是一个在数值优化领域非常常见的不等式\gsqstop{}}
+\begin{gsqbox}
+\gsqpara*{标量形式：设$a_i,\lambda_i>0\ (i=1,2,\cdots,n)$，且$\displaystyle \sum\limits_{i=1}^na_i=1$，$\lambda_1=\min\limits_i\lambda_i$，$\lambda_n=\max\limits_i\lambda_i$，则}
+\gsqdisp{\left(\sum_{i=1}^n\lambda_ia_i\right)\left(\sum_{i=1}^n\lambda_i^{-1}a_i\right)\leqslant\frac{(\lambda_1+\lambda_n)^2}{4\lambda_1\lambda_n}\gsqstop{}}
+\gsqpara*{矩阵形式：$\forall x\in\mathbb{R}^n$，记$\lambda_{\min}$，$\lambda_{\max}$为正定实对称矩阵$G$的最大特征值和最小特征值，则}
+\gsqdisp{\frac{(x^TGx)\left(x^TG^{-1}x\right)}{(x^Tx)^2}\leqslant\frac{(\lambda_{\max}+\lambda_{\min})^2}{4\lambda_{\max}\lambda_{\min}}\gsqstop{}}
+\gsqpara*{积分形式：设$f\in C_{[0,1]}$，且$\forall x\in[0,1]$，有$0<m\leqslant f(x)\leqslant M$，则}
+\gsqdisp{\int_0^1f(x)\mathrm{d}x\cdot\int_0^1\frac{1}{f(x)}\mathrm{d}x\leqslant\frac{(m+M)^2}{4mM}\gsqstop{}}
+\end{gsqbox}
+\gsqpara{积分形式上题已证明，下面我们用初等方法证明一下矩阵形式\gsqstop{}}
+\gsqpara{由于$G$是实对称矩阵，所以存在正交矩阵$U$，使得$G=U^T\Lambda U$\gsqstop{} 设$y=Ux$，$a_i=y_i^2$，于是}
+\gsqdisp{\frac{(x^TGx)\left(x^TG^{-1}x\right)}{(x^Tx)^2}=\frac{\left(x^TU^T\Lambda Ux\right)\left(x^TU^T\Lambda^{-1}Ux\right)}{\left(x^TU^TUx\right)^2}=\frac{\left(y^T\Lambda y\right)\left(y^T\Lambda^{-1}y\right)}{(y^Ty)^2}}
+\gsqpara{而$\displaystyle y^Ty=\sum\limits_{i=1}^ny_i^2$，$\displaystyle y^T\Lambda y=\sum\limits_{i=1}^n\lambda_iy_i^2$，$\displaystyle y^T\Lambda^{-1}y=\sum\limits_{i=1}^n\lambda_i^{-1}y_i^2$，进而}
+\gsqdisp{\frac{(x^TGx)\left(x^TG^{-1}x\right)}{(x^Tx)^2}=\frac{\left(y^T\Lambda y\right)\left(y^T\Lambda^{-1}y\right)}{(y^Ty)^2}=\frac{\left({\displaystyle \sum\limits_{i=1}^n}\,\lambda_iy_i^2\right)\left({\displaystyle \sum\limits_{i=1}^n}\,\lambda_i^{-1}y_i^2\right)}{\left({\displaystyle \sum\limits_{i=1}^n}\,y_i^2\right)^2}=\frac{\left({\displaystyle \sum\limits_{i=1}^n}\,\lambda_ia_i\right)\left({\displaystyle \sum\limits_{i=1}^n}\,\lambda_i^{-1}a_i\right)}{\left({\displaystyle \sum\limits_{i=1}^n}\,a_i\right)^2}}
+\gsqpara{不妨记$\displaystyle \sum\limits_{i=1}^na_i=1$，$\lambda_1=\min\limits_i\lambda_i$，$\lambda_n=\max\limits_i\lambda_i$，则若要证明原不等式，只需要证明}
+\gsqdisp{\left(\sum_{i=1}^n\lambda_ia_i\right)\left(\sum_{i=1}^n\lambda_i^{-1}a_i\right)\leqslant\frac{(\lambda_1+\lambda_n)^2}{4\lambda_1\lambda_n}\qquad\text{\gsqrefnumcircle{1}}}
+\gsqpara{仿照积分 Cauchy 不等式的证明，构造$\displaystyle f(t)=\left(\sum\limits_{i=1}^n\lambda_i^{-1}a_i\right)t^2-\frac{\lambda_1+\lambda_n}{\sqrt{\lambda_1\lambda_n}}t+\sum\limits_{i=1}^n\lambda_ia_i\qquad\text{\gsqrefnumcircle{2}}$\gsqstop{}}
+\gsqpara{注意到，若\gsqrefnumcircle{2}的判别式$\Delta\geqslant0$，则\gsqrefnumcircle{1}成立\gsqstop{} 那么下面我们证明$f(t)=0$在$t\in\mathbb{R}$上有解\gsqstop{}}
+\gsqpara{考察$f\left(\sqrt{\lambda_1\lambda_n}\right)$，则有}
+\gsqdisp{\begin{aligned}f\left(\sqrt{\lambda_1\lambda_n}\right)&=\lambda_1\lambda_n\sum_{i=1}^n\lambda_i^{-1}a_i-(\lambda_1+\lambda_n)+\sum_{i=1}^n\lambda_ia_i\\&=\lambda_1\lambda_n\left(\lambda_1^{-1}a_1+\lambda_n^{-1}a_n+\sum_{i=2}^{n-1}\lambda_i^{-1}a_i\right)-(\lambda_1+\lambda_n)+\lambda_1a_1+\lambda_na_n+\sum_{i=2}^{n-1}\lambda_ia_i\\&=\left(a_1+a_n-\sum_{i=2}^{n-1}a_i\right)(\lambda_1+\lambda_n)+\lambda_1\lambda_n\sum_{i=2}^{n-1}\lambda_i^{-1}a_i+\sum_{i=2}^{n-1}\lambda_ia_i\\&=-(\lambda_1+\lambda_n)\sum_{i=2}^{n-1}a_i+\lambda_1\lambda_n\sum_{i=2}^{n-1}\lambda_i^{-1}a_i+\sum_{i=2}^{n-1}\lambda_ia_i\\&=\sum_{i=2}^{n-1}\left[a_i\left(\lambda_1\lambda_n\lambda_i^{-1}+\lambda_i-\lambda_1-\lambda_n\right)\right]=\sum_{i=2}^{n-1}\left[a_i\lambda_i^{-1}(\lambda_i-\lambda_1)(\lambda_i-\lambda_n)\right]\end{aligned}}
+\gsqpara{由于$\lambda_1\leqslant\lambda_i\leqslant\lambda_n$，所以$(\lambda_i-\lambda_1)(\lambda_i-\lambda_n)\leqslant0$；且由于$Q$是正定实对称矩阵，所以$\lambda_i>0$\gsqstop{}}
+\gsqpara{又$a_i=y_i^2\geqslant0$，所以$a_i\lambda_i^{-1}(\lambda_i-\lambda_1)(\lambda_i-\lambda_n)\leqslant0$，因此}
+\gsqdisp{f\left(\sqrt{\lambda_1\lambda_n}\right)=\sum_{i=2}^{n-1}\left[a_i\lambda_i^{-1}(\lambda_i-\lambda_1)(\lambda_i-\lambda_n)\right]\leqslant0}
+\gsqpara{而$\displaystyle f(0)=\sum\limits_{i=1}^n\lambda_ia_i>0$，由零点定理可知$f(t)=0$在$t\in\mathbb{R}$上有解，从而$\Delta\geqslant0$\gsqstop{}}
+\gsqpara{Q.E.D.}
+\gsqpara{以上是初等证明方法，当然也有运筹优化证明的方法，这里受限于篇幅就不展开写了\gsqstop{}}
+\end{gsqconclusion}

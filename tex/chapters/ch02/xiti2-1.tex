@@ -1,0 +1,215 @@
+% !TEX root = ../../preview/xiti2-1.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 2-1 —— 参考 PDF p.46 下半–p.51 上半
+\gsqsection{1}{2-1}{By.wjz}
+\gsqeditor{从本章开始我们学习导数\gsqstop{}}
+\gsqindentpara{上海地区的同学高考应该不考导数，所以\gsqred{建议提前背一背常见函数的导数表；此外一些大家高中用得比较少的函数}(有可能根本没用过……)，例如\gsqred{$\sec x$，$\csc x$，$\tan x$，$\cot x$，$\arcsin x$，$\arccos x$，$\arctan x$}等的导函数建议大家熟记\gsqstop{}}
+\gsqindentpara{本章是大家熟悉的一章，也是陌生的一章\gsqstop{} 熟悉是因为大家高中学过很多导数的东西，例如单调性、凹凸性，甚至各种切线放缩、洛必达、泰勒公式；但高中很少提及函数的可导性和点态可导，这些内容需要借助极限来解决，希望大家在做本章习题前，\gsqred{先问问自己：这个函数可导吗？如果不可导或者没告诉你是否可导，就不要上来就求导了，一般都是错的\gsqstop{}}(虽然我也会给大家提供这类常见错误的补充定理，但大多数情况用不到，直接按部就班比用超纲定理更简单\gsqstop{})}
+\gsqindentpara{本节只需要记住两件事情：}
+\gsqindentpara{其一是导数的定义$\dm{\gsqred{f'(x)={\displaystyle \lim_{\Delta x\to0}}\,\frac{f(x+\Delta x)-f(x)}{\Delta x}}}$，它经常会各种变形，大家作变量代换即可推导，例如$f'(0)={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)-f(0)}{x-0}$，$f'(1)={\displaystyle \lim\limits_{x\to1}}\,\dfrac{f(x)-f(1)}{x-1}$，\gsqred{和连续一样，导数也分左导数和右导数，也是计算上式的左右极限}；}
+\gsqindentpara{其二是\gsqred{可导必连续，连续未必可导}\gsqstop{} (上册所学的一元函数可以这样说，下册学了多元函数这个说法就不太严谨了)}
+\gsqpart{A}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{填空题\gsqstop{}}
+\gsqgridone{1}{设 $f'(x_{0})$ 存在，则 ${\displaystyle \lim\limits_{h\to 0}}\,\dfrac{f(x_{0}+2h)-f(x_{0})}{h}=$ \underline{\hspace{4cm}}；}
+\gsqgridone{2}{设 $f'(x_{0})$ 存在，则 ${\displaystyle \lim\limits_{h\to 0}}\,\dfrac{f(x_{0}+3h)-f(x_{0}-h)}{h}=$ \underline{\hspace{4cm}}；}
+\gsqgridone{3}{设函数 $f(x)$ 可导，则 ${\displaystyle \lim\limits_{\Delta x\to 0}}\,\dfrac{f^{2}(x+\Delta x)-f^{2}(x)}{\Delta x}=$ \underline{\hspace{4cm}}；}
+\gsqgridone{4}{${\displaystyle \lim\limits_{\Delta x\to 0}}\,\dfrac{f(x_{0}+k\Delta x)-f(x_{0})}{\Delta x}=\dfrac{1}{3}f'(x_{0})\neq 0$，则 $k=$ \underline{\hspace{4cm}}；}
+\gsqgridone{5}{设 $f'(x_{0})$ 存在，$a$ 为常数，则 ${\displaystyle \lim\limits_{\Delta x\to 0}}\,\dfrac{f(x_{0}+a\Delta x)-f(x_{0}-a\Delta x)}{\Delta x}=$ \underline{\hspace{4cm}}\gsqstop{}}
+\gsqanswer{(1) $2f'(x_0)$；(2) $4f'(x_0)$；(3) $2f(x)f'(x)$；(4) $\tfrac13$；(5) $2af'(x_0)$}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{HS}=2{\displaystyle \lim\limits_{h\to0}}\,\dfrac{f(x_0+2h)-f(x_0)}{2h}=2f'(x_0)$}
+\end{gsqpairstart}
+\gsqsubdisp{(2)}{\begin{aligned}[t]
+\mathrm{HS}&=\lim_{h\to0}\frac{f(x_0+3h)-f(x_0)-[f(x_0-h)-f(x_0)]}{h}\\[3pt]
+&=3\lim_{h\to0}\frac{f(x_0+3h)-f(x_0)}{3h}+\lim_{h\to0}\frac{f(x_0-h)-f(x_0)}{-h}=4f'(x_0)
+\end{aligned}}
+\gsqsub{(3)}{$\dm{\mathrm{HS}=\lim_{\Delta x\to0}\frac{[f(x+\Delta x)+f(x)][f(x+\Delta x)-f(x)]}{\Delta x}=f'(x)\lim_{\Delta x\to0}[f(x+\Delta x)+f(x)]=2f(x)f'(x)}$}
+\gsqsub{(4)}{$\dm{\mathrm{LHS}=k\lim_{\Delta x\to0}\frac{f(x_0+k\Delta x)-f(x_0)}{k\Delta x}=kf'(x_0)=\frac{1}{3}f'(x_0)\Rightarrow k=\frac{1}{3}}$\gsqstop{}}
+\gsqsub{(5)}{$\dm{\begin{aligned}[t]\mathrm{HS}&=\lim_{\Delta x\to0}\frac{f(x_0+a\Delta x)-f(x_0)-[f(x_0-a\Delta x)-f(x_0)]}{\Delta x}\\&=a\lim_{\Delta x\to0}\frac{f(x_0+a\Delta x)-f(x_0)}{a\Delta x}+a\lim_{\Delta x\to0}\frac{f(x_0-a\Delta x)-f(x_0)}{-a\Delta x}=2af'(x_0)\end{aligned}}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{用导数定义证明下列等式成立\gsqstop{}}
+\gsqgridtwo{1}{$(\cos x)'=-\sin x$；}{2}{$(\sqrt{1+x^{2}})'=\dfrac{x}{\sqrt{1+x^{2}}}$\gsqstop{}}
+\gsqeditornote{不记得高中是怎么推导初等函数的导数了，应该是直接背的，因为当时不学极限\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{(\cos x)'=\lim_{\Delta x\to0}\frac{\cos(x+\Delta x)-\cos x}{\Delta x}=\lim_{\Delta x\to0}\frac{-2\sin\frac{2x+\Delta x}{2}\sin\frac{\Delta x}{2}}{\Delta x}=-2\sin x\lim_{\Delta x\to0}\frac{\frac{\Delta x}{2}}{\Delta x}=-\sin x}$}
+\end{gsqpairstart}
+\gsqsubdisp{(2)}{\begin{aligned}[t]
+(\sqrt{1+x^2})'&=\lim_{\Delta x\to0}\frac{\sqrt{1+(x+\Delta x)^2}-\sqrt{1+x^2}}{\Delta x}\\[3pt]
+&\xlongequal{\text{有理化}}\lim_{\Delta x\to0}\frac{2x+\Delta x}{\sqrt{1+(x+\Delta x)^2}+\sqrt{1+x^2}}=\frac{x}{\sqrt{1+x^2}}
+\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{求下列函数的导数\gsqstop{}}
+\gsqgridfour{1}{$y=x^{7}$；}{2}{$y=\sqrt[4]{x^{7}}$；}{3}{$y=\dfrac{x^{2}\sqrt[9]{x^{10}}}{\sqrt[4]{x^{3}}}$；}{4}{$y=\sqrt{x^{8}\sqrt{x\sqrt{x}}}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{(x^7)'=\lim_{\Delta x\to0}\frac{(x+\Delta x)^7-x^7}{\Delta x}\xlongequal{\text{二项式定理}}\lim_{\Delta x\to0}\frac{\binom{7}{1}x^6\Delta x}{\Delta x}=7x^6}$\gsqstop{} (高于$\Delta x$的项就不用展了，极限都是零\gsqstop{})}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\dm{\begin{aligned}[t](\sqrt[4]{x^7})'&=\lim_{\Delta x\to0}\frac{\sqrt[4]{(x+\Delta x)^7}-\sqrt[4]{x^7}}{\Delta x}=\lim_{\Delta x\to0}\frac{(x+\Delta x)^7-x^7}{\Delta x\Bigl(\sqrt[4]{(x+\Delta x)^7}+\sqrt[4]{x^7}\Bigr)\Bigl(\sqrt{(x+\Delta x)^7}+\sqrt{x^7}\Bigr)}\\&=\lim_{\Delta x\to0}\frac{7x^6\Delta x}{4\Delta x\sqrt[4]{x^7}\sqrt{x^7}}=\frac{7}{4}x^{\frac{3}{4}}\end{aligned}}$}
+\gsqsub{(3)}{$\dm{\Bigl(x^{\frac{85}{36}}\Bigr)'=\lim_{\Delta x\to0}\frac{(x+\Delta x)^{\frac{85}{36}}-x^{\frac{85}{36}}}{\Delta x}=\frac{85}{36}x^{\frac{49}{36}}}$\gsqstop{}}
+\gsqsub{(4)}{$\dm{\Bigl(x^{\frac{35}{8}}\Bigr)'=\lim_{\Delta x\to0}\frac{(x+\Delta x)^{\frac{35}{8}}-x^{\frac{35}{8}}}{\Delta x}=\frac{35}{8}x^{\frac{27}{8}}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{计算题\gsqstop{}}
+\gsqgridfour{1}{求曲线 $y=\mathrm{e}^{x}$ 在点 $(0,1)$ 处的切线方程和法线方程；}{2}{设 $f(x)$ 在 $x=1$ 处连续，且 ${\displaystyle \lim\limits_{x\to 1}}\,\dfrac{f(x)}{x-1}=2$，求 $f'(1)$；}{3}{设 $f(x)$ 在 $x=0$ 处连续，且 ${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{f(x)}{\sqrt{1+x}-1}=2$，求 $f'(0)$；}{4}{设 $f(x)=(x-a)\varphi(x)$，其中 ${\displaystyle \lim\limits_{x\to a}}\,\varphi(x)=0$，且 $\varphi(a)=2$，求 $f'(a)$；}
+\gsqgridone{5}{设函数对任意 $x$ 都满足 $f(1+x)=af(x)$，且 $f'(0)=b$，其中 $a,b$ 为取定常数，求 $f'(1)$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$k=f'(0)={\mathrm{e}}^0=1$，切线$y=1+x$；法线$y=1-x$\gsqstop{} 法线就是过切点垂直于切线的直线\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{由于这个极限存在且为有限值，因此必须为$\dfrac{0}{0}$，$f(1)=0$\gsqstop{} $f'(1)={\displaystyle \lim\limits_{x\to1}}\,\dfrac{f(x)-f(1)}{x-1}=2$\gsqstop{}}
+\gsqsub{(3)}{同上，分析出$f(0)=0$，而${\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)}{\sqrt{1+x}-1}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)}{\frac{1}{2}x}=2\Rightarrow f(x)\sim x(x\to0)$}
+\begin{gsqsubflow}
+\gsqpara{$f'(0)={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)-f(0)}{x-0}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)}{x}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{x}{x}=1$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{$f'(a)={\displaystyle \lim\limits_{x\to a}}\,\dfrac{f(x)-f(a)}{x-a}={\displaystyle \lim\limits_{x\to a}}\,\dfrac{(x-a)\varphi(x)-0}{x-a}={\displaystyle \lim\limits_{x\to a}}\,\varphi(x)=0$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{这题给$\varphi(a)=2$纯属是迷惑项，和极限没关系，因为可以是可去间断点\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{$f'(1)={\displaystyle \lim\limits_{x\to1}}\,\dfrac{f(x)-f(1)}{x-1}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x+1)-f(1)}{(x+1)-1}$}
+\begin{gsqsubflow}
+\gsqpara{接下来需要弄出$f(1)$，有个条件还没用，那就用一下：$f(1+0)=af(0)\Rightarrow f(1)=af(0)$}
+\gsqpara{进而$f'(1)={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x+1)-f(1)}{(x+1)-1}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{af(x)-af(0)}{(x+1)-1}=a{\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)-f(0)}{x}=af'(0)=ab$\gsqstop{}}
+\gsqnotice{对等式两边取导数是错的，没有说$f$可导\gsqstop{} 另外这些题如果你用了洛必达那肯定是错的，因为洛必达要求去心邻域内可导\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{讨论函数在 $x=0$ 处的连续性与可导性\gsqstop{}}
+\gsqgridone{1}{$y=|\sin x|$；}
+\gsqgridone{2}{$f(x)=\dm{\begin{cases}x^{2}\sin\dfrac{1}{x},&x\neq 0,\\0,&x=0;\end{cases}}$}
+\gsqgridone{3}{$f(x)=\dm{\begin{cases}-x,&x<0,\\x^{2},&x\geqslant 0;\end{cases}}$；}
+\gsqgridone{4}{$f(x)=\dm{\begin{cases}\sin x,&x\geqslant 0,\\x^{3},&x<0.\end{cases}}$}
+\gsqanswer{四个函数在 $x=0$ 处都连续，只有 (2) 可导，且 $f^\prime(0)=0$\gsqstop{}}
+\gsqeditornote{考试有可能会考这种题型\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$y=\dm{\begin{dcases}\sin x,&x\in[2k\pi,(2k+1)\pi]\\-\sin x,&\text{else}\end{dcases}}$，$k\in \mathbb{Z}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{$f(0^-)={\displaystyle \lim\limits_{x\to0^-}}\,(-\sin x)=0$，$f(0^+)={\displaystyle \lim\limits_{x\to0^+}}\,\sin x=0$，$f(0)=0$\gsqstop{}}
+\gsqpara{左右极限相等且为函数值，从而该处连续\gsqstop{}}
+\gsqpara{$f'_-(0)={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{-\sin x-\sin 0}{x-0}=-1$，$f'_+(0)={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{\sin x-\sin 0}{x-0}=1$}
+\gsqpara{左右导数不相等，从而该处不可导\gsqstop{}}
+\gsqeditornote{另外画出函数图像也能看出$x=0$处较为扎手，一点都不光滑，所以肯定不可导\gsqstop{}}
+\gsqnotice{常见错解为$y'=\dm{\begin{dcases}\cos x,&x\in[k\pi,(k+1)\pi]\\-\cos x,&\text{else}\end{dcases}}$，不能上来就求导，因为没说可导性\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$f(0)={\displaystyle \lim\limits_{x\to0}}\,x^2\sin\dfrac{1}{x}=0=f(0)\Rightarrow x=0$处连续；\\$f'(0)={\displaystyle \lim\limits_{x\to0}}\,\dfrac{x^2\sin\frac{1}{x}-0}{x-0}={\displaystyle \lim\limits_{x\to0}}\,x\sin\dfrac{1}{x}=0\Rightarrow x=0$处可导\gsqstop{}}
+\gsqsub{(3)}{$f(0^-)=f(0^+)=0\Rightarrow x=0$处连续}
+\begin{gsqsubflow}
+\gsqpara{$f'_-(0)={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{-x-0}{x-0}=-1$，$f'_+(0)={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{x^2-0}{x-0}=0\Rightarrow x=0$处不可导\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{$f(0^-)=f(0^+)=0\Rightarrow x=0$处连续}
+\begin{gsqsubflow}
+\gsqpara{$f'_-(0)={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{x^3-0}{x-0}=0$，$f'_+(0)={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{\sin x-0}{x-0}=1\Rightarrow x=0$处不可导\gsqstop{}}
+\gsqpara{下面介绍一个补充定理（见\gsqsuppref{11}），知道有这回事就行\gsqstop{}}
+\par\gsqclearwrap
+\end{gsqsubflow}
+\begin{gsqconclusion}[11]{导数极限定理}
+\begin{gsqbox}
+\gsqpara{设$f(x)$在$x=x_0$处\gsqbblue{连续}，$(x_0,x_0+\delta)$(或$(x_0-\delta,x_0)$)内可导，且$\gsqred{{\displaystyle \lim\limits_{x\to x_0^+}}\,f'(x)}$(或$\gsqred{{\displaystyle \lim\limits_{x\to x_0^-}}\,f'(x)}$)存在，则$f(x)$在$x=x_0$处的\gsqbblue{右}(左)导数存在，并有}
+\gsqdisp{\gsqred{f'_+(x_0)={\displaystyle \lim_{x\to x_0^+}}\,f'(x)(\text{或 }f'_-(x_0)={\displaystyle \lim_{x\to x_0^-}}\,f'(x))}}
+\end{gsqbox}
+\gsqpara{由此可见想“上来就求分段函数的导”，要求的条件还是挺多的，大家老老实实用定义吧\gsqstop{} 此外，本定理也阐明了“左右导数”与“导函数的极限”之间的关系\gsqstop{}}
+\end{gsqconclusion}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{证明题\gsqstop{}}
+\gsqgridone{1}{若 $f(x)$ 为偶函数且 $f'(0)$ 存在，则 $f'(0)=0$\gsqstop{}}
+\gsqgridone{2}{在导函数存在的前提下，用导数定义证明：奇函数的导函数是偶函数，偶函数的导函数是奇函数\gsqstop{}}
+\gsqgridone{3}{用导数定义证明：可导的周期函数的导数仍是周期函数，且周期不变\gsqstop{}}
+\gsqeditornote{这几个结论考研数学好像挺常用的\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$f'(0)={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)-f(0)}{x-0}\xlongequal{\text{令 }t=-x}{\displaystyle \lim\limits_{t\to0}}\,\dfrac{f(-t)-f(0)}{-t-0}={\displaystyle \lim\limits_{t\to0}}\,\dfrac{f(t)-f(0)}{-t-0}=-f'(0)$}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{$f'(0)=-f'(0)\Rightarrow f'(0)=0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{设$f(-x)=-f(x)$，$g(-x)=g(x)$，}
+\begin{gsqsubflow}
+\gsqdisp{f'(x)=\lim_{\Delta x\to0}\frac{f(x+\Delta x)-f(x)}{\Delta x}\,,\qquad g'(x)=\lim_{\Delta x\to0}\frac{g(x+\Delta x)-g(x)}{\Delta x}}
+\gsqdisp{\begin{aligned}f'(-x)&=\lim_{\Delta x\to0}\frac{f(-x+\Delta x)-f(-x)}{\Delta x}=\lim_{\Delta x\to0}\frac{-f(x-\Delta x)+f(x)}{\Delta x}=\lim_{-\Delta x\to0}\frac{f(x-\Delta x)-f(x)}{-\Delta x}=f'(x)\gsqstop{}\\ g'(-x)&=\lim_{\Delta x\to0}\frac{g(-x+\Delta x)-g(-x)}{\Delta x}=\lim_{\Delta x\to0}\frac{g(x-\Delta x)-g(x)}{\Delta x}=-\lim_{-\Delta x\to0}\frac{g(x-\Delta x)-g(x)}{-\Delta x}=-g'(x)\gsqstop{}\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$f(x+T)=f(x)$，$f'(x)={\displaystyle \lim\limits_{\Delta x\to0}}\,\dfrac{f(x+\Delta x)-f(x)}{\Delta x}$，}
+\begin{gsqsubflow}
+\gsqdisp{f'(x+T)=\lim_{\Delta x\to0}\frac{f(x+T+\Delta x)-f(x+T)}{\Delta x}=\lim_{\Delta x\to0}\frac{f(x+\Delta x)-f(x)}{\Delta x}=f'(x)\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{设有一根细棒，取棒的一端作为原点，棒上任意点的坐标为 $x$，于是分布在区间 $[0,1]$ 上细棒的质量 $m$ 是 $x$ 的函数 $m=m(x)$\gsqstop{} 应怎样确定细棒在点 $x_{0}$ 处的线密度（对于均匀细棒来说，单位长度细棒的质量叫做这细棒的线密度）？}
+\gsqanswer{$\rho(x_0)=m^\prime(x_0)$\gsqstop{}}
+\gsqeditornote{物理应用考试考得比较少}
+\gsqsolutionmarknote{取细棒的很小一段长度微元$\mathrm{d}x$，设该段的质量微元为$\mathrm{d}m$，则线密度为$\rho=\dfrac{\mathrm{d}m}{\mathrm{d}x}=m'(x)$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{因此求某一点处的线密度即为$m'(x_0)$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{设 $f(x)$ 为可导的周期为 4 的函数，且满足条件}
+\gsqdisp{\lim_{x\to 0}\dfrac{f(1)-f(1-x)}{2x}=-1,}
+\gsqsub{}{求曲线 $y=f(x)$ 在点 $(9,f(9))$ 处的切线斜率和法线斜率\gsqstop{}}
+\gsqanswer{切线斜率为 $-2$，法线斜率为 $\dfrac12$\gsqstop{}}
+\gsqsolutionmarknote{利用第 6 题(3)的结论\gsqstop{}}
+\gsqpara{由题意，$f'(x)=f'(x+4)\Rightarrow f'(9)=f'(1+2\times4)=f'(1)$}
+\end{gsqpairstart}
+\gsqpara{而$f'(1)={\displaystyle \lim\limits_{x\to1}}\,\dfrac{f(x)-f(1)}{x-1}\xlongequal{\text{令 }t=x-1}{\displaystyle \lim\limits_{t\to0}}\,\dfrac{f(t+1)-f(1)}{t+1-1}={\displaystyle \lim\limits_{t\to0}}\,\dfrac{f(t+1)-f(1)}{t}$}
+\gsqpara{由于${\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(1)-f(1-x)}{2x}=-\dfrac{1}{2}{\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(1-x)-f(1)}{x}\xlongequal{\text{令 }t=-x}-\dfrac{1}{2}{\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(1+t)-f(1)}{-t}=-1$}
+\gsqpara{所以$f'(1)={\displaystyle \lim\limits_{t\to0}}\,\dfrac{f(t+1)-f(1)}{t}=-2$\gsqstop{}}
+\gsqpara{因此切线斜率为$-2$，法线斜率为$\dfrac{1}{2}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{设 $f(x)=x(x-1)(x-2)\cdots(x-1\,000)$，求 $f'(0)$\gsqstop{}}
+\gsqanswer{$f'(0)=1000!$\gsqstop{}}
+\gsqeditornote{这题你直接求导就慢了，用定义做是最快的\gsqstop{}}
+\gsqsolutiondisp{f'(0)=\lim_{x\to0}\frac{x(x-1)(x-2)\cdots(x-1000)-0}{x-0}=\lim_{x\to0}(x-1)(x-2)\cdots(x-1000)=1000!\,.}
+\end{gsqpairstart}
+\par\gsqclearwrap
+\begin{gsqconclusion}[12]{Leibniz 公式的运用}
+\gsqpara{Leibniz 公式：若 $u,v$ 都有 $n$ 阶导数，则}
+\gsqdisp{(uv)^{(n)}=\sum_{k=0}^{n}\binom{n}{k}u^{(k)}v^{(n-k)}\gsqstop{}}
+\gsqpara{它把高阶乘积求导化成有限项之和；当其中一个因子是低次多项式时，只有少数项非零，特别适合求乘积型函数在零点处的某阶导数\gsqstop{}}
+\gsqsuppexample{01}{习题 2-1 第 9 题}{$f(x)=x(x-1)(x-2)\cdots(x-1000)$，求 $f'(0)$\gsqstop{} 不必展开；取 $u=x$，$v=(x-1)(x-2)\cdots(x-1000)$，则 $(uv)'=u'v+uv'$，而在 $x=0$ 处 $u(0)=0$，故}
+\gsqdisp{f'(0)=v(0)=(-1)(-2)\cdots(-1000)=1000!.}
+\gsqpara{这正是“提因子法”：它是 Leibniz 公式在零点处的特例，不必把 1000 个因子全部展开\gsqstop{}}
+\gsqsuppexample{02}{}{$f(x)=x^{2}\mathrm{e}^{x}$，求 $f^{(n)}(0)$（$n\geqslant2$）\gsqstop{} 取 $u=x^{2}$，$v=\mathrm{e}^{x}$，则 $u(0)=u'(0)=0$，$u''(0)=2$；Leibniz 公式中只有 $k=2$ 项留下非零值：}
+\gsqdisp{f^{(n)}(0)=\binom{n}{2}u''(0)v^{(n-2)}(0)=n(n-1)\gsqstop{}}
+\gsqpara{若要求一般的 $f^{(n)}(x)$，则三项都要保留：}
+\gsqdisp{(x^{2}\mathrm{e}^{x})^{(n)}=\mathrm{e}^{x}\left[x^{2}+2nx+n(n-1)\right]\gsqstop{}}
+\gsqpara{用法要点：先看哪个因子求几次导会变成零；零点处求导时，优先把 $(x-x_0)$ 提出来，或用 Leibniz 公式只保留非零项\gsqstop{}}
+\end{gsqconclusion}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{设 $f(x)$ 在 $x=1$ 处可导，且 $f(1)=0$，$f'(1)=2$，求 ${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{f(\sin^{2}x+\cos x)}{x\tan x\cos x}$\gsqstop{}}
+\gsqanswer{$1$\gsqstop{}}
+\gsqeditornote{本题做法很多，个人推荐后面学了 Taylor 展开后用法二\gsqstop{}}
+\gsqsolutionmarknote{\gsqmethodinline{法一：凑导数定义}}
+\gsqdisp{\begin{aligned}\mathrm{HS}&\xlongequal{\frac{1}{\cos x}\text{非零因子代入}}\lim_{x\to0}\frac{f(\sin^2 x+\cos x)}{x^2}=\lim_{x\to0}\frac{f(\sin^2 x+\cos x)-f(1)}{\sin^2 x+\cos x-1}\cdot\frac{\sin^2 x+\cos x-1}{x^2}\\&=f'(1)\lim_{x\to0}\frac{\sin^2 x+\cos x-1}{x^2}=f'(1)\left(\lim_{x\to0}\frac{\sin^2 x}{x^2}+\lim_{x\to0}\frac{\cos x-1}{x^2}\right)=f'(1)\left(1-\frac{1}{2}\right)=\frac{f'(1)}{2}=1.\end{aligned}}
+\end{gsqpairstart}
+\gsqmethod{法二：Taylor 展开}
+\gsqdisp{\begin{aligned}\mathrm{HS}&\xlongequal{\frac{1}{\cos x}\text{非零因子代入}}\lim_{x\to0}\frac{f(\sin^2 x+\cos x)}{x^2}\xlongequal{\text{在}1\text{处展开}}\lim_{x\to0}\frac{f(1)+f'(1)(\sin^2 x+\cos x-1)+o(\sin^2 x+\cos x-1)}{x^2}\\&=\lim_{x\to0}\frac{2(\sin^2 x+\cos x-1)+o(\sin^2 x+\cos x-1)}{x^2}=2\lim_{x\to0}\left(\frac{\sin^2 x}{x^2}+\lim_{x\to0}\frac{-\frac{1}{2}x^2}{x^2}\right)=1.\end{aligned}}
+\gsqpara{\gsqred{这题依然不能洛，因为没有说$x=1$的去心邻域内可导\gsqstop{}}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{设 $f(x)=\dm{\begin{cases}g(x)\sin\dfrac{1}{x},&x\neq 0,\\0,&x=0,\end{cases}}$ 且 $g(0)=g'(0)=0$，求 $f'(0)$\gsqstop{}}
+\gsqanswer{$f'(0)=0$\gsqstop{}}
+\gsqnotice{切忌直接求导，老老实实按定义走\gsqstop{}}
+\gsqsolutiondisp{g'(0)=\lim_{x\to0}\frac{g(x)-g(0)}{x-0}=\lim_{x\to0}\frac{g(x)}{x}=0\,,\quad f'(0)=\lim_{x\to0}\frac{g(x)\sin\frac{1}{x}-0}{x-0}=\lim_{x\to0}\frac{g(x)}{x}\cdot\sin\frac{1}{x}\xlongequal{\text{无穷小}\times\text{有界}}0.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{确定 $a$ 和 $b$ 的值，使}
+\gsqdisp{f(x)=\begin{cases}\mathrm{e}^{ax}-1,&x<0,\\b(1+\sin x)+a+2,&x\geqslant 0\end{cases}}
+\gsqsub{}{在点 $x=0$ 处可导\gsqstop{}}
+\gsqanswer{$a=b=-1$\gsqstop{}}
+\gsqeditornote{像是考试很喜欢考的类型捏\gsqstop{}}
+\gsqsolutionmarknote{可导必连续，因此首先需要考察$x=0$的连续性\gsqstop{} $f(0^-)=0=f(0^+)=b+a+2$}
+\end{gsqpairstart}
+\gsqpara{接下来考虑$x=0$的可导性\gsqstop{} $f'_-(0)={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{{\mathrm{e}}^{ax}-1}{x}=a=f'_+(0)={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{b(1+\sin x)+a+2}{x}={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{b\sin x}{x}=b$\gsqstop{}}
+\gsqpara{从而解得$a=b=-1$\gsqstop{}}
+\end{gsqpairstart}

@@ -1,0 +1,157 @@
+% !TEX root = ../../preview/xiti7-2.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 7-2 —— 参考 PDF p.302 下半–p.308 上半
+\gsqsection{1}{7-2}{By.wjz}
+\gsqeditor{本节主要介绍了\gsqred{二元函数连续性}的概念，其中比较重要的问题就是如何\gsqred{求二重极限}\gsqstop{} 上册中介绍的一些\gsqred{等价无穷小等技巧在二重极限中部分仍然适用}\gsqstop{} 这里推荐大家使用\gsqred{极坐标}的方法去做，非常无脑且简单\gsqstop{}}
+\gsqindentpara{此外，二元连续函数也有类似于一元函数的性质，比如有界性、最值定理和介值定理，可以类比记忆\gsqstop{}}
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{求下列极限\gsqstop{}}
+\gsqgridfour{1}{$\dm{\lim_{(x,y)\to(1,2)}\frac{xy}{x^{2}+1}}$；}{2}{$\dm{\lim_{(x,y)\to(0,0)}\frac{\sqrt{xy+1}-1}{xy}}$；}{3}{$\dm{\lim_{(x,y)\to(0,0)}\frac{1-\cos(x^{2}+y^{2})}{(x^{2}+y^{2})^{2}}}$；}{4}{$\dm{\lim_{(x,y)\to(1,0)}\left(1+\frac{y}{x}\right)^{\frac{2}{y}}}$\gsqstop{}}
+\gsqanswer{(1) $1$；(2) $\dfrac12$；(3) $\dfrac12$；(4) $\mathrm{e}^2$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{这是连续函数，且不是未定式，可以直接代值\gsqstop{} $\mathrm{HS}=\dm{\frac{1\times2}{1^2+1}=1}$}
+\end{gsqpairstart}
+\gsqsub{(2)}{视 $xy\to0$ 为整体，再使用等价无穷小\gsqstop{} $\mathrm{HS}\xlongequal{(1+t)^\alpha-1\sim\alpha t}\dm{\lim_{(x,y)\to(0,0)}\frac{\frac12xy}{xy}=\frac12}$\gsqstop{}}
+\gsqsub{(3)}{视 $x^2+y^2\to0$ 为整体\gsqstop{} $\mathrm{HS}\xlongequal{1-\cos t\sim\frac{t^2}{2}}\dm{\lim_{(x,y)\to(0,0)}\frac{\frac12(x^2+y^2)^2}{(x^2+y^2)^2}=\frac12}$\gsqstop{}}
+\gsqsub{(4)}{$1^\infty$，用指对恒等式\gsqstop{} $\dm{\mathrm{HS}=\lim_{(x,y)\to(1,0)}\exp\Bigl\{\frac2y\ln\Bigl(1+\frac yx\Bigr)\Bigr\}=\lim_{(x,y)\to(1,0)}\exp\Bigl\{\frac2y\cdot\frac yx\Bigr\}=\lim_{x\to1}{\mathrm{e}}^{\frac2x}={\mathrm{e}}^2}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{证明下列极限不存在\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\lim_{(x,y)\to(0,0)}\frac{xy}{x+y}}$；}{2}{$\dm{\lim_{(x,y)\to(0,0)}\frac{x^{2}-y^{2}}{x^{2}+y^{2}}}$\gsqstop{}}
+\gsqsolutionmarknote{分别选取两条路径，比较所得的极限\gsqstop{} 具体计算见下方\gsqsuppref{61}的前两例\gsqstop{}}
+\end{gsqpairstart}
+\par\gsqclearwrap
+\begin{gsqconclusion}[61]{使用极坐标换元计算二重极限}
+\gsqpara{二重极限 $\dm{\lim\limits_{(x,y)\to(x_0,y_0)}f(x,y)=A}$ 存在是指，$P(x,y)$ 以\gsqred{任何路径}趋于 $P_0(x_0,y_0)$，该极限都存在且相等；那么反之，如果能够找到 2 条这样的路径 $y=f_i(x)\ (i=1,2)$，使得}
+\gsqdisp{\lim_{\substack{(x,y)\to(x_0,y_0)\\y=f_1(x)}}f(x,y)\neq\lim_{\substack{(x,y)\to(x_0,y_0)\\y=f_2(x)}}f(x,y)\ \text{或某个}\ \lim_{\substack{(x,y)\to(x_0,y_0)\\y=f_i(x)}}f(x,y)\text{不存在}}
+\gsqpara{则二重极限不存在\gsqstop{}}
+\gsqpara{因此，若要说明二重极限不存在，选好路径 $y=f_i(x)$ 是十分重要的\gsqstop{}}
+\gsqpara{对于 $f_i$ 的选择，一般可尝试如下方法：}
+\gsqpara{(1) 置 $x=x_0$ 或 $y=y_0$，变为一重极限计算；}
+\gsqpara{(2) 尝试直线路径 $y=k(x-a)+b$，一般选 $y=kx$；}
+\gsqpara{(3) 进行\gsqred{齐次化}，即取路径换元后分子分母中极限变量的最高次数相等，例如}
+\gsqpara*{\hspace*{2em}i.\quad $\dm{\frac{xy^2}{x^2+y^4}}$，就可以考虑取 $\dm{x=ky^2\Rightarrow\frac{ky^4}{(1+k^2)y^4}=\frac{k}{1+k^2}}$；}
+\gsqpara*{\hspace*{2em}ii.\quad $\dm{\frac{xy}{x+y}}$，取 $\dm{y=\frac{-x}{1+x}\Rightarrow\frac{xy}{x+y}=\frac{\frac{-x^2}{1+x}}{x+\frac{-x}{1+x}}=-1}$，这样就间接地构成齐次\gsqstop{}}
+\gsqpara{(4) 如果所选路径使分母为零或对数的真数非正，就要换一条路径\gsqstop{} \gsqred{只能沿定义域内的路径考察极限}\gsqstop{}}
+\gsqpara{此外，计算二重极限时也可以放缩，然后使用\gsqred{夹逼准则}\gsqstop{}}
+\gsqeditornote{但是有的同学就要问了，我放缩夹不出来，也想不到上面的路径取法怎么办啊？？诚然，有时编者也想不到，所以下面为大家介绍\gsqred{更为无脑的办法：极坐标换元}\gsqstop{}}
+\gsqpara{对于二重极限 $\dm{\lim\limits_{(x,y)\to(x_0,y_0)}f(x,y)}$，作极坐标换元，令 $\dm{\begin{cases}x-x_0=r\cos\theta\\ y-y_0=r\sin\theta\end{cases}}$\gsqstop{}}
+\gsqpara{其中，$r\to0^+$ 代表 $P$ 趋于 $P_0$；而 $\theta=\theta(r)$ 代表以任何路径趋近于 $P_0$，通常是赋常值函数说明极限不存在\gsqstop{}}
+\gsqnotice{注意，使用极坐标代换后我们实际上是把极限变量从 $x,y$ 变为了\gsqred{单变量} $r$，此处的 $\theta$ 也是关于 $r$ 的函数，你可以视为是一个可以\gsqred{取任意形式的函数}，但要保证所取的点在原函数的定义域内\gsqstop{}}
+\gsqpara{因此，如果二重极限使用极坐标换元后：}
+\gsqpara{(1) 最后的结果约去了 $r$，\gsqred{只剩余了含 $\theta$ 的非定值表达式}，而又由于 $\theta$ 是任意形式的函数，从而以不同路径趋于 $P_0$，二重极限的值也不同，从而极限不存在；}
+\gsqpara{(2) 若某个角度使原式无意义，不能据此判定极限不存在\gsqstop{} 可让 $\theta$ 随 $r$ 变化，从定义域内逼近这个方向，比较不同路径上的极限；}
+\gsqpara{(3) 若极限存在，化到最后可能是约去了 $r,\theta$ 的\gsqred{常数}，或者是\gsqred{无穷小×有界}的形式\gsqstop{}}
+\gsqpara{(4) 若赋值时出现了 $\dm{\frac00}$ 等形式的未定式，此时无法判断极限是否存在，需要寻找\gsqred{“更好的”极坐标换元法}\gsqstop{}}
+\gsqpara{对于上述可能存在的四种情形，我们分别举例说明\gsqstop{}}
+\gsqsuppexample{01}{习题 7-2 第 2(1) 题}{$\dm{\lim\limits_{(x,y)\to(0,0)}\frac{xy}{x+y}}$}
+\gsqmethod{法一：极坐标换元}
+\gsqdisp{\lim_{(x,y)\to(0,0)}\frac{xy}{x+y}=\lim_{r\to0^+}\frac{r^2\cos\theta\sin\theta}{r(\cos\theta+\sin\theta)}=\lim_{r\to0^+}r\frac{\cos\theta\sin\theta}{\cos\theta+\sin\theta}}
+\gsqpara*{取 $\theta=0$，上式为 $0$；取 $\theta=-\dfrac{\pi}{4}+r$，则 $\cos\theta+\sin\theta=\sqrt2\sin r$，上式趋于 $-\dfrac1{2\sqrt2}$\gsqstop{} 两条路径所得极限不同，故二重极限不存在\gsqstop{}}
+\gsqmethod{法二：取路径}
+\gsqpara*{取 $k\ne-1$，则 $\dm{\lim_{\substack{(x,y)\to(0,0)\\y=kx}}\frac{kx^2}{(1+k)x}=\lim_{x\to0}\frac{kx}{1+k}=0}$，\ $\dm{\lim_{\substack{(x,y)\to(0,0)\\y=\frac{-x}{1+x}}}\frac{\frac{-x^2}{1+x}}{x+\frac{-x}{1+x}}=-1}$，故极限不存在\gsqstop{}}
+\gsqnotice{$y=-x$ 不在原函数的定义域内，不能用这条直线证明极限不存在\gsqstop{}}
+\gsqsuppexample{02}{习题 7-2 第 2(2) 题}{$\dm{\lim\limits_{(x,y)\to(0,0)}\frac{x^2-y^2}{x^2+y^2}}$}
+\gsqmethod{法一：极坐标换元}
+\gsqdisp{\lim_{(x,y)\to(0,0)}\frac{x^2-y^2}{x^2+y^2}=\lim_{r\to0^+}\frac{r^2(\cos^2\theta-\sin^2\theta)}{r^2}=\cos^2\theta-\sin^2\theta}
+\gsqpara*{$\theta$ 取不同值时极限也不同，例如 $\theta=0$，$\mathrm{HS}=1$；$\theta=\dfrac{\pi}{2}$，$\mathrm{HS}=-1$，故极限不存在\gsqstop{}}
+\gsqmethod{法二：取路径}
+\gsqpara*{$\dm{\lim_{\substack{(x,y)\to(0,0)\\y=kx}}\frac{(1-k^2)x^2}{(1+k^2)x^2}=\frac{1-k^2}{1+k^2}}$ 非定值，故极限不存在\gsqstop{}}
+\gsqsuppexample{03}{极坐标代换·极限存在}{$\dm{\lim\limits_{(x,y)\to(0,0)}\frac{xy^2\sin ky}{x^2+y^4}}$，$k$ 为常数\gsqstop{}}
+\gsqmethod{法一：极坐标换元}
+\gsqpara*{由于本题的式子特性，作换元 $x=r\cos\theta$，\gsqgreen{$y^2=r\sin\theta$}，于是}
+\gsqdisp{\mathrm{HS}=\lim_{r\to0^+}\frac{r^2\cos\theta\sin\theta\sin(\pm k\sqrt{r\sin\theta})}{r^2}=\lim_{r\to0^+}\cos\theta\sin\theta\sin(\pm k\sqrt{r\sin\theta})\xlongequal{\text{无穷小}\times\text{有界}}0.}
+\gsqpara*{这里 $r\to0^+$，$\sin(\pm k\sqrt{r\sin\theta})\to0$ 为无穷小，$\cos\theta\sin\theta$ 有界\gsqstop{}}
+\gsqeditornote{本题实际上也告诉大家，\gsqred{极坐标换元不一定非要死死地按照原教义来，要具体问题具体分析，根据题目的形式灵活变通\gsqstop{}}}
+\gsqmethod{法二：夹逼准则}
+\gsqpara*{利用均值不等式，有}
+\gsqdisp{\left|\frac{xy^2\sin ky}{x^2+y^4}\right|\leqslant\left|\frac{xy^2}{2\sqrt{x^2y^4}}\sin ky\right|=\frac12|\sin ky|\to0\ (y\to0),}
+\gsqpara*{因此 $\mathrm{HS}=0$\gsqstop{}}
+\gsqnotice{当然了，也有的同学想这样放缩：$\dm{\left|\frac{xy^2\sin ky}{x^2+y^4}\right|\leqslant\left|\frac{xy^2}{x^2+y^4}\right|}$，这就需要计算下一题这个极限，\gsqred{这个极限实际上是不存在的，因此这样放缩是夹不出来的}，具体请看下面的步骤\gsqstop{}}
+\gsqsuppexample{04}{极坐标代换·易错题}{判断 $\dm{\lim\limits_{(x,y)\to(0,0)}\frac{x^2y}{x^4+y^2}}$ 是否存在\gsqstop{}}
+\gsqmethod{法一：极坐标换元}
+\gsqdisp{\mathrm{HS}=\lim_{r\to0^+}\frac{r^3\cos^2\theta\sin\theta}{r^2(r^2\cos^4\theta+\sin^2\theta)}=\lim_{r\to0^+}\frac{r\cos^2\theta\sin\theta}{r^2\cos^4\theta+\sin^2\theta}}
+\gsqpara*{固定 $\theta$ 时，上式均趋于 $0$，但只考察直线还不能断定二重极限存在\gsqstop{} 因此，我们需要\gsqred{寻找“更好的”极坐标换元法，来构造齐次项}\gsqstop{}}
+\gsqpara*{实际上，本题的极坐标必须这样换元：令 \gsqgreen{$x^2=r\cos\theta$}，\gsqgreen{$y=r\sin\theta$}，这样分母就凑出了 $r^2$，从而可以约去分母，}
+\gsqdisp{\mathrm{HS}=\lim_{r\to0^+}\frac{r^2\cos\theta\sin\theta}{r^2}=\cos\theta\sin\theta.}
+\gsqpara*{而 $\cos\theta\sin\theta$ 非定值，从而极限不存在\gsqstop{}}
+\gsqmethod{法二：取路径}
+\gsqpara*{$\dm{\lim_{\substack{(x,y)\to(0,0)\\y=kx^2}}\frac{kx^4}{(1+k^2)x^4}=\frac{k}{1+k^2}}$ 非定值，极限不存在\gsqstop{}}
+\gsqeditornote{\gsqsuppref{61} 中举的部分例子比较有难度，实际上考试应该是考不到这么难的，但我们学习的时候还是需要见识这类题型，考试的时候才能从容不迫\gsqstop{} 如果上述的所有例子你都理解了，那么本节，或者说考试的所有二重极限也不存在什么难题了\gsqstop{}}
+\gsqpara{综上所述，虽然极坐标换元比较无脑通用，但需要大家记住上述的三条情形的注意事项\gsqstop{} 大家利用极坐标换元时要注意观察式子形式，从而灵活进行换元\gsqstop{} 但有时，与极坐标代换相比，使用取路径的方法反而更简单，这需要大家自行斟酌使用何种方法\gsqstop{}}
+\gsqpara*{\gsqgreen{\textbf{[有关极坐标计算二重极限的一些说明]}}\ 部分讲台没有介绍这个方法，个别老师可能会提到“极坐标代换只能证明极限不存在，但不能说明极限存在，因为形如 $\dm{\begin{cases}x=r\cos\theta\\ y=r\sin\theta\end{cases}}$ 的代换相当于只沿着直线路径 $y=\tan\theta\cdot x$ 考察极限的存在性，不能说明沿着其他任意路径极限也存在”\gsqstop{}}
+\gsqpara{\gsqred{这种观点是有问题的}，因为本方法中我们声明 $\theta=\theta(r)$，本身就意味着 $\theta$ 是 $r$ 的任意函数，\gsqred{没有缺失任何自由度，也就囊括了所有路径}，不单单只是认为 $\forall\theta\in[0,2\pi]$ 的直线路径(对应于固定 $\theta$ 为常数这一情形，通常我们用于说明极限不存在)\gsqstop{} 综上所述，\gsqgreen{使用合适的极坐标代换计算二重极限是完全没有问题的}\gsqstop{} 实际上，二重极限若存在的话，一般都是零，就算部分老师不认可此方法，也可以用极坐标快速算出结果，然后反推夹逼准则放缩的形式；而由于证明极限不存在只需说明路径的存在性，因此即使借助极坐标赋常值函数(取直线路径)的方法也是正确的\gsqstop{}}
+\end{gsqconclusion}
+\begin{gsqpairstart}
+\gsqquestion{3}{求函数 $\dm{z=\frac{y^{2}+2x}{y^{2}-3x}}$ 的间断点\gsqstop{}}
+\gsqanswer{间断点集为 $\{(x,y)\mid y^2=3x\}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{求函数 $z=\tan(x^{2}+y^{2})$ 的间断点\gsqstop{}}
+\gsqanswer{间断点集为 $\displaystyle\Bigl\{(x,y)\mid x^2+y^2=\frac{\pi}{2}+k\pi,\ k\in\mathbb{Z}\Bigr\}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{证明：函数 $\dm{f(x,y)=\begin{cases}\frac{2xy}{x^{2}+y^{2}}, & x^{2}+y^{2}\ne 0, \\ 0, & x^{2}+y^{2}=0\end{cases}}$ 在点 $(0,0)$ 处不连续\gsqstop{}}
+\gsqsolutionmarknote{该处极限值等于函数值就连续\gsqstop{}}
+\gsqpara*{考察 $\dm{\lim\limits_{(x,y)\to(0,0)}f(x,y)}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqmethod{法一：极坐标代换}
+\gsqpara*{$\dm{\lim_{(x,y)\to(0,0)}f(x,y)=\lim_{r\to0^+}\frac{2r^2\cos\theta\sin\theta}{r^2}=2\cos\theta\sin\theta}$ 非定值，从而极限不存在\gsqstop{} 故 $f(x,y)$ 在 $(0,0)$ 处不连续\gsqstop{}}
+\gsqmethod{法二：取路径}
+\gsqpara*{$\dm{\lim_{\substack{(x,y)\to(0,0)\\y=kx}}f(x,y)=\lim_{\substack{(x,y)\to(0,0)\\y=kx}}\frac{2kx^2}{(1+k^2)x^2}=\frac{2k}{1+k^2}}$ 非定值，从而极限不存在\gsqstop{} 故 $f(x,y)$ 在 $(0,0)$ 处不连续\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{证明：$\dm{\lim_{(x,y)\to(0,0)}\frac{xy}{\sqrt{x^{2}+y^{2}}}=0}$\gsqstop{}}
+\gsqsolutionlead{\gsqmethodinline{法一：极坐标代换}}{}
+\gsqpara*{$\dm{\mathrm{HS}=\lim_{r\to0^+}\frac{r^2\cos\theta\sin\theta}{r}=\lim_{r\to0^+}r\cos\theta\sin\theta\xlongequal{\text{无穷小}\times\text{有界}}0}$，故原极限为 $0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqmethod{法二：夹逼准则}
+\gsqpara*{$\dm{\left|\frac{xy}{\sqrt{x^2+y^2}}\right|\leqslant\frac{|xy|}{\sqrt{2\sqrt{x^2y^2}}}=\sqrt{\frac{|xy|}{2}}\to0}$，由夹逼准则即可得证\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{求下列极限\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\lim_{(x,y)\to(0,0)}\frac{\mathrm{e}^{xy}-1}{\cos^{2}x+\sin^{2}x}}$；}{2}{$\dm{\lim_{(x,y)\to(1,1)}\frac{\ln\left(\frac{x^{2}+y^{2}}{xy}\right)-1}{(x-1)^{2}+y^{2}}}$；}
+\gsqgridtwo{3}{$\dm{\lim_{(x,y)\to(0,0)}(\sqrt[3]{x}+y)\sin\frac{1}{x}\cos\frac{1}{y}}$；}{4}{$\dm{\lim_{(x,y)\to(0,0)}\frac{\sqrt{x^{2}y^{2}+1}-1}{x^{2}+y^{2}}}$；}
+\gsqgridtwo{5}{$\dm{\lim_{(x,y)\to(0,0)}(1+x^{2}y^{2})^{\frac{1}{x^{2}+y^{2}}}}$；}{6}{$\dm{\lim_{(x,y)\to(0,0)}\frac{\sin(x^{4}+y^{4})}{x^{2}+y^{2}}}$\gsqstop{}}
+\gsqanswer{(1) $0$；(2) $\ln 2-1$；(3) $0$；(4) $0$；(5) $1$；(6) $0$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{\mathrm{HS}=\lim_{(x,y)\to(0,0)}\frac{{\mathrm{e}}^{xy}-1}{1}\xlongequal{{\mathrm{e}}^t-1\sim t}\lim_{(x,y)\to(0,0)}xy=0}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\dm{\mathrm{HS}=\frac{\ln\Bigl(\frac{1^2+1^2}{1\times1}\Bigr)-1}{(1-1)^2+1^2}=\ln2-1}$\gsqstop{}}
+\gsqsub{(3)}{$(x,y)\to(0,0)$，$\sqrt[3]{x}+y\to0$，$\sin\dfrac1x\cos\dfrac1y$ 是有界量，从而极限为零\gsqstop{}}
+\gsqsub{(4)}{$\dm{\mathrm{HS}=\lim_{(x,y)\to(0,0)}\frac{\frac12x^2y^2}{x^2+y^2}=\frac12\lim_{\rho\to0^+}\frac{\rho^4\cos^2\theta\sin^2\theta}{\rho^2}=\frac12\lim_{\rho\to0^+}\rho^2\cos^2\theta\sin^2\theta=0}$\gsqstop{}}
+\gsqsub{(5)}{$\dm{\begin{aligned}[t]\mathrm{HS}&=\lim_{(x,y)\to(0,0)}\exp\Bigl\{\frac{\ln(1+x^2y^2)}{x^2+y^2}\Bigr\}=\lim_{(x,y)\to(0,0)}\exp\Bigl\{\frac{x^2y^2}{x^2+y^2}\Bigr\}\\&=\lim_{\rho\to0^+}\exp\Bigl\{\frac{\rho^4\cos^2\theta\sin^2\theta}{\rho^2}\Bigr\}=\lim_{\rho\to0^+}\exp\{\rho^2\cos^2\theta\sin^2\theta\}={\mathrm{e}}^0=1.\end{aligned}}$}
+\gsqsub{(6)}{$\dm{\mathrm{HS}=\lim_{(x,y)\to(0,0)}\frac{x^4+y^4}{x^2+y^2}=\lim_{\rho\to0^+}\frac{\rho^4(\cos^4\theta+\sin^4\theta)}{\rho^2}=\lim_{\rho\to0^+}\rho^2(\cos^4\theta+\sin^4\theta)=0}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{设\gsqdisp{f(x,y)=\begin{cases}xy\frac{x^{2}-y^{2}}{x^{2}+y^{2}}, & x^{2}+y^{2}\ne 0, \\ 0, & x^{2}+y^{2}=0,\end{cases}}证明：$\dm{\lim_{(x,y)\to(0,0)}f(x,y)=0}$\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]\lim_{(x,y)\to(0,0)}f(x,y)&=\lim_{(x,y)\to(0,0)}xy\frac{x^2-y^2}{x^2+y^2}\\&=\lim_{\rho\to0^+}\frac{\rho^4\cos\theta\sin\theta(\cos^2\theta-\sin^2\theta)}{\rho^2}\\&=\lim_{\rho\to0^+}\rho^2\cos\theta\sin\theta(\cos^2\theta-\sin^2\theta)=0.\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{下列极限是否存在？若存在，求其极限\gsqstop{}}
+\gsqgridthree{1}{$\dm{\lim_{(x,y)\to(0,0)}(1+xy)^{\frac{1}{x+y}}(x+y\ne 0)}$；}{2}{$\dm{\lim_{(x,y)\to(0,0)}\frac{x^{2}y^{2}}{x^{2}y^{2}+(x-y)^{2}}}$；}{3}{$\dm{\lim_{(x,y)\to(0,0)}\frac{x^{4}+3x^{2}y^{2}+2xy^{3}}{(x^{2}+y^{2})^{2}}}$\gsqstop{}}
+\gsqanswer{(1)～(3) 均不存在\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{\begin{aligned}[t]\mathrm{HS}&=\lim_{(x,y)\to(0,0)}\exp\Bigl\{\frac{\ln(1+xy)}{x+y}\Bigr\}=\lim_{(x,y)\to(0,0)}\exp\Bigl\{\frac{xy}{x+y}\Bigr\}=\lim_{\rho\to0^+}\exp\Bigl\{\frac{\rho^2\cos\theta\sin\theta}{\rho(\cos\theta+\sin\theta)}\Bigr\}\\&=\lim_{\rho\to0^+}\exp\Bigl\{\frac{\rho\cos\theta\sin\theta}{\cos\theta+\sin\theta}\Bigr\}\gsqstop{}\end{aligned}}$}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqnotice{取 $\theta=\dfrac{3\pi}{4}$ 时，$x+y=0$，对应的直线不在定义域内\gsqstop{} 要证明极限不存在，须另选定义域内的路径\gsqstop{}}
+\gsqpara{实际上，不难注意到 $\mathrm{HS}=\dm{\lim_{\substack{x\to0\\y=x}}\exp\Bigl\{\frac{x^2}{2x}\Bigr\}=1}$；$\mathrm{HS}=\dm{\lim_{\substack{x\to0\\ \gsqred{y=x^2-x}}}\exp\Bigl\{\frac{x^3-x^2}{x^2}\Bigr\}={\mathrm{e}}^{-1}}$，两条路径所得极限不同，故原极限不存在\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$\dm{\begin{aligned}[t]\mathrm{HS}&=\lim_{\rho\to0^+}\frac{\rho^4\cos^2\theta\sin^2\theta}{\rho^4\cos^2\theta\sin^2\theta+\rho^2(\cos\theta-\sin\theta)^2}=\lim_{\rho\to0^+}\frac{\rho^2\sin^22\theta}{\rho^2\sin^22\theta-4\sin2\theta+4}\end{aligned}}$}
+\begin{gsqsubflow}
+\gsqpara{取 $\theta=\dfrac{\pi}{4}$，则 $\mathrm{HS}=\dm{\lim_{\rho\to0^+}\frac{\rho^2}{\rho^2}=1}$；取 $\theta=0$，则 $\mathrm{HS}=\dm{\lim_{\rho\to0^+}\frac{\rho^2\cdot0}{\rho^2\cdot0-0+4}=0}$\gsqstop{}}
+\gsqpara{这说明极限的值与 $\theta$ 有关，所以极限不存在\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$\dm{\mathrm{HS}=\lim_{\rho\to0^+}\frac{\rho^4\cos^4\theta+3\rho^4\cos^2\theta\sin^2\theta+2\rho^4\cos\theta\sin^3\theta}{\rho^4}=\cos^4\theta+3\cos^2\theta\sin^2\theta+2\cos\theta\sin^3\theta}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{显然极限的值与 $\theta$ 有关，所以极限不存在\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}

@@ -1,0 +1,148 @@
+% !TEX root = ../../preview/zongxiti2.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 总习题二 —— 参考 PDF p.64 下部–p.67
+\gsqsection{2}{二}{By.wjz}
+\begin{gsqpairstart}
+\gsqquestion{1}{讨论下列函数在 $x=0$ 处的连续性与可导性\gsqstop{}}
+\gsqgridone{1}{$f(x)=\begin{cases}\sin x,&x<0,\\\ln(1+x),&x\geqslant 0;\end{cases}$；}
+\gsqgridone{2}{$y=\begin{cases}\dfrac{x}{1+\mathrm{e}^{\frac{1}{x}}},&x\neq 0,\\0,&x=0;\end{cases}$}
+\gsqgridone{3}{$f(x)=\begin{cases}\sqrt{|x|}\sin\dfrac{1}{x^{2}},&x\neq 0,\\0,&x=0;\end{cases}$；}
+\gsqgridone{4}{$f(x)=\begin{cases}x^{a}\sin\dfrac{1}{x},&x\neq 0,\\0,&x=0.\end{cases}$}
+\gsqanswer{(1) 连续且可导；(2)、(3) 连续但不可导；(4) 当 $a>0$ 时连续，当 $a>1$ 时可导（在原式有实数意义的范围内讨论）\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{连续性：$f(0^-)=f(0^+)=0\Rightarrow f(0^-)=f(0^+)\Rightarrow x=0$处连续\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{可导性：$f'_-(0)={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{\sin x-\ln(1+0)}{x-0}=1$，$f'_+(0)={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{\ln(1+x)-\ln(1+0)}{x-0}=1$}
+\gsqpara{$\Rightarrow f'_-(0)=f'_+(0)\Rightarrow x=0$处可导\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{看到$\dfrac{1}{x}$，想到分左右极限讨论\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{$x\to0^-$，$\dfrac{1}{x}\to-\infty$，${\mathrm{e}}^{\frac{1}{x}}\to0\Rightarrow f(0^-)=0$；$x\to0^+$，$\dfrac{1}{x}\to+\infty$，${\mathrm{e}}^{\frac{1}{x}}\to+\infty\Rightarrow f(0^+)=0$；}
+\gsqpara{由于$f(0^-)=f(0^+)=0$，所以$f(x)$在$x=0$处连续\gsqstop{}}
+\gsqpara{可导性：$f'_-(0)={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{\frac{x}{1+{\mathrm{e}}^{\frac{1}{x}}}}{x}={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{1}{1+{\mathrm{e}}^{\frac{1}{x}}}=1$，$f'_+(0)={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{\frac{x}{1+{\mathrm{e}}^{\frac{1}{x}}}}{x}={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{1}{1+{\mathrm{e}}^{\frac{1}{x}}}=0$}
+\gsqpara{所以$f(x)$在$x=0$处不可导\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{${\displaystyle \lim\limits_{x\to0}}\,f(x)={\displaystyle \lim\limits_{x\to0}}\,\sqrt{|x|}\sin\dfrac{1}{x^2}=0=f(0)\Rightarrow f(x)$在$x=0$处连续\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\frac{f(x)-f(0)}{x}=\frac{\sqrt{|x|}}{x}\sin\frac1{x^2}.}
+\gsqpara{当 $x\to0^+$ 时，差商在 $x=(2n\pi+\frac{\pi}{2})^{-1/2}$ 处趋于 $+\infty$，在 $x=(n\pi)^{-1/2}$ 处恒为零，故 $f$ 在 $x=0$ 处不可导\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{当${\displaystyle \lim\limits_{x\to0}}\,f(x)={\displaystyle \lim\limits_{x\to0}}\,x^a\sin\dfrac{1}{x}=0$时，$f(x)$在$x=0$处连续$\Rightarrow{\displaystyle \lim\limits_{x\to0}}\,x^a=0\Rightarrow a>0$}
+\begin{gsqsubflow}
+\gsqpara{若$a\leqslant0$，$f(x)=\dm{\begin{dcases}x^a\sin\frac{1}{x},&x\ne0\\0,&x=0\end{dcases}}$，${\displaystyle \lim\limits_{x\to0}}\,x^a\sin\dfrac{1}{x}\ne0$，$f(x)$在$x=0$处显然间断\gsqstop{}}
+\gsqpara{因此只有$a>0$时，$f(x)$在$x=0$处连续\gsqstop{}}
+\gsqpara{对于可导性，$f'(0)={\displaystyle \lim\limits_{x\to0}}\,\dfrac{x^a\sin\frac{1}{x}}{x}={\displaystyle \lim\limits_{x\to0}}\,x^{a-1}\sin\dfrac{1}{x}$，该极限若要存在，必须是无穷小$\times$有界\gsqstop{}}
+\gsqpara{同理上述分析，我们需要$a-1>0\Rightarrow a>1$，此时$f(x)$在$x=0$处可导；}
+\gsqpara{反之，当$0\leqslant a\leqslant1$时，$f(x)$在$x=0$处不可导\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{求下列函数的导数和微分\gsqstop{}}
+\gsqgridtwo{1}{$y=\ln\tan\dfrac{x}{2}-\cos x\cdot\ln\tan x$；}{2}{$y=\ln\left(\mathrm{e}^{x}+\sqrt{1+\mathrm{e}^{2x}}\right)$；}
+\gsqgridtwo{3}{$y=x^{\frac{1}{x}}$；}{4}{$y=\mathrm{e}^{\tan\frac{1}{x}}\sin\dfrac{1}{x}$；}
+\gsqgridone{5}{$y=\sqrt[3]{1+\sqrt[3]{1+\sqrt[3]{x}}}$；}
+\gsqgridone{6}{$f(x)=\begin{cases}\ln(1-x^{3}),&x\leqslant 0,\\x^{2}\sin\dfrac{1}{x},&x>0.\end{cases}$}
+\gsqeditornote{没啥做的价值，相信大家都会求导，就不写详细过程了，第 5 题更是史中史}
+\gsqsolutionmark
+\gsqsub{(1)}{$y'=\dfrac{\frac{1}{2}\sec^2\frac{x}{2}}{\tan\frac{x}{2}}+\sin x\ln\tan x-\cos x\dfrac{\sec^2x}{\tan x}=\sin x\ln\tan x$，$\mathrm{d}y=\sin x\ln\tan x\,\mathrm{d}x$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$y'=\dfrac{{\mathrm{e}}^x+\frac{{\mathrm{e}}^{2x}}{\sqrt{1+{\mathrm{e}}^{2x}}}}{{\mathrm{e}}^x+\sqrt{1+{\mathrm{e}}^{2x}}}=\dfrac{{\mathrm{e}}^x\sqrt{1+{\mathrm{e}}^{2x}}+{\mathrm{e}}^{2x}}{{\mathrm{e}}^x\sqrt{1+{\mathrm{e}}^{2x}}+1+{\mathrm{e}}^{2x}}$，$\mathrm{d}y=\dfrac{{\mathrm{e}}^x\sqrt{1+{\mathrm{e}}^{2x}}+{\mathrm{e}}^{2x}}{{\mathrm{e}}^x\sqrt{1+{\mathrm{e}}^{2x}}+1+{\mathrm{e}}^{2x}}\mathrm{d}x$\gsqstop{}}
+\gsqsub{(3)}{$y'=\Bigl({\mathrm{e}}^{\frac{\ln x}{x}}\Bigr)'=x^{\frac{1}{x}}\Bigl(\dfrac{1-\ln x}{x^2}\Bigr)$，$\mathrm{d}y=x^{\frac{1}{x}}\Bigl(\dfrac{1-\ln x}{x^2}\Bigr)\mathrm{d}x$\gsqstop{}}
+\gsqsub{(4)}{$y'={\mathrm{e}}^{\tan\frac{1}{x}}\sec^2\dfrac{1}{x}\cdot\Bigl(-\dfrac{1}{x^2}\Bigr)\sin\dfrac{1}{x}+{\mathrm{e}}^{\tan\frac{1}{x}}\cos\dfrac{1}{x}\Bigl(-\dfrac{1}{x^2}\Bigr)=-\dfrac{{\mathrm{e}}^{\tan\frac{1}{x}}}{x^2}\Bigl(\tan\dfrac{1}{x}\sec\dfrac{1}{x}+\cos\dfrac{1}{x}\Bigr)$}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{d}y=-\frac{{\mathrm{e}}^{\tan\frac{1}{x}}}{x^2}\Bigl(\tan\frac{1}{x}\sec\frac{1}{x}+\cos\frac{1}{x}\Bigr)\mathrm{d}x.}
+\end{gsqsubflow}
+\gsqsub{(5)}{$y\coloneqq u^{\frac{1}{3}}$，$u\coloneqq 1+v^{\frac{1}{3}}$，$v\coloneqq 1+x^{\frac{1}{3}}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{\mathrm{d}y}{\mathrm{d}u}\cdot\frac{\mathrm{d}u}{\mathrm{d}v}\cdot\frac{\mathrm{d}v}{\mathrm{d}x}=\frac{1}{3}u^{-\frac{2}{3}}\cdot\frac{1}{3}v^{-\frac{2}{3}}\cdot\frac{1}{3}x^{-\frac{2}{3}}=\frac{1}{27}\Bigl\{\Bigl[1+\bigl(1+x^{\frac{1}{3}}\bigr)^{\frac{1}{3}}\Bigr]^{-\frac{2}{3}}\bigl(1+x^{\frac{1}{3}}\bigr)^{-\frac{2}{3}}\cdot x^{-\frac{2}{3}}\Bigr\}}
+\gsqdisp{\mathrm{d}y=\frac{1}{27}\Bigl\{\Bigl[1+\bigl(1+x^{\frac{1}{3}}\bigr)^{\frac{1}{3}}\Bigr]^{-\frac{2}{3}}\bigl(1+x^{\frac{1}{3}}\bigr)^{-\frac{2}{3}}\cdot x^{-\frac{2}{3}}\Bigr\}\mathrm{d}x.}
+\end{gsqsubflow}
+\gsqsub{(6)}{$f(0^-)=f(0^+)=0\Rightarrow f(x)$在$x=0$处连续；}
+\begin{gsqsubflow}
+\gsqdisp{f'_-(0)=\lim_{x\to0^-}\frac{\ln(1-x^3)}{x}=\lim_{x\to0^-}\frac{-x^3}{x}=0\,,\quad f'_+(0)=\lim_{x\to0^+}\frac{x^2\sin\frac{1}{x}}{x}=\lim_{x\to0^+}x\sin\frac{1}{x}=0}
+\gsqpara{因此 $f$ 在 $x=0$ 处可导\gsqstop{}}
+\gsqdisp{\text{所以}\quad f'(x)=\begin{dcases}\frac{-3x^2}{1-x^3},&x\leqslant0\\2x\sin\frac{1}{x}-\cos\frac{1}{x},&x>0\end{dcases}\,,\qquad \mathrm{d}f(x)=\begin{dcases}\frac{-3x^2}{1-x^3}\mathrm{d}x,&x\leqslant0\\\Bigl(2x\sin\frac{1}{x}-\cos\frac{1}{x}\Bigr)\mathrm{d}x,&x>0\end{dcases}\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{求下列函数的二阶导数\gsqstop{}}
+\gsqgridtwo{1}{$y=\cos^{2}x\ln x$；}{2}{$y=\sqrt{\mathrm{e}^{\frac{1}{x}}\sqrt{x\sin x}}$\gsqstop{}}
+\gsqeditornote{我测，怎么还是求导，纯恶心人}
+\gsqsolutionmark
+\gsqsub{(1)}{$y'=-2\sin x\cos x\ln x+\dfrac{\cos^2x}{x}=-\sin2x\ln x+\dfrac{\cos^2x}{x}$}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{y''=-2\cos2x\ln x-\frac{\sin2x}{x}+\frac{-x\sin2x-\cos^2x}{x^2}=-2\cos2x\ln x-\frac{2\sin2x}{x}-\frac{\cos^2x}{x^2}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$\ln y=\dfrac{1}{2x}+\dfrac{1}{4}(\ln x+\ln\sin x)$，$\dfrac{y'}{y}=-\dfrac{1}{2x^2}+\dfrac{1}{4}\Bigl(\dfrac{1}{x}+\cot x\Bigr)$}
+\begin{gsqsubflow}
+\gsqdisp{\Rightarrow y'=\Bigl[-\frac{1}{2x^2}+\frac{1}{4}\Bigl(\frac{1}{x}+\cot x\Bigr)\Bigr]\sqrt{{\mathrm{e}}^{\frac{1}{x}}\sqrt{x\sin x}}\gsqstop{}}
+\gsqdisp{y''=\Bigl[\frac{1}{x^3}-\frac{1}{4}\Bigl(\frac{1}{x^2}+\csc^2x\Bigr)\Bigr]\sqrt{{\mathrm{e}}^{\frac{1}{x}}\sqrt{x\sin x}}+\Bigl[-\frac{1}{2x^2}+\frac{1}{4}\Bigl(\frac{1}{x}+\cot x\Bigr)\Bigr]^2\sqrt{{\mathrm{e}}^{\frac{1}{x}}\sqrt{x\sin x}}\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{求下列函数的 $n$ 阶导数\gsqstop{}}
+\gsqgridtwo{1}{$y=\dfrac{4x^{2}-1}{x^{2}-1}$；}{2}{$y=\sin^{3}x$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$y=\dfrac{(2x+1)(2x-1)}{(x+1)(x-1)}=4+\dfrac{3}{2}\Bigl(\dfrac{1}{x-1}-\dfrac{1}{x+1}\Bigr)$}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{y^{(n)}=\frac{3}{2}\Bigl[\frac{(-1)^nn!}{(x-1)^{n+1}}-\frac{(-1)^nn!}{(x+1)^{n+1}}\Bigr]=\frac{3}{2}\cdot(-1)^nn!\Bigl[\frac{1}{(x-1)^{n+1}}-\frac{1}{(x+1)^{n+1}}\Bigr]\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{由三倍角公式，$y=\dfrac{3}{4}\sin x-\dfrac{1}{4}\sin3x$，}
+\begin{gsqsubflow}
+\gsqdisp{y^{(n)}=\frac{3}{4}\sin\Bigl(x+\frac{n\pi}{2}\Bigr)-\frac{1}{4}\cdot3^n\sin\Bigl(3x+\frac{n\pi}{2}\Bigr)\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{求由下列方程所确定的隐函数的一阶导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$ 和二阶导数 $\dfrac{\mathrm{d}^{2}y}{\mathrm{d}x^{2}}$\gsqstop{}}
+\gsqgridfour{1}{$\mathrm{e}^{y}+xy=\mathrm{e}$；}{2}{$y=a+\ln(xy)+\mathrm{e}^{x+y}$；}{3}{$y=f(\mathrm{e}^{x})\mathrm{e}^{f(x)}$；}{4}{$y=\arctan\dfrac{\phi(x)}{\varphi(x)}$\gsqstop{}}
+\gsqeditornote{怪不得没留作业，第 2 题是人算的？}
+\gsqsolutionmark
+\gsqsub{(1)}{${\mathrm{e}}^yy'+y+xy'=0\Rightarrow y'=-\dfrac{y}{{\mathrm{e}}^y+x}$，$y''=-\dfrac{y'({\mathrm{e}}^y+x)-y({\mathrm{e}}^yy'+1)}{({\mathrm{e}}^y+x)^2}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$y'=\dfrac{y+xy'}{xy}+{\mathrm{e}}^{x+y}(1+y')\Rightarrow y'=\dfrac{y+xy{\mathrm{e}}^{x+y}}{xy-x-xy{\mathrm{e}}^{x+y}}$，}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}y''=&\frac{[y'+y{\mathrm{e}}^{x+y}+xy'{\mathrm{e}}^{x+y}+xy{\mathrm{e}}^{x+y}(1+y')](xy-x-xy{\mathrm{e}}^{x+y})}{(xy-x-xy{\mathrm{e}}^{x+y})^2}\\&-\frac{(y+xy{\mathrm{e}}^{x+y})(y+xy'-1-y{\mathrm{e}}^{x+y}-xy'{\mathrm{e}}^{x+y}-xy{\mathrm{e}}^{x+y}(1+y'))}{(xy-x-xy{\mathrm{e}}^{x+y})^2}\\=&\frac{\Bigl[\frac{y+xy{\mathrm{e}}^{x+y}}{xy-x-xy{\mathrm{e}}^{x+y}}+y{\mathrm{e}}^{x+y}+x\cdot\frac{y+xy{\mathrm{e}}^{x+y}}{xy-x-xy{\mathrm{e}}^{x+y}}\cdot {\mathrm{e}}^{x+y}+xy{\mathrm{e}}^{x+y}\Bigl(1+\frac{y+xy{\mathrm{e}}^{x+y}}{xy-x-xy{\mathrm{e}}^{x+y}}\Bigr)\Bigr](xy-x-xy{\mathrm{e}}^{x+y})}{(xy-x-xy{\mathrm{e}}^{x+y})^2}\\&-\frac{(y+xy{\mathrm{e}}^{x+y})\Bigl(y+x\cdot\frac{y+xy{\mathrm{e}}^{x+y}}{xy-x-xy{\mathrm{e}}^{x+y}}-1-y{\mathrm{e}}^{x+y}-x\cdot\frac{y+xy{\mathrm{e}}^{x+y}}{xy-x-xy{\mathrm{e}}^{x+y}}\cdot {\mathrm{e}}^{x+y}-xy{\mathrm{e}}^{x+y}\Bigl(1+\frac{y+xy{\mathrm{e}}^{x+y}}{xy-x-xy{\mathrm{e}}^{x+y}}\Bigr)\Bigr)}{(xy-x-xy{\mathrm{e}}^{x+y})^2}\gsqstop{}\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$y'=f'({\mathrm{e}}^x){\mathrm{e}}^x{\mathrm{e}}^{f(x)}+f({\mathrm{e}}^x){\mathrm{e}}^{f(x)}f'(x)$}
+\begin{gsqsubflow}
+\gsqdisp{y''=f''({\mathrm{e}}^x){\mathrm{e}}^{f(x)+2x}+[1+2f'(x)]f'({\mathrm{e}}^x){\mathrm{e}}^{x+f(x)}+\{[f'(x)]^2+f''(x)\}f({\mathrm{e}}^x){\mathrm{e}}^{f(x)}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{$y'=\dfrac{\frac{\phi'(x)\varphi(x)-\phi(x)\varphi'(x)}{\varphi^2(x)}}{1+\frac{\phi^2(x)}{\varphi^2(x)}}=\dfrac{\phi'(x)\varphi(x)-\phi(x)\varphi'(x)}{\phi^2(x)+\varphi^2(x)}$}
+\begin{gsqsubflow}
+\gsqdisp{y''=\frac{(\phi''\varphi-\phi\varphi'')(\varphi^2+\phi^2)-2(\phi'\varphi-\phi\varphi')(\varphi\varphi'+\phi\phi')}{(\varphi^2+\phi^2)^2}\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{求下列由参数方程所确定的函数的一阶导数 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$ 和二阶导数 $\dfrac{\mathrm{d}^{2}y}{\mathrm{d}x^{2}}$\gsqstop{}}
+\gsqgridone{1}{$\begin{cases}x=a\cos^{3}\theta,\\y=a\sin^{3}\theta;\end{cases}$；}
+\gsqgridone{2}{$\begin{cases}x=\ln\sqrt{1+t^{2}},\\y=\arctan t;\end{cases}$}
+\gsqsolutionmark
+\gsqsub{(1)}{$\begin{dcases}\mathrm{d}x=-3a\cos^2\theta\sin\theta\,\mathrm{d}\theta\\\mathrm{d}y=3a\sin^2\theta\cos\theta\,\mathrm{d}\theta\end{dcases}$，$\dfrac{\mathrm{d}y}{\mathrm{d}x}=-\tan\theta$，$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\mathrm{d}}{\mathrm{d}x}(-\tan\theta)=\dfrac{-\sec^2\theta\,\mathrm{d}\theta}{-3a\cos^2\theta\sin\theta\,\mathrm{d}\theta}=\dfrac{\sec^4\theta\csc\theta}{3a}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\begin{dcases}\mathrm{d}x=\dfrac{t}{1+t^2}\mathrm{d}t\\\mathrm{d}y=\dfrac{1}{1+t^2}\mathrm{d}t\end{dcases}$，$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{1}{t}$，$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\mathrm{d}}{\mathrm{d}x}\Bigl(\dfrac{1}{t}\Bigr)=\dfrac{-\frac{1}{t^2}\mathrm{d}t}{\frac{t}{1+t^2}\mathrm{d}t}=-\dfrac{1+t^2}{t^3}$\gsqstop{}}
+\par\gsqclearwrap
+\begin{gsqconclusion}[15]{参数方程的二阶导数公式}
+\gsqpara{求参数方程 $x=x(t)$，$y=y(t)$ 确定的函数的二阶导数时，记住“先对 $t$ 求导、再除以 $x'$”即可：设 $x=x(t)$，$y=y(t)$ 二阶可导，且 $x'(t)\neq0$，记 $y'=\dm{\frac{\mathrm{d}y}{\mathrm{d}t}}$，$x'=\dm{\frac{\mathrm{d}x}{\mathrm{d}t}}$，则}
+\gsqdisp{\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{y'}{x'}\,,\qquad \frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{1}{x'}\cdot\frac{\mathrm{d}}{\mathrm{d}t}\Bigl(\frac{y'}{x'}\Bigr)=\gsqblue{\frac{y''x'-y'x''}{(x')^3}}\gsqstop{}}
+\gsqpara{也就是说：二阶导数等于“$\dm{\frac{\mathrm{d}}{\mathrm{d}t}\Bigl(\frac{\mathrm{d}y}{\mathrm{d}x}\Bigr)}$ 再除以 $x'$”，展开后分子是 $y''x'-y'x''$、分母是 $(x')^3$\gsqstop{}}
+\gsqsuppexample{01}{总习题二 第 6(1) 题}{$x=a\cos^3\theta$，$y=a\sin^3\theta$\gsqstop{} 由 $x'=-3a\cos^2\theta\sin\theta$，$y'=3a\sin^2\theta\cos\theta$ 得 $\dm{\frac{\mathrm{d}y}{\mathrm{d}x}=-\tan\theta}$；再按“先对 $\theta$ 求导、再除以 $x'$”计算，得}
+\gsqdisp{\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{-\sec^2\theta\,\mathrm{d}\theta}{-3a\cos^2\theta\sin\theta\,\mathrm{d}\theta}=\frac{\sec^4\theta\csc\theta}{3a}\gsqstop{}}
+\gsqnotice{分子中 $x''$、$y''$ 都是对 $t$（这里是 $\theta$）求导，不要与对 $x$ 求导混淆；$x'=0$ 的点处公式失效，需回到导数定义讨论\gsqstop{}}
+\end{gsqconclusion}
+
+\begin{gsqpairstart}
+\gsqquestion{7}{已知函数 $f(x)$ 对任意 $x,y\in(-\infty,+\infty)$ 有 $f(x+y)=f(x)+f(y)$ 且 $f'(0)=1$，证明：函数 $f(x)$ 可导，且 $f'(x)=1$\gsqstop{}}
+\gsqsolutiondisp{f'(x)=\lim_{\Delta x\to0}\frac{f(x+\Delta x)-f(x)}{\Delta x}=\lim_{\Delta x\to0}\frac{f(x)+f(\Delta x)-f(x)}{\Delta x}=\lim_{\Delta x\to0}\frac{f(\Delta x)}{\Delta x}=f'(0)=1.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{已知函数 $f(x)$ 对任意 $x$ 满足 $f(x+1)=2f(x)$ 且 $f(0)=1$，$f'(0)=C$，求 $f'(1)$\gsqstop{}}
+\gsqanswer{$f'(1)=2C$\gsqstop{}}
+\gsqsolutiondisp{f'(1)=\lim_{x\to1}\frac{f(x)-f(1)}{x-1}\xlongequal{\text{令 }t=x-1}\lim_{t\to0}\frac{f(t+1)-f(1)}{t}=\lim_{t\to0}\frac{2f(t)-2f(0)}{t}=2f'(0)=2C.}
+\end{gsqpairstart}

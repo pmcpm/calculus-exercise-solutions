@@ -1,0 +1,189 @@
+% !TEX root = ../../preview/xiti4-2.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 4-2 —— 教材 p.221（物理页 235）
+%% 习题 4-2 —— 参考 PDF p.123 中部–p.129 上半（页顶/底已截断）
+\gsqsection{1}{4-2}{By.wjz}
+\gsqeditor{本节介绍了定积分的几个性质\gsqstop{} 线性性质、积分区间的可加性、积分的不等式性这几个性质都很显然，大家知道并会用就可以了\gsqstop{} 比较重要的是，需要大家\gsqred{掌握积分中值定理以及推广的积分中值定理}(教材的性质 2.7，也称为积分第一中值定理)；此外，本节课后题的\gsqred{Cauchy 不等式的积分形式}也很重要，在竞赛证明题中较为常用，建议记一下\gsqstop{}}
+\gsqindentpara{实际上还有积分第二中值定理，但用得是在太少，这里就不给出了，感兴趣的同学自己搜索学习\gsqstop{}}
+\gsqindentpara{最后，教材给出的最简单的情形的积分中值定理(性质 2.6)的中值所属的区间实际上可以\gsqred{加强为开区间}，即}
+\begin{gsqbox}
+\gsqdisp{f\in C_{[a,b]},\ \exists\xi\in(a,b),\ \text{s.t.}\ \int_{a}^{b}f(x)\mathrm{d}x=f(\xi)(b-a)\gsqstop{}}
+\end{gsqbox}
+\gsqindentpara{教材此处之所以没有给出开区间的加强结论，是因为此处还没有学到变限积分的求导法则，因此只能用此前学过的连续函数的介值定理推得闭区间这个较弱的结论\gsqstop{} 下面我们使用下一节即将学习的变限积分求导来简证一下这个加强的结论：}
+\gsqdisp{F(x):=\int_{a}^{x}f(t)\mathrm{d}t\Rightarrow F(x)\in C_{[a,b]},\ F(x)\in D_{(a,b)}\gsqstop{}}
+\gsqdisp{f(\xi)=F'(\xi)\xlongequal{\text{Lagrange}}\frac{F(b)-F(a)}{b-a}=\frac{1}{b-a}\int_{a}^{b}f(x)\mathrm{d}x,\ \text{where }\xi\in(a,b)\gsqstop{}}
+\gsqindentpara{类似地，积分第一中值定理也可以加强到开区间成立，感兴趣的读者可以自行检索证明过程\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[30]{原函数与间断点的联系}
+\begin{gsqbox}
+\gsqcenter{\bfseries\color{black} 含有第一类间断点和无穷间断点的函数在包含该间断点的区间内必没有原函数\gsqstop{}}
+\end{gsqbox}
+\gsqeditornote{尽管历年期末考试对于原函数的细节考察得较少，但总的来说此类概念题还是大家容易漏掉而且不太容易掌握的类型\gsqstop{} 对于这种概念题，建议大家平常学习时把握好概念的限制条件，最好是自己能够独立证明一下\gsqstop{}}
+\gsqpara{下面我们用反证法来证明该结论\gsqstop{} 由于第一类间断点分为可去间断点和跳跃间断点，因此下面我们分三种情形讨论\gsqstop{}}
+\gsqsub{1.}{对于可去间断点的情形\gsqstop{} 假设 $f(x)$ 存在原函数 $F(x)$，且 $f(x)$ 有可去间断点 $x=x_{0}$，那么根据可去间断点的定义，则有}
+\gsqdisp{\lim_{x\to x_{0}}f(x)=\lim_{x\to x_{0}}F'(x)\coloneqq A\neq f(x_{0})}
+\gsqpara{由于 $F(x)$ 是 $f(x)$ 的原函数，根据原函数和被积函数的关系，有}
+\gsqdisp{F'(x)=f(x)}
+\gsqpara{由上关系，进而就有 $F'(x_{0})=f(x_{0})$，同时也说明 $F(x)$ 是可导的\gsqstop{}}
+\gsqpara{根据点态导数的定义，结合洛必达，有}
+\gsqdisp{F'(x_{0})=\lim_{x\to x_{0}}\frac{F(x)-F(x_{0})}{x-x_{0}}\xlongequal{\text{洛}}\lim_{x\to x_{0}}F'(x)=f(x_{0})}
+\gsqpara{这与 ${\displaystyle \lim\limits_{x\to x_{0}}}\,F'(x)\neq f(x_{0})$ 矛盾，故得证\gsqstop{}}
+\gsqsub{2.}{对于跳跃间断点的情形\gsqstop{} 假设 $f(x)$ 存在原函数 $F(x)$，且 $f(x)$ 有跳跃间断点 $x=x_{0}$，那么根据跳跃间断点的定义，则有}
+\gsqdisp{\lim_{x\to x_{0}^{-}}f(x)=\lim_{x\to x_{0}^{-}}F'(x)\coloneqq A_{1},\ \lim_{x\to x_{0}^{+}}f(x)=\lim_{x\to x_{0}^{+}}F'(x)\coloneqq A_{2},\ A_{1}\neq A_{2}}
+\gsqpara{由于 $F(x)$ 是 $f(x)$ 的原函数，根据原函数和被积函数的关系，同样有}
+\gsqdisp{F'(x)=f(x)}
+\gsqpara{$F(x)$ 是可导的，进而就有 $F'(x_{0})=f(x_{0})=F'_{-}(x_{0})=F'_{+}(x_{0})$}
+\gsqpara{同理使用点态导数定义和洛必达，有}
+\gsqdisp{F'_{-}(x_{0})=\lim_{x\to x_{0}^{-}}\frac{F(x)-F(x_{0})}{x-x_{0}}\xlongequal{\text{洛}}\lim_{x\to x_{0}^{-}}F'(x)=A_{1}}
+\gsqdisp{F'_{+}(x_{0})=\lim_{x\to x_{0}^{+}}\frac{F(x)-F(x_{0})}{x-x_{0}}\xlongequal{\text{洛}}\lim_{x\to x_{0}^{+}}F'(x)=A_{2}}
+\gsqpara{而 $A_{1}\neq A_{2}$，这与 $F'(x_{0})=f(x_{0})=F'_{-}(x_{0})=F'_{+}(x_{0})$ 矛盾\gsqstop{} 故得证\gsqstop{}}
+\gsqsub{3.}{对于无穷间断点的情形\gsqstop{} 假设 $f(x)$ 存在原函数 $F(x)$，且 $f(x)$ 有无穷间断点 $x=x_{0}$，不妨设}
+\gsqdisp{\lim_{x\to x_{0}^{-}}f(x)=\lim_{x\to x_{0}^{-}}F'(x)=\infty\,,\ \text{那么同理，}}
+\gsqdisp{F'_{-}(x_{0})=\lim_{x\to x_{0}^{-}}\frac{F(x)-F(x_{0})}{x-x_{0}}\xlongequal{\text{洛}}\lim_{x\to x_{0}^{-}}F'(x)=\infty}
+\gsqpara{而由于原函数 $F(x)$ 是可导的，在包含间断点的区间内其导数不可能为 $\infty$，这与上述结果矛盾，故得证\gsqstop{}}
+\gsqsub{4.}{含有震荡间断点的函数\gsqred{可能}具有原函数\gsqstop{}}
+\gsqpara{例如，$f(x)=\begin{dcases}2x\sin\frac{1}{x}-\cos\frac{1}{x},&x\neq0\\ 0,&x=0\end{dcases}$，易知 $x=0$ 是震荡间断点，而考察 $F(x)=\begin{dcases}x^{2}\sin\frac{1}{x},&x\neq0\\ 0,&x=0\end{dcases}$，对于 $\forall x\in(-\infty,+\infty)$，都满足 $F'(x)=f(x)$，因此具有震荡间断点的函数也有可能具有原函数\gsqstop{}}
+\gsqsub{5.}{这里需要清楚的是，\gsqred{可积和具有原函数是两个概念}\gsqstop{}}
+\gsqpara{\gsqred{由上分析，我们还可以得到一个关于导函数的结论：}}
+\begin{gsqbox}
+\gsqsub{6.}{可导函数的导函数不一定连续，若导函数存在间断点，一定\gsqred{不可能是第一类间断点或无穷间断点}\gsqstop{} (在现阶段大家所学的知识中，只能是震荡间断点)}
+\end{gsqbox}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{比较下列积分的大小\gsqstop{}}
+\gsqgridthree{1}{$\dm{\int_{0}^{1}\mathrm{e}^{x}\,\mathrm{d}x}$ 和 $\dm{\int_{0}^{1}\mathrm{e}^{x^{2}}\,\mathrm{d}x}$；}{2}{$\dm{\int_{0}^{1}x^{2}\,\mathrm{d}x}$ 和 $\dm{\int_{0}^{1}x^{3}\,\mathrm{d}x}$；}{3}{$\dm{\int_{1}^{2}x^{2}\,\mathrm{d}x}$ 和 $\dm{\int_{1}^{2}x^{3}\,\mathrm{d}x}$；}
+\gsqgridone{4}{$\dm{\int_{0}^{\frac{\pi}{2}}\frac{\sin x}{x}\,\mathrm{d}x}$ 和 $\dm{\int_{0}^{\frac{\pi}{2}}\frac{\sin^{2}x}{x^{2}}\,\mathrm{d}x}$；}
+\gsqgridone{5}{$\dm{\int_{0}^{1}\ln(1+x)\,\mathrm{d}x}$ 和 $\dm{\int_{0}^{1}\frac{\arctan x}{1+x}\,\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionmarknote{主要利用积分的不等式性质}
+\gsqsub{(1)}{$0<x<1$，$\displaystyle {\mathrm{e}}^{x}>{\mathrm{e}}^{x^{2}}\Rightarrow\int_{0}^{1}{\mathrm{e}}^{x}\mathrm{d}x>\int_{0}^{1}{\mathrm{e}}^{x^{2}}\mathrm{d}x$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$0<x<1$，$\displaystyle x^{2}>x^{3}\Rightarrow\int_{0}^{1}x^{2}\mathrm{d}x>\int_{0}^{1}x^{3}\mathrm{d}x$\gsqstop{}}
+\gsqsub{(3)}{$1<x<2$，$\displaystyle x^{2}<x^{3}\Rightarrow\int_{1}^{2}x^{2}\mathrm{d}x<\int_{1}^{2}x^{3}\mathrm{d}x$\gsqstop{}}
+\gsqsub{(4)}{首先研究一下 $f(x)\coloneqq \dfrac{\sin x}{x}$ 的有界性\gsqstop{} $f'(x)=\dfrac{x\cos x-\sin x}{x^{2}}$，$g(x)\coloneqq x\cos x-\sin x$，}
+\begin{gsqsubflow}
+\gsqpara*{$g'(x)=-x\sin x<0\,,\ x\in\left(0,\dfrac{\pi}{2}\right)\Rightarrow g(x)<g(0)=0\Rightarrow f'(x)<0\,,$}
+\gsqpara*{而 ${\displaystyle \lim\limits_{x\to0}}\,\dfrac{\sin x}{x}=1$，所以 $x=0$ 是可去间断点，}
+\gsqpara*{进而 $f\left(\dfrac{\pi}{2}\right)<f(x)<f(0)\Rightarrow\dfrac{2}{\pi}<f(x)<1$\gsqstop{} 因此 $\dfrac{\sin x}{x}>\left(\dfrac{\sin x}{x}\right)^{2}$，$x\in\left(0,\dfrac{\pi}{2}\right)$\gsqstop{}}
+\gsqpara*{故 $\displaystyle \int_{0}^{\frac{\pi}{2}}\dfrac{\sin x}{x}\mathrm{d}x>\int_{0}^{\frac{\pi}{2}}\dfrac{\sin^{2}x}{x^{2}}\mathrm{d}x$\gsqstop{}}
+\gsqeditornote{顺便提一句，这个函数的不定积分没有初等表达式，也就是俗称的“积不出来”\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{习题 3-4 的 4(5)我们已经证明过 $x>0$，$\ln(1+x)>\dfrac{\arctan x}{1+x}$，所以 $\displaystyle \int_{0}^{1}\ln(1+x)\mathrm{d}x>\int_{0}^{1}\dfrac{\arctan x}{1+x}\mathrm{d}x$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{估计下列各积分的值\gsqstop{}}
+\gsqgridthree{1}{$\dm{\int_{1}^{4}(x^{2}+1)\,\mathrm{d}x}$；}{2}{$\dm{\int_{\frac{\pi}{4}}^{\frac{5\pi}{4}}(1+\sin^{2}x)\,\mathrm{d}x}$；}{3}{$\dm{\int_{2}^{0}\mathrm{e}^{x^{2}-x}\,\mathrm{d}x}$\gsqstop{}}
+\gsqeditornote{考试不会考估值，但是会考第 1 题这种不计算比大小的选择题\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$1\leqslant x\leqslant4$，$2\leqslant x^{2}+1\leqslant17$，$(4-1)\times2\leqslant \mathrm{HS}\leqslant(4-1)\times17\Rightarrow6\leqslant \mathrm{HS}\leqslant51$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$1+\sin^{2}x=\dfrac{3}{2}-\dfrac{1}{2}\cos2x$，$\dfrac{\pi}{4}\leqslant x\leqslant\dfrac{5\pi}{4}$，$1\leqslant\dfrac{3}{2}-\dfrac{1}{2}\cos2x\leqslant2$}
+\begin{gsqsubflow}
+\gsqpara*{$\left(\dfrac{5\pi}{4}-\dfrac{\pi}{4}\right)\times1\leqslant \mathrm{HS}\leqslant\left(\dfrac{5\pi}{4}-\dfrac{\pi}{4}\right)\times2\Rightarrow\pi\leqslant \mathrm{HS}\leqslant2\pi$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$\displaystyle \mathrm{HS}=-\int_{0}^{2}{\mathrm{e}}^{x^{2}-x}\mathrm{d}x$，$0\leqslant x\leqslant2$，$-\dfrac{1}{4}\leqslant x^{2}-x\leqslant2\Rightarrow {\mathrm{e}}^{-\frac{1}{4}}\leqslant {\mathrm{e}}^{x^{2}-x}\leqslant {\mathrm{e}}^{2}$，}
+\begin{gsqsubflow}
+\gsqpara*{$2{\mathrm{e}}^{-\frac{1}{4}}\leqslant-\mathrm{HS}\leqslant2{\mathrm{e}}^{2}\Rightarrow-2{\mathrm{e}}^{2}\leqslant \mathrm{HS}\leqslant-2{\mathrm{e}}^{-\frac{1}{4}}$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设函数 $f(x)$ 与 $g(x)$ 在任何有限区间上可积\gsqstop{}}
+\gsqgridone{1}{如果 $\dm{\int_{a}^{b}f(x)\,\mathrm{d}x=\int_{a}^{b}g(x)\,\mathrm{d}x}$，那么 $f(x)$ 与 $g(x)$ 在 $[a,b]$ 上是否相等？}
+\gsqgridone{2}{如果在任意一个区间 $[a,b]$ 上都有 $\dm{\int_{a}^{b}f(x)\,\mathrm{d}x=\int_{a}^{b}g(x)\,\mathrm{d}x}$，那么 $f(x)$ 是否恒等于 $g(x)$？}
+\gsqgridone{3}{如果 (2) 中的 $f(x)$ 与 $g(x)$ 都是连续函数，那么又有怎样的结论？}
+\gsqanswer{(1) 不一定；(2) 不一定；(3) 恒等}
+\gsqsolutionmark
+\gsqsub{(1)}{不一定相等，例如 $\displaystyle \int_{-1}^{1}0\mathrm{d}x=\int_{-1}^{1}x\mathrm{d}x=0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{否\gsqstop{} 反例：$f(x)=0$，$g(x)=\begin{dcases}0,&x\neq0\\ 1,&x=0\end{dcases}$\gsqstop{}}
+\gsqsub{(3)}{是\gsqstop{} 令 $h(x)=f(x)-g(x)$，则在任意区间 $[a,b]$ 上均有 $\dm{\int_a^b h(x)\,\mathrm{d}x=0}$\gsqstop{} 以下用反证法证明 $h(x)\equiv0$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{假设 $h$ 不恒为零，则 $\exists x_{0}\in[a,b]$，$\textup{s.t.}\ h(x_{0})\neq0$\gsqstop{} 由于 $h(x)$ 连续，所以 $\exists\delta>0$，使得 $h(x)$ 在 $U(x_{0},\delta)$ 内的符号与 $h(x_{0})$ 相同(即 $h(x)>0$ 或者 $h(x)<0$)\gsqstop{}}
+\gsqpara*{不妨假设 $h(x)\geqslant c>0$，根据积分的不等式性则有 $\displaystyle \int_{x_{0}-\delta}^{x_{0}+\delta}h(x)\mathrm{d}x\geqslant\int_{x_{0}-\delta}^{x_{0}+\delta}c\,\mathrm{d}x=2c\delta>0$，}
+\gsqpara*{这与 $h$ 在任意区间上的积分都为零矛盾，得证\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{证明柯西不等式：若函数 $f(x)$ 与 $g(x)$ 在区间 $[a,b]$ 上可积，则
+\gsqdisp{\left[\int_{a}^{b}f(x)g(x)\,\mathrm{d}x\right]^{2}\leqslant\left[\int_{a}^{b}f^{2}(x)\,\mathrm{d}x\right]\cdot\left[\int_{a}^{b}g^{2}(x)\,\mathrm{d}x\right]\gsqstop{}}}
+\gsqeditornote{我的一个北理网友前年数分期末考试考了这道题，当时还在线上考试，来问我怎么做\gsqstop{} \href{https://mp.weixin.qq.com/s/_J_eyS7WWPSWeohQPvef9A}{\textcolor{gsqaccentdark}{本题的方法推广见该推文}}\gsqstop{}}
+\gsqsolutionlead{由 $\displaystyle \int_{a}^{b}\left(tf(x)+g(x)\right)^{2}\,\mathrm{d}x\geqslant0$，即 $\displaystyle \int_{a}^{b}\left(t^{2}f^{2}(x)+2tf(x)g(x)+g^{2}(x)\right)\,\mathrm{d}x\geqslant0$，}{}
+\end{gsqpairstart}
+\gsqpara{所以 $\displaystyle h(t)\coloneqq t^{2}\int_{a}^{b}f^{2}(x)\mathrm{d}x+2t\int_{a}^{b}f(x)g(x)\mathrm{d}x+\int_{a}^{b}g^{2}(x)\mathrm{d}x\geqslant0$}
+\gsqpara{显然这个关于 $t$ 的二次函数有 $\displaystyle \Delta=\left[2\int_{a}^{b}f(x)g(x)\mathrm{d}x\right]^{2}-4\int_{a}^{b}f^{2}(x)\mathrm{d}x\int_{a}^{b}g^{2}(x)\mathrm{d}x\leqslant0$}
+\gsqpara{整理得到 $\displaystyle \left[\int_{a}^{b}f(x)g(x)\mathrm{d}x\right]^{2}\leqslant\left[\int_{a}^{b}f^{2}(x)\mathrm{d}x\right]\cdot\left[\int_{a}^{b}g^{2}(x)\mathrm{d}x\right]$\gsqstop{} 得证\gsqstop{}}
+\gsqeditornote{我马上就问：“我去，你们高数课后题没有这个题吗？”
+
+网友 Z：“我不到啊，好像没有吧，没见过啊，你们这都讲啊？”
+
+后日谈：网友 Z 在我们群 u 的帮助下，数学分析顺利地飘过了，现在正在苦恼于强化学习\gsqstop{}
+
+他去年(2025)毕业了，因为操作系统挂了没保上研，现在干初中教培去了\gsqstop{}}
+
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{设 $f(x)$ 在区间 $[a,b]$ 上连续，证明
+\gsqdisp{\int_{a}^{b}\mathrm{e}^{f(x)}\,\mathrm{d}x\cdot\int_{a}^{b}\mathrm{e}^{-f(x)}\,\mathrm{d}x\geqslant(b-a)^{2}\gsqstop{}}}
+\gsqsolutionmarknote{利用上题刚证完的热乎の结论\gsqstop{}}
+\gsqdisp{\int_{a}^{b}{\mathrm{e}}^{f(x)}\mathrm{d}x\cdot\int_{a}^{b}{\mathrm{e}}^{-f(x)}\mathrm{d}x\geqslant\left[\int_{a}^{b}{\mathrm{e}}^{\frac{1}{2}f(x)}\cdot {\mathrm{e}}^{-\frac{1}{2}f(x)}\mathrm{d}x\right]^{2}=\left(\int_{a}^{b}\mathrm{d}x\right)^{2}=(b-a)^{2}\gsqstop{}}
+\end{gsqpairstart}
+
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{证明闵可夫斯基 (Minkowski) 不等式：若函数 $f(x)$ 与 $g(x)$ 在区间 $[a,b]$ 上可积，则
+\gsqdisp{\left\{\int_{a}^{b}\left[f(x)+g(x)\right]^{2}\mathrm{d}x\right\}^{\frac{1}{2}}\leqslant\left[\int_{a}^{b}f^{2}(x)\,\mathrm{d}x\right]^{\frac{1}{2}}+\left[\int_{a}^{b}g^{2}(x)\,\mathrm{d}x\right]^{\frac{1}{2}}\gsqstop{}}}
+\gsqeditornote{闵可夫斯基的不等式太多了，大家学概率论还会见到\gsqstop{}}
+\gsqsolutionmarknote{由 Cauchy 不等式，两边乘 2 得到，}
+
+\end{gsqpairstart}
+\gsqdisp{2\int_{a}^{b}f(x)g(x)\mathrm{d}x\leqslant2\sqrt{{\displaystyle \int_{a}^{b}}\,f^{2}(x)\mathrm{d}x}\cdot\sqrt{{\displaystyle \int_{a}^{b}}\,g^{2}(x)\mathrm{d}x}}
+\gsqpara{两边加 $\displaystyle \int_{a}^{b}f^{2}(x)\mathrm{d}x+\int_{a}^{b}g^{2}(x)\mathrm{d}x$，得到}
+\gsqdisp{\int_{a}^{b}f^{2}(x)\mathrm{d}x+2\int_{a}^{b}f(x)g(x)\mathrm{d}x+\int_{a}^{b}g^{2}(x)\mathrm{d}x}
+\gsqdisp{{}\leqslant\int_{a}^{b}f^{2}(x)\mathrm{d}x+2\sqrt{{\displaystyle \int_{a}^{b}}\,f^{2}(x)\mathrm{d}x}\cdot\sqrt{{\displaystyle \int_{a}^{b}}\,g^{2}(x)\mathrm{d}x}+\int_{a}^{b}g^{2}(x)\mathrm{d}x}
+\gsqpara{化简，进而有}
+\gsqdisp{\int_{a}^{b}\left[f(x)+g(x)\right]^{2}\mathrm{d}x\leqslant\left[\sqrt{{\displaystyle \int_{a}^{b}}\,f^{2}(x)\mathrm{d}x}+\sqrt{{\displaystyle \int_{a}^{b}}\,g^{2}(x)\mathrm{d}x}\right]^{2}}
+\gsqpara{两边开方就得到了待证结论\gsqstop{}}
+\gsqdisp{\left\{\int_{a}^{b}\left[f(x)+g(x)\right]^{2}\mathrm{d}x\right\}^{\frac{1}{2}}\leqslant\sqrt{{\displaystyle \int_{a}^{b}}\,f^{2}(x)\mathrm{d}x}+\sqrt{{\displaystyle \int_{a}^{b}}\,g^{2}(x)\mathrm{d}x}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{设 $f(x)$ 在区间 $[a,b]$ 连续，且 $\dm{\int_{a}^{b}f(x)\,\mathrm{d}x=\int_{a}^{b}xf(x)\,\mathrm{d}x=0}$，证明：$f(x)$ 在 $(a,b)$ 内至少存在两个不同的零点\gsqstop{}}
+\gsqeditornote{本题是好题，建议大家学会这种分析思路\gsqstop{} 前些年的期末考试证明喜欢出该题的变式\gsqstop{}}
+\gsqsolutionmarknote{\gsqmethodinline{法一：正难则反\gsqstop{}}}
+
+\gsqpara{使用反证法\gsqstop{} 假设 $f(x)$ 在 $(a,b)$ 内至多存在 1 个零点，则由积分中值定理，}
+\end{gsqpairstart}
+\gsqdisp{\exists\xi\in[a,b],\quad\textup{s.t.}\quad\int_{a}^{b}f(x)\mathrm{d}x=f(\xi)(b-a)=0.\text{又因为 }b-a\neq0\text{，所以 }f(\xi)=0.}
+\gsqpara{由零点定理，$f(x)$ 在 $(a,\xi)$，$(\xi,b)$ 内异号(或恒为零，但恒为零的情形是很显然就能证伪的)\gsqstop{}}
+\gsqpara{这里不妨假设 $a<x<\xi$，$f(x)>0$；$\xi<x<b$，$f(x)<0$，不失一般性\gsqstop{}}
+\gsqpara{现在还剩最后一个条件没用，我们用其来推导出矛盾\gsqstop{} $\displaystyle \int_{a}^{b}(x-\xi)f(x)\mathrm{d}x=\int_{a}^{b}xf(x)\mathrm{d}x-\xi\int_{a}^{b}f(x)\mathrm{d}x=0$，}
+\gsqpara{当 $a<x<\xi$ 时，$(x-\xi)f(x)<0$；当 $\xi<x<b$ 时，$(x-\xi)f(x)<0$，这说明 $(x-\xi)f(x)<0$，}
+\gsqpara{进而 $\displaystyle \int_{a}^{b}(x-\xi)f(x)\mathrm{d}x<0$，这与已知矛盾，故得证\gsqstop{}}
+\gsqeditornote{有的同学可能会问，但是还有 $x=\xi$ 啊，这时不就等于零了？唉，罚你去看习题 4-1 第 3 题\gsqstop{}}
+\gsqmethod{法二：直接法，结合 Rolle 定理和变限积分(下一节讲)\gsqstop{}}
+\gsqanalysis{我们可以令 $\displaystyle F(x)=\int_{a}^{x}f(t)\mathrm{d}t$，$F'(x)=f(x)$，这样就等价于去证明：在 $(a,b)$ 内存在不同的 $\xi_{1}$，$\xi_{2}$，使得 $F'(\xi_{1})=0$，$F'(\xi_{2})=0$\gsqstop{} 这就化归为了我们最喜欢的 Rolle 定理的找点问题\gsqstop{}}
+\gsqpara{经过第三章的拷打后，相信大家已经明白，要用 Rolle 找 2 个不同驻点，则需要先找到 3 个不同的零点，然后在 3 个零点构成的 2 个区间上分别用 Rolle 定理\gsqstop{} 从我们构造的这个变限积分不难看出 2 个零点，分别是}
+\gsqdisp{F(a)=\int_{a}^{a}f(x)\mathrm{d}x=0,\ F(b)=\int_{a}^{b}f(x)\mathrm{d}x=0.}
+\gsqpara{接下来再找一个就行了\gsqstop{} 注意到还有个条件没用，我们可以进行分部积分，即}
+\gsqdisp{\int_{a}^{b}xf(x)\mathrm{d}x=\int_{a}^{b}x\,\mathrm{d}F(x)=xF(x)\big|_{a}^{b}-\int_{a}^{b}F(x)\mathrm{d}x=-\int_{a}^{b}F(x)\mathrm{d}x=0.\Rightarrow\int_{a}^{b}F(x)\mathrm{d}x=0.}
+\gsqpara{显然 $F(x)$ 是连续的，$\displaystyle \int_{a}^{b}F(x)\mathrm{d}x=0$ 说明，要么 $F(x)\equiv0$；要么 $F(x)$ 围成的面积正负抵消\gsqstop{}}
+\gsqpara{对于 $F(x)\equiv0$ 的情形，$F'(x)=f(x)=0$，显然可以得出待证结论；}
+\gsqpara{对于面积正负抵消的情形，假设 $F(x)$ 在 $(a,b)$ 内不变号，这里不妨令 $F(x)>0$，那么 $\displaystyle \int_{a}^{b}F(x)\mathrm{d}x>0$，这与我们分部积分得出的结果矛盾，因此 $F(x)$ 在 $(a,b)$ 内变号，故由零点定理，$\exists x_{0}\in(a,b)$，$\textup{s.t.}\ F(x_{0})=0$，这样第三个零点就找到了\gsqstop{}}
+\gsqproof{$\displaystyle F(x)\coloneqq \int_{a}^{x}f(x)\mathrm{d}x$，$a\leqslant x\leqslant b$，$F(a)=F(b)=0$\gsqstop{}}
+\gsqdisp{\int_{a}^{b}xf(x)\mathrm{d}x=\int_{a}^{b}x\,\mathrm{d}F(x)=xF(x)\big|_{a}^{b}-\int_{a}^{b}F(x)\mathrm{d}x=-\int_{a}^{b}F(x)\mathrm{d}x=0\Rightarrow\int_{a}^{b}F(x)\mathrm{d}x=0.}
+\gsqpara{若 $a\leqslant x\leqslant b$，$F(x)\equiv0$，则有 $F'(x)=f(x)=0$，显然 $f(x)$ 在 $(a,b)$ 内至少有 2 个零点；}
+\gsqpara{若 $F(x)\neq0$，假设 $F(x)$ 在 $(a,b)$ 内不变号，这里不妨设 $F(x)>0$，不失一般性\gsqstop{}}
+\gsqpara{于是就有}
+\gsqdisp{\int_{a}^{b}F(x)\mathrm{d}x>0,}
+\gsqpara{这与 $\displaystyle \int_{a}^{b}F(x)\mathrm{d}x=0$ 矛盾，因此 $F(x)$ 在 $(a,b)$ 内变号\gsqstop{} 则由零点定理，$\exists x_{0}\in(a,b)$，$\textup{s.t.}\ F(x_{0})=0$\gsqstop{}}
+\gsqpara{现在我们有}
+\gsqdisp{F(a)=F(x_{0})=F(b)=0.}
+\gsqpara{显然 $F(x)\in C[a,b]$，$F(x)\in D(a,b)$，由 Rolle 定理，}
+\gsqdisp{\exists\xi_{1}\in(a,x_{0}),\xi_{2}\in(x_{0},b),\ \textup{s.t.}\ F'(\xi_{1})=0\ F'(\xi_{2})=0,}
+\gsqpara{即 $f(\xi_{1})=f(\xi_{2})=0$，得证\gsqstop{}}
+\gsqeditornote{本题如果要改编成考试题，可以再给一个 $f(x)\in D(a,b)$，然后直接让大家证明 $f'(\varepsilon)=0$\gsqstop{} 相当于用了 2 次 Rolle 定理\gsqstop{} (好像有一年确实是这么干的，只不过换了下题干)}

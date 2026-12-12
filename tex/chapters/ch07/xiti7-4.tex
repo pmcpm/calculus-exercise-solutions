@@ -1,0 +1,165 @@
+% !TEX root = ../../preview/xiti7-4.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 7-4 —— 参考 PDF p.318–323 上
+\gsqsection{1}{7-4}{By.wjz}
+\gsqeditor{本节涉及到一些简化记号的表示，需要大家熟悉一下，不要混淆\gsqstop{}}
+\gsqindentpara{对于 $u=f(x,y,z)$，我们约定对 $f$ 的第一个位置的自变量求偏导记为 $f_1'$，对第二个位置的变量求偏导记为 $f_2'$，对第三个位置的自变量求偏导记为 $f_3'$\gsqstop{} 因此，如果题目中出现了类似于 $f_1'(x+y)$ 的形式，它实际上是 $f_1'\cdot(x+y)=f_1'(x,y,z)\cdot(x+y)$，而不是一个函数表达式\gsqstop{} 这里虽然简写为 $f_i'$，但实际上这个\gsqred{偏导函数依然保持着原函数的复合关系}，在继续求二阶导的时候不要忘记\gsqstop{} 之所以引入这种记号，是因为有时三个位置的自变量不一定是 $x,y,z$，也有可能是类似于 $u=f\Bigl(xyz,\dfrac yz,x+y+z\Bigr)$ 的复合形式，如果不写 $f_i'$ 而是用 $f_x$ 容易引起歧义\gsqstop{} 因此，\gsqred{建议}大家统一使用 $f_i'$\gsqred{的记号}\gsqstop{}}
+\gsqindentpara{本节的复合函数，包括下一节隐函数的偏导数都可以用\gsqred{求全微分的方法}来计算，完全不需要画同道相乘、异道相加的结构图！\gsqred{考试属于送分题，万不可出错\gsqstop{}}求全微分一个较为常见、也较为基础的情形为：给定 $z=f(u,v)$，其中 $u,v$ 是与独立变量 $x,y$ 有关的函数，那么 $z$ 的全微分为}
+\gsqdisp{\textcolor{gsqgreen}{\mathrm{d}z=f_1'\mathrm{d}u+f_2'\mathrm{d}v}\gsqstop{}}
+\gsqindentpara{接下来根据 $u,v$ 与 $x,y$ 的具体关系，就可以继续类似地求出全微分 $\mathrm{d}u,\mathrm{d}v$，从而进行\gsqred{消元，消去 $\mathrm{d}u, \mathrm{d}v$}，最后一定可以化简出以下只剩 $\mathrm{d}x,\mathrm{d}y$ 形式：}
+\gsqdisp{\textcolor{gsqgreen}{\mathrm{d}z=A\,\mathrm{d}x+B\,\mathrm{d}y,\ \text{where}\ A=\frac{\partial z}{\partial x},\ B=\frac{\partial z}{\partial y}}\gsqstop{}}
+\gsqindentpara{此外，有些教材对于 $z=f(x,y)$，$\dfrac{\partial z}{\partial x}$ 的写法是 $f_x'$，而我们的教材写作 $f_x$，没有右上角那一撇，表达的都是一个意思，当然也可以写为 $f_1'$\gsqstop{} 此时 $f_1'$ 与 $z_x$ 是等价的(假设 $x,y$ 之间是没有函数关系的)；如果是 $z=f(xy,x+y):=f(u,v)$，那么}
+\gsqdisp{z_x=\frac{\partial z}{\partial x}=\frac{\partial f}{\partial u}\cdot\frac{\partial u}{\partial x}+\frac{\partial f}{\partial v}\cdot\frac{\partial v}{\partial x}=f_1'\cdot y+f_2'\cdot1}
+\gsqindentpara{此时有更复杂的复合关系，那么 $f_1'$ 与 $z_x$ 就不是等价的\gsqstop{} 因此大家要\gsqred{注意区分两者的关系}\gsqstop{} 实际上，本题用全微分的方法做更为无脑\gsqstop{} 直接两边进行全微分，于是}
+\gsqdisp{\mathrm{d}z=f_1'(y\,\mathrm{d}x+x\,\mathrm{d}y)+f_2'(\mathrm{d}x+\mathrm{d}y)=(f_1'y+f_2')\mathrm{d}x+(f_1'x+f_2')\mathrm{d}y}
+\gsqpara*{从而 $z_x=f_1'y+f_2'$，$z_y=f_1'x+f_2'$\gsqstop{}}
+\gsqindentpara{多做几道题，多努力尝试几下全微分的方法，你就会感受到它的魅力，尤其是当变量关系十分混乱的时候，使用全微分来解决是非常无脑的\gsqstop{} 当然，对于一些显而易见的、一眼能瞪出偏导结果的简单题，还是不需要上来就求全微分的\gsqstop{} 此外，\gsqred{只有一阶全微分具有形式不变性，若求高阶偏导，需要对低阶偏导单独取全微分}\gsqstop{}}
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{设 $z=u^{2}+v^{2}$，而 $u=x+y$，$v=x-y$，求 $\dm{\frac{\partial z}{\partial x}}$，$\dm{\frac{\partial z}{\partial y}}$\gsqstop{}}
+\gsqsolutionlead{对所有式子全部进行全微分，于是有}{}
+\end{gsqpairstart}
+\gsqdisp{\begin{cases}\mathrm{d}z=2u\,\mathrm{d}u+2v\,\mathrm{d}v\\ \mathrm{d}u=\mathrm{d}x+\mathrm{d}y\\ \mathrm{d}v=\mathrm{d}x-\mathrm{d}y\end{cases}\gsqstop{}}
+\gsqpara*{把下面的 $\mathrm{d}u$，$\mathrm{d}v$ 代入 $\mathrm{d}z$，得到}
+\gsqdisp{\mathrm{d}z=4x\,\mathrm{d}x+4y\,\mathrm{d}y=\frac{\partial z}{\partial x}\mathrm{d}x+\frac{\partial z}{\partial y}\mathrm{d}y.}
+\gsqpara*{故}
+\gsqdisp{\frac{\partial z}{\partial x}=4x,\quad\frac{\partial z}{\partial y}=4y.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{设 $z=u^{2}v-uv^{2}$，而 $u=x\cos y$，$v=x\sin y$，求 $\dm{\frac{\partial z}{\partial x}}$，$\dm{\frac{\partial z}{\partial y}}$\gsqstop{}}
+\gsqsolutionlead{对所有式子全部进行全微分，于是有}{}
+\end{gsqpairstart}
+\gsqdisp{\begin{cases}\mathrm{d}z=2uv\,\mathrm{d}u+u^2\mathrm{d}v-v^2\mathrm{d}u-2uv\,\mathrm{d}v=2uv(\mathrm{d}u-\mathrm{d}v)+u^2\mathrm{d}v-v^2\mathrm{d}u\\ \mathrm{d}u=\cos y\,\mathrm{d}x-x\sin y\,\mathrm{d}y\\ \mathrm{d}v=\sin y\,\mathrm{d}x+x\cos y\,\mathrm{d}y\end{cases}\gsqstop{}}
+\gsqpara*{消去 $\mathrm{d}u$，$\mathrm{d}v$，代入上式有}
+\gsqdisp{\mathrm{d}z=[3x^2\cos y\sin y(\cos y-\sin y)]\mathrm{d}x+[-2x^3\cos y\sin y(\cos y+\sin y)+x^3(\cos^3y+\sin^3y)]\mathrm{d}y}
+\gsqpara*{所以}
+\gsqdisp{\frac{\partial z}{\partial x}=3x^2\cos y\sin y(\cos y-\sin y),\quad\frac{\partial z}{\partial y}=-2x^3\cos y\sin y(\cos y+\sin y)+x^3(\cos^3y+\sin^3y)\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设 $z=\arctan(x-y)$，$x=3t$，$y=4t^{3}$，求 $\dm{\frac{\mathrm{d}z}{\mathrm{d}t}}$\gsqstop{}}
+\gsqsolutionmarknote{可以直接代入进行计算\gsqstop{}}
+\gsqpara*{$\dm{\frac{\mathrm{d}z}{\mathrm{d}t}=\frac{\mathrm{d}}{\mathrm{d}t}\arctan(3t-4t^3)=\frac{3-12t^2}{1+(3t-4t^3)^2}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{设 $z=\mathrm{e}^{3x+2y}$，$x=\cos t$，$y=t^{2}$，求 $\dm{\frac{\mathrm{d}z}{\mathrm{d}t}}$\gsqstop{}}
+\gsqsolutionmarknote{同上\gsqstop{}}
+\gsqpara*{$\dm{\frac{\mathrm{d}z}{\mathrm{d}t}=\frac{\mathrm{d}}{\mathrm{d}t}{\mathrm{e}}^{3\cos t+2t^2}=(4t-3\sin t){\mathrm{e}}^{3\cos t+2t^2}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{设 $\dm{z=xy\mathrm{e}^{x+y^{2}}+\sin\frac{x}{y^{2}}}$，求 $\dm{\frac{\partial z}{\partial x}}$\gsqstop{}}
+\gsqanswer{$\displaystyle z_x=y\mathrm{e}^{x+y^2}(1+x)+\frac1{y^2}\cos\frac{x}{y^2}$\gsqstop{}}
+\gsqsolutiondisp{\gsqgreen{\frac{\partial z}{\partial x}=y({\mathrm{e}}^{x+y^2}+x{\mathrm{e}}^{x+y^2})+\frac1{y^2}\cos\frac x{y^2}=y{\mathrm{e}}^{x+y^2}(1+x)+\frac1{y^2}\cos\frac x{y^2}\gsqstop{}}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{设 $u=f(x^{2},xy,xyz)$，$f$ 具有连续偏导数，求全微分 $\mathrm{d}u$\gsqstop{}}
+\gsqanswer{$\mathrm{d}u=(2xf_1'+yf_2'+yzf_3')\,\mathrm{d}x+(xf_2'+xzf_3')\,\mathrm{d}y+xyf_3'\,\mathrm{d}z$\gsqstop{}}
+\gsqsolutiondisp{\gsqgreen{\begin{aligned}[t]\mathrm{d}u&=f_1'\cdot2x\,\mathrm{d}x+f_2'(y\,\mathrm{d}x+x\,\mathrm{d}y)+f_3'(yz\,\mathrm{d}x+xz\,\mathrm{d}y+xy\,\mathrm{d}z)\\&=(2xf_1'+yf_2'+yzf_3')\mathrm{d}x+(xf_2'+xzf_3')\mathrm{d}y+xyf_3'\,\mathrm{d}z\gsqstop{}\end{aligned}}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{设函数 $\dm{f(x,y)=\int_{x}^{x+ay}\mathrm{e}^{-t^{2}}\,\mathrm{d}t}$，求 $f_{xx}(1,-1)$\gsqstop{}}
+\gsqanswer{$\displaystyle f_{xx}(1,-1)=2(a-1)\mathrm{e}^{-(a-1)^2}+\frac2{\mathrm e}$\gsqstop{}}
+\gsqnotice{不要忘记变限积分求导\gsqstop{}}
+\gsqsolutiondisp{f_x={\mathrm{e}}^{-(x+ay)^2}-{\mathrm{e}}^{-x^2},\quad f_{xx}=\frac{\partial}{\partial x}\Bigl(\frac{\partial f}{\partial x}\Bigr)=\frac{\partial}{\partial x}({\mathrm{e}}^{-(x+ay)^2}-{\mathrm{e}}^{-x^2})=-2(x+ay){\mathrm{e}}^{-(x+ay)^2}+2x{\mathrm{e}}^{-x^2}\text{，}}
+\end{gsqpairstart}
+\gsqpara*{$\dm{\Rightarrow f_{xx}(1,-1)=2(a-1){\mathrm{e}}^{-(a-1)^2}+\frac2{\mathrm{e}}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{设函数 $\dm{z=x^{3}f\left(\frac{y}{x^{2}}\right)}$，$f$ 为可导函数，验证 $\dm{x\frac{\partial z}{\partial x}+2y\frac{\partial z}{\partial y}=3z}$\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]\frac{\partial z}{\partial x}&=3x^2f\Bigl(\frac y{x^2}\Bigr)+x^3f'\Bigl(\frac y{x^2}\Bigr)\Bigl(-\frac{2y}{x^3}\Bigr)=3x^2f\Bigl(\frac y{x^2}\Bigr)-2yf'\Bigl(\frac y{x^2}\Bigr),\\\frac{\partial z}{\partial y}&=x^3f'\Bigl(\frac y{x^2}\Bigr)\frac1{x^2}=xf'\Bigl(\frac y{x^2}\Bigr),\end{aligned}}
+\end{gsqpairstart}
+\gsqpara*{所以 $x\dfrac{\partial z}{\partial x}+2y\dfrac{\partial z}{\partial y}=3x^3f\Bigl(\dfrac y{x^2}\Bigr)-2xyf'\Bigl(\dfrac y{x^2}\Bigr)+2xyf'\Bigl(\dfrac y{x^2}\Bigr)=3x^3f\Bigl(\dfrac y{x^2}\Bigr)=3z$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{设函数 $f(u,v)$ 具有二阶连续偏导数，而 $z=f(x+y,xy)$，求 $\dm{\frac{\partial^{2}z}{\partial x^{2}}}$\gsqstop{}}
+\gsqanswer{$z_{xx}=f_{11}''+2yf_{12}''+y^2f_{22}''$\gsqstop{}}
+\gsqnotice{一般的考试，具体函数的二阶混合偏导都是连续的，可以交换求偏导次序\gsqstop{}}
+\gsqsolutiondisp{\frac{\partial z}{\partial x}=f_1'+yf_2'\Rightarrow\frac{\partial^2 z}{\partial x^2}=\frac{\partial}{\partial x}(f_1'+yf_2')=f_{11}''+yf_{12}''+yf_{21}''+y^2f_{22}''=f_{11}''+2yf_{12}''+y^2f_{22}''\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{设函数 $f(u,v)$ 具有二阶连续偏导数，而 $\dm{z=xf\left(xy,\frac{x}{y}\right)}$，求 $\dm{\frac{\partial^{2}z}{\partial x\partial y}}$\gsqstop{}}
+\gsqanswer{$\displaystyle z_{xy}=2xf_1'-\frac{2x}{y^2}f_2'+x^2yf_{11}''-\frac{x^2}{y^3}f_{22}''$\gsqstop{}}
+\gsqsolutiondisp{\gsqgreen{\begin{aligned}\frac{\partial z}{\partial x}&=f+x\Bigl(yf_1'+\frac1yf_2'\Bigr),\qquad \frac{\partial^2 z}{\partial x\partial y}=xf_1'-\frac x{y^2}f_2'+x\Bigl[f_1'+y\Bigl(xf_{11}''-\frac x{y^2}f_{12}''\Bigr)-\frac1{y^2}f_2'+\frac1y\Bigl(xf_{21}''-\frac x{y^2}f_{22}''\Bigr)\Bigr]\\&=2xf_1'-\frac{2x}{y^2}f_2'+x^2yf_{11}''-\frac{x^2}{y^3}f_{22}''.\end{aligned}}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{设函数 $f$ 具有二阶连续偏导数，$\varphi$ 为可微函数，且 $z=f(x+\varphi(y))$，证明：\gsqdisp{\frac{\partial z}{\partial x}\frac{\partial^{2}z}{\partial x\partial y}=\frac{\partial z}{\partial y}\frac{\partial^{2}z}{\partial x^{2}}\gsqstop{}}}
+\gsqsolutiondisp{\begin{gathered}[t]\frac{\partial z}{\partial x}=f',\quad\frac{\partial z}{\partial y}=f'\varphi'(y),\quad\frac{\partial^2 z}{\partial x\partial y}=\frac{\partial}{\partial y}\Bigl(\frac{\partial z}{\partial x}\Bigr)=f''\varphi'(y),\quad\frac{\partial^2 z}{\partial x^2}=\frac{\partial}{\partial x}\Bigl(\frac{\partial z}{\partial x}\Bigr)=f'',\\
+\Rightarrow\frac{\partial z}{\partial x}\cdot\frac{\partial^2 z}{\partial x\partial y}=f'\cdot f''\cdot\varphi'(y),\quad\frac{\partial z}{\partial y}\cdot\frac{\partial^2 z}{\partial x^2}=f'\cdot\varphi'(y)\cdot f'',\\\text{所以}\ \frac{\partial z}{\partial x}\cdot\frac{\partial^2 z}{\partial x\partial y}=\frac{\partial z}{\partial y}\cdot\frac{\partial^2 z}{\partial x^2}\gsqstop{}\end{gathered}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{设 $f$ 具有二阶连续偏导数，求 $\dm{\frac{\partial^{2}z}{\partial x^{2}}}$，$\dm{\frac{\partial^{2}z}{\partial y^{2}}}$，$\dm{\frac{\partial^{2}z}{\partial x\partial y}}$，其中}
+\gsqgridtwo{1}{$z=f(xy^{2},x^{2}y)$；}{2}{$z=f(\sin x,\cos y,\mathrm{e}^{x+y})$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{\frac{\partial z}{\partial x}=y^2f_1'+2xyf_2'}$，$\dm{\frac{\partial z}{\partial y}=2xyf_1'+x^2f_2'}$，}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\frac{\partial^2 z}{\partial x^2}&=y^2(y^2f_{11}''+2xyf_{12}'')+2yf_2'+2xy(y^2f_{21}''+2xyf_{22}'')=y^4f_{11}''+4xy^3f_{12}''+4x^2y^2f_{22}''+2yf_2'\\\frac{\partial^2 z}{\partial x\partial y}&=2yf_1'+y^2(2xyf_{11}''+x^2f_{12}'')+2xf_2'+2xy(2xyf_{21}''+x^2f_{22}'')\\&=2xy^3f_{11}''+5x^2y^2f_{12}''+2x^3yf_{22}''+2xf_2'+2yf_1'.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$\dm{\frac{\partial z}{\partial x}=\cos xf_1'+{\mathrm{e}}^{x+y}f_3'}$，$\dm{\frac{\partial z}{\partial y}=-\sin yf_2'+{\mathrm{e}}^{x+y}f_3'}$，}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\frac{\partial^2 z}{\partial x^2}&=-\sin xf_1'+\cos x(\cos xf_{11}''+{\mathrm{e}}^{x+y}f_{13}'')+{\mathrm{e}}^{x+y}(f_3'+\cos xf_{31}''+{\mathrm{e}}^{x+y}f_{33}'')\\&=-\sin xf_1'+\cos^2xf_{11}''+{\mathrm{e}}^{x+y}(2\cos xf_{13}''+f_3'+{\mathrm{e}}^{x+y}f_{33}''),\end{aligned}}
+\gsqdisp{\begin{aligned}\frac{\partial^2 z}{\partial x\partial y}&=\cos x(-\sin yf_{12}''+{\mathrm{e}}^{x+y}f_{13}'')+{\mathrm{e}}^{x+y}f_3'+{\mathrm{e}}^{x+y}(-\sin yf_{32}''+{\mathrm{e}}^{x+y}f_{33}'')\\&={\mathrm{e}}^{x+y}f_3'-\cos x\sin yf_{12}''+{\mathrm{e}}^{x+y}\cos xf_{13}''-{\mathrm{e}}^{x+y}\sin yf_{23}''+{\mathrm{e}}^{2(x+y)}f_{33}'',\end{aligned}}
+\gsqdisp{\begin{aligned}\frac{\partial^2 z}{\partial y^2}&=-\cos yf_2'-\sin y(-\sin yf_{22}''+{\mathrm{e}}^{x+y}f_{23}'')+{\mathrm{e}}^{x+y}f_3'+{\mathrm{e}}^{x+y}(-\sin yf_{32}''+{\mathrm{e}}^{x+y}f_{33}'')\\&=-\cos yf_2'+{\mathrm{e}}^{x+y}f_3'+\sin^2yf_{22}''-2{\mathrm{e}}^{x+y}\sin yf_{23}''+{\mathrm{e}}^{2(x+y)}f_{33}''.\end{aligned}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\gsqquestion{13}{设 $\dm{u=\int_{x-ay}^{x+ay}\varphi(t)\,\mathrm{d}t}$，其中 $\varphi(t)$ 具有连续的导数，试用求偏导数的方法，消去 $\varphi(t)$，建立 $u$ 的方程\gsqstop{}}
+\gsqsolutionmarknote{对 $t$ 求导一定是消不掉参数 $t$ 的，所以只能对 $x,y$ 求导\gsqstop{}}
+\gsqdisp{\begin{cases}\dfrac{\partial u}{\partial x}=\varphi(x+ay)-\varphi(x-ay)\Rightarrow\dfrac{\partial^2 u}{\partial x^2}=\varphi'(x+ay)-\varphi'(x-ay)\\[8pt] \dfrac{\partial u}{\partial y}=a[\varphi(x+ay)+\varphi(x-ay)]\Rightarrow\dfrac{\partial^2 u}{\partial y^2}=a^2[\varphi'(x+ay)-\varphi'(x-ay)]\end{cases}\Rightarrow\frac{\partial^2 u}{\partial y^2}=a^2\frac{\partial^2 u}{\partial x^2}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{设 $z=f(x,y)$ 具有连续偏导数，作变量替换 $\dm{x=\frac{\xi+\eta}{2}}$，$\dm{y=\frac{\xi-\eta}{2}}$，试变换方程 $\dm{\frac{\partial z}{\partial x}=\frac{\partial z}{\partial y}}$\gsqstop{}}
+\gsqsolutionmarknote{对 $\xi,\eta$ 求导即可，也只能这样做\gsqstop{}}
+\gsqdisp{\begin{cases}\dfrac{\partial z}{\partial\xi}=\dfrac12\dfrac{\partial z}{\partial x}+\dfrac12\dfrac{\partial z}{\partial y}\\[8pt] \dfrac{\partial z}{\partial\eta}=\dfrac12\dfrac{\partial z}{\partial x}-\dfrac12\dfrac{\partial z}{\partial y}\end{cases}\Rightarrow\begin{cases}\dfrac{\partial z}{\partial x}+\dfrac{\partial z}{\partial y}=2\dfrac{\partial z}{\partial\xi}\\[8pt] \dfrac{\partial z}{\partial x}-\dfrac{\partial z}{\partial y}=2\dfrac{\partial z}{\partial\eta}\end{cases}}
+\end{gsqpairstart}
+\gsqpara*{\gsqrefnumcircle{1}$+$\gsqrefnumcircle{2}$\Rightarrow\dfrac{\partial z}{\partial x}=\dfrac{\partial z}{\partial\xi}+\dfrac{\partial z}{\partial\eta}$，\gsqrefnumcircle{1}$-$\gsqrefnumcircle{2}$\Rightarrow\dfrac{\partial z}{\partial y}=\dfrac{\partial z}{\partial\xi}-\dfrac{\partial z}{\partial\eta}$，}
+\gsqpara*{由 $\dfrac{\partial z}{\partial x}=\dfrac{\partial z}{\partial y}$，于是 $\dfrac{\partial z}{\partial\xi}+\dfrac{\partial z}{\partial\eta}=\dfrac{\partial z}{\partial\xi}-\dfrac{\partial z}{\partial\eta}\Rightarrow\dfrac{\partial z}{\partial\eta}=0$\gsqstop{}}
+\gsqpara*{这实际上说明 $z$ 与 $\eta$ 无关\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{将直角坐标系下分量所满足的方程\gsqdisp{\begin{cases}\frac{\mathrm{d}x}{\mathrm{d}t}=y+kx(x^{2}+y^{2}),\\ \frac{\mathrm{d}y}{\mathrm{d}t}=-x+ky(x^{2}+y^{2})\end{cases}}变换成极坐标系下的坐标分量的相应方程\gsqstop{}}
+\gsqsolutionmarknote{本题欲将 $\dfrac{\mathrm{d}x}{\mathrm{d}t}$，$\dfrac{\mathrm{d}y}{\mathrm{d}t}$ 变换成 $\dfrac{\mathrm{d}\rho}{\mathrm{d}t}$，$\dfrac{\mathrm{d}\theta}{\mathrm{d}t}$ 的方程\gsqstop{}}
+\gsqpara*{令 $x=\rho\cos\theta$，$y=\rho\sin\theta$，代入原方程组，则有}
+\end{gsqpairstart}
+\gsqdisp{\begin{cases}\dfrac{\mathrm{d}x}{\mathrm{d}t}=\dfrac{\mathrm{d}}{\mathrm{d}t}(\rho\cos\theta)=\rho\sin\theta+k\rho^3\cos\theta\\[8pt] \dfrac{\mathrm{d}y}{\mathrm{d}t}=\dfrac{\mathrm{d}}{\mathrm{d}t}(\rho\sin\theta)=-\rho\cos\theta+k\rho^3\sin\theta\end{cases}}
+\gsqpara*{而 $\rho=\rho(t)$，$\theta=\theta(t)$，所以}
+\gsqdisp{\begin{cases}\dfrac{\mathrm{d}x}{\mathrm{d}t}=\dfrac{\mathrm{d}}{\mathrm{d}t}(\rho\cos\theta)=\dfrac{\mathrm{d}\rho}{\mathrm{d}t}\cos\theta-\rho\sin\theta\dfrac{\mathrm{d}\theta}{\mathrm{d}t}\\[8pt] \dfrac{\mathrm{d}y}{\mathrm{d}t}=\dfrac{\mathrm{d}}{\mathrm{d}t}(\rho\sin\theta)=\dfrac{\mathrm{d}\rho}{\mathrm{d}t}\sin\theta+\rho\cos\theta\dfrac{\mathrm{d}\theta}{\mathrm{d}t}\end{cases}}
+\gsqpara*{联立上述两个方程组，由于我们要求 $\dfrac{\mathrm{d}\rho}{\mathrm{d}t}$，$\dfrac{\mathrm{d}\theta}{\mathrm{d}t}$，将其视为未知变量，可解得}
+\gsqdisp{\begin{cases}\dfrac{\mathrm{d}\rho}{\mathrm{d}t}=k\rho^3\\[8pt] \dfrac{\mathrm{d}\theta}{\mathrm{d}t}=-1\end{cases}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{16}{若函数 $u=F(x,y,z)$ 满足恒等式 $F(tx,ty,tz)=t^{k}F(x,y,z)\,(t>0)$，则称 $F(x,y,z)$ 为 $k$ 次齐次函数\gsqstop{} 若可微函数 $F(x,y,z)$ 为 $k$ 次齐次函数，则\gsqdisp{xF_{x}(x,y,z)+yF_{y}(x,y,z)+zF_{z}(x,y,z)=kF(x,y,z)\gsqstop{}}}
+\gsqeditornote{课后习题求证的是必要性，实际上充分性也是成立的\gsqstop{}}
+\gsqsolutionmarknote{对恒等式两端关于 $t$ 求导，再令 $t=1$，详见下方\gsqsuppref{64}\gsqstop{}}
+\end{gsqpairstart}
+\par\gsqclearwrap
+\begin{gsqconclusion}[64]{欧拉定理($k$ 次齐次函数的性质)}
+\gsqpara{这个性质在往年期中期末真题、竞赛中都有用到，甚至在微观经济学的课程中推导某些公式时也会用到该性质，因此需要记忆一下，最好掌握推导过程\gsqstop{}}
+\begin{gsqbox}
+\gsqpara{可微函数 $F(x,y,z)$ 若满足恒等式 $F(tx,ty,tz)=t^kF(x,y,z)$，则称 $F(x,y,z)$ 为 $k$ 次齐次函数，可微函数 $F(x,y,z)$ 为 $k$ 次齐次函数的\gsqred{充分必要条件}是}
+\gsqdisp{xF_x(x,y,z)+yF_y(x,y,z)+zF_z(x,y,z)=kF(x,y,z)}
+\end{gsqbox}
+\gsqpara*{\textbf{对于必要性：}}
+\gsqpara{因为 $F(x,y,z)$ 为 $k$ 次齐次函数，所以}
+\gsqdisp{F(tx,ty,tz)=t^kF(x,y,z)}
+\gsqpara{上述恒等式两边对 $t$ 求导，得到}
+\gsqdisp{xF_x(tx,ty,tz)+yF_y(tx,ty,tz)+zF_z(tx,ty,tz)=kt^{k-1}F(x,y,z)\quad\textcolor{gsqgreen}{\forall t}}
+\gsqpara{由于上式对 $\gsqgreen{\forall t}$ 恒成立，则令 $t=1$，得到}
+\gsqdisp{xF_x(x,y,z)+yF_y(x,y,z)+zF_z(x,y,z)=kF(x,y,z)}
+\gsqpara{从而必要性得证\gsqstop{}}
+\gsqpara*{\textbf{对于充分性：}}
+\gsqpara{令 $\varphi(x,y,z,t)=\dfrac1{t^k}F(tx,ty,tz)$，对 $t$ 求导，得到}
+\gsqdisp{\begin{aligned}\frac{\partial\varphi}{\partial t}&=-\frac{k}{t^{k+1}}F(tx,ty,tz)+\frac1{t^k}[xF_x(tx,ty,tz)+yF_y(tx,ty,tz)+zF_z(tx,ty,tz)]\\&=\textcolor{gsqgreen}{\frac1{t^{k+1}}[txF_x(tx,ty,tz)+tyF_y(tx,ty,tz)+tzF_z(tx,ty,tz)-kF(tx,ty,tz)]}\end{aligned}}
+\gsqpara{而 $xF_x(x,y,z)+yF_y(x,y,z)+zF_z(x,y,z)=kF(x,y,z)$，用 $tx,ty,tz$ 换 $x,y,z$，得到}
+\gsqdisp{\textcolor{gsqgreen}{txF_x(tx,ty,tz)+tyF_y(tx,ty,tz)+tzF_z(tx,ty,tz)=kF(tx,ty,tz)}}
+\gsqpara{所以 $\dfrac{\partial\varphi}{\partial t}\equiv0$，这说明 $\varphi(x,y,z,t)$ 与变量 $t$ 无关\gsqstop{} 令 $t=1$，得到}
+\gsqdisp{\varphi(x,y,z,1)=F(x,y,z)=\frac1{t^k}F(tx,ty,tz)}
+\gsqpara{故 $F(tx,ty,tz)=t^kF(x,y,z)$\gsqstop{} 充分性得证\gsqstop{}}
+\end{gsqconclusion}

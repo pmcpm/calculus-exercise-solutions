@@ -1,0 +1,416 @@
+% !TEX root = ../../preview/xiti3-3.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 3-3 —— 参考 PDF p.85 下半–p.96 上半
+%% 习题 3-3 —— 教材 p.165–166（扫描页 p179–180）
+\gsqsection{1}{3-3}{By.wjz}
+\gsqeditor{本节介绍 Taylor 展开，\gsqred{很重要！非常重要！}不管是期中期末考试、考研、竞赛都会用到 \gsqred{Taylor 公式，极其重要，务必掌握！}}
+\gsqindentpara{Taylor 展开的用途主要是用于计算极限和证明题以及求点态高阶导\gsqstop{}}
+\gsqindentpara{计算极限时，需要大家\gsqred{熟练背诵 Taylor 公式并应用常见初等函数的 Maclaurin 展开}，以及\gsqred{知晓高阶无穷小的运算规则}\gsqstop{} 在初学 Taylor 公式计算极限时，\gsqred{建议大家把高阶无穷小带上，避免精度缺失问题}，此时用的是 Peano 型余项\gsqstop{} Peano 型余项有一个小细节，在书 160 页有阐述，即不需要 $f$ 在包含 $x_0$ 的某个开区间内 $n$ 阶可导，只需要 $x_0$ 处 $n$ 阶可导即可，这需要与 \gsqred{Lagrange 型余项区分开来}\gsqstop{} 一般地，使用 Taylor 公式计算极限时，\gsqred{展开到分子分母阶数相同}，通常不会丢失精度\gsqstop{}}
+\gsqindentpara{Taylor 展开用于证明题时，主要运用的是 \gsqred{Lagrange 型余项}，并进行适当放缩\gsqstop{} 这里有一个经验，那就是题中涉及到\gsqred{二阶及以上的导数(我们称其为高阶导)，我们一般会先考虑尝试用 Taylor 展开解决}\gsqstop{} 注意，\gsqred{使用 Lagrange 型余项时要注意展开的阶数}\gsqstop{} 此外，处理证明题时，主要矛盾就是\gsqred{在哪展开以及展开到几阶}，一般会选择在 $x=0$ 处展开；或在任一点 $t=x$ 处展开；或题中给了 Rolle 定理的条件，可以在驻点处展开，这样就保证了 $f'(x_0)=0$，方便后续消元和放缩；甚至还有可能在区间中点展开\gsqstop{} 消元和放缩常见的操作有代入区间端点或中值后对两个等式进行四则运算，或使用绝对值不等式和三角放缩等，这个大家需要多做积累题感，我说的再多也涵盖不完\gsqstop{}}
+\gsqindentpara{接下来的\gsqred{\gsqsuppref{21} 和\gsqsuppref{22} 非常重要}，一定要记住，计算极限时几乎每次都要用\gsqstop{} 虽然有点多，但也没办法，赶紧想办法记住，记不住就打印出来贴在床头每天睡前起床时膜拜一遍！！}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[21]{高阶无穷小的运算规则}
+\gsqpara{这里不加证明地给出下列规则，请读者牢记\gsqstop{}}
+\begin{gsqbox}
+\gsqsub{1.}{$\dm{\lim_{x\to0}\dfrac{o(x)}{x}}=0$；[推论] 若 $x\to0$，$\alpha\sim\beta$，则 $o(\alpha)=o(\beta)$\gsqstop{}}
+\gsqsub{2.}{$o(x^m)\pm o(x^n)=o(x^{\min(m,n)})$，俗称“低阶吸收高阶”；}
+\gsqsub{3.}{$x^m\cdot o(x^n)=o(x^{m+n})$；}
+\gsqsub{4.}{$o(x^m)\cdot o(x^n)=o(x^{m+n})$；}
+\gsqsub{5.}{$[o(x^m)]^n=o(x^{mn})$；}
+\gsqsub{6.}{$\dfrac{o(x^m)}{x^n}=o(x^{m-n})$，$m\geqslant n$；}
+\gsqsub{7.}{$\dfrac{o(x^m)}{o(x^n)}\neq o(x^{m-n})$\gsqstop{}}
+\gsqpara*{一般地，使用 Taylor 展开计算极限最后都会化归到如下形式：}
+\gsqpara*{(1) $\dm{\lim_{x\to0}\dfrac{f(x)}{x^p}=\lim_{x\to0}\dfrac{ax^p+o(x^p)}{x^p}=a}$；}
+\gsqpara*{(2) $\dm{\lim_{x\to0}\dfrac{x^p}{f(x)}=\lim_{x\to0}\dfrac{x^p}{bx^p+o(x^p)}=\dfrac1b}$；}
+\gsqpara*{(3) $\dm{\lim_{x\to0}\dfrac{f(x)}{g(x)}=\lim_{x\to0}\dfrac{ax^p+o(x^p)}{bx^p+o(x^p)}=\dfrac ab}$\gsqstop{}}
+\end{gsqbox}
+\gsqpara{\gsqred{等价无穷小只能应用于乘积，不能应用于加减！}\gsqgrayB{(加减有特殊情况可以替换，但可以恒等变形成我们熟悉的形式，不需要特别记忆)}\gsqred{分子分母增长速度不一致，指数上、对数里不要轻易替换！相信 Taylor 展开能解决 90\% 的极限问题！}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[22]{常见函数的 Maclaurin 级数}
+\begin{gsqbox}
+\gsqpara*{$\dm{{\mathrm{e}}^x=\sum_{n=0}^{\infty}\dfrac{1}{n!}x^n=1+x+\dfrac{1}{2!}x^2+\cdots+\dfrac{1}{n!}x^n+\cdots,\quad x\in(-\infty,+\infty)}$}
+\gsqpara*{$\dm{\sin x=\sum_{n=0}^{\infty}\dfrac{(-1)^n}{(2n+1)!}x^{2n+1}=x-\dfrac{1}{3!}x^3+\dfrac{1}{5!}x^5-\cdots+\dfrac{(-1)^n}{(2n+1)!}x^{2n+1}+\cdots,\quad x\in(-\infty,+\infty)}$}
+\gsqpara*{$\dm{\cos x=\sum_{n=0}^{\infty}\dfrac{(-1)^n}{(2n)!}x^{2n}=1-\dfrac{1}{2!}x^2+\dfrac{1}{4!}x^4-\cdots+\dfrac{(-1)^n}{(2n)!}x^{2n}+\cdots,\quad x\in(-\infty,+\infty)}$}
+\end{gsqbox}
+\begin{gsqbox}
+\gsqpara*{$\dm{\ln(1+x)=\sum_{n=0}^{\infty}\dfrac{(-1)^n}{n+1}x^{n+1}=x-\dfrac12x^2+\dfrac13x^3-\cdots+\dfrac{(-1)^n}{n+1}x^{n+1}+\cdots,\quad x\in(-\infty,+\infty)}$}
+\gsqpara*{$\dm{\dfrac{1}{1-x}=\sum_{n=0}^{\infty}x^n=1+x+x^2+\cdots+x^n+\cdots,\quad x\in(-\infty,+\infty)}$}
+\gsqpara*{$\dm{\dfrac{1}{1+x}=\sum_{n=0}^{\infty}(-1)^nx^n=1-x+x^2-\cdots+(-1)^nx^n+\cdots,\quad x\in(-\infty,+\infty)}$}
+\end{gsqbox}
+\begin{gsqbox}
+\gsqpara*{$\dm{(1+x)^\alpha=1+\sum_{n=1}^{\infty}\dfrac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n=1+\alpha x+\dfrac{\alpha(\alpha-1)}{2}x^2+\cdots,\quad x\in(-\infty,+\infty)}$}
+\gsqpara*{$\dm{\arctan x=\sum_{n=0}^{\infty}\dfrac{(-1)^n}{2n+1}x^{2n+1}=x-\dfrac13x^3+\dfrac15x^5+\cdots+\dfrac{(-1)^n}{2n+1}x^{2n+1}+\cdots,\quad x\in[-1,1]}$}
+\gsqpara*{$\dm{\arcsin x=\sum_{n=0}^{\infty}\dfrac{(2n)!}{4^n(n!)^2(2n+1)}x^{2n+1}=x+\dfrac16x^3+\dfrac{3}{40}x^5+\cdots,\quad x\in(-1,1)}$}
+\gsqpara*{$\dm{\tan x=\sum_{n=0}^{\infty}\dfrac{B_{2n}(-4)^n(1-4^n)}{(2n)!}x^{2n-1}=x+\dfrac13x^3+\dfrac{2}{15}x^5+\cdots,\quad x\in(-1,1)}$}
+\end{gsqbox}
+
+\gsqpara{$B_k$ 是伯努利数，\gsqred{$\arcsin x$，$\tan x$}只需要记忆前两项就可以了，一般考试的精度不会要求太高\gsqstop{}}
+\gsqpara{此外，需要注意的是，Maclaurin 展开都是在 $x=0$ 处的 Taylor 展开，因此如果要让你展开 $\sqrt{3x+4}$，错误做法是 $\sqrt{1+(3x+3)}$，这样 $3x+3$ 不是趋于零的，正确做法应该是}
+\gsqdisp{\sqrt{3x+4}=2\sqrt{1+\dfrac34x}=2\Bigl(1+\dfrac12\cdot\dfrac34x+\cdots\Bigr)}
+\gsqpara{\gsqred{这里补充一类近些年很喜欢考的题型：利用 Taylor 展开求点态高阶导\gsqstop{}}}
+\gsqpara{\textbf{大致步骤：展抽象函数；展具体函数；对应系数相等\gsqstop{}}}
+\gsqpara{再次提醒，上述 Maclaurin 展开的结论都是在 $x=0$ 处展开，如果要展开具体函数，\gsqred{一定要确保其形式与上述结论的形式相同，且自变量整体是趋于 0 的}\gsqstop{}}
+\gsqsuppexample{01}{2021-2022 期中}{$f(x)=\dfrac{x}{2x^2-3x+1}$，$f^{(2021)}(0)=$\underline{\hspace{4em}}\gsqstop{}}
+\gsqanswer{$2021!\,(2^{2021}-1)$}
+\gsqsolutionmarknote{Step 1. 展抽象函数}
+\gsqdisp{f(x)=f(0)+f'(0)x+\dfrac{f''(0)}{2!}x^2+\cdots+\dfrac{f^{(n)}(0)}{n!}x^n+o(x^n)}
+\gsqpara{Step 2. 展具体函数}
+\gsqpara{本题大抵是该类题难度的天花板了，期中考试不会出比这种还难的，这题难点就在这里，需要把已知的具体函数进行恒等变换，变成我们熟知的 Maclaurin 展开的结论形式\gsqstop{}}
+\gsqdisp{\begin{aligned}[t]
+f(x)&=\dfrac{x}{2x^2-3x+1}=\dfrac{x}{(x-1)(2x-1)}=\dfrac{1}{x-1}-\dfrac{1}{2x-1}=\gsqred{\dfrac{1}{1-2x}-\dfrac{1}{1-x}}\\[3pt]
+&=[1+2x+(2x)^2+\cdots+(2x)^n]-(1+x+x^2+\cdots+x^n)+o(x^n)
+\end{aligned}}
+\gsqpara{Step 3. 两边 $x^n$ 的对应系数相等(熟练了以后直接写这步即可)}
+\gsqdisp{\dfrac{f^{(n)}(0)}{n!}=2^n-1\Rightarrow f^{(n)}(0)=n!(2^n-1)\text{，}\ f^{(2021)}(0)=2021!(2^{2021}-1)\gsqstop{}}
+\gsqpara{另外，\gsqred{此方法并不是万能的}，因为有些题目的具体函数表达式无法借助上述常见的 Maclaurin 展开式进行展开(此类题目难度一般比较大)，此时除了用 Leibniz 公式求导函数的递推式以外，这里也给大家提供了另外一种\gsqred{更为通用且较为容易理解}的方法：\gsqurlb{https://mp.weixin.qq.com/s/M44tn1qXrgX5-sJQ3Zz1QA}{[一类点态高阶导数的求解通法]}\gsqstop{}}
+\gsqpara{就目前而言，期中期末考试，甚至于考研数学题目的难度大概率是用不到上面这篇推送的方法的，在数学竞赛中或许会用到，这里需要大家了解一些简单的幂级数知识\gsqstop{}\gsqgrayA{(如果再过十几年这篇习题解析还在民间流传的话，说不定到时候的考试难度就已经卷成不得不用推送里面的方法了，希望我不是预言家)}}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{将多项式 $f(x)=1+3x+5x^{2}-2x^{3}$ 表示成关于 $x+1$ 的多项式\gsqstop{}}
+\gsqsolutionmarknote{考察基本公式\gsqstop{}}
+\gsqpara{$f'(x)=3+10x-6x^2$，$f''(x)=10-12x$，$f'''(x)=-12$，$f^{(4)}(x)=0$\gsqstop{} 在 $x=-1$ 处展开，}
+\end{gsqpairstart}
+\gsqpara*{$\displaystyle \begin{aligned}[t]
+f(x)&=f(-1)+f'(-1)(x+1)+\dfrac{f''(-1)}{2}(x+1)^2+\dfrac{f'''(-1)}{3!}(x+1)^3+0\\[3pt]
+&=5-13(x+1)+11(x+1)^2-2(x+1)^3\gsqstop{}
+\end{aligned}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{按照麦克劳林公式，将 $\sqrt{1-2x+x^{3}}-\sqrt[3]{1-3x+x^{2}}$ 展开到含 $x^{3}$ 的项\gsqstop{}}
+\gsqeditornote{别做，理解公式就行，这题用麦克劳林展开太麻烦了，还不如直接算高阶导简单\gsqstop{}}
+\gsqsolutionmarknote{$f(x)\coloneqq \sqrt{1-2x+x^3}-\sqrt[3]{1-3x+x^2}$，$f(0)=f'(0)=0$，$f''(0)=\dfrac13$，$f'''(0)=6$\gsqstop{}}
+\gsqpara*{$f(x)=\dfrac16x^2+x^3+o(x^3)$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{求函数 $f(x)=\sqrt{x}$ 按照 $x-1$ 的幂展开的展开式的前三项\gsqstop{}}
+\gsqeditornote{这种题考场不要现计算，直接用结论\gsqstop{}}
+\gsqsolutiondisp{\displaystyle (1+x)^\alpha=1+\sum\limits_{n=1}^{\infty}\dfrac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n=1+\alpha x+\dfrac{\alpha(\alpha-1)}{2}x^2+\cdots,\ |x|<1}
+\gsqpara*{若 $\alpha$ 是非负整数，右边是有限多项式，此时等式对一切实数 $x$ 成立\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara*{$\displaystyle \begin{aligned}[t]
+\sqrt x&=[1-(1-x)]^{\frac12}=1-\dfrac12(1-x)+\dfrac{\frac12(\frac12-1)}{2}(1-x)^2+o\bigl((1-x)^2\bigr)\\[3pt]
+&=1+\dfrac{x-1}{2}-\dfrac{(x-1)^2}{8}+o\bigl((1-x)^2\bigr)\gsqstop{}
+\end{aligned}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{求 $f(x)=\dfrac{1}{\sqrt{1-x}}$ 在点 $x_{0}=-3$ 处的三阶泰勒展开式\gsqstop{}}
+\gsqnotice{Maclaurin 展开是在 $x=0$ 处展开的，这里要求在 $x=-3$ 处展开\gsqstop{}}
+\gsqsolutiondisp{f'(x)=\dfrac12(1-x)^{-\frac32},\qquad f''(x)=\dfrac34(1-x)^{-\frac52},\qquad f'''(x)=\dfrac{15}{8}(1-x)^{-\frac72}}
+\end{gsqpairstart}
+\gsqpara*{$f(-3)=\dfrac12$，$f'(-3)=\dfrac{1}{16}$，$f''(-3)=\dfrac{3}{128}$，$f'''(-3)=\dfrac{15}{1024}$\gsqstop{}}
+\gsqpara*{$\displaystyle \begin{aligned}[t]
+f(x)&=f(-3)+f'(-3)(x+3)+\dfrac{f''(-3)}{2}(x+3)^2+\dfrac{f'''(-3)}{3!}(x+3)^3+o\bigl((x+3)^3\bigr)\\[3pt]
+&=\dfrac12+\dfrac1{16}(x+3)+\dfrac{3}{256}(x+3)^2+\dfrac{5}{2048}(x+3)^3+o\bigl((x+3)^3\bigr)\gsqstop{}
+\end{aligned}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{求 $f(x)=\arctan x$ 的带有佩亚诺型余项的三阶麦克劳林展开式\gsqstop{}}
+\gsqeditornote{这个结论里面让大家背了，这里建议大家推一下\gsqstop{}}
+\gsqsolutiondisp{f'(x)=\dfrac{1}{1+x^2},\qquad f''(x)=-\dfrac{2x}{(1+x^2)^2},\qquad f'''(x)=\dfrac{6x^2-2}{(1+x^2)^3},}
+\gsqdisp{f(0)=0,\qquad f'(0)=1,\qquad f''(0)=0,\qquad f'''(0)=-2}
+\end{gsqpairstart}
+\gsqpara*{$\arctan x=f(0)+f'(0)x+\dfrac{f''(0)}{2}x^2+\dfrac{f'''(0)}{3!}x^3+o(x^3)=x-\dfrac{x^3}{3}+o(x^3)$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{求 $f(x)=x\mathrm{e}^{x}$ 的带有拉格朗日型余项的麦克劳林展开式\gsqstop{}}
+\gsqnotice{直接用结论，但注意 Lagrange 型余项需要单独计算 $(n+1)$ 阶导\gsqstop{}}
+\gsqsolutiondisp{f(x)=x{\mathrm{e}}^x=x\Bigl(1+x+\dfrac{x^2}{2}+\dfrac{x^3}{3!}+\cdots+\dfrac{x^{n-1}}{(n-1)!}\Bigr)+R_n(x)=x+x^2+\dfrac{x^3}{2}+\dfrac{x^4}{3!}+\cdots+\dfrac{x^n}{(n-1)!}+R_n(x)}
+\end{gsqpairstart}
+\gsqpara*{$R_n(x)=\dfrac{f^{(n+1)}(\xi)}{(n+1)!}x^{n+1}=\dfrac{(x{\mathrm{e}}^x)^{(n+1)}\big|_{x=\xi}}{(n+1)!}x^{n+1}=\dfrac{(x+n+1){\mathrm{e}}^x\big|_{x=\xi}}{(n+1)!}x^{n+1}=\dfrac{(\xi+n+1){\mathrm{e}}^{\xi}}{(n+1)!}x^{n+1}$}
+\gsqpara*{所以 $f(x)=x+x^2+\dfrac{x^3}{2}+\dfrac{x^4}{3!}+\cdots+\dfrac{x^n}{(n-1)!}+\dfrac{(\xi+n+1){\mathrm{e}}^{\xi}}{(n+1)!}x^{n+1}$\gsqstop{} 这里 $\xi$ 在 0,$x$ 之间\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{试写出 $f(x)=\dfrac{1}{1-x}$ 的带拉格朗日型余项的 $n$ 阶麦克劳林展开式\gsqstop{}}
+\gsqeditornote{这个是结论，我们也手搓一遍吧\gsqstop{}}
+\gsqsolutionmarknote{$f^{(n)}(x)=\dfrac{n!}{(1-x)^{n+1}}$\gsqstop{} $\displaystyle f(x)=\sum_{k=0}^n\dfrac{f^{(k)}(0)}{k!}x^k+\dfrac{f^{(n+1)}(\xi)}{(n+1)!}x^{n+1}=\sum_{k=0}^n x^k+\dfrac{1}{(1-\xi)^{n+2}}x^{n+1}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{把 $f(x)=\ln\dfrac{1+x}{1-x}$ 在 $x=0$ 处展开成带有佩亚诺型余项的泰勒公式\gsqstop{}}
+\gsqsolutionmarknote{先恒等变形成我们熟悉的结论形式，然后再展开\gsqstop{}}
+\gsqpara{偶数次方项都消掉了，奇数次方项都变成 2 倍，当然余项写下面哪一个都可以\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}
+f(x)&=\ln(1+x)-\ln(1-x)=\Bigl(x-\dfrac{x^2}{2}+\dfrac{x^3}{3}+\cdots+\dfrac{x^{2n-1}}{2n-1}-\dfrac{x^{2n}}{2n}+o(x^{2n})\Bigr)\\
+&\quad-\Bigl(-x-\dfrac{x^2}{2}-\dfrac{x^3}{3}-\cdots-\dfrac{x^{2n-1}}{2n-1}-\dfrac{x^{2n}}{2n}+o(x^{2n})\Bigr)\\
+&=2\Bigl(x+\dfrac{x^3}{3}+\cdots+\dfrac{x^{2n-1}}{2n-1}\Bigr)+o(x^{2n})=2\Bigl(x+\dfrac{x^3}{3}+\cdots+\dfrac{x^{2n-1}}{2n-1}\Bigr)+o(x^{2n-1})\gsqstop{}
+\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{估计下列近似公式的绝对误差\gsqstop{}}
+\gsqgridtwo{1}{$\sin x\approx x-\dfrac{x^{3}}{6}$，当 $|x|\leqslant\dfrac{1}{2}$ 时；}{2}{$\sqrt{1+x}\approx 1+\dfrac{x}{2}-\dfrac{x^{2}}{8}$，当 $0\leqslant x\leqslant 1$ 时\gsqstop{}}
+\gsqeditornote{误差估计考试不考，看看就行了\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$R_{2m}(x)=\Bigl|\dfrac{\sin\bigl[\theta x+(2m+1)\cdot\frac{\pi}{2}\bigr]}{(2m+1)!}\Bigr|x^{2m+1}=(-1)^m\dfrac{\cos\theta x}{(2m+1)!}x^{2m+1}(0<\theta<1)$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara*{当 $|x|\leqslant\dfrac12$ 时，$|R_4(x)|=\Bigl|\dfrac{\sin\bigl[\theta x+\frac{5\pi}{2}\bigr]}{5!}x^5\Bigr|\leqslant\dfrac{|x^5|}{5!}<2.6\times10^{-4}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$R_n(x)=\dfrac{a(a-1)\cdots(a-n+1)(a-n)}{(n+1)!}(1+\theta x)^{a-n-1}x^{n+1}(0<\theta<1)$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{当 $0\leqslant x\leqslant1$ 时，$R_2(x)=\dfrac12\cdot\dfrac34\cdot\dfrac{1}{3!}(1+\theta x)^{-\frac52}x^3<6.25\times10^{-2}$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{近似公式 $\cos x\approx 1-\dfrac{x^{2}}{2}$ 对于怎样的 $x$ 能准确到 $0.0001$\gsqstop{}}
+\gsqeditornote{还是不考\gsqstop{}}
+\gsqsolutiondisp{R_{2m+1}(x)=\dfrac{\cos[\theta x+(m+1)\pi]}{(2m+2)!}x^{2m+2}=(-1)^{m+1}\cdot\dfrac{\cos(\theta x)}{(2m+2)!}x^{2m+2}(0<\theta<1)}
+\end{gsqpairstart}
+\gsqpara*{$R_3(x)=\dfrac{\cos(\theta x)}{4!}\cdot x^4\leqslant\dfrac{x^4}{4!}\leqslant0.0001\Rightarrow|x|<0.22134$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{利用三阶泰勒公式求下列各数的近似值并估计误差\gsqstop{}}
+\gsqgridthree{1}{$\sqrt{\mathrm{e}}$；}{2}{$\sqrt[5]{250}$；}{3}{$\ln 1.2$\gsqstop{}}
+\gsqeditornote{不考捏，这种估值交给计算机就可以了\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{用 $\sqrt x$ 来近似，在 $x=1$ 处展开\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}
+\sqrt x&=1+\frac12(x-1)-\frac18(x-1)^2+\frac1{16}(x-1)^3+R_3(x),\\
+R_3(x)&=\frac{f^{(4)}(\xi)}{4!}(x-1)^4=-\frac{5}{128}\xi^{-\frac72}(x-1)^4.
+\end{aligned}}
+\gsqpara*{其中 $\xi$ 在 $1$，$x$ 之间\gsqstop{} 于是取 $x={\mathrm{e}}$，得}
+\gsqdisp{\sqrt {\mathrm{e}}=f({\mathrm{e}})\approx1+\frac{{\mathrm{e}}-1}{2}-\frac{({\mathrm{e}}-1)^2}{8}+\frac{({\mathrm{e}}-1)^3}{16}}
+\gsqpara*{这里 $1<\xi<{\mathrm{e}}$，所以}
+\gsqdisp{|R_3({\mathrm{e}})|=\frac{5}{128}\xi^{-\frac72}({\mathrm{e}}-1)^4<\frac{5}{128}({\mathrm{e}}-1)^4<0.341\quad(\text{因 }\xi>1)\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{用 $x^{\frac15}$ 来近似，由于 250 接近 $3^5=243$，这里在 $x=243$ 处展开\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}
+x^{\frac15}&=3+\frac15\cdot243^{-\frac45}(x-243)-\frac{2}{25}\cdot243^{-\frac95}(x-243)^2\\
+&\quad+\frac{6}{125}\cdot243^{-\frac{14}{5}}(x-243)^3+R_3(x),\\
+R_3(x)&=\frac{f^{(4)}(\xi)}{4!}(x-243)^4=-\frac{21}{625}\xi^{-\frac{19}{5}}(x-243)^4.
+\end{aligned}}
+\gsqpara*{其中 $\xi$ 在 $243$，$x$ 之间\gsqstop{} 于是取 $x=250$，得}
+\gsqdisp{\begin{aligned}
+\sqrt[5]{250}&\approx3+\frac15\cdot243^{-\frac45}\cdot7-\frac{2}{25}\cdot243^{-\frac95}\cdot7^2\\
+&\quad+\frac{6}{125}\cdot243^{-\frac{14}{5}}\cdot7^3.
+\end{aligned}}
+\gsqpara*{这里 $243<\xi<250$，所以}
+\gsqdisp{|R_3(250)|=\frac{21}{625}\xi^{-\frac{19}{5}}(250-243)^4<\frac{21}{625}\cdot243^{-\frac{19}{5}}\cdot7^4<6.95\times10^{-8}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{用 $\ln x$ 来近似，由于 1.2 接近 1，这里在 $x=1$ 处展开\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}
+\ln x&=(x-1)-\frac{(x-1)^2}{2}+\frac{(x-1)^3}{3}+R_3(x),\\
+R_3(x)&=\frac{f^{(4)}(\xi)}{4!}(x-1)^4=-\frac{1}{4\xi^4}(x-1)^4.
+\end{aligned}}
+\gsqpara*{其中 $\xi$ 在 $1$，$x$ 之间\gsqstop{} 于是取 $x=1.2$，得}
+\gsqdisp{\ln1.2\approx(1.2-1)-\frac{(1.2-1)^2}{2}+\frac{(1.2-1)^3}{3}}
+\gsqpara*{这里 $1<\xi<1.2$，所以}
+\gsqdisp{|R_3(1.2)|=\frac{(0.2)^4}{4\xi^4}<\frac{(0.2)^4}{4}=4\times10^{-4}\quad(\text{因 }\xi>1)\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{利用泰勒公式求下列极限\gsqstop{}}
+\gsqgridfour{1}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\cos x-\mathrm{e}^{-\frac{x^{2}}{2}}}{x^{4}}$；}{2}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\mathrm{e}^{x}\sin x-x(1+x)}{x^{3}}$；}{3}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\cos x-\mathrm{e}^{-\frac{x^{2}}{2}}}{x^{2}[x+\ln(1-x)]}$；}{4}{${\displaystyle \lim\limits_{x\to 0}}\,\left(\dfrac{1}{x}-\dfrac{1}{\sin x}\right)$\gsqstop{}}
+\gsqeditornote{这是考试和考研比较常考的类型，即用 Taylor 展开求极限\gsqstop{} 需要大家熟记常见展开\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{本题分母是四次方，因此分子也应该展开到保留四次方的项\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}
+\mathrm{HS}&=\lim_{x\to0}\dfrac{\Bigl(1-\dfrac{x^2}{2}+\dfrac{x^4}{4!}+o(x^4)\Bigr)-\Bigl(1-\dfrac{x^2}{2}+\dfrac12\cdot\Bigl(-\dfrac{x^2}{2}\Bigr)^2+o(x^4)\Bigr)}{x^4}\\
+&=\lim_{x\to0}\dfrac{\dfrac{x^4}{24}-\dfrac{x^4}{8}+o(x^4)}{x^4}=\lim_{x\to0}\dfrac{-\dfrac{x^4}{12}+o(x^4)}{x^4}=-\dfrac{1}{12}\gsqstop{}
+\end{aligned}}
+\gsqnotice{这里需要注意的是，$o(x^a)-o(x^a)$ 不一定等于零，因为 $x^a$ 的高阶无穷小的形式有很多，不一定都是相同的\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(2)}{\begin{aligned}[t]
+\mathrm{HS}&=\lim_{x\to0}\dfrac{\Bigl(1+x+\dfrac{x^2}{2}+o(x^2)\Bigr)\Bigl(x-\dfrac{x^3}{6}+o(x^3)\Bigr)-x(1+x)}{x^3}\\[3pt]
+&=\lim_{x\to0}\dfrac{\Bigl(x-\dfrac{x^3}{6}+x^2+\dfrac{x^3}{2}+o(x^3)\Bigr)-x(1+x)}{x^3}\\[3pt]
+&=\lim_{x\to0}\dfrac{\dfrac{x^3}{3}+o(x^3)}{x^3}=\dfrac13\gsqstop{}
+\end{aligned}}
+\begin{gsqsubflow}
+\gsqeditornote{这里展开有一个技巧，\gsqred{因为分母是三次方，所以分子也应该展开到三次方}，但注意到分子是两项展开式的乘积，第二项最低次数是 1 次，因此和第一项相乘完次数至少为 1，因此没必要展开到 $\dfrac{x^3}{6}$，这样和第二项乘完就一定是四次方，根据“低阶吸收高阶”，会被并入到 $o(x^3)$ 中去；另外，这些多项式也不是所有项都要计算，所有高于 $x^3$ 的项都可以直接并入 $o(x^3)$，因此只计算 $x^3$ 及其以下的项就可以了\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(3)}{\begin{aligned}[t]
+\mathrm{HS}&={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\Bigl(1-\dfrac{x^2}{2}+\dfrac{x^4}{4!}+o(x^4)\Bigr)-\Bigl(1-\dfrac{x^2}{2}+\dfrac{1}{2!}\Bigl(-\dfrac{x^2}{2}\Bigr)^2+o(x^4)\Bigr)}{x^2\Bigl[x+\Bigl(-x-\dfrac{(-x)^2}{2}+o(x^2)\Bigr)\Bigr]}\\[3pt]
+&={\displaystyle \lim\limits_{x\to0}}\,\dfrac{-\dfrac{x^4}{12}+o(x^4)}{-\dfrac{x^4}{2}+o(x^4)}=\dfrac16\gsqstop{}
+\end{aligned}}
+\begin{gsqsubflow}
+\gsqeditornote{对于 Taylor 展开到底需要展开几项，这其实是个经验之谈，做题做多了自然就有感觉，但大家初学的话\gsqred{如果不知道展开几项，就多展一些，肯定是没错的}，多余的项都能并入高阶无穷小当中\gsqstop{} 对于本题，其实展开到几项我们也可以大约估算一下：分母有 $\ln(1-x)$，展开到 $-\dfrac{x^2}{2}$ 和前面的 $x^2$ 乘就会有 $x^4$，而分子中的 $\cos x$，${\mathrm{e}}^{-\frac{x^2}{2}}$ 也可以展出 $x^4$，因此初步确定展到四次方\gsqstop{} 如果再展的话，分子就是 $x^6$，而分母就只有 $x^2$、$\dfrac{(-x)^3}{3}$ 了，差了一次方，分子分母此时并不是同阶，综上我们展到四次方就可以了\gsqstop{} (如果我解析直接说我瞪眼瞅出来应该展到四次方你们大概率也不信..)}
+\end{gsqsubflow}
+\gsqsub{(4)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\sin x-x}{x\sin x}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{x-\dfrac{x^3}{6}+o(x^3)-x}{x^2}={\displaystyle \lim\limits_{x\to0}}\,\Bigl[-\dfrac{x}{6}+o(x)\Bigr]=0$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{分子这个等价无穷小我们之前推过\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{设 $f(x)$ 在 $x=0$ 处二阶可导，且 $f(0)=0$，$f'(0)=1$，求 ${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{f(x)-x}{x^{2}}$\gsqstop{}}
+\gsqanswer{$\dfrac{f''(0)}2$\gsqstop{}}
+\gsqnotice{本题只给出在一点二阶可导，不能直接连续两次使用洛必达法则，建议大家用 Taylor 展开\gsqstop{}}
+\gsqsolutionmarknote{由于分母是平方，所以为保证分子分母同阶，我们分子也展到平方项\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{\mathrm{HS}=\lim_{x\to0}\dfrac{f(0)+f'(0)x+\dfrac{f''(0)}{2}x^2+o(x^2)-x}{x^2}=\lim_{x\to0}\dfrac{\dfrac{f''(0)}{2}x^2+o(x^2)}{x^2}=\dfrac{f''(0)}{2}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{设 $f(x)$ 在 $[0,1]$ 上有二阶导数，且 $f(0)=f(1)=0$，$|f''(x)|\leqslant M$\gsqstop{} 求证：$|f'(x)|\leqslant\dfrac{1}{2}M$，$x\in[0,1]$\gsqstop{}}
+\gsqeditornote{本题是运用 Taylor 展开做证明题的典例\gsqstop{}}
+\gsqsolutionmarknote{\gsqred{看到二阶及以上的高阶导，我们就要考虑用 Taylor 展开来做\gsqstop{}}首先是展开几项的问题，由于这里只给到二阶可导，所以不能出现三阶导；其次是在哪展开的问题，待证结论是任一点的导数 $f'(x)$，所以展开点选择 $t=x$，即任意一点处展开\gsqstop{} 进而就有}
+\end{gsqpairstart}
+\gsqdisp{f(t)=f(x)+f'(x)(t-x)+\dfrac{f''(\xi)}{2}(t-x)^2.}
+\gsqpara{其中 $\xi$ 介于 $t$ 和 $x$ 之间\gsqstop{}}
+\gsqpara{接下来是代入区间端点 $t=0$，$t=1$ 得到等式，再放缩，于是}
+\gsqdisp{\begin{cases}
+f(0)=f(x)-f'(x)x+\dfrac{f''(\xi_1)}{2}x^2\\[6pt]
+f(1)=f(x)+f'(x)(1-x)+\dfrac{f''(\xi_2)}{2}(1-x)^2
+\end{cases}\Rightarrow
+\begin{cases}
+f'(x)x=f(x)+\dfrac{f''(\xi_1)}{2}x^2\\[6pt]
+f'(x)(1-x)=-f(x)-\dfrac{f''(\xi_2)}{2}(1-x)^2
+\end{cases}}
+\gsqnotice{这里有一个易错点：\gsqred{代入的值不同，余项中的 $\xi_i$ 也要分别标记}\gsqstop{}}
+\gsqpara{因为要证的是有关 $f'(x)$ 的结论，所以我们把带 $f'(x)$ 的挪到一边\gsqstop{} 接下来，由于待证结论不含 $f(x)$，所以接下来需要两式相加消掉 $f(x)$，这样就有}
+\gsqdisp{f'(x)=\dfrac{f''(\xi_1)}{2}x^2-\dfrac{f''(\xi_2)}{2}(1-x)^2}
+\gsqpara{接下来我们运用题中给的二阶导不等式条件，由于是带绝对值的，所以我们也加上绝对值，结合绝对值不等式放缩得到下式：(易知 $M\geqslant0$)}
+\gsqdisp{|f'(x)|\leqslant\dfrac{|f''(\xi_1)|}{2}x^2+\dfrac{|f''(\xi_2)|}{2}(1-x)^2\leqslant\dfrac{M}{2}\Bigl[x^2+(1-x)^2\Bigr]\leqslant\dfrac{M}{2}}
+\gsqpara{如果不确定两个方程到底是加还是减，那就都试试，敢尝试才有机会成功\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{设 $f(x)$ 在 $[0,1]$ 上具有连续的二阶导数，且 $f(0)=0$，$f(1)=0.5$，$f\left(\dfrac{1}{2}\right)=0$\gsqstop{} 证明：在 $(0,1)$ 内至少有一点 $\xi$，使 $f''(\xi)\geqslant 2$\gsqstop{}}
+\gsqeditornote{本题也是典例好题\gsqstop{}\par
+本题选择在区间中点展开，选驻点以及端点展开编者试过了，最后放缩不出来；这里只给到二阶可导，所以不能展出来三阶导\gsqstop{}}
+\gsqsolutionmarknote{在区间中点作 Taylor 展开\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}
+f(x)&=f\Bigl(\dfrac12\Bigr)+f'\Bigl(\dfrac12\Bigr)\Bigl(x-\dfrac12\Bigr)+\dfrac{f''(\xi)}{2}\Bigl(x-\dfrac12\Bigr)^2=f'\Bigl(\dfrac12\Bigr)\Bigl(x-\dfrac12\Bigr)+\dfrac{f''(\xi)}{2}\Bigl(x-\dfrac12\Bigr)^2\\
+&\quad\begin{cases}
+f(0)=-\dfrac12f'\Bigl(\dfrac12\Bigr)+\dfrac{f''(\xi_1)}{8}=0\\[8pt]
+f(1)=\dfrac12f'\Bigl(\dfrac12\Bigr)+\dfrac{f''(\xi_2)}{8}=\dfrac12
+\end{cases}
+\end{aligned}}
+\gsqpara{两式相加，可以消去一阶导，于是}
+\gsqdisp{\dfrac{f''(\xi_1)+f''(\xi_2)}{8}=\dfrac12\Rightarrow f''(\xi_1)+f''(\xi_2)=4}
+\gsqpara{我们设 $f''(\xi)=\max\{f''(\xi_1),f''(\xi_2)\}$，所以有}
+\gsqdisp{f''(\xi_1)+f''(\xi_2)=4\leqslant2f''(\xi)\Rightarrow f''(\xi)\geqslant2.}
+\gsqeditornote{本题我首先尝试了驻点展开，因为由 Rolle 定理可以导出一阶导的零点，展开时就不会出现一阶导，但这样做最后 $f''(\xi)$ 的结果和 $f(x_0)$ 有关，无法放缩，所以转而在区间中点展开，因为这样就正好会出现正负 $\dfrac12$，通过相加可以消去待证结论中没有的一阶导\gsqstop{}}
+\gsqquestion{推广}{实际上，本题待证结论可加强为 $\exists\xi\in(0,1)$，s.t. $f''(\xi)=2$\gsqstop{}}
+\gsqsolutionmarknote{\gsqmethodinline{分析}\hspace{.55em}我们使用“辅助多项式”法来证明\gsqstop{} 该法的思路是，寻找这样一个多项式函数 $P(x)$，使得其在 $x=0,\dfrac12,1$ 处的函数值与原题设中的 $f(x)$ 相等\gsqstop{} 于是我们可以待定 $P(x)=ax^2+bx+c$，进而有}
+\gsqdisp{\begin{cases}
+P(0)=c=f(0)=0\\
+P\Bigl(\dfrac12\Bigr)=\dfrac a4+\dfrac b2+c=0\\
+P(1)=a+b+c=0.5
+\end{cases}\Rightarrow a=1,\ b=-\dfrac12,\ c=0\Rightarrow P(x)=x^2-\dfrac12x.}
+\gsqpara{接着构造辅助函数 $F(x)=f(x)-P(x)=f(x)-\Bigl(x^2-\dfrac12x\Bigr)$，这样就有}
+\gsqdisp{F(0)=F\Bigl(\dfrac12\Bigr)=F(1)=0.}
+\gsqpara{这就是构造上述辅助函数的原因，我们找到了辅助函数 $F(x)$ 的 3 个零点，为我们后续仿照习题 \gsqblue{3-1T$_6$} 的推广题的 Rolle 定理证明步骤奠定了基础\gsqstop{} 在 3 个零点构成的 2 个区间上分别使用 Rolle 定理，有}
+\gsqdisp{\exists\varepsilon_1\in\Bigl(0,\dfrac12\Bigr),\ \varepsilon_2\in\Bigl(\dfrac12,1\Bigr),\ \text{s.t.}\ F'(\varepsilon_1)=0,\ F'(\varepsilon_2)=0.}
+\gsqpara{同理，继续在 2 个驻点所构成的区间上使用 Rolle 定理，有}
+\gsqdisp{\exists\xi\in(\varepsilon_1,\varepsilon_2)\subseteq(0,1),\ \text{s.t.}\ F''(\xi)=f''(\xi)-2=0\Rightarrow f''(\xi)=2.}
+\gsqpara{于是得证\gsqstop{}}
+\gsqproof{记 $F(x)=f(x)-\Bigl(x^2-\dfrac12x\Bigr)$，易知 $F(0)=F\Bigl(\dfrac12\Bigr)=F(1)=0$\gsqstop{} 由 Rolle 定理，}
+\gsqdisp{\exists\varepsilon_1\in\Bigl(0,\dfrac12\Bigr),\ \varepsilon_2\in\Bigl(\dfrac12,1\Bigr),\ \text{s.t.}\ F'(\varepsilon_1)=0,\ F'(\varepsilon_2)=0.}
+\gsqpara{同理，由 Rolle 定理可得，}
+\gsqdisp{\exists\xi\in(\varepsilon_1,\varepsilon_2)\subseteq(0,1),\ \text{s.t.}\ F''(\xi)=f''(\xi)-2=0\Rightarrow f''(\xi)=2.}
+\gsqpara*{\gsqred{[思考]} 上述证明过程简洁且优雅，请你思考下面三个问题：}
+\gsqsub{(1)}{可以用推广题的证明方法证明原题吗？}
+\begin{gsqsubflow}
+\gsqpara{答案是\gsqred{可以}！因为等于关系逻辑蕴含了大于或等于关系，也就是说，若结论满足等于关系，则也一定满足大于或等于关系，因此说我们证明了加强的条件\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{为啥要待定一个 2 次函数？3 次函数不行吗？}
+\begin{gsqsubflow}
+\gsqpara{我们知道，2 点确定一个一次函数；3 点确定一个二次函数，因此我们认为一次函数和二次函数的“自由度”分别为 2 和 3(从它们待定系数的个数也可以看出来)\gsqstop{} 所以，题设给了 3 个点表征的条件，也就意味着它们按死了这个函数只能是二次函数\gsqstop{} (需要声明的是，这里的“点”我们事先并不知道它是不是特殊点，比如二次函数的顶点或三次函数的拐点等，不然以二次函数为例，我们只需要知道顶点和任意一个函数上的点就可以确定这个二次函数了\gsqstop{})此外还有一个经验之谈，即本题要证明的是有关\gsqred{二阶导}的结论，那么我们待定的就是一个\gsqred{二次函数}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{如果题目改为 $f\in D^3_{(0,1)}$，$f(0)=1$，$f(1)=2$，$f'\Bigl(\dfrac12\Bigr)=0$，证明 $\exists\xi\in(0,1)$，s.t. $f'''(\xi)=24$\gsqstop{} 此时该如何构造辅助多项式？}
+\begin{gsqsubflow}
+\gsqpara{通过上一个问题我们对自由度的探讨，相信你已经猜到了本题应该待定的是\gsqred{三次函数}(因为待证结论是三阶导)，但三次函数有 4 个自由度，我们好像只有 3 个条件？注意，这里给了 1 个一阶导的条件 $f'\Bigl(\dfrac12\Bigr)=0$，所以本题的辅助多项式 $P(x)=ax^3+bx^2+cx+d$，除了构造在 $x=0,\dfrac12,1$ 处的函数值与 $f(x)$ 相等以外，还需要一个 $P'\Bigl(\dfrac12\Bigr)=f'\Bigl(\dfrac12\Bigr)$ 的约束，这样就可以求出 4 个待定系数了，之后的过程同理，不再赘述，读者自行完成\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{\gsqred{(4)}}{如果题目改为 $f\in D^2_{(0,1)}$，$f(0)=f(1)=0$，$\min\limits_{x\in[0,1]}f(x)=-1$，证明 $\max\limits_{x\in[0,1]}f''(x)\geqslant8$ 呢？}
+\begin{gsqsubflow}
+\gsqpara{本题关键在于最小值条件 $\min\limits_{x\in[0,1]}f(x)=-1$ 以及待证结论 $\max\limits_{x\in[0,1]}f''(x)\geqslant8$ 的化归问题\gsqstop{}}
+\gsqpara{对于后者，实际上我们只需要证明出 $\exists\xi\in(0,1)$，s.t. $f''(\xi)=8$ 即可，这是因为化归后的条件是逻辑蕴含 $\max\limits_{x\in\{0,1\}}f''(x)\geqslant8$ 的，也相当于证明了一个更强的结论\gsqstop{}}
+\gsqpara{对于前者，容易知道本题构造的辅助多项式应为二次，而最小值条件可以转化为二次函数 $P(x)$ 的顶点，即 $\min\limits_{x\in\{0,1\}}P(x)=-1$，再结合 $P(0)=P(1)=0$ 的条件我们可以得到该辅助多项式为 $P(x)=4x^2-4x$，进而构造辅助函数 $F(x)=f(x)-P(x)=f(x)-(4x^2-4x)$\gsqstop{} 但此时我们会发现，这里只能得到 $F(0)=F(1)=0$，如果想证明二阶导的结论，需要用 2 次 Rolle 定理，这就需要我们知道 3 个零点，那么剩下这个零点如何寻找呢？由于 $f(x)$，$P(x)$ 有相同的最小值，那么接下来不妨设 $f(x)$，$P(x)$ 的最小值分别在 $x=c_1$ 和 $x=c_2$ 处取得，那么必有 $F(c_1)=f(c_1)-P(c_1)\leqslant0$，$F(c_2)=f(c_2)-P(c_2)\geqslant0$，则由连续函数的\gsqred{零点定理}，存在介于 $c_1$，$c_2$ 之间的 $c$，使得 $F(c)=0$\gsqstop{}}
+\gsqpara{此时的 $F(c)=0$ 有两种情况：第一种情形是 $c_1\neq c_2$，此时可以直接仿照上述过程用 2 次 Rolle 定理；第二种情形是 $c_1=c_2$，即 $f$，$P$ 的最小值在同一点处取得，那么直接就有 $c=\dfrac12$，此时该条件化归为 $F\Bigl(\dfrac12\Bigr)=0$，显然也成立\gsqstop{} 实际上，也可以通过\gsqred{画草图}的方式，即根据 2 个零点+1 个最值的约束绘制 $f$，$P$ 的图像，也不难发现，不管怎么画都会有 $\exists c\in(0,1)$，s.t. $f(c)=P(c)$\gsqstop{}}
+
+\end{gsqsubflow}
+\gsqpart{B}
+\begin{gsqpairstart}
+\gsqquestion{16}{将 $\mathrm{e}^{2x-x^{2}}$ 展开到含 $x^{5}$ 的项\gsqstop{}}
+\gsqnotice{不要漏掉任何一项五次方，高于五次方的项不必计算，直接并到 $o(x^5)$ 中\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]
+{\mathrm{e}}^{2x-x^2}&=1+(2x-x^2)+\dfrac{1}{2!}(2x-x^2)^2+\dfrac{1}{3!}(2x-x^2)^3+\dfrac{1}{4!}(2x-x^2)^4+\dfrac{1}{5!}(2x-x^2)^5+o\bigl((2x-x^2)^5\bigr)\\
+&=1+2x+x^2-\dfrac23x^3-\dfrac56x^4-\dfrac{1}{15}x^5+o(x^5)\gsqstop{}
+\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{17}{将 $\ln\cos x$ 展开到含 $x^{6}$ 的项\gsqstop{}}
+\gsqsolutionmarknote{套娃\gsqstop{}}
+\gsqdisp{\begin{aligned}
+\ln\cos x&=\ln(1-(1-\cos x))=-(1-\cos x)-\dfrac{(1-\cos x)^2}{2}-\dfrac{(1-\cos x)^3}{3}-\dfrac{(1-\cos x)^4}{4}-\dfrac{(1-\cos x)^5}{5}\\
+&\quad-\dfrac{(1-\cos x)^6}{6}+o\bigl((1-\cos x)^6\bigr)\gsqstop{}
+\end{aligned}}
+\end{gsqpairstart}
+\gsqpara{接下来需要把每个 $\cos x$ 都展到 $x^6$，乘完高于 6 次方的项就可以直接不算，并到 $o(x^6)$ 中了}
+\gsqeditornote{计算过程太繁琐，考试也不可能展这么多项，大家知道计算技巧和思路就可以：}
+\gsqdisp{\ln\cos x=-\dfrac12x^2-\dfrac{1}{12}x^4-\dfrac{1}{45}x^6+o(x^6)\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{18}{求 $f(x)=\cosh x=\dfrac{\mathrm{e}^{x}+\mathrm{e}^{-x}}{2}$ 的 $2n+1$ 阶带拉格朗日型余项的麦克劳林展开式\gsqstop{}}
+\gsqsolutionmarknote{当成 ${\mathrm{e}}^x$ 展即可\gsqstop{}}
+\gsqpara{易知 $\cosh^{(n)}(x)=\dfrac12\bigl[({\mathrm{e}}^x)^{(n)}+({\mathrm{e}}^{-x})^{(n)}\bigr]=\dfrac12\bigl[{\mathrm{e}}^x+(-1)^n{\mathrm{e}}^{-x}\bigr]$}
+\end{gsqpairstart}
+\gsqpara{$\cosh^{(2n)}(x)=\dfrac12({\mathrm{e}}^x+{\mathrm{e}}^{-x})=\cosh x$，$\cosh^{(2n+1)}(x)=\dfrac12({\mathrm{e}}^x-{\mathrm{e}}^{-x})=\sinh x$}
+\gsqpara{由于 $\cosh$ 是偶函数，所以把 $x$ 换成 $-x$ 求高阶导都是一样的\gsqstop{}}
+\gsqpara*{把 ${\mathrm{e}}^x$、${\mathrm{e}}^{-x}$ 分别展开到 $2n+1$ 阶，两处 Lagrange 余项的中值点一般不相同，分别记作 $\xi_1$、$\xi_2$，则}
+\gsqdisp{\begin{aligned}
+f(x)&=\dfrac12\Bigl(1+x+\dfrac{x^2}{2!}+\cdots+\dfrac{x^{2n}}{(2n)!}+\dfrac{x^{2n+1}}{(2n+1)!}+\dfrac{{\mathrm{e}}^{\xi_1}}{(2n+2)!}x^{2n+2}\Bigr)\\
+&\quad+\dfrac12\Bigl(1-x+\dfrac{x^2}{2!}+\cdots+\dfrac{x^{2n}}{(2n)!}-\dfrac{x^{2n+1}}{(2n+1)!}+\dfrac{{\mathrm{e}}^{-\xi_2}}{(2n+2)!}x^{2n+2}\Bigr)\\
+&\xlongequal{\gsqred{\text{奇数项正负相消}}}1+\dfrac{x^2}{2!}+\cdots+\dfrac{x^{2n}}{(2n)!}+\dfrac12\cdot\dfrac{{\mathrm{e}}^{\xi_1}+{\mathrm{e}}^{-\xi_2}}{(2n+2)!}x^{2n+2},
+\end{aligned}}
+\gsqpara*{其中 $\xi_1$，$\xi_2$ 都介于 $0$，$x$ 之间，一般 $\xi_1\neq\xi_2$\gsqstop{}}
+\gsqnotice{两处余项的中值点可能不同，不能想当然地把余项直接写成同一个 $\xi$ 处的 $\cosh\xi$\gsqstop{}}
+\gsqpara{不过，$\cosh x$ 的 $2n+2$ 阶导数仍是 $\cosh x$，对 $f(x)=\cosh x$ 本身直接使用带 Lagrange 型余项的 Taylor 公式（展开到 $2n+1$ 阶），即知其余项恰可写成}
+\gsqdisp{\frac{\cosh\xi}{(2n+2)!}x^{2n+2}.}
+\gsqpara{其中 $\xi$ 介于 $0$ 和 $x$ 之间\gsqstop{}}
+\gsqpara*{这与上面拆开 ${\mathrm{e}}^x$、${\mathrm{e}}^{-x}$ 再让奇数项相消所得的多项式完全一致，只是把两个不同的中值点 $\xi_1$，$\xi_2$ 统一写成了一个 $\xi$\gsqstop{} 于是最终结果可统一写成}
+\gsqdisp{f(x)=1+\dfrac{x^2}{2!}+\cdots+\dfrac{x^{2n}}{(2n)!}+\dfrac{\cosh\xi}{(2n+2)!}x^{2n+2}.}
+\gsqpara{其中 $\xi$ 介于 $0$ 和 $x$ 之间\gsqstop{}}
+\par\gsqclearwrap
+\begin{gsqconclusion}[23]{利用奇偶性简化 Taylor 展开}
+\gsqpara{求奇（偶）函数在 $x=0$ 处的 Maclaurin 展开时，可先用奇偶性判断哪些项系数为零，再只算非零项：若 $f$ 是奇函数（或偶函数），则其展开式中只含奇次项（或偶次项），可用来快速核对展开式、减少计算量\gsqstop{}}
+\gsqsuppexample{01}{习题 3-3 第 8 题}{$\dm{f(x)=\ln\frac{1+x}{1-x}}$：它满足 $f(-x)=-f(x)$，是奇函数，故展开式中 $x^2,x^4,\cdots$ 的系数必为 $0$，只需把 $\ln(1+x)$ 与 $-\ln(1-x)$ 的奇次项相加：}
+\gsqdisp{\ln\frac{1+x}{1-x}=\gsqblue{2\Bigl(x+\frac{x^3}{3}+\frac{x^5}{5}+\cdots+\frac{x^{2n-1}}{2n-1}\Bigr)}+o(x^{2n})\gsqstop{}}
+\gsqsuppexample{02}{习题 3-3 第 18 题}{$\dm{\cosh x=\frac{{\mathrm{e}}^x+{\mathrm{e}}^{-x}}{2}}$ 是偶函数，展开式中只出现偶次项，奇次项自动为 $0$，于是 $2n+1$ 阶展开实际只需写到 $x^{2n}$：}
+\gsqdisp{\cosh x=1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots+\frac{x^{2n}}{(2n)!}+\frac{\cosh\xi}{(2n+2)!}x^{2n+2},\qquad \xi\text{ 介于 }0,x\text{ 之间}\gsqstop{}}
+\gsqpara{做题时先用奇偶性确定“哪些系数为 $0$”，再只算非零项，可明显降低出错率\gsqstop{}}
+\end{gsqconclusion}
+
+\begin{gsqpairstart}
+\gsqquestion{19}{求 $f(x)=\cos^{2}x$ 的 $2n+1$ 阶带佩亚诺型余项的麦克劳林展开式\gsqstop{}}
+\gsqsolutionmarknote{先降次，再展开\gsqstop{}}
+\gsqdisp{\begin{aligned}
+f(x)&=\dfrac12+\dfrac12\cos2x=\dfrac12+\dfrac12\Bigl(1-\dfrac{(2x)^2}{2!}+\dfrac{(2x)^4}{4!}-\cdots+(-1)^n\dfrac{(2x)^{2n}}{(2n)!}+0+o(x^{2n+1})\Bigr)\\
+&=1-\dfrac{2}{2!}x^2+\dfrac{2^3}{4!}x^4-\cdots+\dfrac{(-1)^n2^{2n-1}}{(2n)!}x^{2n}+o(x^{2n+1})\gsqstop{}
+\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{20}{选择怎样的系数 $a$ 与 $b$ 时，$x-(a+b\cos x)\sin x$ 关于 $x$ 为 5 阶无穷小\gsqstop{}}
+\gsqanswer{$a=\dfrac43$，$b=-\dfrac13$\gsqstop{}}
+\gsqeditornote{像是考试喜欢考的类型捏\gsqstop{}}
+\gsqsolutionmarknote{根据无穷小的定义，有 ${\displaystyle \lim\limits_{x\to0}}\,\dfrac{x-(a+b\cos x)\sin x}{x^5}=k$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{建议先降次再展开，减少计算量，于是}
+\gsqdisp{\begin{aligned}
+\lim_{x\to0}\dfrac{x-a\sin x-\dfrac b2\sin2x}{x^5}&=\lim_{x\to0}\dfrac{x-a\Bigl(x-\dfrac{x^3}{6}+\dfrac{x^5}{120}+o(x^5)\Bigr)-\dfrac b2\Bigl(2x-\dfrac{(2x)^3}{6}+\dfrac{(2x)^5}{120}+o(x^5)\Bigr)}{x^5}\\
+&=\lim_{x\to0}\dfrac{(1-a-b)x+\Bigl(\dfrac a6+\dfrac{2b}{3}\Bigr)x^3-\Bigl(\dfrac{a}{120}+\dfrac{2b}{15}\Bigr)x^5+o(x^5)}{x^5}=k.
+\end{aligned}}
+\gsqpara*{要使上述极限存在且不为零，则必须有
+$\begin{cases}1-a-b=0\\ \dfrac a6+\dfrac{2b}{3}=0\end{cases}\Rightarrow a=\dfrac43,\ b=-\dfrac13$\gsqstop{}}
+\gsqpara{(此时可以验证五次方项系数不为零，符合同阶无穷小)}
+\end{gsqpairstart}

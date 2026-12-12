@@ -1,0 +1,281 @@
+% !TEX root = ../../preview/xiti1-5.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+\gsqsection{1}{1-5}{By.wjz}
+\gsqeditor{本节的重要极限和常用的等价无穷小很重要！很重要！很重要！一定要记住！计算极限前确认好极限是什么形式的未定式！等价无穷小只能用于乘除替换，加减不可以，会导致精度不够！(这个时候需要Taylor)计算极限时如果有非零因子，可以直接先代入计算出结果！}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[7]{常用的等价无穷小}
+\gsqpara{附常用的等价无穷小：($x\to0$时)}
+\begin{gsqbox}
+\gsqdisp{x\sim\sin x\sim\tan x\sim\arcsin x\sim\arctan x\sim\ln(1+x)\sim {\mathrm{e}}^{x}-1,}
+\gsqdisp{1-\cos x\sim\frac{1}{2}x^{2},\ (1+x)^{\alpha}-1\sim\alpha x,\ a^{x}-1\sim x\ln a,\ \log_a(1+x)\sim\frac{x}{\ln a}\gsqstop{}}
+\end{gsqbox}
+\gsqpara{另外，这里还有一些推广的等价无穷小结论，\gsqred{不必硬记，会推即可}，部分会用到 Taylor 展开推导，后面会讲，这里先给出\gsqstop{}}
+\begin{gsqbox}
+\gsqdisp{\begin{aligned}
+&1-\cos^n x\sim\frac{n}{2}x^{2},\qquad 1-\prod_{k=1}^{n}\cos^{\frac{1}{k}}kx\sim\frac{n(n+1)}{4}x^{2},\ \ln\left(x+\sqrt{1+x^{2}}\right)\sim x,\\
+&x-\sin x\sim\frac{1}{6}x^{3},\qquad \tan x-x\sim\frac{1}{3}x^{3},\qquad x-\arctan x\sim\frac{1}{3}x^{3},\\
+&\arcsin x-x\sim\frac{1}{6}x^{3},\quad \tan x-\sin x\sim\frac{1}{2}x^{3},\qquad x-\ln(1+x)\sim\frac{1}{2}x^{2}\gsqstop{}
+\end{aligned}}
+\end{gsqbox}
+\gsqpara{下面简证一下这几个结论：}
+\gsqdisp{1-\cos^n x\sim1-{\mathrm{e}}^{n\ln\cos x}\sim-n\ln\cos x\sim n(1-\cos x)\sim\frac{n}{2}x^{2}\gsqstop{}}
+\[\begin{aligned}
+1-\prod_{k=1}^{n}\cos^{\frac{1}{k}}kx&\sim-\ln\prod_{k=1}^{n}\cos^{\frac{1}{k}}kx=\sum_{k=1}^{n}\frac{1}{k}\ln\cos kx\sim-\sum_{k=1}^{n}\frac{1}{k}(\cos kx-1)\\
+&\sim\sum_{k=1}^{n}\frac{1}{k}\cdot\frac{(kx)^{2}}{2}=\frac{x^{2}}{2}\sum_{k=1}^{n}k=\frac{n(n+1)x^{2}}{4}\gsqstop{}
+\end{aligned}\]
+\[\begin{aligned}
+\lim_{x\to0}\frac{\ln\left(x+\sqrt{1+x^{2}}\right)}{x}&\xlongequal{\ln x\sim x-1(x\to1)}\lim_{x\to0}\frac{x+\sqrt{1+x^{2}}-1}{x}=1+\lim_{x\to0}\frac{\sqrt{1+x^{2}}-1}{x}\\
+&\xlongequal{(1+x)^{\alpha}-1\sim\alpha x(x\to0)}1+\lim_{x\to0}\frac{\frac{1}{2}x^{2}}{x}=1\Rightarrow\ln\left(x+\sqrt{1+x^{2}}\right)\sim x.
+\end{aligned}\]
+\gsqpara{下面几对等价无穷小的证明需要 Taylor 展开，第三章会讲：}
+\gsqdisp{\begin{aligned}
+&x-\sin x=x-\left(x-\frac{x^{3}}{6}+o\left(x^{3}\right)\right)\sim\frac{x^{3}}{6},\qquad \tan x-x=x+\frac{x^{3}}{3}+o\left(x^{3}\right)-x\sim\frac{x^{3}}{3},\\
+&x-\arctan x=x-\left(x-\frac{x^{3}}{3}+o\left(x^{3}\right)\right)\sim\frac{x^{3}}{3},\qquad \arcsin x-x\sim x+\frac{x^{3}}{6}+o\left(x^{3}\right)-x\sim\frac{x^{3}}{6},\\
+&\tan x-\sin x=x+\frac{x^{3}}{3}+o\left(x^{3}\right)-\left(x-\frac{x^{3}}{6}+o\left(x^{3}\right)\right)\sim\frac{x^{3}}{2},\\
+&x-\ln(1+x)=x-\left(x-\frac{x^{2}}{2}+o\left(x^{2}\right)\right)\sim\frac{x^{2}}{2}\gsqstop{}
+\end{aligned}}
+\end{gsqconclusion}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[8]{和差化积}
+\gsqpara{和差化积也比较常用，虽然高中可能有的地区不讲，但高数里面经常用：}
+\gsqdisp{\begin{aligned}
+\sin\alpha+\sin\beta&=2\sin\frac{\alpha+\beta}{2}\cos\frac{\alpha-\beta}{2} & \sin\alpha-\sin\beta&=2\cos\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}\\
+\cos\alpha+\cos\beta&=2\cos\frac{\alpha+\beta}{2}\cos\frac{\alpha-\beta}{2} & \cos\alpha-\cos\beta&=-2\sin\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}
+\end{aligned}}
+\end{gsqconclusion}
+
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{单项选择题\gsqstop{}}
+\gsqgridone{1}{下列各式中正确的是（\quad）\gsqstop{}}
+\gsqchoices{${\displaystyle \lim\limits_{x\to\infty}}\,\left(1+\dfrac{1}{x}\right)^{x}=1$}{${\displaystyle \lim\limits_{x\to 0^{+}}}\,\left(1+\dfrac{1}{x}\right)^{x}=\mathrm{e}$}{${\displaystyle \lim\limits_{x\to\infty}}\,\left(1-\dfrac{1}{x}\right)^{x}=-\mathrm{e}$}{${\displaystyle \lim\limits_{x\to\infty}}\,\left(1+\dfrac{1}{x}\right)^{-x}=\dfrac{1}{\mathrm{e}}$}
+\gsqgridone{2}{下列计算中，正确的是（\quad）\gsqstop{}}
+\gsqchoices{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{x}{\sqrt{1-\cos x}}={\displaystyle \lim\limits_{x\to 0}}\,\dfrac{x}{\sqrt{2}\sin\dfrac{x}{2}}=\sqrt{2}$}{${\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{\sin x}{x}=0$}{${\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{\sin x}{2^{n}\sin\dfrac{x}{2^{n}}}={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{\dfrac{x}{2^{n}}}{\sin\dfrac{x}{2^{n}}}\cdot\dfrac{\sin x}{x}=1$}{${\displaystyle \lim\limits_{x\to\pi}}\,\dfrac{\sin nx}{\sin mx}={\displaystyle \lim\limits_{x\to\pi}}\,\dfrac{nx}{mx}=\dfrac{n}{m}$}
+\gsqanswer{(1) D；(2) B}
+\gsqsolutionmark
+\gsqsub{(1)}{(A)选项应等于${\mathrm{e}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{(B)选项是$\infty^{0}$型，}
+\[\begin{aligned}
+\lim_{x\to0^{+}}\left(1+\frac{1}{x}\right)^{x}&=\lim_{x\to0^{+}}\exp\left\{x\ln\left(1+\frac{1}{x}\right)\right\}\xlongequal{\text{令 }t=\frac{1}{x}}\exp\left\{\lim_{t\to+\infty}\frac{\ln(1+t)}{t}\right\}\\
+&\xlongequal{\text{洛必达}}\exp\left\{\lim_{t\to+\infty}\frac{1}{1+t}\right\}={\mathrm{e}}^{0}=1.
+\end{aligned}\]
+\gsqpara{(C)选项是$1^{\infty}$型，${\displaystyle \lim\limits_{x\to\infty}}\,\left(1-\dfrac{1}{x}\right)^{x}=\exp\left\{{\displaystyle \lim\limits_{x\to\infty}}\,x\ln\left(1-\dfrac{1}{x}\right)\right\}=\exp\left\{{\displaystyle \lim\limits_{x\to\infty}}\,x\cdot\left(-\dfrac{1}{x}\right)\right\}={\mathrm{e}}^{-1}$}
+\gsqpara{(D)选项计算思路同上\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{对于(A)选项，${\displaystyle \lim\limits_{x\to0}}\,\dfrac{x}{\sqrt{1-\cos x}}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{x}{\sqrt{2\sin^{2}\frac{x}{2}}}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{x}{\sqrt{2}\left|\sin\frac{x}{2}\right|}$}
+\begin{gsqsubflow}
+\gsqpara{为去绝对值号，考察左右极限：}
+\gsqdisp{\lim_{x\to0^{-}}\frac{x}{\sqrt{2}\left|\sin\frac{x}{2}\right|}=\lim_{x\to0^{-}}\frac{x}{-\sqrt{2}\sin\frac{x}{2}}=-\lim_{x\to0^{-}}\frac{x}{\sqrt{2}\frac{x}{2}}=-\sqrt{2};}
+\gsqdisp{\lim_{x\to0^{+}}\frac{x}{\sqrt{2}\left|\sin\frac{x}{2}\right|}=\lim_{x\to0^{+}}\frac{x}{\sqrt{2}\sin\frac{x}{2}}=\lim_{x\to0^{+}}\frac{x}{\sqrt{2}\frac{x}{2}}=\sqrt{2}\gsqstop{}}
+\gsqpara{左右极限不相等，故原极限不存在\gsqstop{}}
+\gsqpara{对于(B)选项，无穷小$\times$有界$=$零\gsqstop{}}
+\gsqpara{对于(C)选项，${\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{\sin x}{2^{n}\sin\frac{x}{2^{n}}}={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{\sin x}{2^{n}\cdot\frac{x}{2^{n}}}=\dfrac{\sin x}{x}$}
+\gsqpara{对于(D)选项，${\displaystyle \lim\limits_{x\to\pi}}\,\dfrac{\sin nx}{\sin mx}\xlongequal{\text{洛必达}}{\displaystyle \lim\limits_{x\to\pi}}\,\dfrac{n\cos nx}{m\cos mx}=\dfrac{n\cos n\pi}{m\cos m\pi}$\gsqstop{} $nx$、$mx$不趋于零，不能等价\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{填空题\gsqstop{}}
+\gsqgridone{1}{已知 ${\displaystyle \lim\limits_{x\to 0}}\,(1-x)^{\frac{1}{2x}}={\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\sin kx}{x}$，则 $k=$ \underline{\hspace{2.2cm}}；}
+\gsqgridone{2}{已知 ${\displaystyle \lim\limits_{x\to\infty}}\,\left(\dfrac{2x+3}{2x+1}\right)^{x+1}={\displaystyle \lim\limits_{n\to\infty}}\,n\sin\dfrac{k}{n}$，则 $k=$ \underline{\hspace{2.2cm}}；}
+\gsqgridone{3}{已知 ${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{x}{f(2x)}=2$，则 ${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{f(3x)}{\sin x}=$ \underline{\hspace{2.2cm}}；}
+\gsqgridone{4}{${\displaystyle \lim\limits_{x\to +\infty}}\,\left(\dfrac{\mathrm{e}^{x}+\mathrm{e}^{-x}}{\mathrm{e}^{x}-\mathrm{e}^{-x}}\right)^{\mathrm{e}^{2x}}=$ \underline{\hspace{2.2cm}}；}
+\gsqgridone{5}{设 $m,n$ 为正整数，则 ${\displaystyle \lim\limits_{x\to\pi}}\,\dfrac{\sin mx}{\sin nx}=$ \underline{\hspace{2.2cm}}；}
+\gsqgridone{6}{${\displaystyle \lim\limits_{n\to\infty}}\,\left(\dfrac{n+x}{n-1}\right)^{n}=$ \underline{\hspace{2.2cm}}\gsqstop{}}
+\gsqanswer{(1) ${\mathrm{e}}^{-\frac{1}{2}}$; (2) ${\mathrm{e}}$; (3) $\frac{3}{4}$; (4) ${\mathrm{e}}^{2}$; (5) $(-1)^{m-n}\frac{m}{n}$; (6) ${\mathrm{e}}^{x+1}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{LHS}=\exp\left\{{\displaystyle \lim\limits_{x\to0}}\,\dfrac{\ln(1-x)}{2x}\right\}={\mathrm{e}}^{-\frac{1}{2}}=\mathrm{RHS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\sin kx}{x}=k$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\mathrm{LHS}={\displaystyle \lim\limits_{x\to\infty}}\,\left(1+\dfrac{2}{2x+1}\right)^{\frac{2x+1}{2}\cdot\frac{2(x+1)}{2x+1}}={\mathrm{e}}^{\frac{2(x+1)}{2x+1}}={\mathrm{e}}=\mathrm{RHS}={\displaystyle \lim\limits_{n\to\infty}}\,n\cdot\dfrac{k}{n}=k$\gsqstop{}}
+\gsqsub{(3)}{${\displaystyle \lim\limits_{x\to0}}\,\dfrac{x}{f(2x)}=2\xlongequal{\text{令 }t=2x}{\displaystyle \lim\limits_{t\to0}}\,\dfrac{\frac{1}{2}t}{f(t)}\Rightarrow{\displaystyle \lim\limits_{t\to0}}\,\dfrac{\frac{1}{4}t}{f(t)}=1\Rightarrow f(t)\sim\dfrac{1}{4}t$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{所以${\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(3x)}{\sin x}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\frac{1}{4}(3x)}{x}=\dfrac{3}{4}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{底数抓大头易知趋于$1$，故为$1^{\infty}$型\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\lim_{x\to+\infty}\left(1+\frac{2{\mathrm{e}}^{-x}}{{\mathrm{e}}^{x}-{\mathrm{e}}^{-x}}\right)^{\frac{{\mathrm{e}}^{x}-{\mathrm{e}}^{-x}}{2{\mathrm{e}}^{-x}}\cdot\frac{2{\mathrm{e}}^{-x}}{{\mathrm{e}}^{x}-{\mathrm{e}}^{-x}}\cdot {\mathrm{e}}^{2x}}=\lim_{x\to+\infty}{\mathrm{e}}^{\frac{2{\mathrm{e}}^{-x}}{{\mathrm{e}}^{x}-{\mathrm{e}}^{-x}}\cdot {\mathrm{e}}^{2x}}=\lim_{x\to+\infty}{\mathrm{e}}^{\frac{2{\mathrm{e}}^{x}}{{\mathrm{e}}^{x}-{\mathrm{e}}^{-x}}}={\mathrm{e}}^{2}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{$\mathrm{HS}\xlongequal{\text{令 }t=x-\pi}{\displaystyle \lim\limits_{t\to0}}\,\dfrac{\sin m(t+\pi)}{\sin n(t+\pi)}={\displaystyle \lim\limits_{t\to0}}\,\dfrac{\sin mt\cos m\pi}{\sin nt\cos n\pi}=\dfrac{m\cos m\pi}{n\cos n\pi}=(-1)^{m-n}\dfrac{m}{n}$\gsqstop{}}
+\gsqsub{(6)}{$\mathrm{HS}={\displaystyle \lim\limits_{n\to\infty}}\,\left(1+\dfrac{x+1}{n-1}\right)^{\frac{n-1}{x+1}\cdot\frac{x+1}{n-1}\cdot n}=\exp\left\{(x+1){\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{n}{n-1}\right\}={\mathrm{e}}^{x+1}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{计算下列极限\gsqstop{}}
+\gsqgridfour{1}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\sin 3x}{\sin 4x}$；}{2}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\sin 2x^{2}}{(\tan 5x)^{2}}$；}{3}{${\displaystyle \lim\limits_{x\to 0}}\,x\cot x$；}{4}{${\displaystyle \lim\limits_{x\to\pi}}\,\dfrac{\sin x}{x-\pi}$；}
+\gsqgridfour{5}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{1-\cos 3x}{x\tan 2x}$；}{6}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{x-\sin x}{x+\sin x}$；}{7}{${\displaystyle \lim\limits_{x\to\infty}}\,\left(1-\dfrac{2}{x}\right)^{\frac{x}{2}-1}$；}{8}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{(x-1)\tan 4x}{\arcsin 2x}$\gsqstop{}}
+\gsqanswer{(1) $\frac{3}{4}$; (2) $\frac{2}{25}$; (3) 1; (4) -1; (5) $\frac{9}{4}$; (6) 0; (7) $\frac{1}{{\mathrm{e}}}$; (8) -2.}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{3x}{4x}=\dfrac{3}{4}$；}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{2x^{2}}{(5x)^{2}}=\dfrac{2}{25}$；}
+\gsqsub{(3)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{x}{\tan x}=1$；}
+\gsqsub{(4)}{$\mathrm{HS}\xlongequal{\text{令 }t=x-\pi}{\displaystyle \lim\limits_{t\to0}}\,\dfrac{\sin(t+\pi)}{t}={\displaystyle \lim\limits_{t\to0}}\,\dfrac{-\sin t}{t}=-1$；}
+\gsqsub{(5)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\frac{1}{2}(3x)^{2}}{x\cdot2x}=\dfrac{9}{4}$；}
+\gsqsub{(6)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{1-\frac{\sin x}{x}}{1+\frac{\sin x}{x}}=\dfrac{1-1}{1+1}=0$；}
+\gsqsub{(7)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to\infty}}\,\left(1-\dfrac{2}{x}\right)^{-\frac{x}{2}\cdot\left(-\frac{2}{x}\right)\cdot\left(\frac{x}{2}-1\right)}=\exp\left\{-{\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{2}{x}\cdot\left(\dfrac{x}{2}-1\right)\right\}=\exp\left\{-1+{\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{2}{x}\right\}={\mathrm{e}}^{-1}$；}
+\gsqsub{(8)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\gsqred{(0-1)}4x}{2x}=-2$\gsqstop{} 这里$(x-1)$是非零因子，可以先直接代入计算\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{已知 ${\displaystyle \lim\limits_{x\to\infty}}\,\left(\dfrac{x+2a}{x-2a}\right)^{x}=8$，求 $a$\gsqstop{}}
+\gsqanswer{$a=\dfrac{3\ln2}{4}$\gsqstop{}}
+\gsqsolutiondisp{\mathrm{HS}=\lim_{x\to\infty}\left(1+\frac{4a}{x-2a}\right)^{\frac{x-2a}{4a}\cdot\frac{4a}{x-2a}\cdot x}=\exp\left\{4a\lim_{x\to\infty}\frac{x}{x-2a}\right\}={\mathrm{e}}^{4a}=8\Rightarrow a=\frac{3\ln2}{4}\gsqstop{}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\gsqquestion{5}{下列说法是否正确？为什么？}
+\gsqgridone{1}{无穷小量是很小很小的数，无穷大量是很大很大的数；}
+\gsqgridtwo{2}{无穷小量就是数 0；}{3}{数 0 是无穷小量；}
+\gsqgridtwo{4}{无穷大量一定是无界变量；}{5}{无界变量也一定是无穷大量；}
+\gsqgridtwo{6}{无穷大量与有界量的乘积是无穷大量；}{7}{无限多个无穷小之和仍为无穷小\gsqstop{}}
+\gsqanswer{(1) 错；(2) 错；(3) 对；(4) 对；(5) 错；(6) 错；(7) 错\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{除了$0$是常数无穷小以外，无穷小和无穷大实际上是某个过程中的变量；}
+\end{gsqpairstart}
+\gsqsub{(2)}{我们的教材确实规定$0$是常数无穷小，但不是所有的无穷小都是$0$，例如$\sin x(x\to0)$；}
+\gsqsub{(3)}{同上；}
+\gsqeditornote{其他教材说法不一，有的也认为$0$不是无穷小，这个没有必要太钻牛角尖，考试不考这种概念辨析\gsqstop{}}
+\gsqsub{(4)}{都无穷大了肯定没有界限啊(无穷大的定义不包含右边的震荡情形)；}
+\gsqsub{(5)}{反例：$x\sin x$，在无穷远处是震荡的；(尽管很大)}
+
+\begin{gsqsubflow}
+\gsqfig[191.5pt]{p033_00_4693b7cffa.png}
+
+\end{gsqsubflow}
+\gsqsub{(6)}{反例：${\displaystyle \lim\limits_{x\to\infty}}\,x\tan\dfrac{1}{x^{2}}={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{1}{x}=0$；}
+\gsqsub{(7)}{当上升为无穷时，一些运算可能会违反我们的常识\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{反例：对于任意的$k$，$\dfrac{k}{n^{2}}$是无穷小，但$\displaystyle \sum\limits_{k=1}^{n}\dfrac{k}{n^{2}}=\dfrac{\frac{n(n+1)}{2}}{n^{2}}=\dfrac{n+1}{2n}\to\dfrac{1}{2}$\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{6}{验证当 $x\to 1$ 时，$\dfrac{1-x}{1+x}$ 与 $1-\sqrt{x}$ 是等价无穷小\gsqstop{}}
+\gsqeditornote{什么验证，明明是计算\gsqstop{}}
+\gsqsolutiondisp{\lim_{x\to1}\frac{\frac{1-x}{1+x}}{1-\sqrt{x}}=\lim_{x\to1}\frac{(1-x)(1+\sqrt{x})}{(1+x)(1-x)}=\lim_{x\to1}\frac{1+\sqrt{x}}{1+x}=1.}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\gsqquestion{7}{验证当 $x\to 0$ 时，$(1-\cos x)^{2}$ 是 $\sin^{2}x$ 的高阶无穷小\gsqstop{}}
+\gsqsolutionmarknote{同上\gsqstop{}}
+\gsqdisp{\lim_{x\to0}\frac{(1-\cos x)^{2}}{\sin^{2}x}=\lim_{x\to0}\frac{\left(\frac{1}{2}x^{2}\right)^{2}}{x^{2}}=\lim_{x\to0}\frac{1}{4}x^{2}=0.}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{验证当 $x\to 1$ 时，$1-x$ 与 $1-\sqrt[3]{x}$ 是同阶无穷小\gsqstop{} $1-x$ 与 $\dfrac{1}{2}(1-x^{2})$ 是否同阶？是否等价？}
+\gsqanswer{$1-x$ 与 $1-\sqrt[3]{x}$ 同阶但不等价，与 $\dfrac12(1-x^2)$ 同阶且等价\gsqstop{}}
+\gsqsolutiondisp{\lim_{x\to1}\frac{1-x}{1-\sqrt[3]{x}}=\lim_{x\to1}\frac{\left(1-\sqrt[3]{x}\right)\left(1+\sqrt[3]{x}+\sqrt[3]{x^{2}}\right)}{1-\sqrt[3]{x}}=\lim_{x\to1}\left(1+\sqrt[3]{x}+\sqrt[3]{x^{2}}\right)=3.}
+\end{gsqpairstart}
+\gsqdisp{\lim_{x\to1}\frac{1-x}{\frac{1}{2}\left(1-x^{2}\right)}=2\lim_{x\to1}\frac{1-x}{(1-x)(1+x)}=2\lim_{x\to1}\frac{1}{1+x}=1.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{用等价无穷小替换定理求下列极限\gsqstop{}}
+\gsqgridtwo{1}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\arcsin\dfrac{x}{\sqrt{3-x^{2}}}}{2x}$；}{2}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\sin x^{n}}{(\sin x)^{m}}$；}
+\gsqgridtwo{3}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\cos x-\cos 2x}{1-\cos x}$；}{4}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\sin x-\tan x}{(\sqrt[3]{1+x^{2}}-1)(\sqrt{1+\sin x}-1)}$；}
+\gsqgridtwo{5}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{x\tan x}{\sqrt{1-x^{2}}-1}$；}{6}{${\displaystyle \lim\limits_{n\to\infty}}\,n^{2}\left(1-\cos\dfrac{\pi}{n}\right)$\gsqstop{}}
+\gsqanswer{(1) $\frac{\sqrt{3}}{6}$; (2) ${\displaystyle \lim\limits_{x\to0}}\,\frac{\sin x^{n}}{(\sin x)^{m}}=\begin{dcases}0,&m<n\\ 1,&m=n;\\ \infty,&m>n\end{dcases}$; (3) 3; (4) -3; (5) -2; (6) $\frac{\pi^{2}}{2}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\frac{x}{\sqrt{3-x^{2}}}}{2x}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{1}{2\sqrt{3-x^{2}}}=\dfrac{\sqrt{3}}{6}$；}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{x^{n}}{x^{m}}=\begin{dcases}0,&m<n\\ 1,&m=n\\ \infty,&m>n\end{dcases}$；}
+\gsqsub{(3)}{$\mathrm{HS}\xlongequal{\text{和差化积}}{\displaystyle \lim\limits_{x\to0}}\,\dfrac{2\sin\frac{3x}{2}\sin\frac{x}{2}}{\frac{1}{2}x^{2}}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{2\cdot\frac{3x}{2}\cdot\frac{x}{2}}{\frac{1}{2}x^{2}}=3$；}
+\gsqsub{(4)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\sin x\left(1-\frac{1}{\cos x}\right)}{\frac{x^{2}}{3}\cdot\frac{\sin x}{2}}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{x(\cos x-1)}{\frac{x^{2}}{3}\cdot\frac{x}{2}}\gsqred{\cdot\dfrac{1}{\cos x}}=6{\displaystyle \lim\limits_{x\to0}}\,\dfrac{\cos x-1}{x^{2}}=6{\displaystyle \lim\limits_{x\to0}}\,\dfrac{-\frac{x^{2}}{2}}{x^{2}}=-3$；}
+\begin{gsqsubflow}
+\gsqnotice{这里的$\dfrac{1}{\cos x}(x\to0)$是非零因子，可以直接代入；}
+\gsqpara{当然分子也可以直接用$\sin x-\tan x\sim-\dfrac{x^{3}}{2}$来处理\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{x^{2}}{-\frac{x^{2}}{2}}=-2$；}
+\gsqsub{(6)}{$\mathrm{HS}={\displaystyle \lim\limits_{n\to\infty}}\,n^{2}\cdot\dfrac{1}{2}\left(\dfrac{\pi}{n}\right)^{2}=\dfrac{\pi^{2}}{2}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{单项选择题\gsqstop{}}
+\gsqgridone{1}{当 $x\to 0$ 时，变量 $\dfrac{1}{x^{2}}\sin\dfrac{1}{x}$ 是（\quad）\gsqstop{}}
+\gsqchoices{无穷小}{无穷大}{有界但不是无穷小}{无界但不是无穷大}
+\gsqgridone{2}{设 ${\displaystyle \lim\limits_{n\to\infty}}\,f(n)=0$，则（\quad）\gsqstop{}}
+\gsqchoices{当 $x\to +\infty$ 时，$f(x)$ 为无穷小}{当 $x\to +\infty$ 时，$f(x)$ 不可能为无穷大}{存在 $X>0$，使得当 $x>X$ 时，$f(x)$ 有界}{存在 $X>0$，使得当 $x\leqslant X$ 时，$f(x)$ 有界}
+\gsqgridone{3}{下列叙述不正确的是（\quad）\gsqstop{}}
+\gsqchoices{无穷大量的倒数是无穷小量}{非零的无穷小量的倒数是无穷大量}{无穷小量与有界量的乘积是无穷小量}{无穷大量与无穷小量的乘积是无穷大量}
+\gsqanswer{(1) D；(2) B；(3) D}
+\gsqsolutionmark
+\gsqsub{(1)}{震荡趋于无穷的典例}
+\end{gsqpairstart}
+\gsqsub{(2)}{举反例：对于(A)，$f(x)=\sin(\pi x)$，由于$n$是正整数，所以$\sin n\pi$一定是无穷小，但$\sin(\pi x)$是震荡的；对于(C)，考虑分段函数$f(x)=\begin{dcases}0,&x\in \mathbb{N}_+\\ x,&x\notin \mathbb{N}_+\end{dcases}$，$f(n)$是无穷小，但$f(x)$无界；对于(D)，考虑分段函数$f(x)=\begin{dcases}x^{2},&x\leqslant0\\ \dfrac{1}{x^{2}},&x>0\end{dcases}$，第一段是无界的\gsqstop{}}
+\gsqsub{(3)}{反例：${\displaystyle \lim\limits_{x\to\infty}}\,x\sin\dfrac{1}{x^{2}}=0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{计算下列极限\gsqstop{}}
+\gsqgridfour{1}{${\displaystyle \lim\limits_{x\to 1}}\,\dfrac{1-x^{2}}{\sin\pi x}$；}{2}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{1-\sqrt{\cos x}}{x^{2}}$；}{3}{${\displaystyle \lim\limits_{x\to\infty}}\,\left(\dfrac{2+x}{x-3}\right)^{x}$；}{4}{${\displaystyle \lim\limits_{x\to 0}}\,(\cos 2x)^{\frac{1}{\sin 2x}}$；}
+\gsqgridfour{5}{${\displaystyle \lim\limits_{x\to 0}}\,(1-3x)^{\frac{2}{\sin x}}$；}{6}{${\displaystyle \lim\limits_{x\to +\infty}}\,(3^{x}+9^{x})^{\frac{1}{x}}$\gsqstop{}}{}{}{}{}
+\gsqanswer{(1) $\frac{2}{\pi}$; (2) $\frac{1}{4}$; (3) ${\mathrm{e}}^{5}$; (4) 1; (5) ${\mathrm{e}}^{-6}$; (6) 9.}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{HS}\xlongequal{\text{令 }t=x-1}{\displaystyle \lim\limits_{t\to0}}\,\dfrac{1-(t+1)^{2}}{\sin\pi(t+1)}={\displaystyle \lim\limits_{t\to0}}\,\dfrac{-2t-t^{2}}{-\sin\pi t}={\displaystyle \lim\limits_{t\to0}}\,\dfrac{-2t-t^{2}}{-\pi t}=\dfrac{2}{\pi}$；}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{1-{\mathrm{e}}^{\frac{1}{2}\ln\cos x}}{x^{2}}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{-\frac{1}{2}\ln\cos x}{x^{2}}=-\dfrac{1}{2}{\displaystyle \lim\limits_{x\to0}}\,\dfrac{\cos x-1}{x^{2}}=\dfrac{1}{2}{\displaystyle \lim\limits_{x\to0}}\,\dfrac{\frac{1}{2}x^{2}}{x^{2}}=\dfrac{1}{4}$；}
+\gsqsub{(3)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to\infty}}\,\left(1+\dfrac{5}{x-3}\right)^{\frac{x-3}{5}\cdot\frac{5}{x-3}\cdot x}=\exp\left\{{\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{5}{x-3}\cdot x\right\}={\mathrm{e}}^{5}$；}
+\gsqsub{(4)}{$\mathrm{HS}=\exp\left\{{\displaystyle \lim\limits_{x\to0}}\,\dfrac{\ln\cos2x}{\sin2x}\right\}=\exp\left\{{\displaystyle \lim\limits_{x\to0}}\,\dfrac{\cos2x-1}{2x}\right\}=\exp\left\{{\displaystyle \lim\limits_{x\to0}}\,\dfrac{-\frac{1}{2}(2x)^{2}}{2x}\right\}=1$；}
+\gsqsub{(5)}{$\mathrm{HS}=\exp\left\{{\displaystyle \lim\limits_{x\to0}}\,\dfrac{2\ln(1-3x)}{\sin x}\right\}=\exp\left\{{\displaystyle \lim\limits_{x\to0}}\,\dfrac{-6x}{\sin x}\right\}={\mathrm{e}}^{-6}$；}
+\gsqsub{(6)}{$9=(9^{x})^{\frac{1}{x}}\leqslant(3^{x}+9^{x})^{\frac{1}{x}}\leqslant(2\cdot9^{x})^{\frac{1}{x}}=9\cdot2^{\frac{1}{x}}$，夹逼可得$\mathrm{HS}=9$\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[9]{$1^{\infty}$ 型极限的统一公式}
+\gsqpara{遇到 $1^{\infty}$ 型极限（$u(x)\to1$，$v(x)\to\infty$）时，由等价无穷小 $\ln(1+t)\sim t\ (t\to0)$ 有 $u^{v}={\mathrm{e}}^{v\ln u}\sim {\mathrm{e}}^{v(u-1)}$，于是}
+\gsqdisp{\lim u(x)^{v(x)}=\gsqblue{\exp\left\{{\displaystyle \lim}\, v(x)\bigl(u(x)-1\bigr)\right\}},}
+\gsqpara{只要右端极限存在即可（$\infty\cdot0$ 型也被化成了普通乘积）\gsqstop{} 这是该类极限最省事的写法，不必每次去凑重要极限\gsqstop{}}
+\gsqsuppexample{01}{习题 1-5 第 11(3) 题}{}
+\gsqdisp{\lim_{x\to\infty}\left(\frac{x+2}{x-3}\right)^{x}=\exp\left\{\lim_{x\to\infty}x\cdot\frac{5}{x-3}\right\}={\mathrm{e}}^{5}\gsqstop{}}
+\gsqsuppexample{02}{总习题一 第 3(7) 题}{}
+\gsqdisp{\lim_{x\to1}\left(\frac{2x}{x+1}\right)^{\frac{2x}{x-1}}=\exp\left\{\lim_{x\to1}\frac{2x}{x-1}\cdot\frac{x-1}{x+1}\right\}={\mathrm{e}}\gsqstop{}}
+\gsqnotice{$0^{0}$、$\infty^{0}$ 等幂指型极限也可先取指对恒等式 $a^{b}={\mathrm{e}}^{b\ln a}$，再按上面的思路处理\gsqstop{}}
+\end{gsqconclusion}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{证明：${\displaystyle \lim\limits_{x\to 0}}\,(1+|x|)^{\frac{1}{x}}$ 不存在\gsqstop{}}
+\gsqsolutionmarknote{看到绝对值，要想到分左右极限讨论\gsqstop{}}
+\gsqdisp{\lim_{x\to0^{-}}(1+|x|)^{\frac{1}{x}}=\exp\left\{\lim_{x\to0^{-}}\frac{\ln(1-x)}{x}\right\}={\mathrm{e}}^{-1},\quad \lim_{x\to0^{+}}(1+|x|)^{\frac{1}{x}}=\exp\left\{\lim_{x\to0^{+}}\frac{\ln(1+x)}{x}\right\}={\mathrm{e}}\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{故原极限不存在\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{求极限 ${\displaystyle \lim\limits_{x\to 0}}\,\left(\dfrac{2+\mathrm{e}^{\frac{1}{x}}}{1+\mathrm{e}^{\frac{4}{x}}}+\dfrac{\sin x}{|x|}\right)$\gsqstop{}}
+\gsqanswer{$1$\gsqstop{}}
+\gsqsolutionmarknote{同上\gsqstop{}}
+\end{gsqpairstart}
+\[\left.\begin{aligned}
+&\lim_{x\to0^{-}}\left(\frac{2+{\mathrm{e}}^{\frac{1}{x}}}{1+{\mathrm{e}}^{\frac{4}{x}}}+\frac{\sin x}{|x|}\right)=\lim_{x\to0^{-}}\left(\frac{2+{\mathrm{e}}^{\frac{1}{x}}}{1+{\mathrm{e}}^{\frac{4}{x}}}-\frac{\sin x}{x}\right)=\frac{2+0}{1+0}-1=1;\\
+&\lim_{x\to0^{+}}\left(\frac{2+{\mathrm{e}}^{\frac{1}{x}}}{1+{\mathrm{e}}^{\frac{4}{x}}}+\frac{\sin x}{|x|}\right)=\lim_{x\to0^{+}}\left(\frac{2+{\mathrm{e}}^{\frac{1}{x}}}{1+{\mathrm{e}}^{\frac{4}{x}}}+\frac{\sin x}{x}\right)\xlongequal{\text{抓大头}}0+1=1.
+\end{aligned}\right\}\ \mathrm{HS}=1.\]
+
+\begin{gsqpairstart}
+\gsqquestion{14}{设 $f(x)={\displaystyle \lim\limits_{t\to x}}\,\left(\dfrac{x-1}{t-1}\right)^{\frac{1}{x-t}}$，其中 $(x-1)(t-1)>0$，试求 $f(x)$ 的表达式\gsqstop{}}
+\gsqanswer{$f(x)={\mathrm{e}}^{\frac{1}{x-1}}$\gsqstop{}}
+\gsqsolutiondisp{f(x)=\lim_{t\to x}\left(1+\frac{x-t}{t-1}\right)^{\frac{t-1}{x-t}\cdot\frac{x-t}{t-1}\cdot\frac{1}{x-t}}=\exp\left\{\lim_{t\to x}\frac{1}{t-1}\right\}={\mathrm{e}}^{\frac{1}{x-1}}\gsqstop{}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{证明：当 $x\to 0$ 时，有}
+\gsqgridtwo{1}{$\arctan x\sim x$；}{2}{$\sec x-1\sim\dfrac{x^{2}}{2}$\gsqstop{}}
+\gsqeditornote{第一个是结论，熟记\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{${\displaystyle \lim\limits_{x\to0}}\,\dfrac{\arctan x}{x}\xlongequal{\text{令 }y=\tan x}{\displaystyle \lim\limits_{x\to0}}\,\dfrac{y}{\tan y}=1$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{${\displaystyle \lim\limits_{x\to0}}\,\dfrac{\sec x-1}{\frac{x^{2}}{2}}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\frac{1}{\cos x}-1}{\frac{x^{2}}{2}}=2{\displaystyle \lim\limits_{x\to0}}\,\dfrac{1-\cos x}{x^{2}\gsqred{\cos x}}=2{\displaystyle \lim\limits_{x\to0}}\,\dfrac{\frac{1}{2}x^{2}}{x^{2}}=1$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{16}{证明无穷小的等价关系具有下列性质：}
+\gsqgridthree{1}{$\alpha\sim\alpha$（自反性）；}{2}{若 $\alpha\sim\beta$，则 $\beta\sim\alpha$（对称性）；}{3}{若 $\alpha\sim\beta$，$\beta\sim\gamma$，则 $\alpha\sim\gamma$（传递性）\gsqstop{}}
+\gsqeditornote{这个证明看看就行了，绝对不会考，利用等价无穷小的定义即可\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{${\displaystyle \lim\limits_{x\to a}}\,\dfrac{\alpha(x)}{\alpha(x)}=1$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{${\displaystyle \lim\limits_{x\to a}}\,\dfrac{\alpha(x)}{\beta(x)}=\dfrac{1}{{\displaystyle \lim\limits_{x\to a}}\,\frac{\alpha(x)}{\beta(x)}}=1$\gsqstop{}}
+\gsqsub{(3)}{${\displaystyle \lim\limits_{x\to a}}\,\dfrac{\alpha(x)}{\beta(x)}=1,\ {\displaystyle \lim\limits_{x\to a}}\,\dfrac{\beta(x)}{\gamma(x)}=1\Rightarrow{\displaystyle \lim\limits_{x\to a}}\,\dfrac{\alpha(x)}{\beta(x)}\cdot\dfrac{\beta(x)}{\gamma(x)}={\displaystyle \lim\limits_{x\to a}}\,\dfrac{\alpha(x)}{\gamma(x)}=1\times1=1$\gsqstop{}}
+\end{gsqpairstart}

@@ -1,0 +1,173 @@
+% !TEX root = ../../preview/xiti9-5.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 9-5 —— 参考 PDF p.436–p.443 上部
+%% 习题 9-5 —— 教材 p.270（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{1}{9-5}{By.wjz}
+\gsqeditor{本节学习第二型曲面积分的计算方法，一言以蔽之：\gsqred{一投、二代、三符号}\gsqstop{}}
+\gsqindentpara{一投是指投影，和第一型曲面积分的投影法是相同的\gsqstop{} 例如，对$\mathrm{d}x\,\mathrm{d}y$的积分，我们就考虑把有向曲面$\Sigma$投影到$xOy$面上，此时对$\mathrm{d}z\,\mathrm{d}x$，$\mathrm{d}y\,\mathrm{d}z$的曲面积分就都是零\gsqstop{}}
+\gsqindentpara{二代是指代入曲面的方程\gsqstop{} 线面积分都是在曲线上的积分，因此被积函数若满足积分域方程，可以直接进行代入，进而转化为二重积分\gsqstop{} 不过这里需要与第一型区分开来，第二型曲面积分代入后无需计算$\mathrm{d}S$，直接化为二重积分\gsqstop{}}
+\gsqindentpara{三符号是指化为二重积分后，根据曲面方向，我们需要确定二重积分的正负符号\gsqstop{} 当曲面取正方向时，符号为正；取负方向时，符号为负\gsqstop{}}
+\gsqindentpara{\gsqred{以下是有关曲面方向的一些结论\gsqstop{}}}
+\gsqindentpara{对于显式曲面，如$z=z(x,y)$，$y=(x,z)$，$x=x(y,z)$方向的确定，我们用一根与坐标轴方向相同的射线穿过曲面，先穿入的侧为负方向，后穿出的侧为正方向\gsqstop{}}
+\gsqindentpara{对于闭合曲面，规定曲面外侧为正方向，内侧为负方向\gsqstop{}}
+\gsqindentpara{实际上，严格意义上的曲面的侧的规定是利用\gsqred{法向量与坐标轴夹角}所确定的，锐角为正，钝角为负\gsqstop{} 虽然实际应用中很少这样判断，但大家需要知道这一原则\gsqstop{}}
+\gsqindentpara{此外，第二型曲面积分还有一个非常重要的\gsqred{垂直性质}：}
+\gsqdisp{\iint_\Sigma P(x,y,z)\mathrm{d}y\mathrm{d}z=0,\quad \gsqbblue{\text{where }\Sigma\perp yOz;}}
+\gsqdisp{\iint_\Sigma Q(x,y,z)\mathrm{d}z\mathrm{d}x=0,\quad \gsqbblue{\text{where }\Sigma\perp zOx;}}
+\gsqdisp{\iint_\Sigma R(x,y,z)\mathrm{d}x\mathrm{d}y=0,\quad \gsqbblue{\text{where }\Sigma\perp xOy.}}
+\gsqindentpara{这是因为，若$\Sigma$与对应的坐标面垂直，则$\Sigma$在该坐标面上的\gsqred{投影为一维直线}，而一维直线的面积测度是零\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[84]{第二型曲面积分的对称性}
+\gsqpara{第二型曲面积分的对称性大家可以类比第二型曲线积分的对称性来记忆\gsqstop{} 由于第二型曲面积分的物理意义涉及到流量问题，鉴于往届的多数同学对此概念并不熟悉，这里就不作推导了，大家基于第二型线积分的结论记忆即可\gsqstop{}}
+\gsqpara{我们以$\Sigma$关于$xOy$面对称为例，其余情形请读者自行归纳\gsqstop{} 此时考察被积函数关于$z$的奇偶性，设$\Sigma_1$是关于$xOy$对称的同侧上半部分，则我们有如下结论：}
+\gsqdisp{\iint_\Sigma P(x,y,z)\mathrm{d}y\mathrm{d}z=\begin{dcases}0,&P(x,y,z)\text{关于}z\text{是奇函数}\\ 2\iint_{\Sigma_1}P(x,y,z)\mathrm{d}y\mathrm{d}z,&P(x,y,z)\text{关于}z\text{是偶函数}\end{dcases}}
+\gsqdisp{\iint_\Sigma Q(x,y,z)\mathrm{d}z\mathrm{d}x=\begin{dcases}0,&Q(x,y,z)\text{关于}z\text{是奇函数}\\ 2\iint_{\Sigma_1}Q(x,y,z)\mathrm{d}z\mathrm{d}x,&Q(x,y,z)\text{关于}z\text{是偶函数}\end{dcases}}
+\gsqdisp{\iint_\Sigma R(x,y,z)\mathrm{d}x\mathrm{d}y=\begin{dcases}2\iint_{\Sigma_1}R(x,y,z)\mathrm{d}x\mathrm{d}y,&R(x,y,z)\text{关于}z\text{是奇函数}\\ 0,&R(x,y,z)\text{关于}z\text{是偶函数}\end{dcases}}
+\gsqpara{简单来说就是，考察某变量的奇偶性，若该部分积分的积分变量含有该变量，则偶倍奇零；反之则偶零奇倍，这与第二型曲线积分是类似的\gsqstop{}}
+\gsqpara{对于第二型线面积分的对称轮换性，由于考试涉及较少，并且成立条件较为苛刻，这里不做介绍\gsqstop{}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[85]{第一、二型线面积分的关系}
+\gsqpara{此部分课上以及教材有介绍，只不过这个内容比较重要，故单独列了一项补充结论出来\gsqstop{} 这里不作证明，只给大家提供一种记忆的方法\gsqstop{}}
+\gsqpara{第一型线面积分涉及到$\mathrm{d}s$，$\mathrm{d}S$，我们可以把它们\gsqred{视为一个矢量进行正交分解}\gsqstop{} 以$\mathrm{d}s$举例，如果我们欲求$\mathrm{d}s$在$x$轴上的投影$\mathrm{d}x$，同时还知道曲线的\gsqred{切向量}在此处\gsqred{的方向余弦}，那么$\mathrm{d}x=\cos\alpha\,\mathrm{d}s$\gsqstop{} 同理，我们欲求$\mathrm{d}S$在$xOy$上的投影$\mathrm{d}z$，那么$\mathrm{d}x\,\mathrm{d}y=\cos\gamma\,\mathrm{d}S$\gsqstop{}}
+\gsqpara{设弧微分或曲面微元的方向余弦为$\{\cos\alpha,\cos\beta,\cos\gamma\}$，则}
+\gsqdisp{\mathrm{d}\vec{s}=\pm\{\cos\alpha,\cos\beta,\cos\gamma\}\mathrm{d}s=\{\mathrm{d}x,\mathrm{d}y,\mathrm{d}z\}}
+\gsqdisp{\mathrm{d}\vec{S}=\pm\{\cos\alpha,\cos\beta,\cos\gamma\}\mathrm{d}S=\{\mathrm{d}y\,\mathrm{d}z,\mathrm{d}z\,\mathrm{d}x,\mathrm{d}x\,\mathrm{d}y\}}
+\gsqpara{若设$\vec{F}=\{P,Q,R\}$，那么我们可以把一二型线面积分的关系简记为：}
+\begin{gsqbox}
+\gsqdisp{\int_L\vec{F}\,\mathrm{d}\vec{s}=\pm\int_L\vec{F}\cdot\vec{\tau}\,\mathrm{d}s,\qquad\iint_\Sigma\vec{F}\,\mathrm{d}\vec{S}=\pm\iint_\Sigma\vec{F}\cdot\vec{n}\,\mathrm{d}S.}
+\end{gsqbox}
+\gsqpara{把如上的向量形式展开成分量形式，则有如下结论：}
+\begin{gsqbox}
+\gsqdisp{\int_LP\,\mathrm{d}x+Q\,\mathrm{d}y+R\,\mathrm{d}z=\pm\int_L(P\cos\alpha+Q\cos\beta+R\cos\gamma)\mathrm{d}s}
+\gsqdisp{\iint_\Sigma P\,\mathrm{d}y\mathrm{d}z+Q\,\mathrm{d}z\mathrm{d}x+R\,\mathrm{d}x\mathrm{d}y=\pm\iint_\Sigma(P\cos\alpha+Q\cos\beta+R\cos\gamma)\mathrm{d}S}
+\end{gsqbox}
+\gsqpara{由于方向余弦有两个方向，因此\gsqred{转换时涉及到符号的正负的选取，这与曲线的方向或者曲面的侧有关}\gsqstop{}}
+\gsqpara{对于第二型曲线积分而言，如果起点、终点对应的参数为$\alpha,\beta$\gsqstop{} 若$\alpha<\beta$，那么方向余弦取正；若$\alpha>\beta$，那么方向余弦取负\gsqstop{}}
+\gsqpara{对于第二型曲面积分而言，一般曲面会以显式表达式给出，我们以$z=z(x,y)$为例\gsqstop{} 如果曲面取上侧(正方向)，那么方向余弦的分量需要满足加符号后$n_z>0$，此时法向量与$z$轴正向成锐角，符合上侧的定义；反之若曲面取下侧(负方向)，那么需要满足加符号后$n_z<0$，即法向量与$z$轴正向成钝角，符合下侧的定义\gsqstop{}}
+\gsqpara{同样地，对于$x=x(y,z)$，$y=y(x,z)$，则分别考察$n_x,n_y$分量即可\gsqstop{}}
+\gsqpara{假设曲面的方程为$F(x,y,z)=0$，别忘了方向余弦的计算方式：}
+\gsqdisp{\begin{dcases}\cos\alpha=\frac{F_x}{\sqrt{F_x^2+F_y^2+F_z^2}}\\[2bp]\cos\beta=\frac{F_y}{\sqrt{F_x^2+F_y^2+F_z^2}}\\[2bp]\cos\gamma=\frac{F_z}{\sqrt{F_x^2+F_y^2+F_z^2}}\end{dcases}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[86]{合一投影法(向量点积法)}
+\gsqpara{当曲面的方程以显式表达给出，计算第二型曲面积分时，我们可以将$\mathrm{d}y\,\mathrm{d}z$，$\mathrm{d}z\,\mathrm{d}x$，$\mathrm{d}x\,\mathrm{d}y$上的积分转化到一个方向上的积分来简化计算，这就是合一投影法\gsqstop{} 教材及课上有证明，这里不再赘述\gsqstop{}}
+\gsqpara*{\gsqbblue{Case 1.} 曲面以显式方程$\Sigma:z=z(x,y)$给出：}
+\gsqdisp{\iint_\Sigma P\,\mathrm{d}y\mathrm{d}z+Q\,\mathrm{d}z\mathrm{d}x+R\,\mathrm{d}x\mathrm{d}y=\iint_D\{P(x,y,z(x,y)),Q(x,y,z(x,y)),R(x,y,z(x,y))\}\cdot\pm\{z_x,z_y,-1\}\mathrm{d}x\mathrm{d}y}
+\gsqpara*{\gsqbblue{Case 2.} 曲面以显式方程$\Sigma:y=y(x,z)$给出：}
+\gsqdisp{\iint_\Sigma P\,\mathrm{d}y\mathrm{d}z+Q\,\mathrm{d}z\mathrm{d}x+R\,\mathrm{d}x\mathrm{d}y=\iint_D\{P(x,y(x,z),z),Q(x,y(x,z),z),R(x,y(x,z),z)\}\cdot\pm\{y_x,-1,y_z\}\mathrm{d}z\mathrm{d}x}
+\gsqpara*{\gsqbblue{Case 3.} 曲面以显式方程$\Sigma:x=x(y,z)$给出：}
+\gsqdisp{\iint_\Sigma P\,\mathrm{d}y\mathrm{d}z+Q\,\mathrm{d}z\mathrm{d}x+R\,\mathrm{d}x\mathrm{d}y=\iint_D\{P(x(y,z),y,z),Q(x(y,z),y,z),R(x(y,z),y,z)\}\cdot\pm\{-1,x_y,x_z\}\mathrm{d}y\mathrm{d}z}
+\gsqpara{上述的公式中存在正负号选取的问题，总的选取规则就是，要使得\gsqred{向量点积的常数项结果符号与曲面的正负方向一致}\gsqstop{} 举个例子，假设$\Sigma$为$z=z(x,y)$的上侧，则向量点积需取负号，即$-\{z_x,z_y,-1\}=\{-z_x,-z_y,1\}$，这样最终常数项的符号就和曲面的上侧(正方向)一致了，因为此时法向量与$z$轴正向夹角余弦值为正\gsqstop{} 教材给出的方法是，始终选择$\{-z_x,-z_y,1\}$这个法向量，最后转换为二重积分时要注意根据曲面的侧添加负号，总之最后的结果与我们上述直接代入以及取符号化为二重积分是一致的，大家可以选择自己易于理解和接受的方法记忆\gsqstop{}}
+\gsqpara{合一投影法在本节的课后习题中有应用，希望大家关注一下\gsqstop{}}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{计算下列第二型曲面积分\gsqstop{}}
+\gsqgridone{1}{$\displaystyle \iint_{\Sigma}(x^{2}+y^{2})\mathrm{d}x\mathrm{d}y$，其中 $\Sigma$ 是 $xOy$ 平面上圆面 $x^{2}+y^{2}\le R^{2}$ 的下侧；}
+\gsqsub{${}^{*}$(2)}{$\displaystyle \iint_{\Sigma}xz\mathrm{d}y\mathrm{d}z+x^{2}y\mathrm{d}z\mathrm{d}x+y^{2}z\mathrm{d}x\mathrm{d}y$，其中 $\Sigma$ 是由旋转抛物面 $z=x^{2}+y^{2}$，柱面 $x^{2}+y^{2}=1$ 和坐标平面所围部分在第一卦限的外侧；}
+\gsqgridone{3}{$\displaystyle \iint_{\Sigma}x\mathrm{d}y\mathrm{d}z+y\mathrm{d}z\mathrm{d}x+(z^{2}-2z)\mathrm{d}x\mathrm{d}y$，其中 $\Sigma$ 为锥面 $z=\sqrt{x^{2}+y^{2}}$ 被平面 $z=0$ 和 $z=1$ 所截部分的外侧；}
+\gsqsub{${}^{*}$(4)}{$\displaystyle \iint_{\Sigma}x^{3}\mathrm{d}y\mathrm{d}z$，其中 $\Sigma$ 是椭球面 $\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}+\frac{z^{2}}{c^{2}}=1$ 的 $x\ge 0$ 的部分，取椭球面外侧为正侧；}
+\gsqgridone{5}{$\displaystyle \iint_{\Sigma}[f(x,y,z)+x]\mathrm{d}y\mathrm{d}z+[2f(x,y,z)+y]\mathrm{d}z\mathrm{d}x+[f(x,y,z)+z]\mathrm{d}x\mathrm{d}y$，其中 $f(x,y,z)$ 为连续函数，$\Sigma$ 为平面 $x-y+z=1$ 在第四卦限的上侧；}
+\gsqgridone{6}{$\displaystyle \iint_{\Sigma}yz\mathrm{d}y\mathrm{d}z+zx\mathrm{d}z\mathrm{d}x+xy\mathrm{d}x\mathrm{d}y$，其中 $\Sigma$ 是四面体 $x\ge 0, y\ge 0, z\ge 0, x+y+z\le a\ (a>0)$ 的外侧；}
+\gsqgridone{7}{$\displaystyle \iint_{\Sigma}x^{3}\mathrm{d}y\mathrm{d}z+y^{3}\mathrm{d}z\mathrm{d}x+z^{3}\mathrm{d}x\mathrm{d}y$，其中 $\Sigma$ 是球面 $x^{2}+y^{2}+z^{2}=a^{2}$ 的外侧；}
+\gsqgridone{8}{$\displaystyle \iint_{\Sigma}xyz(y^{2}z^{2}+z^{2}x^{2}+x^{2}y^{2})\mathrm{d}S$，其中 $\Sigma$ 是球面 $x^{2}+y^{2}+z^{2}=a^{2}$ 在第一卦限的部分；}
+\gsqsub{${}^{*}$(9)}{$\displaystyle \iint_{\Sigma}\frac{\mathrm{d}y\mathrm{d}z}{x}+\frac{\mathrm{d}z\mathrm{d}x}{y}+\frac{\mathrm{d}x\mathrm{d}y}{z}$，其中 $\Sigma$ 是椭球面 $\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}+\frac{z^{2}}{c^{2}}=1$ 的外侧\gsqstop{}}
+\gsqeditornote{有的题用下一节的 Gauss 公式做更简单，大家不要浪费时间寻找当前知识能做的方法\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\mathrm{HS}=-\iint_{x^2+y^2\leqslant R^2}(x^2+y^2)\mathrm{d}x\mathrm{d}y=-\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho^3\,\mathrm{d}\rho=-\frac{\pi R^4}{2}\gsqstop{}}
+\end{gsqpairstart}
+\gsqsubdisp{(2)}{\mathrm{HS}\xlongequal{\text{Gauss}}\iiint_\Omega(z+x^2+y^2)\mathrm{d}x\mathrm{d}y\mathrm{d}z=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^1\rho\,\mathrm{d}\rho\int_0^{\rho^2}(z+\rho^2)\mathrm{d}z=\frac{\pi}{8}\gsqstop{}}
+\gsqsub{(3)}{锥面$z=\sqrt{x^2+y^2}$投影到$xOz$，$yOz$计算不太方便，因此考虑合一投影法\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{锥面外侧的法向量与$z$轴正向夹角为钝角，为负方向，故向量点积常数项应为$-1$，所以}
+\gsqdisp{z_x=\frac{x}{\sqrt{x^2+y^2}},\quad z_y=\frac{y}{\sqrt{x^2+y^2}},\quad\vec{n}=\left\{\frac{x}{\sqrt{x^2+y^2}},\frac{y}{\sqrt{x^2+y^2}},-1\right\}\gsqstop{}}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\iint_\Sigma\{x,y,z^2-2z\}\cdot\vec{n}\,\mathrm{d}x\mathrm{d}y=\iint_{x^2+y^2\leqslant1}\left(3\sqrt{x^2+y^2}-x^2-y^2\right)\mathrm{d}x\mathrm{d}y\\&=\int_0^{2\pi}\mathrm{d}\theta\int_0^1(3\rho-\rho^2)\rho\,\mathrm{d}\rho=\frac{3\pi}{2}\gsqstop{}\end{aligned}}
+\end{gsqsubflow}
+\gsqsubdisp{(4)}{\mathrm{HS}\xlongequal{\text{Gauss}}3\iiint_\Omega x^2\,\mathrm{d}x\mathrm{d}y\mathrm{d}z\xlongequal{\text{广义极坐标}}3a^3bc\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\cos^2\theta\,\mathrm{d}\theta\int_0^{\pi}\sin^3\varphi\,\mathrm{d}\varphi\int_0^1r^4\,\mathrm{d}r=\frac{2}{5}\pi a^3bc.}
+\gsqsub{(5)}{用合一投影法\gsqstop{} $z=1-x+y$，上侧为正方向，从而$\vec{n}=-\{-1,1,-1\}=\{1,-1,1\}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{设$D=\{(x,y)\mid x-y\leqslant1,\ x\geqslant0,\ y\leqslant0\}$}
+\gsqdisp{\mathrm{HS}=\iint_\Sigma\{f+x,2f+y,f+(1-x+y)\}\cdot\{1,-1,1\}\mathrm{d}x\mathrm{d}y=\iint_D\mathrm{d}x\mathrm{d}y=\frac12.}
+\end{gsqsubflow}
+\gsqsubdisp{(6)}{\mathrm{HS}\xlongequal{\text{Gauss}}\iiint_\Omega0\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=0.}
+\gsqsub{(7)}{用 Gauss 公式计算\gsqstop{}}
+\gsqeditornote{建议直接用 Gauss 公式，用本节学的内容计算量爆炸\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=3\iiint_{x^2+y^2+z^2\leqslant a^2}(x^2+y^2+z^2)\mathrm{d}x\mathrm{d}y\mathrm{d}z=3\int_0^{2\pi}\mathrm{d}\theta\int_0^{\pi}\sin\varphi\,\mathrm{d}\varphi\int_0^ar^4\,\mathrm{d}r=\frac{12}{5}\pi a^5.}
+\gsqnotice{Gauss 公式(下一节讲)：设$\Sigma$为\gsqred{闭合曲面}，$\Omega$为闭曲面所围成的区域，那么有}
+\gsqdisp{\iint_\Sigma P\,\mathrm{d}y\mathrm{d}z+Q\,\mathrm{d}z\mathrm{d}x+R\,\mathrm{d}x\mathrm{d}y=\pm\iiint_\Omega\left(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}\right)\mathrm{d}x\mathrm{d}y\mathrm{d}z.}
+\gsqpara{这里正负号的选取与曲面的侧有关，三重积分的符号应与曲面的正负相同\gsqstop{}}
+\gsqpara{若$\Sigma$不是闭曲面，则需要仿照 Green 公式的方法补成闭曲面，再减去补上曲面的积分值\gsqstop{}}
+
+\par\gsqclearwrap
+\end{gsqsubflow}
+\begin{gsqconclusion}[87]{椭球面的单位外法向量}
+\gsqpara{椭球面$\dfrac{(x-x_0)^2}{a^2}+\dfrac{(y-y_0)^2}{b^2}+\dfrac{(z-z_0)^2}{c^2}=1$在任意点$(x,y,z)$处的单位外法向量为}
+\gsqdisp{\vec{n}=\frac{\vec{N}}{\lVert\vec{N}\rVert},\qquad \vec{N}=\left\{\frac{x-x_0}{a^2},\frac{y-y_0}{b^2},\frac{z-z_0}{c^2}\right\}\gsqstop{}}
+\gsqpara{特别地，球面$x^2+y^2+z^2=R^2$在任意点$(x,y,z)$处的单位外法向量为$\vec{n}=\dfrac1R\{x,y,z\}$\gsqstop{}}
+\gsqpara{这里的外法向量沿着椭球面方程左端的梯度方向，取到方向之后还得把它单位化\gsqstop{}}
+\end{gsqconclusion}
+\gsqsub{(8)}{利用第一、二型曲面积分的关系和 Gauss 公式\gsqstop{} (使用本节方法计算量爆炸，不推荐)}
+\begin{gsqsubflow}
+\gsqpara{记$\vec{F}=\{y^3z^3,z^3x^3,x^3y^3\}$，$\vec{n}=\dfrac1a\{x,y,z\}$，$\Omega=\{(x,y,z)\mid x^2+y^2+z^2\leqslant a^2,\ x,y,z\geqslant0\}$\gsqstop{}}
+\gsqpara{由于上述法向量为单位外法向量，对应于球面的外侧(正方向)，所以在使用 Gauss 公式前补面时，应补上相同侧的曲面，使得整体闭曲面的方向为外侧\gsqstop{}}
+\gsqpara{设$\Sigma_1:\dm{\begin{cases}x=0\\ z\leqslant\sqrt{a^2-y^2}\end{cases}}$，$\Sigma_2:\dm{\begin{cases}y=0\\ z\leqslant\sqrt{a^2-x^2}\end{cases}}$，$\Sigma_3:\dm{\begin{cases}z=0\\ y\leqslant\sqrt{a^2-x^2}\end{cases}}$，分别取后、左、下侧\gsqstop{}}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=a\iint_\Sigma\vec{F}\cdot\vec{n}\,\mathrm{d}S=a\iint_\Sigma\vec{F}\,\mathrm{d}\vec{S}=a\iint_\Sigma y^3z^3\,\mathrm{d}y\mathrm{d}z+z^3x^3\,\mathrm{d}z\mathrm{d}x+x^3y^3\,\mathrm{d}x\mathrm{d}y\\&=a\left\{\iint_{\Sigma+\Sigma_1+\Sigma_2+\Sigma_3}-\iint_{\Sigma_1}-\iint_{\Sigma_2}-\iint_{\Sigma_3}\right\}\xlongequal{\text{Gauss}}-a\left\{\iint_{\Sigma_1}+\iint_{\Sigma_2}+\iint_{\Sigma_3}\right\}y^3z^3\,\mathrm{d}y\mathrm{d}z+z^3x^3\,\mathrm{d}z\mathrm{d}x+x^3y^3\,\mathrm{d}x\mathrm{d}y\\&=-a\left(\iint_{\Sigma_1}y^3z^3\,\mathrm{d}y\mathrm{d}z+\iint_{\Sigma_2}z^3x^3\,\mathrm{d}z\mathrm{d}x+\iint_{\Sigma_3}x^3y^3\,\mathrm{d}x\mathrm{d}y\right)\quad\gsqbblue{\text{注意此处曲面都是负方向}}\\&=3a\int_0^{\frac{\pi}{2}}\cos^3\theta\sin^3\theta\,\mathrm{d}\theta\int_0^a\rho^7\,\mathrm{d}\rho\xlongequal{\text{广义点火}}3a\cdot\frac{2\times2}{6\times4\times2}\cdot\frac{a^8}{8}=\frac{a^9}{32}\gsqstop{}\end{aligned}}
+\gsqnotice{Gauss 公式的使用前提是\gsqred{封闭曲面}，因此本题在使用 Gauss 公式前，\gsqred{需要补上 3 个与题设曲面符号相同的曲面}\gsqstop{} 本题实际上可以用对称轮换性解决，但由于这个结论条件要求苛刻，并没有给大家介绍，大家从常规方法中应该也能体会到，在倒数第二行中将三个第二型曲面积分转化为二重积分利用极坐标计算时结果是一样的，与对称轮换性实际上殊途同归，没有麻烦到哪去\gsqstop{}\gsqred{大家不需要大费周章地记忆二型面积分对称轮换性的结论}\gsqstop{}}
+
+\par\gsqclearwrap
+\end{gsqsubflow}
+\begin{gsqconclusion}[88]{利用参数方程计算第二型曲面积分}
+\gsqpara{设有向曲面$\Sigma$由参数方程$\dm{\begin{cases}x=x(u,v)\\ y=y(u,v)\\ z=z(u,v)\end{cases}}$，$(u,v)\in D$给出，记曲面在$(x,y,z)$处的法向量为}
+\gsqdisp{\vec{n}=\left\{\frac{\partial(y,z)}{\partial(u,v)},\frac{\partial(z,x)}{\partial(u,v)},\frac{\partial(x,y)}{\partial(u,v)}\right\}=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ x_u&y_u&z_u\\ x_v&y_v&z_v\end{vmatrix},}
+\gsqpara{那么}
+\gsqdisp{\iint_\Sigma P\,\mathrm{d}y\mathrm{d}z+Q\,\mathrm{d}z\mathrm{d}x+R\,\mathrm{d}x\mathrm{d}y=\iint_D\{P,Q,R\}\cdot\pm\vec{n}\,\mathrm{d}u\mathrm{d}v.}
+\gsqpara{这里法向量点积的符号的选择规则与\gsqsuppref{86} 中合一投影法的规则相同，需要保证曲面的符号与法向量的符号相同，通常是根据法向量与坐标轴正向夹角的大小来判断\gsqstop{}}
+\end{gsqconclusion}
+\gsqsub{(9)}{易知椭球面的参数方程为$\Sigma:\dm{\begin{cases}x=a\cos\theta\sin\varphi\\ y=b\sin\theta\sin\varphi\\ z=c\cos\varphi\end{cases}}$，$0\leqslant\varphi\leqslant\pi$，$0\leqslant\theta\leqslant2\pi$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{从而}
+\gsqdisp{\begin{aligned}\vec{n}&=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ x_\theta&y_\theta&z_\theta\\ x_\varphi&y_\varphi&z_\varphi\end{vmatrix}=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ -a\sin\theta\sin\varphi&b\cos\theta\sin\varphi&0\\ a\cos\theta\cos\varphi&b\sin\theta\cos\varphi&-c\sin\varphi\end{vmatrix}\\&=-\sin\varphi\{bc\cos\theta\sin\varphi,ac\sin\theta\sin\varphi,ab\cos\varphi\}\gsqstop{}\end{aligned}}
+\gsqpara{由于$\Sigma$为椭球的外侧，所以在上半球面中法向量与$z$轴正向成锐角，在下半球面中法向量与$z$轴正向成钝角，这样才能够保证曲面符号始终为正\gsqstop{}}
+\gsqpara{当$0\leqslant\varphi\leqslant\dfrac{\pi}{2}$时，此时为上半球面的法向量，注意到$n_z=-ab\cos\varphi\sin\varphi\leqslant0$，从而法向量与$z$轴正向成钝角，因此法向量应添加负号修正方向；}
+\gsqpara{同理，当$\dfrac{\pi}{2}\leqslant\varphi\leqslant\pi$时，此时为下半球面的法向量，注意到$n_z=-ab\cos\varphi\sin\varphi\geqslant0$，从而法向量与$z$轴正向成锐角，因此法向量应添加负号修正方向\gsqstop{}}
+\gsqpara{综上，我们\gsqred{上述直接求得的法向量方向与我们需要的外法向量是相反的}，下面转换为二重积分计算时\gsqred{应添加负号修正方向}\gsqstop{}}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\iint_D\left\{\frac{1}{a\cos\theta\sin\varphi},\frac{1}{b\sin\theta\sin\varphi},\frac{1}{c\cos\varphi}\right\}\cdot(-\vec{n})\mathrm{d}\theta\mathrm{d}\varphi=\iint_D\sin\varphi\left(\frac{bc}{a}+\frac{ac}{b}+\frac{ab}{c}\right)\mathrm{d}\theta\mathrm{d}\varphi\\&=\int_0^{2\pi}\left(\frac{bc}{a}+\frac{ac}{b}+\frac{ab}{c}\right)\mathrm{d}\theta\int_0^{\pi}\sin\varphi\,\mathrm{d}\varphi=4\pi abc\left(\frac{1}{a^2}+\frac{1}{b^2}+\frac{1}{c^2}\right)\gsqstop{}\end{aligned}}
+\gsqpara{本题亦可使用 Gauss 公式计算，但计算量似乎不如用参数方程方便\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{将第二型曲面积分 $\displaystyle \iint_{\Sigma}P(x,y,z)\mathrm{d}y\mathrm{d}z+Q(x,y,z)\mathrm{d}z\mathrm{d}x+R(x,y,z)\mathrm{d}x\mathrm{d}y$ 化为第一型曲面积分，}
+\gsqgridtwo{1}{$\Sigma$ 是平面 $3x+2y+2\sqrt{3}z=6$ 在第一卦限的部分的上侧；}{2}{$\Sigma$ 是抛物面 $z=8-(x^{2}+y^{2})$ 在 $xOy$ 面上方部分的上侧\gsqstop{}}
+\gsqnotice{注意方向余弦的方向\gsqstop{}}
+\gsqsolutionmarknote{记$\vec{F}=\{P,Q,R\}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(1)}{$\vec{n}=\{\cos\alpha,\cos\beta,\cos\gamma\}=\dfrac15\left\{3,2,2\sqrt3\right\}$\gsqstop{} $\displaystyle \mathrm{HS}=\iint_\Sigma\vec{F}\,\mathrm{d}\vec{S}=\iint_\Sigma\vec{F}\cdot\vec{n}\,\mathrm{d}S=\dfrac15\iint_\Sigma\left(3P+2Q+2\sqrt3R\right)\mathrm{d}S$\gsqstop{}}
+\gsqsub{(2)}{先求方向余弦\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{dcases}\cos\alpha=\frac{-2x}{\sqrt{1+z_x^2+z_y^2}}=\frac{-2x}{\sqrt{1+4x^2+4y^2}}\\[2bp]\cos\beta=\frac{-2y}{\sqrt{1+z_x^2+z_y^2}}=\frac{-2y}{\sqrt{1+4x^2+4y^2}}\\[2bp]\cos\gamma=\frac{-1}{\sqrt{1+z_x^2+z_y^2}}=\frac{-1}{\sqrt{1+4x^2+4y^2}}\end{dcases}}
+\gsqpara{由于$\Sigma$取上侧(正方向)，所以需要$\cos\gamma>0$，因此本题的方向余弦应取负号\gsqstop{}}
+\gsqdisp{\text{所以}\ \mathrm{HS}=\iint_\Sigma\vec{F}\,\mathrm{d}\vec{S}=-\iint_\Sigma\vec{F}\cdot\vec{n}\,\mathrm{d}S=\iint_\Sigma\frac{2xP+2yQ+R}{\sqrt{1+4x^2+4y^2}}\,\mathrm{d}S.}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{计算曲面积分 $\displaystyle I=\iint_{\Sigma}(x^{2}\cos\alpha+y^{2}\cos\beta+z^{2}\cos\gamma)\mathrm{d}S$，其中 $\Sigma$ 是锥面 $x^{2}+y^{2}=z^{2}\quad (0\le z\le h)$ 的一部分，$(\cos\alpha,\cos\beta,\cos\gamma)$ 为外法线（正向）的方向余弦\gsqstop{}}
+\gsqanswer{$-\dfrac{\pi h^4}{2}$\gsqstop{}}
+\gsqnotice{使用 Gauss 公式前如果不是闭曲面记得补面\gsqstop{}}
+\gsqsolutionmarknote{由两类曲面积分的关系可得，}
+\end{gsqpairstart}
+\gsqdisp{I=\iint_\Sigma\{x^2,y^2,z^2\}\cdot\{\cos\alpha,\cos\beta,\cos\gamma\}\mathrm{d}S=\iint_\Sigma x^2\,\mathrm{d}y\mathrm{d}z+y^2\,\mathrm{d}z\mathrm{d}x+z^2\,\mathrm{d}x\mathrm{d}y.}
+\gsqpara{由于正向外法线方向为圆锥外侧，故补面时顶盖应取上侧，从而整体闭曲面为外侧\gsqstop{}}
+\gsqpara{补面$\Sigma_1:\dm{\begin{cases}z=h\\ x^2+y^2\leqslant z^2\end{cases}}$取上侧，设$\Omega=\{(x,y,z)\mid x^2+y^2\leqslant z^2,\ 0\leqslant z\leqslant h\}$\gsqstop{}}
+\gsqpara{由 Gauss 公式，有}
+\gsqdisp{\begin{aligned}\iint_{\Sigma+\Sigma_1}x^2\,\mathrm{d}y\mathrm{d}z+y^2\,\mathrm{d}z\mathrm{d}x+z^2\,\mathrm{d}x\mathrm{d}y&=2\iiint_\Omega(x+y+z)\mathrm{d}x\mathrm{d}y\mathrm{d}z\xlongequal{\text{对称性}}2\iiint_\Omega z\,\mathrm{d}x\mathrm{d}y\mathrm{d}z\\&=2\int_0^hz\,\mathrm{d}z\iint_{x^2+y^2\leqslant z^2}\mathrm{d}x\mathrm{d}y=2\int_0^hz\cdot\pi z^2\,\mathrm{d}z=\frac{\pi h^4}{2}\gsqstop{}\end{aligned}}
+\gsqpara{而}
+\gsqdisp{\iint_{\Sigma_1}x^2\,\mathrm{d}y\mathrm{d}z+y^2\,\mathrm{d}z\mathrm{d}x+z^2\,\mathrm{d}x\mathrm{d}y=\iint_{\Sigma_1}z^2\,\mathrm{d}x\mathrm{d}y=h^2\iint_{x^2+y^2\leqslant h^2}\mathrm{d}x\mathrm{d}y=h^2\cdot\pi h^2=\pi h^4.}
+\gsqpara{所以}
+\gsqdisp{I=\left\{\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}\right\}x^2\,\mathrm{d}y\mathrm{d}z+y^2\,\mathrm{d}z\mathrm{d}x+z^2\,\mathrm{d}x\mathrm{d}y=\frac{\pi h^4}{2}-\pi h^4=-\frac{\pi h^4}{2}\gsqstop{}}
+\end{gsqpairstart}

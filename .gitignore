@@ -1,0 +1,12 @@
+*.aux
+*.bcf
+*.fls
+*.fdb_latexmk
+*.loc
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+/main.pdf
+__pycache__/

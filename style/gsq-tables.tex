@@ -1,0 +1,35 @@
+\ProvidesFile{gsq-tables.tex}
+\RequirePackage{adjustbox,booktabs}
+\newcommand{\gsqtablelabel}[1]{\textbf{#1}}
+\newenvironment{gsqformulatable}[1]{%
+  \par\smallskip\noindent
+  \begin{adjustbox}{max width=\linewidth,center}%
+  \setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.35}%
+  \begin{tabular}{@{}#1@{}}\toprule
+}{%
+  \bottomrule\end{tabular}\end{adjustbox}\par\smallskip
+}
+\newcommand{\gsqformulaentry}[1]{%
+  \begingroup\renewcommand{\arraystretch}{1.52}%
+  \begin{tabular}{@{}l@{}}#1\end{tabular}\endgroup}
+\newlength{\gsqibpcell}
+\NewDocumentCommand{\gsqintegrationtable}{m +m +m +m}{%
+  \par\smallskip\noindent
+  \begin{adjustbox}{max width=\linewidth,center}%
+  \begin{tikzpicture}
+    \setlength{\tabcolsep}{3pt}%
+    \setlength{\gsqibpcell}{\dimexpr(\linewidth-6pt*#1)/#1\relax}%
+    \ifdim\gsqibpcell>55pt\setlength{\gsqibpcell}{55pt}\fi
+    \node[inner sep=0pt] (gsqibp) {%
+      \renewcommand{\arraystretch}{1.50}%
+      \begin{tabular}{*{#1}{>{\centering\arraybackslash}m{\gsqibpcell}}}
+        \toprule #2\\\midrule[.25pt] #3\\\bottomrule
+      \end{tabular}};
+    \begin{scope}[shift={(gsqibp.south west)},x={(gsqibp.south east)},y={(gsqibp.north west)}]
+      #4
+    \end{scope}
+  \end{tikzpicture}%
+  \end{adjustbox}\par\smallskip
+}
+\newcommand{\gsqdiag}[2]{\draw[#1,line width=1.15bp,line cap=round] (#2-0.045,0.66)--(#2+0.045,0.32);}
+\newcommand{\gsqvline}[2]{\draw[#1,line width=1.15bp,line cap=round] (#2,0.66)--(#2,0.32);}

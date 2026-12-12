@@ -1,0 +1,218 @@
+% !TEX root = ../../preview/xiti8-4.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 8-4 —— 参考 PDF p.391–397
+%% 习题 8-4 —— 教材 p.202–203（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{1}{8-4}{By.wjz}
+\gsqeditor{本节介绍了重积分的应用\gsqstop{} 实际上本节内容并不会考的很难，而且物理应用考试也像上册一样大概率不会考，把公式记住就可以了\gsqstop{} 本节中介绍的曲面面积、曲线长度等内容在下一章有介绍，这里为了大家方便记忆并且形成直观体系，这里一并给出，后续不再赘述\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[72]{重积分与线面积分应用总结}
+\gsqpara*{\gsqblue{\textbf{1.\ 几何特征与转动惯量}}}
+\gsqpara{下表中的$\rho(x,y,z)$为密度函数\gsqstop{} 特别地，当$\rho=1$时，质心即为形心\gsqstop{}}
+\gsqpara{转动惯量的计算公式为：$\mathrm{d}I=l^2\mathrm{d}m$\gsqstop{} 其中，$l$是质量微元$\mathrm{d}m$到转轴的距离\gsqstop{}}
+\begin{gsqformulatable}{lcccc}
+ & \gsqtablelabel{平面} & \gsqtablelabel{空间体} & \gsqtablelabel{曲线} & \gsqtablelabel{曲面}\\\midrule
+度量 & 面积$\displaystyle S=\iint_D\mathrm{d}\sigma$ & 体积$\displaystyle V=\iiint_\Omega\mathrm{d}v$ & 弧长$\displaystyle L=\int_C\mathrm{d}s$ & 面积$\displaystyle S=\iint_\Sigma\mathrm{d}S$\\
+质量 & $\displaystyle m=\iint_D\rho(x,y)\mathrm{d}\sigma$ & $\displaystyle m=\iiint_\Omega\rho(x,y,z)\mathrm{d}v$ & $\displaystyle m=\int_C\rho(x,y,z)\mathrm{d}s$ & $\displaystyle m=\iint_\Sigma\rho(x,y,z)\mathrm{d}S$\\
+质心 & \gsqformulaentry{$\bar{x}=\dfrac{{\displaystyle \iint_D}\,x\rho(x,y)\mathrm{d}\sigma}{m}$\\$\bar{y}=\dfrac{{\displaystyle \iint_D}\,y\rho(x,y)\mathrm{d}\sigma}{m}$} & \gsqformulaentry{$\bar{x}=\dfrac{{\displaystyle \iiint_\Omega}\, x\rho(x,y,z)\mathrm{d}v}{m}$\\$\bar{y}=\dfrac{{\displaystyle \iiint_\Omega}\, y\rho(x,y,z)\mathrm{d}v}{m}$\\$\bar{z}=\dfrac{{\displaystyle \iiint_\Omega}\, z\rho(x,y,z)\mathrm{d}v}{m}$} & \gsqformulaentry{$\bar{x}=\dfrac{{\displaystyle \int_C}\,x\rho(x,y,z)\mathrm{d}s}{m}$\\$\bar{y}=\dfrac{{\displaystyle \int_C}\,y\rho(x,y,z)\mathrm{d}s}{m}$\\$\bar{z}=\dfrac{{\displaystyle \int_C}\,z\rho(x,y,z)\mathrm{d}s}{m}$} & \gsqformulaentry{$\bar{x}=\dfrac{{\displaystyle \iint_\Sigma}\, x\rho(x,y,z)\mathrm{d}S}{m}$\\$\bar{y}=\dfrac{{\displaystyle \iint_\Sigma}\, y\rho(x,y,z)\mathrm{d}S}{m}$\\$\bar{z}=\dfrac{{\displaystyle \iint_\Sigma}\, z\rho(x,y,z)\mathrm{d}S}{m}$}\\
+转动惯量 & \gsqformulaentry{$\displaystyle I_x=\iint_Dy^2\rho(x,y)\mathrm{d}\sigma$\\$\displaystyle I_y=\iint_Dx^2\rho(x,y)\mathrm{d}\sigma$} & \gsqformulaentry{$\displaystyle I_x=\iiint_\Omega(y^2+z^2)\rho(x,y,z)\mathrm{d}v$\\$\displaystyle I_y=\iiint_\Omega(x^2+z^2)\rho(x,y,z)\mathrm{d}v$\\$\displaystyle I_z=\iiint_\Omega(x^2+y^2)\rho(x,y,z)\mathrm{d}v$} & \gsqformulaentry{$\displaystyle I_x=\int_C(y^2+z^2)\rho(x,y,z)\mathrm{d}s$\\$\displaystyle I_y=\int_C(x^2+z^2)\rho(x,y,z)\mathrm{d}s$\\$\displaystyle I_z=\int_C(x^2+y^2)\rho(x,y,z)\mathrm{d}s$} & \gsqformulaentry{$\displaystyle I_x=\iint_\Sigma(y^2+z^2)\rho(x,y,z)\mathrm{d}S$\\$\displaystyle I_y=\iint_\Sigma(x^2+z^2)\rho(x,y,z)\mathrm{d}S$\\$\displaystyle I_z=\iint_\Sigma(x^2+y^2)\rho(x,y,z)\mathrm{d}S$}\\
+\end{gsqformulatable}
+\gsqpara{这里需要大家掌握弧微分$\mathrm{d}s$和曲面微元$\mathrm{d}S$的具体求法，这个第九章还会用到，建议现在就掌握牢固\gsqstop{}}
+\gsqpara{弧微分我们在上册定积分应用计算弧长中就接触过\gsqstop{}}
+\gsqdisp{\mathrm{d}s=\sqrt{1+y_x^2}\mathrm{d}x=\sqrt{1+x_y^2}\mathrm{d}y=\sqrt{x_t^2+y_t^2}\mathrm{d}t=\sqrt{\rho^2+\rho'^2}\mathrm{d}\theta}
+\gsqpara{对于曲面微元，以显式方程$z=z(x,y)$，$y=y(x,z)$，$x=x(y,z)$给出的曲面居多\gsqstop{}}
+\gsqdisp{\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\sqrt{1+y_x^2+y_z^2}\mathrm{d}z\mathrm{d}x=\sqrt{1+x_y^2+x_z^2}\mathrm{d}y\mathrm{d}z}
+\gsqpara{实际上，曲面也可以用含2个参数的参数方程表示，但不属于考试范畴，我们在第九章的\gsqsuppref{80} 中再补充这方面的结论\gsqstop{}}
+\gsqpara{其实不用把上面这个表全都背下来，很容易注意到这几个特征的计算不同之处就在于几何体的形状\gsqstop{} 平面用二重积分、空间体用三重积分、曲线用第一型曲线积分、曲面用第一型曲面积分\gsqstop{} 我们不妨把这四类积分都统一记作$\dm{\int_X\mathrm{d}\varepsilon}$，其中$X$为积分域，$\mathrm{d}\varepsilon$为积分微元，并记密度函数为$\rho$，那么上述公式可以“封装”为：}
+\begin{gsqbox}
+\gsqdisp{A=\int_X\mathrm{d}\varepsilon,\ m=\int_X\rho\mathrm{d}\varepsilon,\ \bar{u}=\frac{{\displaystyle \int_X}\,\rho\cdot u\mathrm{d}\varepsilon}{m},\ I_l=\int_Xl^2\cdot\rho\mathrm{d}\varepsilon.}
+\end{gsqbox}
+\gsqpara{这样就好记多了\gsqstop{} 具体的题目中，$X$属于何几何体，就用对应的积分计算即可，希望大家把注意力放在公式的原理而非具体的计算细节上\gsqstop{} 至于上述的曲线积分何曲面积分如何计算，下一章就会学到，届时大家需要关注的主要矛盾是积分微元$\mathrm{d}s$，$\mathrm{d}S$的计算方法\gsqstop{}}
+\gsqpara*{\gsqblue{\textbf{2.\ 引力}}}
+\gsqpara{\gsqred{引力问题考试大概率不会出现，若没空也不想研究那就不用看了\gsqstop{}}}
+\gsqpara{我们记引力为$\mathbf{F}$\gsqstop{} 由万有引力定律，取几何体$X$的质量微元$\rho\mathrm{d}\varepsilon$，其对质量为$m$的质点$P_0$的万有引力微元为}
+\begin{gsqbox}
+\gsqdisp{\mathrm{d}\mathbf{F}=G\frac{m\rho\mathrm{d}\varepsilon}{r^2}\hat{\mathbf{r}}}
+\end{gsqbox}
+\gsqpara{在几何体$X$上对引力微元积分，就得到了万有引力\gsqstop{}}
+\gsqdisp{\mathbf{F}=\int_XG\frac{m\rho}{r^2}\mathrm{d}\varepsilon\hat{\mathbf{r}}}
+\gsqpara{这里$\hat{r}$为向径，也就是引力的方向\gsqstop{}}
+\gsqpara{若选取笛卡尔坐标系，不妨设$P(x,y,z)$，$P_0(x_0,y_0,z_0)$，则}
+\gsqdisp{\hat{\mathbf{r}}=\frac{\overrightarrow{P_0P}}{\left|\overrightarrow{P_0P}\right|}=\frac{1}{r}\left\{x-x_0,y-y_0,z-z_0\right\}}
+\gsqpara{这里$r=\sqrt{(x-x_0)^2+(y-y_0)^2+(z-z_0)^2}$\gsqstop{}}
+\gsqpara{那么引力在三个坐标轴上的对应分量为}
+\gsqdisp{F_x=\int_XG\frac{m(x-x_0)\rho}{r^3}\mathrm{d}\varepsilon,\ F_y=\int_XG\frac{m(y-y_0)\rho}{r^3}\mathrm{d}\varepsilon,\ F_z=\int_XG\frac{m(z-z_0)\rho}{r^3}\mathrm{d}\varepsilon.}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[73]{一般旋转体体积与表面积的计算}
+\gsqpara{在上册中，我们只接触到了绕$x,y$轴的旋转体体积的计算方法，在学习二重积分与曲线积分后，我们可以利用重积分和线积分来解决\gsqred{绕任意旋转轴}直线的旋转体体积的计算\gsqstop{} 这里需要注意的是，下面的公式仅适用于\gsqred{旋转轴不经过旋转体}的情形\gsqstop{} (当然，不符合这个前提的题我目前见得也不多，总的来说这个还算通用)}
+\gsqpara{设$D$为旋转区域，$C$为旋转母线，则旋转区域$D$或旋转母线$C$绕直线$l$所生成的旋转体的体积和表面积为}
+\begin{gsqbox}
+\gsqdisp{V=2\pi\iint_Dr(x,y;l)\mathrm{d}\sigma,\quad S=2\pi\int_Cr(x,y;l)\mathrm{d}s}
+\end{gsqbox}
+\gsqpara{这里$r(x,y;l)$表示旋转区域$D$或旋转曲线$C$上\gsqred{任意一点}$P(x,y)$到旋转轴$l$的距离\gsqstop{}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[74]{古尔丁定理}
+\gsqpara{如果旋转体的母线$C$或者母线所围的区域$D$\gsqred{容易计算出其周长和面积}，那么我们有更简单的旋转体体积和表面积的计算公式\gsqstop{}}
+\gsqpara{设$r$为区域$D$的\gsqred{形心}到旋转轴的距离，我们有古尔丁定理：}
+\begin{gsqbox}
+\gsqdisp{V=2\pi rS,\quad S=2\pi rL}
+\end{gsqbox}
+\gsqpara{这里$S$是旋转区域$D$的面积，$L$是旋转母线$C$的周长\gsqstop{}}
+\gsqpara{\gsqsuppref{73}、\gsqsuppref{74}的内在联系和证明过程以及配套例题我在\gsqurlb{https://www.bilibili.com/video/BV1b341137xf}{BV1b341137xf}这个视频中有介绍过，感兴趣的同学可以自行观看，这里不再赘述\gsqstop{}}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{求下列曲面的面积\gsqstop{}}
+\gsqgridthree{1}{锥面 $z=\sqrt{x^{2}+y^{2}}$ 被柱面 $z^{2}=2x$ 所割下的部分；}{2}{平面 $3x+2y+z=1$ 被椭圆柱面 $2x^{2}+y^{2}=1$ 截下的部分；}{3}{半球面 $z=\sqrt{a^{2}-x^{2}-y^{2}}$ 含在圆柱面 $x^{2}+y^{2}=ax$ 内部的部分\gsqstop{}}
+\gsqnotice{注意分清楚求谁的面积和体积，“被”截曲面的方程才是面积微元中的函数\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\begin{cases}z=\sqrt{x^2+y^2}\\z^2=2x\end{cases}\Rightarrow D:x^2+y^2\leqslant2x$\gsqstop{} 记所求曲面为$\Sigma$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{被割曲面的方程为$z=\sqrt{x^2+y^2}\Rightarrow\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\sqrt{2}\mathrm{d}x\mathrm{d}y$，}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\begin{gsqsubflow}
+\gsqdisp{\text{所以}S=\iint_\Sigma\mathrm{d}S=\iint_D\sqrt{2}\mathrm{d}x\mathrm{d}y=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{2\cos\theta}\rho\mathrm{d}\rho=\sqrt{2}\pi.}
+\gsqfig[165.4bp]{p394_00_ac4e6e4ca0.png}
+\end{gsqsubflow}
+\end{gsqkeep}
+\gsqsub{(2)}{由题意，$D:2x^2+y^2\leqslant1$\gsqstop{} 记所求曲面为$\Sigma$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{被截曲面的方程为$z=1-3x-2y\Rightarrow\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\sqrt{14}\mathrm{d}x\mathrm{d}y$，}
+\gsqdisp{\text{所以}S=\iint_\Sigma\mathrm{d}S=\iint_D\sqrt{14}\mathrm{d}x\mathrm{d}y=\sqrt{14}\cdot\frac{1}{\sqrt{2}}\pi=\sqrt{7}\pi.}
+\end{gsqsubflow}
+\gsqsub{(3)}{由题意，$D:x^2+y^2\leqslant ax$\gsqstop{} 记所求曲面为$\Sigma$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{被截曲面的方程为$z=\sqrt{a^2-x^2-y^2}$，而$z_x=\frac{-x}{\sqrt{a^2-x^2-y^2}}$，$z_y=\frac{-y}{\sqrt{a^2-x^2-y^2}}$，}
+\gsqpara{那么$\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\frac{|a|}{\sqrt{a^2-x^2-y^2}}\mathrm{d}x\mathrm{d}y$\gsqstop{}}
+\gsqdisp{\begin{aligned}\text{所以}S&=\iint_\Sigma\mathrm{d}S=\iint_D\frac{|a|}{\sqrt{a^2-x^2-y^2}}\mathrm{d}x\mathrm{d}y=|a|\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{\rho}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho\\&=2|a|\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{\rho}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho=|a|\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{1}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho^2\\&=|a|\int_0^{\frac{\pi}{2}}\left[-2\sqrt{a^2-\rho^2}\right]_0^{a\cos\theta}\mathrm{d}\theta=2a^2\int_0^{\frac{\pi}{2}}(1-\sin\theta)\mathrm{d}\theta=a^2(\pi-2)\gsqstop{}\end{aligned}}
+\gsqbigfigtrim[.48\linewidth]{p394_01_32dec656af.png}{104bp 38bp 44bp 46bp}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{求下列平面图形或几何体的形心\gsqstop{}}
+\gsqgridthree{1}{$D$ 是半椭圆形闭区域 $\left\{(x,y)\ |\ \frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}\le 1,\ y\ge 0\right\}$；}{2}{$\Omega$ 由两球面 $z=\sqrt{A^{2}-x^{2}-y^{2}}$，$z=\sqrt{a^{2}-x^{2}-y^{2}}\ (A>a>0)$ 和 $z=0$ 围成；}{3}{$\Omega$ 由 $z=x^{2}+y^{2}$，$x+y=a$，$x=0$，$y=0$，$z=0$ 围成\gsqstop{}}
+\gsqnotice{注意对称性\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{令$x=ar\cos\theta$，$y=br\sin\theta$，$|J|=abr\Rightarrow D':r\leqslant1$，$0\leqslant\theta\leqslant\pi$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{那么$\dm{\iint_D\mathrm{d}x\mathrm{d}y=\iint_{D'}abr\mathrm{d}r\mathrm{d}\theta=ab\int_0^{\pi}\mathrm{d}\theta\int_0^1r\mathrm{d}r=\frac{ab\pi}{2}}$\gsqstop{}}
+\gsqpara{由对称性可知，$\bar{x}=0$，即形心在$y$轴上，所以只计算$\bar{y}$即可\gsqstop{}}
+\gsqdisp{\bar{y}=\frac{{\displaystyle \iint_D}\,y\mathrm{d}x\mathrm{d}y}{{\displaystyle \iint_D}\,\mathrm{d}x\mathrm{d}y}=\frac{{\displaystyle \iint_{D'}}\,abr\cdot br\sin\theta\mathrm{d}r\mathrm{d}\theta}{\frac{ab\pi}{2}}=\frac{ab^2{\displaystyle \int_0^{\pi}}\,\sin\theta\mathrm{d}\theta{\displaystyle \int_0^1}\,r^2\mathrm{d}r}{\frac{ab\pi}{2}}=\frac{4b}{3\pi}\gsqstop{}}
+\gsqpara{故形心的坐标为$\left(0,\frac{4b}{3\pi}\right)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{立体由两个同心的上半球面和$xOy$面所围成，关于$z$轴对称，而且是匀质的，}
+\begin{gsqsubflow}
+\gsqpara{由对称性可知$\bar{x}=\bar{y}=0$，即质心在$z$轴上\gsqstop{}}
+\gsqpara{由球体积的计算公式可知，$V=\frac{1}{2}\cdot\frac{4\pi}{3}(A^3-a^3)=\frac{2}{3}\pi(A^3-a^3)$\gsqstop{}}
+\gsqpara{那么$\bar{z}=\dm{\frac{1}{V}\iiint_\Omega z\mathrm{d}v=\frac{1}{V}\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{2}}\sin\varphi\cos\varphi\mathrm{d}\varphi\int_a^Ar^3\mathrm{d}r=\frac{3(A^2+a^2)(A+a)}{8(A^2+Aa+a^2)}}$\gsqstop{}}
+\gsqpara{故形心的坐标为$\left(0,0,\frac{3(A^2+a^2)(A+a)}{8(A^2+Aa+a^2)}\right)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(3)}{\iiint_\Omega\mathrm{d}v=\int_0^a\mathrm{d}x\int_0^{a-x}\mathrm{d}y\int_0^{x^2+y^2}\mathrm{d}z=\frac{a^4}{6},\ \iiint_\Omega x\mathrm{d}v=\int_0^a\mathrm{d}x\int_0^{a-x}\mathrm{d}y\int_0^{x^2+y^2}x\mathrm{d}z=\frac{a^5}{15}\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{$x,y$是对称轮换的，所以$\displaystyle \iiint_\Omega x\mathrm{d}v=\iiint_\Omega y\mathrm{d}v=\frac{a^5}{15}$\gsqstop{} 而${\displaystyle \iiint_\Omega}\, z\mathrm{d}v=\dm{\int_0^a\mathrm{d}x\int_0^{a-x}\mathrm{d}y\int_0^{x^2+y^2}z\mathrm{d}z=\frac{7a^6}{180}}$，}
+\gsqpara{所以$\bar{x}=\bar{y}=\frac{{\displaystyle \iiint_\Omega}\, x\mathrm{d}v}{{\displaystyle \iiint_\Omega}\,\mathrm{d}v}=\frac{2}{5}a$，$\bar{z}=\frac{{\displaystyle \iiint_\Omega}\, z\mathrm{d}v}{{\displaystyle \iiint_\Omega}\,\mathrm{d}v}=\frac{7}{30}a^2$\gsqstop{}}
+\gsqpara{故形心的坐标为$\left(\frac{2}{5}a,\frac{2}{5}a,\frac{7}{30}a^2\right)$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{求下列密度非均匀物体的质心\gsqstop{}}
+\gsqgridone{1}{设平面薄片所占的闭区域 $D$ 由抛物线 $y=x^{2}$ 及直线 $y=x$ 所围成，它在点 $(x,y)$ 处的面密度 $\rho(x,y)=x^{2}y$，求该薄片的质心；}
+\gsqgridone{2}{设球体占有闭区域 $\Omega=\left\{(x,y,z)\ |\ x^{2}+y^{2}+z^{2}\le 2Rz\right\}$，它在内部各点处的密度等于该点到坐标原点的距离的平方，求该球体的质心\gsqstop{}}
+\gsqeditornote{没什么技术含量，代公式 en 算就行了\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{由题意，$D=\{(x,y)|y\geqslant x^2,\ y\leqslant x\}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{m=\iint_D\rho(x,y)\mathrm{d}\sigma=\iint_Dx^2y\mathrm{d}x\mathrm{d}y=\int_0^1x^2\mathrm{d}x\int_{x^2}^xy\mathrm{d}y=\int_0^1\frac{1}{2}(x^4-x^6)\mathrm{d}x=\frac{1}{35}\gsqstop{}}
+\gsqdisp{\iint_Dx\rho(x,y)\mathrm{d}\sigma=\iint_Dx^3y\mathrm{d}x\mathrm{d}y=\int_0^1x^3\mathrm{d}x\int_{x^2}^xy\mathrm{d}y=\int_0^1\frac{1}{2}(x^5-x^7)\mathrm{d}x=\frac{1}{48}\text{；}}
+\gsqdisp{\iint_Dy\rho(x,y)\mathrm{d}\sigma=\iint_Dx^2y^2\mathrm{d}x\mathrm{d}y=\int_0^1x^2\mathrm{d}x\int_{x^2}^xy^2\mathrm{d}y=\int_0^1\frac{1}{3}(x^5-x^8)\mathrm{d}x=\frac{1}{54}\text{；}}
+\gsqpara{所以$\bar{x}=\frac{{\displaystyle \iint_D}\,x\rho(x,y)\mathrm{d}\sigma}{m}=\frac{35}{48}$，$\bar{y}=\frac{{\displaystyle \iint_D}\,y\rho(x,y)\mathrm{d}\sigma}{m}=\frac{35}{54}$\gsqstop{}}
+\gsqpara{故质心坐标为$\left(\frac{35}{48},\frac{35}{54}\right)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{由题意，$\rho(x,y,z)=x^2+y^2+z^2$\gsqstop{} 下面用球坐标计算较为方便\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{m=\iiint_\Omega\rho(x,y,z)\mathrm{d}v=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{2}}\sin\varphi\mathrm{d}\varphi\int_0^{2R\cos\varphi}r^2\cdot r^2\mathrm{d}r=\frac{32}{15}\pi R^5.}
+\gsqdisp{\bar{z}=\frac{1}{M}\iiint_\Omega z\rho\mathrm{d}v=\frac{1}{M}\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{2}}\sin\varphi\cos\varphi\mathrm{d}\varphi\int_0^{2R\cos\varphi}r^5\mathrm{d}r=\frac{5}{4}R.}
+\gsqpara{由对称性可知$\bar{x}=\bar{y}=0$，故质心为$\left(0,0,\frac{5}{4}R\right)$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{求转动惯量\gsqstop{}}
+\gsqgridone{1}{设均匀薄片（面密度为常量 $1$）所占闭区域 $D=\left\{(x,y)\ |\ \frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}\le 1\right\}$，求 $I_{y}$；}
+\gsqgridone{2}{轴长为 $2a$ 与 $2b$ 的椭圆形均匀薄片对两条轴的转动惯量；}
+\gsqgridone{3}{质量为 $M$ 的均匀圆锥体 $\Omega$ 由 $Rz=H\sqrt{x^{2}+y^{2}}$ 和平面 $z=H$ 围成，求其关于中心轴的转动惯量\gsqstop{}}
+\gsqsolutionmarknote{用广义极坐标代换计算会更简便\gsqstop{}}
+\gsqsub{(1)}{令$x=ar\cos\theta$，$y=br\sin\theta$，$|J|=abr\Rightarrow D':r^2\leqslant1$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{I_y=\iint_Dx^2\mathrm{d}x\mathrm{d}y=\iint_{D'}abr\cdot(ar\cos\theta)^2\mathrm{d}r\mathrm{d}\theta=a^3b\int_0^{2\pi}\cos^2\theta\mathrm{d}\theta\int_0^1r^3\mathrm{d}r=\frac{\pi}{4}a^3b.}
+\end{gsqsubflow}
+\gsqsub{(2)}{令$x=ar\cos\theta$，$y=br\sin\theta$，$|J|=abr\Rightarrow D':r^2\leqslant1$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{I_x=\iint_Dy^2\mathrm{d}x\mathrm{d}y=\iint_{D'}abr\cdot(br\sin\theta)^2\mathrm{d}r\mathrm{d}\theta=ab^3\int_0^{2\pi}\sin^2\theta\mathrm{d}\theta\int_0^1r^3\mathrm{d}r=\frac{\pi}{4}ab^3.}
+\gsqdisp{I_y=\iint_Dx^2\mathrm{d}x\mathrm{d}y=\iint_{D'}abr\cdot(ar\cos\theta)^2\mathrm{d}r\mathrm{d}\theta=a^3b\int_0^{2\pi}\cos^2\theta\mathrm{d}\theta\int_0^1r^3\mathrm{d}r=\frac{\pi}{4}a^3b.}
+\end{gsqsubflow}
+\gsqsubdisp{(3)}{\begin{cases}Rz=H\sqrt{x^2+y^2}\\z=H\end{cases}\Rightarrow D:x^2+y^2\leqslant R^2,\ V_\Omega=\frac{1}{3}\pi R^2H\Rightarrow\rho(x,y,z)=\frac{M}{V_\Omega}=\frac{3M}{\pi R^2H}\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{I_z=\iiint_\Omega\rho(x,y,z)(x^2+y^2)\mathrm{d}v=\frac{3M}{\pi R^2H}\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho^3\mathrm{d}\rho\int_{\frac{H\rho}{R}}^H\mathrm{d}z=\frac{3MR^2}{10}\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{求引力\gsqstop{}}
+\gsqgridone{1}{求面密度为 $\rho$ 的均匀形薄片 $0\le y\le \sqrt{a^{2}-x^{2}}$，$z=0$ 对位于点 $M_{0}(0,0,b)$ 处的单位质点的引力 $\boldsymbol{F}(b>0)$；}
+\gsqgridone{2}{求均匀柱体 $x^{2}+y^{2}\le R^{2}$，$0\le z\le h$ 对位于点 $M_{0}(0,0,a)$ 处的单位质点的引力 $\boldsymbol{F}(a>h)$；}
+\gsqgridone{3}{求质量为 $M$、半顶角为 $\alpha$、高为 $h$ 的均匀圆锥体对位于其顶点处质量为 $m$ 的质点的引力 $\boldsymbol{F}$\gsqstop{}}
+\gsqeditornote{计算很复杂，不想算就直接抄答案吧，反正考试几乎不考引力问题\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{积分域关于$y$轴对称且匀质，易知$F_x=0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}F_y&=\iint_{0\leqslant y\leqslant\sqrt{a^2-x^2}}\frac{G\rho y}{(x^2+y^2+b^2)^{\frac{3}{2}}}\mathrm{d}x\mathrm{d}y=G\rho\int_0^{\pi}\sin\theta\mathrm{d}\theta\int_0^a\frac{r}{(r^2+b^2)^{\frac{3}{2}}}r\mathrm{d}r\\&=2G\rho\int_0^a\frac{r^2}{(r^2+b^2)^{\frac{3}{2}}}\mathrm{d}r=2G\rho\left(\ln\frac{a+\sqrt{a^2+b^2}}{b}-\frac{a}{\sqrt{a^2+b^2}}\right)\gsqstop{}\end{aligned}}
+\gsqdisp{F_z=\iint_{0\leqslant y\leqslant\sqrt{a^2-x^2}}\frac{G\rho(0-b)}{(x^2+y^2+b^2)^{\frac{3}{2}}}\mathrm{d}x\mathrm{d}y=-G\rho b\int_0^{\pi}\mathrm{d}\theta\int_0^a\frac{r}{(r^2+b^2)^{\frac{3}{2}}}\mathrm{d}r=b\pi G\rho\left(\frac{1}{\sqrt{a^2+b^2}}-\frac{1}{b}\right)\gsqstop{}}
+\gsqpara{故引力为$F=\left\{0,2G\rho\left(\ln\frac{a+\sqrt{a^2+b^2}}{b}-\frac{a}{\sqrt{a^2+b^2}}\right),b\pi G\rho\left(\frac{1}{\sqrt{a^2+b^2}}-\frac{1}{b}\right)\right\}$}
+\end{gsqsubflow}
+\gsqsub{(2)}{匀质柱体关于$yOz$，$xOz$对称，易知$F_x=F_y=0$\gsqstop{} 不妨设密度$\mu(x,y,z)=1$}
+\begin{gsqsubflow}
+\gsqpara{显然本题用柱坐标计算较为合适\gsqstop{} 设$\Omega:0\leqslant\theta\leqslant2\pi$，$0\leqslant\rho\leqslant R$，$0\leqslant z\leqslant h$\gsqstop{}}
+\gsqdisp{\begin{aligned}F_z&=\iiint_\Omega\frac{G(z-a)}{\left[x^2+y^2+(z-a)^2\right]^{\frac{3}{2}}}\mathrm{d}v=G\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho\mathrm{d}\rho\int_0^h\frac{z-a}{\left[\rho^2+(z-a)^2\right]^{\frac{3}{2}}}\mathrm{d}z\\&=\frac{G}{2}\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho\mathrm{d}\rho\int_0^h\frac{\mathrm{d}(z-a)^2}{\left[\rho^2+(z-a)^2\right]^{\frac{3}{2}}}=G\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho\left[\frac{1}{\sqrt{\rho^2+a^2}}-\frac{1}{\sqrt{\rho^2+(h-a)^2}}\right]\mathrm{d}\rho\\&=\frac{G}{2}\int_0^{2\pi}\mathrm{d}\theta\int_0^R\left[\frac{1}{\sqrt{\rho^2+a^2}}-\frac{1}{\sqrt{\rho^2+(h-a)^2}}\right]\mathrm{d}\rho^2\\&=G\int_0^{2\pi}\left[\sqrt{R^2+a^2}-\sqrt{R^2+(h-a)^2}-h\right]\mathrm{d}\theta=2\pi G\left[\sqrt{R^2+a^2}-\sqrt{R^2+(h-a)^2}-h\right]\gsqstop{}\end{aligned}}
+\gsqpara{故引力为$F=2\pi G\left(0,0,\sqrt{R^2+a^2}-\sqrt{R^2+(h-a)^2}-h\right)$}
+\end{gsqsubflow}
+\gsqsub{(3)}{$V=\frac{1}{3}\pi(h\tan\alpha)^2h$，$\rho(x,y,z)=\frac{M}{V}=\frac{3M}{\pi h^3\tan^2\alpha}$\gsqstop{} 由于圆柱体关于$yOz$，$xOz$对称，易知$F_x=F_y=0$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{因为引力表达式的被积函数中含有$r^3$，考虑球坐标系计算较为合适\gsqstop{}}
+\gsqdisp{\Omega:0\leqslant\theta\leqslant2\pi,\ 0\leqslant\varphi\leqslant\alpha,\ 0\leqslant r\leqslant h\sec\varphi.}
+\gsqdisp{F_z=\iiint_\Omega\frac{Gm\rho(x,y,z)z}{r^3}\mathrm{d}v=Gm\rho\int_0^{2\pi}\mathrm{d}\theta\int_0^{\alpha}\sin\varphi\cos\varphi\mathrm{d}\varphi\int_0^{h\sec\varphi}\mathrm{d}r=\frac{6GMm}{h^2\tan^2\alpha}(1-\cos\alpha)\gsqstop{}}
+\gsqpara{故引力为$F=\left\{0,0,\frac{6GMm}{h^2\tan^2\alpha}(1-\cos\alpha)\right\}$}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{求平面薄板 $D=\left\{(x,y)\ |\ x^{2}+y^{2}\le 1\right\}$ 关于直线 $x+y=1$ 的转动惯量，设薄板的密度函数 $\mu(x,y)=x^{2}+y^{2}$\gsqstop{}}
+\gsqanswer{$\dfrac{5\pi}{12}$\gsqstop{}}
+\gsqsolutionmarknote{被积函数若使用极坐标代换次数会很高，因此要想办法把积分区间化到$\left[0,\frac{\pi}{2}\right]$\gsqstop{}}
+\gsqdisp{I=\iint_D\mu(x,y)\cdot\left(\frac{|x+y-1|}{\sqrt{1^2+1^2}}\right)^2\mathrm{d}x\mathrm{d}y=\frac{1}{2}\iint_D(x^2+y^2)(x+y-1)^2\mathrm{d}x\mathrm{d}y=\frac{1}{2}\iint_D(x^4+2x^2y^2+y^4+x^2+y^2)\mathrm{d}x\mathrm{d}y}
+\end{gsqpairstart}
+\gsqpara{由于积分域关于$y=x$对称，$x,y$是对称轮换的，设$D_1=\{(x,y)|x^2+y^2\leqslant1,x,y\geqslant0\}$，则}
+\gsqdisp{\begin{aligned}I&=\iint_D(x^4+x^2y^2+x^2)\mathrm{d}x\mathrm{d}y=4\iint_{D_1}(x^4+x^2y^2+x^2)\mathrm{d}x\mathrm{d}y=4\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^1r(r^4\cos^4\theta+r^4\cos^2\theta\sin^2\theta+r^2\cos^2\theta)\mathrm{d}r\\&=4\int_0^{\frac{\pi}{2}}\left(\frac{1}{6}\cos^4\theta+\frac{1}{4}\cos^2\theta+\frac{1}{6}\sin^2\theta-\frac{1}{6}\sin^4\theta\right)\mathrm{d}\theta\xlongequal{\text{点火}}\frac{5\pi}{12}\gsqstop{}\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{在 $xOy$ 平面上有一段曲线，其方程为 $y=\frac{1}{4}(x^{2}-2\ln x)$，$1\le x\le 4$，求此曲线绕 $y$ 轴旋转所得到的旋转曲面的面积\gsqstop{}}
+\gsqanswer{$24\pi$\gsqstop{}}
+\gsqsolutionmarknote{用\gsqsuppref{73}\gsqstop{}}
+\gsqpara{设$L:y=\frac{1}{4}(x^2-2\ln x)$，$1\leqslant x\leqslant4$\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}S&=2\pi\int_Lr(x,y)\mathrm{d}s=2\pi\int_Lx\mathrm{d}s=2\pi\int_1^4x\sqrt{1+y'^2}\mathrm{d}x=2\pi\int_1^4x\sqrt{1+\frac{1}{4}\left(x-\frac{1}{x}\right)^2}\mathrm{d}x\\&=2\pi\int_1^4x\sqrt{\frac{x^4+2x^2+1}{4x^2}}\mathrm{d}x=\pi\int_1^4(x^2+1)\mathrm{d}x=24\pi.\end{aligned}}
+\end{gsqpairstart}

@@ -1,0 +1,196 @@
+% !TEX root = ../../preview/xiti5-3.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 5-3 —— 参考 PDF p.220 中部–p.228 上部
+%% 习题 5-3 —— 教材 p.360（物理页 374；p.375 为正文，无习题）
+\gsqsection{1}{5-3}{By.gwx}
+\gsqeditor{本节主要介绍的部分可以分为两个板块：函数项级数、有关幂级数的性质和运算\gsqstop{} 在函数项级数中，要厘清一些概念的定义，如发散点、发散域、收敛点、收敛域、和函数、余项\gsqstop{}}
+\gsqindentpara{\gsqred{幂级数是第五章无穷级数经常考察的部分}，需要熟悉本章内容，如：Abel 定理、收敛半径、比值审敛法、根值审敛法——这一部分是用来计算幂级数的收敛域和收敛半径的；幂级数的运算考察较少；和函数的性质——连续性、可微性、可积性，\gsqred{可微性和可积性考察较多}，用于一些幂级数变种级数的和函数的求解\gsqstop{}}
+\gsqnotice{在求解收敛半径时，需要注意收敛域端点处是否收敛，一般来说，\gsqred{端点处需要单独讨论\gsqstop{}}}
+\gsqindentpara{函数项级数的比值审敛法和根值审敛法与数项级数相同，可以联想记忆运用\gsqstop{} 但是，针对函数项级数的比值审敛法和根值审敛法的判断，要求函数项级数各项系数不等于 0. 面对有函数项级数系数有 0 的这种情况时，我们可以\gsqred{利用推导比值审敛法和根值审敛法的方式求解收敛半径\gsqstop{}}下面的例题中会有体现\gsqstop{}}
+\gsqnotice{设幂级数的收敛中心是 $x_0$\gsqstop{}若它在 $x_1$ 处收敛，则当 $|x-x_0|<|x_1-x_0|$ 时绝对收敛\gsqstop{}端点仍要单独判断\gsqstop{}}
+\par\gsqclearwrap
+\begin{gsqconclusion}[48]{Cauchy 乘积求解级数的和}
+\gsqpara{部分级数的和无法直接求解，有一类题型就是利用 Cauchy 乘积求解级数的和\gsqstop{}}
+\begin{gsqbox}
+\gsqpara{\gsqred{\textbf{Cauchy 乘积：(绝对收敛级数的乘法)}}}
+\gsqpara{设级数 $\dm{\sum_{n=1}^{\infty}u_{n}}$ 和 $\dm{\sum_{n=1}^{\infty}v_{n}}$ 都绝对收敛，其和分别为 $s$ 和 $\sigma$，则它们的柯西乘积：}
+\gsqdisp{u_{1}v_{1}+(u_{1}v_{2}+u_{2}v_{1})+(u_{1}v_{3}+u_{2}v_{2}+u_{3}v_{1})+\cdots+(u_{1}v_{n}+u_{2}v_{n-1}+\ldots+u_{n}v_{1})+\cdots}
+\gsqpara{也是绝对收敛的，且其和为 $s\sigma$\gsqstop{}}
+\end{gsqbox}
+\gsqsuppexample{01}{Cauchy 乘积}{求级数 $\dm{\sum_{n=1}^{\infty}\left(1+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{n}\right)x^{n}}$ 的收敛半径及和函数\gsqstop{}}
+\gsqpara{设 $\dm{a_{n}=1+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{n}}$，由于 $\dm{1<\sqrt[n]{a_{n}}<\sqrt[n]{n}\to1\,,\ n\to\infty}$，故 $\dm{\rho=\lim_{n\to\infty}\sqrt[n]{a_{n}}=1}$，$\dm{r=\frac{1}{\rho}=1}$\gsqstop{}}
+\gsqdisp{\frac{1}{1-x}=\sum_{n=0}^{\infty}x^{n}=1+x+x^{2}+x^{3}+\cdots\,,\ |x|<1\qquad\ln\frac{1}{1-x}=x+\frac{1}{2}x^{2}+\frac{1}{3}x^{3}+\ldots=\sum_{n=1}^{\infty}\frac{1}{n}x^{n}\,,\ |x|<1}
+\gsqpara{而且 $\dm{\sum_{n=0}^{\infty}x^{n}}$，$\dm{\sum_{n=1}^{\infty}\frac{1}{n}x^{n}}$ 均为绝对收敛，故根据 Cauchy 乘积：}
+\gsqdisp{\begin{array}{ccccc}
+1\cdot x & 1\cdot\frac{1}{2}x^{2} & 1\cdot\frac{1}{3}x^{3} & 1\cdot\frac{1}{4}x^{4} & \cdots\\
+x\cdot x & x\cdot\frac{1}{2}x^{2} & x\cdot\frac{1}{3}x^{3} & x\cdot\frac{1}{4}x^{4} & \cdots\\
+x^{2}\cdot x & x^{2}\cdot\frac{1}{2}x^{2} & x^{2}\cdot\frac{1}{3}x^{3} & x^{2}\cdot\frac{1}{4}x^{4} & \cdots\\
+x^{3}\cdot x & x^{3}\cdot\frac{1}{2}x^{2} & x^{3}\cdot\frac{1}{3}x^{3} & x^{3}\cdot\frac{1}{4}x^{4} & \cdots\\
+\vdots & \vdots & \vdots & \vdots & \ddots
+\end{array}}
+\gsqpara{根据观察发现，从右上至左下斜对角线上的 $x$ 次数相同，故按照对角线进行整合，可得：}
+\gsqdisp{\frac{1}{1-x}\ln\frac{1}{1-x}=\sum_{n=0}^{\infty}x^{n}\cdot\sum_{n=1}^{\infty}\frac{1}{n}x^{n}=\sum_{n=1}^{\infty}\left(1+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{n}\right)x^{n}\,,\ |x|<1.}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{求下列幂级数的收敛域\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\sum\limits_{n=1}^{\infty}(-1)^{n}\frac{x^{n}}{n^{2}+n}}$；}{2}{$\dm{\sum\limits_{n=1}^{\infty}\frac{x^{n}}{(2n)!!}}$；}
+\gsqgridtwo{3}{$\dm{\sum\limits_{n=1}^{\infty}2^{n}(x+1)^{2n}}$；}{4}{$\dm{\sum\limits_{n=2}^{\infty}\frac{n!}{a^{n^{2}}}x^{n}}\quad(a\neq 0)$；}
+\gsqgridtwo{5}{$\dm{\sum\limits_{n=1}^{\infty}\frac{(x+1)^{n}}{n^{p}}}\quad(p>0)$；}{6}{$\dm{\sum\limits_{n=1}^{\infty}\left[\frac{3+(-1)^{n}}{n}\right]^{n}x^{n}}$；}
+\gsqgridone{7}{$\dm{\sum\limits_{n=1}^{\infty}(-1)^{n}\frac{x^{3n}}{2^{n}\cdot n}}$\gsqstop{}}
+\gsqsolutionmarknote{求解幂级数的收敛域的一般步骤：确定收敛域中心，求解收敛半径，判断端点敛散性}
+\gsqsub{(1)}{由于 $a_{n}=(-1)^{n}\frac{1}{n^{2}+n}$，$\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\left|-\frac{n^{2}+n}{(n+1)^{2}+n+1}\right|=1}$，故 $r=\frac{1}{\rho}=1$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{故幂级数 $\dm{\sum_{n=1}^{\infty}(-1)^{n}\frac{x^{n}}{n^{2}+n}}$ 收敛半径为 1，下面判断端点处的敛散性\gsqstop{}}
+\gsqpara{i. 当 $x=1$ 时，级数为 $\dm{\sum_{n=1}^{\infty}(-1)^{n}\frac{1}{n^{2}+n}}$；由莱布尼兹审敛法，该级数收敛；}
+\gsqpara{ii. 当 $x=-1$ 时，级数为 $\dm{\sum_{n=1}^{\infty}\frac{1}{n^{2}+n}}$；由比较审敛法的极限形式，该级数收敛；}
+\gsqpara{综上，幂级数 $\dm{\sum_{n=1}^{\infty}(-1)^{n}\frac{x^{n}}{n^{2}+n}}$ 的收敛域为 $[-1,1]$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{由于 $a_{n}=\frac{1}{(2n)!!}$，$\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\left|\frac{(2n)!!}{(2n+2)!!}\right|=\lim_{n\to\infty}\left|\frac{1}{2n+2}\right|=0}$，}
+\begin{gsqsubflow}
+\gsqpara{所以 $r=\frac{1}{\rho}=+\infty$\gsqstop{} 故幂级数 $\dm{\sum_{n=1}^{\infty}\frac{x^{n}}{(2n)!!}}$ 的收敛域为 $(-\infty,+\infty)$\gsqstop{}}
+\gsqnotice{若 $r=\infty$，这种情况下无需检验端点是否收敛，因为收敛域一定是开区间\gsqstop{}}
+\gsqpara{\gsqred{(3) 本题的级数只含有偶数次方，不符合标准幂级数的定义，不能直接使用定理 3.2 和定理 3.3 求解，所以需要先进行换元\gsqstop{} 令 $t=(x+1)^{2}$，这就化为了幂级数 $\dm{\sum_{n=1}^{\infty}2^{n}t^{n}}$ 的收敛域问题\gsqstop{}}}
+\gsqpara{这里含有 $n$ 次方，显然用根值审敛较为简单：$\dm{\rho=\lim_{n\to\infty}\sqrt[n]{|2^{n}|}=2\Rightarrow R=\frac{1}{\rho}=\frac{1}{2}}$\gsqstop{}}
+\gsqpara{进而就有 $\dm{|t|=|(x+1)^{2}|<\frac{1}{2}\Rightarrow-1-\frac{\sqrt{2}}{2}<x<-1+\frac{\sqrt{2}}{2}}$\gsqstop{}}
+\gsqpara{下面判断端点值的敛散性\gsqstop{} 当 $x=-1\pm\frac{\sqrt{2}}{2}$ 时，级数 $\dm{\sum_{n=1}^{\infty}2^{n}\left(\pm\frac{\sqrt{2}}{2}\right)^{2n}=\sum_{n=1}^{\infty}1}$ 发散\gsqstop{}}
+\gsqpara{综上，收敛域为 $\dm{\left(-1-\frac{\sqrt{2}}{2},-1+\frac{\sqrt{2}}{2}\right)}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{由于 $a_{n}=\frac{n!}{a^{n^{2}}}$，$\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\left|\frac{(n+1)!}{a^{(n+1)^{2}}}\cdot\frac{a^{n^{2}}}{n!}\right|=\lim_{n\to\infty}\left|\frac{n+1}{a^{2n+1}}\right|}$，}
+\begin{gsqsubflow}
+\gsqpara{i. 当 $|a|>1$ 时，$\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\frac{n+1}{|a|^{2n+1}}=0}$，$r=\frac{1}{\rho}=+\infty$，收敛域为 $(-\infty,+\infty)$；}
+\gsqpara{ii. 当 $|a|\leqslant1$ 时，$\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\frac{n+1}{|a|^{2n+1}}=\infty}$，$r=\frac{1}{\rho}=0$，收敛域为 $\{0\}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{$a_{n}=\frac{1}{n^{p}}$，$\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\left|\frac{n^{p}}{(n+1)^{p}}\right|=\lim_{n\to\infty}\left|\left(\frac{n}{n+1}\right)^{p}\right|=1}$，$r=\frac{1}{\rho}=1$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{由于幂级数 $\dm{\sum_{n=1}^{\infty}\frac{(x+1)^{n}}{n^{p}}(p>0)}$ 的收敛中心为 $-1$，故收敛区间为 $(-2,0)$\gsqstop{}}
+\gsqpara{i. 当 $x=0$ 时，级数 $\dm{\sum_{n=1}^{\infty}\frac{1}{n^{p}}}$：当 $p>1$ 时，级数收敛；当 $0<p\leqslant1$ 时，级数发散\gsqstop{}}
+\gsqpara{ii. 当 $x=-2$ 时，级数 $\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n}}{n^{p}}}$：由莱布尼茨审敛法，级数收敛\gsqstop{}}
+\gsqpara{综上，当 $p>1$ 时，收敛域为 $[-2,0]$；当 $0<p\leqslant1$ 时，收敛域为 $[-2,0)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{由于 $a_{n}=\left[\frac{3+(-1)^{n}}{n}\right]^{n}$，$\dm{\rho=\lim_{n\to\infty}\sqrt[n]{\left[\frac{3+(-1)^{n}}{n}\right]^{n}}=\lim_{n\to\infty}\frac{3+(-1)^{n}}{n}=0}$，$r=\frac{1}{\rho}=+\infty$}
+\begin{gsqsubflow}
+\gsqpara{故级数 $\dm{\sum_{n=1}^{\infty}\left[\frac{3+(-1)^{n}}{n}\right]^{n}x^{n}}$ 的收敛域为 $(-\infty,+\infty)$\gsqstop{}}
+\gsqpara{\gsqred{(7) 本题的注意事项同(3)\gsqstop{}}}
+\gsqpara{令 $t=x^{3}$，则接下来相当于考察标准幂级数 $\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n}}{2^{n}\cdot n}t^{n}}$ 的敛散性\gsqstop{}}
+\gsqdisp{\rho=\lim_{n\to\infty}\left|\frac{\frac{(-1)^{n+1}}{2^{n+1}\cdot(n+1)}}{\frac{(-1)^{n}}{2^{n}\cdot n}}\right|=\frac{1}{2}\lim_{n\to\infty}\frac{n}{n+1}=\frac{1}{2}\Rightarrow R=\frac{1}{\rho}=2.\text{于是 }|x^{3}|<2\Rightarrow-\sqrt[3]{2}<x<\sqrt[3]{2}\gsqstop{}}
+\gsqpara{接下来考察端点的敛散性\gsqstop{}}
+\gsqpara{i. 当 $x=\sqrt[3]{2}$ 时，由莱布尼兹审敛法，级数 $\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n}}{n}}$ 收敛；}
+\gsqpara{ii. 当 $x=-\sqrt[3]{2}$ 时，级数 $\dm{\sum_{n=1}^{\infty}\frac{1}{n}}$ 为调和级数，发散\gsqstop{}}
+\gsqpara{综上所述，级数 $\dm{\sum_{n=1}^{\infty}(-1)^{n}\frac{x^{3n}}{2^{n}\cdot n}}$ 的收敛域为 $\bigl(-\sqrt[3]{2},\sqrt[3]{2}\bigr]$\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{2}{求下列级数的和函数\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\sum\limits_{n=0}^{\infty}x^{2}\mathrm{e}^{-nx}}\quad(x>0)$；}{2}{$\dm{\sum\limits_{n=1}^{\infty}nx^{n+1}}$；}
+\gsqgridtwo{3}{$\dm{\sum\limits_{n=1}^{\infty}(-1)^{n+1}\frac{x^{2n-1}}{2n-1}}$；}{4}{$\dm{\sum\limits_{n=1}^{\infty}\frac{x^{n-1}}{2^{n}\cdot n}}$；}
+\gsqgridtwo{5}{$\dm{\sum\limits_{n=1}^{\infty}\frac{x^{n+1}}{(n+1)n}}$；}{6}{$\dm{\sum\limits_{n=0}^{\infty}(2^{n+1}-1)x^{n}}$\gsqstop{}}
+\gsqsolutionmarknote{求解级数的和函数需要利用和函数的性质：连续性、可微性、可积性\gsqstop{}}
+\gsqsub{(1)}{$\dm{\sum_{n=0}^{\infty}x^{2}{\mathrm{e}}^{-nx}=x^{2}\sum_{n=0}^{\infty}({\mathrm{e}}^{-x})^{n}=\begin{cases}x^{2}\cdot\dfrac{1}{1-{\mathrm{e}}^{-x}},&x>0\\0,&x=0\end{cases}\gsqstop{}}$}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqeditornote{题干明明都给了 $x>0$，不太理解为啥书后答案还讨论 $x=0$，不讨论应该也行\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{由于 $\dm{\rho=\lim_{n\to\infty}\left|\frac{n+1}{n}\right|=1}$，$r=\frac{1}{\rho}=1$，故收敛区间为 $(-1,1)$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{易知当 $x=\pm1$ 时，级数一般项不收敛到 $0$，不满足收敛的必要条件\gsqstop{}}
+\gsqdisp{\begin{aligned}\sum_{n=1}^{\infty}nx^{n+1}&=\sum_{n=1}^{\infty}(n+2)x^{(n+1)}-2\sum_{n=1}^{\infty}x^{n+1}=\sum_{n=1}^{\infty}(x^{(n+2)})'-\frac{2x^{2}}{1-x}\\&=\left(\sum_{n=1}^{\infty}x^{(n+2)}\right)'-\frac{2x^{2}}{1-x}=\left(\frac{x^{3}}{1-x}\right)'-\frac{2x^{2}}{1-x}=\frac{x^{2}}{(1-x)^{2}}\gsqstop{}\end{aligned}}
+\gsqpara{综上，$\dm{\sum_{n=1}^{\infty}nx^{n+1}=\frac{x^{2}}{(1-x)^{2}}}$，$x\in(-1,1)$\gsqstop{}}
+\gsqeditornote{可以先求级数的和，再根据级数的和与求和的步骤，确认端点和间断点的取值\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{由于 $\dm{\lim_{n\to\infty}\left|\frac{(-1)^{n+2}\frac{x^{2n+1}}{2n+1}}{(-1)^{n+1}\frac{x^{2n-1}}{2n-1}}\right|=x^{2}<1}$，所以 $-1<x<1$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\sum_{n=1}^{\infty}(-1)^{n+1}\frac{x^{2n-1}}{2n-1}=\sum_{n=1}^{\infty}\int_{0}^{x}(-x^{2})^{n-1}\mathrm{d}x=\int_{0}^{x}\sum_{n=1}^{\infty}(-x^{2})^{n-1}\mathrm{d}x=\int_{0}^{x}\frac{1}{1+x^{2}}\mathrm{d}x=\arctan x}
+\gsqpara{综上，$\dm{\sum_{n=1}^{\infty}(-1)^{n+1}\frac{x^{2n-1}}{2n-1}=\int_{0}^{x}\frac{1}{1+x^{2}}\mathrm{d}x=\arctan x}$，$x\in[-1,1]$}
+\end{gsqsubflow}
+\gsqsub{(4)}{由于 $\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\left|\frac{2^{n}\cdot n}{2^{n+1}(n+1)}\right|=\frac{1}{2}}$，$r=\frac{1}{\rho}=2$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{当 $x\neq0$ 时，$\dm{\sum_{n=1}^{\infty}\frac{x^{n-1}}{2^{n}\cdot n}=\frac{1}{x}\sum_{n=1}^{\infty}\left(\frac{x}{2}\right)^{n}\frac{1}{n}=\frac{1}{2x}\sum_{n=1}^{\infty}\int_{0}^{x}\left(\frac{t}{2}\right)^{n-1}\mathrm{d}t=\frac{1}{2x}\int_{0}^{x}\frac{1}{1-\frac{t}{2}}\mathrm{d}t=-\frac{1}{x}\cdot\ln\left(1-\frac{x}{2}\right)}$}
+\gsqpara{当 $x=0$ 时，$\dm{\sum_{n=1}^{\infty}\frac{x^{n-1}}{2^{n}\cdot n}=\sum_{n=1}^{\infty}\frac{0^{n-1}}{2^{n}\cdot n}=\frac{0^{0}}{2^{1}\cdot1}+\frac{0^{2-1}}{2^{2}\cdot2}+\cdots=\frac{1}{2}}$}
+\gsqnotice{计算幂级数在展开中心的值时，常数项中的零次幂按 $1$ 处理\gsqstop{}}
+\gsqpara{也可以这样计算 $s(0)$：由幂级数和函数的连续性可知，$\dm{s(0)=-\lim_{x\to0}\frac{\ln\left(1-\frac{x}{2}\right)}{x}=\frac{1}{2}}$\gsqstop{}}
+\gsqpara{$x=-2$ 时为交错级数，由莱布尼茨审敛法易知收敛；$x=2$ 时为调和级数，易知发散\gsqstop{} 因此收敛域为 $[-2,2)$\gsqstop{}}
+\gsqpara{综上，$\dm{\sum_{n=1}^{\infty}\frac{x^{n-1}}{2^{n}\cdot n}=\begin{cases}-\frac{1}{x}\cdot\ln\left(1-\frac{x}{2}\right),&x\in[-2,0)\cup(0,2)\\\frac{1}{2},&x=0\end{cases}}$}
+\gsqeditornote{有的同学可能想用逐项求导，即下面的方法：}
+\gsqdisp{\sum_{n=1}^{\infty}\frac{x^{n-1}}{2^{n}\cdot n}=\frac{1}{x}\sum_{n=1}^{\infty}\frac{x^{n}}{2^{n}\cdot n}\,,\quad s_{1}(x)\coloneqq \sum_{n=1}^{\infty}\frac{x^{n}}{2^{n}\cdot n}\,,\quad\frac{\mathrm{d}s_{1}(x)}{\mathrm{d}x}=\sum_{n=1}^{\infty}\frac{x^{n-1}}{2^{n}}=\frac{1}{x}\sum_{n=1}^{\infty}\left(\frac{x}{2}\right)^{n}=\frac{1}{2-x}}
+\gsqpara{那么就有 $s_{1}(x)=-\ln(2-x)$，于是 $\dm{\sum_{n=1}^{\infty}\frac{x^{n-1}}{2^{n}\cdot n}=\frac{1}{x}s_{1}(x)=-\frac{\ln(2-x)}{x}}$\gsqstop{}}
+\gsqpara{结果发现和答案不太一样\gsqstop{} 这是因为，由幂级数和函数的连续性，这里和函数在 $x=0$ 处的定义，即 $\dm{s(0)=-\lim_{x\to0}\frac{\ln(2-x)}{x}}$ 必须存在，但逐项求导得到的和函数的这个极限是不存在的，本质原因是因为解 $\dm{\frac{\mathrm{d}s_{1}(x)}{\mathrm{d}x}=\frac{1}{2-x}}$ 这个微分方程时，忽略了待定系数 $C$\gsqstop{} 实际上，这个微分方程的解应为 $s_{1}(x)=-\ln(2-x)+C$\gsqstop{} 这里的 $C$ 不同于不定积分的任意常数，微分方程的 $C$ 是一个待定系数\gsqstop{}}
+\gsqpara{由于我们知道 $\dm{s(0)=\frac{0^{0}}{2^{1}\cdot1}+\frac{0^{2-1}}{2^{2}\cdot2}+\cdots=\frac{1}{2}}$，所以这里我们实际上可以求出待定系数 $C$，即}
+\gsqdisp{\lim_{x\to0}\frac{-\ln(2-x)+C}{x}=\frac{1}{2}\Rightarrow C=\ln2.}
+\gsqpara{因此，正确的和函数 $(x\neq0)$ 应该为}
+\gsqdisp{s(x)=-\frac{\ln(2-x)-\ln2}{x}=-\frac{\ln\left(1-\frac{x}{2}\right)}{x}}
+\gsqpara{这样就和答案一致了\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{由于 $a_{n}=\frac{1}{n(n+1)}$，$\dm{\rho=\lim_{n\to\infty}\frac{n+1}{n+2}=1}$，$r=\frac{1}{\rho}=1$，故收敛区间 $(-1,1)$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\sum_{n=1}^{\infty}\frac{x^{n+1}}{n(n+1)}&=\sum_{n=1}^{\infty}\int_{0}^{x}\frac{t^{n}}{n}\mathrm{d}t=\int_{0}^{x}\sum_{n=1}^{\infty}\frac{t^{n}}{n}\mathrm{d}t=\int_{0}^{x}\sum_{n=1}^{\infty}\left(\int_{0}^{t}y^{n-1}\mathrm{d}y\right)\mathrm{d}t=\int_{0}^{x}\int_{0}^{t}\sum_{n=1}^{\infty}y^{n-1}\mathrm{d}y\mathrm{d}t\\&=\int_{0}^{x}\int_{0}^{t}\frac{1}{1-y}\mathrm{d}y\mathrm{d}t=\int_{0}^{x}-\ln(1-t)\mathrm{d}t=x+(1-x)\ln(1-x)\gsqstop{}\end{aligned}}
+\gsqpara{当 $x=1$ 时，$\dm{\sum_{n=1}^{\infty}\frac{x^{n+1}}{n(n+1)}=\sum_{n=1}^{\infty}\frac{1}{n(n+1)}=\sum_{n=1}^{\infty}\frac{1}{n}-\frac{1}{n+1}=1}$\gsqstop{}}
+\gsqpara{综上，$\dm{\sum_{n=1}^{\infty}\frac{x^{n+1}}{n(n+1)}=\begin{cases}x+(1-x)\ln(1-x),&x\in[-1,1)\\1,&x=1\end{cases}}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{由于 $a_{n}=2^{n+1}-1$，$\dm{\rho=\lim_{n\to\infty}\frac{2^{n+2}-1}{2^{n+1}-1}=2}$，$r=\frac{1}{\rho}=\frac{1}{2}$，收敛区间 $\left(-\frac{1}{2},\frac{1}{2}\right)$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\sum_{n=0}^{\infty}(2^{n+1}-1)x^{n}=2\sum_{n=0}^{\infty}(2x)^{n}-\sum_{n=0}^{\infty}x^{n}=\frac{2}{1-2x}-\frac{1}{1-x}\,,\ x\in\left(-\frac{1}{2},\frac{1}{2}\right)}
+\gsqpara{当 $x=-\frac{1}{2}$ 时，$\dm{\sum_{n=0}^{\infty}(2^{n+1}-1)x^{n}=2\sum_{n=0}^{\infty}(-1)^{n}-\sum_{n=0}^{\infty}\left(-\frac{1}{2}\right)^{n}=2\sum_{n=0}^{\infty}(-1)^{n}-\frac{2}{3}}$，发散；}
+\gsqpara{当 $x=\frac{1}{2}$ 时，$\dm{\sum_{n=0}^{\infty}(2^{n+1}-1)x^{n}=2\sum_{n=0}^{\infty}1-\sum_{n=0}^{\infty}\left(\frac{1}{2}\right)^{n}=2\sum_{n=0}^{\infty}1-2}$，发散\gsqstop{}}
+\gsqnotice{发散 - 收敛 = 发散}
+
+\end{gsqsubflow}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{求下列级数的收敛域\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\sum\limits_{n=1}^{\infty}\frac{x^{n}}{1+x^{2n}}}$；}{2}{$\dm{\sum\limits_{n=1}^{\infty}\arctan\frac{2x}{x^{2}+n^{3}}}$\gsqstop{}}
+\gsqeditornote{根值审敛法和比值审敛法的特殊运用，需要重点学习\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{由于 $\dm{\lim_{n\to\infty}\left|\frac{u_{n+1}}{u_{n}}\right|=\lim_{n\to\infty}\left|\frac{\frac{x^{n+1}}{1+x^{2n+2}}}{\frac{x^{n}}{1+x^{2n}}}\right|=\lim_{n\to\infty}\left|x\cdot\frac{1+x^{2n}}{1+x^{2n+2}}\right|}$，}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{故当 $|x|>1$ 时，$\dm{\lim_{n\to\infty}\left|x\cdot\frac{1+x^{2n}}{1+x^{2n+2}}\right|=\left|\frac{1}{x}\right|<1}$；当 $|x|<1$ 时，$\dm{\lim_{n\to\infty}\left|x\cdot\frac{1+x^{2n}}{1+x^{2n+2}}\right|=|x|<1}$\gsqstop{}}
+\gsqpara{即当 $|x|\neq1$ 时，$\dm{\lim_{n\to\infty}\left|\frac{u_{n+1}}{u_{n}}\right|<1}$，符合比值判别法要求，均为收敛区间\gsqstop{}}
+\gsqpara{当 $|x|=1$ 时，由于 $\dm{\lim_{\substack{x=\pm1\\n\to\infty}}\frac{x^{n}}{1+x^{2n}}\neq0}$，故此时级数不收敛\gsqstop{}}
+\gsqpara{综上，级数 $\dm{\sum_{n=1}^{\infty}\frac{x^{n}}{1+x^{2n}}}$ 的收敛域为 $(-\infty,-1)\cup(-1,1)\cup(1,+\infty)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{由于 $n\to\infty$，$\dm{\frac{2x}{x^{2}+n^{3}}\to0}$，$\dm{\arctan\frac{2x}{x^{2}+n^{3}}\sim\frac{2x}{x^{2}+n^{3}}}$，因此 $\dm{\sum_{n=1}^{\infty}\arctan\frac{2x}{x^{2}+n^{3}}}$ 与 $\dm{\sum_{n=1}^{\infty}\frac{2x}{x^{2}+n^{3}}}$ 同敛散，而}
+\begin{gsqsubflow}
+\gsqpara{$\dm{\frac{2x}{x^{2}+n^{3}}=O\left(\frac{1}{n^{3}}\right)}$，这里 $\dm{\sum_{n=1}^{\infty}\frac{1}{n^{3}}}$ 显然收敛，与 $x$ 无关，因此收敛域为 $(-\infty,+\infty)$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{已知 $\dm{\sum\limits_{n=0}^{\infty}\frac{x^{n}}{n!}}=\mathrm{e}^{x}\ (-\infty<x<+\infty)$，试求幂级数 $\dm{\sum\limits_{n=0}^{\infty}\frac{n^{2}+1}{2^{n}n!}x^{n}}$ 的和函数\gsqstop{}}
+\gsqsolutionmarknote{想办法往题目条件靠拢即可\gsqstop{}}
+\gsqpara{因为 $\dm{\sum_{n=0}^{\infty}\frac{x^{n}}{n!}={\mathrm{e}}^{x}(-\infty<x<+\infty)}$，所以 $\dm{\sum_{n=0}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{n!}={\mathrm{e}}^{\frac{x}{2}}(-\infty<x<+\infty)}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}\sum_{n=0}^{\infty}\frac{n^{2}+1}{2^{n}n!}x^{n}&=\sum_{n=0}^{\infty}\frac{n(n-1)+n+1}{2^{n}n!}x^{n}=\sum_{n=0}^{\infty}\frac{n(n-1)\left(\frac{x}{2}\right)^{n}}{n!}+\sum_{n=0}^{\infty}\frac{n\left(\frac{x}{2}\right)^{n}}{n!}+\sum_{n=0}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{n!}\\&=\sum_{n=2}^{\infty}\frac{n(n-1)\left(\frac{x}{2}\right)^{n}}{n!}+\sum_{n=1}^{\infty}\frac{n\left(\frac{x}{2}\right)^{n}}{n!}+\sum_{n=0}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{n!}=\sum_{n=2}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{(n-2)!}+\sum_{n=1}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{(n-1)!}+\sum_{n=0}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{n!}\end{aligned}}
+\gsqpara{故继续调整 $n$ 的取值，以满足条件，可得}
+\gsqdisp{\sum_{n=0}^{\infty}\frac{n^{2}+1}{2^{n}n!}x^{n}=\frac{x^{2}}{4}\sum_{n=0}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{n!}+\frac{x}{2}\sum_{n=0}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{n!}+\sum_{n=0}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{n!}=\left(\frac{x^{2}}{4}+\frac{x}{2}+1\right){\mathrm{e}}^{\frac{x}{2}}(-\infty<x<+\infty)}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{求下列数项级数的和\gsqstop{}}
+\gsqgridfour{1}{$\dm{\sum\limits_{n=1}^{\infty}\frac{(-1)^{n-1}}{n(2n-1)}\left(\frac{1}{3}\right)^{n}}$；}{2}{$\dm{\sum\limits_{n=1}^{\infty}\frac{(n+1)n}{2^{n}}}$；}{3}{$\dfrac{1}{2}+\dfrac{3}{4}+\dfrac{5}{8}+\dfrac{7}{16}+\cdots$；}{4}{$\dfrac{1}{1\cdot 3}+\dfrac{1}{2\cdot 3^{2}}+\dfrac{1}{3\cdot 3^{3}}+\dfrac{1}{4\cdot 3^{4}}+\cdots$\gsqstop{}}
+\gsqsolutionmarknote{数项级数和函数项级数的转换，是一种方法\gsqstop{}}
+\gsqsub{(1)}{$\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n(2n-1)}\left(\frac{1}{3}\right)^{n}=2\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{2n(2n-1)}\left(\sqrt{\frac{1}{3}}\right)^{2n}}$}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{令 $x=\sqrt{\frac{1}{3}}$，则下面求解 $\dm{\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^{2n}}{2n(2n-1)}}$ 的和函数\gsqstop{}}
+\gsqdisp{\begin{aligned}\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^{2n}}{2n(2n-1)}&=\sum_{n=1}^{\infty}\int_{0}^{x}(-1)^{n-1}\frac{x^{2n-1}}{2n-1}\mathrm{d}x=\int_{0}^{x}\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^{2n-1}}{2n-1}\mathrm{d}x\\&=\int_{0}^{x}\left(\sum_{n=1}^{\infty}\int_{0}^{x}(-1)^{n-1}x^{2n-2}\mathrm{d}x\right)\mathrm{d}x=\int_{0}^{x}\left(\int_{0}^{x}\sum_{n=1}^{\infty}(-x^{2})^{n-1}\mathrm{d}x\right)\mathrm{d}x=\int_{0}^{x}\left(\int_{0}^{x}\frac{1}{1+x^{2}}\mathrm{d}x\right)\mathrm{d}x\\&=\int_{0}^{x}\arctan x\mathrm{d}x\xlongequal{\text{令 }u=\arctan x}\int_{0}^{u}u\,\mathrm{d}(\tan u)=u\tan u\Big|_{0}^{u}-\int_{0}^{u}\tan u\,\mathrm{d}u\\&=u\tan u-\ln\frac{1}{\cos u}=x\arctan x-\ln\sqrt{1+x^{2}}\gsqstop{}\end{aligned}}
+\gsqpara{将 $x=\sqrt{\frac{1}{3}}$ 代入，得}
+\gsqdisp{\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n(2n-1)}\left(\frac{1}{3}\right)^{n}=2\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{2n(2n-1)}\left(\sqrt{\frac{1}{3}}\right)^{2n}=2\left(\frac{\sqrt{3}}{3}\cdot\frac{\pi}{6}-\frac{1}{2}\ln\frac{4}{3}\right)=\frac{\sqrt{3}\pi}{9}-\ln\frac{4}{3}}
+\end{gsqsubflow}
+\gsqsub{(2)}{令 $x=\frac{1}{2}$，则 $\dm{\sum_{n=1}^{\infty}\frac{n(n+1)}{2^{n}}=\sum_{n=1}^{\infty}n(n+1)x^{n}}$，下面讨论函数项级数的和\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\sum_{n=1}^{\infty}n(n+1)x^{n}&=x\sum_{n=1}^{\infty}n(n+1)x^{n-1}=x\sum_{n=1}^{\infty}(n+1)\left(x^{n}\right)'=x\sum_{n=1}^{\infty}\left(x^{n+1}\right)''\\&=x\left(\sum_{n=1}^{\infty}x^{n+1}\right)''=x\left(\frac{x^{2}}{1-x}\right)''=x\left(\frac{1}{1-x}-1-x\right)''=\frac{2x}{(1-x)^{3}}\end{aligned}}
+\gsqpara{令 $x=\frac{1}{2}$，则 $\dm{\sum_{n=1}^{\infty}\frac{n(n+1)}{2^{n}}=\frac{2x}{(1-x)^{3}}=8}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$\dm{\frac{1}{2}+\frac{3}{4}+\frac{5}{8}+\frac{7}{16}+\cdots=\sum_{n=1}^{\infty}\frac{2n-1}{2^{n}}=\sum_{n=1}^{\infty}\frac{n}{2^{n-1}}-\sum_{n=1}^{\infty}\left(\frac{1}{2}\right)^{n}=\left(\sum_{n=1}^{\infty}\frac{n}{2^{n-1}}\right)-1}$}
+\begin{gsqsubflow}
+\gsqpara{令 $x=\frac{1}{2}$，则 $\dm{\sum_{n=1}^{\infty}\frac{n}{2^{n-1}}=\sum_{n=1}^{\infty}nx^{n-1}=\sum_{n=1}^{\infty}(x^{n})'=\left(\frac{x}{1-x}\right)'=\frac{1}{(1-x)^{2}}=4}$\gsqstop{}}
+\gsqpara{故 $\dm{\frac{1}{2}+\frac{3}{4}+\frac{5}{8}+\frac{7}{16}+\cdots=\left(\sum_{n=1}^{\infty}\frac{n}{2^{n-1}}\right)-1=3}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{$\dm{\frac{1}{1\times3}+\frac{1}{2\times3^{2}}+\frac{1}{3\times3^{3}}+\frac{1}{4\times3^{4}}+\cdots=\sum_{n=1}^{\infty}\frac{\left(\frac{1}{3}\right)^{n}}{n}}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{令 $x=\frac{1}{3}$，则 $\dm{\sum_{n=1}^{\infty}\frac{x^{n}}{n}=\sum_{n=1}^{\infty}\int_{0}^{x}x^{n-1}\mathrm{d}x=\int_{0}^{x}\frac{1}{1-x}\mathrm{d}x=-\ln(1-x)\Rightarrow \mathrm{HS}=\ln\frac{3}{2}}$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}

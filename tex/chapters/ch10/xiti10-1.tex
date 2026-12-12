@@ -1,0 +1,60 @@
+% !TEX root = ../../preview/xiti10-1.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 10-1 —— 参考 PDF p.463
+%% 习题 10-1 —— 教材 p.305（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{1}{10-1}{By.wjz}
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{指出下面各微分方程的阶数，并回答是否为线性方程\gsqstop{}}
+\gsqgridtwo{1}{$\dm{x^{2}y''-xy'+y=0}$；}{2}{$\dm{y''-(y')^{2}+12xy=0}$；}
+\gsqgridtwo{3}{$\dm{xy'''+2xy'+xy^{2}=0}$；}{4}{$\dm{y'+\cos y+2xy=0}$；}
+\gsqgridtwo{5}{$\dm{xy''-5y'+3xy=\sin x}$；}{6}{$\dm{\sin y''+\mathrm{e}^{y}=x}$\gsqstop{}}
+\gsqanswer{(1) 二阶，是；(2) 二阶，否；(3) 三阶，否；(4) 一阶，否；(5) 二阶，是；(6) 二阶，否\gsqstop{}}
+\gsqsolutionmarknote{最高阶导数的阶数就是方程的阶数\gsqstop{} 线性方程中，$y$ 和它的各阶导数只能以一次项出现，系数只能依赖于自变量，不能出现 $(y')^2$、$\sin y'$、$\mathrm{e}^{y'}$ 等项\gsqstop{}}
+\end{gsqpairstart}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{验证下列各函数是否为所给微分方程的解\gsqstop{}}
+\gsqgridtwo{1}{$y=C_{1}\cos\omega x$（$C_{1}$ 为常数），方程 $y''+\omega^{2}y=0$（$\omega>0$ 为常数）；}{2}{$y=\ln(xy)$，方程 $(xy-x)y''+xy'^{2}+yy'-2y'=0$；}
+\gsqgridtwo{3}{$y=3\sin x-4\cos x$，方程 $y''+y=0$；}{4}{$y=\frac{\sin x}{x}$，方程 $xy'+y=\cos x$；}
+\gsqgridone{5}{$y=x^{2}\mathrm{e}^{x}$，方程 $y''-2y'+y=0$\gsqstop{}}
+\gsqanswer{(1) 是；(2) 是；(3) 是；(4) 是；(5) 否\gsqstop{}}
+\gsqsolutionmarknote{求导代入方程即可\gsqstop{} 其中 (2) 由 $y=\ln(xy)$ 得 $(xy-x)y'=y$，两边再求导即得原方程；(5) 代入后左端为 $2\mathrm{e}^x\ne0$\gsqstop{}}
+\end{gsqpairstart}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{试建立具有下列性质的曲线所满足的微分方程\gsqstop{}}
+\gsqgridone{1}{曲线在任意点处的切线的斜率等于该点横坐标的平方；}
+\gsqgridone{2}{曲线上任一点的切线介于两坐标轴之间的部分等于定长 $L$；}
+\gsqgridone{3}{曲线上任一点的切线在纵轴上的截距 $s$ 和切点的横坐标相等；}
+\gsqgridone{4}{曲线上任一点的切线与两坐标轴所围成的三角形的面积都等于常数 $a^{2}$；}
+\gsqgridone{5}{曲线上任一点的切线的纵截距是切点的横坐标和纵坐标的等差中项\gsqstop{}}
+\gsqeditornote{这是语文题\gsqstop{}}
+\gsqsolutionmarknote{设切点为 $(x,y)$，在切线上取动点 $(X,Y)$，将各小问的几何条件写成方程\gsqstop{}}
+\gsqsub{(1)}{$y'=x^2$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{设切点$(x,y)$，则该处的切线方程为$Y-y=y'(X-x)$\gsqstop{} 令$X=0\Rightarrow Y=y-xy'$；令$Y=0\Rightarrow X=x-\dfrac{y}{y'}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{由题意，有$(y-xy')^2+\left(x-\dfrac{y}{y'}\right)^2=L^2$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{设切点$(x,y)$，则该处的切线方程为$Y-y=y'(X-x)$\gsqstop{} 令$X=0\Rightarrow Y=y-xy'$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{由题意，有$y-xy'=x\Rightarrow xy'=y-x$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{设切点$(x,y)$，则该处的切线方程为$Y-y=y'(X-x)$\gsqstop{} 令$X=0\Rightarrow Y=y-xy'$；令$Y=0\Rightarrow X=x-\dfrac{y}{y'}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{由题意，有$\dfrac12|y-xy'|\left|x-\dfrac{y}{y'}\right|=a^2\Rightarrow\left|(y-xy')\left(x-\dfrac{y}{y'}\right)\right|=2a^2$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{设切点$(x,y)$，则该处的切线方程为$Y-y=y'(X-x)$\gsqstop{} 令$X=0\Rightarrow Y=y-xy'$；令$Y=0\Rightarrow X=x-\dfrac{y}{y'}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{由题意，有$y-xy'=\dfrac{x+y}{2}$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{物体在空气中的冷却速度与物体和空气的温差成比例，如果物体在 $20\,\mathrm{min}$ 内由 $100^{\circ}\mathrm{C}$ 冷却到 $60^{\circ}\mathrm{C}$，那么在多长时间内这个物体的温度达到 $30^{\circ}\mathrm{C}$？假设空气的温度为 $20^{\circ}\mathrm{C}$\gsqstop{}}
+\gsqeditornote{这是物理题\gsqstop{}}
+\gsqsolutionmarknote{设$t$时刻物体的温度为$T$，则由题意，有$\dfrac{\mathrm{d}T}{\mathrm{d}t}=k(T-20)$，$k$为常数\gsqstop{}\\分离变量，得到$\dfrac{\mathrm{d}T}{T-20}=k\mathrm{d}t$；两边积分，得到$\ln(T-20)=kt+C\Rightarrow T={\mathrm{e}}^{kt+C}+20$\gsqstop{}\\由初始条件可以解出待定常数，$\begin{cases}100={\mathrm{e}}^C+20\\60={\mathrm{e}}^{20k+C}+20\end{cases}\Rightarrow\begin{cases}C=\ln80\\k=-\dfrac{\ln2}{20}\end{cases}\Rightarrow T={\mathrm{e}}^{-\frac{\ln2}{20}t+\ln80}+20$\gsqstop{}\\令$T=30$，得到$t=60\,\mathrm{min}=1\,\mathrm{h}$\gsqstop{}}
+\end{gsqpairstart}

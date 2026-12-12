@@ -1,0 +1,496 @@
+% !TEX root = ../../preview/zongxiti4.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 总习题四 —— 教材 p.323–327（物理页 337–341）
+%% 总习题四 —— 参考 PDF p197 下半–p210 上半
+\gsqsection{2}{四}{By.wjz}
+\begin{gsqpairstart}
+\gsqquestion{1}{计算下列极限\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\lim_{n\to\infty}\frac{1}{n}\sum_{i=1}^{n}\sqrt{1+\frac{i}{n}}}$；}{2}{$\dm{\lim_{n\to\infty}\frac{1^{p}+2^{p}+\cdots+n^{p}}{n^{p+1}}}$ $(p>0)$；}
+\gsqgridtwo{3}{$\dm{\lim_{n\to\infty}\frac{1}{n}\left[\sin\frac{\pi}{n}+\sin\frac{2\pi}{n}+\cdots+\sin\frac{(n-1)\pi}{n}\right]}$；}{4}{$\dm{\lim_{n\to\infty}\frac{\sqrt[n]{n!}}{n}}$；}
+\gsqgridtwo{5}{$\dm{\lim_{n\to\infty}\frac{1}{n}\sum_{i=1}^{n}f\left(a+i\frac{b-a}{n}\right)}$，其中 $f(x)$ 连续，$a<b$；}{6}{$\dm{\lim_{x\to+\infty}\frac{{\displaystyle \int_{0}^{x}}\,(\arctan t)^{2}\,\mathrm{d}t}{\sqrt{x^{2}+1}}}$；}
+\gsqgridone{7}{$\dm{\lim_{x\to0^{+}}\frac{{\displaystyle \int_{0}^{\sin x}}\,\sqrt{\tan t}\,\mathrm{d}t}{{\displaystyle \int_{0}^{\tan x}}\,\sqrt{\sin t}\,\mathrm{d}t}}$；}
+\gsqgridone{8}{$\dm{\lim_{x\to a}\frac{x}{x-a}\int_{a}^{x}f(t)\,\mathrm{d}t}$，其中 $f(x)$ 连续\gsqstop{}}
+\gsqsolutionmarknote{大部分是定积分定义，我们在\gsqsupprefrange{31}{33} 中说过了\gsqstop{}}
+\gsqsub{(1)}{$\displaystyle \mathrm{HS}=\int_0^1\sqrt{1+x}\mathrm{d}x=\dfrac{2}{3}(1+x)^{\frac{3}{2}}\Big|_0^1=\dfrac{2}{3}\bigl(2\sqrt{2}-1\bigr)\gsqstop{} $}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\displaystyle \mathrm{HS}=\lim\limits_{n\to\infty}\sum\limits_{k=1}^n\dfrac{k^p}{n^{p+1}}=\lim\limits_{n\to\infty}\dfrac{1}{n}\sum\limits_{k=1}^n\Bigl(\dfrac{k}{n}\Bigr)^p=\int_0^1x^p\mathrm{d}x=\dfrac{1}{p+1}\gsqstop{} $}
+\gsqsub{(3)}{$\dm{\mathrm{HS}=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n-1}\sin\frac{k\pi}{n}=\lim_{n\to\infty}\frac{1}{n}\Bigl(\sum_{k=1}^{n}\sin\frac{k\pi}{n}-\sin\frac{n\pi}{n}\Bigr)=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\sin\frac{k\pi}{n}=\int_0^1\sin\pi x\mathrm{d}x=\frac{2}{\pi}\gsqstop{}}$}
+\gsqsub{(4)}{这其实是斯特林公式的简单情形\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\lim_{n\to\infty}\frac{\sqrt[n]{1\cdot2\cdots n}}{n}=\lim_{n\to\infty}\sqrt[n]{\frac{1}{n}\cdot\frac{2}{n}\cdots\frac{n}{n}}=\lim_{n\to\infty}\prod_{k=1}^n\Bigl(\frac{k}{n}\Bigr)^{\frac{1}{n}}\\&=\lim_{n\to\infty}\exp\Bigl\{\frac{1}{n}\sum_{k=1}^n\ln\frac{k}{n}\Bigr\}=\exp\Bigl\{\int_0^1\ln x\mathrm{d}x\Bigr\}={\mathrm{e}}^{-1}\gsqstop{}\end{aligned}}
+\par\gsqclearwrap
+\end{gsqsubflow}
+\begin{gsqconclusion}[45]{Stirling 公式}
+\gsqpara{斯特林公式在处理阶乘时十分有用，下面是两个常用的斯特林公式：}
+\gsqdisp{n!\sim\sqrt{2\pi n}\Bigl(\frac{n}{{\mathrm{e}}}\Bigr)^n\,,\ n\to\infty}
+\gsqdisp{\Gamma(x+1)\sim\sqrt{2\pi x}\Bigl(\frac{x}{{\mathrm{e}}}\Bigr)^x\,,\ x\to+\infty}
+\gsqpara{上述两个公式分别对应离散情形和连续情形，就不给证明了，这个证明难度不小，感兴趣的同学自己检索学习吧\gsqstop{}}
+\end{gsqconclusion}
+\gsqsub{(5)}{见\gsqsuppref{33}\gsqstop{}}
+\gsqsub{(6)}{$\mathrm{HS}\xlongequal{\text{洛必达}}{\displaystyle \lim\limits_{x\to+\infty}}\,\dfrac{(\arctan x)^2}{\frac{x}{\sqrt{x^2+1}}}=\Bigl(\dfrac{\pi}{2}\Bigr)^2{\displaystyle \lim\limits_{x\to+\infty}}\,\dfrac{\sqrt{x^2+1}}{x}\xlongequal{\text{抓大头}}=\dfrac{\pi^2}{4}\gsqstop{} $}
+\gsqsub{(7)}{$\mathrm{HS}\xlongequal{\text{洛必达}}{\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{\sqrt{\tan(\sin x)}\cos x}{\sqrt{\sin(\tan x)}\sec^2x}={\displaystyle \lim\limits_{x\to0^+}}\,\cos^3x\dfrac{\sqrt{\tan(\sin x)}}{\sqrt{\sin(\tan x)}}\xlongequal{\cos x\to1,\,x\sim\sin x\sim\tan x}1.$}
+\gsqsub{(8)}{$\displaystyle \mathrm{HS}\xlongequal{\text{洛必达}}\lim\limits_{x\to a}\Bigl[\int_a^xf(t)\mathrm{d}t+xf(x)\Bigr]=af(a)\gsqstop{} $}
+\begin{gsqpairstart}
+\gsqquestion{2}{计算下列积分\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\int_{0}^{\frac{\pi}{2}}\frac{x+\sin x}{1+\cos x}\,\mathrm{d}x}$；}{2}{$\dm{\int_{0}^{\frac{\pi}{2}}\sin x\sin2x\sin3x\,\mathrm{d}x}$；}
+\gsqgridtwo{3}{$\dm{\int_{0}^{3}\arcsin\sqrt{\frac{x}{1+x}}\,\mathrm{d}x}$；}{4}{$\dm{\int_{0}^{1}x^{15}\sqrt{1+3x^{8}}\,\mathrm{d}x}$；}
+\gsqgridtwo{5}{$\dm{\int_{0}^{\frac{\pi}{2}}\frac{\sin x-2\cos x}{3\sin x+\cos x}\,\mathrm{d}x}$；}{6}{$\dm{\int_{0}^{2\pi}\frac{\mathrm{d}x}{(2+\cos x)(3+\cos x)}}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{\begin{aligned}[t]\mathrm{HS}&=\int_0^{\frac{\pi}{2}}\frac{x}{1+\cos x}\mathrm{d}x+\int_0^{\frac{\pi}{2}}\frac{\sin x}{1+\cos x}\mathrm{d}x=\int_0^{\frac{\pi}{2}}\frac{x}{2\cos^2\frac{x}{2}}\mathrm{d}x-\int_0^{\frac{\pi}{2}}\frac{\mathrm{d}\cos x}{1+\cos x}\\&=\int_0^{\frac{\pi}{2}}x\mathrm{d}\tan\frac{x}{2}-\ln(1+\cos x)\Big|_0^{\frac{\pi}{2}}=x\tan\frac{x}{2}\Big|_0^{\frac{\pi}{2}}-\int_0^{\frac{\pi}{2}}\tan\frac{x}{2}\mathrm{d}x+\ln2\\&=\frac{\pi}{2}+\ln2+2\ln\cos\frac{x}{2}\Big|_0^{\frac{\pi}{2}}=\frac{\pi}{2}\gsqstop{}\end{aligned}}$}
+\end{gsqpairstart}
+\gsqsubdisp{(2)}{\begin{aligned}[t]
+\sin x\sin2x\sin3x
+&=\frac{\mathrm{e}^{ix}-\mathrm{e}^{-ix}}{2i}\cdot\frac{\mathrm{e}^{2ix}-\mathrm{e}^{-2ix}}{2i}\cdot\frac{\mathrm{e}^{3ix}-\mathrm{e}^{-3ix}}{2i}\\
+&=-\frac{\mathrm{e}^{6ix}-\mathrm{e}^{-6ix}}{8i}+\frac{\mathrm{e}^{4ix}-\mathrm{e}^{-4ix}}{8i}+\frac{\mathrm{e}^{2ix}-\mathrm{e}^{-2ix}}{8i}\\
+&=\frac{1}{4}(-\sin6x+\sin4x+\sin2x).
+\end{aligned}}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}
+&=\frac14\int_0^{\frac{\pi}{2}}(-\sin6x+\sin4x+\sin2x)\,\mathrm{d}x\\
+&=\frac14\Bigl(\frac16\cos6x-\frac14\cos4x-\frac12\cos2x\Bigr)\Big|_0^{\frac{\pi}{2}}=\frac16.
+\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$\dm{\begin{aligned}[t]\mathrm{HS}&=x\arcsin\sqrt{\frac{x}{1+x}}\Big|_0^3-\int_0^3x\mathrm{d}\arcsin\sqrt{\frac{x}{1+x}}=\pi-\int_0^3\frac{\sqrt{x}}{2(1+x)}\mathrm{d}x\xlongequal{\text{令 }t=\sqrt{x}}\pi-\int_0^{\sqrt{3}}\frac{t}{2(1+t^2)}\mathrm{d}t^2\\&=\pi-\int_0^{\sqrt{3}}\frac{t^2}{1+t^2}\mathrm{d}t=\pi-\int_0^{\sqrt{3}}\frac{1+t^2-1}{1+t^2}\mathrm{d}t=\pi-\sqrt{3}+\arctan t\Big|_0^{\sqrt{3}}=\frac{4}{3}\pi-\sqrt{3}\gsqstop{}\end{aligned}}$}
+\gsqsub{(4)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }t=1+3x^8}\dfrac{1}{72}\int_1^4(t-1)\sqrt{t}\mathrm{d}t=\dfrac{29}{270}\gsqstop{} $}
+\gsqsub{(5)}{$\sin x-2\cos x=A(3\sin x+\cos x)+B(3\sin x+\cos x)'=(3A-B)\sin x+(A+3B)\cos x$}
+\begin{gsqsubflow}
+\gsqdisp{\Rightarrow\begin{dcases}3A-B=1\\A+3B=-2\end{dcases}\Rightarrow\begin{dcases}A=\frac{1}{10}\\B=-\frac{7}{10}\end{dcases}\text{，所以}}
+\gsqdisp{\mathrm{HS}=\int_0^{\frac{\pi}{2}}\frac{\frac{1}{10}(3\sin x+\cos x)-\frac{7}{10}(3\sin x+\cos x)'}{3\sin x+\cos x}\mathrm{d}x=\frac{\pi}{20}-\frac{7}{10}\ln(3\sin x+\cos x)\Big|_0^{\frac{\pi}{2}}=\frac{\pi}{20}-\frac{7\ln3}{10}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{\gsqmethodinline{法一：万能公式，相对无脑且自然的方法，但计算量稍大，其实也不是很大}}
+\begin{gsqsubflow}
+\gsqpara{令 $t=\tan\dfrac{x}{2}$，$\cos x=\dfrac{1-t^2}{1+t^2}$，$\mathrm{d}x=\dfrac{2}{1+t^2}\mathrm{d}t$\gsqstop{}}
+\gsqnotice{当 $x:0\to2\pi$ 时，尽管 $t:0\to0$，但是中间经历了 $\tan\dfrac{\pi}{2}\to\infty$，因此需要拆成 2 段无穷限反常积分计算，而不能当成定积分计算\gsqstop{}}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\Bigl(\int_0^{\pi}+\int_{\pi}^{2\pi}\Bigr)\frac{\mathrm{d}x}{(2+\cos x)(3+\cos x)}=\Bigl(\int_0^{+\infty}+\int_{-\infty}^0\Bigr)\frac{\frac{2}{1+t^2}}{\bigl(2+\frac{1-t^2}{1+t^2}\bigr)\bigl(3+\frac{1-t^2}{1+t^2}\bigr)}\mathrm{d}t\\&=\Bigl(\int_0^{+\infty}+\int_{-\infty}^0\Bigr)\frac{1+t^2}{(3+t^2)(2+t^2)}\mathrm{d}t=\Bigl(\int_0^{+\infty}+\int_{-\infty}^0\Bigr)\Bigl(\frac{2}{3+t^2}-\frac{1}{2+t^2}\Bigr)\mathrm{d}t\end{aligned}}
+\gsqdisp{\begin{aligned}\phantom{=}&\int_0^{+\infty}\Bigl(\frac{2}{3+t^2}-\frac{1}{2+t^2}\Bigr)\mathrm{d}t=\Bigl(\frac{2}{\sqrt{3}}\arctan\frac{t}{\sqrt{3}}-\frac{1}{\sqrt{2}}\arctan\frac{t}{\sqrt{2}}\Bigr)\Big|_0^{+\infty}=\Bigl(\frac{2}{\sqrt{3}}-\frac{1}{\sqrt{2}}\Bigr)\cdot\frac{\pi}{2};\\&\int_{-\infty}^0\frac{1+t^2}{(3+t^2)(2+t^2)}\mathrm{d}t=\int_0^{+\infty}\frac{1+t^2}{(3+t^2)(2+t^2)}\mathrm{d}t=\Bigl(\frac{2}{\sqrt{3}}-\frac{1}{\sqrt{2}}\Bigr)\cdot\frac{\pi}{2}\gsqstop{}\end{aligned}}
+\gsqpara{所以 $\mathrm{HS}=2\cdot\Bigl(\dfrac{2}{\sqrt{3}}-\dfrac{1}{\sqrt{2}}\Bigr)\cdot\dfrac{\pi}{2}=\pi\Bigl(\dfrac{2\sqrt{3}}{3}-\dfrac{\sqrt{2}}{2}\Bigr)$}
+\gsqmethod{法二：偶倍奇零、周期性与区间再现，计算量相对法一稍小，但思考复杂度大}
+\gsqdisp{\begin{aligned}\mathrm{HS}&\xlongequal{T=2\pi}\int_{-\pi}^{\pi}\Bigl(\frac{1}{2+\cos x}-\frac{1}{3+\cos x}\Bigr)\mathrm{d}x\xlongequal{\text{偶倍奇零}}2\int_0^{\pi}\Bigl(\frac{1}{2+\cos x}-\frac{1}{3+\cos x}\Bigr)\mathrm{d}x\\&\xlongequal{\text{区间再现}}\int_0^{\pi}\Bigl[\frac{1}{2+\cos x}+\frac{1}{2+\cos(\pi-x)}-\frac{1}{3+\cos x}-\frac{1}{3+\cos(\pi-x)}\Bigr]\mathrm{d}x\\&=\int_0^{\pi}\Bigl(\frac{1}{2+\cos x}+\frac{1}{2-\cos x}-\frac{1}{3+\cos x}-\frac{1}{3-\cos x}\Bigr)\mathrm{d}x\end{aligned}}
+\gsqdisp{\begin{aligned}\phantom{\mathrm{HS}}&=\int_0^{\pi}\Bigl(\frac{4}{4-\cos^2x}-\frac{6}{9-\cos^2x}\Bigr)\mathrm{d}x\xlongequal{T=\pi}\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\Bigl(\frac{4}{4-\cos^2x}-\frac{6}{9-\cos^2x}\Bigr)\mathrm{d}x\\&\xlongequal{\text{偶倍奇零}}2\int_0^{\frac{\pi}{2}}\Bigl(\frac{4}{4-\cos^2x}-\frac{6}{9-\cos^2x}\Bigr)\mathrm{d}x=2\int_0^{\frac{\pi}{2}}\Bigl(\frac{4}{4\sin^2x+3\cos^2x}-\frac{6}{9\sin^2x+8\cos^2x}\Bigr)\mathrm{d}x\\&=2\int_0^{\frac{\pi}{2}}\Bigl(\frac{4\sec^2x}{4\tan^2x+3}-\frac{6\sec^2x}{9\tan^2x+8}\Bigr)\mathrm{d}x=4\int_0^{\frac{\pi}{2}}\frac{\mathrm{d}(2\tan x)}{4\tan^2x+3}-4\int_0^{\frac{\pi}{2}}\frac{\mathrm{d}(3\tan x)}{9\tan^2x+8}\\&=4\Bigl(\frac{1}{\sqrt{3}}\arctan\frac{2\tan x}{\sqrt{3}}-\frac{1}{2\sqrt{2}}\arctan\frac{3\tan x}{2\sqrt{2}}\Bigr)_0^{\frac{\pi}{2}}=\frac{2\sqrt{3}\pi}{3}-\frac{\sqrt{2}\pi}{2}\end{aligned}}
+\gsqnotice{标红部分的第一个等号不能直接这样计算：$\displaystyle \int_0^{\tan x}\dfrac{\tan x}{4\tan^2x+3}$，这和法一的注意事项是一样的，尽管 $x:0\to\pi$，$\tan x:0\to0$，但是中间经过了一个无穷间断点 $x=\dfrac{\pi}{2}$，$\tan x\to\infty$，因此必须从 $x=\dfrac{\pi}{2}$ 这里拆成两个瑕积分分别计算，而不能当成简单的定积分计算\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设 $f(x)$ 为连续函数，证明：
+\gsqdisp{\int_{0}^{x}f(t)(x-t)\,\mathrm{d}t=\int_{0}^{x}\left[\int_{0}^{t}f(u)\,\mathrm{d}u\right]\mathrm{d}t.}}
+\gsqeditornote{这题等大家下册学了二重积分的交换积分次序证起来就简单多了\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]&F(x)\coloneqq \int_0^xf(t)\mathrm{d}t\,,\ F'(x)=f(x)\\ &\text{那么 }\quad \mathrm{RHS}=\int_0^xF(t)\mathrm{d}t=tF(t)\Big|_0^x-\int_0^xtf(t)\mathrm{d}t=xF(x)-\int_0^xtf(t)\mathrm{d}t\\&=x\int_0^xf(t)\mathrm{d}t-\int_0^xtf(t)\mathrm{d}t=\int_0^x(x-t)f(t)\mathrm{d}t=\mathrm{LHS}\gsqstop{}\end{aligned}}
+
+\end{gsqpairstart}
+\gsqpara{QED.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{设 $f(x)$ 在区间 $[a,b]$ 上连续，且 $f(x)>0$，
+\gsqdisp{F(x)=\int_{a}^{x}f(t)\,\mathrm{d}t+\int_{b}^{x}\frac{\mathrm{d}t}{f(t)},\quad x\in[a,b]\gsqstop{}}
+证明：}
+\gsqgridtwo{1}{$F'(x)\geqslant2$；}{2}{方程 $F(x)=0$ 在区间 $(a,b)$ 内有且仅有一个根\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$F'(x)=f(x)+\dfrac{1}{f(x)}\geqslant2\sqrt{f(x)\cdot\dfrac{1}{f(x)}}=2.$}
+\end{gsqpairstart}
+\gsqsub{(2)}{由 (1)，$F(x)$ 在 $[a,b]$ 上单调递增，又 $F(x)\in C[a,b]$，所以 $F(x)$ 在 $[a,b]$ 上至多有 1 个零点\gsqstop{} 而}
+\begin{gsqsubflow}
+\gsqdisp{F(a)=\int_b^a\frac{\mathrm{d}t}{f(t)}=-\int_a^b\frac{\mathrm{d}t}{f(t)}\,,\ F(b)=\int_a^bf(t)\mathrm{d}t,}
+\gsqpara{由 Cauchy 不等式，}
+\gsqdisp{F(a)F(b)=-\int_a^b\frac{\mathrm{d}t}{f(t)}\cdot\int_a^bf(t)\mathrm{d}t\leqslant-\Bigl(\int_a^b1\,\mathrm{d}t\Bigr)^2=-(b-a)^2<0,}
+\gsqpara{由零点定理即可得证\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{设函数 $f(x)$ 在区间 $[0,1]$ 上连续且单调递减，证明：对任意 $x\in(0,1)$，有
+\gsqdisp{\int_{0}^{x}f(t)\,\mathrm{d}t\geqslant x\int_{0}^{1}f(t)\,\mathrm{d}t.}}
+\gsqsolutiondisp{F(x)\coloneqq \int_0^xf(t)\mathrm{d}t-x\int_0^1f(t)\mathrm{d}t\,,\ F'(x)=f(x)-\int_0^1f(t)\mathrm{d}t\xlongequal{\xi\in[0,1]}f(x)-f(\xi)}
+
+\end{gsqpairstart}
+\gsqpara{由于 $f$ 在 $[0,1]$ 单调递减，当 $0\leqslant x\leqslant\xi$ 时，$f(x)\geqslant f(\xi)$；当 $\xi\leqslant x\leqslant1$ 时，$f(x)\leqslant f(\xi)$，}
+\gsqpara{进而，当 $0\leqslant x\leqslant\xi$ 时，$F'(x)\geqslant0$，$F(x)$ 在 $(0,\xi)$ 单调不减，从而 $F(x)\geqslant F(0)=0$；}
+\gsqpara{同理，当 $\xi\leqslant x\leqslant1$ 时，$F'(x)\leqslant0$，$F(x)$ 在 $(\xi,1)$ 单调不增，从而 $F(x)\geqslant F(1)=0$\gsqstop{}}
+\gsqpara{因此，当 $x\in(0,1)$ 时，恒有 $F(x)\geqslant0$，即 $\displaystyle \int_0^xf(t)\mathrm{d}t-x\int_0^1f(t)\mathrm{d}t\geqslant0$，}
+\gsqpara{故 $\displaystyle \int_0^xf(t)\mathrm{d}t\geqslant x\int_0^1f(t)\mathrm{d}t$\gsqstop{} 得证\gsqstop{}}
+\gsqnotice{本题只给了 $f$ 连续和单调递减，不能据此得到 $f'$ 存在，因此求 $F''(x)$ 是不行的\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{设 $f(x)$ 在区间 $[a,b]$ 上连续且非负，证明：对任意实数 $k$，都有
+\gsqdisp{\left[\int_{a}^{b}f(x)\cos kx\,\mathrm{d}x\right]^{2}+\left[\int_{a}^{b}f(x)\sin kx\,\mathrm{d}x\right]^{2}\leqslant\left[\int_{a}^{b}f(x)\,\mathrm{d}x\right]^{2}\gsqstop{}}}
+\gsqsolutionlead{由 Cauchy 不等式，}{}
+\end{gsqpairstart}
+\gsqdisp{\Bigl[\int_a^bf(x)\cos kx\mathrm{d}x\Bigr]^2=\Bigl[\int_a^b\sqrt{f(x)}\cdot\sqrt{f(x)}\cos kx\mathrm{d}x\Bigr]^2\leqslant\int_a^bf(x)\mathrm{d}x\cdot\int_a^bf(x)\cos^2kx\mathrm{d}x}
+\gsqdisp{\Bigl[\int_a^bf(x)\sin kx\mathrm{d}x\Bigr]^2=\Bigl[\int_a^b\sqrt{f(x)}\cdot\sqrt{f(x)}\sin kx\mathrm{d}x\Bigr]^2\leqslant\int_a^bf(x)\mathrm{d}x\cdot\int_a^bf(x)\sin^2kx\mathrm{d}x}
+\gsqpara{两式相加，得到}
+\gsqdisp{\Bigl[\int_a^bf(x)\cos kx\mathrm{d}x\Bigr]^2+\Bigl[\int_a^bf(x)\sin kx\mathrm{d}x\Bigr]^2\leqslant\int_a^bf(x)\mathrm{d}x\cdot\int_a^bf(x)(\cos^2kx+\sin^2kx)\mathrm{d}x=\Bigl[\int_a^bf(x)\mathrm{d}x\Bigr]^2.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{设 $f(x)$ 在区间 $[a,b]$ 上有连续的导数，且 $f(a)=0$，证明：
+\gsqdisp{\int_{a}^{b}f^{2}(x)\,\mathrm{d}x\leqslant\frac{(b-a)^{2}}{2}\int_{a}^{b}\left[f'(x)\right]^{2}\mathrm{d}x.}}
+\gsqsolutionlead{由 Cauchy 不等式，}{}
+\end{gsqpairstart}
+\gsqdisp{f(x)=\int_a^xf'(t)\mathrm{d}t\Rightarrow f^2(x)=\Bigl[\int_a^xf'(t)\mathrm{d}t\Bigr]^2\leqslant\int_a^x1^2\mathrm{d}t\cdot\int_a^x[f'(t)]^2\mathrm{d}t\leqslant(x-a)\int_a^b[f'(t)]^2\mathrm{d}t}
+\gsqdisp{\int_a^bf^2(x)\mathrm{d}t\leqslant\int_a^b(x-a)\mathrm{d}x\cdot\int_a^b[f'(t)]^2\mathrm{d}t=\frac{(b-a)^2}{2}\int_a^b[f'(t)]^2\mathrm{d}t.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{设
+\gsqdisp{f(x)=\begin{cases}\mathrm{e}^{-x},&x\geqslant0,\\1+x^{2},&x<0,\end{cases}}
+求 $\dm{\int_{-\frac{1}{2}}^{2}f(x-1)\,\mathrm{d}x}$\gsqstop{}}
+\gsqanswer{$\dfrac{29}{8}-\dfrac{1}{\mathrm{e}}$}
+\gsqsolutiondisp{\begin{aligned}[t]\mathrm{HS}&=\int_{-\frac{1}{2}}^{2}f(x-1)\mathrm{d}(x-1)\xlongequal{\text{令 }t=x-1}\int_{-\frac{3}{2}}^1f(t)\mathrm{d}t\\&=\int_{-\frac{3}{2}}^0(1+t^2)\,\mathrm{d}t+\int_0^1\mathrm{e}^{-t}\,\mathrm{d}t=\frac{29}{8}-\frac{1}{\mathrm{e}}\gsqstop{}\end{aligned}}
+
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{设 $\dm{f(x)=\int_{0}^{1}t|x-t|\,\mathrm{d}t}$，求函数 $f(x)$ 的表达式\gsqstop{}}
+\gsqsolutionlead{当 $x>t$ 恒成立，即 $x>t_{\max}=1$ 时，$\displaystyle f(x)=\int_0^1t(x-t)\mathrm{d}t=\int_0^1(tx-t^2)\mathrm{d}t=\dfrac{1}{2}x-\dfrac{1}{3}$；}{}
+\end{gsqpairstart}
+\gsqpara{当 $x<t$ 恒成立，即 $x<t_{\min}=0$ 时，$\displaystyle f(x)=\int_0^1t(t-x)\mathrm{d}t=\int_0^1(t^2-tx)\mathrm{d}t=-\dfrac{1}{2}x+\dfrac{1}{3}$；}
+\gsqpara{当 $0\leqslant x\leqslant1$ 时，$\displaystyle f(x)=\int_0^xt(t-x)\mathrm{d}t+\int_x^1t(x-t)\mathrm{d}t=\dfrac{x^3}{3}-\dfrac{x}{2}+\dfrac{1}{3}$\gsqstop{}}
+\gsqdisp{\text{综上，}\ f(x)=\begin{dcases}\frac{x}{2}-\frac{1}{3},&x>1\\ \frac{x^3}{3}-\frac{x}{2}+\frac{1}{3},&0\leqslant x\leqslant1\\ -\frac{x}{2}+\frac{1}{3},&x<0\end{dcases}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{设 $f(x)$ 在 $x>0$ 时连续，$f(1)=3$，且
+\gsqdisp{\int_{1}^{xy}f(t)\,\mathrm{d}t=x\int_{1}^{y}f(t)\,\mathrm{d}t+y\int_{1}^{x}f(t)\,\mathrm{d}t,\quad x>0,\ y>0,}
+求 $f(x)$\gsqstop{}}
+\gsqsolutionlead{本题没说 $y=y(x)$，所以当成独立的两个变量求导即可\gsqstop{} 两边对 $x$ 求导，此时把 $y$ 视为常数，则有}{}
+\end{gsqpairstart}
+\gsqdisp{yf(xy)=\int_1^yf(t)\mathrm{d}t+yf(x);}
+\gsqpara{上式两边再对 $y$ 求导，此时把 $x$ 视为常数，则有}
+\gsqdisp{f(xy)+xyf'(xy)=f(y)+f(x)}
+\gsqpara{令 $y=1$，于是有 $f(x)+xf'(x)=f(x)+3\Rightarrow f'(x)=\dfrac{3}{x}$}
+\gsqpara{解这个微分方程，两边积分，得到 $f(x)=3\ln|x|+C$\gsqstop{} 由 $f(1)=3$，可得到 $C=3$，从而 $f(x)=3\ln x+3$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{设 $\dm{f(x)=x-\int_{0}^{\pi}f(x)\cos x\,\mathrm{d}x}$，求 $f(x)$\gsqstop{}}
+\gsqsolutionlead{两边对 $x$ 求导，得到 $f'(x)=1$，进而分部积分，有}{}
+\end{gsqpairstart}
+\gsqdisp{f(x)=x-\int_0^{\pi}f(x)\mathrm{d}\sin x=x-f(x)\sin x\Big|_0^{\pi}+\int_0^{\pi}f'(x)\sin x\mathrm{d}x=x+\int_0^{\pi}\sin x\mathrm{d}x=x-\cos x\Big|_0^{\pi}=x+2.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{设 $\dm{f(x)=x^{2}-x\int_{0}^{2}f(x)\,\mathrm{d}x+2\int_{0}^{1}f(x)\,\mathrm{d}x}$，求 $f(x)$\gsqstop{}}
+\gsqsolutionlead{设 $\displaystyle A=\int_0^2f(x)\mathrm{d}x$，$\displaystyle B=\int_0^1f(x)\mathrm{d}x$，则 $f(x)=x^2-Ax+2B$}{}
+\end{gsqpairstart}
+\gsqpara{两边从 $0$ 积到 $2$，得到 $A=\dfrac{8}{3}-2A+4B$；两边从 $0$ 积到 $1$，得到 $B=\dfrac{1}{3}-\dfrac{A}{2}+2B$\gsqstop{}}
+\gsqpara{联立可解得 $A=\dfrac{4}{3}$，$B=\dfrac{1}{3}$，所以 $f(x)=x^2-\dfrac{4}{3}x+\dfrac{2}{3}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$13}{利用分部积分法证明：若函数 $f(x)$ 在点 $x_{0}$ 的某邻域内存在 $n+1$ 阶连续导数，则在该邻域内成立下述带积分型余项的泰勒公式
+\gsqdisp{f(x)=f(x_{0})+f'(x_{0})(x-x_{0})+\cdots+\frac{1}{n!}f^{(n)}(x_{0})(x-x_{0})^{n}+\frac{1}{n!}\int_{x_{0}}^{x}(x-t)^{n}f^{(n+1)}(t)\,\mathrm{d}t.}}
+\gsqsolutiondisp{T_n(f,x_0;x)\coloneqq \sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k\,,\ R_n(x)=f(x)-T_n(f,x_0;x)\gsqstop{}}
+
+\end{gsqpairstart}
+\gsqdisp{R_n^{(k)}(x_0)=0\ (k=0,1,\cdots,n)\,,\ R_n^{(n+1)}(x)=f^{(n+1)}(x)\gsqstop{}}
+\gsqdisp{\begin{aligned}R_n(x)&=\int_{x_0}^xR_n'(t)\mathrm{d}t=\int_{x_0}^xR_n'(t)\mathrm{d}(t-x)=(t-x)R_n'(t)\Big|_{x_0}^x-\int_{x_0}^x(t-x)R_n''(t)\mathrm{d}t\\&=-\frac{1}{2}\int_{x_0}^xR_n''(t)\mathrm{d}(t-x)^2=-\frac{1}{2}(t-x)^2R_n''(t)\Big|_{x_0}^x+\frac{1}{2}\int_{x_0}^x(t-x)^2R_n'''(t)\mathrm{d}t\\&=\cdots=(-1)^n\frac{1}{n!}\int_{x_0}^x(t-x)^nR_n^{(n+1)}(t)\mathrm{d}t=\frac{1}{n!}\int_{x_0}^x(x-t)^nf^{(n+1)}(t)\mathrm{d}t.\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{设 $\dm{f(x)=\int_{0}^{g(x)}\frac{1}{\sqrt{1+t^{3}}}\,\mathrm{d}t}$，其中 $\dm{g(x)=\int_{0}^{\cos x}(1+\sin t^{2})\,\mathrm{d}t}$，求 $\dm{f'\left(\frac{\pi}{2}\right)}$\gsqstop{}}
+\gsqsolutiondisp{g'(x)=-\sin x[1+\sin(\cos^2x)]\,,\ g\Bigl(\frac{\pi}{2}\Bigr)=0\,,\ f'(x)=g'(x)\frac{1}{\sqrt{1+g^3(x)}}=-\frac{\sin x[1+\sin(\cos^2x)]}{\sqrt{1+g^3(x)}}}
+
+\end{gsqpairstart}
+\gsqdisp{f'\Bigl(\frac{\pi}{2}\Bigr)=-\frac{\sin\frac{\pi}{2}\cdot(1+\sin0)}{\sqrt{1+0}}=-1.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{试确定常数 $c$ 的值，使反常积分
+\gsqdisp{\int_{0}^{+\infty}\left(\frac{1}{\sqrt{t^{2}+4}}-\frac{c}{t+2}\right)\mathrm{d}t}
+收敛，并求出积分值\gsqstop{}}
+\gsqanswer{$c=1$，积分值为 $\ln 2$}
+\gsqsolutiondisp{\mathrm{HS}=\bigl[\ln\bigl(t+\sqrt{t^2+4}\bigr)-c\ln(t+2)\bigr]\Big|_0^{+\infty}=\lim_{t\to+\infty}\ln\frac{t+\sqrt{t^2+4}}{(t+2)^c}+(c-1)\ln2}
+
+\end{gsqpairstart}
+\gsqpara{若要原广义积分收敛，则必须有 ${\displaystyle \lim\limits_{t\to+\infty}}\,\ln\dfrac{t+\sqrt{t^2+4}}{(t+2)^c}$ 存在，即 ${\displaystyle \lim\limits_{t\to+\infty}}\,\dfrac{t+\sqrt{t^2+4}}{(t+2)^c}$ 存在且为正的有限值\gsqstop{}}
+\gsqpara{通过抓大头，不难知道分子增长速度为 $t$，分母增长速度必须也为 $t$，所以 $c=1$，进而 $\mathrm{HS}=\ln2$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{16}{设星形线 $\begin{cases}x=a\cos^{3}t,\\y=a\sin^{3}t\end{cases}$ $(a>0)$ 上每一点处的线密度的大小等于该点到原点距离的立方，在原点 $O$ 处有一单位质点，求星形线在第一象限的弧段对该质点的引力\gsqstop{}}
+\gsqsolutionlead{区间 $[t,t+\mathrm{d}t]$ 上的弧长 $\mathrm{d}s=\sqrt{\Bigl(\dfrac{\mathrm{d}x}{\mathrm{d}t}\Bigr)^2+\Bigl(\dfrac{\mathrm{d}y}{\mathrm{d}t}\Bigr)^2}=3a\cos t\sin t\,\mathrm{d}t$\gsqstop{}}{该段弧微元的质量为}
+\end{gsqpairstart}
+\gsqdisp{\mathrm{d}m=\rho(t)\mathrm{d}s=3a^4\cos t\sin t(\cos^6t+\sin^6t)^{\frac{3}{2}}\mathrm{d}t,}
+\gsqpara{该段弧与原点处的单位质点的引力为 $\mathrm{d}F=\dfrac{G\mathrm{d}m}{r^2}=3Ga^2\cos t\sin t\sqrt{\cos^6t+\sin^6t}$}
+\gsqpara{水平分量}
+\gsqdisp{F_x=\int_0^{\frac{\pi}{2}}\frac{x}{\sqrt{x^2+y^2}}\mathrm{d}F=\int_0^{\frac{\pi}{2}}3Ga^2\cos^4t\sin t\mathrm{d}t=\frac{3}{5}Ga^2;}
+\gsqpara{竖直分量}
+\gsqdisp{F_y=\int_0^{\frac{\pi}{2}}\frac{y}{\sqrt{x^2+y^2}}\mathrm{d}F=\int_0^{\frac{\pi}{2}}3Ga^2\cos t\sin^4t\mathrm{d}t=\frac{3}{5}Ga^2.}
+\gsqpara{因此 $F=\Bigl\{\dfrac{3}{5}Ga^2,\dfrac{3}{5}Ga^2\Bigr\}$}
+\end{gsqpairstart}
+\gsqneedspace{6\baselineskip}
+\gsqquestion{$^{*}$17}{设有直线 $l:x+y=1$ 及曲线 $L:\sqrt{x}+\sqrt{y}=1$，求 $L$ 与 $l$ 所围成的平面区域绕直线 $l$ 旋转一周时的旋转体体积\gsqstop{}}
+\gsqsolutionmarknote{本题是好题，旋转轴是斜的，不过也可以用微元法解决\gsqstop{}}
+\gsqmethod{法一：圆盘法}
+\gsqpara{关键是找准圆盘的圆心\gsqstop{} 取曲线上一点 $P\bigl(x,(1-\sqrt{x})^2\bigr)$，过 $P$ 作旋转轴 $x+y=1$ 的垂线，垂足记作 $H(\xi,\eta)$\gsqstop{} 轴的斜率是 $-1$，所以垂线的斜率是 $1$，联立可得}
+\gsqdisp{\begin{dcases}
+\eta-(1-\sqrt{x})^2=\xi-x,\\
+\xi+\eta=1
+\end{dcases}
+\quad\Rightarrow\quad H\bigl(\sqrt{x},1-\sqrt{x}\bigr)\gsqstop{}}
+\gsqfig[233bp]{p204_00_7e7a8e79f3.png}
+\gsqpara{于是圆盘半径为 $r=|PH|=\sqrt{2}(\sqrt{x}-x)$\gsqstop{} 接下来算图上的 $\mathrm{d}s$\gsqstop{} 垂足的横坐标为 $\xi=\sqrt{x}$，又有 $\xi+\eta=1$，所以}
+\gsqdisp{\mathrm{d}\xi=\frac{\mathrm{d}x}{2\sqrt{x}},\qquad
+\mathrm{d}\eta=-\mathrm{d}\xi=-\frac{\mathrm{d}x}{2\sqrt{x}}\gsqstop{}}
+\gsqpara{把这两个坐标增量代入弧微分公式，沿 $x$ 增大的方向有}
+\gsqdisp{\mathrm{d}s=\sqrt{(\mathrm{d}\xi)^2+(\mathrm{d}\eta)^2}
+=\sqrt{2}\,|\mathrm{d}\xi|
+=\frac{\sqrt{2}}{2\sqrt{x}}\,\mathrm{d}x
+=\frac{\mathrm{d}x}{\sqrt{2x}}\quad(0<x\leqslant1)\gsqstop{}}
+\gsqdisp{V=\pi\int_0^1r^2\,\mathrm{d}s
+=\sqrt{2}\pi\int_0^1\bigl(\sqrt{x}-2x+x^{\frac{3}{2}}\bigr)\,\mathrm{d}x
+=\frac{\sqrt{2}\pi}{15}\gsqstop{}}
+\gsqmethod{法二：运用\gsqsuppref{43} 给出的旋转体通用公式}
+\gsqdisp{r(x,y)=\frac{|x+y-1|}{\sqrt{1^2+1^2}}=\frac{1-x-y}{\sqrt{2}}}
+\gsqdisp{\begin{aligned}V&=2\pi\iint_Dr(x,y)\mathrm{d}x\mathrm{d}y=\sqrt{2}\pi\int_0^1\mathrm{d}x\int_{(1-\sqrt{x})^2}^{1-x}(1-x-y)\mathrm{d}y\\&=2\sqrt{2}\pi\int_0^1\bigl(x-2x^{\frac{3}{2}}+x^2\bigr)\mathrm{d}x=\frac{\sqrt{2}}{15}\pi.\end{aligned}}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{18}{设有半径为 $R$ 的圆盘，密度 $\mu$ 分别为：(1) $\mu=2\rho$ ($\rho$ 为极径)；(2) $\mu=\theta$ ($\theta$ 为极角)，求圆盘的质量\gsqstop{}}
+\gsqeditornote{其实用二重积分算平面薄片的质量更明显\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\begin{aligned}[t]
+\Delta S&=\pi(\rho+\Delta\rho)^2-\pi\rho^2
+=2\pi\rho\Delta\rho+\pi(\Delta\rho)^2
+\quad\Rightarrow\quad \mathrm{d}S=2\pi\rho\,\mathrm{d}\rho,\\
+m&=\int_0^R\mu\cdot2\pi\rho\,\mathrm{d}\rho
+=4\pi\int_0^R\rho^2\,\mathrm{d}\rho=\frac{4}{3}\pi R^3.
+\end{aligned}}
+\end{gsqpairstart}
+\gsqsub{(2)}{极角 $\theta$ 对应的是半径为 $R$ 的扇形，故}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}
+\Delta S&=\frac12(\theta+\Delta\theta)R^2-\frac12\theta R^2
+=\frac12R^2\Delta\theta
+\quad\Rightarrow\quad\mathrm{d}S=\frac12R^2\,\mathrm{d}\theta,\\
+m&=\int_0^{2\pi}\mu\cdot\frac12R^2\,\mathrm{d}\theta
+=\frac{R^2}{2}\int_0^{2\pi}\theta\,\mathrm{d}\theta=\pi^2R^2.
+\end{aligned}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{19}{设 $f(x)$ 在 $[a,b]$ 上有连续导数，$f(a)=0$，证明：
+\gsqdisp{\max_{a\leqslant x\leqslant b}\left|f'(x)\right|\geqslant\frac{2}{(b-a)^{2}}\int_{a}^{b}|f(x)|\,\mathrm{d}x.}}
+\gsqsolutionlead{\gsqmethodinline{法一：分部积分}}{}
+
+\gsqpara{令 $M=\max_{a\leqslant x\leqslant b}|f'(x)|$，取 $g_\varepsilon(x)=\sqrt{f(x)^2+\varepsilon^2}-\varepsilon$（$\varepsilon>0$）\gsqstop{} 有 $g_\varepsilon(a)=0$ 且 $|g_\varepsilon'|\leqslant M$，从而}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}
+\int_a^b g_\varepsilon(x)\,\mathrm{d}x
+ &=\int_a^b(b-x)g_\varepsilon'(x)\,\mathrm{d}x\\
+ &\leqslant M\int_a^b(b-x)\,\mathrm{d}x=\frac{M(b-a)^2}{2}\gsqstop{}
+\end{aligned}}
+\gsqpara{由于 $0\leqslant |f|-g_\varepsilon\leqslant\varepsilon$，令 $\varepsilon\to0^+$ 即得所证\gsqstop{}}
+\gsqmethod{法二：积分不等式}
+\gsqdisp{\begin{aligned}\phantom{=}&|f(x)|=\Bigl|\int_a^xf'(t)\mathrm{d}t\Bigr|\leqslant\int_a^x|f'(t)|\mathrm{d}t\leqslant(x-a)\max_{x\in[a,b]}|f'(x)|\\&\Rightarrow\int_a^b|f(x)|\mathrm{d}x\leqslant\max_{x\in[a,b]}|f'(x)|\int_a^b(x-a)\mathrm{d}x=\frac{(b-a)^2}{2}\max_{x\in[a,b]}|f'(x)|\Rightarrow\max_{x\in[a,b]}|f'(x)|\geqslant\frac{2}{(b-a)^2}\int_a^b|f(x)|\mathrm{d}x.\end{aligned}}
+\gsqmethod{法三：Lagrange 中值定理}
+\gsqdisp{\begin{aligned}\phantom{=}&f(x)=f(x)-f(a)\xlongequal{a<\xi<x}f'(\xi)(x-a)\Rightarrow|f(x)|=|f'(\xi)|(x-a)\leqslant\max_{x\in[a,b]}|f'(x)|(x-a)\\&\Rightarrow\int_a^b|f(x)|\mathrm{d}x\leqslant\int_a^b\max_{x\in[a,b]}|f'(x)|(x-a)\mathrm{d}x.\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{20}{设 $f(x)$ 在 $[a,b]$ 上连续，且单调增加，证明：
+\gsqdisp{\int_{a}^{b}xf(x)\,\mathrm{d}x\geqslant\frac{a+b}{2}\int_{a}^{b}f(x)\,\mathrm{d}x.}}
+\gsqeditornote{本题还有一个用积分第二中值定理证明的方法，不过那个定理不常用我就不写了\gsqstop{}}
+\gsqsolutionmarknote{\gsqmethodinline{法一：构造函数}}
+
+\gsqdisp{F(x)\coloneqq \int_a^xtf(t)\mathrm{d}t-\frac{a+x}{2}\int_a^xf(t)\mathrm{d}t\quad(a\leqslant x\leqslant b),}
+\end{gsqpairstart}
+\gsqdisp{F'(x)=\frac{x-a}{2}f(x)-\frac{1}{2}\int_a^xf(t)\mathrm{d}t=\frac{1}{2}\int_a^x[f(x)-f(t)]\mathrm{d}t}
+\gsqpara{由于 $f$ 是单调增加的，并且 $a\leqslant t\leqslant x$，所以 $f(x)\geqslant f(t)$，}
+\gsqpara{进而 $\displaystyle \int_a^x[f(x)-f(t)]\mathrm{d}t\geqslant0$，即 $\displaystyle \int_a^bxf(x)\mathrm{d}x\geqslant\dfrac{a+b}{2}\int_a^bf(x)\mathrm{d}x$\gsqstop{}}
+\gsqnotice{不要继续对 $F'(x)$ 进行求导，这样会出现 $f'$，而题里只给了连续条件，没有声明一阶导函数是否存在\gsqstop{}}
+\gsqmethod{法二：积分第一中值定理}
+\gsqdisp{\begin{aligned}\int_a^b\Bigl(x-\frac{a+b}{2}\Bigr)f(x)\mathrm{d}x&=\int_a^{\frac{a+b}{2}}\Bigl(x-\frac{a+b}{2}\Bigr)f(x)\mathrm{d}x+\int_{\frac{a+b}{2}}^b\Bigl(x-\frac{a+b}{2}\Bigr)f(x)\mathrm{d}x\\&\xlongequal[a\leqslant\xi_1\leqslant\frac{a+b}{2}]{\frac{a+b}{2}\leqslant\xi_2\leqslant b}f(\xi_1)\int_a^{\frac{a+b}{2}}\Bigl(x-\frac{a+b}{2}\Bigr)\mathrm{d}x+f(\xi_2)\int_{\frac{a+b}{2}}^b\Bigl(x-\frac{a+b}{2}\Bigr)\mathrm{d}x\\&=\bigl[f(\xi_2)-f(\xi_1)\bigr]\frac{(b-a)^2}{8}\geqslant0\end{aligned}}
+\gsqpara{即 $\displaystyle \int_a^bxf(x)\mathrm{d}x\geqslant\dfrac{a+b}{2}\int_a^bf(x)\mathrm{d}x$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{21}{设 $f(x)$ 在 $[0,+\infty)$ 上连续，且单调增加，证明：对任意 $b>a>0$ 均有
+\gsqdisp{\int_{a}^{b}xf(x)\,\mathrm{d}x\geqslant\frac{1}{2}\left[b\int_{0}^{b}f(x)\,\mathrm{d}x-a\int_{0}^{a}f(x)\,\mathrm{d}x\right]\gsqstop{}}}
+\gsqsolutionlead{还是把两边移到一起\gsqstop{} 对 $x\in[a,b]$，令}{}
+\end{gsqpairstart}
+\gsqdisp{F(x)=\int_a^xtf(t)\,\mathrm{d}t-\frac12
+\left[x\int_0^xf(t)\,\mathrm{d}t-a\int_0^af(t)\,\mathrm{d}t\right]\gsqstop{}}
+\gsqpara{题里只给了 $f$ 连续且单调增加，用一次变限积分求导就够了\gsqstop{} 由 $0\leqslant t\leqslant x$ 时 $f(t)\leqslant f(x)$，得到}
+\gsqdisp{F'(x)=\frac12\left[xf(x)-\int_0^xf(t)\,\mathrm{d}t\right]
+=\frac12\int_0^x[f(x)-f(t)]\,\mathrm{d}t\geqslant0.}
+\gsqpara{因此 $F$ 单调不减，$F(b)\geqslant F(a)=0$，原不等式得证\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{22}{设函数 $\dm{S(x)=\int_{0}^{x}|\cos t|\,\mathrm{d}t}$\gsqstop{}}
+\gsqgridtwo{1}{当 $n$ 为正整数，且 $n\pi\leqslant x<(n+1)\pi$ 时，证明：$2n\leqslant S(x)<2(n+1)$；}{2}{求 $\dm{\lim_{x\to+\infty}\frac{S(x)}{x}}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{因为 $|\cos x|\geqslant0$，所以 $\displaystyle \int_0^{n\pi}|\cos x|\mathrm{d}x\leqslant S(x)\leqslant\int_0^{(n+1)\pi}|\cos x|\mathrm{d}x$，由周期性，于是}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{LHS}=n\int_0^{\pi}|\cos x|\mathrm{d}x=n\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}|\cos x|\mathrm{d}x=2n\int_0^{\frac{\pi}{2}}\cos x\mathrm{d}x=2n;}
+\gsqdisp{\mathrm{RHS}=(n+1)\int_0^{\pi}|\cos x|\mathrm{d}x=(n+1)\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}|\cos x|\mathrm{d}x=2(n+1)\int_0^{\frac{\pi}{2}}\cos x\mathrm{d}x=2(n+1)\gsqstop{}}
+\gsqpara{当 $x<(n+1)\pi$ 时，区间 $[x,(n+1)\pi]$ 上 $|\cos t|$ 的积分严格为正，故 $2n\leqslant S(x)<2(n+1)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$n\pi\leqslant x\leqslant(n+1)\pi$ 时，有 $\dfrac{2n}{(n+1)\pi}\leqslant\dfrac{S(x)}{x}\leqslant\dfrac{2(n+1)}{n\pi}$，由夹逼准则易知 ${\displaystyle \lim\limits_{x\to+\infty}}\,\dfrac{S(x)}{x}=\dfrac{2}{\pi}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$23}{设 $f(x)$ 在 $[a,b]$ 上连续，且对 $[a,b]$ 上任意两点 $x,y$ 及实数 $\lambda\in(0,1)$，都有
+\gsqdisp{f(\lambda x+(1-\lambda)y)\leqslant\lambda f(x)+(1-\lambda)f(y),}}
+\gsqpara*{证明：}
+\gsqdisp{f\left(\frac{a+b}{2}\right)\leqslant\frac{1}{b-a}\int_{a}^{b}f(x)\,\mathrm{d}x\leqslant\frac{f(a)+f(b)}{2}\gsqstop{}}
+\gsqsolutionmarknote{我们在\gsqsuppref{24} 介绍过凹凸性的推广形式，我们直接证明更一般的形式，此时证明一般情形的思路就可以降维打击了\gsqstop{}}
+\gsqpara{设 $\varphi$ 在 $[a,b]$ 上可积，且 $m\leqslant\varphi(x)\leqslant M$，$f$ 在 $[m,M]$ 上连续，且满足题中的凸性条件\gsqstop{} 把 $[a,b]$ 作 $n$ 等分，在每一小段取右端点 $x_k$，记 $\varphi_{k,n}=\varphi(x_k)$\gsqstop{} 由有限形式的 Jensen 不等式，有}
+\end{gsqpairstart}
+\gsqdisp{f\left(\frac{{\displaystyle \sum_{k=1}^n}\,\varphi_{k,n}}{n}\right)\leqslant\frac{1}{n}\sum_{k=1}^nf(\varphi_{k,n})\gsqstop{}}
+\gsqpara{注意两边的平均值都是等分后的积分和除以 $b-a$\gsqstop{} 令 $n\to\infty$，由 $f$ 的连续性，就有}
+\gsqdisp{f\left(\frac{1}{b-a}\int_a^b\varphi(x)\,\mathrm{d}x\right)\leqslant\frac{1}{b-a}\int_a^bf[\varphi(x)]\,\mathrm{d}x.}
+\gsqpara{对于本题的左侧不等式，取 $\varphi(x)=x$ 就行\gsqstop{}}
+\gsqpara{对于右侧的不等式，实际上可以由凹凸性以及积分中值的几何意义看出来，不过严谨起见还是用相对分析的方法证明一下\gsqstop{}}
+\gsqpara{令 $x=\lambda a+(1-\lambda)b$，$\mathrm{d}x=(a-b)\mathrm{d}\lambda$，那么}
+\gsqdisp{\begin{aligned}\int_a^bf(x)\mathrm{d}x=(b-a)\int_0^1f(\lambda a+(1-\lambda)b)\mathrm{d}\lambda&\leqslant(b-a)\int_0^1[\lambda f(a)+(1-\lambda)f(b)]\mathrm{d}\lambda\\&=(b-a)\Bigl[f(a)\int_0^1\lambda\mathrm{d}\lambda+f(b)\int_0^1(1-\lambda)\mathrm{d}\lambda\Bigr]\\&=\frac{b-a}{2}[f(a)+f(b)]\end{aligned}}
+\gsqpara{移项即可得证右侧不等式\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$24}{设 $f(x)$ 是周期为 $T$ 的连续函数，证明：
+\gsqdisp{\lim_{x\to\infty}\frac{1}{x}\int_{0}^{x}f(t)\,\mathrm{d}t=\frac{1}{T}\int_{0}^{T}f(t)\,\mathrm{d}t.}}
+\gsqsolutionlead{我们有 $nT\leqslant x\leqslant(n+1)T$，且 $n\to\infty$，$x\to+\infty$\gsqstop{}}{于是}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}\frac{1}{x}\int_0^xf(t)\mathrm{d}t&=\frac{1}{x}\Bigl(\int_0^{nT}f(t)\mathrm{d}t+\int_{nT}^xf(t)\mathrm{d}t\Bigr)=\frac{1}{x}\Bigl(n\int_0^Tf(t)\mathrm{d}t+\int_0^{x-nT}f(t)\mathrm{d}t\Bigr)\\&=\frac{n}{x}\int_0^Tf(t)\mathrm{d}t+\frac{1}{x}\int_0^{x-nT}f(t)\mathrm{d}t.\end{aligned}}
+\gsqpara{因为 $nT\leqslant x\leqslant(n+1)T$，所以 $\dfrac{n}{(n+1)T}\leqslant\dfrac{n}{x}\leqslant\dfrac{n}{nT}$，夹逼可得 $\dfrac{n}{x}\to\dfrac{1}{T}$\gsqstop{}}
+\gsqpara{因为 $f(t)$ 在 $[0,T]$ 上连续，所以 $f(t)$ 在 $[0,T]$ 上有界，进而 $\displaystyle \int_0^{x-nT}f(t)\mathrm{d}t$ 在 $[0,T]$ 上有界，}
+\gsqpara{所以 $\displaystyle \dfrac{1}{x}\int_0^{x-nT}f(t)\mathrm{d}t\to0$，故}
+\gsqdisp{\lim_{x\to+\infty}\frac{1}{x}\int_0^xf(t)\mathrm{d}t=\lim_{x\to+\infty}\Bigl[\frac{n}{x}\int_0^Tf(t)\mathrm{d}t+\frac{1}{x}\int_0^{x-nT}f(t)\mathrm{d}t\Bigr]=\frac{1}{T}\int_0^Tf(t)\mathrm{d}t.}
+\gsqpara{当 $x\to-\infty$ 时，令 $u=-x$，原式变为 $\dfrac1u\displaystyle\int_0^uf(-t)\,\mathrm{d}t$\gsqstop{} $f(-t)$ 也以 $T$ 为周期，并且在一个周期上的积分和 $f(t)$ 相同，所以负无穷那边也是这个极限\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{25}{设 $f(x)$ 在区间 $[0,+\infty)$ 上单调减少且非负的连续函数，
+\gsqdisp{a_{n}=\sum_{k=1}^{n}f(k)-\int_{1}^{n}f(x)\,\mathrm{d}x,\quad n=1,2,\cdots,}
+证明：数列 $\{a_{n}\}$ 的极限存在\gsqstop{}}
+\gsqsolutionmarknote{证明数列极限存在，最常用的就是单调有界准则\gsqstop{}}
+\gsqpara{首先考察数列的单调性\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{a_{n+1}-a_n=f(n+1)-\int_n^{n+1}f(x)\mathrm{d}x=\int_n^{n+1}[f(n+1)-f(x)]\mathrm{d}x\leqslant0}
+\gsqpara{这说明 $\{a_n\}$ 单调递减\gsqstop{} 接下来证明其有下界即可\gsqstop{}}
+\gsqpara{由积分中值定理，}
+\gsqdisp{\exists\xi\in[k,k+1]\,,\ \text{s.t.}\int_k^{k+1}f(x)\mathrm{d}x=f(\xi),}
+\gsqpara{又因为 $f$ 在 $[0,+\infty)$ 单调递减，所以}
+\gsqdisp{f(k+1)\leqslant\int_k^{k+1}f(x)\mathrm{d}x=f(\xi)\leqslant f(k)\gsqstop{}}
+\gsqpara{于是}
+\gsqdisp{a_n=\sum_{k=1}^nf(k)-\int_1^nf(x)\mathrm{d}x=f(n)+\sum_{k=1}^{n-1}\Bigl[f(k)-\int_k^{k+1}f(x)\mathrm{d}x\Bigr]\geqslant0}
+\gsqpara{这样我们就证明了数列有下界\gsqstop{} 由单调有界准则可知 $\{a_n\}$ 的极限存在\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{26}{设函数 $f(x)$ 在区间 $[0,1]$ 上可微，且满足条件 $\dm{f(1)=2\int_{0}^{\frac{1}{2}}xf(x)\,\mathrm{d}x}$，试证：存在 $\xi\in(0,1)$，使得 $f(\xi)+\xi f'(\xi)=0$\gsqstop{}}
+\gsqsolutionmarknote{本题是好题，结合了微分中值定理和积分中值定理，主要矛盾在于找点\gsqstop{}}
+\gsqpara{由\gsqsuppref{16} 可知，这个待证形式要求我们构造 $F(x)={\mathrm{e}}^{{\displaystyle \int}\,\frac{1}{x}\mathrm{d}x}f(x)=xf(x)$\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{F(1)=f(1)=2\int_0^{\frac{1}{2}}xf(x)\mathrm{d}x\xlongequal{0\leqslant\eta\leqslant\frac{1}{2}}\eta f(\eta)=F(\eta),}
+\gsqpara{所以由 Rolle 定理，$\exists\xi\in(\eta,1)\subseteq(0,1)$，s.t. $F'(\xi)=f(\xi)+\xi f'(\xi)=0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{27}{设 $y=f(x)$ 是区间 $[0,1]$ 上的任一非负连续函数\gsqstop{}}
+\gsqgridone{1}{试证：存在 $x_{0}\in(0,1)$，使得在区间 $[0,x_{0}]$ 上以 $f(x_{0})$ 为高的矩形面积，等于在区间 $[x_{0},1]$ 上以 $y=f(x)$ 为曲边的曲边梯形面积；}
+\gsqgridone{2}{又设 $f(x)$ 在区间 $(0,1)$ 内可导，且 $f'(x)>-\dfrac{2f(x)}{x}$，证明：(1) 中的 $x_{0}$ 是唯一的\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{等价于证明存在 $x_0\in(0,1)$，使得 $x_0f(x_0)=\displaystyle\int_{x_0}^1f(t)\,\mathrm{d}t$\gsqstop{} 构造辅助函数 $F(x)=xf(x)-\displaystyle\int_x^1f(t)\,\mathrm{d}t$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{当 $f(1)>0$ 时，由连续性和非负性，$F(0)=-\displaystyle\int_0^1 f(t)\,\mathrm{d}t<0$，而 $F(1)=f(1)>0$，由零点定理即可得证\gsqstop{}}
+\gsqpara{当 $f(1)=0$ 时，两端不能直接用零点定理\gsqstop{} 这里再构造 $G(x)=x\displaystyle\int_x^1f(t)\,\mathrm{d}t$\gsqstop{} 它在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $G(0)=G(1)=0$\gsqstop{} 由 Rolle 定理，存在 $x_0\in(0,1)$，使得 $G'(x_0)=-F(x_0)=0$，这就是所求的点\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{考察 (1) 中构造的 $F$，求导得 $F'(x)=xf'(x)+2f(x)$\gsqstop{} 将题设不等式乘以 $x>0$，可知 $F'(x)>0$\gsqstop{} 所以 $F$ 在 $(0,1)$ 上严格单调递增，至多有一个零点\gsqstop{} 结合 (1)，$x_0$ 是唯一的\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{28}{设 $f(x)$ 在区间 $[-a,a]$ $(a>0)$ 上有二阶连续导数，$f(0)=0$\gsqstop{}}
+\gsqgridone{1}{写出 $f(x)$ 的拉格朗日型余项的一阶麦克劳林公式；}
+\gsqgridone{2}{证明：在 $[-a,a]$ 上至少存在一点 $\eta$，使得 $\dm{a^{3}f''(\eta)=3\int_{-a}^{a}f(x)\,\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$f(x)=f(0)+f'(0)x+\dfrac{f''(\xi)}{2}x^2=f'(0)x+\dfrac{f''(\xi)}{2}x^2$，$\xi$ 介于 $0,x$ 之间\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{\gsqmethodinline{法一：对余项估计}}
+\begin{gsqsubflow}
+\gsqpara{设 $m$、$M$ 分别为 $f''$ 在 $[-a,a]$ 上的最小值、最大值\gsqstop{} 由 (1) 式，逐点有}
+\gsqdisp{\frac{m}{2}x^2\leqslant f(x)-f'(0)x\leqslant\frac{M}{2}x^2.}
+\gsqpara{在 $[-a,a]$ 上积分，奇函数 $f'(0)x$ 的积分为零，故 $\displaystyle m\leqslant\frac{3}{a^3}\int_{-a}^a f(x)\,\mathrm{d}x\leqslant M$\gsqstop{} 由 $f''$ 的连续性，存在 $\eta\in[-a,a]$ 使中间量等于 $f''(\eta)$\gsqstop{}}
+\gsqmethod{法二：对变限积分展开}
+\gsqpara{令 $\displaystyle F(x)=\int_{-x}^x f(t)\,\mathrm{d}t$\gsqstop{} 由 $f(0)=0$，有 $F(0)=F'(0)=F''(0)=0$，且 $F^{(3)}(x)=f''(x)+f''(-x)$\gsqstop{} 在 $0$ 处对 $F$ 作含拉格朗日余项的二阶展开，得}
+\gsqdisp{F(a)=\frac{a^3}{6}\bigl[f''(\xi)+f''(-\xi)\bigr],\qquad 0<\xi<a.}
+\gsqpara{由介值定理，方括号内两项的平均值等于某个 $f''(\eta)$，其中 $\eta\in[-a,a]$，结论随即成立\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{29}{设函数 $f(x)$ 在 $[0,+\infty)$ 上可导，$f(0)=1$，且满足等式
+\gsqdisp{f'(x)+f(x)-\frac{1}{x+1}\int_{0}^{x}f(t)\,\mathrm{d}t=0.}}
+\gsqsub{(1)}{求导数 $f'(x)$；}
+\gsqsub{(2)}{证明：当 $x\geqslant0$ 时，不等式 $\mathrm{e}^{-x}\leqslant f(x)\leqslant1$ 成立\gsqstop{}}
+\gsqeditornote{这个涉及到微分方程，目前做不了\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{由于 $\displaystyle f'(x)=\dfrac{1}{x+1}\int_0^xf(t)\mathrm{d}t-f(x)$，RHS 可导，进而 LHS 的 $f'(x)$ 可导\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{等式两边乘 $(x+1)$，得到 $\displaystyle (x+1)f'(x)+(x+1)f(x)-\int_0^xf(t)\mathrm{d}t=0$\gsqstop{}}
+\gsqpara{如果不乘直接求导，会导致变限积分导不掉\gsqstop{} 现在两边再对 $x$ 求导，有}
+\gsqpara{$(x+1)f''(x)+(x+2)f'(x)=0$，令 $z=f'(x)$，则 $z'+\dfrac{x+2}{x+1}z=0$，}
+\gsqpara{这是一阶线性微分方程，通解为 $z=C{\mathrm{e}}^{-{\displaystyle \int_0^x}\,\frac{x+2}{x+1}\mathrm{d}x}=\dfrac{C{\mathrm{e}}^{-x}}{x+1}$}
+\gsqpara{由 $f(0)=1$，$f'(0)+f(0)=0$ 可知 $f'(0)=-1\Rightarrow C=-1$\gsqstop{} 所以 $f'(x)=-\dfrac{{\mathrm{e}}^{-x}}{x+1}$}
+\end{gsqsubflow}
+\gsqsubdisp{(2)}{f'(x)=-\dfrac{{\mathrm{e}}^{-x}}{x+1}<0.}
+\begin{gsqsubflow}\gsqpara{所以 $f(x)$ 在 $x\geqslant0$ 单调递减，于是有 $f(x)\leqslant f(0)=1$；}\end{gsqsubflow}
+\begin{gsqsubflow}
+\gsqpara{对于左侧，构造 $F(x)\coloneqq  f(x)-{\mathrm{e}}^{-x}$，$F'(x)=\dfrac{x{\mathrm{e}}^{-x}}{x+1}$，}
+\gsqpara{易知 $F(x)$ 在 $x\geqslant0$ 上单调递增，于是 $F(x)\geqslant F(0)=0$\gsqstop{} 得证\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{30}{设函数 $f(x)$ 在 $(-\infty,+\infty)$ 内满足 $f(x)=f(x-\pi)+\sin x$，且 $f(x)=x$，$x\in[0,\pi)$，求 $\dm{\int_{\pi}^{3\pi}f(x)\,\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionmarknote{通过换元把积分域化归到题里已知的范围里即可\gsqstop{}}
+\gsqdisp{\mathrm{HS}=\int_{\pi}^{3\pi}[f(x-\pi)+\sin x]\mathrm{d}x=\int_{\pi}^{3\pi}f(x-\pi)\mathrm{d}x\xlongequal{\text{令 }t=x-\pi}\int_0^{2\pi}f(t)\mathrm{d}t=\int_0^{\pi}f(t)\mathrm{d}t+\int_{\pi}^{2\pi}f(t)\mathrm{d}t}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}=\int_0^{\pi}f(t)\mathrm{d}t+\int_{\pi}^{2\pi}[f(t-\pi)+\sin t]\mathrm{d}t=\frac{\pi^2}{2}-2+\int_{\pi}^{2\pi}f(t-\pi)\mathrm{d}t\xlongequal{\text{令 }u=t-\pi}\frac{\pi^2}{2}-2+\int_0^{\pi}f(u)\mathrm{d}u=\pi^2-2.\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{31}{求 $\dm{\int\frac{\ln\sin x}{\sin^{2}x}\,\mathrm{d}x}$\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]\mathrm{HS}&=-\int\ln\sin x\,\mathrm{d}\cot x=\int\cot^2x\mathrm{d}x-\cot x\cdot\ln\sin x=\int(\csc^2x-1)\mathrm{d}x-\cot x\cdot\ln\sin x\\&=-\cot x-x-\cot x\cdot\ln\sin x+C.\end{aligned}}
+
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$32}{判定下列反常积分的收敛性\gsqstop{}}
+\gsqgridthree{1}{$\dm{\int_{0}^{+\infty}\frac{\sin x}{\sqrt{x^{3}}}\,\mathrm{d}x}$；}{2}{$\dm{\int_{0}^{+\infty}\frac{1}{\sqrt[3]{x^{2}(x-1)(x-2)}}\,\mathrm{d}x}$；}{3}{$\dm{\int_{3}^{+\infty}\frac{1}{x\sqrt[3]{(x^{2}-5x+6)}}\,\mathrm{d}x}$\gsqstop{}}
+\gsqanswer{(1)–(3) 均绝对收敛\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\mathrm{HS}=\left(\displaystyle\int_0^1+\displaystyle\int_1^{+\infty}\right)\dfrac{\sin x}{x^{\frac{3}{2}}}\,\mathrm{d}x\gsqstop{}}
+\begin{gsqsubflow}\gsqpara{当 $x\to0^+$ 时，$\dfrac{\sin x}{x^{\frac{3}{2}}}\sim x^{-\frac{1}{2}}$，$q=\dfrac12<1$，第一项收敛\gsqstop{} 当 $x\to+\infty$ 时，$\left|\dfrac{\sin x}{x^{\frac{3}{2}}}\right|\leqslant x^{-\frac{3}{2}}$，$p=\dfrac32>1$，第二项绝对收敛\gsqstop{} 所以原积分收敛\gsqstop{}}\end{gsqsubflow}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\displaystyle \mathrm{HS}=\Bigl(\int_0^{0.5}+\int_{0.5}^1+\int_1^{1.5}+\int_{1.5}^2+\int_2^3+\int_3^{+\infty}\Bigr)\dfrac{1}{\sqrt[3]{x^2(x-1)(x-2)}}\mathrm{d}x.$}
+\begin{gsqsubflow}
+\gsqpara{$x\to0^+$，$\sqrt[3]{x^2(x-1)(x-2)}\sim\sqrt[3]{2}\cdot x^{\frac{2}{3}}$，$q=\dfrac{2}{3}<1$，第一项的瑕积分收敛；}
+\gsqpara{$x\to1^-$，$\sqrt[3]{x^2(x-1)(x-2)}\sim(1-x)^{\frac{1}{3}}$，$q=\dfrac{1}{3}<1$，第二项的瑕积分收敛；}
+\gsqpara{$x\to1^+$，$\sqrt[3]{x^2(x-1)(x-2)}\sim-(x-1)^{\frac{1}{3}}$，$q=\dfrac{1}{3}<1$，第三项的瑕积分收敛；}
+\gsqpara{$x\to2^-$，$\sqrt[3]{x^2(x-1)(x-2)}\sim-\sqrt[3]{4}(2-x)^{\frac{1}{3}}$，$q=\dfrac{1}{3}<1$，第四项的瑕积分收敛；}
+\gsqpara{$x\to2^+$，$\sqrt[3]{x^2(x-1)(x-2)}\sim\sqrt[3]{4}(x-2)^{\frac{1}{3}}$，$q=\dfrac{1}{3}<1$，第五项的瑕积分收敛；}
+\gsqpara{$x\to+\infty$，$\dfrac{1}{\sqrt[3]{x^2(x-1)(x-2)}}\sim\dfrac{1}{x^{\frac{4}{3}}}$，$p=\dfrac{4}{3}>1$，第六项的无穷限广义积分收敛\gsqstop{}}
+\gsqpara{综上，原积分收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$\displaystyle \mathrm{HS}=\int_3^{114514}\dfrac{1}{x\sqrt[3]{(x-2)(x-3)}}\mathrm{d}x+\int_{114514}^{+\infty}\dfrac{1}{x\sqrt[3]{(x-2)(x-3)}}\mathrm{d}x.$}
+\begin{gsqsubflow}
+\gsqpara{$x\to3^+$，$x\sqrt[3]{(x-2)(x-3)}\sim3(x-3)^{\frac{1}{3}}$，$q=\dfrac{1}{3}<1$，第一项的瑕积分收敛；}
+\gsqpara{$x\to+\infty$，$\dfrac{1}{x\sqrt[3]{(x-2)(x-3)}}\sim\dfrac{1}{x^{\frac{5}{3}}}$，$p=\dfrac{5}{3}>1$，第二项的无穷限广义积分收敛\gsqstop{}}
+\gsqpara{综上，原积分收敛\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$33}{用 $\Gamma$ 函数表示下列积分\gsqstop{}}
+\gsqgridthree{1}{$\dm{\int_{0}^{+\infty}\mathrm{e}^{-x^{n}}\,\mathrm{d}x}$ $(n>0)$；}{2}{$\dm{\int_{0}^{1}\left(\ln\frac{1}{x}\right)^{p}\mathrm{d}x}$；}{3}{$\dm{\int_{0}^{+\infty}x^{m}\mathrm{e}^{-x^{n}}\,\mathrm{d}x}$ $(n>0)$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\displaystyle \int_0^{+\infty}{\mathrm{e}}^{-x^n}\mathrm{d}x\xlongequal{\text{令 }u=x^n}\dfrac{1}{n}\int_0^{+\infty}u^{\frac{1}{n}-1}{\mathrm{e}}^{-u}\mathrm{d}u=\dfrac{1}{n}\Gamma\Bigl(\dfrac{1}{n}\Bigr)\gsqstop{} $}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\displaystyle \int_0^1\Bigl(\ln\dfrac{1}{x}\Bigr)^p\mathrm{d}x\xlongequal{\text{令 }u=\ln\frac{1}{x}}\int_0^{+\infty}u^p{\mathrm{e}}^{-u}\mathrm{d}u=\Gamma(p+1)\,,\ p>-1.$}
+\gsqsub{(3)}{$\displaystyle \int_0^{+\infty}x^m{\mathrm{e}}^{-x^n}\mathrm{d}x\xlongequal{\text{令 }u=x^n}\dfrac{1}{n}\int_0^{+\infty}u^{\frac{m+1}{n}-1}{\mathrm{e}}^{-u}\mathrm{d}u=\dfrac{1}{n}\Gamma\Bigl(\dfrac{m+1}{n}\Bigr)\,,\ \dfrac{m+1}{n}>0.$}
+\end{gsqpairstart}

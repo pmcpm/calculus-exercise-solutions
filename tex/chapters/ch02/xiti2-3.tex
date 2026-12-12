@@ -1,0 +1,161 @@
+% !TEX root = ../../preview/xiti2-3.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+\providecommand{\gsqgridtwo}[4]{\par\noindent\makebox[.47\linewidth][l]{(#1)\enspace #2}(#3)\enspace #4\par}
+%% 习题 2-3 —— 参考 PDF p.52 下部–p.56 上部
+\gsqsection{1}{2-3}{By.wjz}
+\gsqeditor{最喜欢的一集！大部分是高中学过的\gsqstop{} 省流：看教材第 112 页，已经总结好了\gsqstop{} 前面让大家记了一些高中不太常用的函数的导数，不知道还忘没忘\gsqstop{}}
+\gsqindentpara{本章还涉及到了复合函数求导的链式法则和反函数的微分，其实熟练了以后不用写链式法则，直接写求导结果就可以；反函数的求导公式也不必硬记，可以用微分法解决\gsqstop{}}
+\gsqindentpara{这里需要注意，导数就是微商，微商就是微分的商\gsqstop{} 我们有导数的莱布尼茨记法：$\dm{\dfrac{\mathrm{d}y}{\mathrm{d}x}}$，这里$\mathrm{d}y$，$\mathrm{d}x$就分别是因变量和自变量的微分，微分的商就是导数；而我们上一节已经说过怎么求一个函数的微分了，所以反函数导数的推导就很简单了(注意这是推导不是证明)：设$y=f(x)$是$x=\varphi(y)$的反函数(假设它们都有良好的分析性质)，那么两个等式两边都全微分，则有$\mathrm{d}y=f'(x)\mathrm{d}x$，$\mathrm{d}x=\varphi'(y)\mathrm{d}y$，作比得到$\dm{\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{f'(x)\mathrm{d}x}{\varphi'(y)\mathrm{d}y}\Rightarrow f'(x)=\dfrac{f'(x)\mathrm{d}x}{\varphi'(y)\mathrm{d}y}}$，由于$\dm{\dfrac{\mathrm{d}y}{\mathrm{d}x}=f'(x)}$，进而就有$\dm{1=\dfrac{\mathrm{d}x}{\varphi'(y)\mathrm{d}y}\Rightarrow\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{1}{\varphi'(y)}=f'(x)}$\gsqstop{} 简言之反函数的导函数就是原函数导函数的倒数\gsqstop{} 这个过程中可以把$\mathrm{d}y$，$\mathrm{d}x$进行四则运算，来凑出我们想要的项\gsqstop{} 但注意，只有一元函数可以这样，下册学多元函数涉及到偏导就不能随便对$\partial y$，$\partial x$进行四则运算了\gsqstop{}}
+\gsqpart{A}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{填空题\gsqstop{}}
+\gsqgridone{1}{设 $y=\mathrm{e}^{x}(x^{2}-3x+1)$，则 $\left.\dfrac{\mathrm{d}y}{\mathrm{d}x}\right|_{x=0}=$ \underline{\hspace{4cm}}；}
+\gsqgridone{2}{设 $f(x)=\mathrm{e}^{\tan^{k}x}$，则 $f'(x)=$ \underline{\hspace{2.5cm}}，若 $f'\left(\dfrac{\pi}{4}\right)=\mathrm{e}$，则 $k=$ \underline{\hspace{2.5cm}}；}
+\gsqgridone{3}{曲线 $y=\dfrac{1}{x}$ 过点 $(-3,1)$ 的切线方程为 \underline{\hspace{4cm}}；}
+\gsqgridone{4}{设 $y(x)=(1+x^{2})^{\tan x}$，则 $\left.\mathrm{d}y\right|_{x=0}=$ \underline{\hspace{4cm}}；}
+\gsqgridone{5}{已知 $y=f(\mathrm{e}^{2x})$，$f'(x)=\ln x$，则 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=$ \underline{\hspace{4cm}}；}
+\gsqgridone{6}{若 $f(t)={\displaystyle \lim\limits_{x\to\infty}}\,t\left(1+\dfrac{1}{x}\right)^{2tx}$，则 $f'(t)=$ \underline{\hspace{4cm}}\gsqstop{}}
+\gsqanswer{(1) $-2$；(2) ${\mathrm{e}}^{\tan^kx}\cdot k\tan^{k-1}x\cdot\sec^2x$，$\dfrac{1}{2}$；(3) $9y+x-6=0$，$y+x+2=0$；(4) $0$；(5) $4x{\mathrm{e}}^{2x}$；(6) ${\mathrm{e}}^{2t}(1+2t)$\gsqstop{}}
+\gsqeditornote{求导和计算切线方程大家肯定高中已经滚瓜烂熟了，这里只写几道有价值的\gsqstop{}}
+\gsqsolutionmarknote{下面重点看第 (4)、(6) 小问\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(4)}{\gsqred{形如$[f(x)]^{g(x)}$的函数称为幂指函数，这类函数不能单独当成幂函数或者指数函数来求导，正确做法是使用指对恒等式进行处理}，\gsqred{变形之后可以按指数函数的复合求导，即}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}(1+x^2)^{\tan x}&={\mathrm{e}}^{\tan x\ln(1+x^2)}\Rightarrow y'(x)={\mathrm{e}}^{\tan x\ln(1+x^2)}\cdot\Bigl(\sec^2x\ln(1+x^2)+\tan x\cdot\frac{2x}{1+x^2}\Bigr)\\&=(1+x^2)^{\tan x}\Bigl(\sec^2x\ln(1+x^2)+\frac{2x\tan x}{1+x^2}\Bigr)\end{aligned}}
+\gsqpara{因此$\mathrm{d}y=(1+x^2)^{\tan x}\Bigl(\sec^2x\ln(1+x^2)+\dfrac{2x\tan x}{1+x^2}\Bigr)\mathrm{d}x$，$\mathrm{d}y\big|_{x=0}=0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{$f(t)=t{\displaystyle \lim\limits_{x\to\infty}}\,\exp\Bigl\{2tx\ln\Bigl(1+\dfrac{1}{x}\Bigr)\Bigr\}=t{\displaystyle \lim\limits_{x\to\infty}}\,\exp\Bigl\{2tx\cdot\dfrac{1}{x}\Bigr\}=t{\mathrm{e}}^{2t}\Rightarrow f'(t)={\mathrm{e}}^{2t}(1+2t)$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{求下列函数的导数和微分（其中 $a,b,c$ 为常数）\gsqstop{}}
+\gsqgridtwo{1}{$y=\dfrac{x^{5}}{a}+\dfrac{b}{x}-\dfrac{c}{a}$；}{2}{$y=x^{2}\ln x$；}
+\gsqgridtwo{3}{$y=5x^{3}-2^{x}+3\mathrm{e}^{x}$；}{4}{$y=\dfrac{1-\sqrt{x}}{1+\sqrt{x}}$；}
+\gsqgridtwo{5}{$y=(1+ax^{b})(1+bx^{a})$；}{6}{$y=\tan(x^{2})$；}
+\gsqgridtwo{7}{$y=\sqrt[3]{x}\sin x+a^{x}\mathrm{e}^{x}$；}{8}{$y=\sin x\cos x+2\tan x+\sec x$；}
+\gsqgridtwo{9}{$y=\ln(\sec x+\tan x)$；}{10}{$y=\ln(\csc x-\cot x)$；}
+\gsqgridtwo{11}{$y=\ln\tan\dfrac{x}{2}$；}{12}{$y=a^{b^{x}}+x^{a^{b}}+b^{x^{a}}$\gsqstop{}}
+\gsqsolutionmarknote{各式先求导，再用 $\mathrm{d}y=y'\,\mathrm{d}x$ 求微分\gsqstop{}}
+\gsqsub{(1)}{用幂函数求导法则，得 $y'=\dfrac{5x^4}{a}-\dfrac{b}{x^2}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{用乘积法则，得 $y'=2x\ln x+x$\gsqstop{}}
+\gsqsub{(3)}{逐项求导，得 $y'=15x^2-2^x\ln2+3\mathrm{e}^x$\gsqstop{}}
+\gsqsub{(4)}{令 $t=\sqrt{x}$\gsqstop{} 由 $\dfrac{\mathrm{d}}{\mathrm{d}t}\dfrac{1-t}{1+t}=-\dfrac{2}{(1+t)^2}$，得 $y'=-\dfrac{1}{\sqrt{x}(1+\sqrt{x})^2}$（$x>0$）\gsqstop{}}
+\gsqsub{(5)}{用乘积法则，得 $y'=ab\,x^{b-1}(1+bx^a)+ab\,x^{a-1}(1+ax^b)$\gsqstop{}}
+\gsqsub{(6)}{用链式法则，得 $y'=2x\sec^2(x^2)$\gsqstop{}}
+\gsqsub{(7)}{利用 $a^x\mathrm{e}^x=\mathrm{e}^{(1+\ln a)x}$，得}
+\begin{gsqsubflow}
+\gsqdisp{y'=\frac{\sin x}{3\sqrt[3]{x^2}}+\sqrt[3]{x}\cos x+(1+\ln a)a^x\mathrm{e}^x\quad (x\ne0)\gsqstop{}}
+\gsqpara{在 $x=0$，对 $\sqrt[3]{x}\sin x$ 用导数定义：}
+\gsqdisp{\lim_{x\to0}\frac{\sqrt[3]{x}\sin x-0}{x}
+=\lim_{x\to0}\sqrt[3]{x}\,\frac{\sin x}{x}=0.}
+\gsqpara{所以 $y'(0)=1+\ln a$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(8)}{对第一项用乘积法则，得 $y'=\cos(2x)+2\sec^2x+\sec x\tan x$\gsqstop{}}
+\gsqsub{(9)}{$y'=\dfrac{\sec x\tan x+\sec^2x}{\sec x+\tan x}=\sec x$\gsqstop{}}
+\gsqsub{(10)}{$y'=\dfrac{-\csc x\cot x+\csc^2x}{\csc x-\cot x}=\csc x$\gsqstop{}}
+\gsqsub{(11)}{$y'=\dfrac{\sec^2(\frac{x}{2})}{2\tan(\frac{x}{2})}=\dfrac{1}{\sin x}$\gsqstop{}}
+\gsqsub{(12)}{对首尾两项用指数函数的链式法则，中间项用幂函数法则，得}
+\begin{gsqsubflow}
+\gsqdisp{y'=a^{b^x}b^x\ln a\ln b+a^b x^{a^b-1}+b^{x^a}a x^{a-1}\ln b.}
+\gsqpara{以上导数在相应函数可导的区间内成立\gsqstop{} 各式右端乘以 $\mathrm{d}x$，即得相应的 $\mathrm{d}y$\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{利用一阶微分形式不变性求下列函数的导数\gsqstop{}}
+\gsqgridtwo{1}{$y=\arctan\dfrac{2x}{1-x^{2}}$；}{2}{$y=x\sqrt{1-x^{2}}+\arcsin x$；}
+\gsqgridtwo{3}{$y=\mathrm{e}^{\arctan\sqrt{x}}$；}{4}{$y=(\arcsin x+\arccos x)^{n}$；}
+\gsqgridtwo{5}{$y=\dfrac{1+x\arctan x}{\sqrt{1+x^{2}}}$；}{6}{$y=\arctan\dfrac{\mathrm{e}^{2x}}{\sqrt{2}}$\gsqstop{}}
+\gsqeditornote{不会真有人求一元显函数的导数还用全微分形式不变性的，算了，做做样子吧\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{\mathrm{d}y=\mathrm{d}\Bigl(\arctan\frac{2x}{1-x^2}\Bigr)=\frac{\mathrm{d}\bigl(\frac{2x}{1-x^2}\bigr)}{1+\bigl(\frac{2x}{1-x^2}\bigr)^2}=\frac{2}{1+x^2}\mathrm{d}x\Rightarrow y'=\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{2}{1+x^2}}$}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\dm{\begin{aligned}[t]\mathrm{d}y&=\mathrm{d}\bigl(x\sqrt{1-x^2}+\arcsin x\bigr)=\mathrm{d}\bigl(x\sqrt{1-x^2}\bigr)+\mathrm{d}(\arcsin x)\\&=\sqrt{1-x^2}\mathrm{d}x-\frac{x^2}{\sqrt{1-x^2}}\mathrm{d}x+\frac{1}{\sqrt{1-x^2}}\mathrm{d}x=2\sqrt{1-x^2}\mathrm{d}x\Rightarrow\frac{\mathrm{d}y}{\mathrm{d}x}=2\sqrt{1-x^2}\end{aligned}}$}
+\gsqsub{(3)}{$\dm{\begin{aligned}[t]\mathrm{d}y&=\mathrm{d}\bigl({\mathrm{e}}^{\arctan\sqrt{x}}\bigr)={\mathrm{e}}^{\arctan\sqrt{x}}\mathrm{d}\bigl(\arctan\sqrt{x}\bigr)={\mathrm{e}}^{\arctan\sqrt{x}}\cdot\frac{1}{1+x}\cdot\mathrm{d}\bigl(\sqrt{x}\bigr)=\frac{{\mathrm{e}}^{\arctan\sqrt{x}}}{1+x}\cdot\frac{\mathrm{d}x}{2\sqrt{x}}\\&\Rightarrow\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{{\mathrm{e}}^{\arctan\sqrt{x}}}{2\sqrt{x}(1+x)}\gsqstop{}\end{aligned}}$}
+\gsqsub{(4)}{$\dm{\mathrm{d}y=n(\arcsin x+\arccos x)^{n-1}\cdot\Bigl(\frac{1}{\sqrt{1-x^2}}-\frac{1}{\sqrt{1-x^2}}\Bigr)\mathrm{d}x=0\Rightarrow\frac{\mathrm{d}y}{\mathrm{d}x}=0}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{\gsqred{这里有一个反三角函数的结论：$\arcsin x+\arccos x=\dfrac{\pi}{2}$\gsqstop{}}}
+\end{gsqsubflow}
+\gsqsub{(5)}{$\dm{\begin{aligned}[t]\mathrm{d}y=\mathrm{d}\Bigl(\frac{1+x\arctan x}{\sqrt{1+x^2}}\Bigr)&=\frac{\bigl(\arctan x+\frac{x}{1+x^2}\bigr)\sqrt{1+x^2}-(1+x\arctan x)\frac{x}{\sqrt{1+x^2}}}{1+x^2}\mathrm{d}x\\&=\frac{\arctan x}{(1+x^2)^{\frac{3}{2}}}\mathrm{d}x\Rightarrow\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{\arctan x}{(1+x^2)^{\frac{3}{2}}}\gsqstop{}\end{aligned}}$}
+\gsqsub{(6)}{$\dm{\mathrm{d}y=\frac{\mathrm{d}\bigl(\frac{{\mathrm{e}}^{2x}}{\sqrt{2}}\bigr)}{1+\bigl(\frac{{\mathrm{e}}^{2x}}{\sqrt{2}}\bigr)^2}=\frac{\sqrt{2}{\mathrm{e}}^{2x}}{1+\bigl(\frac{{\mathrm{e}}^{2x}}{\sqrt{2}}\bigr)^2}\mathrm{d}x\Rightarrow\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{2\sqrt{2}{\mathrm{e}}^{2x}}{2+{\mathrm{e}}^{4x}}\gsqstop{}}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{已知 $f(u)$，$g(u)$ 可导，求下列抽象函数的导数和微分\gsqstop{}}
+\gsqgridfour{1}{$y=f(x^{2})$；}{2}{$y=\ln f(x)$；}{3}{$y=\arcsin f(x)$；}{4}{$y=f(x^{2}+f(x)\mathrm{e}^{x})$\gsqstop{}}
+\gsqnotice{大家要熟练掌握求抽象复合函数的导数，外面导完里面也要导\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$y'=2xf'(x^2)$；}
+\end{gsqpairstart}
+\gsqsub{(2)}{$y'=\dfrac{f'(x)}{f(x)}$；}
+\gsqsub{(3)}{$y'=\dfrac{f'(x)}{\sqrt{1-f^2(x)}}$；}
+\gsqsub{(4)}{$y'=f'\bigl(x^2+f(x){\mathrm{e}}^x\bigr)\bigl(2x+{\mathrm{e}}^x(f(x)+f'(x))\bigr)$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{把上面各式的右端乘以 $\mathrm{d}x$，即为对应的微分 $\mathrm{d}y$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{已知 $y=f\left(\dfrac{3x-2}{3x+2}\right)$，$f'(x)=\arctan x^{2}$，求 $\left.\dfrac{\mathrm{d}y}{\mathrm{d}x}\right|_{x=0}$\gsqstop{}}
+\gsqanswer{$\dfrac{3\pi}{4}$\gsqstop{}}
+\gsqsolutiondisp{\mathrm{d}y=f'\Bigl(\frac{3x-2}{3x+2}\Bigr)\frac{12}{(3x+2)^2}\mathrm{d}x\Rightarrow\frac{\mathrm{d}y}{\mathrm{d}x}=f'\Bigl(\frac{3x-2}{3x+2}\Bigr)\frac{12}{(3x+2)^2}\Rightarrow\frac{\mathrm{d}y}{\mathrm{d}x}\Big|_{x=0}=3f'(-1)}
+\end{gsqpairstart}
+\gsqpara{而$f'(-1)=\arctan(-1)^2=\dfrac{\pi}{4}$，所以$\mathrm{HS}=\dfrac{3}{4}\pi$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{设 $y={\displaystyle \lim\limits_{n\to\infty}}\,\ln\left(1+\dfrac{1}{n(x+2)}\right)^{n}$，求 $\mathrm{d}y$\gsqstop{}}
+\gsqanswer{$\mathrm{d}y=-\dfrac{\mathrm{d}x}{(x+2)^2}$，$x\ne-2$\gsqstop{}}
+\gsqsolutiondisp{y=\lim_{n\to\infty}\ln\exp\Bigl\{n\ln\Bigl(1+\frac{1}{n(x+2)}\Bigr)\Bigr\}=\lim_{n\to\infty}\ln\exp\Bigl\{\frac{n}{n(x+2)}\Bigr\}=\frac{1}{x+2}\Rightarrow\mathrm{d}y=-\frac{1}{(x+2)^2}\mathrm{d}x.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{设函数 $f(x)=\dm{\begin{cases}\ln(1+x),&x\geqslant 0,\\\mathrm{e}^{\sin x},&x<0,\end{cases}}$ 求 $f'(x)$\gsqstop{}}
+\gsqanswer{$f'(x)=\begin{dcases}\frac1{1+x},&x>0,\\\mathrm{e}^{\sin x}\cos x,&x<0.\end{dcases}$ 在 $x=0$ 处不可导\gsqstop{}}
+\gsqsolutionmarknote{分段函数的导函数首先要考虑分段点的可导性，再考虑定义域其他范围内的可导性\gsqstop{}}
+\gsqdisp{f'_-(0)=\lim_{x\to0^-}\frac{{\mathrm{e}}^{\sin x}-\ln(1+0)}{x-0}=\lim_{x\to0^-}\frac{{\mathrm{e}}^{\sin x}}{x}=-\infty\,,\quad f'_+(0)=\lim_{x\to0^+}\frac{\ln(1+x)-\ln(1+0)}{x-0}=1.}
+\end{gsqpairstart}
+\gsqpara{因此$f(x)$在$x=0$处不可导\gsqstop{} 对于$x\ne0$，$f(x)$都是初等函数的复合，因此必然可导\gsqstop{}}
+\gsqdisp{\text{综上，}\quad f'(x)=\begin{dcases}\frac{1}{1+x},&x>0\\{\mathrm{e}}^{\sin x}\cos x,&x<0\end{dcases}.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{设函数 $f(x)=\dm{\begin{cases}|x|^{\lambda}\cos\dfrac{1}{x},&x\neq 0,\\0,&x=0\end{cases}}$ 的导函数在 $x=0$ 处连续，求 $\lambda$ 的取值范围\gsqstop{}}
+\gsqanswer{$\lambda>2$\gsqstop{}}
+\gsqnotice{这里把原题的 $x^\lambda$ 改成了 $|x|^\lambda$\gsqstop{} $\lambda$ 是任意实数，负数的实数次幂一般没有定义；加上绝对值，才能在 $0$ 的两侧都有定义，并按导数定义考察 $f'(0)$\gsqstop{}}
+\gsqsolutionlead{先看 $f'(0)$ 能否由导数定义求出\gsqstop{} 所需考察的极限是}{}
+\end{gsqpairstart}
+\gsqdisp{\lim_{x\to0}\frac{f(x)-f(0)}{x}
+=\lim_{x\to0}\operatorname{sgn}(x)|x|^{\lambda-1}\cos(\frac{1}{x})\gsqstop{}}
+\gsqpara{取 $x_n=(2n\pi)^{-1}$\gsqstop{} 当 $\lambda\leqslant1$ 时，极限式在 $x=\pm x_n$ 两列上的取值互为相反数且不趋于零，所以 $f'(0)$ 不存在\gsqstop{} 当 $\lambda>1$ 时，由 $|\cos(\frac{1}{x})|\leqslant1$ 可知该极限为零，即 $f'(0)=0$\gsqstop{}}
+\gsqpara{当 $x\ne0$ 时，应用乘积法则与链式法则，得}
+\gsqdisp{f'(x)=\lambda\operatorname{sgn}(x)|x|^{\lambda-1}\cos(\frac{1}{x})+|x|^{\lambda-2}\sin(\frac{1}{x})\gsqstop{}}
+\gsqpara{在 $\lambda>1$ 的前提下，第一项趋于零\gsqstop{} 取 $x=(2n\pi+\frac{\pi}{2})^{-1}$，第二项为 $|x|^{\lambda-2}$，因此还须 $\lambda>2$\gsqstop{} 当 $\lambda>2$ 时，两项都趋于零，故所求范围为 $\lambda>2$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{设函数 $f(x)=\dm{\begin{cases}b(1+\sin x)+a+2,&x\geqslant 0,\\\mathrm{e}^{ax}-1,&x<0\end{cases}}$ 处处可微，试确定常数 $a,b$ 的值，并求其微分\gsqstop{}}
+\gsqanswer{$a=b=-1$，$\mathrm{d}f=\begin{cases}-\mathrm{e}^{-x}\,\mathrm{d}x,&x<0,\\-\cos x\,\mathrm{d}x,&x\geqslant0.\end{cases}$}
+\gsqsolutionlead{由 $f(0)=a+b+2$ 及 ${\displaystyle \lim_{x\to0^-}}\,f(x)=0$，连续性要求 $a+b+2=0$\gsqstop{}}{在此条件下，按导数定义分别求左右导数：}
+\end{gsqpairstart}
+\gsqdisp{f'_-(0)=\lim_{x\to0^-}\frac{\mathrm{e}^{ax}-1}{x}=a,\qquad f'_+(0)=\lim_{x\to0^+}\frac{b\sin x}{x}=b.}
+\gsqpara{由 $a=b$ 与 $a+b+2=0$ 得 $a=b=-1$\gsqstop{} 代回得到微分}
+\gsqdisp{\mathrm{d}f=\begin{cases}
+-\mathrm{e}^{-x}\,\mathrm{d}x,&x<0,\\
+-\cos x\,\mathrm{d}x,&x\geqslant0.
+\end{cases}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{确定常数 $a,b$ 之值，使函数 $f(x)=\dm{\begin{cases}2\mathrm{e}^{x}+a,&x<0,\\x^{2}+bx+1,&x\geqslant 0\end{cases}}$ 处处可导\gsqstop{}}
+\gsqanswer{$a=-1$，$b=2$\gsqstop{}}
+\gsqsolutionmarknote{思路和上一题一样，先看连续性，再看左右导数\gsqstop{}}
+\gsqpara{这里只需考察分段点 $x=0$\gsqstop{} 由 ${\displaystyle \lim_{x\to0^-}}\,f(x)=2+a$、$f(0)=1$，连续性要求 $a=-1$\gsqstop{} 再按导数定义计算：}
+\end{gsqpairstart}
+\gsqdisp{f'_-(0)=\lim_{x\to0^-}\frac{2\mathrm{e}^x-2}{x}=2,\qquad
+f'_+(0)=\lim_{x\to0^+}\frac{x^2+bx}{x}=b.}
+\gsqpara*{左右导数相等时，$f$ 在 $x=0$ 处可导\gsqstop{} 因此所求为}
+\gsqdisp{a=-1,\qquad b=2.}
+\end{gsqpairstart}

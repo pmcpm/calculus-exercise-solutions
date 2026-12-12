@@ -1,0 +1,50 @@
+% !TEX root = ../../preview/xiti2-2.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 2-2 —— 参考 PDF p.51 下半–p.52 上部
+\gsqsection{1}{2-2}{By.wjz}
+\gsqeditor{本节介绍了微分的概念，一元函数的微分和求导是等价的，因此如果要让你求某个函数$f(x)$的微分，求完导再在后面加个$\mathrm{d}x$就行了，即$\mathrm{d}f(x)=f'(x)\mathrm{d}x$\gsqstop{} 建议大家习惯这种记法，后面反函数、参数方程的导数、不定积分的分部积分法和下册的多元复合函数的偏导数也要用到微分的知识\gsqstop{} (不用也行，但用微分更简单、更容易理解)}
+\gsqindentpara{本节习题不多，可见这节并不是太重点，后面介绍的利用微分进行近似计算考试也不考，做几道习题知道微分还有这个用处就行了\gsqstop{} 但这里需要提一下，$x$和$\mathrm{d}x$是不一样的\gsqstop{} 例如求$f(x)=x^2$在$x=2$处的微分应该是$\mathrm{d}f(x)=2x\mathrm{d}x\Rightarrow\mathrm{d}f(x)\big|_{x=2}=4\mathrm{d}x$，而不是$\mathrm{d}f(x)\big|_{x=2}=4\mathrm{d}(2)=0$；如果没说$\mathrm{d}x$取值如何，微分的结果应带着$\mathrm{d}x$；如果明确了$\Delta x$的取值，这里$\Delta x$，$\mathrm{d}x$的值其实是相等的，直接代入即可\gsqstop{}}
+\gsqpart{A}
+
+\begin{gsqpairstart}
+\gsqquestion{1}{将适当的函数填入下列括号内，使等式成立\gsqstop{}}
+\gsqgridtwo{1}{$\mathrm{d}(\quad)=0$；}{2}{$\mathrm{d}(\quad)=x\mathrm{d}x$；}
+\gsqgridtwo{3}{$\mathrm{d}(\quad)=3x^{2}\mathrm{d}x$；}{4}{$\mathrm{d}(\quad)=\dfrac{\mathrm{d}x}{2\sqrt{x}}$；}
+\gsqgridtwo{5}{$\mathrm{d}(\quad)=\cos x\mathrm{d}x$；}{6}{$\mathrm{d}(\quad)=\dfrac{1}{x}\mathrm{d}x$（$x>0$）\gsqstop{}}
+\gsqanswer{(1) $C$；(2) $\dfrac{x^2}{2}$；(3) $x^3$；(4) $\sqrt{x}$；(5) $\sin x$；(6) $\ln x$\gsqstop{}}
+\gsqsolutionmarknote{找出微分等于右边各式的原函数即可\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{计算题\gsqstop{}}
+\gsqgridthree{1}{已知 $y=x^{3}$，计算在 $x=2$ 处当 $\Delta x$ 分别等于 $1$，$0.1$，$0.01$ 时的 $\Delta y$ 及 $\mathrm{d}y$；}{2}{已知 $y=\cos x$，计算在 $x=\dfrac{\pi}{3}$ 处当 $\Delta x$ 分别等于 $\dfrac{\pi}{180}$，$\dfrac{\pi}{30}$ 时 $\mathrm{d}y$ 的值；}{3}{求 $y=x|x|$ 的导数和微分\gsqstop{}}
+\gsqeditornote{这题的注意事项已经在编者注的最后一段说过了\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\Delta y=(x+\Delta x)^3-x^3$，$\mathrm{d}y=3x^2\mathrm{d}x$}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\Delta y\big|_{x=2,\Delta x=1}=(2+1)^3-2^3=19\,,\quad \mathrm{d}y\big|_{x=2,\mathrm{d}x=1}=3\times2^2\times1=12}
+\gsqdisp{\Delta y\big|_{x=2,\Delta x=0.1}=(2+0.1)^3-2^3=1.261\,,\quad \mathrm{d}y\big|_{x=2,\mathrm{d}x=0.1}=3\times2^2\times0.1=1.2}
+\gsqdisp{\Delta y\big|_{x=2,\Delta x=0.01}=(2+0.01)^3-2^3=0.120601\,,\quad \mathrm{d}y\big|_{x=2,\mathrm{d}x=0.01}=3\times2^2\times0.01=0.12}
+\end{gsqsubflow}
+\gsqsub{(2)}{$\mathrm{d}y=-\sin x\mathrm{d}x$，$\mathrm{d}y\big|_{x=\frac{\pi}{3},\Delta x=\frac{\pi}{180}}=-\dfrac{\sqrt{3}\pi}{360}$，$\mathrm{d}y\big|_{x=\frac{\pi}{3},\Delta x=\frac{\pi}{30}}=-\dfrac{\sqrt{3}\pi}{60}$\gsqstop{}}
+\gsqsub{(3)}{$y=\dm{\begin{dcases}x^2,&x\geqslant0\\-x^2,&x<0\end{dcases}}$，$f'_-(0)={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{-x^2-0}{x-0}=0$，$f'_+(0)={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{x^2-0}{x-0}=0$}
+\begin{gsqsubflow}
+\gsqpara{所以$y$在$x=0$处可导，剩下的定义域内全段可导，因此可以直接求导\gsqstop{}}
+\gsqdisp{\text{进而}\quad y'=\begin{dcases}2x,&x\geqslant0\\-2x,&x<0\end{dcases}\,,\qquad \mathrm{d}y=\begin{dcases}2x\mathrm{d}x,&x\geqslant0\\-2x\mathrm{d}x,&x<0\end{dcases}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{计算下列近似值\gsqstop{}}
+\gsqgridtwo{1}{利用微分计算函数 $\sqrt[4]{80}$ 的近似值；}{2}{利用微分计算函数 $\sin 30^{\circ}30'$ 的近似值；}
+\gsqgridone{3}{在求球体的体积时要想使它精确到 $1\%$，问在测量球的半径时，所允许产生的相对误差是多少？}
+\gsqgridone{4}{设测得一正方形的边长为 $x=2.4$ m，且测量边长 $x$ 的绝对误差为 $\delta_{x}=0.05$ m. 求由此计算出的正方形面积的绝对误差和相对误差\gsqstop{}}
+\gsqeditornote{考试不考！}
+\gsqsolutionmark
+\gsqsub{(1)}{$f(x)\coloneqq x^{\frac{1}{4}}$，$f'(x)=\dfrac{1}{4}x^{-\frac{3}{4}}$，$f(80)=f(81-1)\approx f(81)+f'(81)(-1)=\dfrac{323}{108}\approx2.99$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$f(x)\coloneqq \sin x$，$f'(x)=\cos x$，$f(30^\circ30')=f\Bigl(\dfrac{\pi}{6}+\dfrac{\pi}{360}\Bigr)\approx f\Bigl(\dfrac{\pi}{6}\Bigr)+f'\Bigl(\dfrac{\pi}{6}\Bigr)\dfrac{\pi}{360}\approx0.5076$\gsqstop{}}
+\gsqsub{(3)}{$V=\dfrac{4}{3}\pi r^3$，$\mathrm{d}V=4\pi r^2\mathrm{d}r=\dfrac{4}{3}\pi r^3\dfrac{3\mathrm{d}r}{r}=V\dfrac{3\mathrm{d}r}{r}\Rightarrow\Bigl|\dfrac{\mathrm{d}V}{V}\Bigr|=\Bigl|\dfrac{3\mathrm{d}r}{r}\Bigr|$，$\delta_r^*=\dfrac{1}{3}\times1\%\approx0.33\%$\gsqstop{}}
+\gsqsub{(4)}{$S(x)=x^2$，$S'(x)=2x$，$S(2.4)=5.76$，$\delta_s=2\times2.4\times0.05=0.24$，$\delta_s^*=\dfrac{\delta_s}{|S(2.4)|}=\dfrac{0.24}{5.76}\approx0.042$\gsqstop{}}
+\end{gsqpairstart}

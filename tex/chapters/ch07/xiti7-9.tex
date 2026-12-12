@@ -1,0 +1,95 @@
+% !TEX root = ../../preview/xiti7-9.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% *习题 7-9 —— 参考 PDF p350–p353 上半
+\gsqsection{1}{*7-9}{By.wjz}
+\gsqeditor{本节内容只有快班要求掌握，微积分讲台的同学如果有竞赛意向也可以学一下\gsqstop{} 主要内容是二元函数的 Taylor 公式：}
+\gsqindentpara{若$f(x,y)$在点$P_0(x_0,y_0)$的某邻域$U(P_0)$内有直到$n+1$阶的连续偏导数，则对$U(P_0)$内任一点$P(x_0+\Delta x,y_0+\Delta y)$，存在相应的$\theta\in(0,1)$，使得}
+\gsqdisp{\textcolor{gsqgreen}{f(x_0+\Delta x,y_0+\Delta y)={\displaystyle \sum_{i=0}^{n}}\,\frac{1}{i!}\left(\Delta x\frac{\partial}{\partial x}+\Delta y\frac{\partial}{\partial y}\right)^{i}f(x_0,y_0)+R_n.}}
+\gsqindentpara{其中，}
+\gsqindentpara{Lagrange 型余项：$\dm{\textcolor{gsqgreen}{R_n=\frac{1}{(n+1)!}\left(\Delta x\frac{\partial}{\partial x}+\Delta y\frac{\partial}{\partial y}\right)^{n+1}f(x_0+\theta\Delta x,y_0+\theta\Delta y)}}$；}
+\gsqindentpara{Peano 型余项：$\dm{\textcolor{gsqgreen}{R_n=o\left[\left(\sqrt{(\Delta x)^2+(\Delta y)^2}\right)^n\right]}}$\gsqstop{}}
+\gsqindentpara{这里我们约定如下记号：}
+\gsqdisp{\left(\Delta x\frac{\partial}{\partial x}+\Delta y\frac{\partial}{\partial y}\right)^{m}f(x_0,y_0)=\sum_{i=0}^{m}(\Delta x)^{i}(\Delta y)^{m-i}\binom{m}{i}\frac{\partial^m f}{\partial^i x\partial^{m-i}y}\bigg|_{(x_0,y_0)}\gsqstop{}}
+\gsqindentpara{此处大家可以把$\dfrac{\partial}{\partial u}$理解为一种算子作用在后面的$f$上，其作用效果就是求偏导；外面的$m$次方就类比用二项式定理把算子展开就可以了，而不必死板地当成“求偏导”\gsqstop{}}
+\gsqindentpara{特殊地，有二元函数的 Lagrange 中值定理：}
+\gsqdisp{f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0)=f_x(x_0+\theta\Delta x,y_0+\theta\Delta y)\Delta x+f_y(x_0+\theta\Delta x,y_0+\theta\Delta y)\Delta y}
+\gsqindentpara{书上给出的记号理解起来有些不便，大家记忆的时候可以联系一元函数的 Taylor 公式\gsqstop{} 实际上，二元函数的 Taylor 公式与一元函数的类似，只不过把求导换成了对$x,y$的偏导再相加而已，这里的关系可以按照二项式展开来记\gsqstop{} 例如$\dfrac{f^{(3)}(x_0)}{3!}(x-x_0)^3$，这里变为}
+\gsqdisp{f_{xxx}(x_0,y_0)\frac{(x-x_0)^3}{3!}+\binom31 f_{xxy}(x_0,y_0)\frac{(x-x_0)^2(y-y_0)}{3!}+\binom32 f_{xyy}(x_0,y_0)\frac{(x-x_0)(y-y_0)^2}{3!}+f_{yyy}(x_0,y_0)\frac{(y-y_0)^3}{3!}}
+\gsqindentpara{其中$(x_0,y_0)$是展开点\gsqstop{} 至于更高阶的形式也类似\gsqstop{}}
+\gsqsuppexample{01}{用 Taylor 展开判断极值}{$f(x,y)$在$(0,0)$的某邻域内连续，且$\dm{\lim_{(x,y)\to(0,0)}\frac{f(x,y)-xy}{(x^2+y^2)^2}=1}$，判断$(0,0)$是否为$f$的极值点\gsqstop{}}
+\gsqanswer{$(0,0)$ 不是极值点\gsqstop{}}
+\gsqsolutionmarknote{这和我们上册接触到的同阶无穷小拟合方法是类似的，原理就是多元函数的 Taylor 展开\gsqstop{}}
+\gsqpara{由题设极限，我们可以得到$f(x,y)=xy+(x^2+y^2)^2+o[(x^2+y^2)^2]$\gsqstop{}}
+\gsqpara{接下来考虑两个路径，并根据低阶吸收高阶的原则，有}
+\gsqdisp{f(x,x)=x^2+4x^4+o(x^4)=x^2+o(x^2),\quad f(x,-x)=-x^2+4x^4+o(x^4)=-x^2+o(x^2)}
+\gsqpara{$x\to0$时，我们可以分别用$x^2$，$-x^2$来近似$f(x,x)$，$f(x,-x)$，}
+\gsqpara{显然$f(x,x)>f(0,0)=0$，$f(x,-x)<f(0,0)=0$，所以$(0,0)$不是$f$的极值点\gsqstop{}}
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{求函数 $f(x,y)=2x^{2}-xy-y^{2}-6x-3y+5$ 在点 $P(1,-2)$ 的泰勒公式\gsqstop{}}
+\gsqsolutionlead{$f(1,-2)=5$，$f_x=4x-y-6\Rightarrow f_x(1,-2)=0$，$f_y=-x-2y-3\Rightarrow f_y(1,-2)=0$，}{}
+\end{gsqpairstart}
+\gsqpara*{$\Rightarrow f_{xx}(1,-2)=4$，$f_{xy}(1,-2)=-1$，$f_{yy}(1,-2)=-2$\gsqstop{}}
+\gsqpara*{易知三阶及以上偏导数均为零，$R_2(x,y)=0$\gsqstop{}}
+\gsqdisp{\begin{aligned}f(x,y)&=f(1,-2)+(x-1)f_x(1,-2)+(y+2)f_y(1,-2)\\&\quad+\frac{1}{2!}\left[(x-1)^2f_{xx}(1,-2)+2(x-1)(y+2)f_{xy}(1,-2)+(y+2)^2f_{yy}(1,-2)\right]\\&=5+2(x-1)^2-(x-1)(y+2)-(y+2)^2.\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{求函数 $f(x,y)=\sin(x^{2}+y^{2})$ 在原点 $O(0,0)$ 处的二阶泰勒公式\gsqstop{}}
+\gsqsolutiondisp{f(O)=0,\quad f_x=2x\cos(x^2+y^2),\quad f_x(O)=0,\quad f_y=2y\cos(x^2+y^2),\quad f_y(O)=0,}
+\end{gsqpairstart}
+\gsqdisp{f_{xx}=2\cos(x^2+y^2)-4x^2\sin(x^2+y^2),\quad f_{xx}(O)=2,\quad f_{xy}=-4xy\sin(x^2+y^2),\quad f_{xy}(O)=0,}
+\gsqdisp{f_{yy}=2\cos(x^2+y^2)-4y^2\sin(x^2+y^2),\quad f_{yy}(O)=2.}
+\gsqdisp{f(x,y)=\frac12(2x^2+2y^2)+o(x^2+y^2)=x^2+y^2+o(x^2+y^2)\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{求函数 $f(x,y)=\mathrm{e}^{x}\ln(1+y)$ 在原点 $O(0,0)$ 处的三阶泰勒公式\gsqstop{}}
+\gsqsolutiondisp{f_x={\mathrm{e}}^x\ln(1+y),\quad f_y=\frac{{\mathrm{e}}^x}{1+y},\quad f_{xx}={\mathrm{e}}^x\ln(1+y),\quad f_{xy}=\frac{{\mathrm{e}}^x}{1+y},\quad f_{yy}=-\frac{{\mathrm{e}}^x}{(1+y)^2},}
+\end{gsqpairstart}
+\gsqdisp{f_{x^3}={\mathrm{e}}^x\ln(1+y),\quad f_{x^2y}=\frac{{\mathrm{e}}^x}{1+y},\quad f_{xy^2}=-\frac{{\mathrm{e}}^x}{(1+y)^2},\quad f_{y^3}=\frac{2{\mathrm{e}}^x}{(1+y)^3},}
+\gsqdisp{f_{x^4}={\mathrm{e}}^x\ln(1+y),\quad f_{x^3y}=\frac{{\mathrm{e}}^x}{1+y},\quad f_{x^2y^2}=-\frac{{\mathrm{e}}^x}{(1+y)^2},\quad f_{xy^3}=\frac{2{\mathrm{e}}^x}{(1+y)^3},\quad f_{y^4}=-\frac{6{\mathrm{e}}^x}{(1+y)^4},}
+\gsqdisp{\begin{aligned}f(x,y)&=f(0,0)+\frac{1}{1!}\left[xf_x(0,0)+yf_y(0,0)\right]+\frac{1}{2!}\left[x^2f_{xx}(0,0)+2xyf_{xy}(0,0)+y^2f_{yy}(0,0)\right]\\&\quad+\frac{1}{3!}\left[x^3f_{x^3}(0,0)+3x^2y\,f_{x^2y}(0,0)+3xy^2f_{xy^2}(0,0)+y^3f_{y^3}(0,0)\right]+R_3\\&=y+\frac12(2xy-y^2)+\frac16(3x^2y-3xy^2+2y^3)+R_3.\end{aligned}}
+\gsqpara{其中，}
+\gsqdisp{\begin{aligned}R_3&=\frac{1}{4!}\left[x^4f_{x^4}(\theta x,\theta y)+4x^3y\,f_{x^3y}(\theta x,\theta y)+6x^2y^2f_{x^2y^2}(\theta x,\theta y)+4xy^3f_{xy^3}(\theta x,\theta y)+y^4f_{y^4}(\theta x,\theta y)\right]\\&=\frac{{\mathrm{e}}^{\theta x}}{24}\left[x^4\ln(1+\theta y)+\frac{4x^3y}{1+\theta y}-\frac{6x^2y^2}{(1+\theta y)^2}+\frac{8xy^3}{(1+\theta y)^3}-\frac{6y^4}{(1+\theta y)^4}\right]\gsqstop{}\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{求函数 $f(x,y)=\mathrm{e}^{x+y}$ 在原点 $O(0,0)$ 处的 $n$ 阶泰勒公式\gsqstop{}}
+\gsqsolutionlead{令$u=x+y$，则${\mathrm{e}}^u=1+u+\dfrac{1}{2!}u^2+\dfrac{1}{3!}u^3+\cdots+\dfrac{1}{n!}u^n+\dfrac{{\mathrm{e}}^{\theta u}}{(n+1)!}u^{n+1}$，}{}
+\end{gsqpairstart}
+\gsqpara*{$\Rightarrow {\mathrm{e}}^{x+y}=1+(x+y)+\dfrac{1}{2!}(x+y)^2+\dfrac{1}{3!}(x+y)^3+\cdots+\dfrac{1}{n!}(x+y)^n+\dfrac{{\mathrm{e}}^{\theta(x+y)}}{(n+1)!}(x+y)^{n+1}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{对于函数 $\dm{f(x,y)=\sin\frac{y}{x}}$，试证：\gsqdisp{\left(x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}\right)^{m}f(x,y)=0.}}
+\gsqsolutionlead{因为$\dm{\left(x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}\right)f(x,y)=x\cos\frac{y}{x}\cdot\left(-\frac{y}{x^2}\right)+y\cos\frac{y}{x}\cdot\frac1x\equiv0}$，}{}
+\end{gsqpairstart}
+\gsqpara*{所以当$k>1$时，有$\dm{\left(x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}\right)^{k}f(x,y)=\left(x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}\right)^{k-1}\left(x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}\right)f(x,y)\equiv0}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{设 $f(x,y)$ 为具有 $m$ 阶连续偏导数的 $k$ 次齐次函数，证明：\gsqdisp{\left(x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}\right)^{m}f(x,y)=k(k-1)\cdots(k-m+1)f(x,y)\gsqstop{}}}
+\gsqeditornote{本题有一定难度，我们用归纳法证明\gsqstop{} (不用归纳法的方法打起来十分麻烦，就不写了)}
+\gsqsolutionmarknote{我们先证明一个\gsqgreen{引理}：}
+\end{gsqpairstart}
+\begin{gsqbox}
+\gsqpara{设函数$f(x,y)$有连续的$n$阶导数，则函数$g(t)=f(a+ht,b+kt)$的$n$阶导数为}
+\gsqdisp{\frac{\mathrm{d}^n}{\mathrm{d}t^n}g(t)=\left(h\frac{\partial}{\partial x}+k\frac{\partial}{\partial y}\right)^{n}f(a+ht,b+kt)\gsqstop{}}
+\end{gsqbox}
+\gsqpara*{当$n=1$时，有}
+\gsqdisp{\begin{aligned}\frac{\mathrm{d}g(t)}{\mathrm{d}t}&=\frac{\partial f}{\partial x}\frac{\mathrm{d}x}{\mathrm{d}t}+\frac{\partial f}{\partial y}\frac{\mathrm{d}y}{\mathrm{d}t}\\&=h\frac{\partial f}{\partial x}+k\frac{\partial f}{\partial y}=\left(h\frac{\partial}{\partial x}+k\frac{\partial}{\partial y}\right)^{1}f(a+ht,b+kt)\end{aligned}}
+\gsqpara*{假设当$n=l$时也成立，考察$n=l+1$，则}
+\gsqdisp{\begin{aligned}\frac{\mathrm{d}^{l+1}g(t)}{\mathrm{d}t^{l+1}}&=\frac{\mathrm{d}}{\mathrm{d}t}\left[\frac{\mathrm{d}^{l}g(t)}{\mathrm{d}t^{l}}\right]=\frac{\mathrm{d}}{\mathrm{d}t}\left[\left(h\frac{\partial}{\partial x}+k\frac{\partial}{\partial y}\right)^{l}f(a+ht,b+kt)\right]\\&=h\frac{\partial}{\partial x}\left[\left(h\frac{\partial}{\partial x}+k\frac{\partial}{\partial y}\right)^{l}f(a+ht,b+kt)\right]+k\frac{\partial}{\partial y}\left[\left(h\frac{\partial}{\partial x}+k\frac{\partial}{\partial y}\right)^{l}f(a+ht,b+kt)\right]\\&=\left(h\frac{\partial}{\partial x}+k\frac{\partial}{\partial y}\right)^{l+1}f(a+ht,b+kt)\end{aligned}}
+\gsqpara*{归纳成立，引理得证\gsqstop{}}
+\gsqpara*{令$g(t)=f(tx,ty)$，则有}
+\gsqdisp{\frac{\mathrm{d}^{m}g(t)}{\mathrm{d}t^{m}}=\frac{\mathrm{d}^{m}}{\mathrm{d}t^{m}}\left[t^{k}f(x,y)\right]=k(k-1)\cdots(k-m+1)t^{k-m}f(x,y)}
+\gsqpara*{由引理，有}
+\gsqdisp{\frac{\mathrm{d}^{m}g(t)}{\mathrm{d}t^{m}}=\left(x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}\right)^{m}f(tx,ty)}
+\gsqpara*{取$t=1$，则}
+\gsqdisp{\left.\frac{\mathrm{d}^{m}g(t)}{\mathrm{d}t^{m}}\right|_{t=1}=\left(x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}\right)^{m}f(x,y)}
+\gsqpara*{故}
+\gsqdisp{\left(x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}\right)^{m}f(x,y)=k(k-1)\cdots(k-m+1)f(x,y)\gsqstop{}}
+\gsqpara*{Q.E.D.}
+\gsqpara{有点将\gsqsuppref{64} 的齐次函数推广到$m$阶导的意思(或许)\gsqstop{}}

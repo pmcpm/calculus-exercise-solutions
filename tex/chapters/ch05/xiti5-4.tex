@@ -1,0 +1,211 @@
+% !TEX root = ../../preview/xiti5-4.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 5-4 —— 参考 PDF p.228 中部–p.237 上部
+%% 习题 5-4 —— 教材 p.376（物理页 390；p.391 为正文，无习题）
+%% 注：教材第 5 题（e^x cos x 展开）的解析在解析册 p237 页首（5-4 的最后一题）\gsqstop{}
+\gsqsection{1}{5-4}{By.gwx}
+\gsqeditor{本节主要介绍的部分可以分为一个板块：\gsqred{泰勒级数的求解与运用}\gsqstop{} 泰勒级数和泰勒展开有相同之处，泰勒级数是 $n\to\infty$ 时的泰勒展开式\gsqstop{}}
+\gsqindentpara{在本节中，需要掌握如何将函数展开成幂级数与应用，这一部分均有固定流程：先形式上写出幂级数(泰勒级数)、确定收敛半径、确定收敛区间中的余项极限、检查端点处是否收敛、\gsqred{检查端点是否在幂级数的自然定义域内}\gsqstop{}}
+\gsqindentpara{同时，幂级数展开还有一些其它运用，如近似计算、表示非初等函数、三角函数分析定义、欧拉公式\gsqstop{} 其实这一部分考察不多，不过提到的欧拉公式还是很有用的，在一些其他分析和计算的题目中，合理运用欧拉公式有利于快速解题\gsqstop{}}
+\gsqindentpara{对于近似运算，一般而言考试很少考到很难的题目，甚至很少出现在正式考试中，因为难度太大对运算量要求过大(高数考试是不能使用计算器的噢)\gsqstop{} 不过其他种类的近似计算和近似求解的方法有很多，如：Lagrange 插值多项式、二分法、Newton 迭代法、弦割法、外推法、Newton-Cotes 求积公式[(复化)梯形公式、(复化)Simpson 公式、(复化)Cotes 公式、Romberg 方法]、Gauss 型求积公式(Gauss-Legendre 求积公式)\gsqstop{} 感兴趣的话可以根据这些名词自行查询，不过考试几乎用不到\gsqstop{}}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{将下列函数展开成 $x$ 的幂级数，并求展开式成立的区间\gsqstop{}}
+\gsqgridtwo{1}{$\sinh x=\dfrac{\mathrm{e}^{x}-\mathrm{e}^{-x}}{2}$；}{2}{$\ln(2+x)$；}
+\gsqgridtwo{3}{$\sin^{2}x$；}{4}{$\dfrac{1}{9+x^{2}}$；}
+\gsqgridtwo{5}{$\dfrac{1}{(1+x)^{2}}$；}{6}{$\dfrac{1}{x^{2}-5x+6}$；}
+\gsqgridtwo{7}{$(1+x)\ln(1+x)$；}{8}{$\ln(1+x-2x^{2})$\gsqstop{}}
+\gsqsolutionmarknote{求解幂级数的收敛域的一般步骤：确定收敛域中心，求解收敛半径，判断端点敛散性\gsqstop{}}
+\gsqsub{(1)}{根据泰勒展开式，先形式上写出泰勒级数(即麦克劳林级数)的展开式\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{{\mathrm{e}}^{x}=1+x+\frac{1}{2}x^{2}+\cdots=\sum_{n=0}^{\infty}\frac{x^{n}}{n!}\,,\ x\in(-\infty,+\infty)\,,\quad {\mathrm{e}}^{-x}=\sum_{n=0}^{\infty}\frac{(-x)^{n}}{n!}\,,\ x\in(-\infty,+\infty)\gsqstop{}}
+\gsqdisp{\sinh x=\frac{{\mathrm{e}}^{x}-{\mathrm{e}}^{-x}}{2}=\frac{1}{2}\left(\sum_{n=0}^{\infty}\frac{x^{n}}{n!}-\sum_{n=0}^{\infty}\frac{(-x)^{n}}{n!}\right)=\sum_{n=1}^{\infty}\frac{x^{2n-1}}{(2n-1)!}\,,\ x\in(-\infty,+\infty)\gsqstop{}}
+\gsqeditornote{对于包含求和 $\Sigma$ 或连乘 $\Pi$ 的式子，如果直接书写求和和式的加减有困难，可以先书写前几项，观察一下规律，再整合进行书写\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{令 $f(x)=\ln(2+x)$，则 $\dm{f'(x)=\frac{1}{2+x}=\frac{1}{2}\cdot\frac{1}{1-\left(-\frac{1}{2}x\right)}}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{根据等比级数，由于 $\dm{\frac{1}{1-x}=1+x+x^{2}+\ldots=\sum_{n=0}^{\infty}x^{n}}$，$x\in(-1,1)$，}
+\gsqpara{故 $\dm{f'(x)=\frac{1}{2}\cdot\frac{1}{1-\left(-\frac{1}{2}x\right)}=\frac{1}{2}\sum_{n=0}^{\infty}\left(-\frac{1}{2}x\right)^{n}}$，$x\in(-2,2)$，对两侧做定积分，可得}
+\gsqdisp{\begin{aligned}f(x)&=f(x)-f(0)+f(0)=\int_{0}^{x}\frac{1}{2}\sum_{n=0}^{\infty}\left(-\frac{1}{2}x\right)^{n}\mathrm{d}x+f(0)=\frac{1}{2}\sum_{n=0}^{\infty}\int_{0}^{x}\left(-\frac{1}{2}x\right)^{n}\mathrm{d}x+\ln2\\&=\frac{1}{2}\sum_{n=0}^{\infty}-2\cdot\frac{\left(-\frac{1}{2}x\right)^{n+1}}{n+1}+\ln2=\sum_{n=1}^{\infty}-\frac{\left(-\frac{1}{2}x\right)^{n}}{n}+\ln2=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n\cdot2^{n}}\cdot x^{n}+\ln2\,,\ x\in(-2,2)\end{aligned}}
+\gsqpara{当 $x=2$ 时，$\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n\cdot2^{n}}x^{n}=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}}$ 收敛；}
+\gsqpara{当 $x=-2$ 时，$\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n2^{n}}\cdot x^{n}=\sum_{n=1}^{\infty}-\frac{1}{n}}$ 发散\gsqstop{} 故收敛域为 $(-2,2]$\gsqstop{}}
+\gsqpara{综上，$\dm{\ln(2+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n2^{n}}x^{n}+\ln2}$，$x\in(-2,2]$}
+\gsqnotice{本题不能先利用 $\ln(1+x)$ 的展开式，然后令 $t=x+1$，求得 $\ln(x+2)$ 的展开式，因为此时幂级数是关于 $(x+1)$ 的，而不是关于 $x$ 的\gsqstop{} 不过可以利用幂级数的可微性和可积性，换个方法进行求解，如上所示\gsqstop{}}
+\gsqpara{另外，进行幂级数自变量变换时，自变量的取值范围比较重要，当然也很简单\gsqstop{}}
+\gsqpara{\gsqbblue{[幂级数变量代换例] $\dm{\frac{1}{1-x}=\sum_{n=0}^{\infty}x^{n}}$，$x\in(-1,1)$}}
+\gsqpara{令 $x=-\frac{1}{2}t$，则 $\dm{\frac{1}{1-\left(-\frac{1}{2}t\right)}=\sum_{n=0}^{\infty}\left(-\frac{1}{2}t\right)^{n}}$，$-\frac{1}{2}t\in(-1,1)$，即 $\dm{\frac{1}{1-\left(-\frac{1}{2}t\right)}=\sum_{n=0}^{\infty}\left(-\frac{1}{2}t\right)^{n}}$，$t\in(-2,2)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$\dm{\cos x=\sum_{n=0}^{\infty}(-1)^{n}\frac{x^{2n}}{(2n)!}}$，$x\in(-\infty,+\infty)$，}
+\begin{gsqsubflow}
+\gsqdisp{\sin^{2}x=\frac{1}{2}-\frac{1}{2}\cos2x=\frac{1}{2}-\frac{1}{2}\sum_{n=0}^{\infty}(-1)^{n}\frac{(2x)^{2n}}{(2n)!}=\sum_{n=1}^{\infty}(-1)^{n-1}\frac{(2x)^{2n}}{2(2n)!}\,,\ x\in(-\infty,+\infty)}
+\end{gsqsubflow}
+\gsqsub{(4)}{由等比级数的和，可得 $\dm{\frac{1}{1+x}=1+(-x)+(-x)^{2}+\cdots=\sum_{n=0}^{\infty}(-x)^{n}}$，$x\in(-1,1)$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\frac{1}{9+x^{2}}=\frac{1}{9}\cdot\frac{1}{1+\frac{x^{2}}{9}}=\frac{1}{9}\sum_{n=0}^{\infty}\left(-\frac{x^{2}}{9}\right)^{n}=\sum_{n=0}^{\infty}\frac{x^{2n}}{9^{n+1}}(-1)^{n}\,,\ x\in(-3,3)\gsqstop{}}
+\gsqpara{代入端点，均不收敛，故幂级数展开即为上式\gsqstop{}}
+\gsqnotice{收敛半径的求解：对于 $\frac{1}{1+x}$ 的收敛域为 $x\in(-1,1)$，故令 $x=\frac{t^{2}}{9}\in(-1,1)$，则 $t\in(-3,3)$，也即 $\frac{1}{9+x^{2}}$ 的收敛区间为 $x\in(-3,3)$\gsqstop{} 此时再检验端点处是否符合即可\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{由于 $\dm{\frac{1}{1+x}=1+(-x)+(-x)^{2}+\cdots=\sum_{n=0}^{\infty}(-x)^{n}}$，$x\in(-1,1)$}
+\begin{gsqsubflow}
+\gsqdisp{\frac{1}{(1+x)^{2}}=\left(-\frac{1}{1+x}\right)'=\left(\sum_{n=0}^{\infty}-(-x)^{n}\right)'=\sum_{n=0}^{\infty}(n+1)(-x)^{n}\,,\ x\in(-1,1)\gsqstop{}}
+\gsqpara{代入端点，均不收敛，故幂级数展开即为上式\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{由于 $\dm{\frac{1}{1-x}=1+x+x^{2}+\ldots=\sum_{n=0}^{\infty}x^{n}}$，$x\in(-1,1)$，}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\frac{1}{x^{2}-5x+6}&=\frac{1}{(x-2)(x-3)}=\frac{1}{x-3}-\frac{1}{x-2}=\frac{1}{2}\cdot\frac{1}{1-\frac{x}{2}}-\frac{1}{3}\cdot\frac{1}{1-\frac{x}{3}}\\&=\frac{1}{2}\sum_{n=0}^{\infty}\left(\frac{x}{2}\right)^{n}-\frac{1}{3}\sum_{n=0}^{\infty}\left(\frac{x}{3}\right)^{n}=\sum_{n=0}^{\infty}\left(\frac{1}{2^{n+1}}-\frac{1}{3^{n+1}}\right)x^{n}\,,\ x\in(-2,2)\end{aligned}}
+\gsqpara{代入端点，均不收敛，故幂级数展开即为上式\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(7)}{设 $f(x)=(1+x)\ln(1+x)$，则 $f'(x)=\ln(1+x)+1$}
+\begin{gsqsubflow}
+\gsqpara{而 $\dm{\frac{1}{1+x}=1+(-x)+(-x)^{2}+\cdots=\sum_{n=0}^{\infty}(-x)^{n}}$，$x\in(-1,1)$，}
+\gsqdisp{\ln(1+x)=\int_{0}^{x}\frac{1}{1+x}\mathrm{d}x=\int_{0}^{x}\sum_{n=0}^{\infty}(-x)^{n}\mathrm{d}x=\sum_{n=0}^{\infty}\frac{(-1)^{n}x^{n+1}}{n+1}=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{n}}{n}\,,\ x\in(-1,1)}
+\gsqpara{所以 $\dm{f'(x)=\ln(1+x)+1=1+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{n}}{n}}$，$x\in(-1,1)$\gsqstop{}}
+\gsqdisp{f(x)=\int_{0}^{x}f'(x)\mathrm{d}x+f(0)=\int_{0}^{x}1+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{n}}{n}\mathrm{d}x=x+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{n+1}}{n(n+1)}\,,\ x\in(-1,1)}
+\gsqpara{当 $x=1$ 时，$\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{n+1}}{n(n+1)}=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n(n+1)}}$，此时级数绝对收敛；}
+\gsqpara{当 $x=-1$ 时，$\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{n+1}}{n(n+1)}=\sum_{n=1}^{\infty}\frac{1}{n(n+1)}=1}$，此时级数收敛，但是不在函数定义域内，}
+\gsqpara{$f(x)=(1+x)\ln(1+x)$，$x\in(-1,+\infty)$，故舍去\gsqstop{}}
+\gsqpara{综上，$\dm{f(x)=x+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{n+1}}{n(n+1)}}$，$x\in(-1,1]$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(8)}{$\dm{\ln(1+x-2x^{2})=\ln(-2x-1)(x-1)=\ln(1-x)+\ln(2x+1)}$，$x\in\left(-\frac{1}{2},1\right)$}
+\begin{gsqsubflow}
+\gsqpara{由于 $\dm{\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{n}}{n}}$，$x\in(-1,1]$，则}
+\gsqdisp{\ln(1-x)=\sum_{n=1}^{\infty}-\frac{x^{n}}{n}\,,\ x\in(-1,1)\,,\quad\ln(1+2x)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}(2x)^{n}}{n}\,,\ x\in\left(-\frac{1}{2},\frac{1}{2}\right)}
+\gsqdisp{\ln(1+x-2x^{2})=\sum_{n=1}^{\infty}-\frac{x^{n}}{n}+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}(2x)^{n}}{n}=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}2^{n}-1}{n}x^{n}\,,\ x\in\left(-\frac{1}{2},\frac{1}{2}\right)}
+\gsqpara{代入 $x=\frac{1}{2}$，$\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n-1}2^{n}-1}{n}x^{n}=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}-\frac{1}{n\cdot2^{n}}}$ 收敛\gsqstop{}}
+\gsqpara{故 $\dm{\ln(1+x-2x^{2})=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}2^{n}-1}{n}x^{n}}$，$x\in\left(-\frac{1}{2},\frac{1}{2}\right]$\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{2}{将下列函数在给定点 $x_{0}$ 处展开成 $x-x_{0}$ 的幂级数，并求展开式成立的区间\gsqstop{}}
+\gsqgridtwo{1}{$\sqrt{x}$，$x_{0}=1$；}{2}{$\ln x$，$x_{0}=3$；}
+\gsqgridtwo{3}{$\cos x$，$x_{0}=-\dfrac{\pi}{3}$；}{4}{$\dfrac{1}{x}$，$x_{0}=3$；}
+\gsqgridtwo{5}{$\sin 2x$，$x_{0}=\dfrac{\pi}{2}$；}{6}{$\dfrac{1}{x^{2}+3x+2}$，$x_{0}=-4$\gsqstop{}}
+\gsqsolutionmarknote{在特定位置进行幂级数展开，基本操作差不多\gsqstop{}}
+\gsqsub{(1)}{由于 $\dm{(1+x)^{\alpha}=1+\alpha x+\cdots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^{n}+\cdots}$，$x\in(-1,1)$，故形如 $(1+x)^{\alpha}$ 的收敛半径为 1.}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{该幂级数展开，端点是否在收敛域内与 $\alpha$ 取值相关，故该题的端点敛散性需要单独考察\gsqstop{}}
+\gsqdisp{\begin{aligned}\sqrt{x}&=\sqrt{(x-1)+1}=\left[(x-1)+1\right]^{\frac{1}{2}}\qquad\text{\gsqbblue{(收敛区间中点为 1)}}\\&=1+\frac{1}{2}(x-1)+\frac{1}{2}\cdot\left(-\frac{1}{2}\right)\cdot\frac{(x-1)^{2}}{2!}+\frac{1}{2}\cdot\left(-\frac{1}{2}\right)\cdot\left(-\frac{3}{2}\right)\cdot\frac{(x-1)^{3}}{3!}+\cdots\\&\quad+\frac{1}{2}\cdot(-1)^{n-1}\cdot\frac{(2n-3)!!}{2^{n-1}}\cdot\frac{(x-1)^{n}}{n!}+\cdots\\&=1+\frac{x-1}{2}+\sum_{n=2}^{\infty}(-1)^{n-1}\frac{(2n-3)!!}{2^{n}n!}(x-1)^{n}=1+\frac{x-1}{2}+\sum_{n=2}^{\infty}(-1)^{n-1}\frac{(2n-3)!!}{(2n)!!}(x-1)^{n}\,,\ x\in(0,2)\end{aligned}}
+\gsqpara{对端点值进行检验\gsqstop{} 当 $x=0$ 时，$\dm{1+\frac{x-1}{2}+\sum_{n=2}^{\infty}(-1)^{n-1}\frac{(2n-3)!!}{(2n)!!}(x-1)^{n}=\frac{1}{2}-\sum_{n=2}^{\infty}\frac{(2n-3)!!}{(2n)!!}}$\gsqstop{}}
+\gsqpara{\gsqred{\textbf{根据 Raabe 判别法：}}}
+\gsqdisp{\lim_{n\to\infty}n\left(\left|\frac{a_{n}}{a_{n+1}}\right|-1\right)=\lim_{n\to\infty}n\left(\left|\frac{(2n-3)!!}{(2n)!!}\frac{(2n+2)!!}{(2n-1)!!}\right|-1\right)=\lim_{n\to\infty}n\left|\frac{2n+2}{2n-1}-1\right|=\lim_{n\to\infty}\frac{3n}{2n-1}=\frac{3}{2}>1}
+\gsqpara{故级数 $\dm{\sum_{n=2}^{\infty}\frac{(2n-3)!!}{(2n)!!}}$ 绝对收敛，$x=0$ 位于收敛域内\gsqstop{}}
+\gsqpara{当 $x=2$ 时，$\dm{1+\frac{x-1}{2}+\sum_{n=2}^{\infty}(-1)^{n-1}\frac{(2n-3)!!}{(2n)!!}(x-1)^{n}=\frac{3}{2}+\sum_{n=2}^{\infty}(-1)^{n-1}\frac{(2n-3)!!}{(2n)!!}}$\gsqstop{}}
+\gsqpara{由于级数 $\dm{\sum_{n=2}^{\infty}\frac{(2n-3)!!}{(2n)!!}}$ 绝对收敛，故级数 $\dm{\sum_{n=2}^{\infty}(-1)^{n-1}\frac{(2n-3)!!}{(2n)!!}}$ 收敛\gsqstop{}}
+\gsqpara{综上，$\dm{\sqrt{x}=1+\frac{x-1}{2}+\sum_{n=2}^{\infty}(-1)^{n-1}\frac{(2n-3)!!}{(2n)!!}(x-1)^{n}}$，$x\in[0,2]$\gsqstop{}}
+\gsqpara{$(1+x)^{\alpha}$ 的幂级数展开式证明参考例 4.5，是证明幂级数展开的标准步骤\gsqstop{}}
+\gsqeditornote{这种题目的端点处，检验端点处的幂级数展开是否收敛过于复杂，真正解题的时候不太好想；编者的经验是，一般而言，进行直接替换时，原端点相对应的现端点，敛散性不变\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{由于 $\dm{\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{n}}{n}}$，$x\in(-1,1]$}
+\begin{gsqsubflow}
+\gsqdisp{\ln x=\ln\left[(x-3)+3\right]=\ln\left[\frac{(x-3)}{3}+1\right]+\ln3=\ln3+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}(x-3)^{n}}{n\cdot3^{n}}\,,\ x\in(0,6)}
+\gsqpara{当 $x=6$ 时，$\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n-1}(x-3)^{n}}{n3^{n}}=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}}$ 收敛；$x=0$ 不在定义域内\gsqstop{}}
+\gsqpara{综上，$\dm{\ln x=\ln3+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}(x-3)^{n}}{n3^{n}}}$，$x\in(0,6]$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$\dm{\cos x=\sum_{n=0}^{\infty}(-1)^{n}\frac{x^{2n}}{(2n)!}}$，$x\in(-\infty,\infty)$，$\dm{\sin x=\sum_{n=0}^{\infty}(-1)^{n}\frac{x^{2n+1}}{(2n+1)!}}$，$x\in(-\infty,+\infty)$，}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\text{所以}\cos x&=\cos\left[\left(x+\frac{\pi}{3}\right)-\frac{\pi}{3}\right]=\frac{1}{2}\cos\left(x+\frac{\pi}{3}\right)+\frac{\sqrt{3}}{2}\sin\left(x+\frac{\pi}{3}\right)\\&=\frac{1}{2}\sum_{n=0}^{\infty}(-1)^{n}\frac{\left(x+\frac{\pi}{3}\right)^{2n}}{(2n)!}+\frac{\sqrt{3}}{2}\sum_{n=0}^{\infty}(-1)^{n}\frac{\left(x+\frac{\pi}{3}\right)^{2n+1}}{(2n+1)!}\,,\ x\in(-\infty,+\infty)\end{aligned}}
+\gsqpara{整理可得 $\dm{\cos x=\frac{1}{2}\sum_{n=0}^{\infty}(-1)^{n}\left[\frac{\left(x+\frac{\pi}{3}\right)^{2n}}{(2n)!}+\sqrt{3}\frac{\left(x+\frac{\pi}{3}\right)^{2n+1}}{(2n+1)!}\right]}$，$x\in(-\infty,+\infty)$}
+\end{gsqsubflow}
+\gsqsub{(4)}{由于 $\dm{\frac{1}{1+x}=1+(-x)+(-x)^{2}+\cdots=\sum_{n=0}^{\infty}(-x)^{n}}$，$x\in(-1,1)$}
+\begin{gsqsubflow}
+\gsqdisp{\frac{1}{x}=\frac{1}{(x-3)+3}=\frac{1}{3}\cdot\frac{1}{\frac{x-3}{3}+1}=\frac{1}{3}\sum_{n=0}^{\infty}\left(-\frac{x-3}{3}\right)^{n}\,,\ x\in(0,6)}
+\gsqpara{经检验，端点处不收敛，故即为上式\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{由于 $\dm{\sin x=\sum_{n=0}^{\infty}(-1)^{n}\frac{x^{2n+1}}{(2n+1)!}}$，$x\in(-\infty,+\infty)$，所以}
+\begin{gsqsubflow}
+\gsqdisp{\sin2x=-\sin2\left(x-\frac{\pi}{2}\right)=-\sum_{n=0}^{\infty}(-1)^{n}\frac{\left[2\left(x-\frac{\pi}{2}\right)\right]^{2n+1}}{(2n+1)!}=\sum_{n=1}^{\infty}(-1)^{n}\frac{2^{2n-1}\left(x-\frac{\pi}{2}\right)^{2n-1}}{(2n-1)!}\,,\ x\in(-\infty,+\infty)}
+\end{gsqsubflow}
+\gsqsub{(6)}{$\dm{\frac{1}{1-x}=\sum_{n=0}^{\infty}x^{n}}$，$x\in(-1,1)$}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\frac{1}{x^{2}+3x+2}&=\frac{1}{(x+4)^{2}-5(x+4)+6}=\frac{1}{\left[(x+4)-2\right]\left[(x+4)-3\right]}=\frac{1}{(x+4)-3}-\frac{1}{(x+4)-2}\\&=\frac{1}{3}\cdot\frac{1}{\frac{x+4}{3}-1}-\frac{1}{2}\cdot\frac{1}{\frac{x+4}{2}-1}=\frac{1}{2}\cdot\frac{1}{1-\frac{x+4}{2}}-\frac{1}{3}\cdot\frac{1}{1-\frac{x+4}{3}}=\frac{1}{2}\sum_{n=0}^{\infty}\left(\frac{x+4}{2}\right)^{n}-\frac{1}{3}\sum_{n=0}^{\infty}\left(\frac{x+4}{3}\right)^{n}\\&=\sum_{n=0}^{\infty}\left[\left(\frac{1}{2}\right)^{n+1}-\left(\frac{1}{3}\right)^{n+1}\right](x+4)^{n}\,,\ x\in(-6,-2)\gsqstop{}\end{aligned}}
+\gsqpara{经检验，端点处不收敛，故即为上式\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{3}{利用函数的幂级数展开式求下列各数的近似值\gsqstop{}}
+\gsqgridfour{1}{$\ln 3$（误差不超过 $10^{-4}$）；}{2}{$\sqrt{\mathrm{e}}$（误差不超过 $10^{-3}$）；}{3}{$\sqrt[3]{500}$（误差不超过 $10^{-3}$）；}{4}{$\sin 3^{\circ}$（误差不超过 $10^{-5}$）\gsqstop{}}
+\gsqeditornote{用幂级数展开求取近似值，此类题目在往年考题中较少出现，因为计算量太大\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{由于 $\dm{\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{n}}{n}}$，$x\in(-1,1]$，$\dm{\ln(1-x)=\sum_{n=1}^{\infty}-\frac{x^{n}}{n}}$，$x\in[-1,1)$}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{故 $\dm{\ln\frac{1+x}{1-x}=\ln(1+x)-\ln(1-x)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{n}+x^{n}}{n}=\sum_{n=1}^{\infty}\frac{2\cdot x^{2n-1}}{2n-1}}$，$x\in(-1,1)$}
+\gsqpara{令 $\dm{\frac{1+x}{1-x}=3}$，解得 $x=\frac{1}{2}$，代入上式，得 $\dm{\ln3=\sum_{n=1}^{\infty}\frac{\left(\frac{1}{2}\right)^{2n-2}}{2n-1}}$，$\dm{|r_{n}|=\sum_{k=n+1}^{\infty}\frac{\left(\frac{1}{2}\right)^{2k-2}}{2k-1}}$}
+\gsqpara{下面计算 $|r_{n}|<10^{-4}$ 时 $n$ 的取值\gsqstop{}}
+\gsqpara{当 $k>n+1$ 时，$\frac{1}{2k-1}<\frac{1}{2n+1}$，故}
+\gsqdisp{|r_{n}|=\sum_{k=n+1}^{\infty}\frac{\left(\frac{1}{2}\right)^{2k-2}}{2k-1}<\sum_{k=n+1}^{\infty}\frac{\left(\frac{1}{2}\right)^{2k-2}}{2n+1}=\frac{{\displaystyle \sum_{k=n}^{\infty}}\,\left(\frac{1}{4}\right)^{k}}{2n+1}=\frac{\left(\frac{1}{4}\right)^{n}{\displaystyle \sum_{k=0}^{\infty}}\,\left(\frac{1}{4}\right)^{k}}{2n+1}=\frac{\left(\frac{1}{4}\right)^{n}\frac{4}{3}}{2n+1}<10^{-4}}
+\gsqpara{只要 $n=6$ 就满足 $|r_{n}|<10^{-4}$\gsqstop{} 将 $n=6$ 代入，得到}
+\gsqdisp{\ln3\approx\sum_{n=1}^{6}\frac{\left(\frac{1}{2}\right)^{2n-2}}{2n-1}=\frac{1}{1}+\frac{1}{3\cdot4}+\frac{1}{5\cdot16}+\frac{1}{7\cdot64}+\frac{1}{9\cdot256}+\frac{1}{11\cdot1024}\approx1.0986}
+\gsqeditornote{这类近似 $\ln x$ 的题目有惯常方法，就是利用 $\ln\frac{1+x}{1-x}$ 来求解\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{由于 $\dm{{\mathrm{e}}^{x}=\sum_{n=0}^{\infty}\frac{x^{n}}{n!}}$，所以 $\dm{{\mathrm{e}}=\sum_{n=0}^{\infty}\frac{1}{n!}=\sum_{k=0}^{n}\frac{1}{k!}+\sum_{k=n+1}^{\infty}\frac{1}{k!}=A_{1}+|r_{n1}|<3}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{进而 $|r_{n1}|=\dm{\sum_{k=n+1}^{\infty}\frac{1}{k!}}$，从而 $\sqrt{{\mathrm{e}}}=A+|r_{n}|$，$A=\sqrt{A_{1}}$，}
+\gsqdisp{|r_{n}|=\sqrt{{\mathrm{e}}}-A=\sqrt{A_{1}+|r_{n1}|}-\sqrt{A_{1}}=\frac{|r_{n1}|}{\sqrt{A_{1}+|r_{n1}|}+\sqrt{A_{1}}}<\frac{|r_{n1}|}{2\sqrt{A_{1}}}<\frac{|r_{n1}|}{2\sqrt{2}}<10^{-3}\gsqstop{}}
+\gsqdisp{\text{又 }|r_{n1}|=\sum_{k=n+1}^{\infty}\frac{1}{k!}<\frac{1}{(n+1)!}\sum_{k=0}^{\infty}\left(\frac{1}{n+1}\right)^{k}=\frac{1}{(n+1)!}\cdot\frac{n+1}{n}=\frac{1}{n!\cdot n}<2\sqrt{2}\times10^{-3},}
+\gsqpara{解得，只要 $n=5$ 就满足 $|r_{n}|<10^{-3}$\gsqstop{}}
+\gsqdisp{\text{故 }{\mathrm{e}}\approx\sum_{n=0}^{5}\frac{1}{n!}=1+1+\frac{1}{2}+\frac{1}{6}+\frac{1}{24}+\frac{1}{120}\approx2.7167\,,\quad\sqrt{{\mathrm{e}}}\approx\sqrt{2.7167}\approx1.648.}
+\end{gsqsubflow}
+\gsqsub{(3)}{$\dm{\sqrt[3]{500}=8\sqrt[3]{\frac{500}{512}}=8\sqrt[3]{\frac{125}{128}}=8\sqrt[3]{1-\frac{3}{128}}}$}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}(1+x)^{\frac{1}{3}}&=1+\frac{x}{3}+\frac{1}{2}\cdot\frac{1}{3}\cdot\left(-\frac{2}{3}\right)x^{2}+\cdots+\frac{1}{n!}\cdot\frac{1}{3}\cdot\left(-\frac{2}{3}\right)\cdot\left(-\frac{5}{3}\right)\cdots\left(-\frac{3n-4}{3}\right)x^{n}+\cdots\\&=1+\frac{x}{3}+\frac{1}{2}\cdot\frac{1}{3}\cdot\left(-\frac{2}{3}\right)x^{2}+\cdots+\frac{1}{n!}\cdot\left(\frac{1}{3}\right)^{n}\cdot(-1)^{n-1}\cdot[2\cdot5\cdot8\cdots(3n-4)]x^{n}+\cdots\\&\qquad x\in(-1,1)\end{aligned}}
+\gsqdisp{|r_{n}|=\left|\sum_{k=n+1}^{\infty}\frac{1}{k!}\cdot\left(\frac{1}{3}\right)^{k}\cdot(-1)^{k-1}[2\cdot5\cdot8\cdots(3k-4)]x^{k}\right|\,,\ x\in(-1,1)\gsqstop{}}
+\gsqdisp{|r_{n}|<\left|\sum_{k=n+1}^{\infty}\frac{1}{k!}\left(\frac{1}{3}\right)^{k}(-1)^{k-1}[3\cdot6\cdot9\cdots(3k-3)]x^{k}\right|<\left|\sum_{k=n+1}^{\infty}\frac{(-1)^{k-1}}{3k}x^{k}\right|\,,\ x\in(-1,1)}
+\gsqpara{令 $x=-\frac{3}{128}$，由于 $k>n$，所以 $\dm{|r_{n}|<\left|\sum_{k=n+1}^{\infty}\frac{(-1)^{k-1}}{3k}\left(-\frac{3}{128}\right)^{k}\right|<\frac{1}{3n}\sum_{k=n+1}^{\infty}\left(\frac{3}{128}\right)^{k}}$，$x\in(-1,1)$\gsqstop{}}
+\gsqdisp{|r_{n}|<\frac{1}{3n}\sum_{k=n+1}^{\infty}\left(\frac{3}{128}\right)^{k}=\frac{1}{3n}\left(\frac{3}{128}\right)^{n+1}\sum_{k=0}^{\infty}\left(\frac{3}{128}\right)^{k}=\frac{1}{3n}\cdot\frac{128}{125}\cdot\left(\frac{3}{128}\right)^{n+1}}
+\gsqpara{根据题意，$8|r_{n}|<10^{-3}$，进而 $|r_{n}|=\dm{\frac{1}{3n}\cdot\frac{128}{125}\cdot\left(\frac{3}{128}\right)^{n+1}<\frac{1}{8000}}$}
+\gsqpara{当 $n=2$ 时，满足上述不等式，$\dm{(1+x)^{\frac{1}{3}}\approx1+\frac{x}{3}+\frac{1}{2}\cdot\frac{1}{3}\cdot\left(-\frac{2}{3}\right)x^{2}=1+\frac{x}{3}-\frac{1}{9}x^{2}}$，$x\in(-1,1)$，}
+\gsqpara{所以 $\dm{\sqrt[3]{500}=8\sqrt[3]{1-\frac{3}{128}}\approx8\left(1-\frac{1}{3}\cdot\frac{3}{128}-\frac{1}{9}\cdot\frac{3}{128}\cdot\frac{3}{128}\right)\approx7.9370}$}
+\gsqnotice{参考答案有问题\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{由于 $\dm{\sin x=\sum_{n=0}^{\infty}(-1)^{n}\frac{x^{2n+1}}{(2n+1)!}}$，$x\in(-\infty,\infty)$，所以 $\dm{|r_{n}|=\left|\sum_{k=n+1}^{\infty}(-1)^{k}\frac{x^{2k+1}}{(2k+1)!}\right|<\sum_{k=n+1}^{\infty}\frac{x^{2k+1}}{(2k+1)!}}$；}
+\begin{gsqsubflow}
+\gsqpara{由于 $k>n$，则 $\dm{|r_{n}|<\sum_{k=n+1}^{\infty}\frac{x^{2k+1}}{(2k+1)!}<\sum_{k=n+1}^{\infty}\frac{x^{2k+1}}{(2n+1)!}=\frac{x^{2n+3}}{(2n+1)!}\sum_{k=0}^{\infty}x^{2k}}$}
+\gsqpara{而 $\sin3^{\circ}=\sin\frac{\pi}{60}$，因此代入 $x=\frac{\pi}{60}$，$\left(\frac{1}{20}=\frac{3}{60}<x<\frac{4}{60}=\frac{1}{15}\right)$，则有}
+\gsqdisp{|r_{n}|<\frac{x^{2n+3}}{(2n+1)!}\sum_{k=0}^{\infty}x^{2k}=\frac{x^{2n+3}}{(2n+1)!}\cdot\frac{1}{1-x^{2}}=\frac{\left(\frac{\pi}{60}\right)^{2n+3}}{(2n+1)!}\cdot\frac{1}{1-\left(\frac{\pi}{60}\right)^{2}}}
+\gsqpara{又由于 $\dm{\frac{1}{1-\left(\frac{\pi}{60}\right)^{2}}<\frac{1}{1-\left(\frac{1}{15}\right)^{2}}=\frac{225}{224}}$，那么 $\dm{|r_{n}|<\frac{\left(\frac{1}{15}\right)^{2n+3}}{(2n+1)!}\frac{225}{224}=\frac{\left(\frac{1}{15}\right)^{2n+1}}{(2n+1)!}\frac{1}{224}<10^{-5}}$}
+\gsqpara{当 $n=1$ 时，符合上述不等式，代入 $x=\frac{\pi}{60}$，则 $\dm{\sin\frac{\pi}{60}\approx\frac{\pi}{60}-\frac{1}{6}\cdot\left(\frac{\pi}{60}\right)^{3}\approx0.05234}$\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{利用被积函数的幂级数展开式求下列定积分的近似值\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\int_{0}^{0.5}\frac{\arctan x}{x}\mathrm{d}x}$（误差不超过 $10^{-3}$）；}{2}{$\dm{\int_{0}^{0.5}\frac{1}{1+x^{4}}\mathrm{d}x}$（误差不超过 $10^{-4}$）\gsqstop{}}
+\gsqsolutionmarknote{在做积分近似运算时，一般使用的是幂级数的可积性，即通过将被积函数幂级数展开，再交换积分与幂级数求和次序，从而转换为一个无穷级数的近似问题\gsqstop{}}
+\gsqnotice{部分被积函数直接进行幂级数展开较为困难，所以有时可以通过被积函数的导数和原函数的幂级数展开式，倒推原级数的幂级数展开式\gsqstop{}}
+\gsqsubdisp{(1)}{(\arctan x)'=\frac{1}{x^{2}+1}=\frac{1}{1-(-x^{2})}=\sum_{n=0}^{\infty}(-x^{2})^{n}\,,\ x\in(-1,1)}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+
+\gsqdisp{\Rightarrow\arctan x=\int_{0}^{x}\frac{1}{1+x^{2}}\mathrm{d}x=\int_{0}^{x}\sum_{n=0}^{\infty}(-x^{2})^{n}\mathrm{d}x=\sum_{n=0}^{\infty}\int_{0}^{x}(-x^{2})^{n}\mathrm{d}x=\sum_{n=0}^{\infty}(-1)^{n}\frac{x^{2n+1}}{2n+1}}
+\gsqdisp{\Rightarrow\frac{\arctan x}{x}=\sum_{n=0}^{\infty}(-1)^{n}\frac{x^{2n}}{2n+1}}
+\gsqpara{$F'(x)\coloneqq  f(x)=\frac{\arctan x}{x}$，进而有}
+\gsqdisp{F(x)-F(0)=\int_{0}^{x}f(x)\mathrm{d}x=\int_{0}^{x}\sum_{n=0}^{\infty}(-1)^{n}\frac{x^{2n}}{2n+1}\mathrm{d}x=\sum_{n=0}^{\infty}\int_{0}^{x}(-1)^{n}\frac{x^{2n}}{2n+1}\mathrm{d}x=\sum_{n=0}^{\infty}(-1)^{n}\frac{x^{2n+1}}{(2n+1)^{2}}}
+\gsqdisp{\int_{0}^{0.5}\frac{\arctan x}{x}\mathrm{d}x=F\left(\frac{1}{2}\right)-F(0)=\sum_{n=0}^{\infty}(-1)^{n}\frac{\left(\frac{1}{2}\right)^{2n+1}}{(2n+1)^{2}}\,,\quad|r_{n}|=\left|\sum_{k=n+1}^{\infty}(-1)^{k}\frac{\left(\frac{1}{2}\right)^{2k+1}}{(2k+1)^{2}}\right|.}
+\gsqpara{而 $k>n$，则}
+\gsqdisp{\begin{aligned}|r_{n}|&=\left|\sum_{k=n+1}^{\infty}(-1)^{k}\frac{\left(\frac{1}{2}\right)^{2k+1}}{(2k+1)^{2}}\right|<\sum_{k=n+1}^{\infty}\frac{\left(\frac{1}{2}\right)^{2k+1}}{(2n+1)^{2}}=\frac{1}{(2n+1)^{2}}\left(\frac{1}{2}\right)^{2n+3}\sum_{k=0}^{\infty}\left(\frac{1}{4}\right)^{k}\\&=\frac{1}{(2n+1)^{2}}\left(\frac{1}{2}\right)^{2n+3}\frac{4}{3}=\frac{1}{(2n+1)^{2}}\left(\frac{1}{2}\right)^{2n+1}\frac{1}{3}<10^{-3}\end{aligned}}
+\gsqpara{当 $n=2$ 时，符合上述不等式，故}
+\gsqdisp{\int_{0}^{0.5}\frac{\arctan x}{x}\mathrm{d}x\approx\sum_{n=0}^{2}(-1)^{n}\frac{\left(\frac{1}{2}\right)^{2n+1}}{(2n+1)^{2}}=\frac{1}{2}-\frac{1}{72}+\frac{1}{800}\approx0.487.}
+\end{gsqsubflow}
+\gsqsub{(2)}{由于 $\dm{\frac{1}{1+x^{4}}=\frac{1}{1-(-x^{4})}=\sum_{n=0}^{\infty}(-x^{4})^{n}}$，$x\in(-1,1)$}
+\begin{gsqsubflow}
+\gsqdisp{\int_{0}^{x}\frac{1}{1+x^{4}}\mathrm{d}x=\int_{0}^{x}\sum_{n=0}^{\infty}(-x^{4})^{n}\mathrm{d}x=\sum_{n=0}^{\infty}\int_{0}^{x}(-x^{4})^{n}\mathrm{d}x=\sum_{n=0}^{\infty}(-1)^{n}\frac{x^{4n+1}}{4n+1}\gsqstop{}}
+\gsqpara{而 $k>n$，则 $\dm{|r_{n}|=\left|\sum_{k=n+1}^{\infty}(-1)^{k}\frac{x^{4k+1}}{4k+1}\right|<\sum_{k=n+1}^{\infty}\frac{x^{4k+1}}{4n+1}=\frac{x^{4n+5}}{4n+1}\sum_{k=0}^{\infty}x^{4k}=\frac{x^{4n+5}}{4n+1}\cdot\frac{1}{1-x^{4}}}$}
+\gsqpara{代入 $x=\frac{1}{2}$，则 $\dm{|r_{n}|<\frac{\left(\frac{1}{2}\right)^{4n+5}}{4n+1}\cdot\frac{16}{15}=\frac{\left(\frac{1}{2}\right)^{4n+1}}{4n+1}\cdot\frac{1}{15}<10^{-4}}$}
+\gsqpara{当 $n=2$ 时，符合上述不等式，故 $\dm{\int_{0}^{0.5}\frac{1}{1+x^{4}}\mathrm{d}x\approx\sum_{n=0}^{2}(-1)^{n}\frac{\left(\frac{1}{2}\right)^{4n+1}}{4n+1}=\frac{1}{2}-\frac{1}{160}+\frac{1}{4608}\approx0.4940}$}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{将函数 $\mathrm{e}^{x}\cos x$ 展开成 $x$ 的幂级数\gsqstop{}}
+\gsqsolutionmarknote{本题是欧拉公式的运用\gsqstop{}}
+\gsqdisp{{\mathrm{e}}^{x}\cos x=\frac{1}{2}\left[{\mathrm{e}}^{(1+i)x}+{\mathrm{e}}^{(1-i)x}\right]=\frac{1}{2}\sum_{n=0}^{\infty}\frac{\left[(1+i)x\right]^{n}+\left[(1-i)x\right]^{n}}{n!}=\frac{1}{2}\sum_{n=0}^{\infty}\frac{(1+i)^{n}+(1-i)^{n}}{n!}x^{n}}
+\end{gsqpairstart}
+\gsqdisp{{\mathrm{e}}^{\frac{\pi}{4}i}=\frac{\sqrt{2}}{2}+\frac{\sqrt{2}}{2}i=\frac{\sqrt{2}}{2}(1+i)\,,\quad {\mathrm{e}}^{-\frac{\pi}{4}i}=\frac{\sqrt{2}}{2}-\frac{\sqrt{2}}{2}i=\frac{\sqrt{2}}{2}(1-i)\,,\quad\text{根据棣莫弗公式，}}
+\gsqdisp{{\mathrm{e}}^{\frac{n\pi}{4}i}=\left({\mathrm{e}}^{\frac{\pi}{4}i}\right)^{n}=\left[\frac{\sqrt{2}}{2}(1+i)\right]^{n}=\left(\frac{1}{\sqrt{2}}\right)^{n}(1+i)^{n}\,,\ \text{即 }(1+i)^{n}=\left(\sqrt{2}\right)^{n}{\mathrm{e}}^{\frac{n\pi}{4}i}\,;}
+\gsqdisp{{\mathrm{e}}^{-\frac{n\pi}{4}i}=\left({\mathrm{e}}^{-\frac{\pi}{4}i}\right)^{n}=\left[\frac{\sqrt{2}}{2}(1-i)\right]^{n}=\left(\frac{1}{\sqrt{2}}\right)^{n}(1-i)^{n}\,,\ \text{即 }(1-i)^{n}=\left(\sqrt{2}\right)^{n}{\mathrm{e}}^{-\frac{n\pi}{4}i}\gsqstop{}}
+\gsqdisp{{\mathrm{e}}^{x}\cos x=\frac{1}{2}\sum_{n=0}^{\infty}\frac{(1+i)^{n}+(1-i)^{n}}{n!}x^{n}=\frac{1}{2}\sum_{n=0}^{\infty}\frac{\left(\sqrt{2}\right)^{n}{\mathrm{e}}^{\frac{n\pi}{4}i}+\left(\sqrt{2}\right)^{n}{\mathrm{e}}^{-\frac{n\pi}{4}i}}{n!}x^{n}=\sum_{n=0}^{\infty}2^{\frac{n}{2}}\frac{{\mathrm{e}}^{\frac{n\pi}{4}i}+{\mathrm{e}}^{-\frac{n\pi}{4}i}}{2}\frac{1}{n!}x^{n}}
+\gsqpara{根据欧拉公式，有 $\dm{\cos\frac{n\pi}{4}=\frac{{\mathrm{e}}^{\frac{n\pi}{4}i}+{\mathrm{e}}^{-\frac{n\pi}{4}i}}{2}}$，故 $\dm{{\mathrm{e}}^{x}\cos x=\sum_{n=0}^{\infty}2^{\frac{n}{2}}\cos\frac{n\pi}{4}\frac{x^{n}}{n!}}$，$x\in(-\infty,+\infty)$\gsqstop{}}
+\end{gsqpairstart}

@@ -1,0 +1,489 @@
+% !TEX root = ../../preview/xiti4-4.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 4-4 —— 教材 p.253–256（物理页 267–270）
+%% 习题 4-4 —— 参考 PDF p.142 中部–p.155 上部（页顶/底已截断）
+%% 「表格法」表内对角斜线：单位坐标以表体为 (0,0)--(1,1)，直接对标 Word 原表
+%% （参考 PDF p151–p153：橙 #ED7C31 / 绿 #00B050 / 紫 #7030A0，线宽 2.25bp，
+%%  斜线约 38.5bp×18.5bp，跨两行交界处的列分界线）\gsqstop{}
+\gsqsection{1}{4-4}{By.wjz}
+\gsqeditor{本节介绍不定积分的积分方法，\gsqred{很重要}！虽然不定积分有些题比较难积，但考试不会出很偏很怪的题来为难大家，毕竟还是以基础题为主\gsqstop{} 不定积分的基本积分方法包括\gsqred{换元法和分部积分\gsqstop{}}在做不定积分的时候，请大家把 $\sec^{2}x=1+\tan^{2}x$，$\csc^{2}x=1+\cot^{2}x$ 这两个公式刻入 DNA，\gsqred{看见这几项出现，这么去恒等变形一般都没错\gsqstop{}}}
+\gsqindentpara{\gsqred{换元法包括倒代换、三角换元、凑微分法等；分部积分要按照“反对幂指三”的顺序，靠后的凑进微分号中\gsqstop{}}这几种方法教材上已经给大家总结得很详细了，但往届总是有很多同学不看教材，\gsqred{提醒大家先把教材的基础打牢再去看各类辅导书和竞赛题，不然会适得其反\gsqstop{}}如果做不出来题就反思一下自己教材是不是没啃烂，因为大部分的不定积分题型都能在教材的归纳总结中找到\gsqstop{}}
+\gsqindentpara{不定积分的题型很多，没法在这里全都穷尽，除了书上提到的换元法、分部积分、有理函数积分以外，还有很多颇有难度的题型，比如经验观察、组合积分法等，但这些稍微上难度的题型考试基本不会考，学有余力的同学自己看看就行了\gsqstop{}}
+\gsqindentpara{最后，教材也给出了\gsqred{常用函数的积分表}，这个\gsqred{必须记牢}，不要考场上现推\gsqstop{}}
+\gsqnotice{不定积分的结果形式不唯一，可以把常数并入 $C$ 中，只要导回去是正确的就可以\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[35]{常见函数的积分表}
+\gsqpara{这其实不能算补充结论，因为第三版教材已经归纳得很清楚了，但奈何总有同学不看教材还来问积分表里面的东西怎么积，真是气煞我也\gsqstop{} 考场上积分表内的东西要做到直接口算写答案，不要现场积分\gsqstop{}}
+\par\smallskip\begingroup
+\setlength{\tabcolsep}{0pt}
+\noindent\begin{tabular*}{\linewidth}{@{}ll@{\hspace{.018\linewidth}}ll@{}}
+\makebox[2.15em][l]{(1)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int k\,\mathrm{d}x=kx+C}$，$k$ 为常数；} & \makebox[2.15em][l]{(2)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int x^{\alpha}\mathrm{d}x=\frac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\neq-1)}$}\\[6bp]
+\makebox[2.15em][l]{(3)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\frac{1}{x}\mathrm{d}x=\ln|x|+C}$；} & \makebox[2.15em][l]{(4)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\frac{1}{1+x^{2}}\mathrm{d}x=\arctan x+C}$；}\\[6bp]
+\makebox[2.15em][l]{(5)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\frac{1}{\sqrt{1-x^{2}}}\mathrm{d}x=\arcsin x+C}$；} & \makebox[2.15em][l]{(6)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\cos x\,\mathrm{d}x=\sin x+C}$；}\\[6bp]
+\makebox[2.15em][l]{(7)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\sin x\,\mathrm{d}x=-\cos x+C}$；} & \makebox[2.15em][l]{(8)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\sec^{2}x\,\mathrm{d}x=\tan x+C}$；}\\[6bp]
+\makebox[2.15em][l]{(9)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\csc^{2}x\,\mathrm{d}x=-\cot x+C}$；} & \makebox[2.15em][l]{(10)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\sec x\tan x\,\mathrm{d}x=\sec x+C}$；}\\[6bp]
+\makebox[2.15em][l]{(11)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\csc x\cot x\,\mathrm{d}x=-\csc x+C}$；} & \makebox[2.15em][l]{(12)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int {\mathrm{e}}^{x}\mathrm{d}x={\mathrm{e}}^{x}+C}$；}\\[6bp]
+\makebox[2.15em][l]{(13)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int a^{x}\mathrm{d}x=\frac{a^{x}}{\ln a}+C\ (a>0,\ a\ne 1)}$；} & \makebox[2.15em][l]{(14)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\sinh x\,\mathrm{d}x=\cosh x+C}$；}\\[6bp]
+\makebox[2.15em][l]{(15)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\cosh x\,\mathrm{d}x=\sinh x+C}$；} & \makebox[2.15em][l]{(16)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\tan x\,\mathrm{d}x=-\ln|\cos x|+C}$；}\\[6bp]
+\makebox[2.15em][l]{(17)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\cot x\,\mathrm{d}x=\ln|\sin x|+C}$；} & \makebox[2.15em][l]{(18)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\displaystyle\begin{aligned}[t]\int\sec x\,\mathrm{d}x&=\ln|\sec x+\tan x|+C_1\\&=\ln\left|\frac{\tan\frac{x}{2}+1}{\tan\frac{x}{2}-1}\right|+C_1\\&=\frac12\ln\left|\frac{1+\sin x}{1-\sin x}\right|+C_2\end{aligned}$；}\\[6bp]
+\makebox[2.15em][l]{(19)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\displaystyle\begin{aligned}[t]\int\csc x\,\mathrm{d}x&=\ln|\csc x-\cot x|+C\\&=\ln\left|\tan\frac{x}{2}\right|+C\end{aligned}$；} & \makebox[2.15em][l]{(20)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\frac{1}{x^{2}+a^{2}}\mathrm{d}x=\frac{1}{a}\arctan\frac{x}{a}+C}$；}\\[6bp]
+\makebox[2.15em][l]{(21)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\frac{1}{x^{2}-a^{2}}\mathrm{d}x=\frac{1}{2a}\ln\left|\frac{x-a}{x+a}\right|+C}$；} & \makebox[2.15em][l]{(22)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\frac{1}{\sqrt{a^{2}-x^{2}}}\mathrm{d}x=\arcsin\frac{x}{a}+C}$；}\\[6bp]
+\makebox[2.15em][l]{(23)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\frac{1}{\sqrt{x^{2}\pm a^{2}}}\mathrm{d}x=\ln\left|x+\sqrt{x^{2}\pm a^{2}}\right|+C}$；} & \makebox[2.15em][l]{(24)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\displaystyle\begin{aligned}[t]&\int\mathrm{e}^{ax}\cos bx\,\mathrm{d}x\\&\quad=\frac{\mathrm{e}^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}+C;\\[2pt]&\int\mathrm{e}^{ax}\sin bx\,\mathrm{d}x\\&\quad=\frac{\mathrm{e}^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C.\end{aligned}$}
+\end{tabular*}\par\endgroup
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{单项选择题\gsqstop{}}
+\gsqgridone{1}{设函数 $f(x)$ 连续，$F(x)$ 是 $f(x)$ 的原函数，则下列结论正确的是（\quad）；}
+\gsqchoices{当 $f(x)$ 是奇函数时，$F(x)$ 必是偶函数}{当 $f(x)$ 是偶函数时，$F(x)$ 必是奇函数}{当 $f(x)$ 是周期函数时，$F(x)$ 必是周期函数}{当 $f(x)$ 是单调增函数时，$F(x)$ 必是单调增函数}
+\gsqgridone{2}{若 $f(x)$ 的导数是 $\sin x$，则 $f(x)$ 有一个原函数为（\quad）；}
+\gsqchoices{$1+\sin x$}{$1-\sin x$}{$1+\cos x$}{$1-\cos x$}
+\gsqgridone{3}{$\dm{\int\mathrm{e}^{-|x|}\,\mathrm{d}x=(\quad)}$\gsqstop{}}
+\gsqchoices{$\begin{dcases}-\mathrm{e}^{-x}+C_{1},&x\geqslant0,\\\mathrm{e}^{x}+C_{2},&x<0\end{dcases}$}{$\begin{dcases}-\mathrm{e}^{-x}+C,&x\geqslant0,\\\mathrm{e}^{x}+C,&x<0\end{dcases}$}{$\begin{dcases}-\mathrm{e}^{-x}+C,&x\geqslant0,\\\mathrm{e}^{x}-2+C,&x<0\end{dcases}$}{$\begin{dcases}\mathrm{e}^{x}+C,&x\geqslant0,\\-\mathrm{e}^{-x}+C,&x<0\end{dcases}$}
+\gsqanswer{(1) A；(2) B；(3) C}
+\gsqsolutionmark
+\gsqsub{(1)}{对于 A：由不定积分的定义，有 $\dfrac{\mathrm{d}F(x)}{\mathrm{d}x}=f(x)$\gsqstop{} 因为 $f(x)$ 是奇函数，所以 $f(x)=-f(-x)$，}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{而 $\dfrac{\mathrm{d}}{\mathrm{d}x}F(-x)=-f(-x)=f(x)=\dfrac{\mathrm{d}F(x)}{\mathrm{d}x}$，故 $F(-x)-F(x)$ 为常数；}
+\gsqpara{令 $x=0$ 得该常数为 $0$，所以 $F(x)=F(-x)$，即 $F(x)$ 是偶函数\gsqstop{}}
+\gsqpara{对于 B：举反例，$f(x)=\cos x$，$F(x)=\sin x+1$\gsqstop{}}
+\gsqpara{对于 C：举反例，$f(x)=\cos x+1$，$F(x)=\sin x+x$\gsqstop{}}
+\gsqpara{对于 D：举反例，$f(x)=x$，$F(x)=\dfrac{1}{2}x^{2}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{由 $f'(x)=\sin x$ 得 $f(x)=-\cos x+C_1$，所以它的原函数为 $-\sin x+C_1x+C_2$\gsqstop{}}
+\gsqnotice{题干未给出确定 $C_1$ 的条件\gsqstop{}选项 B 对应 $C_1=0$、$C_2=1$，是给定选项中唯一可能的原函数\gsqstop{}}
+\gsqsub{(3)}{先按 $x$ 的符号分段求原函数\gsqstop{}}
+\gsqnotice{两段的积分常数不能独立选取，原函数在 $x=0$ 处必须连续\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{{\mathrm{e}}^{-|x|}=\begin{dcases}{\mathrm{e}}^{-x},&x\geqslant0\\ {\mathrm{e}}^{x},&x<0\end{dcases},\ \int {\mathrm{e}}^{-|x|}\mathrm{d}x=\begin{dcases}-{\mathrm{e}}^{-x}+C_{1},&x\geqslant0\\ {\mathrm{e}}^{x}+C_{2},&x<0\end{dcases}}
+\gsqpara{不定积分是求导的逆运算，如果积分结果存在，那么则说明原函数是可导的，进而也是连续的，因此这里要求 $\displaystyle \int {\mathrm{e}}^{-|x|}\mathrm{d}x$ 在 $x=0$ 处连续，所以 $-1+C_{1}=1+C_{2}\Rightarrow C_{1}=C_{2}+2$，}
+\gsqpara{这里不妨令 $C_{1}=C$，$C_{2}=C-2$，综上，$\displaystyle \int {\mathrm{e}}^{-|x|}\mathrm{d}x=\begin{dcases}-{\mathrm{e}}^{-x}+C,&x\geqslant0\\ {\mathrm{e}}^{x}+C-2,&x<0\end{dcases}$\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{填空题\gsqstop{}}
+\gsqgridone{1}{$\dm{\int\frac{\tan x}{\sqrt{\cos x}}\,\mathrm{d}x=}$ \underline{\hspace{2.5cm}}；}
+\gsqgridone{2}{设 $f(x)$ 具有二阶连续导数，则 $\dm{\int xf''(x)\,\mathrm{d}x=}$ \underline{\hspace{2.5cm}}；}
+\gsqgridone{3}{$\dm{\int|x|\,\mathrm{d}x=}$ \underline{\hspace{2.5cm}}；}
+\gsqgridone{4}{设 $\sin x^{2}$ 为 $f(x)$ 的一个原函数，则 $\dm{\int x^{2}f(x)\,\mathrm{d}x=}$ \underline{\hspace{2.5cm}}\gsqstop{}}
+\gsqanswer{(1) $\dfrac{2}{\sqrt{\cos x}}+C$；(2) $xf'(x)-f(x)+C$；(3) $\dfrac{x|x|}{2}+C$；(4) $x^2\sin(x^2)+\cos(x^2)+C$}
+\gsqsolutionmark
+\gsqsub{(1)}{$\displaystyle \mathrm{HS}=\int\dfrac{\sin x}{\cos^{\frac{3}{2}}x}\mathrm{d}x=-\int\cos^{-\frac{3}{2}}x\,\mathrm{d}\cos x=2\cos^{-\frac{1}{2}}x+C$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\displaystyle \mathrm{HS}=\int x\,\mathrm{d}f'(x)=xf'(x)-\int f'(x)\mathrm{d}x=xf'(x)-f(x)+C$\gsqstop{}}
+\gsqsub{(3)}{$\mathrm{HS}=\begin{dcases}\dfrac{x^{2}}{2}+C_{1},&x\geqslant0\\ -\dfrac{x^{2}}{2}+C_{2},&x<0\end{dcases}$，1(3)我们分析过了，原函数必须连续，因此 $C_{1}=C_{2}\coloneqq C$，}
+\begin{gsqsubflow}
+\gsqpara{所以 $\displaystyle \int|x|\mathrm{d}x=\dfrac{x|x|}{2}+C=\begin{dcases}\dfrac{x^{2}}{2}+C,&x\geqslant0\\ -\dfrac{x^{2}}{2}+C,&x<0\end{dcases}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{用分部积分，把 $f(x)$ 的原函数直接代入\gsqstop{}}
+\gsqnotice{考试会出积不出来的函数，所以这种题不要上来就开积\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{由题意，$F(x)\coloneqq \sin x^{2}$，$f(x)=F'(x)=2x\cos x^{2}$，所以}
+\gsqdisp{\begin{aligned}\int x^{2}f(x)\mathrm{d}x&=\int x^{2}\mathrm{d}F(x)=x^{2}F(x)-2\int xF(x)\mathrm{d}x=x^{2}\sin x^{2}-2\int x\sin x^{2}\mathrm{d}x\\&=x^{2}\sin x^{2}-\int\sin x^{2}\mathrm{d}x^{2}=x^{2}\sin x^{2}+\cos x^{2}+C.\end{aligned}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设函数 $f$ 在有限区间 $I$ 上连续，$F$ 为 $f$ 在 $I$ 上的一个原函数，试问下列哪些式子正确？哪些式子不正确？为什么？}
+\gsqgridtwo{1}{$\dm{\int_{a}^{x}f(t)\,\mathrm{d}t=F(x)+C}$，其中 $a$ 为 $I$ 中一点，$C$ 为某个常数；}{2}{$\dm{\frac{\mathrm{d}}{\mathrm{d}x}\int f(t)\,\mathrm{d}t=F'(x)}$；}
+\gsqgridtwo{3}{$\dm{\int f(x)\,\mathrm{d}x=\int_{a}^{x}f(t)\,\mathrm{d}t+C}$，$C$ 为任意常数；}{4}{$\dm{\frac{\mathrm{d}}{\mathrm{d}x}\int f(t)\,\mathrm{d}t=\frac{\mathrm{d}}{\mathrm{d}x}\int f(x)\,\mathrm{d}x}$；}
+\gsqgridtwo{5}{$\dm{\int_{a}^{x}F'(x)\,\mathrm{d}x=\int F'(x)\,\mathrm{d}x}$；}{6}{$\dm{\int_{a}^{x}F'(x)\,\mathrm{d}x=F(x)}$\gsqstop{}}
+\gsqanswer{(1)、(3) 正确；(2)、(4)、(5)、(6) 错误}
+\gsqsolutionmark
+\gsqsub{(1)}{正确\gsqstop{} $\displaystyle \int_{a}^{x}f(x)\mathrm{d}x=F(x)-F(a)$，注意这里说的是 $C$ 为某个常数(即只要求存在性)，而不是任意常数，可以有 $C=-F(a)$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{错误\gsqstop{} $\displaystyle \int f(t)\mathrm{d}t$ 的结果是一个关于 $t$ 的函数，再对 $x$ 求导结果是零\gsqstop{}}
+\gsqsub{(3)}{正确\gsqstop{} 和(1)差不多\gsqstop{}}
+\gsqsub{(4)}{错误\gsqstop{} 同(2)\gsqstop{}}
+\gsqsub{(5)}{错误\gsqstop{} LHS 的结果是一个函数，而 RHS 的结果是一个函数族\gsqstop{}}
+\gsqsub{(6)}{错误\gsqstop{} 应为 $F(x)-F(a)$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{求下列不定积分\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\int\frac{1}{x^{2}}\,\mathrm{d}x}$；}{2}{$\dm{\int x\sqrt{x}\,\mathrm{d}x}$；}
+\gsqgridtwo{3}{$\dm{\int\frac{\mathrm{d}x}{\sqrt{x}}}$；}{4}{$\dm{\int\frac{\mathrm{d}x}{x^{2}\sqrt{x}}}$；}
+\gsqgridtwo{5}{$\dm{\int\left(1-x+x^{3}-\frac{1}{\sqrt[3]{x^{2}}}\right)\mathrm{d}x}$；}{6}{$\dm{\int\left(x-\frac{1}{\sqrt{x}}\right)^{2}\mathrm{d}x}$；}
+\gsqgridtwo{7}{$\dm{\int(2^{x}+3^{x})^{2}\,\mathrm{d}x}$；}{8}{$\dm{\int\frac{3}{\sqrt{4-4x^{2}}}\,\mathrm{d}x}$；}
+\gsqgridtwo{9}{$\dm{\int\frac{x^{2}}{3(1+x^{2})}\,\mathrm{d}x}$；}{10}{$\dm{\int(\sqrt{x}+1)(\sqrt{x^{3}}-1)\,\mathrm{d}x}$；}
+\gsqgridtwo{11}{$\dm{\int\frac{(1-x)^{2}}{\sqrt{x}}\,\mathrm{d}x}$；}{12}{$\dm{\int\frac{3x^{4}+3x^{2}+1}{1+x^{2}}\,\mathrm{d}x}$；}
+\gsqgridtwo{13}{$\dm{\int\tan^{2}x\,\mathrm{d}x}$；}{14}{$\dm{\int\sin^{2}x\,\mathrm{d}x}$；}
+\gsqgridtwo{15}{$\dm{\int\frac{\cos2x}{\cos x-\sin x}\,\mathrm{d}x}$；}{16}{$\dm{\int\frac{\cos2x}{\cos^{2}x\cdot\sin^{2}x}\,\mathrm{d}x}$；}
+\gsqgridtwo{17}{$\dm{\int10^{x}\cdot3^{2x}\,\mathrm{d}x}$；}{18}{$\dm{\int\sqrt{x\sqrt{x\sqrt{x}}}\,\mathrm{d}x}$；}
+\gsqgridtwo{19}{$\dm{\int\left(\sqrt{\frac{1+x}{1-x}}+\sqrt{\frac{1-x}{1+x}}\right)\mathrm{d}x}$；}{20}{$\dm{\int(\cos x+\sin x)^{2}\,\mathrm{d}x}$；}
+\gsqgridtwo{21}{$\dm{\int\cos x\cdot\cos2x\,\mathrm{d}x}$；}{22}{$\dm{\int(\mathrm{e}^{x}-\mathrm{e}^{-x})^{3}\,\mathrm{d}x}$；}
+\gsqgridtwo{23}{$\dm{\int\sec x(\sec x-\tan x)\,\mathrm{d}x}$；}{24}{$\dm{\int\cos^{2}\frac{x}{2}\,\mathrm{d}x}$；}
+\gsqgridtwo{25}{$\dm{\int\left(1-\frac{1}{x^{2}}\right)\sqrt{x\sqrt{x}}\,\mathrm{d}x}$；}{26}{$\dm{\int\frac{1}{1+\cos2x}\,\mathrm{d}x}$\gsqstop{}}
+\gsqeditornote{多做题，你迟早会成为积分领域大神}
+\gsqsolutionmark
+\gsqsub{(1)}{$\displaystyle \mathrm{HS}=\int x^{-2}\mathrm{d}x=-x^{-1}+C$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\displaystyle \mathrm{HS}=\int x^{\frac{3}{2}}\mathrm{d}x=\dfrac{2}{5}x^{\frac{5}{2}}+C$\gsqstop{}}
+\gsqsub{(3)}{$\displaystyle \mathrm{HS}=\int x^{-\frac{1}{2}}\mathrm{d}x=2x^{\frac{1}{2}}+C$\gsqstop{}}
+\gsqsub{(4)}{$\displaystyle \mathrm{HS}=\int x^{-\frac{5}{2}}\mathrm{d}x=-\dfrac{2}{3}x^{-\frac{3}{2}}+C$\gsqstop{}}
+\gsqsub{(5)}{$\displaystyle \mathrm{HS}=\int\left(1-x+x^{3}-x^{-\frac{2}{3}}\right)\mathrm{d}x=x-\dfrac{x^{2}}{2}+\dfrac{x^{4}}{4}-3x^{\frac{1}{3}}+C$\gsqstop{}}
+\gsqsub{(6)}{$\displaystyle \mathrm{HS}=\int\left(x^{2}+\dfrac{1}{x}-2\sqrt{x}\right)\mathrm{d}x=\dfrac{x^{3}}{3}+\ln x-\dfrac{4}{3}x^{\frac{3}{2}}+C$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{被积函数的根式限制了 $x>0$，所以不必写 $\ln|x|$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(7)}{$\displaystyle \mathrm{HS}=\int\left(2^{2x}+3^{2x}+2\cdot6^{x}\right)\mathrm{d}x=\dfrac{1}{2}\int\left(2^{2x}+3^{2x}\right)\mathrm{d}(2x)+2\int6^{x}\mathrm{d}x=\dfrac{1}{2}\left(\dfrac{2^{2x}}{\ln2}+\dfrac{3^{2x}}{\ln3}\right)+\dfrac{2\cdot6^{x}}{\ln6}+C$\gsqstop{}}
+\gsqsub{(8)}{$\displaystyle \mathrm{HS}=\dfrac{3}{2}\int\dfrac{1}{\sqrt{1-x^{2}}}\mathrm{d}x=\dfrac{3}{2}\arcsin x+C$\gsqstop{}}
+\gsqsub{(9)}{本题是经典的增减项配凑方法\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\frac{1}{3}\int\frac{1+x^{2}-1}{1+x^{2}}\mathrm{d}x=\frac{1}{3}\left(\int\mathrm{d}x-\int\frac{\mathrm{d}x}{1+x^{2}}\right)=\frac{1}{3}\left(x-\arctan x\right)+C.}
+\end{gsqsubflow}
+\gsqsub{(10)}{$\displaystyle \mathrm{HS}=\int\left(x^{2}-x^{\frac{1}{2}}+x^{\frac{3}{2}}-1\right)\mathrm{d}x=\dfrac{x^{3}}{3}-\dfrac{2}{3}x^{\frac{3}{2}}+\dfrac{2}{5}x^{\frac{5}{2}}-x+C$\gsqstop{}}
+\gsqsub{(11)}{$\displaystyle \mathrm{HS}=\int(1-2x+x^{2})x^{-\frac{1}{2}}\mathrm{d}x=\int\left(x^{-\frac{1}{2}}-2x^{\frac{1}{2}}+x^{\frac{3}{2}}\right)\mathrm{d}x=2x^{\frac{1}{2}}-\dfrac{4}{3}x^{\frac{3}{2}}+\dfrac{2}{5}x^{\frac{5}{2}}+C$\gsqstop{}}
+\gsqsub{(12)}{$\displaystyle \mathrm{HS}=\int\left(3x^{2}+\dfrac{1}{1+x^{2}}\right)\mathrm{d}x=x^{3}+\arctan x+C$\gsqstop{}}
+\gsqsub{(13)}{$\displaystyle \mathrm{HS}=\int\left(\sec^{2}x-1\right)\mathrm{d}x=\tan x-x+C$\gsqstop{}}
+\gsqeditornote{$\sec^{2}x=1+\tan^{2}x$，给我刻入 DNA 啊啊啊啊!!!}
+\gsqsub{(14)}{$\displaystyle \mathrm{HS}=\dfrac{1}{2}\int(1-\cos2x)\mathrm{d}x=\dfrac{1}{2}x-\dfrac{1}{4}\sin2x+C$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{遇到纯高次三角函数，先降幂，再积分\gsqstop{} 常见的降幂方法有倍角公式、积化和差、欧拉公式等\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(15)}{$\displaystyle \mathrm{HS}=\int\dfrac{\cos^{2}x-\sin^{2}x}{\cos x-\sin x}\mathrm{d}x=\int(\cos x+\sin x)\mathrm{d}x=\sin x-\cos x+C$\gsqstop{}}
+\gsqsub{(16)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=4\int\frac{\cos2x}{(1+\cos2x)(1-\cos2x)}\mathrm{d}x=4\int\frac{\cos2x}{1-\cos^{2}2x}\mathrm{d}x=4\int\frac{\cos2x}{\sin^{2}2x}\mathrm{d}x\\&=2\int\frac{\mathrm{d}\sin2x}{\sin^{2}2x}=-\frac{2}{\sin2x}+C=-\tan x-\cot x+C.\end{aligned}}}
+\gsqsub{(17)}{$\displaystyle \mathrm{HS}=\int10^{x}\cdot9^{x}\mathrm{d}x=\int90^{x}\mathrm{d}x=\dfrac{90^{x}}{\ln90}+C$\gsqstop{}}
+\gsqsub{(18)}{$\displaystyle \mathrm{HS}=\int x^{\frac{7}{8}}\mathrm{d}x=\dfrac{8}{15}x^{\frac{15}{8}}+C$\gsqstop{}}
+\gsqsub{(19)}{\gsqmethodinline{法一：有理化}}
+\begin{gsqsubflow}
+\gsqleftdisp{\mathrm{HS}=\int\left(\frac{\sqrt{1-x^{2}}}{1-x}+\frac{\sqrt{1-x^{2}}}{1+x}\right)\mathrm{d}x=2\int\frac{\mathrm{d}x}{\sqrt{1-x^{2}}}=2\arcsin x+C.}
+\gsqmethod{法二：换元}
+\gsqleftdisp{\text{令 }t=\sqrt{\frac{1+x}{1-x}},\ x=\frac{t^{2}-1}{t^{2}+1},\ \mathrm{d}x=\frac{4t}{(t^{2}+1)^{2}}\mathrm{d}t.}
+\gsqleftdisp{\mathrm{HS}=\int\frac{t^{2}+1}{t}\cdot\frac{4t}{(t^{2}+1)^{2}}\mathrm{d}t=\int\frac{4}{t^{2}+1}\mathrm{d}t=4\arctan t+C=4\arctan\sqrt{\frac{1+x}{1-x}}+C.}
+\end{gsqsubflow}
+\gsqsub{(20)}{$\displaystyle \mathrm{HS}=\int(1+\sin2x)\mathrm{d}x=x-\dfrac{1}{2}\cos2x+C$\gsqstop{}}
+\gsqsub{(21)}{\gsqmethodinline{法一：升幂后凑微分}}
+\begin{gsqsubflow}
+\gsqleftdisp{\mathrm{HS}=\int\cos x(1-2\sin^{2}x)\mathrm{d}x=\int(1-2\sin^{2}x)\mathrm{d}\sin x=\sin x-\frac{2}{3}\sin^{3}x+C.}
+\gsqmethod{法二：积化和差降幂}
+\gsqleftdisp{\mathrm{HS}=\frac{1}{2}\int(\cos x+\cos3x)\mathrm{d}x=\frac{1}{2}\sin x+\frac{1}{6}\sin3x+C.}
+\gsqnotice{法一和法二可以用三倍角公式统一形式\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(22)}{$\displaystyle \mathrm{HS}=\int\left({\mathrm{e}}^{3x}-3{\mathrm{e}}^{x}+3{\mathrm{e}}^{-x}-{\mathrm{e}}^{-3x}\right)\mathrm{d}x=\dfrac{{\mathrm{e}}^{3x}}{3}-3{\mathrm{e}}^{x}-3{\mathrm{e}}^{-x}+\dfrac{{\mathrm{e}}^{-3x}}{3}+C$\gsqstop{}}
+\gsqsub{(23)}{$\displaystyle \mathrm{HS}=\int\sec^{2}x-\sec x\tan x\,\mathrm{d}x=\tan x-\sec x+C$\gsqstop{}}
+\gsqsub{(24)}{$\displaystyle \mathrm{HS}=\dfrac{1}{2}\int(1+\cos x)\mathrm{d}x=\dfrac{x}{2}+\dfrac{\sin x}{2}+C$\gsqstop{}}
+\gsqsub{(25)}{$\displaystyle \mathrm{HS}=\int\left(x^{\frac{3}{4}}-x^{-\frac{5}{4}}\right)\mathrm{d}x=\dfrac{4}{7}x^{\frac{7}{4}}+4x^{-\frac{1}{4}}+C$\gsqstop{}}
+\gsqsub{(26)}{\gsqmethodinline{法一：恒等变形}}
+\begin{gsqsubflow}
+\gsqleftdisp{\mathrm{HS}=\int\frac{1}{2\cos^{2}x}\mathrm{d}x=\frac{1}{2}\int\sec^{2}x\,\mathrm{d}x=\frac{1}{2}\tan x+C.}
+\gsqmethod{法二：万能公式}
+\gsqleftdisp{\text{令 }t=\tan x,\ \cos2x=\frac{1-t^{2}}{1+t^{2}},\ x=\arctan t,\ \mathrm{d}x=\frac{\mathrm{d}t}{1+t^{2}}\gsqstop{}}
+\gsqleftdisp{\mathrm{HS}=\int\frac{1}{1+\frac{1-t^{2}}{1+t^{2}}}\cdot\frac{1}{1+t^{2}}\mathrm{d}t=\frac{1}{2}\int\mathrm{d}t=\frac{t}{2}+C=\frac{\tan x}{2}+C.}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{5}{一曲线通过点 $(\mathrm{e}^{2},3)$，且在任一点处的切线的斜率等于该点横坐标的倒数，求该曲线的方程\gsqstop{}}
+\gsqanswer{$f(x)=\ln x+1$}
+\gsqeditornote{这不是微分方程吗}
+\gsqsolutionmarknote{$f'(x)=\dfrac{1}{x}$，故 $f(x)=\ln x+C$\gsqstop{}}
+\gsqpara{由 $f({\mathrm{e}}^{2})=3$，可解得 $C=1$\gsqstop{} 故 $f(x)=\ln x+1$\gsqstop{}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{一物体由静止开始运动，经 $t$ s 后的速度为 $3t^{2}$(m/s)，问：}
+\gsqgridtwo{1}{在 4 s 后物体离出发点的距离是多少？}{2}{物体走完 512 m 需要多长时间？}
+\gsqeditornote{大物题}
+\gsqsolutionmark
+\gsqsub{(1)}{设位移方程 $x=x(t)$，$v(t)=\dfrac{\mathrm{d}x}{\mathrm{d}t}=x'(t)=3t^{2}\Rightarrow x(t)=t^{3}+x_{0}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{物体是由静止开始运动的，所以 $x(0)=x_{0}=0$，$x(t)=t^{3}$\gsqstop{} 所以 $x(4)=64(\mathrm{m})$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$x(t)=t^{3}=512\Rightarrow t=8(\mathrm{s})$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{利用换元积分法求下列不定积分\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\int\cos(3x+5)\,\mathrm{d}x}$；}{2}{$\dm{\int x\mathrm{e}^{2x^{2}}\,\mathrm{d}x}$；}
+\gsqgridtwo{3}{$\dm{\int\frac{1}{2x+3}\,\mathrm{d}x}$；}{4}{$\dm{\int(1+x)^{n}\,\mathrm{d}x}$；}
+\gsqgridtwo{5}{$\dm{\int\left(\frac{1}{\sqrt{3-x^{2}}}+\frac{1}{\sqrt{1-3x^{2}}}\right)\mathrm{d}x}$；}{6}{$\dm{\int2^{3x+5}\,\mathrm{d}x}$；}
+\gsqgridtwo{7}{$\dm{\int\sqrt{8-3x}\,\mathrm{d}x}$；}{8}{$\dm{\int\frac{\mathrm{d}x}{\sqrt[3]{9-5x}}}$；}
+\gsqgridtwo{9}{$\dm{\int x\cos x^{2}\,\mathrm{d}x}$；}{10}{$\dm{\int\frac{\mathrm{d}x}{\sin^{2}\left(2x+\frac{\pi}{4}\right)}}$；}
+\gsqgridtwo{11}{$\dm{\int\frac{\mathrm{d}x}{1+\cos x}}$；}{12}{$\dm{\int\frac{\mathrm{d}x}{1+\sin x}}$；}
+\gsqgridtwo{13}{$\dm{\int\frac{x}{4+x^{4}}\,\mathrm{d}x}$；}{14}{$\dm{\int\frac{x}{\sqrt{1-x^{2}}}\,\mathrm{d}x}$；}
+\gsqgridtwo{15}{$\dm{\int\frac{\mathrm{d}x}{x\ln x}}$；}{16}{$\dm{\int\frac{\ln\ln x}{x\ln x}\,\mathrm{d}x}$；}
+\gsqgridtwo{17}{$\dm{\int\frac{\cos^{3}x}{\sin^{2}x}\,\mathrm{d}x}$；}{18}{$\dm{\int\cos^{4}x\,\mathrm{d}x}$；}
+\gsqgridtwo{19}{$\dm{\int\sin^{2}x\cos^{2}x\,\mathrm{d}x}$；}{20}{$\dm{\int\sec^{4}x\,\mathrm{d}x}$；}
+\gsqgridtwo{21}{$\dm{\int\csc^{3}x\cot x\,\mathrm{d}x}$；}{22}{$\dm{\int\frac{\mathrm{d}x}{1+\mathrm{e}^{2x}}}$；}
+\gsqgridtwo{23}{$\dm{\int\frac{\mathrm{d}x}{1+\sin^{2}x}}$；}{24}{$\dm{\int\frac{x}{\sqrt{1+x^{2}}}\,\mathrm{e}^{-\sqrt{1+x^{2}}}\,\mathrm{d}x}$；}
+\gsqgridtwo{25}{$\dm{\int\frac{\mathrm{d}x}{\mathrm{e}^{x}+\mathrm{e}^{-x}}}$；}{26}{$\dm{\int\frac{\mathrm{d}x}{1+\sqrt{1+x}}}$；}
+\gsqgridtwo{27}{$\dm{\int\frac{\mathrm{d}x}{(1-x^{2})^{\frac{3}{2}}}}$；}{28}{$\dm{\int\frac{x^{2}\,\mathrm{d}x}{\sqrt{a^{2}-x^{2}}}}$ $(a>0)$；}
+\gsqgridtwo{29}{$\dm{\int\frac{\mathrm{d}x}{x^{2}\sqrt{x^{2}-9}}}$；}{30}{$\dm{\int\frac{x^{3}\,\mathrm{d}x}{(1+x^{2})^{\frac{3}{2}}}}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\displaystyle \mathrm{HS}=\dfrac{1}{3}\int\cos(3x+5)\mathrm{d}(3x+5)=\dfrac{\sin(3x+5)}{3}+C$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\displaystyle \mathrm{HS}=\dfrac{1}{4}\int {\mathrm{e}}^{2x^{2}}\mathrm{d}(2x^{2})=\dfrac{{\mathrm{e}}^{2x^{2}}}{4}+C$\gsqstop{}}
+\gsqsub{(3)}{$\displaystyle \mathrm{HS}=\dfrac{1}{2}\int\dfrac{1}{2x+3}\mathrm{d}(2x+3)=\dfrac{1}{2}\ln|2x+3|+C$\gsqstop{}}
+\gsqsub{(4)}{$\displaystyle \mathrm{HS}=\int(1+x)^{n}\mathrm{d}(1+x)=\dfrac{(1+x)^{n+1}}{n+1}+C$\gsqstop{}}
+\gsqsub{(5)}{$\displaystyle \mathrm{HS}=\int\dfrac{\mathrm{d}x}{\sqrt{\left(\sqrt{3}\right)^{2}-x^{2}}}+\dfrac{1}{\sqrt{3}}\int\dfrac{\mathrm{d}\left(\sqrt{3}x\right)}{\sqrt{1-\left(\sqrt{3}x\right)^{2}}}=\arcsin\dfrac{x}{\sqrt{3}}+\dfrac{1}{\sqrt{3}}\arcsin\sqrt{3}x+C$\gsqstop{}}
+\gsqeditornote{积分表要记牢\gsqstop{}}
+\gsqsub{(6)}{$\displaystyle \mathrm{HS}=\dfrac{1}{3}\int2^{3x+5}\mathrm{d}(3x+5)=\dfrac{2^{3x+5}}{3\ln2}+C$\gsqstop{}}
+\gsqsub{(7)}{$\displaystyle \mathrm{HS}=-\dfrac{1}{3}\int\sqrt{8-3x}\,\mathrm{d}(8-3x)=-\dfrac{2}{9}(8-3x)^{\frac{3}{2}}+C$\gsqstop{}}
+\gsqsub{(8)}{$\displaystyle \mathrm{HS}=-\dfrac{1}{5}\int(9-5x)^{-\frac{1}{3}}\mathrm{d}(9-5x)=-\dfrac{3}{10}(9-5x)^{\frac{2}{3}}+C$\gsqstop{}}
+\gsqsub{(9)}{$\displaystyle \mathrm{HS}=\dfrac{1}{2}\int\cos x^{2}\mathrm{d}x^{2}=\dfrac{\sin x^{2}}{2}+C$\gsqstop{}}
+\gsqsub{(10)}{$\displaystyle \mathrm{HS}=\dfrac{1}{2}\int\dfrac{\mathrm{d}\left(2x+\frac{\pi}{4}\right)}{\sin^{2}\left(2x+\frac{\pi}{4}\right)}=\dfrac{1}{2}\int\csc^{2}\left(2x+\dfrac{\pi}{4}\right)\mathrm{d}\left(2x+\dfrac{\pi}{4}\right)=-\dfrac{1}{2}\cot\left(2x+\dfrac{\pi}{4}\right)+C$\gsqstop{}}
+\gsqeditornote{积分表要记牢(再放送)\gsqstop{}}
+\gsqsubdisp{(11)}{\displaystyle \mathrm{HS}=\int\dfrac{1}{2\cos^{2}\frac{x}{2}}\mathrm{d}x=\int\sec^{2}\dfrac{x}{2}\,\mathrm{d}\left(\dfrac{x}{2}\right)=\tan\dfrac{x}{2}+C\gsqstop{}}
+\begin{gsqsubflow}\gsqpara{思路同 4(26)，也可以用万能公式\gsqstop{}}\end{gsqsubflow}
+\gsqsub{(12)}{这道题方法太多了\gsqstop{}}
+\begin{gsqsubflow}
+\gsqmethod{法一：升幂}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&=\int\frac{\mathrm{d}x}{\sin^{2}\frac{x}{2}+\cos^{2}\frac{x}{2}+2\sin\frac{x}{2}\cos\frac{x}{2}}=\int\frac{\mathrm{d}x}{\left(\sin\frac{x}{2}+\cos\frac{x}{2}\right)^{2}}=\int\frac{\mathrm{d}x}{2\sin\left(\frac{x}{2}+\frac{\pi}{4}\right)^{2}}\\&=\int\csc\left(\frac{x}{2}+\frac{\pi}{4}\right)^{2}\mathrm{d}\left(\frac{x}{2}+\frac{\pi}{4}\right)=-\cot\left(\frac{x}{2}+\frac{\pi}{4}\right)+C.\end{aligned}}
+\gsqmethod{法二：“有理化”}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&=\int\frac{1-\sin x}{(1+\sin x)(1-\sin x)}\mathrm{d}x=\int\frac{1-\sin x}{\cos^{2}x}\mathrm{d}x\\&=\int\sec^{2}x\,\mathrm{d}x-\int\tan x\sec x\,\mathrm{d}x=\tan x-\sec x+C.\end{aligned}}
+\gsqmethod{法三：万能公式}
+\gsqleftdisp{\text{令 }t=\tan\frac{x}{2},\ \sin x=\frac{2t}{1+t^{2}},\ x=2\arctan t,\ \mathrm{d}x=\frac{2}{1+t^{2}}\mathrm{d}t.}
+\gsqleftdisp{\mathrm{HS}=\int\frac{1}{1+\frac{2t}{1+t^{2}}}\cdot\frac{2}{1+t^{2}}\mathrm{d}t=2\int\frac{1}{(1+t)^{2}}\mathrm{d}t=-\frac{2}{1+t}+C=-\frac{2}{1+\tan\frac{x}{2}}+C.}
+\end{gsqsubflow}
+\gsqsub{(13)}{$\displaystyle \mathrm{HS}=\dfrac{1}{2}\int\dfrac{\mathrm{d}x^{2}}{2^{2}+\left(x^{2}\right)^{2}}=\dfrac{1}{4}\arctan\dfrac{x^{2}}{2}+C$\gsqstop{}}
+\gsqsub{(14)}{$\displaystyle \mathrm{HS}=-\dfrac{1}{2}\int\dfrac{\mathrm{d}\left(-x^{2}\right)}{\sqrt{1-x^{2}}}=-\left(1-x^{2}\right)^{\frac{1}{2}}+C$\gsqstop{}}
+\gsqsub{(15)}{$\displaystyle \mathrm{HS}=\int\dfrac{1}{\ln x}\mathrm{d}\ln x=\ln|\ln x|+C$\gsqstop{}}
+\gsqsub{(16)}{$\displaystyle \mathrm{HS}=\int\dfrac{\ln(\ln x)}{\ln x}\mathrm{d}\ln x\xlongequal{\text{令 }t=\ln x}\int\dfrac{\ln t}{t}\mathrm{d}t=\int\ln t\,\mathrm{d}\ln t=\dfrac{1}{2}\ln^{2}t+C=\dfrac{1}{2}\ln^{2}(\ln x)+C$\gsqstop{}}
+\gsqsub{(17)}{\gsqmethodinline{法一：$\csc^{2}x=\cot^{2}x+1$}}
+\begin{gsqsubflow}
+\gsqleftdisp{\mathrm{HS}=\int\cos x\cot^{2}x\,\mathrm{d}x=\int\cos x(\csc^{2}x-1)\mathrm{d}x=\int\cot x\csc x\,\mathrm{d}x-\sin x=-\csc x-\sin x+C.}
+\gsqmethod{法二：配凑}
+\gsqleftdisp{\mathrm{HS}=\int\frac{\cos x(1-\sin^{2}x)}{\sin^{2}x}\mathrm{d}x=\int\frac{1-\sin^{2}x}{\sin^{2}x}\mathrm{d}\sin x=-\frac{1}{\sin x}-\sin x+C.}
+\end{gsqsubflow}
+\gsqsub{(18)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=\int\cos^{2}x\cdot\cos^{2}x\,\mathrm{d}x=\frac{1}{4}\int(1+\cos2x)^{2}\mathrm{d}x=\frac{1}{4}\int(1+2\cos2x+\cos^{2}2x)\mathrm{d}x\\&=\frac{1}{4}x+\frac{1}{4}\sin2x+\frac{1}{8}\int(1+\cos4x)\mathrm{d}x=\frac{3}{8}x+\frac{1}{4}\sin2x+\frac{1}{32}\sin4x+C.\end{aligned}}}
+\gsqsub{(19)}{$\displaystyle \mathrm{HS}=\dfrac{1}{4}\int(2\sin x\cos x)^{2}\mathrm{d}x=\dfrac{1}{4}\int\sin^{2}2x\,\mathrm{d}x=\dfrac{1}{8}\int(1-\cos4x)\mathrm{d}x=\dfrac{1}{8}x-\dfrac{1}{32}\sin4x+C$\gsqstop{}}
+\gsqsub{(20)}{\gsqmethodinline{法一：分部积分}}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&=\int\sec^{2}x\cdot\sec^{2}x\,\mathrm{d}x=\int\sec^{2}x\,\mathrm{d}\tan x=\sec^{2}x\tan x-2\int\tan^{2}x\sec^{2}x\,\mathrm{d}x\\&=\sec^{2}x\tan x-2\int\tan^{2}x\,\mathrm{d}\tan x=\sec^{2}x\tan x-\frac{2}{3}\tan^{3}x+C.\end{aligned}}
+\gsqmethod{法二：$\sec^{2}x=\tan^{2}x+1$}
+\gsqleftdisp{\mathrm{HS}=\int(1+\tan^{2}x)\sec^{2}x\,\mathrm{d}x=\int(1+\tan^{2}x)\mathrm{d}\tan x=\tan x+\frac{1}{3}\tan^{3}x+C.}
+\end{gsqsubflow}
+\gsqsub{(21)}{\gsqmethodinline{法一：$(\csc x)'=-\csc x\cot x$}}
+\begin{gsqsubflow}
+\gsqleftdisp{\mathrm{HS}=\int\csc^{2}x\cdot\csc x\cot x\,\mathrm{d}x=-\int\csc^{2}x\,\mathrm{d}\csc x=-\frac{1}{3}\csc^{3}x+C.}
+\gsqmethod{法二：化为 $\sin$ 与 $\cos$}
+\gsqleftdisp{\mathrm{HS}=\int\frac{\cos x}{\sin^{4}x}\mathrm{d}x=\int\frac{\mathrm{d}\sin x}{\sin^{4}x}=-\frac{1}{3}(\sin x)^{-3}+C.}
+\end{gsqsubflow}
+\gsqsub{(22)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&\xlongequal{\text{令 }t={\mathrm{e}}^{2x}}\int\dfrac{\mathrm{d}\left(\frac{1}{2}\ln t\right)}{1+t}=\dfrac{1}{2}\int\dfrac{\mathrm{d}t}{t(1+t)}\\&=\dfrac{1}{2}\int\left(\dfrac{1}{t}-\dfrac{1}{1+t}\right)\mathrm{d}t=\dfrac{1}{2}\left[\ln t-\ln(1+t)\right]+C=x-\dfrac{1}{2}\ln(1+{\mathrm{e}}^{2x})+C.\end{aligned}}}
+\gsqsub{(23)}{\gsqmethodinline{法一：三角恒等变形}}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&=\int\frac{\mathrm{d}x}{2\sin^{2}x+\cos^{2}x}=\int\frac{\sec^{2}x}{2\tan^{2}x+1}\mathrm{d}x\\&=\frac{1}{\sqrt{2}}\int\frac{\mathrm{d}\sqrt{2}\tan x}{\left(\sqrt{2}\tan x\right)^{2}+1}=\frac{1}{\sqrt{2}}\arctan\left(\sqrt{2}\tan x\right)+C.\end{aligned}}
+\gsqmethod{法二：万能公式}
+\gsqleftdisp{\mathrm{HS}=\int\frac{\mathrm{d}x}{1+\frac{1}{2}(1-\cos2x)}=\int\frac{\mathrm{d}x}{\frac{3}{2}-\frac{1}{2}\cos2x}\gsqstop{}}
+\gsqleftdisp{\text{令 }t=\tan x,\ \cos2x=\frac{1-t^{2}}{1+t^{2}},\ x=\arctan t,\ \mathrm{d}x=\frac{\mathrm{d}t}{1+t^{2}}\gsqstop{}}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&=\int\frac{\mathrm{d}x}{\frac{3}{2}-\frac{1}{2}\cos2x}=2\int\frac{1}{3-\frac{1-t^{2}}{1+t^{2}}}\cdot\frac{1}{1+t^{2}}\mathrm{d}t\\&=\int\frac{\mathrm{d}t}{1+2t^{2}}=\frac{1}{\sqrt{2}}\arctan\sqrt{2}t+C=\frac{1}{\sqrt{2}}\arctan\left(\sqrt{2}\tan x\right)+C.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(24)}{注意到 $\left(\sqrt{1+x^{2}}\right)'=\dfrac{x}{\sqrt{1+x^{2}}}$，所以 $\displaystyle \mathrm{HS}=\int {\mathrm{e}}^{-\sqrt{1+x^{2}}}\mathrm{d}\sqrt{1+x^{2}}=-{\mathrm{e}}^{-\sqrt{1+x^{2}}}+C$\gsqstop{}}
+\gsqsub{(25)}{$\displaystyle \mathrm{HS}=\int\dfrac{{\mathrm{e}}^{x}}{{\mathrm{e}}^{2x}+1}\mathrm{d}x=\int\dfrac{\mathrm{d}{\mathrm{e}}^{x}}{{\mathrm{e}}^{2x}+1}\xlongequal{\text{令 }t={\mathrm{e}}^{x}}\int\dfrac{\mathrm{d}t}{t^{2}+1}=\arctan t+C=\arctan {\mathrm{e}}^{x}+C$\gsqstop{}}
+\gsqsub{(26)}{令 $t=\sqrt{1+x}$，$x=t^{2}-1$，$\mathrm{d}x=2t\,\mathrm{d}t$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int\frac{2t}{1+t}\mathrm{d}t=2\int\frac{1+t-1}{1+t}\mathrm{d}t=2t-2\ln|1+t|+C=2\sqrt{1+x}-2\ln\left(1+\sqrt{1+x}\right)+C.}
+\end{gsqsubflow}
+\gsqsub{(27)}{见到 $a^{2}-x^{2}$，就令 $x=a\sin t$\gsqstop{}}
+\begin{gsqkeep}
+\begin{gsqsubflow}
+\par\noindent
+\begin{minipage}[c]{.704\linewidth}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&\xlongequal{\text{令 }x=\sin t}\int\frac{\mathrm{d}\sin t}{\left(1-\sin^{2}t\right)^{\frac{3}{2}}}=\int\frac{\cos t}{\cos^{3}t}\mathrm{d}t\\&=\int\sec^{2}t\,\mathrm{d}t=\tan t+C=\frac{x}{\sqrt{1-x^{2}}}+C.\end{aligned}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.273\linewidth}
+\centering\gsqinclude[width=.96\linewidth,height=.227\textheight,keepaspectratio]{p150_00_69e6a9513d.png}
+\end{minipage}\par
+\end{gsqsubflow}
+\end{gsqkeep}
+\gsqsub{(28)}{见到 $a^{2}-x^{2}$，就令 $x=a\sin t$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\int\frac{(a\sin t)^{2}\mathrm{d}(a\sin t)}{a\cos t}=a^{2}\int\sin^{2}t\,\mathrm{d}t=\frac{a^{2}}{2}\int(1-\cos2t)\mathrm{d}t=\frac{a^{2}}{2}\left(t-\frac{1}{2}\sin2t\right)+C\\&=\frac{a^{2}}{2}\left(t-\sin t\cos t\right)+C=\frac{a^{2}}{2}\arcsin\frac{x}{a}-\frac{1}{2}x\sqrt{a^{2}-x^{2}}+C.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(29)}{见到 $x^{2}-a^{2}$，就令 $x=a\sec t$\gsqstop{}}
+\begin{gsqkeep}
+\begin{gsqsubflow}
+\par\noindent
+\begin{minipage}[c]{.704\linewidth}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&\xlongequal{\text{令 }x=3\sec t}\int\frac{\mathrm{d}(3\sec t)}{9\sec^{2}t\cdot3\tan t}=\frac{1}{9}\int\cos t\,\mathrm{d}t\\&=\frac{1}{9}\sin t+C=\frac{\sqrt{x^{2}-9}}{9x}+C.\end{aligned}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.273\linewidth}
+\centering\gsqinclude[width=.96\linewidth,height=.227\textheight,keepaspectratio]{p150_01_7efa2c82c0.png}
+\end{minipage}\par
+\end{gsqsubflow}
+\end{gsqkeep}
+\gsqsub{(30)}{见到 $a^{2}+x^{2}$，就令 $x=a\tan t$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&\xlongequal{\text{令 }x=\tan t}\int\frac{\tan^{3}t\,\mathrm{d}\tan t}{\sec^{3}t}=\int\frac{\tan^{3}t\,\mathrm{d}t}{\sec t}=\int\frac{(\sec^{2}t-1)\tan t}{\sec t}\mathrm{d}t\\&=\int(\sec t\tan t-\sin t)\mathrm{d}t=\sec t+\cos t+C\\&=\sqrt{1+x^{2}}+\frac{1}{\sqrt{1+x^{2}}}+C.\end{aligned}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{8}{利用分部积分法求下列不定积分\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\int\arccos x\,\mathrm{d}x}$；}{2}{$\dm{\int\ln x\,\mathrm{d}x}$；}
+\gsqgridtwo{3}{$\dm{\int x^{2}\cos x\,\mathrm{d}x}$；}{4}{$\dm{\int x\operatorname{arccot}x\,\mathrm{d}x}$；}
+\gsqgridtwo{5}{$\dm{\int(\ln x)^{2}\,\mathrm{d}x}$；}{6}{$\dm{\int x^{2}\arctan x\,\mathrm{d}x}$；}
+\gsqgridtwo{7}{$\dm{\int x\tan^{2}x\,\mathrm{d}x}$；}{8}{$\dm{\int x\sin x\cos x\,\mathrm{d}x}$；}
+\gsqgridtwo{9}{$\dm{\int\frac{x}{\cos^{2}x}\,\mathrm{d}x}$；}{10}{$\dm{\int\sqrt{x}\sin\sqrt{x}\,\mathrm{d}x}$；}
+\gsqgridtwo{11}{$\dm{\int\frac{x\mathrm{e}^{x}}{(1+\mathrm{e}^{x})^{2}}\,\mathrm{d}x}$；}{12}{$\dm{\int\frac{\arcsin x}{\sqrt{1-x}}\,\mathrm{d}x}$；}
+\gsqgridtwo{13}{$\dm{\int\arctan\sqrt{x}\,\mathrm{d}x}$；}{14}{$\dm{\int\mathrm{e}^{\sqrt{x}}\,\mathrm{d}x}$；}
+\gsqgridtwo{15}{$\dm{\int\frac{x^{2}\arctan x}{1+x^{2}}\,\mathrm{d}x}$；}{16}{$\dm{\int\frac{\ln(\tan x)}{\sin x\cos x}\,\mathrm{d}x}$；}
+\gsqgridtwo{17}{$\dm{\int\frac{\mathrm{e}^{\arctan x}}{(1+x^{2})^{\frac{3}{2}}}\,\mathrm{d}x}$；}{18}{$\dm{\int\mathrm{e}^{x}\sin^{2}x\,\mathrm{d}x}$；}
+\gsqgridtwo{19}{$\dm{\int\frac{\ln x}{(1+x^{2})^{\frac{3}{2}}}\,\mathrm{d}x}$；}{20}{$\dm{\int\frac{x\mathrm{e}^{x}}{(1+x)^{2}}\,\mathrm{d}x}$；}
+\gsqgridone{21}{$\dm{\int\left(1+x-\frac{1}{x}\right)\mathrm{e}^{x+\frac{1}{x}}\,\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionmarknote{用分部积分要对导数表敏感\gsqstop{}}
+\gsqsub{(1)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=x\arccos x-\int x\,\mathrm{d}\arccos x=x\arccos x+\int\frac{x}{\sqrt{1-x^{2}}}\mathrm{d}x=x\arccos x-\frac{1}{2}\int\frac{\mathrm{d}(-x^{2})}{\sqrt{1-x^{2}}}\\&=x\arccos x-\sqrt{1-x^{2}}+C.\end{aligned}}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\displaystyle \mathrm{HS}=x\ln x-\int x\,\mathrm{d}\ln x=x\ln x-\int\mathrm{d}x=x(\ln x-1)+C$\gsqstop{}}
+\gsqsub{(3)}{\gsqmethodinline{法一：分部积分}}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&=\int x^{2}\mathrm{d}\sin x=x^{2}\sin x-2\int x\sin x\,\mathrm{d}x\\&=x^{2}\sin x+2\int x\,\mathrm{d}\cos x=x^{2}\sin x+2x\cos x-2\int\cos x\,\mathrm{d}x\\&=(x^{2}-2)\sin x+2x\cos x+C.\end{aligned}}
+\gsqmethod{法二：表格法}
+\par\gsqclearwrap
+\end{gsqsubflow}
+\begin{gsqconclusion}[36]{表格法计算不定积分}
+\gsqpara{使用分部积分法时，需要按照“反对幂指三”的顺序，将靠后的项凑进微分号\gsqstop{} 然而，部分不定积分只进行一次分部积分是不够的，有时候需要多次，甚至分部积分几次后就开始循环(此时可以解方程)\gsqstop{} 下面介绍的表格法可以避免多次分部积分\gsqstop{}}
+\gsqnotice{表格法的本质还是分部积分，因此分部积分凑微分的技巧在这里仍适用\gsqstop{}}
+\gsqpara{表格法和分部积分适用的对象都是两个性质不同的函数的乘积的不定积分\gsqstop{} 使用表格法时，\gsqred{如果有能够一直求导变成 0 的函数，则放在第一行(实际应用时其实只能是幂函数)；如果不存在幂函数，就按照“反对幂指三”的顺序，将靠后的放在第一行，剩余的那个函数放在第二行\gsqstop{}}第一行的函数一直求导，第二行的函数一直积分\gsqstop{}}
+\gsqpara{完成表格后，对角线元素相乘，\gsqred{橙色代表乘积符号为正，绿色代表乘积符号为负}，最后把它们都\gsqred{相加}即可得到原函数\gsqstop{} 以不定积分 $\displaystyle \int uv\,\mathrm{d}x$ 为例，$\displaystyle \int^{(i)}v\,\mathrm{d}x$ 代表对 $v$ 积分 $i$ 次\gsqstop{}}
+\gsqintegrationtable{6}{
+$u$ & $u'$ & $u''$ & $\cdots$ & $u^{(n-1)}$ & $0$
+}{
+$v$ & $\displaystyle \int v\,\mathrm{d}x$ & $\displaystyle \int^{(2)}v\,\mathrm{d}x$ & $\cdots$ & $\displaystyle \int^{(n-1)}v\,\mathrm{d}x$ & $\displaystyle \int^{(n)}v\,\mathrm{d}x$
+}{
+\gsqdiag{gsqorange}{0.16667}\gsqdiag{gsqgreen2}{0.33333}\gsqdiag{gsqorange}{0.5}\gsqdiag{gsqgreen2}{0.66667}\gsqdiag{gsqorange}{0.83333}
+}
+\gsqpara{当然，并不是所有的不定积分都含有一定能导成零的项，此时表格法推广为如下形式，表格的\gsqred{最后一列元素需要进行相乘并求积分}，符号与上一次相乘的符号相反\gsqstop{} 此时第一行只需要导到出现与\gsqred{$u$ 形式类似}的程度即可\gsqstop{}}
+\gsqintegrationtable{6}{
+$u$ & $u'$ & $u''$ & $\cdots$ & $u^{(n-1)}$ & $u^{(n)}$
+}{
+$v$ & $\displaystyle \int v\,\mathrm{d}x$ & $\displaystyle \int^{(2)}v\,\mathrm{d}x$ & $\cdots$ & $\displaystyle \int^{(n-1)}v\,\mathrm{d}x$ & $\displaystyle \int^{(n)}v\,\mathrm{d}x$
+}{
+\gsqdiag{gsqorange}{0.16667}\gsqdiag{gsqgreen2}{0.33333}\gsqdiag{gsqorange}{0.5}\gsqdiag{gsqgreen2}{0.66667}\gsqdiag{gsqorange}{0.83333}%
+\gsqvline{gsqpurple}{0.979}
+}
+\gsqsuppexample{01}{习题 4-4 第 8(3) 题}{显然 $x^{2}$ 能一直导成零，而 $\cos x$ 单独很好积分，于是运用表格法：}
+\gsqintegrationtable{4}{
+$x^{2}$ & $2x$ & $2$ & $0$
+}{
+$\cos x$ & $\sin x$ & $-\cos x$ & $-\sin x$
+}{
+\gsqdiag{gsqorange}{0.25}\gsqdiag{gsqgreen2}{0.5}\gsqdiag{gsqorange}{0.75}
+}
+\gsqpara{这样就可以更快速地得到答案：$\displaystyle \int x^{2}\cos x\,\mathrm{d}x=x^{2}\sin x+2x\cos x-2\sin x+C$\gsqstop{}}
+\gsqsuppexample{02}{表格法推广}{$\dm{\int {\mathrm{e}}^{ax}\cos bx\,\mathrm{d}x}$\gsqstop{}}
+\gsqpara{按照“反对幂指三”的顺序，靠后的在第一行\gsqstop{} 之前说过，这种情况求导到出现与 $\cos bx$ 类似的形式就可以停止了，而 $\cos x$ 的导数是有周期性的，因此导着导着出现 $-\cos bx$ 就可以停了\gsqstop{}}
+\gsqintegrationtable{3}{
+$\cos bx$ & $-b\sin bx$ & $-b^{2}\cos bx$
+}{
+${\mathrm{e}}^{ax}$ & $\dfrac{1}{a}{\mathrm{e}}^{ax}$ & $\dfrac{1}{a^{2}}{\mathrm{e}}^{ax}$
+}{
+\gsqdiag{gsqorange}{0.33333}\gsqdiag{gsqgreen2}{0.66667}\gsqvline{gsqorange}{0.927}
+}
+\gsqpara{于是 $\displaystyle \int {\mathrm{e}}^{ax}\cos bx\,\mathrm{d}x=\dfrac{1}{a}{\mathrm{e}}^{ax}\cos bx+\dfrac{b}{a^{2}}{\mathrm{e}}^{ax}\sin bx-\dfrac{b^{2}}{a^{2}}\int {\mathrm{e}}^{ax}\cos bx\,\mathrm{d}x$\gsqstop{}}
+\gsqpara{进而 $\displaystyle \dfrac{a^{2}+b^{2}}{a^{2}}\int {\mathrm{e}}^{ax}\cos bx\,\mathrm{d}x=\dfrac{1}{a}{\mathrm{e}}^{ax}\left(\cos bx+\dfrac{b}{a}\sin bx\right)$\gsqstop{} 故 $\displaystyle \int {\mathrm{e}}^{ax}\cos bx\,\mathrm{d}x=\dfrac{1}{a^{2}+b^{2}}{\mathrm{e}}^{ax}(a\cos bx+b\sin bx)+C$\gsqstop{}}
+\end{gsqconclusion}
+\gsqsub{(4)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=\frac{1}{2}\int\operatorname{arccot}x\,\mathrm{d}x^{2}=\frac{1}{2}\left(x^{2}\operatorname{arccot}x+\int\frac{x^{2}}{1+x^{2}}\mathrm{d}x\right)=\frac{1}{2}\left(x^{2}\operatorname{arccot}x+\int\frac{1+x^{2}-1}{1+x^{2}}\mathrm{d}x\right)\\&=\frac{1}{2}\left(x^{2}\operatorname{arccot}x+x-\arctan x\right)+C.\end{aligned}}}
+\gsqsub{(5)}{$\displaystyle \mathrm{HS}=x\ln^{2}x-\int x\,\mathrm{d}\ln^{2}x=x\ln^{2}x-2\int\ln x\,\mathrm{d}x=x\ln^{2}x-2x(\ln x-1)+C$\gsqstop{}}
+\gsqsub{(6)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=\frac{1}{3}\int\arctan x\,\mathrm{d}x^{3}=\frac{1}{3}\left(x^{3}\arctan x-\int\frac{x^{3}}{1+x^{2}}\mathrm{d}x\right)=\frac{1}{3}\left[x^{3}\arctan x-\int\left(x-\frac{x}{1+x^{2}}\right)\mathrm{d}x\right]\\&=\frac{1}{3}\left(x^{3}\arctan x-\frac{1}{2}x^{2}+\frac{1}{2}\int\frac{\mathrm{d}(x^{2})}{1+x^{2}}\right)=\frac{1}{3}\left[x^{3}\arctan x-\frac{1}{2}x^{2}+\frac{1}{2}\ln(1+x^{2})\right]+C.\end{aligned}}}
+\gsqsub{(7)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=\int x(\sec^{2}x-1)\mathrm{d}x=\int x\,\mathrm{d}\tan x-\dfrac{x^{2}}{2}\\&=x\tan x-\int\tan x\,\mathrm{d}x-\dfrac{x^{2}}{2}=x\tan x+\ln|\cos x|-\dfrac{x^{2}}{2}+C.\end{aligned}}}
+\gsqsub{(8)}{$\displaystyle \mathrm{HS}=\dfrac{1}{2}\int x\sin2x\,\mathrm{d}x=-\dfrac{1}{4}x\cos2x+\dfrac{1}{8}\sin2x+C$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqintegrationtable{3}{
+$x$ & $1$ & $0$
+}{
+$\sin2x$ & $-\dfrac{1}{2}\cos2x$ & $-\dfrac{1}{4}\sin2x$
+}{
+\gsqdiag{gsqorange}{0.33333}\gsqdiag{gsqgreen2}{0.66667}
+}
+\end{gsqsubflow}
+\gsqsub{(9)}{$\displaystyle \mathrm{HS}=\int x\sec^{2}x\,\mathrm{d}x=\int x\,\mathrm{d}\tan x=x\tan x-\int\tan x\,\mathrm{d}x=x\tan x+\ln|\cos x|+C$\gsqstop{}}
+\gsqsub{(10)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&\xlongequal{\text{令 }t=\sqrt{x}}\int t\sin t\,\mathrm{d}t^{2}=2\int t^{2}\sin t\,\mathrm{d}t=-2t^{2}\cos t+4t\sin t+4\cos t+C\\&=-2x\cos\sqrt{x}+4\sqrt{x}\sin\sqrt{x}+4\cos\sqrt{x}+C.\end{aligned}}}
+\begin{gsqsubflow}
+\gsqintegrationtable{4}{
+$t^{2}$ & $2t$ & $2$ & $0$
+}{
+$\sin t$ & $-\cos t$ & $-\sin t$ & $\cos t$
+}{
+\gsqdiag{gsqorange}{0.25}\gsqdiag{gsqgreen2}{0.5}\gsqdiag{gsqorange}{0.75}
+}
+\end{gsqsubflow}
+\gsqsub{(11)}{注意到 $\left(\dfrac{1}{1+{\mathrm{e}}^{x}}\right)'=-\dfrac{{\mathrm{e}}^{x}}{(1+{\mathrm{e}}^{x})^{2}}$，所以 $\displaystyle \mathrm{HS}=-\int x\,\mathrm{d}\left(\dfrac{1}{1+{\mathrm{e}}^{x}}\right)=-\dfrac{x}{1+{\mathrm{e}}^{x}}+\int\dfrac{1}{1+{\mathrm{e}}^{x}}\mathrm{d}x$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\int\frac{1}{1+{\mathrm{e}}^{x}}\mathrm{d}x\xlongequal{\text{令 }t={\mathrm{e}}^{x}}\int\frac{1}{1+t}\mathrm{d}\ln t=\int\frac{1}{t(1+t)}\mathrm{d}t=\int\left(\frac{1}{t}-\frac{1}{1+t}\right)\mathrm{d}t=\ln t-\ln(1+t)+C}
+\gsqdisp{\mathrm{HS}=-\frac{x}{1+{\mathrm{e}}^{x}}+\int\frac{1}{1+{\mathrm{e}}^{x}}\mathrm{d}x=-\frac{x}{1+{\mathrm{e}}^{x}}+x-\ln(1+{\mathrm{e}}^{x})+C.}
+\end{gsqsubflow}
+\gsqsub{(12)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=-2\int\arcsin x\,\mathrm{d}\left(\sqrt{1-x}\right)=-2\left(\sqrt{1-x}\arcsin x-\int\frac{\sqrt{1-x}}{\sqrt{1-x^{2}}}\mathrm{d}x\right)=-2\left(\sqrt{1-x}\arcsin x-\int\frac{1}{\sqrt{1+x}}\mathrm{d}x\right)\\&=-2\sqrt{1-x}\arcsin x+4\sqrt{1+x}+C.\end{aligned}}}
+\gsqsub{(13)}{$\displaystyle \mathrm{HS}=x\arctan\sqrt{x}-\int x\,\mathrm{d}\arctan\sqrt{x}=x\arctan\sqrt{x}-\dfrac{1}{2}\int\dfrac{\sqrt{x}}{1+x}\mathrm{d}x$，}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}\int\frac{\sqrt{x}}{1+x}\mathrm{d}x&\xlongequal{\text{令 }t=\sqrt{x}}\int\frac{t}{1+t^{2}}\mathrm{d}t^{2}=2\int\frac{t^{2}}{1+t^{2}}\mathrm{d}t\\&=2\int\frac{1+t^{2}-1}{1+t^{2}}\mathrm{d}t=2(t-\arctan t)+C=2\left(\sqrt{x}-\arctan\sqrt{x}\right)+C.\end{aligned}}
+\gsqdisp{\text{故 }\mathrm{HS}=(x+1)\arctan\sqrt{x}-\sqrt{x}+C.}
+\end{gsqsubflow}
+\gsqsub{(14)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }t=\sqrt{x}}\int {\mathrm{e}}^{t}\mathrm{d}t^{2}=2\int t{\mathrm{e}}^{t}\mathrm{d}t=2(t-1){\mathrm{e}}^{t}+C=2\left(\sqrt{x}-1\right){\mathrm{e}}^{\sqrt{x}}+C$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqintegrationtable{3}{
+$t$ & $1$ & $0$
+}{
+${\mathrm{e}}^{t}$ & ${\mathrm{e}}^{t}$ & ${\mathrm{e}}^{t}$
+}{
+\gsqdiag{gsqorange}{0.33333}\gsqdiag{gsqgreen2}{0.66667}
+}
+\end{gsqsubflow}
+\gsqsub{(15)}{\gsqmethodinline{法一：配凑}}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&=\int\frac{x^{2}+1-1}{1+x^{2}}\cdot\arctan x\,\mathrm{d}x=\int\arctan x\,\mathrm{d}x-\int\frac{\arctan x}{1+x^{2}}\mathrm{d}x\\&=x\arctan x-\int\frac{x}{1+x^{2}}\mathrm{d}x-\int\arctan x\,\mathrm{d}\arctan x=x\arctan x-\frac{1}{2}\int\frac{1}{1+x^{2}}\mathrm{d}x^{2}-\frac{1}{2}\arctan^{2}x\\&=x\arctan x-\frac{1}{2}\ln(1+x^{2})-\frac{1}{2}\arctan^{2}x+C.\end{aligned}}
+\gsqmethod{法二：见到 $a^{2}+x^{2}$，就令 $x=a\tan t$\gsqstop{}}
+\par\noindent
+\begin{minipage}[c]{.725\linewidth}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&\xlongequal{\text{令 }x=\tan t}\int\frac{\tan^{2}t\arctan(\tan t)}{1+\tan^{2}t}\mathrm{d}\tan t=\int t\tan^{2}t\,\mathrm{d}t\\&=\int t(\sec^{2}t-1)\mathrm{d}t=\int t\sec^{2}t\,\mathrm{d}t-\frac{1}{2}t^{2}\\&=\int t\,\mathrm{d}\tan t-\frac{1}{2}t^{2}\\&=t\tan t-\int\tan t\,\mathrm{d}t-\frac{1}{2}t^{2}=t\tan t+\ln|\cos t|-\frac{1}{2}t^{2}+C\\&=x\arctan x-\ln\sqrt{x^{2}+1}-\frac{1}{2}\arctan^{2}x+C.\end{aligned}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.245\linewidth}
+\centering\gsqinclude[width=.96\linewidth,height=.227\textheight,keepaspectratio]{p153_00_adf14c049c.png}
+\end{minipage}\par
+\end{gsqsubflow}
+\gsqsub{(16)}{$\displaystyle \mathrm{HS}=\int\dfrac{\ln\tan x\cdot\sec^{2}x}{\tan x}\mathrm{d}x=\int\dfrac{\ln\tan x}{\tan x}\mathrm{d}\tan x=\int\ln\tan x\,\mathrm{d}\ln\tan x=\dfrac{1}{2}\ln^{2}\tan x+C$\gsqstop{}}
+\gsqsub{(17)}{见到 $a^{2}+x^{2}$，就令 $x=a\tan t$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqleftdisp{\mathrm{HS}\xlongequal{\text{令 }x=\tan t}\int\frac{{\mathrm{e}}^{t}}{\sec^{3}t}\mathrm{d}\tan t=\int {\mathrm{e}}^{t}\cos t\,\mathrm{d}t=\frac{{\mathrm{e}}^{t}}{2}(\cos t+\sin t)+C=\frac{1}{2}{\mathrm{e}}^{\arctan x}\left(\frac{x+1}{\sqrt{x^{2}+1}}\right)+C.}
+\end{gsqsubflow}
+\gsqsub{(18)}{$\displaystyle \mathrm{HS}=\dfrac{1}{2}\int {\mathrm{e}}^{x}(1-\cos2x)\mathrm{d}x=\dfrac{1}{2}\left({\mathrm{e}}^{x}-\int {\mathrm{e}}^{x}\cos2x\,\mathrm{d}x\right)=\dfrac{{\mathrm{e}}^{x}}{2}-\dfrac{1}{10}{\mathrm{e}}^{x}(\cos2x+2\sin2x)+C$\gsqstop{}}
+\gsqsub{(19)}{这种积分方法称为“\gsqbblue{en}凑法”}
+\begin{gsqsubflow}
+\gsqdisp{\text{注意到 }\int\frac{\mathrm{d}x}{\left(1+x^{2}\right)^{\frac{3}{2}}}\xlongequal{\text{令 }x=\tan t}\int\frac{\mathrm{d}\tan t}{\sec^{3}t}=\int\cos t\,\mathrm{d}t=\sin t+C=\frac{x}{\sqrt{1+x^{2}}}+C}
+\gsqdisp{\text{所以就有 }\left(\frac{x}{\sqrt{1+x^{2}}}\right)'=\frac{1}{\left(1+x^{2}\right)^{\frac{3}{2}}}\gsqstop{}\text{进而}}
+\gsqdisp{\mathrm{HS}=\int\ln x\,\mathrm{d}\left(\frac{x}{\sqrt{1+x^{2}}}\right)=\frac{x\ln x}{\sqrt{1+x^{2}}}-\int\frac{\mathrm{d}x}{\sqrt{1+x^{2}}}=\frac{x\ln x}{\sqrt{1+x^{2}}}-\ln\left(x+\sqrt{x^{2}+1}\right)+C.}
+\end{gsqsubflow}
+\gsqsub{(20)}{需要大家有一些数感\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=-\int x{\mathrm{e}}^{x}\mathrm{d}\left(\frac{1}{1+x}\right)=\int\frac{{\mathrm{e}}^{x}(1+x)}{1+x}\mathrm{d}x-\frac{x{\mathrm{e}}^{x}}{1+x}=\frac{{\mathrm{e}}^{x}}{1+x}+C.}
+\end{gsqsubflow}
+\gsqsub{(21)}{这题是扮猪吃老虎，我记得是第三届决赛题，想不出来也正常\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\int {\mathrm{e}}^{x+\frac{1}{x}}\mathrm{d}x+\int\left(x-\frac{1}{x}\right){\mathrm{e}}^{x+\frac{1}{x}}\mathrm{d}x=x{\mathrm{e}}^{x+\frac{1}{x}}-\int x\,\mathrm{d}{\mathrm{e}}^{x+\frac{1}{x}}+\int\left(x-\frac{1}{x}\right){\mathrm{e}}^{x+\frac{1}{x}}\mathrm{d}x\\&=x{\mathrm{e}}^{x+\frac{1}{x}}-\int x\left(1-\frac{1}{x^{2}}\right){\mathrm{e}}^{x+\frac{1}{x}}\mathrm{d}x+\int\left(x-\frac{1}{x}\right){\mathrm{e}}^{x+\frac{1}{x}}\mathrm{d}x\\&=x{\mathrm{e}}^{x+\frac{1}{x}}-\int\left(x-\frac{1}{x}\right){\mathrm{e}}^{x+\frac{1}{x}}\mathrm{d}x+\int\left(x-\frac{1}{x}\right){\mathrm{e}}^{x+\frac{1}{x}}\mathrm{d}x=x{\mathrm{e}}^{x+\frac{1}{x}}+C.\end{aligned}}
+\gsqpara{同同之前讲积分时的 PPT 里面也提到了怎么用 en 凑法解这个题，不过没点经验还是凑不出来\gsqstop{} 学习就好比喂 GPT 语料的训练过程，做多了就有感觉了，自然也知道该往哪处猜了\gsqstop{}}
+\end{gsqsubflow}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{证明下列递推公式 $(n=2,3,\cdots)$\gsqstop{}}
+\gsqgridone{1}{设 $\dm{I_{n}=\int\frac{\mathrm{d}x}{\sin^{n}x}}$，则 $\dm{I_{n}=\frac{1}{1-n}\cdot\frac{\cos x}{\sin^{n-1}x}+\frac{n-2}{n-1}I_{n-2}}$；}
+\gsqgridone{2}{设 $\dm{I_{n}=\int\cos^{n}x\,\mathrm{d}x}$，则 $\dm{I_{n}=\frac{1}{n}\sin x\cdot\cos^{n-1}x+\frac{n-1}{n}I_{n-2}}$\gsqstop{}}
+\gsqeditornote{这个讲定积分计算法的时候还会说\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{待证结论中出现了 $\cos$，所以我们接下来的切入点就是拆出 $\cos$ 来凑微分\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}I_{n}&=\int\left(\frac{1}{\sin^{n-2}}+\frac{\cos^{2}x}{\sin^{n}x}\right)\mathrm{d}x=I_{n-2}+\int\frac{\cos x}{\sin^{n}x}\mathrm{d}\sin x=I_{n-2}+\frac{\cos x}{\sin^{n-1}x}+\int\frac{\sin^{2}x+n\cos^{2}x}{\sin^{n}x}\mathrm{d}x\\&=I_{n-2}+\frac{\cos x}{\sin^{n-1}x}+I_{n-2}+n\int\frac{\cos^{2}x}{\sin^{n}x}\mathrm{d}x=2I_{n-2}+\frac{\cos x}{\sin^{n-1}x}+n\int\frac{1-\sin^{2}x}{\sin^{n}x}\mathrm{d}x\\&=2I_{n-2}+\frac{\cos x}{\sin^{n-1}x}+nI_{n}-nI_{n-2}\end{aligned}}
+\gsqpara{整理一下，$(1-n)I_{n}=\dfrac{\cos x}{\sin^{n-1}x}+(2-n)I_{n-2}\Rightarrow I_{n}=\dfrac{1}{1-n}\cdot\dfrac{\cos x}{\sin^{n-1}x}+\dfrac{n-2}{n-1}I_{n-2}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{思路同上，点火公式的证明跟这个也差不多\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}I_{n}&=\int\cos^{n-1}x\cos x\,\mathrm{d}x=\int\cos^{n-1}x\,\mathrm{d}\sin x=\sin x\cos^{n-1}x+(n-1)\int\sin^{2}x\cos^{n-2}x\,\mathrm{d}x\\&=\sin x\cos^{n-1}x+(n-1)\int(1-\cos^{2}x)\cos^{n-2}x\,\mathrm{d}x=\sin x\cos^{n-1}x+(n-1)I_{n-2}-(n-1)I_{n}\end{aligned}}
+\gsqpara{整理一下，$nI_{n}=\sin x\cos^{n-1}x+(n-1)I_{n-2}\Rightarrow I_{n}=\dfrac{1}{n}\sin x\cos^{n-1}x+\dfrac{n-1}{n}I_{n-2}$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{求不定积分 $\dm{\int\max\{1,x^{2}\}\,\mathrm{d}x}$\gsqstop{}}
+\gsqnotice{需要注意的问题和这节习题的 1(3) 一样\gsqstop{}}
+\gsqsolutiondisp{\max\left\{1,x^{2}\right\}=\begin{dcases}1,&|x|\leqslant1\\ x^{2},&|x|>1\end{dcases}}
+\gsqpara{所以，分段求原函数得}\gsqdisp{f(x)\coloneqq \int\max\left\{1,x^{2}\right\}\mathrm{d}x=\begin{dcases}\frac{x^{3}}{3}+C_{1},&x>1\\ x+C_{2},&-1\leqslant x\leqslant1\\ \frac{x^{3}}{3}+C_{3},&x<-1\end{dcases}\gsqstop{}}
+
+\end{gsqpairstart}
+\gsqpara{由于该不定积分结果存在，而不定积分是求导的逆运算，故 $f(x)$ 必定可导，进而 $f(x)$ 必定连续，}
+\gsqpara{所以 $f(1^{-})=f(1^{+})$，$f(-1^{-})=f(-1^{+})$，进而有}
+\gsqdisp{\begin{dcases}\frac{1}{3}+C_{1}=1+C_{2}\\ -1+C_{2}=-\frac{1}{3}+C_{3}\end{dcases}\Rightarrow\begin{dcases}C_{1}=C_{2}+\frac{2}{3}\\ C_{3}=C_{2}-\frac{2}{3}\end{dcases}}
+\gsqpara{令 $C=C_{2}$，则最后可以统一成以下形式：}
+\gsqdisp{\int\max\left\{1,x^{2}\right\}\mathrm{d}x=\begin{dcases}x+C,&|x|\leqslant1\\ \frac{x^{3}}{3}+\frac{2}{3}\operatorname{sgn}x+C,&|x|>1\end{dcases}\gsqstop{}}
+\end{gsqpairstart}

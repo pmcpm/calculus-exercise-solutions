@@ -1,0 +1,105 @@
+% !TEX root = ../../preview/xiti10-5.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 10-5 —— 参考 PDF p.478 中部–p.481 中部
+%% 习题 10-5 —— 教材 p.325（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{1}{10-5}{By.wjz}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{求下列方程的通解\gsqstop{}}
+\gsqgridtwo{1}{$\dm{yy''+(y')^{2}=0}$；}{2}{$\dm{yy''=(y')^{2}-(y')^{3}}$；}
+\gsqgridtwo{3}{$\dm{y''=y'+x}$；}{4}{$ay''+[1+(y')^{2}]^{\frac{3}{2}}=0$（常数 $a\ne 0$）；}
+\gsqgridtwo{5}{$\dm{y(1-\ln y)y''+(1+\ln y)y'^{2}=0}$；}{6}{$\dm{y''+\frac{(y')^{2}}{1-y}=0}$；}
+\gsqgridone{7}{$\dm{2xy'''y''=y''^{2}-a^{2}}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{令$p=\dfrac{\mathrm{d}y}{\mathrm{d}x}$，$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\mathrm{d}p}{\mathrm{d}y}\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\mathrm{d}p}{\mathrm{d}y}p$，所以原方程化为$y\cdot\dfrac{\mathrm{d}p}{\mathrm{d}y}p+p^2=0$\gsqstop{} 若$p=0$，则$y=C_1'$；}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara*{若$p\neq0$，则有$\dfrac{\mathrm{d}p}{\mathrm{d}y}+\dfrac{1}{y}p=0\Rightarrow p=\dfrac{\mathrm{d}y}{\mathrm{d}x}=C_2{\mathrm{e}}^{-{\displaystyle \int}\,\frac{\mathrm{d}y}{y}}=\dfrac{C_2}{y}\Rightarrow y\,\mathrm{d}y=C_2\mathrm{d}x$，两边积分得$\dfrac{1}{2}y^2=C_2'x+C_3$\gsqstop{}}
+\gsqpara*{综上，$y^2=C_1+C_2x$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{令$p=\dfrac{\mathrm{d}y}{\mathrm{d}x}$，$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\mathrm{d}p}{\mathrm{d}y}\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\mathrm{d}p}{\mathrm{d}y}p$，若$p=0$，即$\dfrac{\mathrm{d}y}{\mathrm{d}x}=0$，此时$y=C_1$；若$p\neq0$，代入原方程，原方程化为}
+\begin{gsqsubflow}
+\gsqpara*{$y\cdot\dfrac{\mathrm{d}p}{\mathrm{d}y}p=p^2-p^3\Rightarrow\dfrac{\mathrm{d}p}{\mathrm{d}y}-\dfrac{p}{y}=-\dfrac{p^2}{y}$，这是伯努利方程，两边除以$p^2$，得到$p^{-2}\dfrac{\mathrm{d}p}{\mathrm{d}y}-p^{-1}\dfrac{1}{y}=-\dfrac{1}{y}$\gsqstop{}}
+\gsqpara*{令$z=p^{-1}$，$\dfrac{\mathrm{d}z}{\mathrm{d}y}=-p^{-2}\dfrac{\mathrm{d}p}{\mathrm{d}y}$，从而原方程化为$\displaystyle \dfrac{\mathrm{d}z}{\mathrm{d}y}+\dfrac{1}{y}z=\dfrac{1}{y}\Rightarrow z={\mathrm{e}}^{-{\displaystyle \int}\,\frac{\mathrm{d}y}{y}}\left(\int\dfrac{1}{y}{\mathrm{e}}^{{\displaystyle \int}\,\frac{\mathrm{d}y}{y}}\mathrm{d}y+C_2\right)=1+\dfrac{C_2}{y}$，}
+\gsqpara*{回代得到$p=\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{1}{1+\frac{C_2}{y}}$，分离变量得到$\left(1+\dfrac{C_2}{y}\right)\mathrm{d}y=\mathrm{d}x$，两边积分之，得到$y+C_2\ln|y|=x+C_3$\gsqstop{}}
+\gsqpara*{综上，原方程的通解为$y+C_2\ln|y|=x+C_3$和$y=C_1$\gsqstop{}}
+\gsqnotice{\ 本题答案的第二个解有误，应为$y=C_1$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{令$z=\dfrac{\mathrm{d}y}{\mathrm{d}x}$，$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\mathrm{d}z}{\mathrm{d}x}$，从而原方程化为$\displaystyle \dfrac{\mathrm{d}z}{\mathrm{d}x}-z=x\Rightarrow z={\mathrm{e}}^{{\displaystyle \int}\,\mathrm{d}x}\left(\int x{\mathrm{e}}^{-{\displaystyle \int}\,\mathrm{d}x}\mathrm{d}x+C_1\right)=-x-1+C_1{\mathrm{e}}^x$，}
+\begin{gsqsubflow}
+\gsqpara*{所以$\displaystyle z=\dfrac{\mathrm{d}y}{\mathrm{d}x}=-x-1+C_1{\mathrm{e}}^x\Rightarrow y=\int(-x-1+C_1{\mathrm{e}}^x)\mathrm{d}x=-\dfrac{x^2}{2}-x+C_1{\mathrm{e}}^x+C_2$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{令 $p=y'$，原方程给出 $\dm{\left(\frac{p}{\sqrt{1+p^2}}\right)'=-\frac{1}{a}}$，积分得到 $\dm{\frac{p}{\sqrt{1+p^2}}=-\frac{x-C_1}{a}}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{在 $|x-C_1|<|a|$ 的区间内，反解 $p$ 并积分得到}
+\gsqdisp{y=C_2+\operatorname{sgn}(a)\sqrt{a^2-(x-C_1)^2}\gsqstop{}}
+\gsqpara*{圆方程 $(x-C_1)^2+(y-C_2)^2=a^2$ 中，只取 $\frac{(y-C_2)}{a}>0$ 的圆弧\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{令$p=\dfrac{\mathrm{d}y}{\mathrm{d}x}$，$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\mathrm{d}p}{\mathrm{d}y}\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\mathrm{d}p}{\mathrm{d}y}p$，原方程化为$y(1-\ln y)\dfrac{\mathrm{d}p}{\mathrm{d}y}p+(1+\ln y)p^2=0$\gsqstop{} 若$p=0$，则$y=C_1>0$；}
+\begin{gsqsubflow}
+\gsqpara*{若$p\neq0$，原方程可整理为$\dfrac{\mathrm{d}p}{\mathrm{d}y}+\dfrac{1+\ln y}{y(1-\ln y)}p=0\Rightarrow p=C_2{\mathrm{e}}^{-{\displaystyle \int}\,\frac{1+\ln y}{y(1-\ln y)}\mathrm{d}y}=C_2(1-\ln y)^2y$，回代，也即}
+\gsqpara*{$\dfrac{\mathrm{d}y}{\mathrm{d}x}=C_2(1-\ln y)^2y$；分离变量得到$\dfrac{\mathrm{d}y}{y(1-\ln y)^2}=C_2\mathrm{d}x$，两边积分得到$\dfrac{1}{\ln y-1}=C_2x+C_3\Rightarrow y={\mathrm{e}}^{\frac{x+C_2}{x+C_3}}$\gsqstop{}}
+\gsqnotice{$p=0$给出的常解$y=C_1\ (C_1>0)$也须计入\gsqstop{}}
+\gsqpara*{因此原方程的通解为$y={\mathrm{e}}^{\frac{x+C_2}{x+C_3}}$及$y=C_1\ (C_1>0)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{原方程要求 $y\ne1$，且等价于 $\dm{\left(\frac{y'}{y-1}\right)'=0}$\gsqstop{} 积分得 $\ln|y-1|=C_2x+C_1$，因而 $y=1+C_3{\mathrm{e}}^{C_2x}$，其中 $C_3\ne0$\gsqstop{} 取 $C_2=0$ 得到所有非 $1$ 的常值解\gsqstop{}}
+\gsqsub{(7)}{设 $u=(y'')^2$，则原方程为 $xu'=u-a^2$\gsqstop{} 当 $x\ne0$ 时，$\dm{\left(\frac{u-a^2}{x}\right)'=0}$，故 $(y'')^2=a^2+C_1x$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{若 $C_1\ne0$，在 $a^2+C_1x>0$ 的区间上，取 $y''=\pm\sqrt{a^2+C_1x}$ 并积分两次，得}
+\gsqdisp{y=\pm\frac{4}{15C_1^2}(C_1x+a^2)^{\frac{5}{2}}+C_2x+C_3.}
+\gsqpara*{若 $C_1=0$，则 $y''=\pm a$，故 $y=\pm\dfrac{a}{2}x^2+C_2x+C_3$\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{求下列方程满足初值条件的特解\gsqstop{}}
+\gsqgridtwo{1}{$y''+(y')^{2}=1$，$y|_{x=0}=0$，$y'|_{x=0}=0$；}{2}{$yy''-y'^{2}=0$，$y|_{x=0}=1$，$y'|_{x=0}=2$；}
+\gsqgridtwo{3}{$yy''=2(y'^{2}-y')$，$y|_{x=0}=1$，$y'|_{x=0}=2$；}{4}{$y''=2y^{3}$，$y|_{x=0}=1$，$y'|_{x=0}=1$；}
+\gsqgridone{5}{$y''+(y')^{2}+1=0$，$y|_{x=0}=0$，$y'|_{x=0}=1$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{令$p=y'$，$y''=pp'$，则原方程化为$pp'+p^2=1$，分离变量得到$\dfrac{p}{1-p^2}\mathrm{d}p=\mathrm{d}y$，两边积分之，得到}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara*{$-\dfrac{1}{2}\ln(1-p^2)=y+C_1$，所以$p=\dfrac{\mathrm{d}y}{\mathrm{d}x}=\pm\sqrt{1-{\mathrm{e}}^{-2(y+C_1)}}$，分离变量得到$\dfrac{\mathrm{d}y}{\sqrt{1-{\mathrm{e}}^{-2(y+C_1)}}}=\pm\mathrm{d}x$，}
+\gsqpara*{两边积分，得到$\ln\left[{\mathrm{e}}^{y+C_1}+\sqrt{{\mathrm{e}}^{2(y+C_1)}-1}\right]=\pm x+C_2$\gsqstop{} 由$y(0)=0$，$y'(0)=0$可得$C_1=C_2=0$，所以}
+\gsqdisp{{\mathrm{e}}^y=\dfrac{{\mathrm{e}}^x+{\mathrm{e}}^{-x}}{2}\Rightarrow y=\ln\cosh x.}
+\end{gsqsubflow}
+\gsqsub{(2)}{令$p=y'$，$y''=pp'$，则原方程化为$ypp'-p^2=0\Rightarrow p(yp'-p)=0$\gsqstop{} 当$p\neq0$时，约去$p$并分离变量并积分得，$\dfrac{\mathrm{d}p}{p}=\dfrac{\mathrm{d}y}{y}\Rightarrow p=y'=C_1y$；再分离变量并积分得，$y=C_2{\mathrm{e}}^{C_1x}$\gsqstop{} 由初态可得$y={\mathrm{e}}^{2x}$，且包含$p=0$的情形\gsqstop{}}
+\gsqsub{(3)}{令$p=y'$，$y''=pp'$，则原方程化为$ypp'=2(p^2-p)$\gsqstop{} 若$p=0$，则$y=C_1$；若$p\neq0$，则方程整理并分离变量，}
+\begin{gsqsubflow}
+\gsqpara*{得到$\dfrac{\mathrm{d}p}{p-1}=\dfrac{2}{y}\mathrm{d}y\Rightarrow\ln|p-1|=2\ln C_2y\Rightarrow p=C_2^2y^2+1$，也即$\dfrac{\mathrm{d}y}{\mathrm{d}x}=C_2^2y^2+1$，同理，分离变量可得}
+\gsqpara*{$\dfrac{\mathrm{d}y}{C_2^2y^2+1}=\mathrm{d}x\Rightarrow\dfrac{\arctan C_2y}{C_2}=x+C_3$\gsqstop{} 又由初态$y(0)=1$，$y'(0)=2$，可得$C_2=1$，$C_3=\dfrac{\pi}{4}$，进而可得}
+\gsqpara*{$\arctan y=x+\dfrac{\pi}{4}\Rightarrow y=\tan\left(x+\dfrac{\pi}{4}\right)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{令$p=y'$，$y''=pp'$，则原方程化为$pp'=2y^3$，分离变量得$p\,\mathrm{d}p=2y^3\,\mathrm{d}y$，两边积分得到$\dfrac{p^2}{2}=\dfrac{y^4}{2}+C_1$，即}
+\begin{gsqsubflow}
+\gsqpara*{$p=\dfrac{\mathrm{d}y}{\mathrm{d}x}=\pm\sqrt{y^4+2C_1}$\gsqstop{} 由$y(0)=y'(0)=1$可得$C_1=0$，从而$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\pm y^2\Rightarrow\dfrac{\mathrm{d}y}{y^2}=\pm\mathrm{d}x$，两边积分得到}
+\gsqpara*{$-\dfrac{1}{y}=\pm x+C_2$\gsqstop{} 由$y(0)=1$可得$C_2=-1$，所以特解为$y=\dfrac{1}{1-x}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{令$z=y'$，$y''=z'$，于是有$z'+z^2+1=0\Rightarrow\dfrac{\mathrm{d}z}{z^2+1}=-\mathrm{d}x\Rightarrow\arctan z=-x+C_1\Rightarrow z=y'=\tan(C_1-x)$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{进而有$y=\ln|\cos(C_1-x)|+C_2$\gsqstop{} 由$\begin{cases}y(0)=0\\y'(0)=1\end{cases}$可得$\begin{cases}C_1=\dfrac{\pi}{4}\\C_2=\dfrac{\ln2}{2}\end{cases}$，所以$y=\ln\left|\sqrt2\cos\left(\dfrac{\pi}{4}-x\right)\right|$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设一质量为 $m$ 的物体在空气中由静止开始下落，若空气阻力 $k=c^{2}v^{2}$（$c$ 为常数，$v$ 为物体的速度），试求物体下落的距离 $s$ 与时间 $t$ 的函数关系\gsqstop{}}
+\gsqsolutionlead{易知$a=\dfrac{\mathrm{d}v}{\mathrm{d}t}=\dfrac{\mathrm{d}^2s}{\mathrm{d}t^2}$\gsqstop{}}{由牛顿第二定律可知}
+\end{gsqpairstart}
+\gsqdisp{mg-c^2\left(\dfrac{\mathrm{d}s}{\mathrm{d}t}\right)^2=m\dfrac{\mathrm{d}^2s}{\mathrm{d}t^2}\Rightarrow\dfrac{\mathrm{d}^2s}{\mathrm{d}t^2}+\dfrac{c^2}{m}\left(\dfrac{\mathrm{d}s}{\mathrm{d}t}\right)^2=g.}
+\gsqpara*{令$v=\dfrac{\mathrm{d}s}{\mathrm{d}t}$，从而$a=\dfrac{\mathrm{d}^2s}{\mathrm{d}t^2}=\dfrac{\mathrm{d}v}{\mathrm{d}t}$，代入方程并分离变量，得到}
+\gsqdisp{\dfrac{\mathrm{d}v}{\mathrm{d}t}+\dfrac{c^2}{m}v^2=g\Rightarrow\dfrac{\mathrm{d}v}{\frac{c^2}{m}v^2-g}=-\mathrm{d}t,}
+\gsqpara*{两边积分之，得到}
+\gsqdisp{\int_0^v\dfrac{\mathrm{d}v}{\frac{c^2}{m}v^2-g}=-\int_0^t\mathrm{d}t\Rightarrow\dfrac{m}{c^2}\cdot\dfrac{1}{2\frac{\sqrt{mg}}{c}}\ln\left|\dfrac{v-\frac{\sqrt{mg}}{c}}{v+\frac{\sqrt{mg}}{c}}\right|=-t\Rightarrow\dfrac{\sqrt{mg}-cv}{\sqrt{mg}+cv}={\mathrm{e}}^{-\frac{2c\sqrt{g}}{\sqrt{m}}t}\gsqstop{}}
+\gsqpara*{记$a=\dfrac{c\sqrt g}{\sqrt m}$，于是$\dfrac{\mathrm{d}s}{\mathrm{d}t}=\dfrac{\sqrt{mg}}{c}\cdot\dfrac{1-{\mathrm{e}}^{-2at}}{1+{\mathrm{e}}^{-2at}}=\dfrac{\sqrt{mg}}{c}\tanh(at)$，所以}
+\gsqdisp{s=\dfrac{\sqrt{mg}}{c}\int_0^t\tanh(at)\mathrm{d}t=\dfrac{\sqrt{mg}}{c}\cdot\dfrac{1}{a}\ln\cosh(at)=\dfrac{m}{c^2}\ln\cosh\left(\sqrt{\dfrac{g}{m}}ct\right)\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{试证对二阶齐次线性方程 $y''+P(x)y'+Q(x)y=0$，其中 $P(x),Q(x)$ 为连续函数\gsqstop{}}
+\gsqgridtwo{1}{若 $P(x)=-xQ(x)$，则 $y=x$ 为方程的解；}{2}{若存在常数 $a$ 使得 $a^{2}+aP(x)+Q(x)\equiv 0$，则方程有解 $y=\mathrm{e}^{ax}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{将$P(x)=-xQ(x)$代入原方程，得到$y''-xQ(x)y'+Q(x)y=0$，容易验证$y=x$为它的解\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{将$y={\mathrm{e}}^{ax}$代入原方程，得到${\mathrm{e}}^{ax}[a^2+aP(x)+Q(x)]=0$，所以方程有解$y={\mathrm{e}}^{ax}$\gsqstop{}}
+\end{gsqpairstart}

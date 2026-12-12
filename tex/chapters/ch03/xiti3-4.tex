@@ -1,0 +1,369 @@
+% !TEX root = ../../preview/xiti3-4.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 3-4 —— 参考 PDF p.96 下半–p.104 上半
+%% 习题 3-4 —— 教材 p.178–181（扫描页 p192–195）
+\gsqsection{1}{3-4}{By.wjz}
+\gsqeditor{本节介绍单调性和极值，大部分都是高中学过的内容\gsqstop{} \gsqred{极值的原始定义并不涉及到导数，所以大家考察极值不要局限在求导，也要学会用定义判断\gsqstop{}}大家高中判断极值都是看一阶导的变号零点，这里又引入了使用二阶导的正负看极大值或极小值的方法(即极值第二充分条件及其推广)\gsqstop{} 需要注意的是，\gsqred{驻点(一阶导零点)不一定是极值点，另外不可导点也有可能是极值点}\gsqstop{} 另外，本节\gsqred{第 1 题(3)是非常好的一道题}，建议大家看看\gsqstop{}}
+
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{单项选择题\gsqstop{}}
+\gsqgridone{1}{关于函数 $f(x)=\mathrm{e}^{\frac{-2}{x-1}}$ 的极值问题的结论是（\quad）；}
+\gsqchoices{$f(x)$ 无极值}{当 $x\to 1^{+}$ 时，$f(x)$ 有极小值 0}{当 $x\to+\infty$ 时，$f(x)$ 有极大值 1}{当 $x\to-\infty$ 时，$f(x)$ 有极小值 1}
+\gsqgridone{2}{设 $f(x)$ 和 $g(x)$ 都在 $x=a$ 处取得极大值，$F(x)=f(x)g(x)$，则 $F(x)$ 在 $x=a$ 处（\quad）；}
+\gsqchoices{也必取得极大值}{必取得极小值}{无极值}{是否取得极值不确定}
+\gsqgridone{3}{设 $f(x)$ 在 $x=0$ 的某邻域内连续，且 $f(0)=0$，${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{f(x)}{1-\cos x}=2$，则点 $x=0$（\quad）；}
+\gsqchoices{是 $f(x)$ 的极大值点}{是 $f(x)$ 的极小值点}{不是 $f(x)$ 的驻点}{是 $f(x)$ 的驻点但不是极值点}
+\gsqgridone{4}{设 ${\displaystyle \lim\limits_{x\to a}}\,\dfrac{f(x)-f(a)}{(x-a)^{2}}=-1$，则点 $x=a$（\quad）；}
+\gsqchoices{是 $f(x)$ 的极大值点}{是 $f(x)$ 的极小值点}{不是 $f(x)$ 的驻点}{是 $f(x)$ 的驻点但不是极值点}
+\gsqgridone{5}{设 $f(x)$ 和 $g(x)$ 是恒大于零的可导函数，且 $f'(x)g(x)-f(x)g'(x)<0$，则当 $a<x<b$ 时，有（\quad）；}
+\gsqchoices{$f(x)g(b)>f(b)g(x)$}{$f(x)g(a)>f(a)g(x)$}{$f(x)g(x)>f(b)g(b)$}{$f(x)g(x)>f(a)g(a)$}
+\gsqgridone{6}{函数 $f(x)$ 在 $(-\infty,+\infty)$ 内有定义，$x_{0}\neq 0$ 是函数 $f(x)$ 的极大值点，则（\quad）；}
+\gsqchoices{$x_{0}$ 必是 $f(x)$ 的驻点}{$-x_{0}$ 必是 $-f(-x)$ 的极小值点}{$-x_{0}$ 必是 $-f(-x)$ 的极大值点}{对一切 $x$ 都有 $f(x)\leqslant f(x_{0})$}
+\gsqgridone{7}{设 $f(x)=x\sin x+\cos x$，下列命题正确的是（\quad）\gsqstop{}}
+\gsqchoices{$f(0)$ 是极大值，$f\left(\dfrac{\pi}{2}\right)$ 是极小值}{$f(0)$ 是极小值，$f\left(\dfrac{\pi}{2}\right)$ 是极大值}{$f(0)$ 是极大值，$f\left(\dfrac{\pi}{2}\right)$ 也是极大值}{$f(0)$ 是极小值，$f\left(\dfrac{\pi}{2}\right)$ 也是极小值}
+\gsqanswer{(1) A；(2) D；(3) B；(4) A；(5) A；(6) B；(7) B}
+\gsqsolutionmark
+\gsqsub{(1)}{虽然 $x\to\infty$，$f(x)\to1$，但不是极值，而是极限，极值点必须能取到\gsqstop{} (B)选项同理\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{可以简证一下\gsqstop{} 由极值定义，$\exists\delta_1,\delta_2>0$，s.t. $\forall x\in\mathring{U}(a,\delta_1)$，$f(x)<f(a)$，$\forall x\in\mathring{U}(a,\delta_2)$，$g(x)<g(a)$，}
+\begin{gsqsubflow}
+\gsqpara*{但 $f(x)g(x)<f(a)g(a)$ 未必成立(例如 $f(x)=g(x)=-x^2$ 在 $x=0$ 处都取极大值，而 $f(x)g(x)=x^4$ 在 $x=0$ 处取极小值)，所以 $F(x)$ 在 $x=a$ 处是否取得极值不确定\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{\gsqred{(3)}}{\gsqmethodinline{法一：极值的定义}}
+\begin{gsqsubflow}
+\gsqdisp{\lim_{x\to0}\dfrac{f(x)}{1-\cos x}=\lim_{x\to0}\dfrac{f(x)}{\frac12x^2}=2,}
+\gsqpara{由\gsqred{极限的局部保号性}，$\exists\delta>0$，s.t. $\dfrac{f(x)}{\frac12x^2}>0\bigl(\text{when }x\in\mathring{U}(0,\delta)\bigr)\Rightarrow f(x)>0=f(0)$}
+\gsqpara{故 $\exists\delta>0$，s.t. $f(x)>f(0)$ $\bigl(\text{when }x\in\mathring{U}(0,\delta)\bigr)$，由\gsqred{极值定义}可知 $x=0$ 是极小值点\gsqstop{}}
+\gsqnotice{\gsqred{本题是好题，考试经常考！} 不要想着洛必达，也不要想着 Taylor 展开，因为这题根本没告诉可导性\gsqstop{}}
+\gsqmethod{法二：等价无穷小与近似}
+\gsqdisp{\lim_{x\to0}\dfrac{f(x)}{1-\cos x}=\lim_{x\to0}\dfrac{f(x)}{\frac12x^2}=2\Rightarrow\lim_{x\to0}\dfrac{f(x)}{x^2}=1\Rightarrow f(x)\sim x^2\Rightarrow f(x)=x^2+o(x^2)}
+\gsqpara{$x\to0$ 时，$f(x)$ 的性质与 $x^2$ 一致，这个二次函数的极值我们很熟悉，因此直接可以判断出 $x=0$ 是极小值点\gsqstop{}}
+\gsqpara{\gsqred{所以本题考试时可以进行推广，可以把分母换成其他的等价无穷小，例如：}}
+\gsqdisp{\lim_{x\to0}\dfrac{f(x)}{\ln(1+x^2)},\ \lim_{x\to0}\dfrac{f(x)}{\sin x^2},\ \lim_{x\to0}\dfrac{f(x)}{\tan x^2},\ \lim_{x\to0}\dfrac{f(x)}{{\mathrm{e}}^{x^2}-1}}
+\gsqpara{下册学习多元函数后，也有类似的极值定义，套路都是一样的\gsqstop{} 例如：}
+\gsqdisp{\lim_{(x,y)\to(0,0)}\dfrac{f(x,y)}{1-\cos(x^2+y^2)},\quad\lim_{(x,y)\to(0,0)}\dfrac{f(x,y)}{\tan(x^2+y^2)}.}
+\gsqeditornote{这里也可以用同样的两种方法\gsqstop{} \gsqred{口也！不要小瞧了局部保号性和等价无穷小口牙！！！}}
+\end{gsqsubflow}
+\gsqsub{(4)}{思路和上一题一样，不再赘述\gsqstop{}}
+\gsqsub{(5)}{$F(x)\coloneqq \dfrac{f(x)}{g(x)}$，$F'(x)=\dfrac{f'(x)g(x)-f(x)g'(x)}{g^2(x)}<0\Rightarrow F(x)$在$(a,b)$单调递减}
+\begin{gsqsubflow}
+\gsqpara*{所以 $F(b)<F(x)<F(a)\Rightarrow\dfrac{f(b)}{g(b)}<\dfrac{f(x)}{g(x)}<\dfrac{f(a)}{g(a)}$\gsqstop{} 之后移项就行\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{极值点有可能是不可导点，(A)错；极值是局部性概念，(D)错；加负号后原函数单调性反转，应选(B)\gsqstop{}}
+\gsqsub{(7)}{这个函数没有不可导点，直接一阶导找驻点，二阶导符号找极值\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{$f'(x)=\sin x+x\cos x-\sin x=x\cos x$，$f''(x)=\cos x-x\sin x$\gsqstop{}}
+\gsqpara{$f'(0)=0$，$f''(0)=1>0$，故 $x=0$ 是极小值\gsqstop{}}
+\gsqpara{同理，$f'\Bigl(\dfrac{\pi}{2}\Bigr)=0$，$f''\Bigl(\dfrac{\pi}{2}\Bigr)=-\dfrac{\pi}{2}<0$，故 $x=\dfrac{\pi}{2}$ 是极大值\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{2}{确定下列函数的单调区间\gsqstop{}}
+\gsqgridtwo{1}{$y=3x-x^{3}$；}{2}{$y=\dfrac{\sqrt{x}}{x+100}$（$x\geqslant 0$）；}
+\gsqgridtwo{3}{$y=\dfrac{2x}{1+x^{2}}$；}{4}{$y=x+|\sin 2x|$；}
+\gsqgridtwo{5}{$y=\dfrac{(x-3)^{2}}{4(x-1)}$；}{6}{$y=\dfrac{x^{2}}{2^{x}}$；}
+\gsqgridtwo{7}{$y=x^{n}\mathrm{e}^{-x}$（$n>0$，$x\geqslant 0$）；}{8}{$y=\sqrt[3]{(2x-a)(a-x)^{2}}$（$a>0$）\gsqstop{}}
+\gsqsolutionmarknote{求一阶导，找驻点，然后穿针法确定一阶导正负即可，非常简单\gsqstop{}}
+\gsqsub{(1)}{$y'=3-3x^2=3(1-x)(1+x)$}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\par\noindent\begin{minipage}[c]{0.615\linewidth}
+\gsqpara{易知减区间 $(-\infty,-1)\cup(1,+\infty)$，增区间 $(-1,1)$\gsqstop{}}
+\end{minipage}\hfill\begin{minipage}[c]{0.36\linewidth}\centering
+\gsqinclude[width=\linewidth,keepaspectratio]{p098_00_ec25cea8a1.png}
+\end{minipage}\par
+\end{gsqsubflow}
+\gsqsub{(2)}{$y'=\dfrac{\frac12x^{-\frac12}(x+100)-x^{\frac12}}{(x+100)^2}=\dfrac{x^{-\frac12}\bigl(50-\frac x2\bigr)}{(x+100)^2}$}
+\begin{gsqsubflow}
+\gsqpara{易知减区间 $(100,+\infty)$，增区间 $(0,100)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$y'=\dfrac{2(1+x^2)-4x^2}{(1+x^2)^2}=\dfrac{2(1+x)(1-x)}{(1+x^2)^2}$}
+\begin{gsqsubflow}
+\gsqpara{易知减区间 $(-\infty,-1)\cup(1,+\infty)$，增区间 $(-1,1)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{$y=\begin{cases}x+\sin2x, & k\pi\leqslant x\leqslant\dfrac{\pi}{2}+k\pi\\[4pt] x-\sin2x, & -\dfrac{\pi}{2}+k\pi\leqslant x\leqslant k\pi\end{cases}$，$y'(0)={\displaystyle \lim\limits_{x\to0}}\,\dfrac{x+|\sin2x|}{x}=1+{\displaystyle \lim\limits_{x\to0}}\,\dfrac{|\sin2x|}{x}$不存在\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{$y'=\begin{cases}1+2\cos2x, & k\pi\leqslant x\leqslant\dfrac{\pi}{2}+k\pi\\[4pt] 1-2\cos2x, & -\dfrac{\pi}{2}+k\pi\leqslant x\leqslant k\pi\end{cases}$，$x\neq0$}
+\gsqpara{令 $y'>0\Rightarrow$ 增区间 $\Bigl(\dfrac{k\pi}{2},\dfrac{\pi}{3}+\dfrac{k\pi}{2}\Bigr)$；$y'<0\Rightarrow$ 减区间 $\Bigl(\dfrac{\pi}{3}+\dfrac{k\pi}{2},\dfrac{\pi}{2}+\dfrac{k\pi}{2}\Bigr)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{$y'=\dfrac{2(x-3)(x-1)-(x-3)^2}{4(x-1)^2}=\dfrac{(x-3)(x+1)}{4(x-1)^2}$\gsqstop{}}
+\begin{gsqsubflow}
+\par\noindent\begin{minipage}[c]{0.565\linewidth}
+\gsqpara{奇数重根穿过，偶数重根穿回，观察图像易知}
+\gsqpara{增区间 $(-\infty,-1]\cup[3,+\infty)$；}
+\gsqpara{减区间 $[-1,1)\cup(1,3]$\gsqstop{}}
+\end{minipage}\hfill\begin{minipage}[c]{0.41\linewidth}\centering
+\gsqinclude[width=\linewidth,keepaspectratio]{p098_01_c32d8cfa70.png}
+\end{minipage}\par
+\end{gsqsubflow}
+\gsqsub{(6)}{$y'=\dfrac{x2^{x+1}-x^2\cdot2^x\cdot\ln2}{2^{2x}}=\dfrac{x\cdot2^x(2-x\cdot\ln2)}{2^{2x}}$}
+\begin{gsqsubflow}
+\gsqpara{令 $y'=0\Rightarrow x=0$，$x=\dfrac{2}{\ln2}$\gsqstop{} 所以增区间 $\Bigl(0,\dfrac{2}{\ln2}\Bigr)$；减区间 $(-\infty,0]\cup\Bigl(\dfrac{2}{\ln2},+\infty\Bigr)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(7)}{$y'=nx^{n-1}{\mathrm{e}}^{-x}-x^n{\mathrm{e}}^{-x}=x^{n-1}{\mathrm{e}}^{-x}(n-x)$，}
+\begin{gsqsubflow}
+\gsqpara{所以当 $x>n$，$y'<0$；$0<x<n$，$y'>0$，故减区间 $(n,+\infty)$；增区间 $(0,n)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(8)}{$y'=\dfrac13\bigl[(2x-a)(a-x)^2\bigr]^{-\frac23}\bigl[2(a-x)^2-2(2x-a)(a-x)\bigr]=\dfrac23(2x-a)^{-\frac23}(a-x)^{-\frac13}(2a-3x)$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{所以增区间 $\Bigl(-\infty,\dfrac23a\Bigr]\cup[a,+\infty)$；减区间 $\Bigl[\dfrac23a,a\Bigr]$\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{3}{求下列函数的极值\gsqstop{}}
+\gsqgridtwo{1}{$y=x^{4}-2x^{2}+5$；}{2}{$y=\dfrac{x^{2}(x-2)}{(x+1)^{2}}$；}
+\gsqgridtwo{3}{$y=|x(3-x^{2})|$；}{4}{$y=\mathrm{e}^{x}\sin x$；}
+\gsqgridtwo{5}{$y=x^{2}-\dfrac{54}{x}$；}{6}{$y=\arctan x-\dfrac{1}{2}\ln(1+x^{2})$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$y'=4x^3-4x=0\Rightarrow x=0$，$x=\pm1$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara*{$y''=12x^2-4$，$y''(0)=-4<0$，$y''(\pm1)=8>0$}
+\gsqpara{极大值 $y(0)=5$；极小值 $y(\pm1)=4$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$y'=\dfrac{x(x-1)(x+4)}{(x+1)^3}$，}
+\begin{gsqsubflow}
+\gsqpara{极小值 $y(1)=-\dfrac14$，极大值 $y(0)=0$，$y(-4)=-\dfrac{32}{3}$\gsqstop{}}
+\gsqfig[247.5bp]{p099_01_26fc362ecc.png}
+\end{gsqsubflow}
+\gsqsub{(3)}{这个直接画图就能看出来\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{$f(x)\coloneqq x(3-x^2)$，$f'(x)=3-3x^2$，易知 $f(x)$ 在 $(-1,1)$ 递增，其余区间递减\gsqstop{}}
+\gsqpara{同时 $x\to-\infty$，$f(x)\to+\infty$；$x\to+\infty$，$f(x)\to-\infty$，所以可以绘制出函数图像如下所示\gsqstop{}}
+\gsqfig[202bp]{p099_00_76aae9ae0c.png}
+\gsqpara{对于 $y=|f(x)|$，把函数图像为负的部分翻折上去即可\gsqstop{}}
+\gsqpara{所以极大值 $y(-1)=2$，$y(1)=2$；极小值 $y(0)=0$，$y(\pm\sqrt3)=0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{$y'={\mathrm{e}}^x(\sin x+\cos x)=\sqrt2{\mathrm{e}}^x\sin\Bigl(x+\dfrac{\pi}{4}\Bigr)$}
+\begin{gsqsubflow}
+\gsqpara{由于 ${\mathrm{e}}^x>0$，变号驻点只需考察 $\sin\Bigl(x+\dfrac{\pi}{4}\Bigr)$，所以易得}
+\gsqpara*{极大值 $y\Bigl(2k\pi+\dfrac34\pi\Bigr)=\dfrac{{\mathrm{e}}^{2k\pi+\frac34\pi}}{\sqrt2}$；极小值 $y\Bigl(2k\pi-\dfrac14\pi\Bigr)=-\dfrac{{\mathrm{e}}^{2k\pi-\frac14\pi}}{\sqrt2}$\gsqstop{}\ $(k\in \mathbb{Z})$}
+\end{gsqsubflow}
+\gsqsub{(5)}{$y'=2x+\dfrac{54}{x^2}$，$y''=2-\dfrac{108}{x^3}$，$y'(-3)=0$，$y''(-3)>0\Rightarrow$ 极小值 $y(-3)=27$\gsqstop{}}
+\gsqsub{(6)}{$y'=\dfrac{1-x}{1+x^2}$，易知极大值 $y(1)=\dfrac{\pi}{4}-\dfrac{\ln2}{2}$\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{证明下列不等式\gsqstop{}}
+\gsqgridtwo{1}{当 $x>0$ 时，$\mathrm{e}^{x}-1<x\mathrm{e}^{x}$；}{2}{当 $x>0$ 时，$\sin x+\cos x>1+x-x^{2}$；}
+\gsqgridtwo{3}{当 $0<x<\dfrac{\pi}{2}$ 时，$\tan x>x+\dfrac{1}{3}x^{3}$；}{4}{当 $x>4$ 时，$2^{x}>x^{2}$；}
+\gsqgridtwo{5}{当 $x>0$ 时，$\ln(1+x)>\dfrac{\arctan x}{1+x}$；}{6}{当 $x>0$ 时，$1+x\ln(x+\sqrt{1+x^{2}})>\sqrt{1+x^{2}}$\gsqstop{}}
+\gsqeditornote{好多高中题啊，相信大家高三做过很多遍了，这里简单写下思路\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$f(x)\coloneqq {\mathrm{e}}^x(1-x)-1$，$f'(x)=-x{\mathrm{e}}^x<0\Rightarrow f(x)<f(0)=0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$f(x)\coloneqq \sqrt2\sin\Bigl(x+\dfrac{\pi}{4}\Bigr)+x^2-x-1$，$f'(x)=\sqrt2\cos\Bigl(x+\dfrac{\pi}{4}\Bigr)+2x-1$}
+\begin{gsqsubflow}
+\gsqpara*{$f''(x)=-\sqrt2\sin\Bigl(x+\dfrac{\pi}{4}\Bigr)+2\geqslant2-\sqrt2>0\Rightarrow f'(x)$在$x>0$递增；}
+\gsqpara{于是 $f'(x)>f'(0)=0\Rightarrow f(x)$在$x>0$递增 $\Rightarrow f(x)>f(0)=0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$f(x)\coloneqq \tan x-x-\dfrac{x^3}{3}$，$f'(x)=\tan^2x-x^2=(\tan x+x)(\tan x-x)>0$，$f(x)>f(0)=0$\gsqstop{}}
+\gsqsub{(4)}{$f(x)\coloneqq 2^x-x^2$，$f'(x)=2^x\cdot\ln2-2x>0\Rightarrow f(x)>f(4)=0$\gsqstop{}}
+\gsqsub{(5)}{$f(x)\coloneqq \ln(1+x)-\dfrac{\arctan x}{1+x}$，$f'(x)=\dfrac{1}{1+x}-\dfrac{\frac{1+x}{1+x^2}-\arctan x}{(1+x)^2}=\dfrac{x^2(1+x)+(1+x^2)\arctan x}{(1+x)^2(1+x^2)}>0$}
+\begin{gsqsubflow}
+\gsqpara*{$f(x)>f(0)=0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{$f(x)\coloneqq 1+x\ln\bigl(x+\sqrt{1+x^2}\bigr)-\sqrt{1+x^2}$，$f'(x)=\ln\bigl(x+\sqrt{1+x^2}\bigr)>0$，$f(x)>f(0)=0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{求下列函数的最大值和最小值\gsqstop{}}
+\gsqgridfour{1}{$y=x^{2}-4x+6$，$-3\leqslant x\leqslant 10$；}{2}{$y=\dfrac{x}{x^{2}+1}$，$x\geqslant 0$；}{3}{$y=|x^{2}-3x+2|$，$-10\leqslant x\leqslant 10$；}{4}{$y=x+\sqrt{1-x}$，$-5\leqslant x\leqslant 1$\gsqstop{}}
+\gsqsolutionmarknote{先求极值，然后求端点值，最后进行比较，最大的就是最大值，最小的就是最小值\gsqstop{}}
+\gsqsub{(1)}{$y'=2x-4=0\Rightarrow x=2$；$y''=2>0$，极小值 $y(2)=2$；$y(-3)=27$，$y(10)=66$}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara*{综上 $y_{\min}=y(2)=2$，$y_{\max}=y(10)=66$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$y'=\dfrac{x^2+1-2x^2}{(x^2+1)^2}=\dfrac{1-x^2}{(x^2+1)^2}=0\Rightarrow x=\pm1\Rightarrow$ 极大值 $y(1)=\dfrac12$；$y(0)=0$，}
+\begin{gsqsubflow}
+\gsqpara*{综上 $y_{\min}=y(0)=0$，$y_{\max}=y(1)=\dfrac12$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{这个直接画图就能看出来 $y_{\min}=y(1)=y(2)=0$，$y_{\max}=y(-10)=132$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqfig[175.5bp]{p100_00_d99d11e351.png}
+\end{gsqsubflow}
+\gsqsub{(4)}{$y'=1-\dfrac{1}{2\sqrt{1-x}}=0\Rightarrow x=\dfrac34$，极大值 $y\Bigl(\dfrac34\Bigr)=\dfrac54$，$y(-5)=\sqrt6-5$，$y(1)=1$}
+\begin{gsqsubflow}
+\gsqpara*{综上 $y_{\max}=y\Bigl(\dfrac34\Bigr)=\dfrac54$，$y_{\min}=y(-5)=\sqrt6-5$\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{讨论方程 $x^{3}-6x^{2}+9x-10=0$ 的实根的数目，并确定这些根所在的范围\gsqstop{}}
+\gsqanswer{仅有一个实根，在 $(4,5)$ 内\gsqstop{}}
+\gsqeditornote{高中题，大家最擅长的找点\gsqstop{}}
+\gsqsolutiondisp{f(x)\coloneqq x^3-6x^2+9x-10,\qquad f'(x)=3x^2-12x+9=3(x-1)(x-3)}
+\end{gsqpairstart}
+\gsqpara{易知 $f(x)$在$(1,3)$递减，$(-\infty,1)\cup(3,+\infty)$递增\gsqstop{} 所以 $f(x)$至多有 3 个分别位于上述 3 个区间的实根\gsqstop{}}
+\gsqpara*{$f(0)<0$，$f(1)<0$，因此在 $(-\infty,1]$ 没有实根；$f(1)<0$，$f(3)<0$，因此在 $[1,3]$ 没有实根；}
+\gsqpara*{ $f(4)=-6<0$，$f(5)=10>0$，所以 $f(x)$ 仅在 $(4,5)$ 有 1 个实根\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{讨论方程 $\ln x=ax$（其中 $a>0$）有几个实根\gsqstop{}}
+\gsqanswer{当 $0<a<\mathrm{e}^{-1}$ 时有两个实根；当 $a=\mathrm{e}^{-1}$ 时有一个实根；当 $a>\mathrm{e}^{-1}$ 时无实根\gsqstop{}}
+\gsqeditornote{这节习题是高中限时返场吗？}
+\gsqsolutionmarknote{转化为这两个图像有几个交点的问题\gsqstop{} $\begin{cases}y=f(x)\coloneqq \dfrac{\ln x}{x},\ x>0\\ y=a\end{cases}$}
+\end{gsqpairstart}
+\gsqpara*{$f'(x)=\dfrac{1-\ln x}{x^2}\Rightarrow f(x)$在$(0,{\mathrm{e}})$递增，$({\mathrm{e}},+\infty)$递减\gsqstop{}}
+\gsqpara{${\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{\ln x}{x}\xlongequal{\text{令 }t=x^{-1}}-{\displaystyle \lim\limits_{t\to+\infty}}\,t\ln t=-\infty$；$x\to+\infty$，$f(x)\to0$，因此可作出 $y=f(x)$ 的图像：}
+\gsqfig[357.9bp]{p101_00_f84e85d3e8.png}
+\gsqpara{综上，当 $a=f({\mathrm{e}})=\dfrac1{\mathrm{e}}$ 时，方程有 1 根；当 $0<a<\dfrac1{\mathrm{e}}$ 时，方程有 2 根；当 $a>\dfrac1{\mathrm{e}}$ 时方程无实根\gsqstop{}}
+\gsqeditornote{实际上，$a<0$ 时方程也仅有 1 根\gsqstop{}}
+
+\begin{gsqpairstart}
+\gsqquestion{8}{证明方程 $\mathrm{e}^{x}=x+1$ 只有一个实根\gsqstop{}}
+\gsqeditornote{唉高中题唉}
+\gsqsolutionmarknote{令 $f(x)=\mathrm{e}^x-x-1$，则 $f'(x)=\mathrm{e}^x-1$ 在 $x<0$ 时为负，在 $x>0$ 时为正\gsqstop{} 因此 $f(x)\geqslant f(0)=0$，且仅在 $x=0$ 处取等\gsqstop{}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{设 $a,b$ 适合 $3a^{2}<5b$，讨论方程 $x^{5}+2ax^{3}+3bx+4c=0$ 存在几个实根\gsqstop{}}
+\gsqanswer{恰有一个实根\gsqstop{}}
+\gsqeditornote{现在是大学了，可以肆无忌惮地用极限法找点而不用怕被扣分力！！}
+\gsqsolutiondisp{f(x)\coloneqq x^5+2ax^3+3bx+4c}
+\gsqpara*{$f'(x)=5x^4+6ax^2+3b\xlongequal{\text{令 }t=x^2}5t^2+6at+3b>0(\Delta<0)$}
+\end{gsqpairstart}
+\gsqpara*{$f(-\infty)=-\infty$，$f(+\infty)=+\infty$\gsqstop{} 所以该方程只有 1 个实根\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{求 $f(x)=x^{2}\sqrt{b^{2}-x^{2}}$（$0\leqslant x\leqslant b$）的最大值和最小值\gsqstop{}}
+\gsqanswer{最大值为 $\dfrac{2\sqrt3}{9}b^3$，最小值为 $0$\gsqstop{}}
+\gsqeditornote{没啥意思的题\gsqstop{}}
+\gsqsolutiondisp{f'(x)=2x\sqrt{b^2-x^2}-\dfrac{x^3}{\sqrt{b^2-x^2}}=\dfrac{x(2b^2-3x^2)}{\sqrt{b^2-x^2}}=0\Rightarrow x=0,\qquad x=\sqrt{\dfrac23}b}
+\end{gsqpairstart}
+\gsqpara*{$y(0)=0$，$y\Bigl(\sqrt{\dfrac23}b\Bigr)=\dfrac{2\sqrt3b^3}{9}$，$y(b)=0$\gsqstop{} 综上 $y_{\min}=y(0)=y(b)=0$，$y_{\max}=y\Bigl(\sqrt{\dfrac23}b\Bigr)=\dfrac{2\sqrt3b^3}{9}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{研究函数 $y=\left(1+x+\dfrac{x^{2}}{2!}+\dfrac{x^{3}}{3!}+\cdots+\dfrac{x^{n}}{n!}\right)\mathrm{e}^{-x}$ 的极值（$n$ 为自然数）\gsqstop{}}
+\gsqanswer{$n$ 为偶数时无极值；$n$ 为奇数时，$x=0$ 为极大值点，极大值为 $1$\gsqstop{}}
+\gsqsolutionmarknote{先求导，再按 $n$ 的奇偶性讨论\gsqstop{}}
+\gsqpara*{$y'(x)=\Bigl(1+\dfrac{2x}{2!}+\dfrac{3x^2}{3!}+\cdots+\dfrac{nx^{n-1}}{n!}\Bigr){\mathrm{e}}^{-x}-\Bigl(1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots+\dfrac{x^n}{n!}\Bigr){\mathrm{e}}^{-x}=-\dfrac{x^n}{n!}{\mathrm{e}}^{-x}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{易知 $y'(0)=0$\gsqstop{} 当 $n$ 为偶数时，$y'(x)\leqslant0$，故 $y(x)$在$x=0$处不取极值；}
+\gsqpara{当 $n$ 为奇数时，$x<0$，$y'(x)>0$；$x>0$，$y'(x)<0$\gsqstop{} 所以 $y_{\text{极大}}=y(0)=1$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{求椭圆 $\dfrac{x^{2}}{a^{2}}+\dfrac{y^{2}}{b^{2}}=1$ 的内接矩形中面积最大的矩形的面积\gsqstop{}}
+\gsqanswer{$2ab$\gsqstop{}}
+\gsqeditornote{我测，解析几何！完全用不到导数啊，纯纯的初等方法就可以做\gsqstop{}}
+\gsqsolutionmarknote{研究内接矩形的最大面积，只需要研究这个直角三角形的面积即可\gsqstop{} 这个直角三角形是由直线 $y=kx$ 和椭圆 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ 生成的，接下来联立解横纵坐标就可以列出三角形的面积\gsqstop{} 易知 $k>0$，$k<0$ 的三角形都是对称的，下面不妨假定 $k>0$ 讨论，不失一般性\gsqstop{} $\begin{cases}\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\\ y=kx\end{cases}\Rightarrow\Bigl(\dfrac{1}{a^2}+\dfrac{k^2}{b^2}\Bigr)x^2=1$}
+\end{gsqpairstart}
+\gsqfig[222.9bp]{p102_00_c3c1facec3.png}
+\gsqpara{从而 $x=\pm\dfrac{ab}{\sqrt{b^2+a^2k^2}}$，$y=\pm\dfrac{abk}{\sqrt{b^2+a^2k^2}}$\gsqstop{}}
+\gsqpara*{$S=2S_{\triangle ABC}=\dfrac{2ab}{\sqrt{b^2+a^2k^2}}\cdot\dfrac{2abk}{\sqrt{b^2+a^2k^2}}=\dfrac{4a^2b^2k}{b^2+a^2k^2}$}
+\gsqpara*{$f(k)\coloneqq \dfrac{4a^2b^2k}{b^2+a^2k^2}=4a^2b^2\cdot\dfrac{1}{\frac{b^2}{k}+a^2k}\leqslant4a^2b^2\cdot\dfrac{1}{2\sqrt{a^2b^2}}=2ab$\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{在第一象限内作曲线 $4x^{2}+y^{2}=1$ 的切线，使其与两坐标轴所围成的三角形面积最小\gsqstop{} 求切点坐标\gsqstop{}}
+\gsqanswer{$\Bigl(\dfrac{\sqrt2}{4},\dfrac{\sqrt2}{2}\Bigr)$\gsqstop{}}
+\gsqeditornote{还是解析几何领域大神\gsqstop{}}
+\gsqsolutionmarknote{两边求导得到切线斜率：$8x+2yy'=0\Rightarrow y'=-\dfrac{4x}{y}$\gsqstop{} 设切点 $(x_0,y_0)$，则切线方程为 $y-y_0=-\dfrac{4x_0}{y_0}(x-x_0)$}
+\end{gsqpairstart}
+\gsqpara{易得截距 $x=\dfrac{y_0^2+4x_0^2}{4x_0}=\dfrac{1}{4x_0}$，$y=\dfrac{y_0^2+4x_0^2}{y_0}=\dfrac{1}{y_0}$，进而 $S=\dfrac12\cdot\dfrac{1}{4x_0}\cdot\dfrac{1}{y_0}=\dfrac{1}{8x_0y_0}$\gsqstop{}}
+\gsqpara{设 $x_0=\dfrac12\cos\theta$，$y_0=\sin\theta$，$S=\dfrac14\cdot\dfrac{1}{\cos\theta\sin\theta}=\dfrac12\cdot\dfrac{1}{\sin2\theta}\geqslant\dfrac12$\gsqstop{} 此时 $\theta=\dfrac{\pi}{4}$，$x_0=\dfrac{\sqrt2}{4}$，$y_0=\dfrac{\sqrt2}{2}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{要做一个圆锥形漏斗，其母线长 20 cm，要使其体积最大，其高应为多少？}
+\gsqanswer{$h=\dfrac{20\sqrt3}{3}\,\mathrm{cm}$\gsqstop{}}
+\gsqsolutionmarknote{圆锥母线是顶点和底面圆上任意一点之间的连线\gsqstop{}}
+\gsqpara{设圆锥底面半径为 $r$，高为 $h$，由母线与底面半径和高的关系则有 $r=\sqrt{20^2-h^2}$，}
+\end{gsqpairstart}
+\gsqpara*{于是 $V(h)=\dfrac{\pi r^2h}{3}=\dfrac{\pi}{3}(400-h^2)h$，$V'(h)=\dfrac{\pi}{3}(400-3h^2)=0\Rightarrow h=\dfrac{20\sqrt3}{3}$\gsqstop{}}
+\gsqeditornote{这种实际应用问题一般不需要再求二阶导或者看变号了，当然为严谨也可以验证一下\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{将半径为 $R$ 的圆铁片上剪去一个扇形做成一个漏斗（图 3-15），问留下的扇形的中心角 $\varphi$ 取多大时，做成的漏斗的容积最大？（图见教材第 180 页）}
+\gsqanswer{$\varphi=\dfrac{2\sqrt6}{3}\pi$\gsqstop{}}
+\gsqsolutionmarknote{不想求导，用基本不等式吧\gsqstop{}}
+\gsqpara*{$\varphi R=2\pi r\Rightarrow r=\dfrac{\varphi R}{2\pi}$，$h=\sqrt{R^2-r^2}=\sqrt{R^2-\Bigl(\dfrac{\varphi R}{2\pi}\Bigr)^2}$}
+\end{gsqpairstart}
+\gsqpara*{$V=\dfrac13\pi r^2h=\dfrac13\pi r^2\sqrt{R^2-r^2}=\dfrac{\pi}{3}\sqrt{\dfrac12r^2\cdot r^2(2R^2-2r^2)}\leqslant\dfrac{\pi}{3}\sqrt{\dfrac12\Bigl(\dfrac{2R^2}{3}\Bigr)^3}=\dfrac{2\sqrt3\pi R^3}{27}$\gsqstop{}}
+\gsqpara{当且仅当 $r^2=2R^2-2r^2$，即 $r=\dfrac{\sqrt6}{3}R$ 时取等，进而 $\dfrac{\sqrt6}{3}R=\dfrac{\varphi R}{2\pi}\Rightarrow\varphi=\dfrac{2\sqrt6}{3}\pi$\gsqstop{}}
+\gsqpara{这里用基本不等式是注意到了可以凑和为定值 $2R^2$，则此时乘积有最大值\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{16}{设有质量为 5 kg 的物体，置于水平面上受力 $F$ 的作用而开始移动（图 3-16），设摩擦系数 $\mu=0.25$\gsqstop{} 问力 $F$ 与水平线的夹角 $\alpha$ 为多少时，才可使力 $F$ 为最小？（图见教材第 180 页）}
+\gsqanswer{$\alpha=\arctan\dfrac14\approx14.04^\circ$\gsqstop{}}
+\gsqeditornote{这不是高一物理的摩擦角问题吗，怎么被偷到这里来了\gsqstop{}}
+\gsqsolutionmarknote{\textbf{$F$} 与全反力 $\boldsymbol{R}=\boldsymbol{N}+\boldsymbol{f}$ 垂直时最小，所以 $\mu=\tan\alpha$\gsqstop{}}
+\end{gsqpairstart}
+
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{17}{求函数 $y=(x-5)^{2}\sqrt[3]{(x+1)^{2}}$ 的单调区间\gsqstop{}}
+\gsqeditornote{别做，没什么价值，考试也不会考这种特复杂的\gsqstop{}}
+\gsqsolutionmarknote{当 $x\ne-1$ 时，$y'=\dfrac{4(x-5)(2x-1)}{3\sqrt[3]{x+1}}$\gsqstop{} 在 $x=-1,\frac12,5$ 分段检验导数符号，得}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}
+\text{增区间：}&\quad (-1,\tfrac12),\ (5,+\infty),\\
+\text{减区间：}&\quad (-\infty,-1),\ (\tfrac12,5)\gsqstop{}
+\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{18}{求函数 $f(x)=|x|\mathrm{e}^{-|x-1|}$ 的极值\gsqstop{}}
+\gsqsolutionlead{去绝对值后，将 $f$ 及各开区间上的导数写成}{}
+\end{gsqpairstart}
+\gsqdisp{f(x)=\begin{cases}
+-x{\mathrm{e}}^{x-1}, & x\leqslant0\\
+x{\mathrm{e}}^{x-1}, & 0<x\leqslant1\\
+x{\mathrm{e}}^{1-x}, & x>1
+\end{cases}
+\qquad
+f'(x)=\begin{cases}
+-(x+1){\mathrm{e}}^{x-1}, & x<0\\
+(x+1){\mathrm{e}}^{x-1}, & 0<x<1\\
+(1-x){\mathrm{e}}^{1-x}, & x>1.
+\end{cases}}
+\gsqpara{在 $x=0$ 处左右导数分别为 $-\mathrm{e}^{-1}$ 和 $\mathrm{e}^{-1}$，在 $x=1$ 处分别为 $2$ 和 $0$，所以这两个点均不可导\gsqstop{} 另有驻点 $x=-1$\gsqstop{}}
+\gsqpara{按 $(-\infty,-1)$、$(-1,0)$、$(0,1)$、$(1,+\infty)$ 的顺序，导数符号分别为 $+$、$-$、$+$、$-$\gsqstop{} 因此 $f(0)=0$ 是极小值，$f(-1)=\mathrm{e}^{-2}$ 和 $f(1)=1$ 是极大值\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{19}{当 $0<x<1$ 时，证明：$\mathrm{e}^{-x}+\sin x<1+\dfrac{x^{2}}{2}$\gsqstop{}}
+\gsqsolutionmarknote{用 Taylor 更简单，不用求导\gsqstop{}}
+\gsqpara*{${\mathrm{e}}^{-x}+\sin x=1-x+\dfrac{x^2}{2}-\dfrac{{\mathrm{e}}^{-\xi_1}}{6}x^3+x-\dfrac{\cos\xi_2}{6}x^3=1+\dfrac{x^2}{2}-\dfrac16({\mathrm{e}}^{-\xi_1}+\cos\xi_2)x^3<1+\dfrac{x^2}{2}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{这里 $\xi_1,\xi_2\in(0,x)\subseteq(0,1)$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{20}{证明函数}
+\gsqdisp{f(x)=\begin{cases}\mathrm{e}^{-\frac{1}{|x|}}\left(2+\sin\dfrac{1}{x}\right),&x\neq 0,\\ 0,&x=0\end{cases}}
+\gsqpara*{在 $x=0$ 处连续，并且只有一个极值点\gsqstop{}}
+\gsqsolutionmarknote{结合了之前的知识\gsqstop{}}
+\gsqpara*{${\displaystyle \lim\limits_{x\to0^-}}\,f(x)={\displaystyle \lim\limits_{x\to0^-}}\,{\mathrm{e}}^{\frac1x}\Bigl(2+\sin\dfrac1x\Bigr)=0$；${\displaystyle \lim\limits_{x\to0^+}}\,f(x)={\displaystyle \lim\limits_{x\to0^+}}\,{\mathrm{e}}^{-\frac1x}\Bigl(2+\sin\dfrac1x\Bigr)=0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara*{$f(0^-)=f(0^+)=f(0)$，所以 $f(x)$ 在 $x=0$ 处连续\gsqstop{}}
+\gsqpara*{$f'_-(0)={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{{\mathrm{e}}^{\frac1x}\bigl(2+\sin\frac1x\bigr)}{x}\xlongequal{\text{令 }t=\frac1x}{\displaystyle \lim\limits_{t\to-\infty}}\,t{\mathrm{e}}^t(2+\sin t)$，}
+\gsqpara{这里显然 ${\mathrm{e}}^t$ 趋于零的速度比 $t$ 趋于 $-\infty$ 的速度快，因此 $f'_-(0)=0$\gsqstop{}}
+\gsqpara*{$f'_+(0)={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{{\mathrm{e}}^{-\frac1x}\bigl(2+\sin\frac1x\bigr)}{x}\xlongequal{\text{令 }t=\frac1x}{\displaystyle \lim\limits_{t\to+\infty}}\,t{\mathrm{e}}^{-t}(2+\sin t)=0$\gsqstop{}}
+\gsqpara*{所以 $f'(x)=\begin{cases}-\dfrac{1}{x^2}{\mathrm{e}}^{\frac1x}\Bigl(2+\sqrt2\sin\bigl(\frac1x+\frac{\pi}{4}\bigr)\Bigr), & x<0\\[6pt] 0, & x=0\\[6pt] \dfrac{1}{x^2}{\mathrm{e}}^{-\frac1x}\Bigl(2+\sqrt2\sin\bigl(\frac1x-\frac{\pi}{4}\bigr)\Bigr), & x>0\end{cases}$}
+\gsqpara{故 $x<0$，$f'(x)<0$，$x>0$，$f'(x)>0$，从而 $x=0$ 是唯一的极小值点\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{21}{设 $p,q$ 都是大于 1 的常数，且 $\dfrac{1}{p}+\dfrac{1}{q}=1$，证明：对 $x>0$，有 $\dfrac{1}{p}x^{p}+\dfrac{1}{q}\geqslant x$\gsqstop{}}
+\gsqeditornote{导不动了，换个方法证\gsqstop{}}
+\gsqsolutionmarknote{由 Young 不等式，即 $ab\leqslant\dfrac{a^p}{p}+\dfrac{b^q}{q}$，于是有 $x\cdot1\leqslant\dfrac{x^p}{p}+\dfrac{1^q}{q}=\dfrac{x^p}{p}+\dfrac1q\Rightarrow\dfrac1px^p+\dfrac1q\geqslant x$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{22}{试证：当 $x>0$ 时，$(x^{2}-1)\ln x\geqslant(x-1)^{2}$\gsqstop{}}
+\gsqsolutionmarknote{直接求导比较麻烦，可以先分类讨论约去一些因式\gsqstop{}}
+\gsqpara{当 $x>1$ 时，$x-1>0$，此时约去 $x-1$ 不等号不需要变方向，}
+\end{gsqpairstart}
+\gsqpara{于是等价于要证 $(x^2-1)\ln x=(x-1)(x+1)\ln x>(x-1)^2\Rightarrow(x+1)\ln x>x-1$}
+\gsqpara{接下来 $f(x)\coloneqq (x+1)\ln x-x+1$，$f'(x)=\ln x+\dfrac1x>0\Rightarrow f(x)>f(1)=0$，得证\gsqstop{}}
+\gsqpara{当 $0<x<1$ 时，$x-1<0$，此时注意不等号方向要改变，}
+\gsqpara{于是等价于要证 $(x^2-1)\ln x=(x-1)(x+1)\ln x>(x-1)^2\Rightarrow(x+1)\ln x<x-1$}
+\gsqpara{同理，$g(x)\coloneqq (x+1)\ln x-x+1$，$g'(x)=\ln x+\dfrac1x$，$g''(x)=\dfrac{x-1}{x^2}<0$}
+\gsqpara{所以 $g'(x)>g'(1)>0$，进而 $g(x)<g(1)=0$，得证\gsqstop{}}
+\gsqpara{接下来考察取等情形，显然当 $x=1$ 时等式成立\gsqstop{} 综上得证\gsqstop{}}
+\end{gsqpairstart}

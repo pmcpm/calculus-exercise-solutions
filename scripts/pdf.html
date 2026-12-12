@@ -1,0 +1,21 @@
+<div class="section-heading">
+  <p>A4 一题一解本</p><h1>在线 PDF</h1>
+  <div class="pdf-links">
+    <a href="calculus-exercises-a4.pdf" target="_blank" rel="noopener">在浏览器中打开 ↗</a>
+    <a href="@@DOWNLOAD@@">Release 下载 ↗</a>
+  </div>
+</div>
+<section id="pdf-reader" aria-label="PDF 阅读器">
+  <div class="pdf-toolbar">
+    <button id="prev-page" type="button" disabled>上一页</button>
+    <label>第 <input id="page-number" type="number" inputmode="numeric" min="1" value="1" aria-label="PDF 页码" disabled> 页</label>
+    <span id="page-count"></span>
+    <button id="next-page" type="button" disabled>下一页</button>
+    <button id="zoom-out" type="button" disabled aria-label="缩小">−</button>
+    <button id="zoom-in" type="button" disabled aria-label="放大">+</button>
+  </div>
+  <p role="status" id="pdf-status">正在加载 PDF…</p>
+  <div id="pdf-stage"><canvas id="pdf-page" aria-label="PDF 页面" hidden></canvas></div>
+  <noscript><a href="calculus-exercises-a4.pdf">打开 A4 PDF</a></noscript>
+</section>
+<script type="module" src="pdf-reader.js"></script>

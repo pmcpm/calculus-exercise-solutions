@@ -1,0 +1,101 @@
+% !TEX root = ../../preview/xiti4-1.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 4-1 —— 教材 p.214–215（物理页 228–229）
+%% 习题 4-1 —— 参考 PDF p.121 下半–p.123 上半（页顶为上一节习题尾部，已截断）
+\gsqsection{1}{4-1}{By.wjz}
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{设 $f(x)$ 在 $[0,1]$ 上连续，且 $\dm{\int_{0}^{1}f(x)\,\mathrm{d}x=\lim_{n\to\infty}\sum_{i=1}^{n}\frac{1}{n+i}}$，写出一个满足条件的连续函数 $f$\gsqstop{}}
+\gsqanswer{可取 $f(x)=\dfrac{1}{1+x}$}
+\gsqeditornote{本题涉及到定积分定义计算极限，这个技巧我们放在习题 4-3 再细说\gsqstop{}}
+\gsqsolutiondisp{\int_{0}^{1}f(x)\mathrm{d}x=\lim_{n\to\infty}\sum_{i=1}^{n}\frac{1}{n+i}=\lim_{n\to\infty}\frac{1}{n}\sum_{i=1}^{n}\frac{1}{1+\frac{i}{n}}=\int_{0}^{1}\frac{1}{1+x}\mathrm{d}x.}
+
+\end{gsqpairstart}
+\gsqpara{因此可取 $f(x)=\dfrac{1}{1+x}$\gsqstop{}}
+\gsqnotice{定积分只约束这些函数的积分值，例如 $f(x)\equiv\ln 2$ 也满足题设\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{设 $f(x)$ 在 $[1,2]$ 上连续，且 $\dm{\int_{1}^{2}f(x)\,\mathrm{d}x=\lim_{n\to\infty}\sum_{i=1}^{n}\frac{1}{n+i}}$，写出一个满足条件的连续函数 $f$\gsqstop{}}
+\gsqanswer{可取 $f(x)=\dfrac{1}{x}$}
+\gsqeditornote{同第 1 题，这个配凑技巧和原理我们习题 4-3 再细说\gsqstop{}}
+\gsqsolutiondisp{\lim_{n\to\infty}\sum_{i=1}^{n}\frac{1}{n+i}=\lim_{n\to\infty}\frac{1}{n}\sum_{i=1}^{n}\frac{1}{1+\frac{i}{n}}=\int_{1}^{2}\frac{1}{x}\mathrm{d}x.}
+
+\end{gsqpairstart}
+\gsqpara{因此可取 $f(x)=\dfrac{1}{x}$\gsqstop{}}
+\gsqnotice{这也是一种选择，常函数 $f(x)\equiv\ln 2$ 同样满足题设\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设 $f(x)=\begin{cases}1,&x=c\in[a,b],\\0,&x\in[a,b],\,x\neq c,\end{cases}$ 则 $\dm{\int_{a}^{b}f(x)\,\mathrm{d}x=\underline{\hspace{2.5cm}}}$\gsqstop{}}
+\gsqanswer{$0$}
+\gsqsolutionmarknote{点和线的面积都是 0，所以这个定积分为 0.}
+\gsqeditornote{点、线，这两个词好像和面积怎么都不怎么搭边\gsqstop{}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{利用定积分定义计算下列积分\gsqstop{}}
+\gsqgridthree{1}{$\dm{\int_{a}^{b}x\,\mathrm{d}x}$ $(a<b)$；}{2}{$\dm{\int_{0}^{1}\mathrm{e}^{x}\,\mathrm{d}x}$；}{3}{$\dm{\int_{0}^{b}x^{2}\,\mathrm{d}x}$ $(b>0)$\gsqstop{}}
+\gsqeditornote{没必要做，不会有人用定积分定义算初等函数的极限的\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{\int_{a}^{b}x\mathrm{d}x=\lim_{n\to\infty}\frac{b-a}{n}\sum_{k=1}^{n}\left(a+(b-a)\frac{k}{n}\right)=\lim_{n\to\infty}\frac{b-a}{n}\left[na+\frac{b-a}{n}\cdot\frac{n(n+1)}{2}\right]=\frac{b^{2}-a^{2}}{2}\gsqstop{}}$}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\dm{\int_{0}^{1}{\mathrm{e}}^{x}\mathrm{d}x=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}{\mathrm{e}}^{\frac{k}{n}}=\lim_{n\to\infty}\frac{1}{n}\cdot\frac{{\mathrm{e}}^{\frac{n+1}{n}}-{\mathrm{e}}^{\frac{1}{n}}}{{\mathrm{e}}^{\frac{1}{n}}-1}=({\mathrm{e}}-1)\lim_{n\to\infty}\frac{\frac{1}{n}}{1-{\mathrm{e}}^{-\frac{1}{n}}}=({\mathrm{e}}-1)\lim_{n\to\infty}\frac{\frac{1}{n}}{\frac{1}{n}}={\mathrm{e}}-1.}$}
+\gsqsub{(3)}{$\dm{\int_{0}^{b}x^{2}\mathrm{d}x=\lim_{n\to\infty}\frac{b}{n}\sum_{k=1}^{n}\left(b\frac{k}{n}\right)^{2}=\lim_{n\to\infty}\left(\frac{b}{n}\right)^{3}\sum_{k=1}^{n}k^{2}=\lim_{n\to\infty}\left(\frac{b}{n}\right)^{3}\frac{n(n+1)(2n+1)}{6}=\frac{b^{3}}{3}\gsqstop{}}$}
+\end{gsqpairstart}
+\gsqquestion{5}{利用定积分的几何意义计算下列积分\gsqstop{}}
+\gsqgridthree{1}{$\dm{\int_{0}^{a}\sqrt{a^{2}-x^{2}}\,\mathrm{d}x}$ $(a>0)$；}{2}{$\dm{\int_{-\pi}^{\pi}\sin x\,\mathrm{d}x}$；}{3}{$\dm{\int_{a}^{b}\left|x-\frac{a+b}{2}\right|\mathrm{d}x}$ $(a<b)$\gsqstop{}}
+\begin{gsqkeep}
+\gsqsolutionmarknote{定积分的几何意义就是曲线与坐标轴所围的面积，但这个面积是有正负的\gsqstop{}}
+\gsqfig[196.9bp]{p122_01_aacfeadd36.png}
+\end{gsqkeep}
+\gsqsub{(1)}{这是一个四分之一圆，圆心在原点，半径为 $a$，所以 $\mathrm{HS}=\dfrac{\pi a^{2}}{4}$\gsqstop{}}
+\gsqsub{(2)}{$\sin x$ 在积分域上的面积正负抵消了，因此 $\mathrm{HS}=0$\gsqstop{} (这实际上是偶倍奇零)}
+\gsqsub{(3)}{画图不难计算出这部分的面积，$\mathrm{HS}=\dfrac{(b-a)^{2}}{4}$\gsqstop{}}
+\begin{gsqsubflow}
+\WFclear
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{设有一直线段金属丝位于 $x$ 轴上从 $x=0$ 到 $x=a$ 处，其上各点 $x$ 处质量的密度与 $x$ 成正比，比例系数为 $k$，求该金属丝的质量\gsqstop{}}
+\gsqanswer{$m=\dfrac{ka^2}{2}$}
+\gsqeditornote{到底，是谁，在用，定义，计算，初等函数的，定积分啊啊啊}
+\gsqsolutionmarknote{由题意可以列出密度的表达式 $\rho(x)=kx$，质量微元 $\mathrm{d}m=\rho(x)\mathrm{d}x$，因此总质量为}
+
+\end{gsqpairstart}
+\gsqdisp{m=\int_{0}^{a}\rho(x)\mathrm{d}x=\int_{0}^{a}kx\,\mathrm{d}x=\frac{ka^{2}}{2}\gsqstop{}}
+\end{gsqpairstart}
+\gsqquestion{7}{水库的一个矩形闸门垂直立于水中，设其高为 $a$ m，宽为 $b$ m. 当水面与闸门顶部相齐时，写出该闸门所受到的水压力的积分表达式\gsqstop{}}
+\gsqanswer{$F=\rho gb\dm{\int_0^a x\,\mathrm{d}x}$}
+\begin{gsqkeep}
+\par\noindent
+\begin{minipage}[c]{.641\linewidth}
+\gsqeditornote{微元法的思想在大物里也经常用到\gsqstop{}}
+\gsqsolutionmarknote{如图建立坐标系，水深 $x$ 处的压强为 $p=\rho gx$，}
+\gsqpara{考虑蓝色微元处的水压力，$\mathrm{d}F=p\,\mathrm{d}S=pb\,\mathrm{d}x=\rho gbx\,\mathrm{d}x$}
+\gsqpara{因此全部水的压力就是从 $0$ 积到 $a$，于是 $\displaystyle F=\int_{0}^{a}\mathrm{d}F=\rho gb\int_{0}^{a}x\,\mathrm{d}x=\dfrac{\rho ga^{2}b}{2}$\gsqstop{}}
+\gsqpara{这里 $\rho$ 为水的密度，$g$ 为重力加速度\gsqstop{}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.336\linewidth}
+\centering\gsqinclude[width=.96\linewidth,height=.227\textheight,keepaspectratio]{p122_00_f080219513.png}
+\end{minipage}\par
+\end{gsqkeep}
+
+\gsqpart{B}
+\begin{gsqpairstart}
+\gsqquestion{8}{设 $f(x)$ 在 $[-a,a]$ 上可积，根据定积分的几何意义说明：
+\gsqdisp{\int_{-a}^{a}f(x)\,\mathrm{d}x=\begin{dcases}0,&f\text{ 是奇函数},\\ 2\int_{0}^{a}f(x)\,\mathrm{d}x,&f\text{ 是偶函数}\gsqstop{}\end{dcases}}}
+\gsqsolutionlead{奇函数图像关于原点对称，偶函数图像关于 $y$ 轴对称\gsqstop{}}{}
+\gsqeditornote{这个结论叫做偶倍奇零，建议牢记\gsqstop{}}
+\end{gsqpairstart}
+\par\gsqclearwrap
+\begin{gsqconclusion}[29]{偶倍奇零}
+\gsqpara{这实际上非常显然\gsqstop{} 奇函数的图像关于原点对称，那么函数图像与坐标轴所围面积一定相等，符号相反，正负抵消；而偶函数的图像关于 $y$ 轴对称，两侧面积相等，符号相同\gsqstop{}}
+\gsqnotice{后续大家会学广义积分(包括无穷限的广义积分与瑕积分)，特别是瑕积分，\gsqred{如果瑕积分是发散的，则不能在包含瑕点的区间内使用偶倍奇零}\gsqstop{}}
+\begin{gsqbox}
+\gsqpara{可积函数的\gsqred{积分域关于原点对称}，则定积分具有\gsqred{偶倍奇零}的性质，即}
+\gsqdisp{\int_{-a}^{a}f(x)\mathrm{d}x=\begin{dcases}0,&f\text{为奇函数}\\ 2\int_{0}^{a}f(x)\mathrm{d}x,&f\text{为偶函数}\end{dcases}}
+\end{gsqbox}
+\end{gsqconclusion}

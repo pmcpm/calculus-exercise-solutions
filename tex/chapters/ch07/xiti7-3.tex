@@ -1,0 +1,321 @@
+% !TEX root = ../../preview/xiti7-3.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 7-3 —— 参考 PDF p.308 中–p.318 上
+\gsqsection{1}{7-3}{By.wjz}
+\gsqeditor{本节介绍了全微分与偏导数的概念\gsqstop{}}
+\gsqindentpara{这节的概念很多，而且有很多易混淆的点需要辨析，在考试中也会出\gsqred{选择题}考察，比如\gsqred{偏导数存在、可微、连续、方向导数存在之间的关系}等\gsqstop{}}
+\gsqindentpara{其次是偏导数的求法，这个其实我相信对大家来说并不是难点，对谁求偏导，将另外的变量视为常数即可，熟练之后不需要作变量代换或利用链式法则，直接就应该写出结果，需要注意的是复合函数的求导\gsqstop{} \gsqred{全微分在近似计算中的应用几乎不考察}，了解即可\gsqstop{}}
+\gsqindentpara{最后，偏导数 $\dfrac{\partial f}{\partial x}$ 不能视为 $\partial f$，$\partial x$ 的商，并且 \gsqred{$\dfrac{\partial f}{\partial x}$ 应视为一个整体来对待}，这与一元函数的微分有所区别\gsqstop{}}
+\par\gsqclearwrap
+\begin{gsqconclusion}[62]{多元函数微分学概念辨析}
+\begin{gsqkeep}
+\gsqpara{下图中，越往上代表函数的分析性质越强，能够推导出的性质越多；越往下代表函数的分析性质越弱，能够推导出的性质越少\gsqstop{} \gsqred{对于一些推不出的反例，希望大家多多积累\gsqstop{}}}
+\gsqfig[415.3bp]{p309_00_393f0ee1c2.png}
+\end{gsqkeep}
+\gsqpara{如果一个二元函数在某点\gsqgreen{具有某个方框中的性质}，则\textcolor{gsqgreen2}{可以推导出该方框以下所有方框的性质}，但\gsqred{不能推导出两侧和上方的性质}\gsqstop{} 例如：“偏导数存在”可以推导出“$x,y$ 方向连续”和“有定义”，但不能推出“连续”、“方向导数存在”、“可微”、“偏导数连续”\gsqstop{}}
+\gsqpara{其中：}
+\gsqpara*{\hspace*{2em}·“偏导数连续”指的是 $x$ 方向的偏导数，$y$ 方向的偏导数\gsqred{都}连续}
+\gsqpara*{\hspace*{2em}·“偏导数存在”指的是 $x$ 方向的偏导数，$y$ 方向的偏导数\gsqred{都}存在}
+\gsqpara*{\hspace*{2em}·“方向导数存在”是指该点任何方向的方向导数都存在}
+\gsqnotice{方向导数在后面的小节有介绍，是指
+\gsqdisp{\frac{\partial f}{\partial l}\Big|_{(x_0,y_0,z_0)}=\lim_{\rho\to0^+}\frac{f(x_0+\rho\cos\alpha,y_0+\rho\cos\beta,z_0+\rho\cos\gamma)-f(x_0,y_0,z_0)}{\rho}\ \text{存在}\gsqstop{}}
+\par 上述表示的是 $f$ 在 $(x_0,y_0,z_0)$ 处沿直线 $l$ 的方向余弦 $\vec{e}_l=(\cos\alpha,\cos\beta,\cos\gamma)$ 方向的导数\gsqstop{}}
+\gsqsuppexample{01}{偏导数连续·易错题}{$f(x,y)$ 在点 $(0,0)$ 的某邻域内有定义，则 $\dm{\lim_{x\to0}f_x(x,0)=f_x(0,0)}$，$\dm{\lim_{y\to0}f_y(0,y)=f_y(0,0)}$ 是 $f(x,y)$ 在 $(0,0)$ 处可微的\underline{\hspace{4em}}条件\gsqstop{}}
+\gsqanswer{无关}
+\gsqsolutionmarknote{注意，偏导连续用的是\gsqred{二元函数的二重极限，而不是二元函数的单重极限}，即}
+\begin{gsqkeep}
+\gsqdisp{f_x(x,y)\text{在}(0,0)\text{连续}\Leftrightarrow\lim_{(x,y)\to(0,0)}f_x(x,y)=f_x(0,0),\ \text{而不是}\lim_{x\to0}f_x(x,y)=f_x(0,y)\gsqstop{}}
+\gsqfig[259.5bp]{p309_01_ca52613603.png}
+\end{gsqkeep}
+\gsqpara{若上述的单重极限存在只能说明 $f$ 沿 $x$ 或 $y$ 轴方向在 $(0,0)$ 是连续的，并不能说明关于某个变量的偏导在\gsqred{任意方向连续}(这才是偏导连续的定义，可类比判断二元函数原函数的连续性用的是二重极限，因为二元函数是立体图像)\gsqstop{}}
+\gsqpara{反例为经典的\gsqred{“十字架”函数}：}
+\gsqdisp{f(x,y)=\begin{cases}1,&xy=0\\0,&xy\neq 0\end{cases}\gsqstop{}}
+\gsqpara{这个函数从几何意义上理解就是，$x,y$ 轴上，$z=1$；其他区域 $z=0$\gsqstop{} 而我们说\gsqred{可微}(一元函数中对应的是可导)的几何意义是该点处函数图像是\gsqred{光滑没有“尖”}的；换个角度，“十字架函数”甚至\gsqred{在原点处不连续}，因此“十字架”函数显然在原点处不满足可微条件\gsqstop{}}
+\gsqpara{反之，若已知原点处可微，也是推不出这两个极限存在的\gsqstop{} 我们可以通过构造接近零处震荡的函数来实现：}
+\gsqdisp{f(x,y)=\begin{cases}(x^2+y^2)\sin\dfrac1{x^2+y^2},&(x,y)\neq(0,0)\\0,&(x,y)=(0,0)\end{cases}}
+\gsqpara{显然 $\dm{f_x(0,0)=\lim_{x\to0}\frac{f(x,0)-f(0,0)}{x}=\lim_{x\to0}\frac{x^2\sin\frac1{x^2}}{x}=0}$，同理有 $f_y(0,0)=0$，根据可微的定义，那么}
+\gsqdisp{\lim_{(x,y)\to(0,0)}\frac{f(x,y)-f_x(0,0)x-f_y(0,0)y}{\sqrt{x^2+y^2}}=\lim_{(x,y)\to(0,0)}\sqrt{x^2+y^2}\sin\frac1{x^2+y^2}=0,}
+\gsqpara{从而 $f$ 在原点处可微\gsqstop{}}
+\gsqpara{实际上也可以通过\gsqsuppref{62}，注意到 $f(x,y)-f(0,0)=\rho^2\sin\dfrac1{\rho^2}=o(\rho)$ 来判断可微\gsqstop{} 但}
+\gsqdisp{f(x,0)=x^2\sin\frac1{x^2},\ f_x(x,0)=2x\sin\frac1{x^2}-\frac2x\cos\frac1{x^2},\ \lim_{x\to0}f_x(x,0)\text{不存在}\text{；}}
+\gsqpara{同理可知 ${\displaystyle \lim\limits_{y\to0}}\,f_y(0,y)$ 不存在，因此也不满足题意\gsqstop{} 这实际上就是一个可微但偏导不连续(甚至偏导数的 $x,y$ 方向都不连续)的例子\gsqstop{}}
+\gsqpara{综上所述，本题的答案应为无关条件\gsqstop{}}
+\gsqfig[457bp]{p310_00_055d3d30f8.png}
+\gsqpara{上述反例的函数我个人称之为“荷叶函数”，它在 $yOz$ 上切片的曲线如右图所示\gsqstop{} 可以观察到偏导函数的极限是震荡不存在的，但是点态偏导数存在\gsqstop{}}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{填空题\gsqstop{}}
+\gsqgridone{1}{设函数 $z=x^{2}y+\mathrm{e}^{xy}-\sin(x^{2}-y^{2})$，则 $\dm{\left.\frac{\partial z}{\partial x}\right|_{(1,1)}=}$\underline{\hspace{4cm}}；}
+\gsqgridone{2}{设函数 $\dm{f(x,y)=xy+(x-1)\sin\sqrt[3]{\frac{y}{x}}}$，则 $f_{x}(1,0)=$\underline{\hspace{3.6cm}}，$f_{y}(1,0)=$\underline{\hspace{3.6cm}}；}
+\gsqgridone{3}{设函数 $z=\tan(x^{2}-y^{2})$，则 $\dm{\frac{\partial z}{\partial x}=}$\underline{\hspace{4cm}}；}
+\gsqgridone{4}{设函数 $\dm{z=f\left(\ln x+\frac{1}{y}\right)}$，则 $\dm{x\frac{\partial z}{\partial x}+y^{2}\frac{\partial z}{\partial y}=}$\underline{\hspace{4cm}}；}
+\gsqgridone{5}{设函数 $\dm{z=\mathrm{e}^{\sin\frac{x}{y}}}$，则 $\mathrm{d}z=$\underline{\hspace{4cm}}；}
+\gsqgridone{6}{设三元函数 $\dm{f(x,y,z)=\sqrt[z]{xy}}$，则 $\mathrm{d}f(1,1,1)=$\underline{\hspace{4cm}}；}
+\gsqgridone{7}{设二元函数 $z=x\mathrm{e}^{x+y}+(x+1)\ln(1+y)$，则 $\left.\mathrm{d}z\right|_{(1,0)}=$\underline{\hspace{4cm}}\gsqstop{}}
+\gsqanswer{(1) ${\mathrm{e}}$；(2) $0$、$1$；(3) $2x\sec^2(x^2-y^2)$；(4) $0$；(5) ${\mathrm{e}}^{\sin(\frac{x}{y})}\cos(\frac{x}{y})\dfrac{y\,\mathrm{d}x-x\,\mathrm{d}y}{y^2}$；(6) $\mathrm{d}x+\mathrm{d}y$；(7) $2{\mathrm{e}}\,\mathrm{d}x+(2+{\mathrm{e}})\,\mathrm{d}y$}
+\gsqeditornote{由于我的这个阅读速度过于快，当我意识到我读到了什么东西后已经来不及了\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{\frac{\partial z}{\partial x}=2xy+y{\mathrm{e}}^{xy}-2x\cos(x^2-y^2)}$，$\dm{\left.\frac{\partial z}{\partial x}\right|_{(1,1)}=2+\mathrm{e}-2=\mathrm{e}}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{求 $(1,0)$ 处的偏导时，直接用导数的定义更方便\gsqstop{} 固定 $y=0$，有 $f(x,0)=0$；固定 $x=1$，有 $f(1,y)=y$，所以}
+\begin{gsqsubflow}
+\gsqdisp{f_x(1,0)=\lim_{h\to0}\frac{0-0}{h}=0,\qquad f_y(1,0)=\lim_{h\to0}\frac{h-0}{h}=1.}
+\end{gsqsubflow}
+\gsqsub{(3)}{$\dm{\frac{\partial z}{\partial x}=\sec^2(x^2-y^2)\cdot2x}$\gsqstop{}}
+\gsqsub{(4)}{记 $t=\ln x+\dfrac1y$，则 $\dfrac{\partial z}{\partial x}=\dfrac{f'(t)}{x}$，$\dfrac{\partial z}{\partial y}=-\dfrac{f'(t)}{y^2}$，所以}
+\begin{gsqsubflow}
+\gsqdisp{x\frac{\partial z}{\partial x}+y^2\frac{\partial z}{\partial y}=f'(t)-f'(t)=0.}
+\end{gsqsubflow}
+\gsqsub{(5)}{$\dm{\mathrm{d}z=\frac{\partial z}{\partial x}\mathrm{d}x+\frac{\partial z}{\partial y}\mathrm{d}y={\mathrm{e}}^{\sin\frac xy}\cos\frac xy\cdot\frac{y\,\mathrm{d}x-x\,\mathrm{d}y}{y^2}}$\gsqstop{}}
+\gsqnotice{注意这是\gsqred{全微分}，需要带上\gsqred{$\mathrm{d}x$}，\gsqred{$\mathrm{d}y$}\gsqstop{}}
+\gsqsub{(6)}{这里 $x,y$ 是\gsqred{对称轮换}的，在求 $\dfrac{\partial z}{\partial x}$，$\dfrac{\partial z}{\partial y}$ 时只需求出其中一个，再互换 $x,y$ 即可\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{d}f=\frac yz(xy)^{\frac1z-1}\mathrm{d}x+\frac xz(xy)^{\frac1z-1}\mathrm{d}y+(xy)^{\frac1z}\Bigl(-\frac1{z^2}\Bigr)\ln(xy)\mathrm{d}z,\ \mathrm{d}f(1,1,1)=\mathrm{d}x+\mathrm{d}y.}
+\end{gsqsubflow}
+\gsqsub{(7)}{$\dm{\mathrm{d}z=[{\mathrm{e}}^{x+y}(1+x)+\ln(1+y)]\mathrm{d}x+\Bigl(x{\mathrm{e}}^{x+y}+\frac{x+1}{1+y}\Bigr)\mathrm{d}y,\ \left.\mathrm{d}z\right|_{(1,0)}=2{\mathrm{e}}\,\mathrm{d}x+(2+{\mathrm{e}})\mathrm{d}y}$\gsqstop{}}
+\begin{gsqpairstart}
+\gsqquestion{2}{单项选择题\gsqstop{}}
+\gsqgridone{1}{已知 $\dm{\frac{\partial f}{\partial x}>0}$，则（\quad）\gsqstop{}}
+\gsqchoices{$f(x,y)$ 关于变量 $x$ 单调增加}{$f(x,y)>0$}{$\dm{\frac{\partial^{2}f}{\partial x^{2}}>0}$}{$f(x,y)=x(y^{2}+1)$}
+\gsqgridone{2}{二元函数 $\dm{f(x,y)=\begin{cases}\frac{xy}{2x^{2}+y^{2}}, & 2x^{2}+y^{2}\ne 0\\ 0, & 2x^{2}+y^{2}=0\end{cases}}$ 在点 $(0,0)$ 处（\quad）\gsqstop{}}
+\gsqchoices{连续，偏导数存在}{连续，偏导数不存在}{不连续，偏导数存在}{不连续，偏导数不存在}
+\gsqgridone{3}{二元函数 $f(x,y)$ 在点 $(x_{0},y_{0})$ 处两个偏导数 $f_{x}(x,y)$，$f_{y}(x,y)$ 存在是 $f(x,y)$ 在该点连续的（\quad）\gsqstop{}}
+\gsqchoices{充分条件但非必要条件}{必要条件但非充分条件}{充分必要条件}{既非充分条件，也非必要条件}
+\gsqgridone{4}{设函数 $\dm{u(x,y)=\varphi(x+y)+\varphi(x-y)+\int_{x-y}^{x+y}\psi(t)\mathrm{d}t}$，其中函数 $\varphi$ 具有二阶导数，$\psi$ 具有一阶导数，则必有\mbox{（\quad）\gsqstop{}}}
+\gsqchoices{$\dm{\frac{\partial^{2}u}{\partial x^{2}}=-\frac{\partial^{2}u}{\partial y^{2}}}$}{$\dm{\frac{\partial^{2}u}{\partial x^{2}}=\frac{\partial^{2}u}{\partial y^{2}}}$}{$\dm{\frac{\partial^{2}u}{\partial x\partial y}=\frac{\partial^{2}u}{\partial y^{2}}}$}{$\dm{\frac{\partial^{2}u}{\partial x\partial y}=\frac{\partial^{2}u}{\partial x^{2}}}$}
+\gsqgridone{5}{设 $\rho=\sqrt{(\Delta x)^{2}+(\Delta y)^{2}}$，则函数 $z=f(x,y)$ 在点 $P(x_{0},y_{0})$ 可微分的充分必要条件是 $f(x,y)$ 在点 $P(x_{0},y_{0})$ 处\mbox{（\quad）\gsqstop{}}}
+\gsqchoices{连续且偏导数存在}{偏导数存在}{$\dm{\lim_{\rho\to 0}(\Delta z-f_{x}(x_{0},y_{0})\Delta x-f_{y}(x_{0},y_{0})\Delta y)=0}$}{$\dm{\lim_{\rho\to 0}\frac{\Delta z-f_{x}(x_{0},y_{0})\Delta x-f_{y}(x_{0},y_{0})\Delta y}{\rho}=0}$}
+\gsqgridone{6}{下列函数中，肯定不能成为二元函数 $f(x,y)$ 的全微分的为（\quad）\gsqstop{}}
+\gsqchoices{$y\mathrm{d}x+x\mathrm{d}y$}{$y\mathrm{d}x-x\mathrm{d}y$}{$x\mathrm{d}x+y\mathrm{d}y$}{$x\mathrm{d}x-y\mathrm{d}y$}
+\gsqgridone{7}{二元函数 $f(x,y)$ 的两个偏导数 $f_{x}(x,y)$，$f_{y}(x,y)$ 在点 $(x_{0},y_{0})$ 连续是 $f(x,y)$ 在该点可微分的（\quad）\gsqstop{}}
+\gsqchoices{必要条件}{充分条件}{充分必要条件}{既非充分条件，也非必要条件}
+\gsqanswer{(1) A；(2) C；(3) D；(4) B；(5) D；(6) B；(7) B}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{\frac{\partial f}{\partial x}>0}$ 只能说明 $f$ 沿着 $x$ 轴正向的切片是递增的，不能够知道原函数和二阶偏导的符号，更不能推出原函数的表达式\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{见\gsqsuppref{62}，偏导数是否存在与函数是否连续无关\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{f_x(0,0)=\lim_{x\to0}\frac{f(x,0)-f(0,0)}{x-0}=0,\ f_y(0,0)=\lim_{x\to0}\frac{f(0,y)-f(0,0)}{y-0}=0.}
+\end{gsqsubflow}
+\gsqsub{(3)}{同上，见\gsqsuppref{62}\gsqstop{}}
+\gsqsub{(4)}{题中没说 $y=y(x)$，所以对变限积分求导时，把 $x,y$ 两者视为独立无关的变量，不要当成隐函数\gsqstop{} 另外也不要忘记变限积分求导的基本公式：}
+\begin{gsqsubflow}
+\gsqdisp{\textcolor{gsqgreen}{\frac{\mathrm{d}}{\mathrm{d}x}{\displaystyle \int_{\alpha(x)}^{\beta(x)}}\,f(t)\mathrm{d}t=\beta'(x)f(\beta(x))-\alpha'(x)f(\alpha(x))\gsqstop{}}}
+\gsqnotice{注意，\gsqred{复合函数的导数依然保留着复合关系}，因此不要忘记内部也要求导\gsqstop{}}
+\gsqdisp{\frac{\partial u}{\partial x}=\varphi'(x+y)+\varphi'(x-y)+\psi(x+y)-\psi(x-y),\quad\frac{\partial u}{\partial y}=\varphi'(x+y)-\varphi'(x-y)+\psi(x+y)+\psi(x-y)}
+\gsqdisp{\frac{\partial^2 u}{\partial x^2}=\frac{\partial}{\partial x}\Bigl(\frac{\partial u}{\partial x}\Bigr)=\varphi''(x+y)+\varphi''(x-y)+\psi'(x+y)-\psi'(x-y)}
+\gsqdisp{\frac{\partial^2 u}{\partial x\partial y}=\frac{\partial}{\partial y}\Bigl(\frac{\partial u}{\partial x}\Bigr)=\varphi''(x+y)-\varphi''(x-y)+\psi'(x+y)+\psi'(x-y)}
+\gsqdisp{\frac{\partial^2 u}{\partial y^2}=\frac{\partial}{\partial y}\Bigl(\frac{\partial u}{\partial y}\Bigr)=\varphi''(x+y)+\varphi''(x-y)+\psi'(x+y)-\psi'(x-y)}
+\end{gsqsubflow}
+\gsqsub{(5)}{这是书上的定义，我们再补充一道类似的易错题\gsqstop{}}
+\par\gsqclearwrap
+\begin{gsqconclusion}[63]{全微分与线性主部}
+\begin{gsqbox}
+\gsqpara{$f$ 在 $(x_0,y_0)$ 处可微的充分必要条件是：}
+\gsqdisp{\textcolor{gsqgreen}{{\displaystyle \lim_{(\Delta x,\Delta y)\to(0,0)}}\,\frac{[f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0)]-[f_x(x_0,y_0)\Delta x+f_y(x_0,y_0)\Delta y]}{\sqrt{(\Delta x)^2+(\Delta y)^2}}=0}}
+\gsqpara{这个充分必要条件也可以改写为类似于一元函数微分学的线性主部的形式，即}
+\gsqdisp{\textcolor{gsqgreen}{f(x,y)-f(x_0,y_0)=A(x-x_0)+B(y-y_0)+o(\rho),\ \text{其中 }\rho=\sqrt{(x-x_0)^2+(y-y_0)^2}}}
+\gsqpara{相比这个极限式而言，第二种写法比较容易记忆\gsqstop{}}
+\gsqpara{这里的 $A,B$ 均为常数，实际上对应的就是 $f_x(x_0,y_0)$，$f_y(x_0,y_0)$\gsqstop{}}
+\end{gsqbox}
+\gsqsuppexample{01}{全微分}{$\dm{\lim_{(x,y)\to(0,0)}\frac{f(x,y)-f(0,0)}{\sqrt{x^2+y^2}}=0}$ 是函数 $f(x,y)$ 在 $(0,0)$ 可微的\underline{\hspace{4em}}条件\gsqstop{}}
+\gsqanswer{充分不必要}
+\gsqsolutionmarknote{由已知极限，我们可以知道 $f(x,y)-f(0,0)=o(\rho)$，此时 $A=B=0$，因此若满足这个极限，$f$ 在原点处必然可微；但反过来，若 $f$ 在原点处可微，不一定必有 $A=B=0$\gsqstop{}}
+\gsqpara{反之，若 $\dm{\lim\limits_{(x,y)\to(0,0)}\frac{f(x,y)-f(0,0)}{\sqrt{x^2+y^2}}=a\neq0}$，即 $f(x,y)-f(0,0)=a\rho+o(\rho)$，此时若满足这个极限，我们也只能推出 $f$ 在原点处必然不可微，因为这个式子中不含 $Ax+By$；但反过来不一定\gsqstop{} 比如 $f(x,y)=|x|$ 在原点不可微，可 $\dfrac{|x|}{\sqrt{x^2+y^2}}$ 沿两个坐标轴的极限不同\gsqstop{}}
+\gsqpara{因此，$\dm{\lim\limits_{(x,y)\to(0,0)}\frac{f(x,y)-f(0,0)}{\sqrt{x^2+y^2}}=a\neq0}$ 是 $f$ 在原点处不可微的\gsqred{充分不必要}条件\gsqstop{}}
+\gsqsuppexample{02}{偏导数连续·证明题}{设 $f_x(x_0,y_0)$ 存在，$f_y(x,y)$ 在点 $(x_0,y_0)$ 处连续，证明：$f(x,y)$ 在 $(x_0,y_0)$ 处可微\gsqstop{}}
+\gsqpara{这个结论实际上告诉了大家，不一定关于 $x,y$ 的偏导数都连续才能推可微，实际上条件可以\gsqred{放宽}为：其中一个偏导数存在，另一个偏导数连续就可以推可微\gsqstop{}}
+\gsqpara{要证明这个结论，根据\gsqsuppref{63} 中的可微判据，实际上就需要证}
+\gsqdisp{\textcolor{gsqgreen}{\Delta z=f_x(x_0,y_0)\Delta x+f_y(x_0,y_0)\Delta y+o(\rho)}}
+\gsqpara{上式的 $\mathrm{LHS}$ 称为全增量，即 $\Delta z=f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0)$；而 $f_x\Delta x$ 之属称为偏增量\gsqstop{} 现在我们的目标是找到一个办法沟通二元的全增量和一元的偏增量的桥梁，这样才方便与偏导数联系，于是我们可以这样进行配凑：}
+\gsqdisp{\Delta z=\textcolor{gsqgreen}{f(x_0+\Delta x,y_0+\Delta y)-f(x_0+\Delta x,y_0)+}\textcolor{gsqgreen}{f(x_0+\Delta x,y_0)-f(x_0,y_0)}}
+\gsqpara{由 Lagrange 中值定理，$\exists\theta\in(0,1)$，\textup{s.t.}}
+\gsqdisp{\textcolor{gsqgreen}{f(x_0+\Delta x,y_0+\Delta y)-f(x_0+\Delta x,y_0)=f_y(x_0+\Delta x,y_0+\theta\Delta y)\Delta y}}
+\gsqpara{又 $f_x(x_0,y_0)$ 存在，由偏导数定义，有}
+\gsqdisp{f_x(x_0,y_0)=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x,y_0)-f(x_0,y_0)}{\Delta x}\Rightarrow\textcolor{gsqgreen}{f(x_0+\Delta x,y_0)-f(x_0,y_0)=f_x(x_0,y_0)\Delta x+\Delta x\alpha_1}}
+\gsqpara{于是}
+\gsqdisp{\Delta z=f_x(x_0,y_0)\Delta x+f_y(x_0+\Delta x,y_0+\theta\Delta y)\Delta y+\Delta x\alpha_1}
+\gsqpara{对比 $\textcolor{gsqgreen}{\Delta z=f_x(x_0,y_0)\Delta x+f_y(x_0,y_0)\Delta y+o(\rho)}$，其实已经很接近了，接下来我们需要说明的是 $f_y(x_0+\Delta x,y_0+\theta\Delta y)\stackrel{?}{=}f_y(x_0,y_0)$，这就需要用到 $f_y(x,y)$ 连续的条件，即}
+\gsqdisp{\textcolor{gsqgreen}{f_y(x_0,y_0)={\displaystyle \lim_{(\Delta x,\Delta y)\to(0,0)}}\,f_y(x_0+\Delta x,y_0+\Delta y)}}
+\gsqpara{而 $\Delta x,\theta\Delta y\to0$，从而 $\textcolor{gsqgreen}{f_y(x_0+\Delta x,y_0+\theta\Delta y)=f_y(x_0,y_0)+\alpha_2,\quad\alpha_2\to0}$\gsqstop{} 进而}
+\gsqdisp{\Delta z=f_x(x_0,y_0)\Delta x+f_y(x_0,y_0)\Delta y+\Delta x\alpha_1+\Delta y\alpha_2}
+\gsqpara{注意到}
+\gsqdisp{\left|\frac{\Delta x\alpha_1+\Delta y\alpha_2}{\sqrt{(\Delta x)^2+(\Delta y)^2}}\right|\leqslant\frac{|\Delta x||\alpha_1|+|\Delta y||\alpha_2|}{\sqrt{(\Delta x)^2+(\Delta y)^2}}\leqslant|\alpha_1|+|\alpha_2|\to0}
+\gsqpara{因此}
+\gsqdisp{\textcolor{gsqgreen}{\Delta z=f_x(x_0,y_0)\Delta x+f_y(x_0,y_0)\Delta y+o\Bigl(\sqrt{(\Delta x)^2+(\Delta y)^2}\Bigr)}}
+\gsqpara*{Q.E.D.}
+\gsqnotice{\ 本证明有一定难度，实际上考试很少考察多元函数微分学的证明，\gsqred{考试}形式多以考察偏导数的计算为主，主要会在偏导的对称轮换、消元上作 trick，\gsqred{几乎不会考察这么硬核的证明}\gsqstop{} 但此题的结论大家可以留一个印象，如果考试的选择出了类似的概念题，你要会判断\gsqstop{}}
+\end{gsqconclusion}
+\gsqsub{(6)}{逐项判断能否写成某个函数的全微分\gsqstop{}}
+\gsqeditornote{建议多培养注意力，因为后续学全微分方程需要你能够瞪出来此类形式，不然你就得用积分因子去算\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{对于 A，看到交叉乘积要想到乘法的导数，所以 $f(x,y)=xy$；}
+\gsqpara{对于 C，相同变量都在一起，想加法的导数，所以 $f(x,y)=\dfrac12(x^2+y^2)$；}
+\gsqpara{对于 D，同上，想减法的导数，所以 $f(x,y)=\dfrac12(x^2-y^2)$；}
+\gsqpara{对于 B，其实后面看到这种形式一般要想除法的导数，但除法的导数还有分母\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(7)}{偏导数连续是比可微分析性更强的条件，所以前可推后，后不可推前\gsqstop{}}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{求下列函数的一阶偏导数\gsqstop{}}
+\gsqgridfour{1}{$z=\ln(x+\sqrt{x^{2}+y^{2}})$；}{2}{$z=(1+xy)^{y}$；}{3}{$\dm{z=\ln\left(\sin\frac{x+a}{\sqrt{y}}\right)}$；}{4}{$u=x^{yz}(x>0,\,x\ne 1)$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{\frac{\partial z}{\partial x}=\frac{1+\frac{x}{\sqrt{x^2+y^2}}}{x+\sqrt{x^2+y^2}}=\frac1{\sqrt{x^2+y^2}},\ \frac{\partial z}{\partial y}=\frac{\frac{y}{\sqrt{x^2+y^2}}}{x+\sqrt{x^2+y^2}}=\frac{y}{(x+\sqrt{x^2+y^2})\sqrt{x^2+y^2}}}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\dm{\frac{\partial z}{\partial x}=y^2(1+xy)^{y-1},\ \frac{\partial z}{\partial y}=\frac{\partial}{\partial y}[{\mathrm{e}}^{y\ln(1+xy)}]=(1+xy)^y\Bigl[\ln(1+xy)+\frac{xy}{1+xy}\Bigr]}$\gsqstop{}}
+\gsqsubdisp{(3)}{\begin{aligned}[t]
+\frac{\partial z}{\partial x}&=\frac{1}{\sin\frac{x+a}{\sqrt y}}\cos\frac{x+a}{\sqrt y}\cdot\frac1{\sqrt y}=\frac{\cot\frac{x+a}{\sqrt y}}{\sqrt y},\\
+\frac{\partial z}{\partial y}&=\frac{1}{\sin\frac{x+a}{\sqrt y}}\cos\frac{x+a}{\sqrt y}\cdot\Bigl(-\frac{x+a}{2}\Bigr)y^{-\frac32}=-\frac{x+a}{2y^{\frac32}}\cot\frac{x+a}{\sqrt y}.
+\end{aligned}}
+\gsqsub{(4)}{$\dm{\frac{\partial u}{\partial x}=yzx^{yz-1},\ \frac{\partial u}{\partial y}=\frac{\partial}{\partial y}({\mathrm{e}}^{yz\ln x})=x^{yz}z\ln x,\ \frac{\partial u}{\partial z}=\frac{\partial}{\partial z}({\mathrm{e}}^{yz\ln x})=x^{yz}y\ln x}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{设 $\dm{u=x^{2}+(y^{2}-1)\tan\sqrt{\frac{x}{y}}}$，求 $u_{x}(x,1)$\gsqstop{}}
+\gsqanswer{$u_x(x,1)=2x$（在定义域内，$x=0$ 处取右偏导数）\gsqstop{}}
+\gsqsolutionlead{在定义域内且 $\frac{x}{y}>0$ 时，$\dm{\frac{\partial u}{\partial x}=2x+(y^2-1)\sec^2\sqrt{\frac xy}\cdot\frac{1}{2y\sqrt{\frac{x}{y}}}}$\gsqstop{}}{令 $y=1$，得 $\gsqgreen{u_x(x,1)=2x}$；$x=0$ 处的右偏导数也为 $0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{设 $u=(x-y)(y-z)(z-x)$，求 $\dm{\frac{\partial u}{\partial x}+\frac{\partial u}{\partial y}+\frac{\partial u}{\partial z}}$\gsqstop{}}
+\gsqanswer{$0$\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]\frac{\partial u}{\partial x}+\frac{\partial u}{\partial y}+\frac{\partial u}{\partial z}&=(y-z)(z-x)-(x-y)(y-z)-(y-z)(z-x)+(x-y)(z-x)\\&\quad-(x-y)(z-x)+(x-y)(y-z)=0.\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{求下列函数的全微分 $\mathrm{d}u$\gsqstop{}}
+\gsqgridthree{1}{$u=x^{y^{2}}$；}{2}{$u=x^{yz}$；}{3}{$\dm{u=\left(\frac{x}{y}\right)^{\frac{y}{z}}}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{\mathrm{d}u=\frac{\partial u}{\partial x}\mathrm{d}x+\frac{\partial u}{\partial y}\mathrm{d}y=y^2x^{y^2-1}\mathrm{d}x+x^{y^2}2y\ln x\,\mathrm{d}y}$；}
+\end{gsqpairstart}
+\gsqsubdisp{(2)}{\begin{aligned}[t]
+\mathrm{d}u&=\frac{\partial u}{\partial x}\mathrm{d}x+\frac{\partial u}{\partial y}\mathrm{d}y+\frac{\partial u}{\partial z}\mathrm{d}z\\
+&=yzx^{yz-1}\mathrm{d}x+x^{yz}z\ln x\,\mathrm{d}y+x^{yz}y\ln x\,\mathrm{d}z\\
+&=x^{yz}\Bigl(\frac{yz}{x}\mathrm{d}x+z\ln x\,\mathrm{d}y+y\ln x\,\mathrm{d}z\Bigr).
+\end{aligned}}
+\gsqsub{(3)}{$\dm{\begin{aligned}[t]\mathrm{d}u&=\frac{\partial u}{\partial x}\mathrm{d}x+\frac{\partial u}{\partial y}\mathrm{d}y+\frac{\partial u}{\partial z}\mathrm{d}z\\&=\frac1z\Bigl(\frac xy\Bigr)^{\frac yz-1}\mathrm{d}x+{\mathrm{e}}^{\frac yz\ln\frac xy}\Bigl[\frac{\ln\frac xy}{z}+\frac yz\cdot\frac yx\cdot\Bigl(-\frac{x}{y^2}\Bigr)\Bigr]\mathrm{d}y+\Bigl(\frac xy\Bigr)^{\frac yz}\Bigl(-\frac y{z^2}\ln\frac xy\Bigr)\mathrm{d}z\\&=\Bigl(\frac xy\Bigr)^{\frac yz}\Bigl[\frac{y}{xz}\mathrm{d}x+\frac1z\Bigl(\ln\frac xy-1\Bigr)\mathrm{d}y-\frac y{z^2}\ln\frac xy\,\mathrm{d}z\Bigr]\gsqstop{}\end{aligned}}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{求函数 $\dm{f(x,y)=\frac{xy}{x^{2}-y^{2}}}$ 在点 $(2,1)$ 处的全增量和全微分，并求出当点 $(x,y)=(2,1)$，$\Delta x=0.01$，$\Delta y=0.03$ 时的全微分的值\gsqstop{}}
+\gsqnotice{要区分全微分、全增量之间的关系\gsqstop{}}
+\gsqsolutiondisp{\Delta z(2,1)=f(2+\Delta x,1+\Delta y)-f(2,1)=\frac{\Delta x+2\Delta y+\Delta x\Delta y+2}{(\Delta x)^2-(\Delta y)^2+4\Delta x-2\Delta y+3}-\frac23\text{；}}
+\end{gsqpairstart}
+\gsqpara*{$\dm{\mathrm{d}z(2,1)=\Bigl[\frac{-(y^3+x^2y)}{(x^2-y^2)^2}\mathrm{d}x+\frac{x^3+xy^2}{(x^2-y^2)^2}\mathrm{d}y\Bigr]_{(2,1)}=-\frac59\mathrm{d}x+\frac{10}9\mathrm{d}y}$\gsqstop{} 当 $\Delta x=0.01$，$\Delta y=0.03$ 时，$\dm{\mathrm{d}z=\frac1{36}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{计算 $1.04^{2.02}$ 的近似值\gsqstop{}}
+\gsqanswer{$1.08$（一阶近似）\gsqstop{}}
+\gsqeditornote{不考\gsqstop{}}
+\gsqsolutionlead{设 $f(x,y)=x^y$，则 $1.04^{2.02}=f(1.04,2.02)$，取 $x=1$，$y=2$，$\Delta x=0.04$，$\Delta y=0.02$，}{}
+\end{gsqpairstart}
+\gsqpara{所以 $f(1.04,2.02)\approx f(1,2)+f_x(1,2)\Delta x+f_y(1,2)\Delta y=1.08$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{设 $z=\ln(x^{2}+y)$，求 $\dm{\frac{\partial^{2}z}{\partial x^{2}}}$，$\dm{\frac{\partial^{2}z}{\partial x\partial y}}$ 和 $\dm{\frac{\partial^{2}z}{\partial y^{2}}}$\gsqstop{}}
+\gsqanswer{$\displaystyle z_{xx}=\frac{2y-2x^2}{(x^2+y)^2}$，$\displaystyle z_{xy}=-\frac{2x}{(x^2+y)^2}$，$\displaystyle z_{yy}=-\frac1{(x^2+y)^2}$\gsqstop{}}
+\gsqsolutiondisp{\frac{\partial z}{\partial x}=\frac{2x}{x^2+y},\ \frac{\partial z}{\partial y}=\frac{1}{x^2+y}\gsqstop{}\ \frac{\partial^2 z}{\partial x^2}=\frac{\partial}{\partial x}\Bigl(\frac{\partial z}{\partial x}\Bigr)=\frac{2(x^2+y)-2x\cdot2x}{(x^2+y)^2}=\frac{2y-2x^2}{(x^2+y)^2}\text{；}}
+\end{gsqpairstart}
+\gsqpara*{$\dm{\frac{\partial^2 z}{\partial x\partial y}=\frac{\partial}{\partial y}\Bigl(\frac{\partial z}{\partial x}\Bigr)=-\frac{2x}{(x^2+y)^2};\quad\frac{\partial^2 z}{\partial y^2}=\frac{\partial}{\partial y}\Bigl(\frac{\partial z}{\partial y}\Bigr)=-\frac{1}{(x^2+y)^2}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{设 $\dm{z=\arctan\frac{x+y}{1-xy}}$，求 $\dm{\frac{\partial^{2}z}{\partial x\partial y}}$\gsqstop{}}
+\gsqanswer{$0$\gsqstop{}}
+\gsqsolutiondisp{\frac{\partial z}{\partial x}=\frac{1}{1+\bigl(\frac{x+y}{1-xy}\bigr)^2}\cdot\frac{(1-xy)-(x+y)(-y)}{(1-xy)^2}=\frac{1+y^2}{(1-xy)^2+(x+y)^2}=\frac{1}{1+x^2}\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara*{从而 $\dfrac{\partial^2 z}{\partial x\partial y}=0$\gsqstop{} 注意到 $x,y$ 是对称轮换的，所以实际上也有 $\dfrac{\partial z}{\partial y}=\dfrac{1}{1+y^2}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{设 $\dm{u=z\arctan\frac{x}{y}}$，验证 $\dm{\frac{\partial^{2}u}{\partial x^{2}}+\frac{\partial^{2}u}{\partial y^{2}}+\frac{\partial^{2}u}{\partial z^{2}}=0}$\gsqstop{}}
+\gsqeditornote{这实际上是 Laplace 方程\gsqstop{}}
+\gsqsolutiondisp{\frac{\partial^2 u}{\partial x^2}=\frac{\partial}{\partial x}\Bigl(z\cdot\frac{\frac1y}{1+\bigl(\frac xy\bigr)^2}\Bigr)=\frac{\partial}{\partial x}\Bigl(\frac{yz}{x^2+y^2}\Bigr)=-\frac{2xyz}{(x^2+y^2)^2}\text{；}}
+\end{gsqpairstart}
+\gsqpara*{$\dm{\frac{\partial^2 u}{\partial y^2}=\frac{\partial}{\partial y}\Bigl(z\cdot\frac{-\frac x{y^2}}{1+\bigl(\frac xy\bigr)^2}\Bigr)=\frac{\partial}{\partial y}\Bigl(-\frac{xz}{x^2+y^2}\Bigr)=\frac{2xyz}{(x^2+y^2)^2}}$；}
+\gsqpara*{$\dm{\frac{\partial^2 u}{\partial z^2}=\frac{\partial}{\partial z}\Bigl(\arctan\frac xy\Bigr)=0}$\gsqstop{} 所以 $\dm{\frac{\partial^2 u}{\partial x^2}+\frac{\partial^2 u}{\partial y^2}+\frac{\partial^2 u}{\partial z^2}=0}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{设 $r=\sqrt{x^{2}+y^{2}+z^{2}}$，验证 $\dm{\frac{\partial^{2}r}{\partial x^{2}}+\frac{\partial^{2}r}{\partial y^{2}}+\frac{\partial^{2}r}{\partial z^{2}}=\frac{2}{r}}$\gsqstop{}}
+\gsqnotice{要充分利用变量的对称轮换性减少不必要的计算\gsqstop{}}
+\gsqsolutiondisp{\frac{\partial r}{\partial x}=\frac{x}{\sqrt{x^2+y^2+z^2}}=\frac xr,\ \frac{\partial^2 r}{\partial x^2}=\frac{r-x\frac{\partial r}{\partial x}}{r^2}=\frac{r^2-x^2}{r^3}\text{；}}
+\end{gsqpairstart}
+\gsqpara{由于 $r(x,y,z)$ 中，$x,y,z$ 是对称轮换的，因此有}
+\gsqdisp{\frac{\partial^2 r}{\partial y^2}=\frac{r^2-y^2}{r^3},\quad\frac{\partial^2 r}{\partial z^2}=\frac{r^2-z^2}{r^3}\gsqstop{}}
+\gsqpara{所以}
+\gsqdisp{\frac{\partial^2 r}{\partial x^2}+\frac{\partial^2 r}{\partial y^2}+\frac{\partial^2 r}{\partial z^2}=\frac{2r^2}{r^3}=\frac2r.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{曲线 $\dm{\begin{cases}z=\sqrt{1+x^{2}+y^{2}},\\ x=1\end{cases}}$ 在点 $(1,1,\sqrt{3})$ 处的切线与 $y$ 轴的正向所成的角度\gsqstop{}}
+\gsqanswer{$\dfrac{\pi}{6}$\gsqstop{}}
+\gsqnotice{偏导数的几何意义和导数意义是一样的，都是切线与该轴正向夹角的正切值\gsqstop{}}
+\gsqsolutiondisp{\left.\frac{\partial z}{\partial y}\right|_{(1,1)}=\frac{y}{\sqrt{1+x^2+y^2}}\Big|_{(1,1)}=\tan\theta=\frac1{\sqrt3}\Rightarrow\theta=\frac\pi6\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{设函数 $z=|x|+\sin xy$，试研究该函数在原点 $(0,0)$ 处的可微性\gsqstop{}}
+\gsqanswer{在原点不可微\gsqstop{}}
+\gsqnotice{注意逆否命题的逻辑表达就行了\gsqstop{}}
+\gsqsolutiondisp{f_x^+(0,0)=\lim_{x\to0^+}\frac{f(x,0)-f(0,0)}{x-0}=\lim_{x\to0^+}\frac xx=1;\ f_x^-(0,0)=\lim_{x\to0^-}\frac{f(x,0)-f(0,0)}{x-0}=\lim_{x\to0^-}\frac{-x}{x}=-1\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{从而 $f_x(0,0)$ 不存在\gsqstop{}}
+\gsqpara{由于 $f$ 在 $(0,0)$ 可微能够推出 $x$ 方向\gsqred{和} $y$ 方向上的偏导数在 $(0,0)$ 处\gsqred{存在}，那么由其\gsqred{逆否命题}可知，若 $x$ 方向\gsqred{或} $y$ 方向上的偏导数在 $(0,0)$ 处\gsqred{不存在}，则 $f$ 在 $(0,0)$ 不可微\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{设函数 $f(x,y)=|x-y|\varphi(x,y)$，其中 $\varphi(x,y)$ 连续，试研究 $f(x,y)$ 在原点 $(0,0)$ 的可微性\gsqstop{}}
+\gsqanswer{在原点可微当且仅当 $\varphi(0,0)=0$\gsqstop{}}
+\gsqeditornote{需要用到可微的定义，挺不错的一道题\gsqstop{}}
+\gsqsolutiondisp{f_x^+(0,0)=\lim_{x\to0^+}\frac{f(x,0)-f(0,0)}{x}=\lim_{x\to0^+}\frac{x\varphi(x,0)}{x}=\lim_{x\to0^+}\varphi(x,0)=\varphi(0,0)\text{；}}
+\end{gsqpairstart}
+\gsqpara*{$\dm{f_x^-(0,0)=\lim_{x\to0^-}\frac{f(x,0)-f(0,0)}{x}=\lim_{x\to0^-}\frac{-x\varphi(x,0)}{x}=-\lim_{x\to0^-}\varphi(x,0)=-\varphi(0,0)}$\gsqstop{}}
+\gsqpara{同理，$\dm{f_y^+(0,0)=\lim_{y\to0^+}\varphi(0,y)=\varphi(0,0)}$，$\dm{f_y^-(0,0)=-\lim_{x\to0^-}\varphi(0,y)=-\varphi(0,0)}$\gsqstop{}}
+\gsqpara{若 $f_x^+(0,0)\neq f_x^-(0,0)$，即 $\varphi(0,0)\neq0$，则一定不可微；}
+\gsqpara{若 $\varphi(0,0)=0$，则 $f_x(0,0)=f_y(0,0)=0$\gsqstop{} 由可微的定义，}
+\gsqdisp{\begin{aligned}\lim_{(x,y)\to(0,0)}\frac{f(x,y)-f(0,0)-f_x(0,0)x-f_y(0,0)y}{\sqrt{x^2+y^2}}&=\lim_{(x,y)\to(0,0)}\frac{|x-y|\varphi(x,y)}{\sqrt{x^2+y^2}}\\&\xlongequal{\text{极坐标}}\lim_{r\to0^+}|\cos\theta-\sin\theta|\varphi(r\cos\theta,r\sin\theta)\\&=0.\end{aligned}}
+\gsqpara{所以此时 $f$ 在原点处可微\gsqstop{}}
+\gsqpara{综上，当 $\varphi(0,0)=0$ 时，$f$ 在原点处可微；当 $\varphi(0,0)\neq0$ 时，$f$ 在原点处不可微\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{16}{证明题\gsqstop{}}
+\gsqgridone{1}{$z=\ln\sqrt{(x-a)^{2}+(y-b)^{2}}$（$a,b$ 均为常数），求证：$\dm{\frac{\partial^{2}z}{\partial x^{2}}+\frac{\partial^{2}z}{\partial y^{2}}=0}$；}
+\gsqgridone{2}{$z=f(x^{2}+y^{2})$，$f$ 是可微函数，求证：$\dm{y\frac{\partial z}{\partial x}-x\frac{\partial z}{\partial y}=0}$\gsqstop{}}
+\gsqeditornote{本题通过一些小 trick 可以简化计算\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$z=\dfrac12\ln[(x-a)^2+(y-b)^2]$\gsqstop{} $\dm{\frac{\partial z}{\partial x}=\frac12\cdot\frac{2(x-a)}{(x-a)^2+(y-b)^2}=\frac{x-a}{(x-a)^2+(y-b)^2}}$，}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{注意到 $(x-a)^2+(y-b)^2={\mathrm{e}}^{2z}$，从而 $\dfrac{\partial z}{\partial x}=\dfrac{x-a}{{\mathrm{e}}^{2z}}$，进而}
+\gsqdisp{\frac{\partial^2 z}{\partial x^2}=\frac{{\mathrm{e}}^{2z}-2(x-a){\mathrm{e}}^{2z}\cdot\frac{\partial z}{\partial x}}{{\mathrm{e}}^{4z}}=\frac{1-2(x-a)\cdot\frac{\partial z}{\partial x}}{{\mathrm{e}}^{2z}}\gsqstop{}}
+\gsqpara{同理可得，$\dm{\frac{\partial z}{\partial y}=\frac12\cdot\frac{2(y-b)}{(x-a)^2+(y-b)^2}=\frac{y-b}{(x-a)^2+(y-b)^2}=\frac{y-b}{{\mathrm{e}}^{2z}}}$，从而}
+\gsqdisp{\frac{\partial^2 z}{\partial y^2}=\frac{1-2(y-b)\cdot\frac{\partial z}{\partial y}}{{\mathrm{e}}^{2z}}\gsqstop{}}
+\gsqpara{所以}
+\gsqdisp{\begin{aligned}\frac{\partial^2 z}{\partial x^2}+\frac{\partial^2 z}{\partial y^2}&=\frac{1-2(x-a)\cdot\frac{\partial z}{\partial x}}{{\mathrm{e}}^{2z}}+\frac{1-2(y-b)\cdot\frac{\partial z}{\partial y}}{{\mathrm{e}}^{2z}}\\&=\frac{2}{{\mathrm{e}}^{2z}}\Bigl[1-(x-a)\frac{\partial z}{\partial x}-(y-b)\frac{\partial z}{\partial y}\Bigr]\end{aligned}}
+\gsqpara{而}
+\gsqdisp{1-(x-a)\frac{\partial z}{\partial x}-(y-b)\frac{\partial z}{\partial y}=1-\frac{(x-a)^2+(y-b)^2}{{\mathrm{e}}^{2z}}=1-\frac{{\mathrm{e}}^{2z}}{{\mathrm{e}}^{2z}}=0,}
+\gsqpara{故}
+\gsqdisp{\frac{\partial^2 z}{\partial x^2}+\frac{\partial^2 z}{\partial y^2}=0.}
+\gsqeditornote{当然，你不作这个小 trick，硬算也是可以的，就是计算量会大一些\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$\dm{\frac{\partial z}{\partial x}=2xf',\quad\frac{\partial z}{\partial y}=2yf',\quad y\frac{\partial z}{\partial x}-x\frac{\partial z}{\partial y}=0}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{17}{设 $\dm{f(x,y)=\begin{cases}\frac{2xy}{x^{2}+y^{2}}, & x^{2}+y^{2}\ne 0,\\ 0, & x^{2}+y^{2}=0.\end{cases}}$}
+\gsqgridtwo{1}{证明：$f(x,y)$ 在点 $(0,0)$ 处可偏导，但不连续；}{2}{问 $f(x,y)$ 在点 $(0,0)$ 处是否可微\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{f_x(0,0)=\lim_{x\to0}\frac{f(x,0)-f(0,0)}{x}=\lim_{x\to0}\frac{\frac{2x\cdot0}{x^2+0^2}}{x}=0;\ f_y(0,0)=\lim_{y\to0}\frac{f(0,y)-f(0,0)}{y}=\lim_{x\to0}\frac{\frac{2\cdot0\cdot y}{0^2+y^2}}{y}=0}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{从而 $f$ 在 $(0,0)$ 处偏导数存在\gsqstop{}}
+\gsqpara{$\dm{\lim_{(x,y)\to(0,0)}f(x,y)=\lim_{r\to0^+}\frac{2r^2\cos\theta\sin\theta}{r^2}=2\cos\theta\sin\theta}$ 不存在，所以 $f$ 在 $(0,0)$ 处不连续\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$\dm{\begin{aligned}[t]\lim_{(x,y)\to(0,0)}\frac{f(x,y)-f(0,0)-f_x(0,0)x-f_y(0,0)y}{\sqrt{x^2+y^2}}&=\lim_{(x,y)\to(0,0)}\frac{2xy}{(x^2+y^2)^{\frac32}}\\&=\lim_{r\to0^+}\frac{2r^2\cos\theta\sin\theta}{r^3}=2\lim_{r\to0^+}\frac{\cos\theta\sin\theta}{r}\gsqstop{}\end{aligned}}$}
+\begin{gsqsubflow}
+\gsqpara{上述极限不存在，因此 $f$ 在 $(0,0)$ 处不可微\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}

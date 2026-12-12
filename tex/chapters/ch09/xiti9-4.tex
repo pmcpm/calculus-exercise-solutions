@@ -1,0 +1,158 @@
+% !TEX root = ../../preview/xiti9-4.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 9-4 —— 参考 PDF p.431 中部–p.435
+%% 绕排区内超宽行间公式：按整版心居中（wrapfig 会把 \linewidth 收窄导致左溢出）\gsqstop{}
+%% 垂直模式下插入整宽行盒，不参与段落断行，故不会新增 Overfull 告警\gsqstop{}
+\providecommand{\gsqdispwide}[1]{\par\hbox to \textwidth{\hss$\displaystyle #1$\hss}}
+%% 习题 9-4 —— 教材 p.261（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{1}{9-4}{By.wjz}
+\gsqeditor{本节我们学习 Green 公式及其应用，\gsqred{较为重要}\gsqstop{} Green 公式就是连接第一型曲线积分和二重积分的一个桥梁，对于一些第二型曲线积分，用 Green 公式计算更为方便\gsqstop{}}
+\gsqindentpara{使用 Green 公式时，需要尤其注意曲线的方向，这个书上给出了明确的定义\gsqstop{} 设平面内闭区域为$D$，我们引入记号$\partial D$表示闭区域的正向边界曲线\gsqstop{} 如果你懒得去记闭曲线的正方向是如何规定的，那么就这样记忆：\gsqred{对于没有洞的闭区域，边界曲线的逆时针方向为正；对于有一个洞的闭区域，外部边界曲线的逆时针方向为正，内部边界曲线顺时针方向为正\gsqstop{}}考试不会超出这两种情形的范围\gsqstop{}}
+\gsqindentpara{注意 Green 公式必须在闭合曲线下使用，如果不闭合的话要考虑\gsqred{加边}或者采用上一节的方法求解\gsqstop{}}
+\gsqindentpara{另外，使用 Green 公式时，要注意奇点问题，如果出现分母为零的情况，要想到挖去奇点或代入积分曲线方程来规避该问题，挖奇点的方法要根据被积函数的特点来确定\gsqstop{}}
+\gsqindentpara{最后，书上还介绍了\gsqred{曲线积分与路径无关}的四个等价条件，这个在考试中常以证明题形式出现，在后续的微分方程章节也有应用\gsqstop{}}
+
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{应用格林公式计算下列曲线积分\gsqstop{}}
+\gsqgridone{1}{$\displaystyle \oint_{C}(x^{2}+xy)\mathrm{d}x+(x^{2}+y^{2})\mathrm{d}y$，其中 $C$ 为由 $x=\pm 1$，$y=\pm 1$ 围成的正方形边界，方向取逆时针方向；}
+\gsqgridone{2}{$\displaystyle \int_{C}(x^{2}-y)\mathrm{d}x-(x+\sin^{2}y)\mathrm{d}y$，其中 $C$ 为圆周 $y=\sqrt{2x-x^{2}}$ 上由点 $O(0,0)$ 到点 $(1,1)$ 的一段弧；}
+\gsqgridone{3}{$\displaystyle \oint_{C}\frac{\mathrm{d}x}{y}+\frac{\mathrm{d}y}{x}$，其中 $C$ 由直线 $y=1$，$x=4$ 和曲线 $y=\sqrt{x}$ 围成的闭曲线，方向取逆时针方向；}
+\gsqgridone{4}{$\displaystyle \oint_{C}(x^{2}y\cos x+2xy\sin x-y^{2}\mathrm{e}^{x})\mathrm{d}x+(x^{2}\sin x-2y\mathrm{e}^{x})\mathrm{d}y$，其中 $C$ 为正向星形线 $x^{\frac{2}{3}}+y^{\frac{2}{3}}=a^{\frac{2}{3}}(a>0)$；}
+\gsqgridone{5}{$\displaystyle \oint_{C}\mathrm{e}^{x}[(1-\cos y)\mathrm{d}x-(y-\sin y)\mathrm{d}y]$，其中 $C$ 为区域 $0<x<\pi$，$0<y<\sin x$ 的边界，方向取逆时针方向\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\mathrm{HS}=\iint_{[-1,1]^2}\begin{vmatrix}\frac{\partial}{\partial x}&\frac{\partial}{\partial y}\\ x^2+xy&x^2+y^2\end{vmatrix}\mathrm{d}x\mathrm{d}y=\iint_{[-1,1]^2}x\,\mathrm{d}x\mathrm{d}y=0.}
+\end{gsqpairstart}
+\gsqsub{(2)}{积分域不是闭合曲线，考虑补边，并且要注意补边后的闭曲线为顺时针的负方向\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\begin{gsqsubflow}
+\gsqdisp{\oint_{L+AB+BO}=\int_L+\int_{AB}+\int_{BO}\Rightarrow\int_L=\oint_{L+AB+BO}-\int_{AB}-\int_{BO}\gsqstop{}}
+\gsqbigfigtrim[.43\linewidth]{p432_00_d53c184c75.png}{19bp 21bp 0bp 3bp}
+\end{gsqsubflow}
+\end{gsqkeep}
+\begin{gsqsubflow}
+\gsqpara{而$\dm{\oint_{L+AB+BO}(x^2-y)\mathrm{d}x-(x+\sin^2y)\mathrm{d}y=\iint_D0\,\mathrm{d}x\mathrm{d}y=0,}$}
+\gsqdisp{\int_{AB}-(x+\sin^2y)\mathrm{d}y=-\int_1^0(1+\sin^2y)\mathrm{d}y=\frac{6-\sin2}{4}\,,\quad\int_{BO}(x^2-y)\mathrm{d}x=\int_1^0x^2\,\mathrm{d}x=-\frac13.}
+\gsqpara{所以$\mathrm{HS}=0-\dfrac{6-\sin2}{4}+\dfrac13=\dfrac{\sin2}{4}-\dfrac76$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(3)}{\mathrm{HS}=\iint_D\begin{vmatrix}\frac{\partial}{\partial x}&\frac{\partial}{\partial y}\\ \frac1y&\frac1x\end{vmatrix}\mathrm{d}x\mathrm{d}y=\iint_D\left(\frac{1}{y^2}-\frac{1}{x^2}\right)\mathrm{d}x\mathrm{d}y=\int_1^4\mathrm{d}x\int_1^{\sqrt x}\left(\frac{1}{y^2}-\frac{1}{x^2}\right)\mathrm{d}y=\frac34.}
+\begin{gsqsubflow}
+\gsqpara{其中，$D=\left\{(x,y)\mid y\leqslant\sqrt x,\ y\geqslant1,\ x\leqslant4\right\}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(4)}{\mathrm{HS}=\iint_{x^{\frac23}+y^{\frac23}\leqslant a^{\frac23}}\left[(2x\sin x+x^2\cos x-2y{\mathrm{e}}^x)-(x^2\cos x+2x\sin x-2y{\mathrm{e}}^x)\right]\mathrm{d}x\mathrm{d}y=\iint_{x^{\frac23}+y^{\frac23}\leqslant a^{\frac23}}0\,\mathrm{d}x\mathrm{d}y=0.}
+\gsqsubdisp{(5)}{\mathrm{HS}=\iint_D\begin{vmatrix}\frac{\partial}{\partial x}&\frac{\partial}{\partial y}\\ {\mathrm{e}}^x(1-\cos y)&-(y-\sin y)\end{vmatrix}\mathrm{d}x\mathrm{d}y=-\iint_D{\mathrm{e}}^xy\,\mathrm{d}x\mathrm{d}y=-\int_0^{\pi}{\mathrm{e}}^x\,\mathrm{d}x\int_0^{\sin x}y\,\mathrm{d}y=\frac{1-{\mathrm{e}}^{\pi}}{5}\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{其中，$D=\{(x,y)\mid0<x<\pi,\ 0<y<\sin x\}$\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{证明曲线积分 $\displaystyle \int_{L}\frac{y}{x^{2}}\mathrm{d}x-\frac{1}{x}\mathrm{d}y$ 在右半平面内与路径无关，并求 $\displaystyle \int_{(2,1)}^{(1,2)}\frac{y}{x^{2}}\mathrm{d}x-\frac{1}{x}\mathrm{d}y$\gsqstop{}}
+\gsqsolutionmarknote{考察曲线积分与路径无关的条件\gsqstop{}}
+\gsqpara{注意到$\dfrac{\partial}{\partial x}\left(-\dfrac1x\right)-\dfrac{\partial}{\partial y}\left(\dfrac{y}{x^2}\right)=0$，所以曲线积分与路径无关\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{要计算这个积分，只需选择一个积分较为方便的路径即可\gsqstop{} 根据被积函数的特点，\gsqred{一般选择平行于坐标轴的路径比较方便}\gsqstop{}}
+\gsqdisp{\mathrm{HS}=\left(\int_{(2,1)\to(1,1)}+\int_{(1,1)\to(1,2)}\right)\left(\frac{y}{x^2}\mathrm{d}x-\frac1x\,\mathrm{d}y\right)=\int_2^1\frac{\mathrm{d}x}{x^2}+\int_1^2(-1)\mathrm{d}y=-\frac32.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{已知点 $O(0,0)$ 及点 $A(1,1)$，且曲线积分
+\gsqdisp{I=\int_{OA}(ax\cos y-y^{2}\sin x)\mathrm{d}x+(by\cos x-x^{2}\sin y)\mathrm{d}y}
+与路径无关，试确定常数 $a,b$ 并求 $I$\gsqstop{}}
+\gsqanswer{$a=b=2$，$I=2\cos 1$\gsqstop{}}
+\gsqsolutionmarknote{还是考察曲线积分与路径无关的条件\gsqstop{}}
+\gsqpara{因为曲线积分与路径无关，所以$\dfrac{\partial}{\partial x}(by\cos x-x^2\sin y)-\dfrac{\partial}{\partial y}(ax\cos y-y^2\sin x)=0$，}
+\end{gsqpairstart}
+\gsqpara{进而有$(2-b)y\sin x+(a-2)x\sin y=0\Rightarrow a=b=2$\gsqstop{}}
+\gsqpara{所以}
+\gsqdisp{\begin{aligned}I&=\left\{\int_{(0,0)\to(1,0)}+\int_{(1,0)\to(1,1)}\right\}(2x\cos y-y^2\sin x)\mathrm{d}x+(2y\cos x-x^2\sin y)\mathrm{d}y\\&=\int_0^12x\,\mathrm{d}x+\int_0^1(2y\cos1-\sin y)\mathrm{d}y=2\cos1.\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{已知 $f(x)$ 可微且积分 $\displaystyle I=\int_{A}^{B}[\mathrm{e}^{x}+f(x)]y\mathrm{d}x-f(x)\mathrm{d}y$ 与路径无关，试确定函数 $f(x)$ 所满足的关系式\gsqstop{}}
+\gsqanswer{$f'(x)+f(x)=-\mathrm{e}^x$\gsqstop{}}
+\gsqsolutionmarknote{又是考察曲线积分与路径无关的条件\gsqstop{}}
+\gsqpara{因为曲线积分与路径无关，所以$\dfrac{\partial}{\partial x}[-f(x)]-\dfrac{\partial}{\partial y}\{[{\mathrm{e}}^x+f(x)]y\}=0\Rightarrow f'(x)+f(x)=-{\mathrm{e}}^x$\gsqstop{}}
+\end{gsqpairstart}
+\gsqeditornote{如果大家没学到微分方程，那么算到这里就可以了\gsqstop{}
+
+等到大家后面学习了常系数微分方程后可以解出$f$的表达式\gsqstop{} 但鉴于快班同学晚上的选修课就常会有此类曲线积分与路径无关与微分方程的综合题，并且反正后面也会学到，这里先给出此类微分方程解的公式：}
+
+\gsqdisp{\gsqblue{y'+P(x)y=Q(x)\Rightarrow y={\mathrm{e}}^{-{\displaystyle \int}\, P(x)\mathrm{d}x}\left({\displaystyle \int}\, Q(x){\mathrm{e}}^{{\displaystyle \int}\, P(x)\mathrm{d}x}\,\mathrm{d}x+C\right)}}
+\gsqpara{因此，$f(x)=C{\mathrm{e}}^{-x}-\dfrac12{\mathrm{e}}^x$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{求 $\displaystyle \int_{L}[y^{2}+\sin^{2}(x+y)]\mathrm{d}x+[x^{2}-\cos^{2}(x+y)]\mathrm{d}y$，其中 $L$ 为自点 $A(1,0)$ 到点 $B(0,1)$ 的圆弧 $y=\sqrt{1-x^{2}}$\gsqstop{}}
+\gsqanswer{$-1$\gsqstop{}}
+\gsqsolutionmarknote{非闭合路径若要用 Green 公式，先补同符号方向的边\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqdisp{\oint_{L+BO+OA}=\int_L+\int_{BO}+\int_{OA}\Rightarrow\int_L=\oint_{L+BO+OA}-\int_{BO}-\int_{OA}\gsqstop{}}
+\gsqbigfigtrim[.43\linewidth]{p433_00_186433154b.png}{19bp 21bp 0bp 3bp}
+\end{gsqkeep}
+\gsqdisp{\oint_{L+BO+OA}[y^2+\sin^2(x+y)]\mathrm{d}x+[x^2-\cos^2(x+y)]\mathrm{d}y=2\iint_D(x-y)\mathrm{d}x\mathrm{d}y}
+\gsqpara{其中$D=\left\{(x,y)\mid x^2+y^2\leqslant1,\ x,y\geqslant0\right\}$\gsqstop{} 因为$D$关于$y=x$对称，}
+\gsqpara{所以$\dm{\oint_{L+BO+OA}=2\iint_D(x-y)\mathrm{d}x\mathrm{d}y=\iint_D[(x-y)+(y-x)]\mathrm{d}x\mathrm{d}y=0.}$}
+\gsqpara{而}
+\gsqdisp{\int_{BO}[y^2+\sin^2(x+y)]\mathrm{d}x+[x^2-\cos^2(x+y)]\mathrm{d}y=\int_1^0(-\cos^2y)\mathrm{d}y=\frac{\sin2}{4}+\frac12.}
+\gsqdisp{\int_{OA}[y^2+\sin^2(x+y)]\mathrm{d}x+[x^2-\cos^2(x+y)]\mathrm{d}y=\int_0^1\sin^2x\,\mathrm{d}x=\frac12-\frac{\sin2}{4}\gsqstop{}}
+\gsqpara{故$\displaystyle \mathrm{HS}=\oint_{L+BO+OA}-\int_{BO}-\int_{OA}=0-\left(\dfrac{\sin2}{4}+\dfrac12\right)-\left(\dfrac12-\dfrac{\sin2}{4}\right)=-1$\gsqstop{}}
+
+\begin{gsqkeep}
+\gsqquestion{6}{求 $\displaystyle \int_{L}(x\mathrm{e}^{2y}+y)\mathrm{d}x+(x^{2}\mathrm{e}^{2y}-y)\mathrm{d}y$，其中 $L$ 为自原点至点 $A(2,2)$ 的圆弧 $y=\sqrt{4x-x^{2}}$\gsqstop{}}
+\gsqanswer{$\pi+2\mathrm{e}^4-2$\gsqstop{}}
+\gsqnotice{注意补边后的闭合曲线是顺时针，为负方向\gsqstop{}}
+\gsqsolutionmarknote{补上 $AB$ 和 $BO$，再用 Green 公式\gsqstop{}}
+\gsqfig[147.6bp]{p434_00_6faa1818ac.png}
+\end{gsqkeep}
+\gsqdisp{\frac{\partial}{\partial x}(x^2{\mathrm{e}}^{2y}-y)-\frac{\partial}{\partial y}(x{\mathrm{e}}^{2y}+y)=2x{\mathrm{e}}^{2y}-(2x{\mathrm{e}}^{2y}+1)=-1}
+\gsqdisp{\oint_{L+AB+BO}(x{\mathrm{e}}^{2y}+y)\mathrm{d}x+(x^2{\mathrm{e}}^{2y}-y)\mathrm{d}y=\iint_D\mathrm{d}x\mathrm{d}y=\pi.}
+\gsqdisp{\int_{AB}(x{\mathrm{e}}^{2y}+y)\mathrm{d}x+(x^2{\mathrm{e}}^{2y}-y)\mathrm{d}y=\int_2^0(4{\mathrm{e}}^{2y}-y)\mathrm{d}y=-2{\mathrm{e}}^4+4.}
+\gsqdisp{\int_{BO}(x{\mathrm{e}}^{2y}+y)\mathrm{d}x+(x^2{\mathrm{e}}^{2y}-y)\mathrm{d}y=\int_2^0x\,\mathrm{d}x=-2.}
+\gsqpara{故$\displaystyle \mathrm{HS}=\oint_{L+AB+BO}-\int_{AB}-\int_{BO}=\pi-(-2{\mathrm{e}}^4+4)+2=\pi+2{\mathrm{e}}^4-2$\gsqstop{}}
+
+\begin{gsqpairstart}
+\gsqquestion{7}{求 $\displaystyle \int_{L}\frac{(x-y)\mathrm{d}x+(x+y)\mathrm{d}y}{x^{2}+y^{2}}$，其中 $L$ 为 $y=1-2x^{2}$ 自点 $A(-1,-1)$ 至点 $B(1,-1)$ 的弧段\gsqstop{}}
+\gsqanswer{$-\dfrac{3\pi}{2}$\gsqstop{}}
+\gsqnotice{本题要先检查奇点 $(0,0)$ 是否在所围区域内，再使用 Green 公式\gsqstop{}}
+\gsqsolutionmarknote{注意到$\dfrac{\partial}{\partial x}\left(\dfrac{x+y}{x^2+y^2}\right)-\dfrac{\partial}{\partial y}\left(\dfrac{x-y}{x^2+y^2}\right)=0$，所以曲线积分与\gsqred{不包含奇点区域的路径}无关\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{Green 公式成立的前提是$P,Q$对$y,x$的偏导数连续，因此要使用 Green 公式，必须挖去奇点\gsqstop{}}
+\gsqpara{显然$(0,0)$处$\dfrac{\partial Q}{\partial x}$，$\dfrac{\partial P}{\partial y}$不连续，我们构造一个与$L+BA$同为负向的闭曲线挖去奇点\gsqstop{}}
+\gsqpara{作}
+\gsqpara{$L_\varepsilon:x^2+y^2=\varepsilon^2(\varepsilon\to0^+)$，取逆时针方向，所围闭区域记为$D_\varepsilon$\gsqstop{}}
+\gsqpara{这样新的闭曲线$L+BA+L_\varepsilon$的方向为负向，且不包含奇点$(0,0)$，从而有}
+\gsqbigfigtrim[.51\linewidth]{p434_01_4c686f71ad.png}{18bp 27bp 87bp 4bp}
+\gsqdispwide{\oint_{L+BA+L_\varepsilon}\frac{(x-y)\mathrm{d}x+(x+y)\mathrm{d}y}{x^2+y^2}=\iint_D\frac{1}{x^2+y^2}\begin{vmatrix}\frac{\partial}{\partial x}&\frac{\partial}{\partial y}\\ x-y&x+y\end{vmatrix}\mathrm{d}x\mathrm{d}y=0.}
+\gsqpara{所以}
+\gsqdisp{\int_L=\oint_{L+BA+L_\varepsilon}-\int_{BA}-\int_{L_\varepsilon}=\int_{AB}-\oint_{L_\varepsilon}\gsqstop{}}
+\gsqpara{而}
+\gsqdispwide{\oint_{L_\varepsilon}\frac{(x-y)\mathrm{d}x+(x+y)\mathrm{d}y}{x^2+y^2}=\frac{1}{\varepsilon^2}\oint_{L_\varepsilon}(x-y)\mathrm{d}x+(x+y)\mathrm{d}y=\frac{2}{\varepsilon^2}\iint_{D_\varepsilon}\mathrm{d}x\mathrm{d}y=2\pi.}
+\gsqdispwide{\int_{AB}\frac{(x-y)\mathrm{d}x+(x+y)\mathrm{d}y}{x^2+y^2}=\int_{-1}^1\frac{x+1}{x^2+1}\mathrm{d}x=2\int_0^1\frac{1}{x^2+1}\mathrm{d}x=2\arctan x\Big|_0^1=\frac{\pi}{2}\gsqstop{}}
+\gsqpara{故$\mathrm{HS}=\dfrac{\pi}{2}-2\pi=-\dfrac{3}{2}\pi$\gsqstop{}}
+\gsqnotice{有的同学上来就考察$\dfrac{\partial Q}{\partial x}-\dfrac{\partial P}{\partial y}=0$发现曲线积分与路径无关后就直接补路径$BA$，再从$A$积到$B$，然后得到$\dfrac{\pi}{2}$这个错误的结论，这就是\gsqred{经典的错误、标准的零分}\gsqstop{} 曲线积分与路径无关是基于 Green 公式得到的，而 Green 公式成立的前提条件是$\dfrac{\partial Q}{\partial x}$，$\dfrac{\partial P}{\partial y}$存在且连续，此处如果直接基于$L+BA$所围成的闭区域进行 Green 公式，此时是包含奇点$(0,0)$的\gsqstop{} 因此，我们需要在这个区域内构建一个足够小的闭曲线挖去奇点，然后在不包含奇点的区域内用 Green 公式，再减去我们补上的路径积分\gsqstop{} 而至于这个奇点的挖去方法，换言之就是这个足够小的闭曲线的取法，是任意的，只要\gsqred{方便计算}即可\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{计算曲线积分 $\displaystyle \int_{L}(1-\cos y)\mathrm{d}x-x(y-\sin y)\mathrm{d}y$，其中 $L$ 是沿曲线 $y=\sin x$ 由点 $(0,0)$ 到点 $(\pi,0)$ 的一段弧\gsqstop{}}
+\gsqanswer{$\dfrac{\pi}{4}$\gsqstop{}}
+\gsqsolutionlead{$-\dfrac{\partial}{\partial x}[x(y-\sin y)]-\dfrac{\partial}{\partial y}(1-\cos y)=-y$，设$D=\{(x,y)\mid 0\leqslant y\leqslant\sin x,\ 0\leqslant x\leqslant\pi\}$\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqdisp{\mathrm{HS}=\oint_{L+(\pi,0)\to(0,0)}-\int_{(\pi,0)\to(0,0)}=\iint_Dy\,\mathrm{d}x\mathrm{d}y-\int_{\pi}^0(1-\cos0)\mathrm{d}x=\int_0^{\pi}\mathrm{d}x\int_0^{\sin x}y\,\mathrm{d}y=\frac{\pi}{4}\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{计算曲线积分 $\displaystyle \oint_{L}\frac{x\mathrm{d}y-y\mathrm{d}x}{x^{2}+4y^{2}}$，其中 $L$ 为曲线 $|x|+|y|=1$ 的正向\gsqstop{}}
+\gsqanswer{$\pi$\gsqstop{}}
+\gsqsolutionmarknote{同$T_7$，只不过根据被积函数的形式我们挖去奇点的方式为椭圆\gsqstop{}}
+\gsqpara{设$L_\varepsilon:x^2+4y^2=\varepsilon^2(\varepsilon\to0^+)$，取顺时针方向\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{注意到$\dfrac{\partial}{\partial x}\left(\dfrac{x}{x^2+4y^2}\right)-\dfrac{\partial}{\partial y}\left(\dfrac{-y}{x^2+4y^2}\right)=0$，所以曲线积分与路径$L+L_\varepsilon$无关\gsqstop{}}
+\gsqpara{从而$\dm{\oint_L\frac{x\mathrm{d}y-y\mathrm{d}x}{x^2+4y^2}=\left\{\oint_{L+L_\varepsilon}-\int_{L_\varepsilon}\right\}\frac{x\mathrm{d}y-y\mathrm{d}x}{x^2+4y^2}=0-\int_{L_\varepsilon}\frac{x\mathrm{d}y-y\mathrm{d}x}{x^2+4y^2}\gsqstop{}}$}
+\gsqpara{又}
+\gsqdisp{\int_{L_\varepsilon}\frac{x\mathrm{d}y-y\mathrm{d}x}{x^2+4y^2}=\frac{1}{\varepsilon^2}\int_{L_\varepsilon}x\,\mathrm{d}y-y\,\mathrm{d}x=-\frac{2}{\varepsilon^2}\iint_{x^2+4y^2\leqslant\varepsilon^2}\mathrm{d}x\mathrm{d}y=-\frac{2}{\varepsilon^2}\cdot\frac{\pi\varepsilon^2}{2}=-\pi.}
+\gsqpara{故$\dm{\oint_L\frac{x\mathrm{d}y-y\mathrm{d}x}{x^2+4y^2}=\pi}$\gsqstop{}}
+\gsqnotice{本题若挖去圆$L_\varepsilon:x^2+y^2=\varepsilon^2(\varepsilon\to0^+)$也可以，最后涉及到$\dm{\int_0^{\pi}\frac{\mathrm{d}x}{1+3\sin^2x}}$的计算，可先令$t=x-\dfrac{\pi}{2}$，偶倍奇零后再作换元$u=\tan t$来计算\gsqstop{}}
+\end{gsqpairstart}

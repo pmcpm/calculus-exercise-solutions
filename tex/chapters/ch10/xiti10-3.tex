@@ -1,0 +1,148 @@
+% !TEX root = ../../preview/xiti10-3.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 10-3 —— 参考 PDF p.469 下半–p.473 上端
+%% 习题 10-3 —— 教材 p.315–316（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{1}{10-3}{By.wjz}
+\gsqeditor{本节内容虽然简单，但较为重要，重在掌握一阶线性微分方程的两个通解公式以及伯努利方程的识别与变换思想\gsqstop{}}
+\gsqindentpara{$y'+P(x)y=0$称为一阶齐次线性方程，其通解为}
+\gsqdisp{\gsqblue{y=C{\mathrm{e}}^{-{\displaystyle \int}\, P(x)\mathrm{d}x}}\gsqstop{}}
+\gsqindentpara{这实际上就是我们\gsqred{\gsqsuppref{16}中 Rolle 定理辅助函数构造的底层逻辑}\gsqstop{} 只不过当时大家没有学习微分方程，所以封装好了模板让大家使用\gsqstop{} 现在学习了原理之后，也不必去解微分方程了，依然套模板就行\gsqstop{}}
+\gsqindentpara{$y'+P(x)y=Q(x)$称为一阶非齐次线性方程，其通解为}
+\gsqdisp{\gsqblue{y={\mathrm{e}}^{-{\displaystyle \int}\, P(x)\mathrm{d}x}\left({\displaystyle \int}\, Q(x){\mathrm{e}}^{{\displaystyle \int}\, P(x)\mathrm{d}x}\mathrm{d}x+C\right)}\gsqstop{}}
+\gsqindentpara{上述两个有关一阶线性方程的通解公式经常使用，请读者务必牢记\gsqstop{} 对于一阶非齐次方程的推导，实际上是利用一阶齐次线性方程的通解结合常数变易法得到的\gsqstop{} 常数变易法在考试中几乎没有考察过，其思想已经融入到上述的非齐次特解公式中，因此仅掌握非齐次的通解公式即可；对于常数变易法，了解其思想就行了\gsqstop{}}
+\gsqindentpara{形如$y'+P(x)y=Q(x)y^n$的方程称为伯努利方程，\gsqred{该内容在期末考试中可能会占 1 个客观题的分值}，因此有必要掌握一下处理的思想\gsqstop{} 通过两边除以$y^n$，方程化为}
+\gsqdisp{y^{-n}y'+P(x)y^{1-n}=Q(x)}
+\gsqindentpara{然后再令$z=y^{1-n}$，从而有$z'=(1-n)y^{-n}y'$，化为我们熟悉的一阶非齐次线性方程：}
+\gsqdisp{z'+(1-n)P(x)z=(1-n)Q(x)}
+\gsqindentpara{与其去记忆伯努利方程的通解公式，不如\gsqred{记一下伯努利方程的结构和处理思想，之后遇到类似问题可以快速识别，然后对方程作恒等变形后再变换}，这样记忆更加深刻\gsqstop{}}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{求下列方程的通解\gsqstop{}}
+\gsqgridtwo{1}{$\dm{y'+y\cos x=\mathrm{e}^{-\sin x}}$；}{2}{$\dm{(x^{2}-1)y'+2xy-\cos x=0}$；}
+\gsqgridtwo{3}{$\dm{y=xy'+y'\ln y}$；}{4}{$\dm{(x^{2}\ln y-x)y'=y}$；}
+\gsqgridtwo{5}{$\dm{y'=\frac{y}{2x-y^{2}}}$；}{6}{$\dm{y'+xy=x^{3}y^{3}}$；}
+\gsqgridtwo{7}{$\dm{xy'+y=a(x\ln x)y^{2}}$；}{8}{$\dm{2r\cot\theta\,\mathrm{d}\theta+\mathrm{d}r=-2\sin 2\theta\,\mathrm{d}\theta}$；}
+\gsqgridtwo{9}{$\dm{\frac{1}{\sqrt{y}}(x^{2}-1)y'+4x\sqrt{y}=x^{3}-x}$；}{10}{$\dm{y'\cos y-\cos x\sin^{2}y=\sin y}$；}
+\gsqgridtwo{11}{$y'+yg'=gg'$（其中 $g(x)$ 为 $x$ 的已知函数）；}{12}{$\dm{y'+xy^{2}-x^{3}y-2x=0}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{y={\mathrm{e}}^{-{\displaystyle \int}\,\cos x\,\mathrm{d}x}\left(\int {\mathrm{e}}^{-\sin x}{\mathrm{e}}^{{\displaystyle \int}\,\cos x\,\mathrm{d}x}\mathrm{d}x+C\right)}
+\begin{gsqsubflow}
+\gsqdisp{{}={\mathrm{e}}^{-\sin x}\left(\int {\mathrm{e}}^{-\sin x}{\mathrm{e}}^{\sin x}\mathrm{d}x+C\right)={\mathrm{e}}^{-\sin x}(x+C)\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\gsqsub{(2)}{化为一阶非齐次线性方程的标准形式：$y'+\dfrac{2x}{x^2-1}y=\dfrac{\cos x}{x^2-1}$，从而}
+\begin{gsqsubflow}
+\gsqpara{$\dm{y={\mathrm{e}}^{-{\displaystyle \int}\,\frac{2x}{x^2-1}\mathrm{d}x}\left(\int\dfrac{\cos x}{x^2-1}{\mathrm{e}}^{{\displaystyle \int}\,\frac{2x}{x^2-1}\mathrm{d}x}\mathrm{d}x+C\right)={\mathrm{e}}^{-\ln|x^2-1|}\left(\int\cos x\,\mathrm{d}x+C\right)=\dfrac{\sin x+C}{x^2-1}\gsqstop{}}$}
+\end{gsqsubflow}
+\gsqsub{(3)}{原方程化为$y=x\dfrac{\mathrm{d}y}{\mathrm{d}x}+\dfrac{\mathrm{d}y}{\mathrm{d}x}\ln y\Rightarrow y\,\mathrm{d}x=x\,\mathrm{d}y+\ln y\,\mathrm{d}y\Rightarrow\dfrac{\mathrm{d}x}{\mathrm{d}y}-\dfrac{1}{y}x=\dfrac{\ln y}{y}$\gsqstop{} 所以}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}[t]
+x&={\mathrm{e}}^{-{\displaystyle \int}\,\left(-\frac{1}{y}\right)\mathrm{d}y}\left(\int\dfrac{\ln y}{y}{\mathrm{e}}^{{\displaystyle \int}\,\left(-\frac{1}{y}\right)\mathrm{d}y}\mathrm{d}y+C\right)\\
+&=y\left(\int\dfrac{\ln y}{y^2}\mathrm{d}y+C\right)\\
+&=y\left(-\int\ln y\,\mathrm{d}\dfrac{1}{y}+C\right)\\
+&=y\left(\int\dfrac{\mathrm{d}\ln y}{y}-\dfrac{\ln y}{y}+C\right)
+\end{aligned}}
+\gsqpara*{$\dm{=y\left(\int\dfrac{\mathrm{d}y}{y^2}-\dfrac{\ln y}{y}+C\right)=Cy-1-\ln y.}$}
+\end{gsqsubflow}
+\gsqsub{(4)}{原方程化为$\dfrac{\frac{\mathrm{d}y}{\mathrm{d}x}}{y}=\dfrac{\mathrm{d}}{\mathrm{d}x}(\ln y)=\dfrac{1}{x^2\ln y-x}$，于是令$u=\ln y$，从而$\dfrac{\mathrm{d}u}{\mathrm{d}x}=\dfrac{1}{x^2u-x}\Rightarrow\dfrac{\mathrm{d}x}{\mathrm{d}u}+x=x^2u$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{这是伯努利方程，两边除以$x^2$得到$x^{-2}\dfrac{\mathrm{d}x}{\mathrm{d}u}+x^{-1}=u$，再令$z=x^{-1}$，$\dfrac{\mathrm{d}z}{\mathrm{d}u}=-x^{-2}\dfrac{\mathrm{d}x}{\mathrm{d}u}\Rightarrow\dfrac{\mathrm{d}x}{\mathrm{d}u}=-z^{-2}\dfrac{\mathrm{d}z}{\mathrm{d}u}$，}
+\gsqpara*{原方程化为$z^2\left(-z^{-2}\dfrac{\mathrm{d}z}{\mathrm{d}u}\right)+z=u\Rightarrow\dfrac{\mathrm{d}z}{\mathrm{d}u}-z=-u$，$\displaystyle z={\mathrm{e}}^{-{\displaystyle \int}\,(-1)\mathrm{d}u}\left(\int(-u){\mathrm{e}}^{{\displaystyle \int}\,(-1)\mathrm{d}u}\mathrm{d}u+C\right)=C{\mathrm{e}}^u+(u+1)$\gsqstop{}}
+\gsqpara*{回代，得到$x^{-1}=C{\mathrm{e}}^{\ln y}+(\ln y+1)\Rightarrow x=\dfrac{1}{Cy+\ln y+1}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{当 $y\ne0$ 且原方程有定义时，把 $x$ 看作 $y$ 的函数，则 $\dm{\dfrac{\mathrm{d}x}{\mathrm{d}y}-\dfrac{2}{y}x=-y}$\gsqstop{} 用积分因子 $y^{-2}$ 得 $\dm{\dfrac{\mathrm{d}}{\mathrm{d}y}(xy^{-2})=-\dfrac{1}{y}}$，故 $x=y^2(C-\ln|y|)$\gsqstop{} 另有常值解 $y=0$，定义在不含 $x=0$ 的区间上\gsqstop{}}
+\gsqsub{(6)}{这是伯努利方程\gsqstop{} 对非零解，两边除以 $y^3$，原方程化为 $y^{-3}y'+xy^{-2}=x^3$\gsqstop{} 令 $z=y^{-2}$，则 $z'=-2y^{-3}y'$，}
+\begin{gsqsubflow}
+\gsqpara*{进而原方程化为$z'-2xz=-2x^3$，所以$\displaystyle z={\mathrm{e}}^{{\displaystyle \int}\,2x\,\mathrm{d}x}\left(-\int2x^3{\mathrm{e}}^{-{\displaystyle \int}\,2x\,\mathrm{d}x}\mathrm{d}x+C\right)=x^2+1+C{\mathrm{e}}^{x^2}$\gsqstop{}}
+\gsqpara*{回代，得到 $y^{-2}=x^2+1+C{\mathrm{e}}^{x^2}$，取右端为正的区间\gsqstop{} 原方程还有零解 $y=0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(7)}{原方程化为$\dfrac{\mathrm{d}y}{\mathrm{d}x}+\dfrac{1}{x}y=ay^2\ln x$\gsqstop{} 这是伯努利方程，方程两边除以$y^2$，得到$y^{-2}\dfrac{\mathrm{d}y}{\mathrm{d}x}+\dfrac{1}{x}y^{-1}=a\ln x$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{令$z=y^{-1}$，$\dfrac{\mathrm{d}z}{\mathrm{d}x}=-y^{-2}\dfrac{\mathrm{d}y}{\mathrm{d}x}\Rightarrow\dfrac{\mathrm{d}y}{\mathrm{d}x}=-z^{-2}\dfrac{\mathrm{d}z}{\mathrm{d}x}$，从而原方程变为$\dfrac{\mathrm{d}z}{\mathrm{d}x}-\dfrac{1}{x}z=-a\ln x$\gsqstop{}}
+\gsqpara*{所以$\displaystyle z={\mathrm{e}}^{{\displaystyle \int}\,\frac{1}{x}\mathrm{d}x}\left(-a\int\ln x\cdot {\mathrm{e}}^{-{\displaystyle \int}\,\frac{1}{x}\mathrm{d}x}\mathrm{d}x+C\right)=x\left(-\dfrac{a}{2}\ln^2x+C\right)$，回代得到$xy\left(C-\dfrac{a}{2}\ln^2x\right)=1$\gsqstop{} 原方程在 $x>0$ 还有零解 $y=0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(8)}{原方程化为$\dfrac{\mathrm{d}r}{\mathrm{d}\theta}+2r\cot\theta=-2\sin2\theta$，所以$\displaystyle r={\mathrm{e}}^{-{\displaystyle \int}\,2\cot\theta\,\mathrm{d}\theta}\left(-\int2\sin2\theta {\mathrm{e}}^{{\displaystyle \int}\,2\cot\theta\,\mathrm{d}\theta}\mathrm{d}\theta+C\right)=-\sin^2\theta+C\csc^2\theta$\gsqstop{}}
+\gsqsub{(9)}{原方程化为$y'+\dfrac{4x}{x^2-1}y=x\sqrt y$\gsqstop{} 这是伯努利方程，方程两边除以$\sqrt y$，得到$\dfrac{1}{\sqrt y}y'+\dfrac{4x}{x^2-1}\sqrt y=x$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{令$z=\sqrt y$，$z'=\dfrac{y'}{2\sqrt y}\Rightarrow y'=2\sqrt y z'$，原方程变为$\dfrac{1}{\sqrt y}\left(2\sqrt y z'\right)+\dfrac{4x}{x^2-1}\sqrt y=x\Rightarrow z'+\dfrac{2x}{x^2-1}z=\dfrac{x}{2}$\gsqstop{}}
+\gsqpara*{所以$\displaystyle z={\mathrm{e}}^{-{\displaystyle \int}\,\frac{2x}{x^2-1}\mathrm{d}x}\left(\int\dfrac{x}{2}{\mathrm{e}}^{{\displaystyle \int}\,\frac{2x}{x^2-1}\mathrm{d}x}\mathrm{d}x+C\right)=\dfrac{x^2(x^2-2)+C}{8(x^2-1)}$，回代得到$y=\left[\dfrac{x^2(x^2-2)+C}{8(x^2-1)}\right]^2$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(10)}{原方程为非线性方程，注意到$y'\cos y=\dfrac{\mathrm{d}}{\mathrm{d}x}(\sin y)$，所以考虑把原方程往这个方向化归为线性方程，于是}
+\begin{gsqsubflow}
+\gsqpara*{$\dfrac{\mathrm{d}}{\mathrm{d}x}(\sin y)-\cos x(\sin y)^2=\sin y$，故令$u=\sin y$，从而得到$\dfrac{\mathrm{d}u}{\mathrm{d}x}-u=u^2\cos x$\gsqstop{} 这是伯努利方程，方程两边除以$u^2$，得到$u^{-2}\dfrac{\mathrm{d}u}{\mathrm{d}x}-u^{-1}=\cos x$\gsqstop{} 令$z=u^{-1}$，$\dfrac{\mathrm{d}z}{\mathrm{d}x}=-u^{-2}\dfrac{\mathrm{d}u}{\mathrm{d}x}$，代入原方程，得到$\dfrac{\mathrm{d}z}{\mathrm{d}x}+z=-\cos x$，所以}
+\gsqpara*{$\displaystyle z={\mathrm{e}}^{-{\displaystyle \int}\,\mathrm{d}x}\left(-\int\cos x {\mathrm{e}}^{{\displaystyle \int}\,\mathrm{d}x}\mathrm{d}x+C\right)=C{\mathrm{e}}^{-x}-\dfrac{1}{2}(\cos x+\sin x)$，回代得到$\csc y=C{\mathrm{e}}^{-x}-\dfrac{1}{2}(\cos x+\sin x)$\gsqstop{} 原方程还有 $u=0$ 对应的常值解 $y=k\pi$，$k\in\mathbb{Z}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(11)}{y={\mathrm{e}}^{-{\displaystyle \int}\, g'(x)\mathrm{d}x}\left(\int g(x)g'(x){\mathrm{e}}^{{\displaystyle \int}\, g'(x)\mathrm{d}x}\mathrm{d}x+C\right)=g(x)-1+C{\mathrm{e}}^{-g(x)}\gsqstop{}}
+\gsqsub{(12)}{这是 Riccati 方程\gsqstop{} 注意到$y^*=x^2$是一个特解，从而作变量替换$v=y-x^2$，则原方程化为$v'+xv^2+x^3v=0$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqeditornote{某些此类方程有初等解法，但常规考试应该不会在没有提示的条件下出这种题\gsqstop{}}
+\gsqpara*{这是伯努利方程，令$z=v^{-1}$，则$\displaystyle z'-x^3z=x\Rightarrow z={\mathrm{e}}^{{\displaystyle \int}\, x^3\mathrm{d}x}\left(\int x{\mathrm{e}}^{-{\displaystyle \int}\, x^3\mathrm{d}x}\mathrm{d}x+C\right)={\mathrm{e}}^{\frac{x^4}{4}}\left(\int x{\mathrm{e}}^{-\frac{x^4}{4}}\mathrm{d}x+C\right)$\gsqstop{}}
+\gsqpara*{由于 $z=\frac{1}{(y-x^2)}$，回代可得非特解分支}
+\gsqdisp{(y-x^2){\mathrm{e}}^{\frac{x^4}{4}}\left[\dfrac{\sqrt\pi}{2}\operatorname{erf}\left(\dfrac{x^2}{2}\right)+C\right]=1.}
+\gsqpara*{另有 $v=0$ 对应的特解 $y=x^2$\gsqstop{}}
+\gsqnotice{这里的误差函数来自换元 $t=\frac{x^2}{2}$，即 $\displaystyle \int x {\mathrm{e}}^{-\frac{x^4}{4}}\,\mathrm{d}x=\frac{\sqrt\pi}{2}\operatorname{erf}(\frac{x^2}{2})+C$\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{求满足下列初值条件的特解\gsqstop{}}
+\gsqgridtwo{1}{$xy'+y-\mathrm{e}^{x}=0$，$y(1)=\mathrm{e}$；}{2}{$y'+\frac{y}{x}=\frac{\sin x}{x}$，$y|_{x=\pi}=1$；}
+\gsqgridtwo{3}{$y'+y\cot x=5\mathrm{e}^{\cos x}$，$y|_{x=\frac{\pi}{2}}=-4$；}{4}{$y'\cos^{2}x+y=\tan x$，$y(0)=0$；}
+\gsqgridtwo{5}{$y'+y=\mathrm{e}^{\frac{x}{2}}\sqrt{y}$，$y(0)=\frac{9}{4}$；}{6}{$y'+\frac{3x^{2}y}{x^{3}+1}=y^{2}(x^{3}+1)\sin x$，$y(0)=1$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$y'+\dfrac{1}{x}y=\dfrac{{\mathrm{e}}^x}{x}$，$\displaystyle y={\mathrm{e}}^{-{\displaystyle \int}\,\frac{\mathrm{d}x}{x}}\left(\int\dfrac{{\mathrm{e}}^x}{x}{\mathrm{e}}^{{\displaystyle \int}\,\frac{\mathrm{d}x}{x}}\mathrm{d}x+C\right)=\dfrac{1}{x}({\mathrm{e}}^x+C)$，代入初值得到$C=0$，所以$y=\dfrac{{\mathrm{e}}^x}{x}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsubdisp{(2)}{y={\mathrm{e}}^{-{\displaystyle \int}\,\frac{\mathrm{d}x}{x}}\left(\int\dfrac{\sin x}{x}{\mathrm{e}}^{{\displaystyle \int}\,\frac{\mathrm{d}x}{x}}\mathrm{d}x+C\right)=\dfrac{1}{x}(-\cos x+C)\mbox{，}}
+\begin{gsqsubflow}
+\gsqpara*{代入初值得到$C=\pi-1$，所以$y=\dfrac{-\cos x+\pi-1}{x}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(3)}{y={\mathrm{e}}^{-{\displaystyle \int}\,\cot x\,\mathrm{d}x}\left(\int5{\mathrm{e}}^{\cos x}{\mathrm{e}}^{{\displaystyle \int}\,\cot x\,\mathrm{d}x}\mathrm{d}x+C\right)=\csc x(-5{\mathrm{e}}^{\cos x}+C)\mbox{，}}
+\begin{gsqsubflow}
+\gsqpara*{代入初值得到$C=1$，所以$y=(1-5{\mathrm{e}}^{\cos x})\csc x$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{$y'+\sec^2x\cdot y=\tan x\sec^2x$，$\displaystyle y={\mathrm{e}}^{-{\displaystyle \int}\,\sec^2x\,\mathrm{d}x}\left(\int\tan x\sec x {\mathrm{e}}^{{\displaystyle \int}\,\sec^2x\,\mathrm{d}x}\mathrm{d}x+C\right)=\tan x-1+C{\mathrm{e}}^{-\tan x}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{代入初值得到$C=1$，所以$y=\tan x-1+{\mathrm{e}}^{-\tan x}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{这是伯努利方程，方程两边除以$\sqrt y$，得到$y^{-\frac{1}{2}}y'+y^{\frac{1}{2}}={\mathrm{e}}^{\frac{x}{2}}$，令$z=y^{\frac{1}{2}}$，$z'=\dfrac{1}{2}y^{-\frac{1}{2}}y'$，代入原方程得到}
+\begin{gsqsubflow}
+\gsqpara*{$z'+\dfrac{1}{2}z=\dfrac{1}{2}{\mathrm{e}}^{\frac{x}{2}}$，所以$\displaystyle z={\mathrm{e}}^{-\frac{1}{2}{\displaystyle \int}\,\mathrm{d}x}\left(\dfrac{1}{2}\int {\mathrm{e}}^{\frac{x}{2}}{\mathrm{e}}^{\frac{1}{2}{\displaystyle \int}\,\mathrm{d}x}\mathrm{d}x+C\right)=\dfrac{1}{2}{\mathrm{e}}^{\frac{x}{2}}+C{\mathrm{e}}^{-\frac{x}{2}}$\gsqstop{} 回代得到$y=\dfrac{1}{4}{\mathrm{e}}^x+C^2{\mathrm{e}}^{-x}+C$\gsqstop{}}
+\gsqpara*{代入初值得到$C=1\vee C=-2$，但由于有$\sqrt y$的约束，这里只能取$C=1$，故$y=\dfrac{1}{4}{\mathrm{e}}^x+{\mathrm{e}}^{-x}+1$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{这是伯努利方程，方程两边除以$y^2$，得到$y^{-2}y'+\dfrac{3x^2}{x^3+1}y^{-1}=(x^3+1)\sin x$，令$z=y^{-1}$，$z'=-y^{-2}y'$，}
+\begin{gsqsubflow}
+\gsqpara*{代入原方程得到$z'-\dfrac{3x^2}{x^3+1}z=-(x^3+1)\sin x$，解之得}
+\gsqpara{$\dm{z={\mathrm{e}}^{{\displaystyle \int}\,\frac{3x^2}{x^3+1}\mathrm{d}x}\left(-\int(x^3+1)\sin x\cdot {\mathrm{e}}^{-{\displaystyle \int}\,\frac{3x^2}{x^3+1}\mathrm{d}x}\mathrm{d}x+C\right)=(x^3+1)(\cos x+C)\gsqstop{}}$}
+\gsqpara*{回代得到$y(x^3+1)(\cos x+C)=1$，代入初值得到$C=0$，故$y(x^3+1)\cos x=1$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设 $y=y_{1}(x)$，$y=y_{2}(x)$ 为方程
+\gsqdisp{y'=P(x)y+Q(x)\qquad(*)}
+的两个互异解\gsqstop{} 求证对 $(*)$ 的任一解 $y(x)$ 成立恒等式
+\gsqdisp{\frac{y(x)-y_{1}(x)}{y_{2}(x)-y_{1}(x)}=C\mbox{，}}
+其中 $C$ 为某一常数\gsqstop{}}
+\gsqeditornote{线性代数打过来了\gsqstop{}}
+\gsqsolutionmarknote{由题意，}
+\end{gsqpairstart}
+\gsqdisp{\begin{cases}y_1'=P(x)y_1+Q(x)\\y_2'=P(x)y_2+Q(x)\end{cases}\Rightarrow\gsqblue{y_1'-y_2'-P(x)(y_1-y_2)=0}\gsqstop{}}
+\gsqpara*{这说明$y^*=y_1-y_2$是一阶齐次线性方程$y'-P(x)y=0$的一个特解，所以}
+\gsqdisp{y^*=y_1-y_2=C_1{\mathrm{e}}^{{\displaystyle \int}\, P(x)\mathrm{d}x}\gsqstop{}}
+\gsqpara*{因为$y_1\neq y_2$，所以$C_1\neq0$\gsqstop{} 同理有}
+\gsqdisp{y-y_1=C_2{\mathrm{e}}^{{\displaystyle \int}\, P(x)\mathrm{d}x}}
+\gsqpara*{两式作比，得到}
+\gsqdisp{\dfrac{y-y_1}{y_2-y_1}=-\dfrac{C_2}{C_1}:=C.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{设有一质量为 $m$ 的质点作直线运动，从速度等于 $0$ 的时刻起，有一个与运动方向一致、大小与时间成正比（比例系数为 $k_{1}$）的力作用于它，此外还受一与速度成正比（比例系数为 $k_{2}$）的阻力作用，求质点运动的速度与时间的函数关系\gsqstop{}}
+\gsqeditornote{大雾打过来了\gsqstop{}}
+\gsqsolutionmarknote{由牛顿第二定律$F=ma$，得$m\dfrac{\mathrm{d}v}{\mathrm{d}t}=k_1t-k_2v$，即}
+\end{gsqpairstart}
+\gsqdisp{\dfrac{\mathrm{d}v}{\mathrm{d}t}+\dfrac{k_2}{m}v=\dfrac{k_1}{m}t.}
+\gsqpara*{所以}
+\gsqdisp{v={\mathrm{e}}^{-\frac{k_2}{m}{\displaystyle \int}\,\mathrm{d}t}\left(\dfrac{k_1}{m}\int t{\mathrm{e}}^{\frac{k_2}{m}{\displaystyle \int}\,\mathrm{d}t}\mathrm{d}t+C\right)=\dfrac{k_1}{k_2}t-\dfrac{k_1m}{k_2^2}+C{\mathrm{e}}^{-\frac{k_2}{m}t}\gsqstop{}}
+\gsqpara*{由题意，$v(t=0)=0$，可解得$C=\dfrac{k_1m}{k_2^2}$，故}
+\gsqdisp{v=\dfrac{k_1}{k_2}t-\dfrac{k_1m}{k_2^2}\left(1-{\mathrm{e}}^{-\frac{k_2}{m}t}\right)\gsqstop{}}
+\end{gsqpairstart}

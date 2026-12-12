@@ -1,0 +1,167 @@
+% !TEX root = ../../preview/xiti10-4.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 10-4 —— 参考 PDF p.473 中部–p.478 上部
+%% 习题 10-4 —— 教材 p.320–321（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{1}{10-4}{By.wjz}
+\gsqeditor{本节学习全微分方程的解法\gsqstop{} 对于形如$M(x,y)\mathrm{d}x+N(x,y)\mathrm{d}y=0$的方程，若$M,N$在某单连通区域内\gsqred{具有一阶连续偏导数}，且方程满足}
+\gsqdisp{\gsqblue{\dfrac{\partial M}{\partial y}\equiv\dfrac{\partial N}{\partial x}}}
+\gsqindentpara{则称此方程为\gsqred{恰当方程或全微分方程}\gsqstop{} 不难发现这实际上就是 Green 公式中\gsqred{曲线积分与路径无关的条件}，因此我们在求解恰当方程时可以选择合适的路径，例如$(x_0,y_0)\to(x,y_0),(x,y_0)\to(x,y)$，从而化为曲线积分求解，即}
+\gsqdisp{u(x,y)-u(x_0,y_0)=\int\limits_{(x_0,y_0)\to(x,y_0)}M(x,y_0)\mathrm{d}x+\int\limits_{(x,y_0)\to(x,y)}N(x,y)\mathrm{d}y.}
+\gsqindentpara{对于恰当方程，除了使用上述曲线积分与路径无关的方法以外，也可以使用\gsqred{偏积分}的方法\gsqstop{} \gsqred{本节的 T$_1$(5)}}
+\gsqindentpara{由于$M(x,y)\mathrm{d}x+N(x,y)\mathrm{d}y=0$，则$\dfrac{\partial u}{\partial x}=M(x,y)$，$\dfrac{\partial u}{\partial y}=N(x,y)$，进行积分，则可以得到}
+\gsqdisp{u(x,y)=\int M(x,y)\mathrm{d}x=P(x,y)+\varphi(y)}
+\gsqdisp{u(x,y)=\int N(x,y)\mathrm{d}y:=Q(x,y)+\psi(x)}
+\gsqindentpara{例如我们先求得了$\displaystyle u(x,y)=\int M(x,y)\mathrm{d}x=P(x,y)+\varphi(y)$，我们可以继续对其求关于$y$的偏导；而又由于$\dfrac{\partial u}{\partial y}=N(x,y)$，所以我们可以得到}
+\gsqdisp{\dfrac{\partial}{\partial y}[P(x,y)+\varphi(y)]=N(x,y)\gsqstop{}}
+\gsqindentpara{这样之后，我们通常可以确定$\varphi'(y)$的情况，再回代到$u(x,y)=P(x,y)+\varphi(y)$中就可以得到通解\gsqstop{}}
+\gsqindentpara{若方程不满足上述条件，则此时我们需要借助\gsqred{积分因子}来进行求解\gsqstop{} 简单来说，在方程两边乘上$\mu$后，使得方程变为恰当方程的$\mu$就叫做积分因子，即$\dfrac{\partial(\mu M)}{\partial y}=\dfrac{\partial(\mu N)}{\partial x}$\gsqstop{} 这里不加证明地指出，只要方程有解存在，则积分因子必存在，且不唯一\gsqstop{}}
+\gsqindentpara{通常情况下，积分因子是与$x,y$都有关的函数$\mu(x,y)$，就我们目前的知识储备来看，一般方程的\gsqred{积分因子选取并没有什么公式化的步骤，往往是依靠经验与“注意力”}\gsqstop{} 但好在，\gsqred{期末考试中对于积分因子的考察几乎很少}，而且在编者的印象中，同济版的高数教材对积分因子也并没有介绍，很多高校的微积分课程甚至都没有介绍积分因子\gsqstop{} 然而，积分因子在数学竞赛中常有使用(考研数学出题老头想不开打擦边球也是可能出的)，因此有意向参加此类考试的同学还是得掌握一下积分因子的相关内容\gsqstop{}}
+\par\gsqclearwrap
+\begin{gsqconclusion}[91]{常见的积分因子}
+\gsqpara{首先是我们教材中给出的一类积分因子的求法：当积分因子仅是关于$x$或关于$y$的函数时，可以使用以下 Case 1/2 中的公式来进行求解\gsqstop{} 其次，当积分因子是关于$x,y$的函数时，Case 3 是一些构造全微分的经验之谈\gsqstop{}}
+\gsqpara*{\gsqbblue{Case 1.}\ 积分因子只与$x$有关，即$\mu=\mu(x)$的充分必要条件是$\dm{\dfrac{\dfrac{\partial M}{\partial y}-\dfrac{\partial N}{\partial x}}{N}=\psi(x)}$，此时$\mu={\mathrm{e}}^{{\displaystyle \int}\,\psi(x)\mathrm{d}x}$\gsqstop{}}
+\gsqpara*{\gsqbblue{Case 2.}\ 积分因子只与$y$有关，即$\mu=\mu(y)$的充分必要条件是$\dm{\dfrac{\dfrac{\partial M}{\partial y}-\dfrac{\partial N}{\partial x}}{-M}=\varphi(y)}$，此时$\mu={\mathrm{e}}^{{\displaystyle \int}\,\varphi(y)\mathrm{d}y}$\gsqstop{}}
+\gsqpara*{\gsqbblue{Case 3.}\ 其他常见的形如$\mu=\mu(x,y)$的积分因子构造情形：}
+\begin{center}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}p{243bp}@{}p{243bp}@{}}
+{\gsqunicodefont \gsqrefnumcircle{1}} $(x^2+y^2)^{\alpha-1}(x\mathrm{d}x+y\mathrm{d}y)=\mathrm{d}\left[\dfrac{(x^2+y^2)^\alpha}{\alpha}\right]$ & {\gsqunicodefont \gsqrefnumcircle{2}} $\dfrac{x\mathrm{d}x+y\mathrm{d}y}{x^2+y^2}=\mathrm{d}\left[\dfrac{\ln(x^2+y^2)}{2}\right]$\\
+{\gsqunicodefont \gsqrefnumcircle{3}} $k(xy)^{k-1}(y\mathrm{d}x+x\mathrm{d}y)=\mathrm{d}[(xy)^k]$ & {\gsqunicodefont \gsqrefnumcircle{4}} $x^{m-1}y^{n-1}(my\mathrm{d}x+nx\mathrm{d}y)=\mathrm{d}(x^my^n)$\\
+{\gsqunicodefont \gsqrefnumcircle{5}} $\dfrac{x\mathrm{d}y-y\mathrm{d}x}{x^2}=\mathrm{d}\left(\dfrac{y}{x}\right)$ & {\gsqunicodefont \gsqrefnumcircle{6}} $\dfrac{x\mathrm{d}y-y\mathrm{d}x}{y^2}=\mathrm{d}\left(-\dfrac{x}{y}\right)$\\
+{\gsqunicodefont \gsqrefnumcircle{7}} $\dfrac{x\mathrm{d}y-y\mathrm{d}x}{x^2-y^2}=\mathrm{d}\left(\dfrac{1}{2}\ln\left|\dfrac{x+y}{x-y}\right|\right)$ & {\gsqunicodefont \gsqrefnumcircle{8}} $\dfrac{x\mathrm{d}y-y\mathrm{d}x}{x^2+y^2}=\mathrm{d}\left(\arctan\dfrac{y}{x}\right)$\\
+{\gsqunicodefont \gsqrefnumcircle{9}} $\dfrac{x\mathrm{d}y-y\mathrm{d}x}{xy}=\mathrm{d}\left(\ln\left|\dfrac{y}{x}\right|\right)$ & {\gsqunicodefont \gsqrefnumcircle{10}} ${\mathrm{e}}^{mx}y^{n-1}(n\mathrm{d}y+my\mathrm{d}x)=\mathrm{d}({\mathrm{e}}^{mx}y^n)$\\
+\end{tabular}\end{adjustbox}
+\end{center}
+\gsqpara{实际上，若$M\mathrm{d}x+N\mathrm{d}y=0$为齐次方程，则其有积分因子$\mu=\dfrac{1}{xM+yN}$\gsqstop{} $(xM+yN\neq0)$}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{验证下列方程中哪些为全微分方程，并求出全微分方程的解\gsqstop{}}
+\gsqgridone{1}{$\dm{(x^{2}+y)\mathrm{d}x+(x-2y)\mathrm{d}y=0}$；}
+\gsqgridone{2}{$\dm{\left[\frac{y^{2}}{(x-y)^{2}}-\frac{1}{x}\right]\mathrm{d}x+\left[\frac{1}{y}-\frac{x^{2}}{(x-y)^{2}}\right]\mathrm{d}y=0}$；}
+\gsqgridone{3}{$\dm{\left(\frac{1}{y}\sin\frac{x}{y}-\frac{y}{x^{2}}\cos\frac{y}{x}+1\right)\mathrm{d}x+\left(\frac{1}{x}\cos\frac{y}{x}-\frac{x}{y^{2}}\sin\frac{x}{y}+\frac{1}{y^{2}}\right)\mathrm{d}y=0}$；}
+\gsqgridone{4}{$\dm{y(x-2y)\mathrm{d}x-x^{2}\mathrm{d}y=0}$；}
+\gsqgridone{5}{$\dm{\left(1+\mathrm{e}^{\frac{x}{y}}\right)\mathrm{d}x+\mathrm{e}^{\frac{x}{y}}\left(1-\frac{x}{y}\right)\mathrm{d}y=0}$；}
+\gsqgridthree{6}{$\dm{(x^{2}+y^{2})\mathrm{d}x+xy\mathrm{d}y=0}$；}{7}{$\dm{(x\cos y+\cos x)y'-y\sin x+\sin y=0}$；}{8}{$\dm{\left(xy+\frac{1}{4}y^{4}\right)\mathrm{d}x+\left(\frac{1}{2}x^{2}+xy^{3}\right)\mathrm{d}y=0}$\gsqstop{}}
+\gsqanswer{(1)、(2)、(3)、(5)、(7)、(8) 为全微分方程；(4)、(6) 为非全微分方程\gsqstop{}}
+\gsqeditornote{如非迫不得已，就不写凑微分的方法了\gsqstop{}}
+\gsqsolutionmarknote{将各方程写成 $P\,\mathrm{d}x+Q\,\mathrm{d}y=0$，比较 $\dfrac{\partial P}{\partial y}$ 与 $\dfrac{\partial Q}{\partial x}$\gsqstop{}}
+\gsqsub{(1)}{$\dfrac{\partial(x^2+y)}{\partial y}=\dfrac{\partial(x-2y)}{\partial x}=1$，是全微分方程\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{$\displaystyle u(x,y)-u(0,0)=\int_0^x(x^2+0)\mathrm{d}x+\int_0^y(x-2y)\mathrm{d}y=\dfrac{x^3}{3}+xy-y^2$，原方程通解为$x^3+3xy-3y^2=C$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$\dfrac{\partial}{\partial y}\left[\dfrac{y^2}{(x-y)^2}-\dfrac{1}{x}\right]=\dfrac{\partial}{\partial x}\left[\dfrac{1}{y}-\dfrac{x^2}{(x-y)^2}\right]=\dfrac{2xy}{(x-y)^3}$，是全微分方程\gsqstop{}}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}[t]
+u(x,y)-u(2,1)&=\int_2^x\left[\dfrac{1^2}{(x-1)^2}-\dfrac{1}{x}\right]\mathrm{d}x+\int_1^y\left[\dfrac{1}{y}-\dfrac{x^2}{(x-y)^2}\right]\mathrm{d}y\\
+&=2+\ln2-\ln|x|+\ln|y|-\dfrac{xy}{x-y}\gsqstop{}
+\end{aligned}}
+\gsqpara*{原方程通解为$\ln\left|\dfrac{y}{x}\right|-\dfrac{xy}{x-y}=C$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$P:\dfrac{1}{y}\sin\dfrac{x}{y}-\dfrac{y}{x^2}\cos\dfrac{y}{x}+1$，$Q:\dfrac{1}{x}\cos\dfrac{y}{x}-\dfrac{x}{y^2}\sin\dfrac{x}{y}+\dfrac{1}{y^2}$，不难验证}
+\begin{gsqsubflow}
+\gsqpara{$\dfrac{\partial P}{\partial y}=\dfrac{\partial Q}{\partial x}=-\dfrac{1}{y^2}\sin\dfrac{x}{y}-\dfrac{x}{y^3}\cos\dfrac{x}{y}-\dfrac{1}{x^2}\cos\dfrac{y}{x}+\dfrac{y}{x^3}\sin\dfrac{y}{x}$，因此原方程是全微分方程\gsqstop{}}
+\gsqpara*{原方程整理，得$\left(\dfrac{1}{y}\sin\dfrac{x}{y}\mathrm{d}x-\dfrac{x}{y^2}\sin\dfrac{x}{y}\mathrm{d}y\right)+\left(-\dfrac{y}{x^2}\cos\dfrac{y}{x}\mathrm{d}x+\dfrac{1}{x}\cos\dfrac{y}{x}\mathrm{d}y\right)+\mathrm{d}x+\dfrac{1}{y^2}\mathrm{d}y=0$，}
+\gsqpara*{进而有$\mathrm{d}\left(-\cos\dfrac{x}{y}+\sin\dfrac{y}{x}+x-\dfrac{1}{y}\right)=0\Rightarrow-\cos\dfrac{x}{y}+\sin\dfrac{y}{x}+x-\dfrac{1}{y}=C$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{$\dfrac{\partial}{\partial y}[y(x-2y)]=x-4y$，$\dfrac{\partial}{\partial x}(-x^2)=-2x$，不是全微分方程\gsqstop{}}
+\gsqsub{(5)}{$\dfrac{\partial}{\partial y}\left(1+{\mathrm{e}}^{\frac{x}{y}}\right)=\dfrac{\partial}{\partial x}\left[{\mathrm{e}}^{\frac{x}{y}}\left(1-\dfrac{x}{y}\right)\right]=-\dfrac{x}{y^2}{\mathrm{e}}^{\frac{x}{y}}$，是全微分方程\gsqstop{} 注意到$\displaystyle \int {\mathrm{e}}^{\frac{x}{y}}\mathrm{d}y$无初等表达，先考虑积分$x$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{从而$\displaystyle u(x,y)=\int\left(1+{\mathrm{e}}^{\frac{x}{y}}\right)\mathrm{d}x=x+y{\mathrm{e}}^{\frac{x}{y}}+\varphi(y)$\gsqstop{} 此式对$y$求偏导，得到$\dfrac{\partial u}{\partial y}={\mathrm{e}}^{\frac{x}{y}}-\dfrac{x}{y}{\mathrm{e}}^{\frac{x}{y}}+\varphi'(y)$，又由于原方程为全微分方程，因此又有$\mathrm{d}u=\left(1+{\mathrm{e}}^{\frac{x}{y}}\right)\mathrm{d}x+{\mathrm{e}}^{\frac{x}{y}}\left(1-\dfrac{x}{y}\right)\mathrm{d}y\Rightarrow\dfrac{\partial u}{\partial y}={\mathrm{e}}^{\frac{x}{y}}\left(1-\dfrac{x}{y}\right)$\gsqstop{} 对比上式可知$\varphi'(y)=0$，}
+\gsqpara{这说明$\varphi(y)\equiv C'$，所以原方程的通解为$x+y{\mathrm{e}}^{\frac{x}{y}}=C$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{$\dfrac{\partial}{\partial y}(x^2+y^2)=2y$，$\dfrac{\partial}{\partial x}(xy)=y$，不是全微分方程\gsqstop{}}
+\gsqsub{(7)}{原方程化为$(\sin y-y\sin x)\mathrm{d}x+(x\cos y+\cos x)\mathrm{d}y:=P\mathrm{d}x+Q\mathrm{d}y=0$，$\dfrac{\partial P}{\partial y}=\dfrac{\partial Q}{\partial x}=\cos y-\sin x$，}
+\begin{gsqsubflow}
+\gsqpara*{是全微分方程\gsqstop{} $\displaystyle u(x,y)-u(0,0)=\int_0^x0\mathrm{d}x+\int_0^y(x\cos y+\cos x)\mathrm{d}y=x\sin y+y\cos x$，}
+\gsqpara*{因此$x\sin y+y\cos x=C$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(8)}{$\dfrac{\partial}{\partial y}\left(xy+\dfrac{1}{4}y^4\right)=\dfrac{\partial}{\partial x}\left(\dfrac{1}{2}x^2+xy^3\right)=x+y^3$，是全微分方程\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{$\displaystyle u(x,y)-u(0,0)=\int_0^x0\mathrm{d}x+\int_0^y\left(\dfrac{1}{2}x^2+xy^3\right)\mathrm{d}y=\dfrac{1}{2}x^2y+\dfrac{1}{4}xy^4\Rightarrow xy^4+2x^2y=C$\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{2}{求下列方程的通解\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\frac{2x}{y^{3}}\mathrm{d}x+\frac{y^{2}-3x^{2}}{y^{4}}\mathrm{d}y=0}$；}{2}{$\dm{(3x^{2}+y)\mathrm{d}x+(2x^{2}y-x)\mathrm{d}y=0}$；}
+\gsqgridtwo{3}{$\dm{(x+y^{2})\mathrm{d}x-2xy\mathrm{d}y=0}$；}{4}{$\dm{(x^{2}+y^{2}+y)\mathrm{d}x-x\mathrm{d}y=0}$；}
+\gsqgridtwo{5}{$\dm{y(3x^{2}-ay)\mathrm{d}x-x(3x^{2}-2ay)\mathrm{d}y=0}$；}{6}{$\dm{(x^{3}+xy^{2})\mathrm{d}x+(x^{2}y+y^{3})\mathrm{d}y=0}$；}
+\gsqgridone{7}{$\dm{(\mathrm{e}^{x}+3y^{2})\mathrm{d}x+2xy\mathrm{d}y=0}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dfrac{\partial}{\partial y}\left(\dfrac{2x}{y^3}\right)=\dfrac{\partial}{\partial x}\left(\dfrac{y^2-3x^2}{y^4}\right)=-\dfrac{6x}{y^4}$，是全微分方程\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{$\displaystyle u(x,y)-u(0,1)=\int_0^x2x\,\mathrm{d}x+\int_1^y\dfrac{y^2-3x^2}{y^4}\mathrm{d}y=1+\dfrac{x^2}{y^3}-\dfrac{1}{y}\Rightarrow\dfrac{x^2}{y^3}-\dfrac{1}{y}=C$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}=2-4xy$，不是全微分方程，但注意到$\dfrac{1}{Q}\left(\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}\right)=-\dfrac{2(1-2xy)}{x(1-2xy)}=-\dfrac{2}{x}=\psi(x)$，}
+\begin{gsqsubflow}
+\gsqpara*{所以方程有积分因子$\mu={\mathrm{e}}^{{\displaystyle \int}\,\psi(x)\mathrm{d}x}=\dfrac{1}{x^2}$，从而原方程化为$\left(3+\dfrac{y}{x^2}\right)\mathrm{d}x+\left(2y-\dfrac{1}{x}\right)\mathrm{d}y=0$\gsqstop{}}
+\gsqpara*{于是$\displaystyle u(x,y)-u(0,0)=\int_0^x3\mathrm{d}x+\int_0^y\left(2y-\dfrac{1}{x}\right)\mathrm{d}y=3x+y^2-\dfrac{y}{x}\Rightarrow3x+y^2-\dfrac{y}{x}=C$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}=4y$，不是全微分方程，但注意到$\dfrac{1}{Q}\left(\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}\right)=-\dfrac{4y}{2xy}=-\dfrac{2}{x}=\psi(x)$，}
+\begin{gsqsubflow}
+\gsqpara*{所以方程有积分因子$\mu={\mathrm{e}}^{{\displaystyle \int}\,\psi(x)\mathrm{d}x}=\dfrac{1}{x^2}$，从而原方程化为$\left[\dfrac{1}{x}+\left(\dfrac{y}{x}\right)^2\right]\mathrm{d}x-2\left(\dfrac{y}{x}\right)\mathrm{d}y=0$\gsqstop{}}
+\gsqpara*{于是$\displaystyle u(x,y)-u(1,0)=\int_1^x\dfrac{1}{x}\mathrm{d}x+\int_0^y\left(-2\cdot\dfrac{y}{x}\right)\mathrm{d}y=\ln|x|-\dfrac{y^2}{x}\Rightarrow x=C{\mathrm{e}}^{\frac{y^2}{x}}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{显然不是全微分方程\gsqstop{} 方程两边乘以$\dfrac{1}{x^2+y^2}$，从而有$\mathrm{d}x+\dfrac{y\,\mathrm{d}x-x\,\mathrm{d}y}{x^2+y^2}=\mathrm{d}x+\mathrm{d}\left(\arctan\dfrac{x}{y}\right)=0$，}
+\begin{gsqsubflow}
+\gsqpara*{所以原方程的通解为$x+\arctan\dfrac{x}{y}=C$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{$\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}=12x^2-4ay$，不是全微分方程，但注意到$\dfrac{1}{-P}\left(\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}\right)=\dfrac{4(3x^2-ay)}{-y(3x^2-ay)}=-\dfrac{4}{y}=\varphi(y)$，}
+\begin{gsqsubflow}
+\gsqpara*{所以原方程有积分因子$\mu={\mathrm{e}}^{{\displaystyle \int}\,\varphi(y)\mathrm{d}y}=\dfrac{1}{y^4}$，则原方程化为$\dfrac{3x^2-ay}{y^3}\mathrm{d}x-\dfrac{3x^3-2axy}{y^4}\mathrm{d}y=0$，}
+\gsqpara*{于是$\displaystyle u(x,y)-u(0,1)=\int_0^x(3x^2-a)\mathrm{d}x-\int_1^y\dfrac{3x^3-2axy}{y^4}\mathrm{d}y=\dfrac{x^3}{y^3}-\dfrac{ax}{y^2}\Rightarrow x^3-axy=Cy^3$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{$\dfrac{\partial P}{\partial y}=\dfrac{\partial Q}{\partial x}=2xy$，是全微分方程\gsqstop{} 所以$\displaystyle u(x,y)-u(0,0)=\int_0^xx^3\mathrm{d}x+\int_0^y(x^2y+y^3)\mathrm{d}y=\dfrac{x^4}{4}+\dfrac{x^2y^2}{2}+\dfrac{y^4}{4}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{故原方程的通解为$x^4+2x^2y^2+y^4=C$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(7)}{$\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}=4y$，不是全微分方程，但注意到$\dfrac{1}{Q}\left(\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}\right)=\dfrac{4y}{2xy}=\dfrac{2}{x}=\psi(x)$，}
+\begin{gsqsubflow}
+\gsqpara*{所以原方程有积分因子$\mu={\mathrm{e}}^{{\displaystyle \int}\,\psi(x)\mathrm{d}x}=x^2$，则原方程化为$(x^2{\mathrm{e}}^x+3x^2y^2)\mathrm{d}x+2x^3y\,\mathrm{d}y=0$\gsqstop{}}
+\gsqpara*{于是分别沿两段坐标方向积分：}
+\gsqleftdisp{\begin{aligned}[t]
+u(x,y)-u(0,0)&=\int_0^xx^2{\mathrm{e}}^x\mathrm{d}x+\int_0^y2x^3y\,\mathrm{d}y\\
+&=(x^2-2x+2){\mathrm{e}}^x+x^3y^2-2\\
+&\Rightarrow(x^2-2x+2){\mathrm{e}}^x+x^3y^2=C\gsqstop{}
+\end{aligned}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{验证齐次方程 $M(x,y)\mathrm{d}x+N(x,y)\mathrm{d}y=0$，当 $xM+yN\ne 0$ 时，有积分因子 $\mu=\frac{1}{xM+yN}$\gsqstop{}}
+\gsqsolutionlead{设$M(x,y)$，$N(x,y)$为$k$次齐次函数，令$y=ux$，则$\mathrm{d}y=x\,\mathrm{d}u+u\,\mathrm{d}x$，于是}{}
+\end{gsqpairstart}
+\gsqdisp{M(x,y)=M(x,ux)=x^kM(1,u),}
+\gsqdisp{N(x,y)=N(x,ux)=x^kN(1,u)\gsqstop{}}
+\gsqpara*{方程两边乘以积分因子$\mu=\dfrac{1}{xM+yN}$，得到}
+\gsqdisp{\dfrac{M(x,ux)+uN(x,ux)}{xM(x,ux)+yN(x,ux)}\mathrm{d}x+\dfrac{xN(x,ux)}{xM(x,ux)+yN(x,ux)}\mathrm{d}u=0,}
+\gsqpara*{即$\dfrac{1}{x}\mathrm{d}x+\dfrac{N(1,u)}{M(1,u)+uN(1,u)}\mathrm{d}u=0$\gsqstop{}}
+\gsqpara*{容易验证$\dfrac{\partial P}{\partial y}=\dfrac{\partial Q}{\partial x}$，并有解$x=C{\mathrm{e}}^{-{\displaystyle \int}\,\frac{N(1,u)}{M(1,u)+uN(1,u)}\mathrm{d}u}$\gsqstop{} 得证\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{设函数 $f(u),g(u)$ 连续、可微，且 $f(u)\ne g(u)$，证明在 $xy\ne0$ 的区域上，方程 $yf(xy)\mathrm{d}x+xg(xy)\mathrm{d}y=0$ 有积分因子 $\dm{\mu=\frac{1}{xy[f(xy)-g(xy)]}}$\gsqstop{} 应用此结果求解方程 $y(2xy+1)\mathrm{d}x+x(1+2xy-x^{3}y^{3})\mathrm{d}y=0$，另检查坐标轴上的解\gsqstop{}}
+\gsqsolutionlead{令 $s=xy\ne0$，则 $\frac{\mathrm{d}x}{x}=\frac{\mathrm{d}s}{s}-\frac{\mathrm{d}y}{y}$\gsqstop{}}{左边乘以 $\mu=\frac{1}{[xy(f(s)-g(s))]}$，得到}
+\end{gsqpairstart}
+\gsqdisp{\frac{f(s)}{f(s)-g(s)}\frac{\mathrm{d}x}{x}+\frac{g(s)}{f(s)-g(s)}\frac{\mathrm{d}y}{y}
+=\frac{f(s)}{s[f(s)-g(s)]}\mathrm{d}s-\frac{\mathrm{d}y}{y}\gsqstop{}}
+\gsqpara*{右边是 $\dm{\int\frac{f(s)}{s[f(s)-g(s)]}\,\mathrm{d}s-\ln|y|}$ 的全微分，因此 $\mu$ 是积分因子\gsqstop{}}
+\gsqpara*{对题设方程，$f(s)=2s+1$，$g(s)=1+2s-s^3$，故 $xy\ne0$ 时 $\mu=\frac{1}{(x^4y^4)}$\gsqstop{} 积分后取相反数并回代，得到}
+\gsqdisp{\frac{1}{x^2y^2}+\frac{1}{3x^3y^3}+\ln|y|=C.}
+\gsqpara*{直接代入原微分形式可验证，$y=0$ 和垂直线 $x=0$ 也是积分曲线\gsqstop{} 若只求 $y(x)$，则另有 $y=0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{设 $\mu_{1}(x,y),\mu_{2}(x,y)$ 为方程 $M(x,y)\mathrm{d}x+N(x,y)\mathrm{d}y=0$ 的两个积分因子且 $\frac{\mu_{1}}{\mu_{2}}\ne$ 常数，求证 $\frac{\mu_{1}}{\mu_{2}}=C$ 是该方程的通解，其中 $C$ 为任意常数\gsqstop{}}
+\gsqsolutionlead{由题意，有}{}
+\end{gsqpairstart}
+\gsqdisp{\dfrac{\partial(\mu_1M)}{\partial y}=\dfrac{\partial(\mu_1N)}{\partial x},\qquad\dfrac{\partial(\mu_2M)}{\partial y}=\dfrac{\partial(\mu_2N)}{\partial x}\gsqstop{}}
+\gsqpara*{由此可以得到$\dfrac{1}{\mu_1}\left[M\dfrac{\partial\mu_1}{\partial y}-N\dfrac{\partial\mu_1}{\partial x}\right]=\dfrac{\partial N}{\partial x}-\dfrac{\partial M}{\partial y}$，即}
+\gsqdisp{M\dfrac{\partial\ln|\mu_1|}{\partial y}-N\dfrac{\partial\ln|\mu_1|}{\partial x}=\dfrac{\partial N}{\partial x}-\dfrac{\partial M}{\partial y}\text{；}}
+\gsqpara*{同理可得}
+\gsqdisp{M\dfrac{\partial\ln|\mu_2|}{\partial y}-N\dfrac{\partial\ln|\mu_2|}{\partial x}=\dfrac{\partial N}{\partial x}-\dfrac{\partial M}{\partial y}\gsqstop{}}
+\gsqpara*{两式相减，得到}
+\gsqdisp{\dfrac{N}{M}=\dfrac{\dfrac{\partial\ln\left|\frac{\mu_1}{\mu_2}\right|}{\partial y}}{\dfrac{\partial\ln\left|\frac{\mu_1}{\mu_2}\right|}{\partial x}},}
+\gsqpara*{而$\mathrm{d}x+\dfrac{N}{M}\mathrm{d}y=0$，所以$\mathrm{d}x+\dfrac{\dfrac{\partial\ln\left|\frac{\mu_1}{\mu_2}\right|}{\partial y}}{\dfrac{\partial\ln\left|\frac{\mu_1}{\mu_2}\right|}{\partial x}}\mathrm{d}y=0$，即$\dfrac{\partial\ln\left|\frac{\mu_1}{\mu_2}\right|}{\partial x}\mathrm{d}x+\dfrac{\partial\ln\left|\frac{\mu_1}{\mu_2}\right|}{\partial y}\mathrm{d}y=\mathrm{d}\ln\left|\dfrac{\mu_1}{\mu_2}\right|=0\Rightarrow\ln\left|\dfrac{\mu_1}{\mu_2}\right|=C_1$\gsqstop{}}
+\gsqpara*{所以$\dfrac{\mu_1}{\mu_2}=C$是原方程的通解\gsqstop{} 得证\gsqstop{}}
+\end{gsqpairstart}

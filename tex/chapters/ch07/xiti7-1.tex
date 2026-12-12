@@ -1,0 +1,52 @@
+% !TEX root = ../../preview/xiti7-1.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 7-1 —— 参考 PDF p.301–302 上半
+\gsqsection{1}{7-1}{By.wjz}
+\gsqeditor{本节内容很水，不学纯数学分析不需要掌握，后面做题也用不到，考试也不考\gsqstop{}}
+\gsqpart{A}
+
+\begin{gsqpairstart}
+\gsqquestion{1}{设 $\dm{f(x,y)=\frac{x^{2}-y^{2}}{xy}}$，求 $f(-y,x)$, $\dm{f\left(\frac{1}{x},\frac{1}{y}\right)}$ 及 $f(x,f(x,y))$\gsqstop{}}
+\gsqanswer{$\dm{f(-y,x)=\frac{x^2-y^2}{xy}}$，$\dm{f\Bigl(\frac1x,\frac1y\Bigr)=\frac{y^2-x^2}{xy}}$，$\dm{f(x,f(x,y))=\frac{x^4y^2-(x^2-y^2)^2}{x^2y(x^2-y^2)}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{设 $\dm{f\left(\frac{x}{y},\sqrt{xy}\right)=\frac{x^{3}-2xy^{2}\sqrt{xy}+3xy^{4}}{y^{3}}}$，求 $x>0$、$y>0$ 时的 $f(x,y)$ 及 $\dm{f\left(\frac{1}{x},\frac{2}{y}\right)}$\gsqstop{}}
+\gsqanswer{$f(x,y)=x^3-2xy+3y^2$，$\displaystyle f\Bigl(\frac1x,\frac2y\Bigr)=\frac1{x^3}-\frac4{xy}+\frac{12}{y^2}$\gsqstop{}}
+\gsqsolutionlead{令 $u=\dfrac{x}{y}$、$v=\sqrt{xy}$\gsqstop{}}{当 $x,y>0$ 时，$(u,v)$ 遍历第一象限，因为 $x=v\sqrt u$、$y=\frac{v}{\sqrt u}$\gsqstop{} 将原等式右边写成 $(\frac{x}{y})^3-2(\frac{x}{y})\sqrt{xy}+3xy$，便得 $f(u,v)=u^3-2uv+3v^2$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara*{所以 $\dm{f(x,y)=x^3-2xy+3y^2}$，$\dm{f\Bigl(\frac1x,\frac2y\Bigr)=\frac1{x^3}-\frac4{xy}+\frac{12}{y^2}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{已知 $\dm{f(x,y)=x+y-xy\tan\frac{x}{y}}$，求 $f(tx,ty)$\gsqstop{}}
+\gsqanswer{$\dm{f(tx,ty)=tx+ty-t^2xy\tan\frac xy}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{设 $f(u,v,w)=u^{w}+w^{u+v}$，求 $f(x+y,x-y,xy)$\gsqstop{}}
+\gsqanswer{代入 $u=x+y$，$v=x-y$，$w=xy$，有 $\dm{f(x+y,x-y,xy)=(x+y)^{xy}+(xy)^{2x}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{设 $z=\sqrt{y}+f(\sqrt{x}-1)$，其中 $x\geqslant 0$、$y\geqslant 0$\gsqstop{} 当 $y=1$ 时 $z=x$，试确定 $f$ 在 $[-1,+\infty)$ 上的表达式和 $z(x,y)$\gsqstop{}}
+\gsqanswer{$f(x)=x^2+2x\ (x\geqslant-1)$，$z(x,y)=\sqrt y+x-1$\gsqstop{}}
+\gsqsolutionlead{由题意，有 $\dm{z(y=1)=1+f(\sqrt x-1)=x\Rightarrow f(\sqrt x-1)=x-1}$}{}
+\end{gsqpairstart}
+\gsqpara*{令 $t=\sqrt x-1$\gsqstop{} 当 $x\geqslant 0$ 时，$t$ 恰遍历 $[-1,+\infty)$，故 $f(t)=(t+1)^2-1=t^2+2t$ 对 $t\geqslant-1$ 成立\gsqstop{}}
+\gsqpara*{因此 $\dm{z=\sqrt y+f(\sqrt x-1)=\sqrt y+x-1}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{求下列函数的定义域\gsqstop{}}
+\gsqgridtwo{1}{$\dm{z=\frac{\sqrt{4x-y^{2}}}{\ln(1-x^{2}-y^{2})}}$；}{2}{$z=\sqrt{x-\sqrt{y}}$；}
+\gsqgridtwo{3}{$z=\sqrt{(x^{2}+y^{2}-a^{2})(2a^{2}-x^{2}-y^{2})}(a>0)$；}{4}{$\dm{z=\arcsin\frac{x}{y^{2}}+\ln(1-\sqrt{y})}$；}
+\gsqgridone{5}{$\dm{u=\arcsin\frac{z}{\sqrt{x^{2}+y^{2}}}}$\gsqstop{}}
+\gsqanswer{(1) $0<x^2+y^2<1$ 且 $y^2\leqslant4x$；(2) $x\geqslant\sqrt y$ 且 $y\geqslant0$；(3) $a^2\leqslant x^2+y^2\leqslant2a^2$；(4) $|x|\leqslant y^2$ 且 $0<y<1$；(5) $0<x^2+y^2$ 且 $z^2\leqslant x^2+y^2$\gsqstop{}}
+\gsqeditornote{求定义域谁都会，关键在于你会不会画出定义域所代表的平面区域？}
+\gsqsolutionmark
+\gsqsub{(1)}{$\dm{\begin{cases}4x-y^2\geqslant 0\\ 1-x^2-y^2>0\end{cases}\Rightarrow\{(x,y)|0<x^2+y^2<1,\ y^2\leqslant 4x\}}$}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\dm{\begin{cases}x-\sqrt y\geqslant 0\\ y\geqslant 0\end{cases}\Rightarrow\{(x,y)|x\geqslant 0,\ y\geqslant 0,\ x^2\geqslant y\}}$}
+\gsqsub{(3)}{$\dm{(x^2+y^2-a^2)(2a^2-x^2-y^2)\geqslant 0\Rightarrow\{(x,y)|a^2\leqslant x^2+y^2\leqslant 2a^2\}}$}
+\gsqsub{(4)}{$\dm{\begin{cases}-1\leqslant\frac{x}{y^2}\leqslant 1\\ 1-\sqrt y>0\\ y\geqslant 0\end{cases}\Rightarrow\{(x,y)|-y^2\leqslant x\leqslant y^2,\ 0<y<1\}}$}
+\gsqsub{(5)}{$\dm{\begin{cases}-1\leqslant\frac{z}{\sqrt{x^2+y^2}}\leqslant 1\\ x^2+y^2>0\end{cases}\Rightarrow\{(x,y,z)|x^2+y^2-z^2\geqslant 0,\ x^2+y^2\neq 0\}}$}
+\end{gsqpairstart}

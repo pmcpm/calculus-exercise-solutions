@@ -1,0 +1,249 @@
+% !TEX root = ../../preview/xiti8-3.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 8-3 —— 参考 PDF p.383–390
+%% 习题 8-3 —— 教材 p.189–190（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{1}{8-3}{By.wjz}
+\gsqeditor{这节开始学习三重积分的计算方法\gsqstop{} 把上一节二重积分的基本功打好，这节其实也并不难\gsqstop{} 三重积分的计算方法主要有\gsqred{穿针法、切片法、柱坐标系、球坐标系}，以及后面甚至可以考虑转化为曲面积分来计算\gsqstop{}}
+\gsqindentpara{三重积分的\gsqred{穿针法}和二重积分是类似的，也称为\gsqred{“先一后二”}法\gsqstop{} 此方法需要大家对一些简单的空间曲面方程有一定的了解，至少应该得能画出草图\gsqstop{} 我们以积分域图形都由$z$的显式方程构成举例\gsqstop{} 对于$\dm{\iiint_\Omega f(x,y,z)\mathrm{d}v}$，}
+\gsqindentpara{我们引出一条同$z$轴的方向的有向射线去穿积分域$\Omega$，先穿入的曲面$z_1(x,y)$就是下限，后穿出的曲面$z_2(x,y)$就是上限，这样就把三重积分按照“先一重积分、后二重积分”的方法转化为了}
+\gsqdisp{\iiint_\Omega f(x,y,z)\mathrm{d}v=\iint_D\mathrm{d}x\mathrm{d}y\int_{z_1}^{z_2}f(x,y,z)\mathrm{d}z,}
+\gsqindentpara{这里$D$为$\Omega$在$xOy$上的投影域\gsqstop{} 这样积出对$z$的一重积分后，就转化为了上一节的二重积分问题\gsqstop{}}
+\gsqindentpara{对于被积函数只含\gsqred{单变量}，或者\gsqred{能拆出单变量}的三重积分，用\gsqred{切片法}较为方便，也称为\gsqred{“先二后一”}法或投影法\gsqstop{} 顾名思义，这个方法就是先积一个二重积分，再积定积分\gsqstop{} 我们以被积函数为单变量函数$f(z)$为例\gsqstop{} 这里二重积分的积分域$D_z$就是拿一个平行于$xOy$的动平面去截积分域$\Omega$，因此表达式一般是含有$z$的；在$\mathrm{d}x\mathrm{d}y$上积分，此处$z$可视为常数\gsqstop{} 而对于$\mathrm{d}z$的积分，这里的上下限实际上就是积分域$\Omega$在$z$轴上投影的范围\gsqstop{} 这样就把三重积分按照“先二重积分、后一重积分”的方法转化为了}
+\gsqdisp{\iiint_\Omega f(z)\mathrm{d}v=\int_{z_1}^{z_2}f(z)\mathrm{d}z\iint_{D_z}\mathrm{d}x\mathrm{d}y.}
+\gsqindentpara{有时，被积函数会有形如$\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}$形式的三重积分，只需要分别拆成关于$x,y,z$的单变量积分使用切片法即可，那么此时的二重积分的积分域就分别是$\Omega$被平行于$yOz$，$xOz$，$xOy$的平面截出的动平面$D_x,D_y,D_z$\gsqstop{}}
+\gsqindentpara{当积分域含有$x^2+y^2$的形式，并且$z$的范围可由简单的显式的$z=z(x,y)$给出时，较为适合用\gsqred{柱面坐标系}来计算三重积分\gsqstop{} 柱面坐标系也是一种先一后二的方法，首先积$z$时和穿针法是相同的；在积二重积分时，用二重积分的极坐标方法计算即可\gsqstop{} 因此，当积分域在$xOy$上的投影域类似于圆域时，就可以考虑用柱面坐标系，这里}
+\gsqindentpara{作换元$\begin{cases}x=\rho\cos\theta\\y=\rho\sin\theta\\z=z\end{cases}$，则有}
+\gsqdisp{\iiint_\Omega f(x,y,z)\mathrm{d}v=\iint_{D_{\rho,\theta}}\rho\mathrm{d}\rho\mathrm{d}\theta\int_{z_1}^{z_2}f(\rho\cos\theta,\rho\sin\theta,z)\mathrm{d}z=\int_{\theta_1}^{\theta_2}\mathrm{d}\theta\int_{\rho_1}^{\rho_2}\rho\mathrm{d}\rho\int_{z_1}^{z_2}f(\rho\cos\theta,\rho\sin\theta,z)\mathrm{d}z.}
+\gsqindentpara{常见的适合于用柱面坐标系的积分域有圆锥面、旋转抛物面等\gsqstop{}}
+\gsqindentpara{当积分域含有$x^2+y^2+z^2$的形式，且$z$的范围难以由显式的$z=z(x,y)$给出时，较为适合用球面坐标系来计算三重积分\gsqstop{} 球面坐标系中，我们引入三个参数$r,\varphi,\theta$\gsqstop{} 这里$r$代表积分域上的某一点到原点的距离；$\varphi$代表积分域内$z$轴正半轴顺时针转过的角度，也称为圆锥的半顶角，限制$\varphi\in[0,\pi]$；$\theta$是积分域投影到$xOy$上的区域所对应的极坐标的辐角\gsqstop{} 对于球坐标系，我们有代换$\begin{cases}x=r\cos\theta\sin\varphi\\y=r\sin\theta\sin\varphi\\z=r\cos\varphi\end{cases}$，并有}
+\gsqdisp{|J|=\begin{vmatrix}\frac{\partial x}{\partial r}&\frac{\partial y}{\partial r}&\frac{\partial z}{\partial r}\\[3bp]\frac{\partial x}{\partial\varphi}&\frac{\partial y}{\partial\varphi}&\frac{\partial z}{\partial\varphi}\\[3bp]\frac{\partial x}{\partial\theta}&\frac{\partial y}{\partial\theta}&\frac{\partial z}{\partial\theta}\end{vmatrix}=\begin{vmatrix}\cos\theta\sin\varphi&\sin\theta\sin\varphi&\cos\varphi\\r\cos\theta\cos\varphi&-r\sin\theta\cos\varphi&r\sin\varphi\\-r\sin\theta\sin\varphi&r\cos\theta\sin\varphi&0\end{vmatrix}=r^2\sin\varphi.}
+\gsqindentpara{因此，类似于极坐标系转化要乘以$r$，在把直角坐标系转化为球坐标系时要乘以$r^2\sin\varphi$，这是把线性空间扭曲成球面的“代价”\gsqstop{} 而对于参数$r,\varphi,\theta$范围的确定，可以使用参数的几何意义直接瞪出来；若直接瞪不出来，同极坐标使用代入法即可\gsqstop{} 但要注意，有的积分域是由多个曲面围成的，边界曲线可能并不光滑，若是这种情况，则不能对整个积分区域使用球坐标，\gsqred{使用球坐标必须确保积分域是光滑的\gsqstop{}}}
+\gsqindentpara{另外，三重积分也有类似于二重积分的交换积分次序的问题，不需要画出立体图形，只需画出两个投影面的情况，交换两次二次积分的顺序即可，所以上一节的内容要掌握好\gsqstop{}}
+\gsqindentpara{最后，三重积分也有类似于二重积分的对称性结论，只不过从关于坐标轴对称变为了关于坐标面对称\gsqstop{} 举个例子，对于曲面$f(x,y,z)=0$，如果把$x$都替换为$-x$，表达式仍不变，则称曲面关于$yOz$对称；若$f(-x,y,z)=f(x,y,z)$，则称$f$关于$x$是偶函数\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[71]{三重积分的对称性}
+\gsqpara{1.\ 若积分域$\Omega$关于$xOy$面对称，设$\Omega_1=\{(x,y,z)|(x,y,z)\in\Omega,\ z\geqslant0\}$，那么}
+\gsqdisp{\iiint_\Omega f(x,y,z)\mathrm{d}v=\begin{cases}0,&f(x,y,-z)=-f(x,y,z)\\2{\displaystyle \iiint_{\Omega_1}}\,f(x,y,z)\mathrm{d}v,&f(x,y,-z)=f(x,y,z)\end{cases}}
+\gsqpara{2.\ 若积分域$\Omega$关于$xOz$面对称，设$\Omega_1=\{(x,y,z)|(x,y,z)\in\Omega,\ y\geqslant0\}$，那么}
+\gsqdisp{\iiint_\Omega f(x,y,z)\mathrm{d}v=\begin{cases}0,&f(x,-y,z)=-f(x,y,z)\\2{\displaystyle \iiint_{\Omega_1}}\,f(x,y,z)\mathrm{d}v,&f(x,-y,z)=f(x,y,z)\end{cases}}
+\gsqpara{3.\ 若积分域$\Omega$关于$yOz$面对称，设$\Omega_1=\{(x,y,z)|(x,y,z)\in\Omega,\ x\geqslant0\}$，那么}
+\gsqdisp{\iiint_\Omega f(x,y,z)\mathrm{d}v=\begin{cases}0,&f(-x,y,z)=-f(x,y,z)\\2{\displaystyle \iiint_{\Omega_1}}\,f(x,y,z)\mathrm{d}v,&f(-x,y,z)=f(x,y,z)\end{cases}}
+\gsqpara{4.\ 若积分域$\Omega$表达式关于$x,y,z$对称轮换，那么被积函数对称轮换后不改变三重积分的值\gsqstop{}}
+\gsqdisp{\iiint_\Omega f(x,y,z)\mathrm{d}v=\iiint_\Omega f(y,z,x)\mathrm{d}v=\iiint_\Omega f(z,x,y)\mathrm{d}v}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{化三重积分 $\displaystyle I=\iiint_{\Omega} f(x,y,z)\mathrm{d}x\mathrm{d}y\mathrm{d}z$ 为三次积分，其中积分区域 $\Omega$ 分别是}
+\gsqgridone{1}{由曲面 $z=x^{2}+2y^{2}$ 及 $z=2-x^{2}$ 所围成的闭区域；}
+\gsqgridone{2}{由曲面 $2z=xy$，$x^{2}+2y^{2}=1$，$z=0$ 所围成的在第一卦限内的闭区域；}
+\gsqgridtwo{3}{由曲面 $z=x^{2}+y^{2}$，$x+y=1$ 和三个坐标面围成的闭区域；}{4}{由曲面 $z=\sqrt{x^{2}+y^{2}}$，$z=2-x^{2}-y^{2}$ 围成的闭区域\gsqstop{}}
+\gsqnotice{不用非得画出积分域的图形，用穿针法只需要知道先穿过哪个面，后穿过哪个面即可\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{积分域方程都是显式$z(x,y)$，因此考虑把交线所围区域投影到$xOy$上，得到}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\begin{cases}z=x^2+2y^2\\z=2-x^2\end{cases}\Rightarrow D:x^2+y^2\leqslant1}
+\gsqpara{显然，从$(0,0)$出发的附近，$z=x^2+2y^2\to0$，而$z=2-x^2\to2$，所以$D$内$z=x^2+2y^2$在$z=2-x^2$的下方，穿针时先穿入$z=x^2+2y^2$再穿出$z=2-x^2$\gsqstop{} 则}
+\gsqdisp{I=\iint_D\mathrm{d}x\mathrm{d}y\int_{x^2+2y^2}^{2-x^2}f(x,y,z)\mathrm{d}z=\int_{-1}^1\mathrm{d}x\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\mathrm{d}y\int_{x^2+2y^2}^{2-x^2}f(x,y,z)\mathrm{d}z.}
+\gsqpara{当然，这里如果真要计算的话，显然是用柱面坐标系更简单\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{这里$x^2+2y^2=1$是竖直柱面，不含$z$，故投影域$D:x^2+2y^2\leqslant1$，$x,y\geqslant0$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{第一卦限中$x,y,z\geqslant0$，因此显然有$xy\geqslant0$，即$z=\frac{xy}{2}$在$z=0$上方，则}
+\gsqdisp{I=\iint_D\mathrm{d}x\mathrm{d}y\int_0^{\frac{xy}{2}}f(x,y,z)\mathrm{d}z=\int_0^1\mathrm{d}x\int_0^{\sqrt{\frac{1-x^2}{2}}}\mathrm{d}y\int_0^{\frac{xy}{2}}f(x,y,z)\mathrm{d}z.}
+\end{gsqsubflow}
+\gsqsub{(3)}{$x+y=1$不含$z$，且由三个坐标面围成，所以投影域$D:x+y\leqslant1$，$x,y\geqslant0$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{同理有$x^2+y^2\geqslant0$，即$z=x^2+y^2$在$z=0$上方，则}
+\gsqdisp{I=\iint_D\mathrm{d}x\mathrm{d}y\int_0^{x^2+y^2}f(x,y,z)\mathrm{d}z=\int_0^1\mathrm{d}x\int_0^{1-x}\mathrm{d}y\int_0^{x^2+y^2}f(x,y,z)\mathrm{d}z.}
+\end{gsqsubflow}
+\gsqsub{(4)}{积分域方程都是显式$z(x,y)$，因此考虑把交线所围区域投影到$xOy$上，得到}
+\begin{gsqsubflow}
+\gsqdisp{\begin{cases}z=\sqrt{x^2+y^2}\\z=2-x^2-y^2\end{cases}\Rightarrow D:x^2+y^2\leqslant1.}
+\gsqpara{显然$D$内$z=2-x^2-y^2$在$z=\sqrt{x^2+y^2}$上方，则}
+\gsqdisp{I=\iint_D\mathrm{d}x\mathrm{d}y\int_{\sqrt{x^2+y^2}}^{2-x^2-y^2}f(x,y,z)\mathrm{d}z=\int_{-1}^1\mathrm{d}x\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\mathrm{d}y\int_{\sqrt{x^2+y^2}}^{2-x^2-y^2}f(x,y,z)\mathrm{d}z.}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{2}{设 $\Omega=[a,b]\times[c,d]\times[l,m]$，证明
+\gsqdisp{\iiint_{\Omega} f(x)g(y)h(z)\mathrm{d}x\mathrm{d}y\mathrm{d}z=\left(\int_{a}^{b} f(x)\mathrm{d}x\right)\left(\int_{c}^{d} g(y)\mathrm{d}y\right)\left(\int_{l}^{m} h(z)\mathrm{d}z\right)\mbox{.}}}
+\gsqsolutionmarknote{与上一节的$\mathrm{T}_5$类似\gsqstop{}}
+\gsqdisp{\begin{aligned}\mathrm{LHS}&=\iint_{[a,b]\times[c,d]}\mathrm{d}x\mathrm{d}y\int_l^mf(x)g(y)h(z)\mathrm{d}z=\iint_{[a,b]\times[c,d]}f(x)g(y)\mathrm{d}x\mathrm{d}y\int_l^mh(z)\mathrm{d}z\\&=\int_a^bf(x)\mathrm{d}x\int_c^dg(y)\mathrm{d}y\int_l^mh(z)\mathrm{d}z=\mathrm{RHS}\gsqstop{}\end{aligned}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\gsqquestion{3}{利用直角坐标计算下列三重积分\gsqstop{}}
+\gsqgridone{1}{$\displaystyle \iiint_{\Omega} xz\mathrm{d}x\mathrm{d}y\mathrm{d}z$，其中 $\Omega$ 是平面 $z=0$，$z=y$，$y=1$ 及抛物柱面 $y=x^{2}$ 所围成的闭区域；}
+\gsqgridone{2}{$\displaystyle \iiint_{\Omega} \frac{\mathrm{d}x\mathrm{d}y\mathrm{d}z}{(1+x+y+z)^{3}}$，其中 $\Omega$ 为平面 $x=0$，$y=0$，$z=0$，$x+y+z=1$ 所围成的四面体；}
+\gsqgridone{3}{$\displaystyle \iiint_{\Omega} xyz\mathrm{d}x\mathrm{d}y\mathrm{d}z$，其中 $\Omega$ 为球面 $x^{2}+y^{2}+z^{2}=1$ 及三个坐标面所围成的在第一卦限内的闭区域；}
+\gsqgridone{4}{$\displaystyle \iiint_{\Omega} z\mathrm{d}x\mathrm{d}y\mathrm{d}z$，其中 $\Omega$ 为锥面 $z=\frac{h}{R}\sqrt{x^{2}+y^{2}}$ 与平面 $z=h(R>0, h>0)$ 所围成的闭区域；}
+\gsqgridone{5}{$\displaystyle \iiint_{\Omega}\left(\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}+\frac{z^{2}}{c^{2}}\right)\mathrm{d}x\mathrm{d}y\mathrm{d}z$，其中 $\Omega$ 为椭球体：$\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}+\frac{z^{2}}{c^{2}}\le 1$\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\mathrm{HS}=\int_{-1}^1\mathrm{d}x\int_{x^2}^1\mathrm{d}y\int_0^y xz\mathrm{d}z=\frac{1}{2}\int_{-1}^1x\mathrm{d}x\int_{x^2}^1y^2\mathrm{d}y=\frac{1}{6}\int_{-1}^1x(1-x^6)\mathrm{d}x\xlongequal{\text{偶倍奇零}}0.}
+\end{gsqpairstart}
+\gsqsubdisp{(2)}{\begin{aligned}[t]\mathrm{HS}&=\int_0^1\mathrm{d}x\int_0^{1-x}\mathrm{d}y\int_0^{1-x-y}\frac{1}{(1+x+y+z)^3}\mathrm{d}z\\&=\int_0^1\mathrm{d}x\int_0^{1-x}\left[\frac{1}{2(1+x+y)^2}-\frac{1}{8}\right]\mathrm{d}y\\&=\int_0^1\left[\frac{1}{2}\left(\frac{1}{1+x}-\frac{1}{2}\right)+\frac{x-1}{8}\right]\mathrm{d}x=\frac{\ln2}{2}-\frac{5}{16}\gsqstop{}\end{aligned}}
+\begin{gsqsubflow}
+\gsqcenter{\gsqinclude[trim={127bp 37bp 2bp 88bp},clip,width=.46\linewidth,height=.30\textheight,keepaspectratio]{p386_00_ebb798b369.png}\hspace{.04\linewidth}\gsqinclude[trim={44bp 28bp 67bp 36bp},clip,width=.46\linewidth,height=.30\textheight,keepaspectratio]{p386_01_4987cad43e.png}}
+\end{gsqsubflow}
+\gsqsub{(3)}{这个显然是用球坐标比较方便，但题里非要用直角坐标，那就不得不顺从他了\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\int_0^1\mathrm{d}x\int_0^{\sqrt{1-x^2}}\mathrm{d}y\int_0^{\sqrt{1-x^2-y^2}}xyz\mathrm{d}z\\&=\frac{1}{2}\int_0^1x\mathrm{d}x\int_0^{\sqrt{1-x^2}}y(1-x^2-y^2)\mathrm{d}y=\frac{1}{8}\int_0^1x(1-x^2)^2\mathrm{d}x=\frac{1}{48}\gsqstop{}\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(4)}{被积函数是单变量积分，适合切片法\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{将$\Omega$投影到$z$轴，得到$0\leqslant z\leqslant h$\gsqstop{} 将$z$视为常数，则$D_z:x^2+y^2\leqslant\frac{z^2R^2}{h^2}$\gsqstop{}}
+\gsqpara{所以$\mathrm{HS}=\dm{\int_0^hz\mathrm{d}z\iint_{D_z}\mathrm{d}x\mathrm{d}y=\int_0^hz\cdot\pi\frac{z^2R^2}{h^2}\mathrm{d}z=\frac{\pi R^2}{h^2}\int_0^hz^3\mathrm{d}z=\frac{\pi R^2h^2}{4}}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{同上题，拆成三个单变量积分的和，再用切片法\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\text{于是}\mathrm{HS}=\iiint_\Omega\frac{x^2}{a^2}\mathrm{d}v+\iiint_\Omega\frac{y^2}{b^2}\mathrm{d}v+\iiint_\Omega\frac{z^2}{c^2}\mathrm{d}v:=I_x+I_y+I_z.}
+\gsqdisp{\text{设}D_x:\frac{y^2}{b^2}+\frac{z^2}{c^2}\leqslant1-\frac{x^2}{a^2}\text{，}D_y:\frac{x^2}{a^2}+\frac{z^2}{c^2}\leqslant1-\frac{y^2}{b^2}\text{，}D_z:\frac{x^2}{a^2}+\frac{y^2}{b^2}\leqslant1-\frac{z^2}{c^2}\gsqstop{}}
+\gsqpara{对于$D_x$，将$x$视为常数，则易知其为长短半轴分别为$b\sqrt{1-\frac{x^2}{a^2}}$，$c\sqrt{1-\frac{x^2}{a^2}}$的椭圆，}
+\gsqpara{从而其面积为$S_{D_x}=\dm{\iint_{D_x}\mathrm{d}y\mathrm{d}z=\pi bc\left(1-\frac{x^2}{a^2}\right)}$\gsqstop{}}
+\gsqpara{而$I_x=\dm{\int_{-a}^a\frac{x^2}{a^2}\mathrm{d}x\iint_{D_x}\mathrm{d}y\mathrm{d}z=\int_{-a}^a\frac{x^2}{a^2}\cdot\pi bc\left(1-\frac{x^2}{a^2}\right)\mathrm{d}x=\frac{4\pi abc}{15}}$\gsqstop{}}
+\gsqpara{由于$x,y,z$是对称轮换的，易得$I_y=I_z=\frac{4\pi abc}{15}$\gsqstop{} 故$\mathrm{HS}=\frac{4}{5}\pi abc$\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{利用柱面坐标计算下列三重积分\gsqstop{}}
+\gsqgridtwo{1}{$\displaystyle \iiint_{\Omega}(x^{2}+y^{2})\mathrm{d}v$，其中 $\Omega$ 是由曲面 $z=9-x^{2}-y^{2}$ 及 $z=0$ 所围成的闭区域；}{2}{$\displaystyle \iiint_{\Omega} z\,\mathrm{d}v$，其中 $\Omega$ 是由曲面 $z=\sqrt{2-x^{2}-y^{2}}$ 及 $z=x^{2}+y^{2}$ 所围成的闭区域；}
+\gsqgridone{3}{$\displaystyle \iiint_{\Omega}\sqrt{x^{2}+y^{2}}\mathrm{d}v$，其中 $\Omega$ 是由柱面 $x^{2}+y^{2}=16$，平面 $y+z=4$ 和 $z=0$ 所围成的空间闭区域\gsqstop{}}
+\gsqsolutionmarknote{积分域含有$x^2+y^2$，且$z$以显式给出，适合柱坐标\gsqstop{}}
+\gsqsub{(1)}{$D_{x,y}:x^2+y^2\leqslant9\Rightarrow D_{\rho,\theta}:\rho\leqslant3$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^{2\pi}\mathrm{d}\theta\int_0^3\rho^2\cdot\rho\mathrm{d}\rho\int_0^{9-\rho^2}\mathrm{d}z=2\pi\int_0^3(9\rho^3-\rho^5)\mathrm{d}\rho=\frac{243\pi}{2}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$D_{x,y}:x^2+y^2\leqslant1\Rightarrow D_{\rho,\theta}:\rho\leqslant1$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^{2\pi}\mathrm{d}\theta\int_0^1\rho\mathrm{d}\rho\int_{\rho^2}^{\sqrt{2-\rho^2}}z\mathrm{d}z=\pi\int_0^1(2\rho-\rho^3-\rho^5)\mathrm{d}\rho=\frac{7\pi}{12}\gsqstop{}}
+\gsqpara{本题是单变量积分，也可以尝试切片法，但需要从$z=1$分为上下两块分别求\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$D_{x,y}:x^2+y^2\leqslant16\Rightarrow D_{\rho,\theta}:\rho\leqslant4$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^{2\pi}\mathrm{d}\theta\int_0^4\rho\cdot\rho\mathrm{d}\rho\int_0^{4-\rho\sin\theta}\mathrm{d}z=\int_0^{2\pi}\mathrm{d}\theta\int_0^4\rho^2(4-\rho\sin\theta)\mathrm{d}\rho=\int_0^{2\pi}\left(\frac{256}{3}-64\sin\theta\right)\mathrm{d}\theta=\frac{512\pi}{3}\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{利用球面坐标计算下列三重积分\gsqstop{}}
+\gsqgridone{1}{$\displaystyle \iiint_{\Omega} x\mathrm{e}^{\frac{x^{2}+y^{2}+z^{2}}{a^{2}}}\mathrm{d}v$，其中 $\Omega$ 由 $x^{2}+y^{2}+z^{2}\le a^{2}$，$x\ge 0$，$y\ge 0$，$z\ge 0$ 确定；}
+\gsqgridone{2}{$\displaystyle \iiint_{\Omega}\sqrt{x^{2}+y^{2}+z^{2}}\mathrm{d}v$，其中 $\Omega$ 由 $x^{2}+y^{2}+z^{2}\le z$ 确定；}
+\gsqgridone{3}{$\displaystyle \iiint_{\Omega} z\mathrm{d}x\mathrm{d}y\mathrm{d}z$，其中 $\Omega$ 由 $x^{2}+y^{2}+(z-a)^{2}\le a^{2}$ 及 $x^{2}+y^{2}\le z^{2}$ 确定\gsqstop{}}
+\gsqsolutionmarknote{积分域含$x^2+y^2+z^2$，且$z$以隐式给出，适合球坐标；没涉及到的参数就是默认范围\gsqstop{}}
+\gsqsub{(1)}{积分域为第一卦限的球，所以$0\leqslant r\leqslant a$，$0\leqslant\theta\leqslant\frac{\pi}{2}$，$0\leqslant\varphi\leqslant\frac{\pi}{2}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{\frac{\pi}{2}}\mathrm{d}\varphi\int_0^ar\cos\theta\sin\varphi\,{\mathrm{e}}^{\frac{r^2}{a^2}}\cdot r^2\sin\varphi\mathrm{d}r=\int_0^{\frac{\pi}{2}}\cos\theta\mathrm{d}\theta\int_0^{\frac{\pi}{2}}\sin^2\varphi\mathrm{d}\varphi\int_0^ar^3{\mathrm{e}}^{\frac{r^2}{a^2}}\mathrm{d}r=\frac{\pi a^4}{8}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{代入直角坐标方程，得到$x^2+y^2+z^2\leqslant z\Rightarrow r^2\leqslant r\cos\varphi\Rightarrow0\leqslant r\leqslant\cos\varphi$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{易知该球面过原点，且$r_{\min}=0$，代入上式可得$\cos\varphi\geqslant r\geqslant0\Rightarrow0\leqslant\varphi\leqslant\frac{\pi}{2}$\gsqstop{}}
+\gsqdisp{\mathrm{HS}=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{2}}\mathrm{d}\varphi\int_0^{\cos\varphi}r\cdot r^2\sin\varphi\mathrm{d}r=\frac{\pi}{10}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(3)}{x^2+y^2+(z-a)^2\leqslant a^2\Rightarrow r^2\leqslant2ar\cos\varphi\Rightarrow0\leqslant r\leqslant2a\cos\varphi;}
+\begin{gsqsubflow}
+\gsqdisp{x^2+y^2\leqslant z^2\Rightarrow r^2\sin^2\varphi\leqslant r^2\cos^2\varphi\Rightarrow0\leqslant\varphi\leqslant\frac{\pi}{4}\gsqstop{}}
+\gsqdisp{\mathrm{HS}=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{4}}\mathrm{d}\varphi\int_0^{2a\cos\varphi}r^3\cos\varphi\sin\varphi\mathrm{d}r=\frac{7a^4\pi}{6}\gsqstop{}}
+\gsqeditornote{其实不用上述代值的方法，简单画图就可以知道这个球与$xOy$相切，且与圆锥面的截面正好是球大圆，所以不难得到各参数的取值范围\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{求球面 $x^{2}+y^{2}+z^{2}=2$ 及锥面 $z=\sqrt{x^{2}+y^{2}}$ 所围成的较小部分物体的质量，已知物体在某点处的密度与该点到球心的距离平方成正比，且在球面处为 $1$\gsqstop{}}
+\gsqanswer{$\dfrac45(\sqrt2-1)\pi$\gsqstop{}}
+\gsqeditornote{这属于下一节重积分应用的内容了\gsqstop{}}
+\gsqsolutionmarknote{密度分布为$\rho(x,y,z)$的物体$\Omega$，取体积微元$\mathrm{d}v$，则体积微元的质量为$\mathrm{d}m=\rho(x,y,z)\mathrm{d}v$，进而整个物体$\Omega$的质量就是体积微元在$\Omega$上的积分，即$m=\dm{\iiint_\Omega\rho(x,y,z)\mathrm{d}v}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{由于密度函数与该点到球心的距离的平方成正比，从而$\rho(x,y,z)=k(x^2+y^2+z^2)$；}
+\gsqpara{而球面处的密度为1，于是$2k=1\Rightarrow k=\frac{1}{2}$，$\rho(x,y,z)=\frac{1}{2}(x^2+y^2+z^2)$\gsqstop{}}
+\gsqpara{所以$m=\dm{\frac{1}{2}\iiint_\Omega(x^2+y^2+z^2)\mathrm{d}v=\frac{1}{2}\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{4}}\mathrm{d}\varphi\int_0^{\sqrt{2}}r^4\sin\varphi\mathrm{d}r=\frac{4}{5}(\sqrt{2}-1)\pi}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{选用适当的坐标计算下列三重积分\gsqstop{}}
+\gsqgridone{1}{$\displaystyle \iiint_{\Omega}\sin z\,\mathrm{d}x\mathrm{d}y\mathrm{d}z$，其中 $\Omega$ 是由 $z=\sqrt{x^{2}+y^{2}}$ 及 $z=\pi$ 所围成的闭区域；}
+\gsqgridone{2}{$\displaystyle \iiint_{\Omega}\mathrm{e}^{\sqrt{x^{2}+y^{2}+z^{2}}}\mathrm{d}x\mathrm{d}y\mathrm{d}z$，其中 $\Omega$ 是球 $x^{2}+y^{2}+z^{2}\le 1$ 内满足 $z\ge \sqrt{x^{2}+y^{2}}$ 的部分；}
+\gsqgridone{3}{$\displaystyle \iiint_{\Omega}(x^{2}+y^{2})\mathrm{d}x\mathrm{d}y\mathrm{d}z$，其中 $\Omega$ 是由曲面 $4z^{2}=25(x^{2}+y^{2})$ 及平面 $z=5$ 所围成的闭区域；}
+\gsqgridone{4}{$\displaystyle \iiint_{\Omega}(x^{2}+y^{2})\mathrm{d}x\mathrm{d}y\mathrm{d}z$，其中 $\Omega$ 是由不等式 $0<a\le \sqrt{x^{2}+y^{2}+z^{2}}\le A$，$z\ge 0$ 所确定的闭区域\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{被积函数是单变量，用切片法\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_0^{\pi}\sin z\mathrm{d}z\iint_{x^2+y^2\leqslant z^2}\mathrm{d}x\mathrm{d}y=\int_0^{\pi}\sin z\cdot\pi z^2\mathrm{d}z=\pi\int_0^{\pi}z^2\sin z\mathrm{d}z\xlongequal{\text{表格法}}\pi^3-4\pi.}
+\end{gsqsubflow}
+\gsqsub{(2)}{积分域有$x^2+y^2+z^2$，用球坐标\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{z\geqslant\sqrt{x^2+y^2}\Rightarrow r^2\cos^2\varphi\geqslant r^2\sin^2\varphi\Rightarrow0\leqslant\varphi\leqslant\frac{\pi}{4};x^2+y^2+z^2=r^2\leqslant1\Rightarrow0\leqslant r\leqslant1.}
+\gsqdisp{\mathrm{HS}=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{4}}\mathrm{d}\varphi\int_0^1{\mathrm{e}}^rr^2\sin\varphi\mathrm{d}r=({\mathrm{e}}-2)\left(2-\sqrt{2}\right)\pi.}
+\end{gsqsubflow}
+\gsqsub{(3)}{积分域和被积函数都有$x^2+y^2$，且积分域为锥面，其与$z=5>0$围成的部分可得到显式方程$z=\frac{5}{2}\sqrt{x^2+y^2}$，适合用柱坐标\gsqstop{} 联立得到交线投影，即}
+\begin{gsqsubflow}
+\gsqdisp{\begin{cases}z=\frac{5}{2}\sqrt{x^2+y^2}\\z=5\end{cases}\Rightarrow D:x^2+y^2\leqslant4.}
+\gsqdisp{\mathrm{HS}=\int_0^{2\pi}\mathrm{d}\theta\int_0^2\mathrm{d}\rho\int_{\frac{5\rho}{2}}^5\rho^2\cdot\rho\mathrm{d}z=8\pi.}
+\end{gsqsubflow}
+\gsqsub{(4)}{积分域有$x^2+y^2+z^2$，用球坐标，不难知道这是一个上半部分的球带区域\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{a\leqslant\sqrt{x^2+y^2+z^2}=r\leqslant A,\ z=r\cos\varphi\geqslant0\Rightarrow\cos\varphi\geqslant0\Rightarrow0\leqslant\varphi\leqslant\frac{\pi}{2}\gsqstop{}}
+\gsqdisp{\mathrm{HS}=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{2}}\mathrm{d}\varphi\int_a^Ar^4\sin^3\varphi\mathrm{d}r=\frac{4\pi}{15}(A^5-a^5)\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{利用三重积分计算下列由曲面所围成的立体的体积\gsqstop{}}
+\gsqgridthree{1}{$z=\sqrt{x^{2}+y^{2}}$ 及 $z=6-x^{2}-y^{2}$；}{2}{$x^{2}+y^{2}+z^{2}=2az(a>0)$ 及 $z=\sqrt{x^{2}+y^{2}}$；}{3}{$z=\sqrt{5-x^{2}-y^{2}}$ 及 $x^{2}+y^{2}=4z$\gsqstop{}}
+\gsqsolutionmarknote{空间几何体$\Omega$的体积为$V=\dm{\iiint_\Omega\mathrm{d}v}$\gsqstop{}}
+\gsqsub{(1)}{用柱坐标计算\gsqstop{} $V=\dm{\int_0^{2\pi}\mathrm{d}\theta\int_0^2\rho\mathrm{d}\rho\int_{\rho}^{6-\rho^2}\mathrm{d}z=\frac{32\pi}{3}}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{用球坐标计算\gsqstop{} $V=\dm{\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{4}}\mathrm{d}\varphi\int_0^{2a\cos\varphi}r^2\sin\varphi\mathrm{d}r=\pi a^3}$\gsqstop{}}
+\gsqsub{(3)}{用柱坐标计算\gsqstop{} $V=\dm{\int_0^{2\pi}\mathrm{d}\theta\int_0^2\rho\mathrm{d}\rho\int_{\frac{\rho^2}{4}}^{\sqrt{5-\rho^2}}\mathrm{d}z=\frac{2\pi}{3}(5\sqrt{5}-4)}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\gsqquestion{9}{计算三重积分 $\displaystyle \iiint_{\Omega}|x^{2}+y^{2}-z^{2}|\mathrm{d}x\mathrm{d}y\mathrm{d}z$，其中 $\Omega=\{(x,y,z)|x^{2}+y^{2}\le R^{2}, 0\le z\le R\}$\gsqstop{}}
+\gsqanswer{$\dfrac{11}{30}\pi R^5$\gsqstop{}}
+\gsqsolutionmarknote{显然用柱坐标系计算\gsqstop{} 但涉及到去绝对值号的问题，这里需要分区域讨论\gsqstop{}}
+\gsqpara{注意到$|x^2+y^2-z^2|=\begin{cases}-(x^2+y^2-z^2),&x^2+y^2<z^2\\x^2+y^2-z^2,&x^2+y^2\geqslant z^2\end{cases}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{条件代表的几何意义分别是圆锥面内部、$z=R$所围成的部分$\Omega_1$；以及圆锥面的外部、圆柱面的内部、$z=R$所围成的部分$\Omega_2$，即}
+\gsqdisp{\Omega_1=\{(x,y,z)|x^2+y^2<z^2,\ x^2+y^2\leqslant R^2,\ \sqrt{x^2+y^2}\leqslant z\leqslant R\}}
+\gsqdisp{\Omega_2=\{(x,y,z)|x^2+y^2\geqslant z^2,\ x^2+y^2\leqslant R^2,\ 0\leqslant z\leqslant\sqrt{x^2+y^2}\}}
+\gsqpara{这两部分都可以用柱坐标来计算，于是}
+\gsqfig[202.0bp]{p389_00_b6b0140ffc.png}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\iiint_{\Omega_1}-(x^2+y^2-z^2)\mathrm{d}x\mathrm{d}y\mathrm{d}z+\iiint_{\Omega_2}(x^2+y^2-z^2)\mathrm{d}x\mathrm{d}y\mathrm{d}z\\&=\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho\mathrm{d}\rho\int_\rho^R(z^2-\rho^2)\mathrm{d}z+\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho\mathrm{d}\rho\int_0^\rho(\rho^2-z^2)\mathrm{d}z=\frac{11}{30}\pi R^5.\end{aligned}}
+
+\begin{gsqpairstart}
+\gsqquestion{10}{设 $f(z)$ 是连续函数，证明
+\gsqdisp{\int_{0}^{1}\mathrm{d}x\int_{x}^{1}\mathrm{d}y\int_{0}^{y-x} f(z)\mathrm{d}z=\frac{1}{2}\int_{0}^{1}(1-z)^{2}f(z)\mathrm{d}z\mbox{.}}}
+\gsqsolutionmarknote{不需要画立体图形，只需要交换两次积分次序即可\gsqstop{}}
+\gsqpara{首先交换$y,z$，将$x$视为常数，画出积分域在$yOz$上的图像；}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqdisp{\int_x^1\mathrm{d}y\int_0^{y-x}f(z)\mathrm{d}z=\int_0^{1-x}f(z)\mathrm{d}z\int_{x+z}^1\mathrm{d}y=\int_0^{1-x}(1-x-z)f(z)\mathrm{d}z.}
+\gsqfigpair{}{p390_00_e93d81f930.png}{}{p390_01_f1007cdeb2.png}
+\end{gsqkeep}
+\gsqpara{接下来交换$x,z$，将$y$视为常数，画出积分域在$xOz$上的图像\gsqstop{}}
+\gsqdisp{\int_0^1\mathrm{d}x\int_0^{1-x}(1-x-z)f(z)\mathrm{d}z=\int_0^1\mathrm{d}z\int_0^{1-z}(1-x-z)f(z)\mathrm{d}x=\frac{1}{2}\int_0^1(1-z)^2f(z)\mathrm{d}z.}
+\gsqpara{实际上，还可以用一次区间再现公式，得到$\displaystyle \mathrm{HS}=\frac{1}{2}\int_0^1z^2f(1-z)\mathrm{d}z$\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{设 $\displaystyle F(t)=\iiint_{x^{2}+y^{2}+z^{2}\le t^{2}} f(x^{2}+y^{2}+z^{2})\mathrm{d}v$，$f(u)$ 为连续函数，$f'(0)=1$，$f(0)=0$，试证
+\gsqdisp{\lim_{t\to 0^{+}}\left[\frac{F(t)}{t^{5}}-\frac{\ln(1+4\pi t)}{\mathrm{e}^{5t}-1}\right]=0\mbox{.}}}
+\gsqsolutionmarknote{被积函数和积分域都有$x^2+y^2+z^2$，用球坐标\gsqstop{}}
+\gsqpara{令$x=r\cos\theta\sin\varphi$，$y=r\sin\theta\sin\varphi$，$z=r\cos\varphi$，则$0\leqslant r\leqslant t$，$0\leqslant\theta\leqslant2\pi$，$0\leqslant\varphi\leqslant\pi$\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{F(t)=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\pi}\sin\varphi\mathrm{d}\varphi\int_0^tr^2f(r^2)\mathrm{d}r=4\pi\int_0^tr^2f(r^2)\mathrm{d}r.}
+\gsqpara{假设两部分极限都存在的前提下，有}
+\gsqdisp{\mathrm{LHS}=\lim_{t\to0^+}\frac{F(t)}{t^5}-\lim_{t\to0^+}\frac{\ln(1+4\pi t)}{{\mathrm{e}}^{5t}-1}=\lim_{t\to0^+}\frac{F(t)}{t^5}-\frac{4\pi}{5}}
+\gsqpara{现在只要${\displaystyle \lim\limits_{t\to0^+}}\,\frac{F(t)}{t^5}$存在，上述方法就是可行的\gsqstop{} 对于这个极限，有两种处理方法\gsqstop{}}
+\gsqmethod{法一：Taylor 展开}
+\gsqpara{由于分母是5次方，所以分子内被积函数只需要展开到2次方即可，这样积出来和分母就是同幂次的了\gsqstop{} (从另一方面看，题中最多给到一阶导，所以只能展开到这里)}
+\gsqdisp{\lim_{t\to0^+}\frac{F(t)}{t^5}=4\pi\lim_{t\to0^+}\frac{{\displaystyle \int_0^t}\,r^2f(r^2)\mathrm{d}r}{t^5}=4\pi\lim_{t\to0^+}\frac{{\displaystyle \int_0^t}\,r^2[f(0)+f'(0)r^2+o(r^2)]\mathrm{d}r}{t^5}=4\pi\lim_{t\to0^+}\frac{\frac{f'(0)}{5}t^5+o(t^5)}{t^5}=\frac{4\pi}{5}\gsqstop{}}
+\gsqmethod{法二：洛必达法则}
+\gsqnotice{注意这里有个坑，题中只给了$f'(0)$存在，没说$f\in D_{\dot{U}(0)}$，所以只能洛1次，之后应该用导数定义\gsqstop{}}
+\gsqdisp{\lim_{t\to0^+}\frac{F(t)}{t^5}=4\pi\lim_{t\to0^+}\frac{{\displaystyle \int_0^t}\,r^2f(r^2)\mathrm{d}r}{t^5}\xlongequal{\text{洛}}4\pi\lim_{t\to0^+}\frac{t^2f(t^2)}{5t^4}=\frac{4\pi}{5}\lim_{t\to0^+}\frac{f(t^2)-f(0)}{t^2-0}=\frac{4\pi}{5}f'(0)=\frac{4}{5}\pi.}
+\gsqpara{综上，$\mathrm{LHS}=\frac{4\pi}{5}-\frac{4\pi}{5}=0$\gsqstop{}}
+\end{gsqpairstart}

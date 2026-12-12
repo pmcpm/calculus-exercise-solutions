@@ -1,0 +1,191 @@
+% !TEX root = ../../preview/xiti1-1.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 1-1 —— 参考 PDF p.13–16（印刷页 1–3 与 p.16 上半）
+\gsqsection{1}{1-1}{By.wjz}
+\gsqeditor{本节都是高中题，忘记的同学记得稍微复习一下，就不写得很详尽了\gsqstop{} 另外，部分新高考地区高中不讲反三角函数相关内容，不过高数中用得比较多，建议自学一下\gsqstop{}}
+\gsqpart{A}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{填空题\gsqstop{}}
+\gsqgridone{1}{函数 $y=\sqrt{16-x^{2}}$ 的定义域为 \underline{\hspace{2.2cm}}；}
+\gsqgridone{2}{函数 $y=\dfrac{x+3}{x^{2}-9}$ 的定义域为 \underline{\hspace{2.2cm}}；}
+\gsqgridone{3}{函数 $y=\sqrt{\lg\dfrac{5x-x^{2}}{4}}$ 的定义域为 \underline{\hspace{2.2cm}}；}
+\gsqgridone{4}{函数 $y=\dfrac{\ln(2-x)}{\sqrt{|x|-3}}$ 的定义域为 \underline{\hspace{2.2cm}}；}
+\gsqgridone{5}{函数 $f(x)=\sin^{2}2x$ 的周期为 \underline{\hspace{2.2cm}}\gsqstop{}}
+\gsqanswer{(1) $[-4,4]$；(2) $(-\infty,-3)\cup(-3,3)\cup(3,+\infty)$；(3) $[1,4]$；(4) $(-\infty,-3)$；(5) $\dfrac{\pi}{2}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$16-x^2\geqslant 0\Rightarrow x\in[-4,4]$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$x^2-9\neq 0\Rightarrow x\in\mathbb{R}\land x\neq \pm 3$\gsqstop{}}
+\gsqsub{(3)}{$\dm{\begin{dcases}\lg\dfrac{5x-x^2}{4}\geqslant 0\\ \dfrac{5x-x^2}{4}>0\end{dcases}\Rightarrow x\in[1,4]\gsqstop{}}$}
+\gsqsub{(4)}{$\dm{\begin{dcases}2-x>0\\ |x|-3>0\end{dcases}\Rightarrow x\in(-\infty,-3)\gsqstop{}}$}
+\gsqsub{(5)}{$f(x)=\dfrac{1}{2}(1-\cos 4x)$，\quad $\dm{T=\dfrac{2\pi}{4}=\dfrac{\pi}{2}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{设 $f\left(\sin\dfrac{x}{2}\right)=\cos x+1$，求 $f$ 在 $[-1,1]$ 上的表达式及 $f\left(\cos\dfrac{x}{2}\right)$\gsqstop{}}
+\gsqanswer{$f(x)=2-2x^2$（$-1\leqslant x\leqslant1$），\quad $\dm{f\Bigl(\cos\frac{x}{2}\Bigr)=2-2\cos^2\frac{x}{2}}$\gsqstop{}}
+\gsqsolutionlead{令 $t=\sin\dfrac{x}{2}$，而 $f\Bigl(\sin\dfrac{x}{2}\Bigr)=\cos x+1=2-2\sin^2\dfrac{x}{2}$\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqpara{由 $t\in[-1,1]$ 知 $f(t)=2-2t^2$ 在该区间成立，题设未限定区间外的函数值\gsqstop{} 由于 $\cos\dfrac{x}{2}\in[-1,1]$，故 $f\Bigl(\cos\dfrac{x}{2}\Bigr)=2-2\cos^2\dfrac{x}{2}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设 $f(x)=\dm{\begin{cases}2+x,&x\leqslant 0,\\3^{x},&x>0,\end{cases}}$ 求 $f(-1)$，$f(0)$，$f(3)$ 及 $f(x-5)$\gsqstop{}}
+\gsqanswer{$f(-1)=1$，$f(0)=2$，$f(3)=27$，$f(x-5)=\dm{\begin{dcases}x-3,&x\leqslant 5,\\ 3^{x-5},&x>5.\end{dcases}}$}
+\gsqsolutionlead{$f(-1)=2-1=1$；$f(0)=2+0=2$；$f(3)=3^3=27$\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqpara{欲求 $f(x-5)$，表达式中的所有 $x$ 都减去 $5$ 即可，$f(x-5)=\dm{\begin{dcases}x-3,&x\leqslant 5\\ 3^{x-5},&x>5\end{dcases}}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{将函数 $y=3-|4x-1|$ 用分段形式表示，并作出函数的图形\gsqstop{}}
+\gsqanswer{$y=\dm{\begin{dcases}4-4x,&x\geqslant\frac{1}{4},\\ 4x+2,&x<\frac{1}{4}\gsqstop{}\end{dcases}}$}
+\gsqsolutionlead{先去绝对值\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqpara{当 $4x-1\geqslant 0$，即 $x\geqslant \dfrac{1}{4}$ 时，$y=3-(4x-1)=4-4x$；}
+\gsqpara{当 $4x-1<0$，即 $x<\dfrac{1}{4}$ 时，$y=3+(4x-1)=4x+2$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqfig[142pt]{p014_00_b18a95617a.png}
+\end{gsqkeep}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{判断下列函数的奇偶性\gsqstop{}}
+\gsqgridthree{1}{$y=x^{2}-x^{4}$；}{2}{$f(x)=\dfrac{\mathrm{e}^{-x}-1}{\mathrm{e}^{-x}+1}$；}{3}{$f(x)=(2+\sqrt{3})^{-x}+(2-\sqrt{3})^{-x}$\gsqstop{}}
+\gsqanswer{(1) 偶函数；(2) 奇函数；(3) 偶函数\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$y(-x)=(-x)^2[1-(-x)^2]=x^2(1-x^2)=y(x)$}
+\end{gsqpairstart}
+\gsqsub{(2)}{$f(-x)=\dfrac{{\mathrm{e}}^x-1}{{\mathrm{e}}^x+1}\xlongequal{\text{上下同乘以} {\mathrm{e}}^{-x}}\dfrac{1-{\mathrm{e}}^{-x}}{1+{\mathrm{e}}^{-x}}=-f(x)$\gsqstop{}}
+\gsqsub{(3)}{$\begin{aligned}[t]f(-x)&=\Bigl(\dfrac{1}{2+\sqrt{3}}\Bigr)^{-x}+\Bigl(\dfrac{1}{2-\sqrt{3}}\Bigr)^{-x} \xlongequal{\text{有理化}}(2-\sqrt{3})^{-x}+(2+\sqrt{3})^{-x}\\ &=\Bigl(\dfrac{1}{2-\sqrt{3}}\Bigr)^{x}+\Bigl(\dfrac{1}{2+\sqrt{3}}\Bigr)^{x}=f(x)\gsqstop{}\end{aligned}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{设 $y=\dfrac{x}{2}f(t-x)$，且当 $x=1$ 时，$y=\dfrac{1}{2}t^{2}-t+\dfrac{1}{2}$，求 $f(x)$\gsqstop{}}
+\gsqanswer{$f(x)=x^2$\gsqstop{}}
+\gsqsolutionlead{由题意，有 $y=\dfrac{1}{2}f(t-1)=\dfrac{1}{2}t^2-t+\dfrac{1}{2}\Rightarrow f(t-1)=(t-1)^2\Rightarrow f(t)=t^2$\gsqstop{}}{}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{求下列函数的反函数\gsqstop{}}
+\gsqgridtwo{1}{$y=\dfrac{2-x}{2+x}$；}{2}{$y=\dfrac{3^{x}}{3^{x}-1}$；}
+\gsqgridone{3}{$y=\dm{\begin{cases}x^{2},&-1\leqslant x<0,\\\ln x,&0<x\leqslant 1,\\2\mathrm{e}^{x-1},&1<x\leqslant 2.\end{cases}}$}
+\gsqanswer{(1) $y=\dfrac{2-2x}{1+x}$；(2) $y=\log_3\dfrac{x}{x-1}$；(3) $y=\dm{\begin{dcases}{\mathrm{e}}^x,&x\leqslant 0,\\ -\sqrt{x},&0<x\leqslant 1,\\ 1+\ln\frac{x}{2},&2<x\leqslant 2{\mathrm{e}}\gsqstop{}\end{dcases}}$}
+\gsqsolutionmark
+\gsqsub{(1)}{$y=\dfrac{2-x}{2+x}\Rightarrow x(y+1)=2-2y\Rightarrow x=\dfrac{2-2y}{y+1}\Rightarrow f^{-1}(x)=\dfrac{2-2x}{x+1}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$y=\dfrac{3^x}{3^x-1}=\dfrac{1}{1-3^{-x}}\Rightarrow 3^{-x}=1-\dfrac{1}{y}\Rightarrow x=\log_3\dfrac{y}{y-1}\Rightarrow f^{-1}(x)=\log_3\dfrac{x}{x-1}$\gsqstop{}}
+\gsqsub{(3)}{对于分段函数的反函数，可以先求每段的值域，即为对应段反函数的定义域\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{易知 $-1\leqslant x<0,\,0<y\leqslant 1$；$0<x\leqslant 1,\,y\leqslant 0$；$1<x\leqslant 2,\,2<y\leqslant 2{\mathrm{e}}$\gsqstop{}}
+\gsqpara{所以 $y=\dm{\begin{dcases}{\mathrm{e}}^x,&x\leqslant 0,\\ -\sqrt{x},&0<x\leqslant 1,\\ 1+\ln\frac{x}{2},&2<x\leqslant 2{\mathrm{e}}\gsqstop{}\end{dcases}}$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{证明：函数 $f(x)$ 在 $(a,b)$ 内有界的充要条件是 $f(x)$ 在 $(a,b)$ 内既有上界，又有下界\gsqstop{}}
+\gsqeditornote{大家如果学数学分析的话就会遇见很多看起来很显然但是证明起来很困难的题目，不过管院学的微积分偏应用，近些年考试也是，偏分析和证明方向被削减了一些\gsqstop{}}
+\gsqsolutionmarknote{对于充分性：$f(x)$ 有上界 $\Leftrightarrow \exists M,\ \mathrm{s.t.}\ f(x)\leqslant M$；$f(x)$ 有下界 $\Leftrightarrow \exists N,\ \mathrm{s.t.}\ f(x)\geqslant N$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{设 $T=\max\{|M|,|N|\}$，则必有 $|f(x)|\leqslant T$，即 $f(x)$ 在 $(a,b)$ 上有界\gsqstop{}}
+\gsqpara{对于必要性：回归有界性的定义，$f(x)$ 有界 $\Leftrightarrow \exists M>0,\ \mathrm{s.t.}\ |f(x)|\leqslant M\Leftrightarrow -M\leqslant f(x)\leqslant M$\gsqstop{}}
+\gsqpara{即 $f(x)\leqslant M$，$f(x)\geqslant -M$，这说明 $f(x)$ 在 $(a,b)$ 上既有上界 $M$，又有下界 $-M$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{某厂生产一产品 $1\,200$ t，每吨定价 100 元，销售量在 900 t 以内时，按原价出售；超过 900 t 时，超过的部分打 8 折出售\gsqstop{} 试将销售总收入与总销售量的函数关系用数学表达式表示\gsqstop{}}
+\gsqanswer{$y=\dm{\begin{dcases}100x,&0\leqslant x\leqslant 900,\\ 80x+18000,&900<x\leqslant 1200.\end{dcases}}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{在半径为 $r$ 的球内嵌入一圆柱，试将圆柱的体积 $V$ 表示为其高 $h$ 的函数，并确定此函数的定义域\gsqstop{}}
+\gsqanswer{$V=\pi h\Bigl(r^2-\dfrac{1}{4}h^2\Bigr)$，$0<h\leqslant 2r$\gsqstop{}}
+\end{gsqpairstart}
+
+\gsqpart{B}
+\begin{gsqpairstart}
+\gsqquestion{11}{单项选择题\gsqstop{}}
+\gsqgridone{1}{设 $f(x)$ 为奇函数，$g(x)$ 为偶函数，且它们可以构成复合函数 $f(f(x))$，$g(f(x))$，$f(g(x))$，$g(g(x))$，则其中为奇函数的是（\quad）\gsqstop{}}
+\gsqchoices{$f(f(x))$}{$g(f(x))$}{$f(g(x))$}{$g(g(x))$}
+\gsqgridone{2}{设 $f(x)=\dm{\begin{cases}\mathrm{e}^{-x},&x\leqslant 0,\\\cos x,&x>0,\end{cases}}$ 则（\quad）\gsqstop{}}
+\gsqchoices{$f(-x)=\dm{\begin{cases}-\mathrm{e}^{-x},&x\leqslant 0,\\-\cos x,&x>0\end{cases}}$}{$f(-x)=\dm{\begin{cases}\mathrm{e}^{x},&x\leqslant 0,\\\cos x,&x>0\end{cases}}$}{$f(-x)=\dm{\begin{cases}-\cos x,&x<0,\\\mathrm{e}^{-x},&x\geqslant 0\end{cases}}$}{$f(-x)=\dm{\begin{cases}\cos x,&x<0,\\\mathrm{e}^{x},&x\geqslant 0\end{cases}}$}
+\gsqgridone{3}{函数 $f(x)=\dfrac{1}{1+\dfrac{1}{1+\dfrac{1}{x}}}$ 的定义域为（\quad）\gsqstop{}}
+\gsqchoices{$x\in\mathbb{R}$，但 $x\neq 0$}{$x\in\mathbb{R}$，但 $1+\dfrac{1}{x}\neq 0$}{$x\in\mathbb{R}$，但 $x\neq 0,-1,-\dfrac{1}{2}$}{$x\in\mathbb{R}$，但 $x\neq 0,-1$}
+\gsqgridone{4}{设 $f(x)=\dm{\begin{cases}1-x,&x\leqslant 0,\\x+2,&x>0,\end{cases}}$ $g(x)=\dm{\begin{cases}x^{2},&x<0,\\-x,&x\geqslant 0,\end{cases}}$ 则 $f(g(x))=(\quad)$\gsqstop{}}
+\gsqchoices{$\dm{\begin{cases}x^{2}+2,&x<0,\\1-x,&x\geqslant 0\end{cases}}$}{$\dm{\begin{cases}1-x^{2},&x<0,\\2+x,&x\geqslant 0\end{cases}}$}{$\dm{\begin{cases}1-x^{2},&x<0,\\2-x,&x\geqslant 0\end{cases}}$}{$\dm{\begin{cases}x^{2}+2,&x<0,\\1+x,&x\geqslant 0\end{cases}}$}
+\gsqgridone{5}{函数 $y=\sin\dfrac{\pi x}{2(1+x^{2})}$ 的值域是（\quad）\gsqstop{}}
+\gsqchoices{$[-1,1]$}{$\left[-\dfrac{\sqrt{2}}{2},\dfrac{\sqrt{2}}{2}\right]$}{$[0,1]$}{$\left[-\dfrac{1}{2},\dfrac{1}{2}\right]$}
+\gsqgridone{6}{设 $[x]$ 表示不超过 $x$ 的最大整数，则 $y=x-[x]$ 是（\quad）\gsqstop{}}
+\gsqchoices{无界函数}{周期为 1 的周期函数}{单调函数}{偶函数}
+\gsqanswer{(1) A；(2) D；(3) C；(4) D；(5) B；(6) B}
+\gsqeditornote{这几题鉴定为高中题，没有什么做的价值\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{计算题\gsqstop{}}
+\gsqgridtwo{1}{已知 $f(x)=\mathrm{e}^{x^{2}}$，$f(\varphi(x))=1-x$，且 $\varphi(x)\geqslant 0$，求 $\varphi(x)$，并写出它的定义域；}{2}{设 $f(x)=x^{2}$，令 $g(x)=\dfrac{f^{2}(x+h)-f^{2}(x)}{h}$，求 $g(x^{2})$；}
+\gsqgridone{3}{设 $f(x)=\dfrac{x}{\sqrt{1+x^{2}}}$，求 $f_{n}(x)=\underbrace{f(f(\cdots(f(x))\cdots))}_{n\text{ 个 }f}$，并讨论 $f_{n}(x)$ 的奇偶性和有界性；}
+\gsqgridone{4}{设 $f(x)=\dm{\begin{cases}0,&x<0,\\1,&x\geqslant 0,\end{cases}}$ 试将 $F(x)=f(x)-f(x-1)$ 表示成分段函数；}
+\gsqgridone{5}{求 $y=\sqrt[3]{x+\sqrt{1+x^{2}}}+\sqrt[3]{x-\sqrt{1+x^{2}}}$ 的反函数\gsqstop{}}
+\gsqanswer{(1) $\varphi(x)=\sqrt{\ln(1-x)}$，$x\leqslant 0$；(2) $g(x^2)=\dfrac{(x^2+h)^4-x^8}{h}$； (3) $f_n(x)=\dfrac{x}{\sqrt{1+nx^{2}}}$，为奇函数且有界；(4) $F(x)=\dm{\begin{dcases}0,&x<0\lor x\geqslant 1,\\ 1,&0\leqslant x<1;\end{dcases}}$；(5) $y=\dfrac{1}{2}(3x+x^3)$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$f(\varphi(x))={\mathrm{e}}^{\varphi^2(x)}=1-x\Rightarrow \varphi^2(x)=\ln(1-x)\Rightarrow \varphi(x)=\sqrt{\ln(1-x)},\,x\leqslant 0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$g(x)=\dfrac{(x+h)^4-x^4}{h}$，$g(x^2)=\dfrac{(x^2+h)^4-x^8}{h}$\gsqstop{}}
+\gsqsub{(3)}{先求 $f_n(x)$ 的表达式\gsqstop{} 由 $f_1(x)=\dfrac{x}{\sqrt{1+x^{2}}}$，$f_2(x)=f(f_1(x))=\dfrac{x}{\sqrt{1+2x^{2}}}$}
+\begin{gsqsubflow}
+\gsqpara{归纳可得 $f_n(x)=\dfrac{x}{\sqrt{1+nx^{2}}}$\gsqstop{}}
+\gsqpara{首先探究一下 $f$ 的奇偶性\gsqstop{} 由于 $f(-x)=-f(x)$，从而 $f$ 为奇函数\gsqstop{}}
+\gsqpara{从递推式可以得到，$f_n(x)=f(f_{n-1}(x)),\ n\geqslant 1$，}
+\gsqpara{又 $f_2(x)=f(f_1(x))\Rightarrow f_2(-x)=f(f_1(-x))=f(-f_1(x))$，}
+\gsqpara{因为 $f$ 为奇函数，所以 $f_2(-x)=f(-f_1(x))=-f(f_1(x))=-f_2(x)$，所以 $f_2(x)$ 为奇函数\gsqstop{}}
+\gsqpara{同理，$f_3(-x)=f(-f_2(x))=-f(f_2(x))=-f_3(x)\Rightarrow f_3(x)$ 为奇函数\gsqstop{}}
+\gsqpara{一直递推，则有 $f_n(-x)=f(f_{n-1}(-x))=f(-f_{n-1}(x))=-f(f_{n-1}(x))=-f_n(x)$\gsqstop{} 故 $f_n(x)$ 为奇函数\gsqstop{}}
+\gsqpara{下面讨论有界性\gsqstop{} 易知 $f'(x)=\dfrac{1}{(1+x^2)^{\frac{3}{2}}}>0\Rightarrow f(x)$ 在 $\mathbb{R}$ 上单调递增\gsqstop{}}
+\gsqpara{通过抓大头可以知道，${\displaystyle \lim\limits_{x\to-\infty}}\,f(x)=-1$，${\displaystyle \lim\limits_{x\to+\infty}}\,f(x)=1$，所以 $|f(x)|<1$\gsqstop{} 因此 $f$ 是有界的\gsqstop{}}
+\gsqpara{考察 $f_2(x)=f(f_1(x))$，前面我们知道 $-1<f_1(x)<1$，而 $f$ 是有界的，因此 $f_2(x)$ 是有界的\gsqstop{}}
+\gsqpara{同理递推可以得到 $f_n(x)$ 也是有界的\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{当 $x<0$ 时，$F(x)=f(x)-f(x-1)=0-0=0$；\\当 $x\in[0,1)$ 时，$F(x)=f(x)-f(x-1)=1-0=1$；}
+\begin{gsqsubflow}
+\gsqpara{当 $x\geqslant 1$ 时，$F(x)=f(x)-f(x-1)=1-1=0$；所以 $F(x)=\dm{\begin{dcases}0,&x<0\lor x\geqslant 1,\\ 1,&0\leqslant x<1.\end{dcases}}$}
+\end{gsqsubflow}
+\gsqsub{(5)}{设$a=\sqrt[3]{\Bigl(x+\sqrt{1+x^2}\Bigr)}$，$b=\sqrt[3]{\Bigl(x-\sqrt{1+x^2}\Bigr)}$，则$y=a+b$，$ab=-1$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{$\begin{aligned}[t]y^3=a^3+b^3+3ab(a+b)=x+\sqrt{1+x^2}+x-\sqrt{1+x^2}+3aby=2x-3y.\end{aligned}$}
+\gsqpara{所以 $x=\dfrac{1}{2}y^3+\dfrac{3}{2}y\Rightarrow f^{-1}(x)=\dfrac{1}{2}x^3+\dfrac{3}{2}x$\gsqstop{}}
+
+\par\gsqclearwrap
+\end{gsqsubflow}
+\begin{gsqconclusion}[1]{迭代函数的倒数代换}
+\gsqpara{求形如 $f_n(x)=\underbrace{f(f(\cdots f(x)\cdots))}_{n\text{ 个 }f}$ 的表达式时，若 $f(x)$ 含根式，可尝试对 $f_n(x)$ 取倒数或平方，把递推关系化为等差（比）数列\gsqstop{}}
+\gsqsuppexample{01}{习题 1-1 第 12(3) 题}{$\dm{f(x)=\frac{x}{\sqrt{1+x^{2}}}}$\gsqstop{} 令 $\dm{y_n=\frac{1}{f_n^{2}(x)}}$，则 $\dm{y_1=\frac{1}{x^{2}}+1}$，且由 $\dm{f_{n}=\frac{f_{n-1}}{\sqrt{1+f_{n-1}^{2}}}}$ 得}
+\gsqdisp{y_n=\frac{1+f_{n-1}^{2}}{f_{n-1}^{2}}=y_{n-1}+1,}
+\gsqpara{即 $\{y_n\}$ 是公差为 $1$ 的等差数列，故 $\dm{y_n=\frac{1}{x^{2}}+n}$，从而}
+\gsqdisp{f_n(x)=\gsqblue{\frac{x}{\sqrt{1+nx^{2}}}}\gsqstop{}}
+\gsqpara{这比“先算前三项、观察规律、再用归纳法验证”更直接，且顺便得到有界性 $\vert f_n(x)\vert<1$ 与奇偶性（$f_n$ 为奇函数）\gsqstop{}}
+\end{gsqconclusion}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{证明题\gsqstop{}}
+\gsqgridtwo{1}{若周期函数 $f(x)$ 的周期为 $T$ 且 $a\neq 0$，则 $f(ax+b)$ 的周期为 $\dfrac{T}{|a|}$；}{2}{若函数 $f(x)$ 满足}
+\gsqdisp{af(x)+bf\left(\dfrac{1}{x}\right)=\dfrac{c}{x},\quad x\neq 0,\ |a|\neq |b|,}
+\gsqpara{则 $f(x)$ 为奇函数\gsqstop{}}
+\gsqsolutionmark
+
+\gsqsub{(1)}{设 $h=\dfrac{T}{|a|}>0$\gsqstop{} 由于 $ah=\pm T$，有 $f(a(x+h)+b)=f(ax+b\pm T)=f(ax+b)$，故 $h$ 为 $f(ax+b)$ 的一个周期\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{若 $T$ 是 $f$ 的最小正周期，且 $f(ax+b)$ 有正周期 $p$，则 $|a|p$ 是 $f$ 的正周期，故 $p\geqslant \frac{T}{|a|}$\gsqstop{} 此时 $h$ 也是最小正周期\gsqstop{}}
+
+\end{gsqsubflow}
+\gsqsub{(2)}{由}
+\begin{gsqsubflow}
+\gsqdisp{\begin{dcases}af(x)+bf\Bigl(\frac{1}{x}\Bigr)=\frac{c}{x}\quad\text{\gsqrefnumcircle{1}}\\ af\Bigl(\frac{1}{x}\Bigr)+bf(x)=cx\quad\text{\gsqrefnumcircle{2}}\end{dcases}}
+\gsqpara{将 $\gsqrefnumcircle{1}\times a-\gsqrefnumcircle{2}\times b$，得}
+\gsqdisp{(a^{2}-b^{2})f(x)=\dfrac{ac}{x}-bcx\ \Rightarrow\ f(x)=\dfrac{ac-bcx^{2}}{x(a^{2}-b^{2})}\gsqstop{}}
+\gsqpara{于是}
+\gsqdisp{f(-x)=\dfrac{ac-bc(-x)^{2}}{(-x)(a^{2}-b^{2})}=-\dfrac{ac-bcx^{2}}{x(a^{2}-b^{2})}=-f(x),}
+\gsqpara{因此 $f(x)$ 是奇函数\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}

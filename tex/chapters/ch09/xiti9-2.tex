@@ -1,0 +1,218 @@
+% !TEX root = ../../preview/xiti9-2.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 9-2 —— 参考 PDF p.415 中部–p.424
+%% 习题 9-2 —— 教材 p.237（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{1}{9-2}{By.wjz}
+\gsqeditor{本节学习第一型曲面积分的计算，使用的方法为\gsqred{投影法}\gsqstop{}}
+\gsqindentpara{我们以显式的积分曲面$\Sigma:z=z(x,y)$为例说明第一型曲面积分$\dm{\iint_\Sigma f(x,y,z)\mathrm{d}S}$的计算\gsqstop{} 投影法的本质是通过计算曲面微元$\mathrm{d}S$的形式，将第一型曲面积分化为二重积分，这里二重积分的积分域$D_{xy}$就是积分曲面$\Sigma$投影到$xOy$的区域\gsqstop{} 而对于$\Sigma:z=z(x,y)$，我们的曲面微元的表达式为}
+\gsqdisp{\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\,\mathrm{d}x\mathrm{d}y}
+\gsqindentpara{不知道大家还记不记得上一章学到的曲面面积的计算，和那个有异曲同工之妙\gsqstop{} 这样，我们就把第一型曲面积分化为了二重积分，即}
+\gsqdisp{\iint_\Sigma f(x,y,z)\mathrm{d}S=\iint_{D_{xy}}f(x,y,z(x,y))\sqrt{1+z_x^2+z_y^2}\,\mathrm{d}x\mathrm{d}y.}
+\gsqindentpara{那么对于其他形式的显式曲面方程，曲面微元的计算是类似的\gsqstop{} 这里我们设积分曲面$\Sigma$由显式方程$x=x(y,z)$或者$y=y(x,z)$给出，则}
+\gsqdisp{\gsqblue{\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\,\mathrm{d}x\mathrm{d}y=\sqrt{1+y_x^2+y_z^2}\,\mathrm{d}z\mathrm{d}x=\sqrt{1+x_y^2+x_z^2}\,\mathrm{d}y\mathrm{d}z.}}
+\gsqindentpara{第一型曲面积分的对称性与前面我们所学的第一型曲线积分、重积分的对称性类似，大家可自行类比记忆\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[79]{第一型曲面积分的对称性}
+\gsqpara*{1. 若积分曲面$\Sigma$关于$xOy$面对称，设$\Sigma_1$为$\Sigma$关于$xOy$面对称的上半部分，则}
+\gsqdisp{\iint_\Sigma f(x,y,z)\mathrm{d}S=\begin{dcases}0,&f(x,y,-z)=-f(x,y,z)\\ 2\iint_{\Sigma_1}f(x,y,z)\mathrm{d}S,&f(x,y,-z)=f(x,y,z)\end{dcases}}
+\gsqpara*{2. 若积分曲面$\Sigma$关于$xOz$面对称，设$\Sigma_1$为$\Sigma$关于$xOz$面对称的另一半部分，则}
+\gsqdisp{\iint_\Sigma f(x,y,z)\mathrm{d}S=\begin{dcases}0,&f(x,-y,z)=-f(x,y,z)\\ 2\iint_{\Sigma_1}f(x,y,z)\mathrm{d}S,&f(x,-y,z)=f(x,y,z)\end{dcases}}
+\gsqpara*{3. 若积分曲面$\Sigma$关于$yOz$面对称，设$\Sigma_1$为$\Sigma$关于$yOz$面对称的另一半部分，则}
+\gsqdisp{\iint_\Sigma f(x,y,z)\mathrm{d}S=\begin{dcases}0,&f(-x,y,z)=-f(x,y,z)\\ 2\iint_{\Sigma_1}f(x,y,z)\mathrm{d}S,&f(-x,y,z)=f(x,y,z)\end{dcases}}
+\gsqpara*{4. 若积分曲面$\Sigma$的表达式关于$x,y,z$轮换对称，则被积函数对称轮换不改变积分的值，即}
+\gsqdisp{\iint_\Sigma f(x,y,z)\mathrm{d}S=\iint_\Sigma f(y,z,x)\mathrm{d}S=\iint_\Sigma f(z,x,y)\mathrm{d}S}
+\gsqpara{以上是计算第一型曲面积分时的常规方法，下面介绍一些竞赛中可能会用到的结论，各位同学可以按需查阅\gsqstop{}}
+\gsqpara{在研究重积分和第一型曲线积分时，我们都介绍了有关参数方程的计算方法\gsqstop{} 例如二重积分的极坐标、三重积分的球坐标、第一型曲线积分的参数方程，那么有的同学就会好奇：“主播主播，那曲面积分有没有参数方程的计算法呢？”有的，当然包有的\gsqstop{} 无论是对面积的第一型曲面积分，还是对坐标的第二型曲面积分，都有参数方程的计算法\gsqstop{} 参数方程的好处就在于，只要积分曲面容易参数化，即使它难以解出显式方程，我们依然可以用参数化的方法来计算，这一点大家应该在极坐标和球坐标中体会过了\gsqstop{}}
+\gsqpara{那么曲面的参数方程和曲线的参数方程有所区别，\gsqred{曲面的参数方程由 2 个参数组成}\gsqstop{} 举个例子，我们熟悉的球坐标，固定$r=1$，我们就可以得到单位球面含$\varphi$，$\theta$的参数方程：}
+\gsqdisp{\begin{dcases}x=\cos\theta\sin\varphi\\ y=\sin\theta\sin\varphi,\quad 0\leqslant\varphi\leqslant\pi,\ 0\leqslant\theta\leqslant2\pi.\\ z=\cos\varphi\end{dcases}}
+\gsqpara{当然在实际应用中，我们不总是进行球面坐标换元，下面我们介绍更为一般的换元法\gsqstop{}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[80]{利用参数方程计算第一型曲面积分}
+\gsqpara{设$\Sigma$为光滑曲面，由参数方程$\dm{\begin{cases}x=x(u,v)\\ y=y(u,v)\\ z=z(u,v)\end{cases}}$，$(u,v)\in D$给出，$x(u,v)$，$y(u,v)$，$z(u,v)$对$u$，$v$的偏导数在区域$D$上连续，且$\dm{\mathrm{rank}\left(\frac{\partial(x,y,z)}{\partial(u,v)}\right)=\mathrm{rank}\begin{pmatrix}x_u&y_u&z_u\\ x_v&y_v&z_v\end{pmatrix}=2}$，函数$f(x,y,z)$在$\Sigma$上连续，则$f(x,y,z)$在$\Sigma$上的第一型曲面积分存在，且}
+\gsqdisp{\gsqblue{{\displaystyle \iint_\Sigma}\, f(x,y,z)\mathrm{d}S={\displaystyle \iint_D}\, f[x(u,v),y(u,v),z(u,v)]\sqrt{EG-F^2}\,\mathrm{d}u\mathrm{d}v.}}
+\gsqpara{其中，$E=x_u^2+y_u^2+z_u^2$，$F=x_ux_v+y_uy_v+z_uz_v$，$G=x_v^2+y_v^2+z_v^2$\gsqstop{} $E,F,G$称为曲面的 Gauss 系数\gsqstop{} 令}
+\gsqdisp{A=\frac{\partial(y,z)}{\partial(u,v)}=\begin{vmatrix}y_u&z_u\\ y_v&z_v\end{vmatrix},\quad B=\frac{\partial(z,x)}{\partial(u,v)}=\begin{vmatrix}z_u&x_u\\ z_v&x_v\end{vmatrix},\quad C=\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}x_u&y_u\\ x_v&y_v\end{vmatrix},}
+\gsqpara{在$D$上，$\dm{\mathrm{rank}\left(\frac{\partial(x,y,z)}{\partial(u,v)}\right)=2}$，$A,B,C$不全为零，且有$A^2+B^2+C^2=EG-F^2$\gsqstop{}}
+\gsqpara{因此，对第一型曲面积分进行一般变量代换，其面积微元的表达式为}
+\gsqdisp{\gsqblue{\mathrm{d}S=\sqrt{EG-F^2}\,\mathrm{d}u\mathrm{d}v=\sqrt{A^2+B^2+C^2}\,\mathrm{d}u\mathrm{d}v=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ x_u&y_u&z_u\\ x_v&y_v&z_v\end{vmatrix}\mathrm{d}u\mathrm{d}v.}}
+\gsqpara{本定理不作证明，感兴趣的同学请自行检索证明过程\gsqstop{}}
+
+\gsqsuppexample{01}{教材例 2.1}{计算$\dm{I=\iint_\Sigma\frac{\mathrm{d}S}{z}}$，其中$\Sigma$是球面$x^2+y^2+z^2=R^2$被平面$z=h$（$0<h<R$）所截的顶部（$z\geqslant h$）\gsqstop{}}
+\gsqpara{教材的这道例题使用的是投影法，我们用参数方程来计算，显然这里使用球面坐标较妥\gsqstop{}}
+\gsqpara{球面的半径为$R$，从而有球面的参数方程为$\dm{\begin{cases}x=R\cos\theta\sin\varphi\\ y=R\sin\theta\sin\varphi\\ z=R\cos\varphi\end{cases}}$\gsqstop{}}
+\gsqdisp{\begin{aligned}E&=x_\theta^2+y_\theta^2+z_\theta^2=(-R\sin\theta\sin\varphi)^2+(R\cos\theta\sin\varphi)^2=R^2\sin^2\varphi\\ F&=x_\theta x_\varphi+y_\theta y_\varphi+z_\theta z_\varphi=-R^2\cos\theta\sin\theta\cos\varphi\sin\varphi+R^2\cos\theta\sin\theta\cos\varphi\sin\varphi=0\\ G&=x_\varphi^2+y_\varphi^2+z_\varphi^2=(R\cos\theta\cos\varphi)^2+(R\sin\theta\cos\varphi)^2+(-R\sin\varphi)^2=R^2\end{aligned}}
+\gsqpara{从而得到球面坐标系的面积微元}
+\gsqdisp{\gsqblue{\mathrm{d}S=\sqrt{EG-F^2}\,\mathrm{d}\varphi\mathrm{d}\theta=R^2\sin\varphi\,\mathrm{d}\varphi\mathrm{d}\theta}}
+\gsqpara{这和我们的球坐标代换得到的微元表达式十分相似\gsqstop{}}
+\gsqpara{使用代入法，显然$z=R\cos\varphi=h\Rightarrow\varphi\colon0\to\arccos\dfrac{h}{R}$；$\theta\colon0\to2\pi$\gsqstop{}}
+\gsqpara{所以}
+\gsqdisp{I=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\arccos\frac{h}{R}}\frac{1}{R\cos\varphi}\cdot R^2\sin\varphi\,\mathrm{d}\varphi=2\pi R\int_0^{\arccos\frac{h}{R}}\tan\varphi\,\mathrm{d}\varphi=2\pi R\ln\frac{R}{h}\gsqstop{}}
+
+\gsqsuppexample{02}{第十一届预赛 第 4 题}{计算$\dm{I=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\pi}{\mathrm{e}}^{(\cos\theta-\sin\theta)\sin\varphi}\sin\varphi\,\mathrm{d}\varphi.}$}
+\gsqmethod{法 1：变量代换\gsqstop{}}
+\gsqpara{经过上一题对球面坐标代换面积微元的推导，相信你不难想到这题应该把球面坐标代换}
+\gsqdisp{\begin{dcases}x=\cos\theta\sin\varphi\\ y=\sin\theta\sin\varphi,\quad \mathrm{d}S=\sin\varphi\,\mathrm{d}\varphi\mathrm{d}\theta\\ z=\cos\varphi\end{dcases}}
+\gsqpara{还原回直角坐标下的球面方程\gsqstop{} 从而就有}
+\gsqdisp{I=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\pi}{\mathrm{e}}^{(\cos\theta-\sin\theta)\sin\varphi}\sin\varphi\,\mathrm{d}\varphi=\iint_{x^2+y^2+z^2=1}{\mathrm{e}}^{x-y}\,\mathrm{d}S.}
+\gsqpara{接下来，我们用 2 种角度来计算这个第一型曲面积分\gsqstop{}}
+\gsqmethod{法 1.1：微元法：使用球带的面积微元\gsqstop{}}
+\gsqpara{我们取这样的一系列平面$P_t$：$\dfrac{x-y}{\sqrt2}=t$（$-1\leqslant t\leqslant1$），这样随着$t$：$-1\to1$，这个平面可以扫过球面的所有部分\gsqstop{}}
+\begin{gsqkeep}
+\gsqpara{我们记平面$P_t$，$P_{t+\mathrm{d}t}$中间所夹的球带面积为$\mathrm{d}S'$\gsqstop{}}
+\gsqpara{如下图所示，由于$P_t$，$P_{t+\mathrm{d}t}$的间隔足够地小，所以$\mathrm{d}S'$可近似为矩形\gsqstop{}}
+\gsqpara{该矩形的长即为$P_t$截球面所得到的球小圆周长$2\pi r_t$\gsqstop{}}
+\gsqpara{由勾股定理可知，$r_t=\sqrt{1-t^2}$，从而$2\pi r_t=2\pi\sqrt{1-t^2}$\gsqstop{}}
+\gsqfig[.43\linewidth]{p418_00_b7516caef1.png}
+\end{gsqkeep}
+\gsqpara{矩形的宽可近似为粉红色的线段$\mathrm{d}h$，通过几何关系可知，$\sin\theta=\dfrac{\mathrm{d}t}{\mathrm{d}h}=r_t\Rightarrow\mathrm{d}h=\dfrac{\mathrm{d}t}{r_t}$\gsqstop{} 从而}
+\gsqdisp{\gsqblue{\mathrm{d}S'=2\pi r_t\cdot\mathrm{d}h=2\pi\,\mathrm{d}t}}
+\gsqpara{这说明球带微元的面积只与$\mathrm{d}t$有关\gsqstop{}\gsqgrayA{(回收一下总习题八最后一题留下的伏笔)}}
+\gsqpara{而$\dfrac{x-y}{\sqrt2}=t\Rightarrow x-y=\sqrt2t$，这样原曲面积分就化为了}
+\gsqdisp{I=\iint_{x^2+y^2+z^2=1}{\mathrm{e}}^{x-y}\,\mathrm{d}S=\int_{-1\leqslant t\leqslant1}{\mathrm{e}}^{\sqrt2t}\,\mathrm{d}S'=\int_{-1}^{1}{\mathrm{e}}^{\sqrt2t}\cdot\gsqblue{2\pi\,\mathrm{d}t}=\sqrt2\pi({\mathrm{e}}^{\sqrt2}-{\mathrm{e}}^{-\sqrt2})\gsqstop{}}
+\gsqmethod{法 1.2：投影法 en 算\gsqstop{} (需要用到一般变量代换)}
+\gsqpara{遇到这个积分，我们可以先分上下半球这样处理：}
+\gsqdisp{I=\iint_{x^2+y^2+z^2=1}{\mathrm{e}}^{x-y}\,\mathrm{d}S=\left\{\iint_{z_1=\sqrt{1-x^2-y^2}}+\iint_{z_2=-\sqrt{1-x^2-y^2}}\right\}{\mathrm{e}}^{x-y}\,\mathrm{d}S}
+\gsqpara{显然，$\dm{\mathrm{d}S=\sqrt{1+\left(\frac{\partial z_i}{\partial x}\right)^2+\left(\frac{\partial z_i}{\partial y}\right)^2}\,\mathrm{d}x\mathrm{d}y=\frac{1}{\sqrt{1-x^2-y^2}}\,\mathrm{d}x\mathrm{d}y,\quad i=1,2.}$}
+\gsqpara{那么}
+\gsqdisp{I=\iint_{x^2+y^2\leqslant1}\frac{2{\mathrm{e}}^{x-y}}{\sqrt{1-x^2-y^2}}\,\mathrm{d}x\mathrm{d}y.}
+\gsqpara{注意到被积函数的特点，作我们熟悉的变换$\dm{\begin{cases}u=x+y\\ v=x-y\end{cases}}$，$|J|=\dfrac12$，从而$u^2+v^2\leqslant2$，则}
+\gsqdisp{\begin{aligned}I&=\iint_{u^2+v^2\leqslant2}\frac{{\mathrm{e}}^v}{\sqrt{1-\frac12(u^2-v^2)}}\,\mathrm{d}u\mathrm{d}v=\sqrt2\int_{-\sqrt2}^{\sqrt2}{\mathrm{e}}^v\,\mathrm{d}v\int_{-\sqrt{2-v^2}}^{\sqrt{2-v^2}}\frac{1}{\sqrt{2-u^2-v^2}}\,\mathrm{d}u\\&=\sqrt2\int_{-\sqrt2}^{\sqrt2}{\mathrm{e}}^v\arcsin\left(\frac{u}{\sqrt{2-v^2}}\right)\Big|_{-\sqrt{2-v^2}}^{\sqrt{2-v^2}}\mathrm{d}v=\sqrt2\pi\int_{-\sqrt2}^{\sqrt2}{\mathrm{e}}^v\,\mathrm{d}v=\sqrt2\pi\left({\mathrm{e}}^{\sqrt2}-{\mathrm{e}}^{-\sqrt2}\right)\gsqstop{}\end{aligned}}
+\gsqmethod{法 2：交换积分次序，使用修正 Bessel 函数\gsqstop{} (分析性较强)}
+\gsqdisp{\begin{aligned}I&=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\pi}{\mathrm{e}}^{\sqrt2\cos\left(\theta+\frac{\pi}{4}\right)\sin\varphi}\sin\varphi\,\mathrm{d}\varphi\xlongequal{\text{换序}}\int_0^{\pi}\sin\varphi\,\mathrm{d}\varphi\int_0^{2\pi}{\mathrm{e}}^{\sqrt2\cos\left(\theta+\frac{\pi}{4}\right)\sin\varphi}\,\mathrm{d}\theta\\&\xlongequal{\text{令 }\alpha=\theta+\frac{\pi}{4}}\int_0^{\pi}\sin\varphi\,\mathrm{d}\varphi\int_0^{2\pi}{\mathrm{e}}^{\sqrt2\cos\alpha\sin\varphi}\,\mathrm{d}\alpha=2\pi\int_0^{\pi}I_0\left(\sqrt2\sin\varphi\right)\sin\varphi\,\mathrm{d}\varphi.\end{aligned}}
+\gsqpara{这里$I_0$为修正 Bessel 函数，其表达式为}
+\gsqdisp{\gsqblue{I_0(z)={\displaystyle \sum_{n=0}^{\infty}}\,\frac{1}{(n!)^2}\left(\frac{z}{2}\right)^{2n}=\frac{1}{\pi}{\displaystyle \int_0^{\pi}}\,{\mathrm{e}}^{z\cos t}\,\mathrm{d}t.}}
+\gsqpara{所以}
+\gsqdisp{\begin{aligned}I&=2\pi\int_0^{\pi}I_0\left(\sqrt2\sin\varphi\right)\sin\varphi\,\mathrm{d}\varphi=2\pi\sum_{n=0}^{\infty}\frac{2^{-n}}{(n!)^2}\int_0^{\pi}\sin^{2n+1}\varphi\,\mathrm{d}\varphi=2\pi\sum_{n=0}^{\infty}\frac{2^{-n}}{(n!)^2}B\left(\frac12,n+1\right)\\&=2\pi\sum_{n=0}^{\infty}\frac{2^{-n}}{(n!)^2}\frac{\sqrt{\pi}\Gamma(n+1)}{\Gamma\left(n+\frac32\right)}=2\pi\cdot\frac{2}{\sqrt2}\sum_{n=1}^{\infty}\frac{\left(\sqrt2\right)^{2n+1}}{(2n+1)!}=2\sqrt2\pi\sinh\sqrt2=\sqrt2\pi\left({\mathrm{e}}^{\sqrt2}-{\mathrm{e}}^{-\sqrt2}\right)\gsqstop{}\end{aligned}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[81]{曲面积分的 Poisson 公式}
+\gsqpara{通过上面这道题目，我们实际上可以引出曲面积分的 Poisson 公式\gsqstop{}}
+\begin{gsqbox}
+\gsqpara*{设单位球面$S:x^2+y^2+z^2=1$，$f$是连续函数，则满足：}
+\gsqdisp{\gsqblue{{\displaystyle \iint_S}\, f(ax+by+cz)\mathrm{d}S=2\pi{\displaystyle \int_{-1}^{1}}\,f\left(u\sqrt{a^2+b^2+c^2}\right)\mathrm{d}u.}}
+\end{gsqbox}
+\gsqpara{这就是\gsqsuppref{80} 中例 02 的背景\gsqstop{} 不知道你还记不记得习题 $8-2T_{13}$，那道题实际上就是曲面积分 Poisson 公式在平面上的一个特殊情形\gsqstop{} 本结论除了可以仿照法 1.1 的微元法证明，也可以采用下面的变量代换的方法证明\gsqstop{} 我们待定矩阵$A$，作变换}
+\gsqdisp{\begin{pmatrix}u\\ v\\ w\end{pmatrix}=A\begin{pmatrix}x\\ y\\ z\end{pmatrix}\gsqstop{}}
+\gsqpara{其中矩阵$A$的第一行为$\left(\dfrac{a}{\sqrt{a^2+b^2+c^2}},\dfrac{b}{\sqrt{a^2+b^2+c^2}},\dfrac{c}{\sqrt{a^2+b^2+c^2}}\right)$，这样就有$u=\dfrac{ax+by+cz}{\sqrt{a^2+b^2+c^2}}$\gsqstop{}}
+\gsqpara{下面我们要取矩阵$A$的合适的第二行和第三行，使得其满足：}
+\begin{gsqbox}
+\gsqpara*{(1) $A$ 是正交矩阵；}
+\gsqpara*{(2) $S:x^2+y^2+z^2=1$变换为$\Sigma:u^2+v^2+w^2=1$\gsqstop{}}
+\end{gsqbox}
+\gsqpara{由于正交矩阵的行向量构成正交向量组，因此通过 Schmidt 正交化就可以得到矩阵$A$\gsqstop{}}
+\gsqpara{(但实际上只需要说明矩阵$A$的存在性即可，我们并不关心其具体形式)}
+\gsqpara{根据正交变换曲面面积微元$\mathrm{d}S$的不变性，有$\mathrm{d}S=\mathrm{d}\Sigma$\gsqstop{}}
+\gsqpara{于是就有}
+\gsqdisp{\iint_S f(ax+by+cz)\mathrm{d}S=\iint_\Sigma f\left(u\sqrt{a^2+b^2+c^2}\right)\mathrm{d}\Sigma.}
+\gsqpara{由\gsqsuppref{80}，记$\overrightarrow{r_u}=\left\{\dfrac{\partial x}{\partial u},\dfrac{\partial y}{\partial u},\dfrac{\partial z}{\partial u}\right\}$，$\overrightarrow{r_v}=\left\{\dfrac{\partial x}{\partial v},\dfrac{\partial y}{\partial v},\dfrac{\partial z}{\partial v}\right\}$，则我们有}
+\gsqdisp{\iint_\Sigma f\,\mathrm{d}\Sigma=\iint_D f\cdot\left|\vec{r}_u\times\vec{r}_v\right|\mathrm{d}u\mathrm{d}v.}
+\gsqpara{特别地，对于投影在$uOv$平面的特殊情况，}
+\gsqdisp{\left|\vec{r}_u\times\vec{r}_v\right|=\sqrt{EG-F^2}=\sqrt{1+\left(\frac{\partial w}{\partial u}\right)^2+\left(\frac{\partial w}{\partial v}\right)^2}\gsqstop{}}
+\gsqpara{进而}
+\gsqdisp{\begin{aligned}\iint_\Sigma f\left(u\sqrt{a^2+b^2+c^2}\right)\mathrm{d}\Sigma&=2\iint_{u^2+v^2\leqslant1}f\left(u\sqrt{a^2+b^2+c^2}\right)\cdot\frac{1}{\sqrt{1-u^2-v^2}}\,\mathrm{d}u\mathrm{d}v\\&=2\int_{-1}^{1}f\left(u\sqrt{a^2+b^2+c^2}\right)\mathrm{d}u\int_{-\sqrt{1-u^2}}^{\sqrt{1-u^2}}\frac{1}{\sqrt{1-u^2-v^2}}\,\mathrm{d}v\\&=2\pi\int_{-1}^{1}f\left(u\sqrt{a^2+b^2+c^2}\right)\mathrm{d}u.\end{aligned}}
+\gsqpara{故}
+\gsqdisp{\gsqblue{{\displaystyle \iint_S}\, f(ax+by+cz)\mathrm{d}S={\displaystyle \iint_\Sigma}\, f\left(u\sqrt{a^2+b^2+c^2}\right)\mathrm{d}\Sigma=2\pi{\displaystyle \int_{-1}^{1}}\,f\left(u\sqrt{a^2+b^2+c^2}\right)\mathrm{d}u.}}
+\gsqpara{实际上，对于二重积分、三重积分和曲线积分，我们还有类似的推论，这里不做证明\gsqstop{}}
+\gsqdisp{\iint_{x^2+y^2\leqslant r^2}f(ax+by)g(x^2+y^2)\,\mathrm{d}\sigma=\iint_{x^2+y^2\leqslant r^2}f\left(\sqrt{a^2+b^2}y\right)g(x^2+y^2)\,\mathrm{d}\sigma}
+\gsqdisp{\oint_{x^2+y^2=r^2}f(ax+by)g(x^2+y^2)\,\mathrm{d}s=\oint_{x^2+y^2=r^2}f\left(\sqrt{a^2+b^2}y\right)g(x^2+y^2)\,\mathrm{d}s}
+\gsqdisp{\iiint_{x^2+y^2+z^2\leqslant r^2}f(ax+by+cz)g(x^2+y^2+z^2)\,\mathrm{d}v=\iiint_{x^2+y^2+z^2\leqslant r^2}f\left(\sqrt{a^2+b^2+c^2}z\right)g(x^2+y^2+z^2)\,\mathrm{d}v}
+\gsqpara{上述推论的$\mathrm{RHS}$有时可以像上面这道例题一样化为单变量定积分，具体问题具体分析\gsqstop{}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[82]{广义 Wallis 公式}
+\begin{gsqbox}
+\gsqdisp{\int_0^{\frac{\pi}{2}}\sin^mx\cos^nx\,\mathrm{d}x=\frac12B\left(\frac{m+1}{2},\frac{n+1}{2}\right)=\begin{dcases}\frac{(m-1)!!(n-1)!!}{(m+n)!!}\cdot\frac{\pi}{2},&m,n\text{均为偶数}\\[2bp]\frac{(m-1)!!(n-1)!!}{(m+n)!!},&\text{else}\end{dcases}}
+\end{gsqbox}
+\gsqpara{该公式可以使用数学归纳法证明，具体过程留给读者练习\gsqstop{} 其中，$B$为 Beta 函数，$\Gamma$为 Gamma 函数\gsqstop{}}
+\gsqdisp{B(p,q)=\int_0^1x^{p-1}(1-x)^{q-1}\,\mathrm{d}x=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)},\quad\Gamma(s)=\int_0^{+\infty}x^{s-1}{\mathrm{e}}^{-x}\,\mathrm{d}x\ (x>0)\gsqstop{}}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{计算下列第一型曲面积分\gsqstop{}}
+\gsqgridone{1}{$\displaystyle \iint_{\Sigma}\left(z+2x+\frac{4}{3}y\right)\mathrm{d}S$，其中 $\Sigma$ 为平面 $\frac{x}{2}+\frac{y}{3}+\frac{z}{4}=1$ 在第 I 卦限中的部分；}
+\gsqgridtwo{2}{$\displaystyle \iint_{\Sigma}\frac{1}{(1+x+y)^{2}}\mathrm{d}S$，其中 $\Sigma$ 为四面体 $x+y+z \le 1$，$x \ge 0$，$y \ge 0$，$z \ge 0$ 的边界；}{3}{$\displaystyle \iint_{\Sigma}(x+y+z)\mathrm{d}S$，其中 $\Sigma$ 为球面 $x^{2}+y^{2}+z^{2}=a^{2}$ 上 $z \ge h\;(0<h<a)$ 的部分；}
+\gsqgridone{4}{$\displaystyle \iint_{\Sigma}z\,\mathrm{d}S$，其中 $\Sigma$ 为螺旋面 $x=r\cos\varphi$，$y=r\sin\varphi$，$z=\varphi\;(0 \le r \le a,0 \le \varphi \le 2\pi)$ 的一部分；}
+\gsqgridone{5}{计算 $\displaystyle \iint_{\Sigma}(x^{2}+y^{2})\mathrm{d}S$，其中 $\Sigma$ 是锥面 $z^{2}=3(x^{2}+y^{2})$ 被平面 $z=0$ 和 $z=3$ 所截部分；}
+\gsqgridone{6}{计算 $\displaystyle \iint_{\Sigma}xyz\,\mathrm{d}S$，其中 $\Sigma$ 是由曲面 $x=0$，$y=0$，$z=0$ 及 $x+y+z=1$ 所围成的四面体的整个边界曲面；}
+\gsqgridone{7}{计算 $\displaystyle \iint_{\Sigma}\frac{\mathrm{d}S}{\rho}$，其中 $\Sigma$ 是椭球表面，$\rho$ 为椭球中心到与椭球表面的元素 $\mathrm{d}S$ 相切的平面之间的距离；}
+\gsqgridone{8}{计算 $\displaystyle I=\iint_{\Sigma}(xy+yz+zx)\mathrm{d}S$，其中 $\Sigma$ 为锥面 $z=-\sqrt{x^{2}+y^{2}}$ 被曲面 $x^{2}+y^{2}=2ax\;(a>0)$ 所截得的部分；}
+\gsqgridone{9}{计算 $\displaystyle I=\iint_{\Sigma}(x^{2}+y^{2}+z^{2})\mathrm{d}S$，其中 $\Sigma$ 为球面 $x^{2}+y^{2}+z^{2}=2az\;(a>0)$；}
+\gsqgridone{10}{计算 $\displaystyle \iint_{\Sigma}x^{2}\mathrm{d}S$，其中 $\Sigma$ 是圆柱面 $x^{2}+y^{2}=a^{2}$ 介于平面 $z=0$ 和 $z=h$ 之间的部分；}
+\gsqgridtwo{11}{计算 $\displaystyle \iint_{\Sigma}(|x|+|y|)^{2}\mathrm{d}S$，其中 $\Sigma$ 是八面体 $|x|+|y|+|z| \le 1$ 的表面；}{12}{计算 $\displaystyle \iint_{\Sigma}(ax+by+cz+d)^{2}\mathrm{d}S$，其中 $\Sigma$ 是球面 $x^{2}+y^{2}+z^{2}=R^{2}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{由于$x,y,z$都满足平面的方程，所以直接代入积分曲面的方程到被积函数中可简化计算\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\iint_\Sigma4\left(\frac{x}{2}+\frac{y}{3}+\frac{z}{4}\right)\mathrm{d}S=4\iint_\Sigma\mathrm{d}S=4\iint_{D_{xy}}\sqrt{1+2^2+\left(\frac43\right)^2}\,\mathrm{d}x\mathrm{d}y=\frac{4\sqrt{61}}{3}\int_0^2\mathrm{d}x\int_0^{3\left(1-\frac{x}{2}\right)}\mathrm{d}y=4\sqrt{61}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{积分域由 4 个面组成，需要分 4 个区域计算\gsqstop{} 其中$x+y+z=1$投影到$xOy$来计算\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\iint_{D_{zx}}\frac{\mathrm{d}z\mathrm{d}x}{(1+x)^2}+\iint_{D_{yz}}\frac{\mathrm{d}y\mathrm{d}z}{(1+y)^2}+\iint_{D_{xy}}\frac{\mathrm{d}x\mathrm{d}y}{(1+x+y)^2}+\iint_{x+y+z=1}\frac{\sqrt3}{(1+x+y)^2}\,\mathrm{d}x\mathrm{d}y}
+\gsqpara{由对称性，第一项和第二项是相等的，所以}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=2\iint_{D_{zx}}\frac{\mathrm{d}z\mathrm{d}x}{(1+x)^2}+\iint_{D_{xy}}\frac{\mathrm{d}x\mathrm{d}y}{(1+x+y)^2}+\iint_{x+y+z=1}\frac{\sqrt3}{(1+x+y)^2}\,\mathrm{d}x\mathrm{d}y\\&=2\int_0^1\mathrm{d}x\int_0^{1-x}\frac{\mathrm{d}z}{(1+x)^2}+\int_0^1\mathrm{d}x\int_0^{1-x}\frac{\mathrm{d}y}{(1+x+y)^2}+\int_0^1\mathrm{d}x\int_0^{1-x}\frac{\sqrt3}{(1+x+y)^2}\,\mathrm{d}y=(\sqrt3-1)\left(\ln2+\frac{\sqrt3}{2}\right)\gsqstop{}\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(3)}{拆成三项，因为积分域关于$yOz$，$xOz$对称，且被积函数关于$x$，$y$是奇函数，所以前两项的曲面积分为零，只需计算第三项即可\gsqstop{} 投影到$xOy$上用极坐标即可\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\iint_\Sigma z\,\mathrm{d}S=\iint_{D_{xy}}\sqrt{a^2-x^2-y^2}\sqrt{1+\frac{x^2+y^2}{a^2-x^2-y^2}}\,\mathrm{d}x\mathrm{d}y=\pi a(a^2-h^2)\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{$E=x_r^2+y_r^2+z_r^2=\cos^2\varphi+\sin^2\varphi=1$，$G=x_\varphi^2+y_\varphi^2+z_\varphi^2=1+r^2$；}
+\begin{gsqsubflow}
+\gsqdisp{F=x_rx_\varphi+y_ry_\varphi+z_rz_\varphi=\cos\varphi(-r\sin\varphi)+\sin\varphi(r\cos\varphi)=0\,;\quad\mathrm{d}S=\sqrt{EG-F^2}\,\mathrm{d}r\mathrm{d}\varphi=\sqrt{1+r^2}\,\mathrm{d}r\mathrm{d}\varphi.}
+\gsqdisp{\mathrm{HS}=\int_0^{2\pi}\varphi\,\mathrm{d}\varphi\int_0^a\sqrt{1+r^2}\,\mathrm{d}r=\pi^2\left[a\sqrt{1+a^2}+\ln\left(\sqrt{1+a^2}+a\right)\right]\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{$\displaystyle \mathrm{HS}=\iint_D(x^2+y^2)\sqrt{1+\dfrac{9x^2}{3(x^2+y^2)}+\dfrac{9y^2}{3(x^2+y^2)}}\,\mathrm{d}x\mathrm{d}y=2\iint_D(x^2+y^2)\mathrm{d}x\mathrm{d}y$}
+\begin{gsqsubflow}
+\gsqpara{$\displaystyle =2\int_0^{2\pi}\mathrm{d}\theta\int_0^{\sqrt3}\rho^2\cdot\rho\,\mathrm{d}\rho=9\pi.$}
+\end{gsqsubflow}
+\gsqsubdisp{(6)}{\begin{aligned}[t]
+\mathrm{HS}&=0+\iint_{x+y+z=1}xyz\,\mathrm{d}S\\
+&=\sqrt3\iint_{\substack{x,y\geqslant0\\x+y\leqslant1}}xy(1-x-y)\,\mathrm{d}x\mathrm{d}y\\
+&=\sqrt3\int_0^1\mathrm{d}x\int_0^{1-x}xy(1-x-y)\,\mathrm{d}y\\
+&=\dfrac{\sqrt3}{120}\gsqstop{} 
+\end{aligned}}
+\gsqsub{(7)}{设椭球面方程为$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1$，则曲面上任意一点$(x,y,z)$的单位外法向量为}
+\begin{gsqsubflow}
+\gsqpara{$\vec{n}=\dfrac{1}{\sqrt{\frac{x^2}{a^4}+\frac{y^2}{b^4}+\frac{z^2}{c^4}}}\left\{\dfrac{x}{a^2},\dfrac{y}{b^2},\dfrac{z}{c^2}\right\}$\gsqstop{}}
+\gsqpara{设该点处的向径为$\vec{r}=\{x,y,z\}$\gsqstop{} 由题，$\rho$为原点到该点切平面的距离，即$\rho=\dfrac{1}{|\vec{n}|}=\dfrac{1}{\sqrt{\frac{x^2}{a^4}+\frac{y^2}{b^4}+\frac{z^2}{c^4}}}$；而$\cos\gamma=\dfrac{\frac{z}{c^2}}{\sqrt{\frac{x^2}{a^4}+\frac{y^2}{b^4}+\frac{z^2}{c^4}}}$，$\mathrm{d}S=\dfrac{\mathrm{d}x\mathrm{d}y}{\cos\gamma}$，于是}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\iint_{\frac{x^2}{a^2}+\frac{y^2}{b^2}\leqslant1}\frac{c^2\left(\frac{x^2}{a^4}+\frac{y^2}{b^4}+\frac{z^2}{c^4}\right)}{|z|}\,\mathrm{d}x\mathrm{d}y=2\iint_{\frac{x^2}{a^2}+\frac{y^2}{b^2}\leqslant1}\frac{c\left(\frac{x^2}{a^4}+\frac{y^2}{b^4}\right)+\frac{1}{c}\left(1-\frac{x^2}{a^2}-\frac{y^2}{b^2}\right)}{\sqrt{1-\frac{x^2}{a^2}-\frac{y^2}{b^2}}}\,\mathrm{d}x\mathrm{d}y\\&=2\int_0^{2\pi}\mathrm{d}\theta\int_0^1\frac{c}{\sqrt{1-\rho^2}}\left(\frac{\rho^2\cos^2\theta}{a^2}+\frac{\rho^2\sin^2\theta}{b^2}+\frac{1}{c}-\frac{\rho^2}{c}\right)ab\rho\,\mathrm{d}\rho=\frac{4\pi}{3}abc\left(\frac{1}{a^2}+\frac{1}{b^2}+\frac{1}{c^2}\right)\gsqstop{}\end{aligned}}
+\gsqnotice{这里用到了广义极坐标代换$\dm{\begin{cases}x=a\rho\cos\theta\\ y=b\rho\sin\theta\end{cases}}$，$J=ab\rho$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(8)}{积分域关于$xOz$对称，且$xy$，$yz$关于$y$为奇函数，所以}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\iint_\Sigma zx\,\mathrm{d}S=\iint_{x^2+y^2\leqslant2ax}x\left(-\sqrt{x^2+y^2}\right)\sqrt{1+z_x^2+z_y^2}\,\mathrm{d}x\mathrm{d}y\\&=-\sqrt2\iint_{x^2+y^2\leqslant2ax}x\sqrt{x^2+y^2}\,\mathrm{d}x\mathrm{d}y=-\sqrt2\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{2a\cos\theta}\rho^3\cos\theta\,\mathrm{d}\rho=-\frac{64\sqrt2}{15}a^4.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(9)}{代入积分曲面的方程，得到$\dm{\mathrm{HS}=2a\iint_\Sigma z\,\mathrm{d}S}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqmethod{法一：对称性\gsqstop{}}
+\gsqpara{上述积分如果投影到$xOy$ en 算计算量很大，但注意到$\Sigma$关于$z=a$对称，从而有$\displaystyle \iint_\Sigma(z-a)\mathrm{d}S=0$}
+\gsqdisp{\text{进而}\ \iint_\Sigma(z-a)\mathrm{d}S=\iint_\Sigma z\,\mathrm{d}S-a\iint_\Sigma\mathrm{d}S=0\Rightarrow\iint_\Sigma z\,\mathrm{d}S=a\iint_\Sigma\mathrm{d}S=4\pi a^3.}
+\gsqdisp{\text{故}\ \mathrm{HS}=2a\iint_\Sigma z\,\mathrm{d}S=8\pi a^4.}
+\gsqmethod{法二：利用形心\gsqstop{}}
+\gsqpara{另一方面，观察$\displaystyle \iint_\Sigma z\,\mathrm{d}S$这个式子，容易联想到\gsqred{形心}的计算公式\gsqstop{} 而不难看出这个球体的形心就是球心，因此有$\overline{z}=a$，从而$\displaystyle \iint_\Sigma z\,\mathrm{d}S=\overline{z}\iint_\Sigma\mathrm{d}S=a\cdot4\pi a^2=4\pi a^3$\gsqstop{} 故$\displaystyle \mathrm{HS}=2a\iint_\Sigma z\,\mathrm{d}S=8\pi a^4$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(10)}{因为积分域关于$xOz$对称，且$x^2$关于$x$为偶函数，所以}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=2\iint_{\Sigma_1}x^2\,\mathrm{d}S,\quad\Sigma_1\colon y=\sqrt{a^2-x^2},\ 0\leqslant z\leqslant h.}
+\gsqpara{进而，$\mathrm{d}S=\sqrt{1+y_x^2+y_z^2}\,\mathrm{d}z\mathrm{d}x=\dfrac{a}{\sqrt{a^2-x^2}}\,\mathrm{d}z\mathrm{d}x$\gsqstop{}}
+\gsqdisp{\text{故}\ \mathrm{HS}=2\iint_{\Sigma_1}x^2\,\mathrm{d}S=2a\iint_D\frac{x^2}{\sqrt{a^2-x^2}}\,\mathrm{d}z\mathrm{d}x=2a\int_{-a}^a\frac{x^2}{\sqrt{a^2-x^2}}\,\mathrm{d}x\int_0^h\mathrm{d}z=\pi a^3h.}
+\end{gsqsubflow}
+\gsqsub{(11)}{由对称轮换性，只需计算第一卦限的部分$\Sigma_1$即可\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=8\iint_{\Sigma_1}(x^2+y^2)\mathrm{d}S=8\iint_{D_1}(x+y)^2\sqrt{1+z_x^2+z_y^2}\,\mathrm{d}x\mathrm{d}y=8\sqrt3\iint_{D_1}(x+y)^2\,\mathrm{d}x\mathrm{d}y\\&=8\sqrt3\int_0^1\mathrm{d}x\int_0^{1-x}(x+y)^2\,\mathrm{d}y=2\sqrt3.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(12)}{被积函数展开，由于积分域的对称性，奇函数的项全为零，再用轮换性就可以简化计算\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\iint_\Sigma(a^2x^2+b^2y^2+c^2z^2+d^2)\mathrm{d}S\\&=\frac13\iint_\Sigma\left[a^2(x^2+y^2+z^2)+b^2(x^2+y^2+z^2)+c^2(x^2+y^2+z^2)+3d^2\right]\mathrm{d}S\\&=\frac13\left[(a^2+b^2+c^2)R^2+3d^2\right]\iint_\Sigma\mathrm{d}S=\frac{4\pi R^4}{3}\left[(a^2+b^2+c^2)\right]+4\pi R^2d^2.\end{aligned}}
+
+\end{gsqsubflow}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{设抛物面 $z=\frac{1}{2}(x^{2}+y^{2})\;(0 \le z \le 1)$ 的面密度为 $\rho(x,y,z)=z$，试求其质量\gsqstop{}}
+\gsqanswer{$\dfrac\pi{15}(12\sqrt3+2)$\gsqstop{}}
+\gsqsolutiondisp{\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\,\mathrm{d}x\mathrm{d}y=\sqrt{1+x^2+y^2}\,\mathrm{d}x\mathrm{d}y.}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}m&=\iint_\Sigma\rho(x,y)\mathrm{d}S=\iint_\Sigma z\,\mathrm{d}S=\frac12\iint_{x^2+y^2\leqslant2}(x^2+y^2)\sqrt{1+x^2+y^2}\,\mathrm{d}x\mathrm{d}y\\&=\frac12\int_0^{2\pi}\mathrm{d}\theta\int_0^{\sqrt2}\rho^3\sqrt{1+\rho^2}\,\mathrm{d}\rho=\pi\int_0^{\sqrt2}\rho^3\sqrt{1+\rho^2}\,\mathrm{d}\rho\xlongequal{\text{令 }\rho=\tan t}\pi\int_0^{\arctan\sqrt2}(\sec t\cdot\tan t)^3\,\mathrm{d}t\\&=\pi\int_0^{\arctan\sqrt2}\sec^2t(\sec^2t-1)\,\mathrm{d}\sec t=\pi\left(\frac{\sec^5t}{5}-\frac{\sec^3t}{3}\right)_0^{\arctan\sqrt2}=\frac{\pi}{15}\left(12\sqrt3+2\right)\gsqstop{}\end{aligned}}
+\end{gsqpairstart}

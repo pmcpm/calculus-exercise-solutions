@@ -1,0 +1,219 @@
+% !TEX root = ../../preview/xiti5-2.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 5-2 —— 参考 PDF p.213 中部–p.220 中部
+%% 习题 5-2 —— 教材 p.349–351（物理页 363–365）
+\gsqsection{1}{5-2}{By.gwx}
+\gsqeditor{本节主要介绍的部分可以分为三个板块：\gsqred{正项级数}及其审敛法、\gsqred{交错级数}及其审敛法、\gsqred{绝对收敛与条件收敛}\gsqstop{}}
+\gsqindentpara{\gsqred{正项级数审敛法有三种：比较审敛法、比值审敛法和根值审敛法\gsqstop{}}}
+\gsqindentpara{比较审敛法有两种：\gsqred{一种是比较形式，一种是极限形式}\gsqstop{} 无论是哪一种，其\gsqbblue{本质思路都是在估计级数一般项的衰减速度}，从而判断其敛散性\gsqstop{} 因此，比较审敛法的极限形式的本质就在于去找一般项的同阶或等价的无穷小\gsqstop{}}
+\gsqindentpara{换句话说，我们只需要找到一般项大概是一个什么量级就可以\gsqstop{} 比如，对于下面的级数，抓住分子、分母的最高次项，有}
+\gsqdisp{\sum_{n=1}^{\infty}\frac{114514n^{2}}{1919810n^{3}+2333n^{2}+6666},\qquad
+\frac{114514n^{2}}{1919810n^{3}+2333n^{2}+6666}\sim\frac{114514}{1919810}\cdot\frac1n\quad(n\to\infty).}
+\gsqindentpara{这里的一般项与 $\dfrac{1}{n}$ 同阶，而调和级数 $\dm{\sum_{n=1}^{\infty}\frac{1}{n}}$ 发散，那么和它同阶的正项级数自然也发散\gsqstop{} 常用的比较对象有\gsqred{等比级数和 $p$ 级数}，因此\gsqred{需要大家掌握常见参照物级数的敛散性}\gsqstop{}}
+\gsqindentpara{在运用比值审敛法无效时，可以运用拉阿贝判别法、贝特朗判别法进行审敛，不过这种方法一般不常用，一般题目都可以换其他的方法进行审敛\gsqstop{}}
+\gsqindentpara{运用比较判别法，需要对一些常见的数项级数的敛散性很熟悉\gsqstop{} 注意，无论是上述的哪种判别法，应用的对象都是正项级数，若非正项级数，则需要考虑其他审敛法\gsqstop{}}
+\gsqindentpara{交错级数审敛法特有的判别法只有莱布尼茨判别法\gsqstop{}}
+\gsqindentpara{绝对收敛和条件收敛是\gsqred{针对收敛级数的一对概念}，一般情况下只会要求判断级数是绝对收敛还是条件收敛\gsqstop{}}
+\gsqindentpara{针对部分难题，会利用级数绝对收敛的特性，运用柯西(Cauchy)乘积求解部分特殊级数的和\gsqstop{}}
+\gsqindentpara{一般而言，在\gsqred{判断数项级数审敛性}的时候，首先先判断是正项级数还是交错级数，再采取相应的审敛法判断敛散性\gsqstop{} 如果在这些方法都不奏效的情况下，可以运用级数审敛性的定义——\gsqred{柯西审敛法}或部分和的极限进行判断\gsqstop{} 如果是针对竞赛题和难题，则需要考虑 A-D 判别法、\gsqred{积分审敛法}等特殊的方法\gsqstop{}}
+\par\gsqclearwrap
+\begin{gsqconclusion}[46]{Raabe 和 Bertrand 判别法}
+\gsqpara{如果比值审敛法和根值审敛法失效，可以运用 Raabe 判别法判断，不行的话可以运用 Bertrand 判别法，如果都失效，还是老实用比较审敛法吧\gsqstop{} 需要指出，\gsqred{这两种判别法也有失效的情况}，而且这两个判别法对极限的熟练程度要求较高，\gsqred{建议尽量运用比较审敛法}\gsqstop{}}
+\begin{gsqbox}
+\gsqpara{\gsqred{\textbf{Raabe 判别法：}}}
+\gsqpara{设 $\dm{\sum_{n=1}^{\infty}x_{n}(x_{n}\neq0)}$ 为正项级数，$\dm{\lim_{n\to\infty}n\left(\frac{x_{n}}{x_{n+1}}-1\right)=r}$，则：}
+\gsqpara{(1) 当 $r>1$ 时，级数 $\dm{\sum_{n=1}^{\infty}x_{n}}$ 绝对收敛；}
+\gsqpara{(2) 当 $r<1$ 时，级数 $\dm{\sum_{n=1}^{\infty}x_{n}}$ 发散\gsqstop{}}
+\gsqpara{\gsqred{\textbf{Bertrand 判别法：}}}
+\gsqpara{设 $\dm{\sum_{n=1}^{\infty}x_{n}(x_{n}\neq0)}$ 为正项级数，$\dm{\lim_{n\to\infty}(\ln n)\left[n\left(\frac{x_{n}}{x_{n+1}}-1\right)-1\right]=r}$，则：}
+\gsqpara{(1) 当 $r>1$ 时，级数 $\dm{\sum_{n=1}^{\infty}x_{n}}$ 收敛；}
+\gsqpara{(2) 当 $r<1$ 时，级数 $\dm{\sum_{n=1}^{\infty}x_{n}}$ 发散\gsqstop{}}
+\end{gsqbox}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[47]{积分审敛法}
+\begin{gsqbox}
+\gsqpara{设 $f(x)\geqslant0$，$a_{1}=a$，$a_{n}\to+\infty$，$u_{n}=\dm{\int_{a_{n}}^{a_{n+1}}f(x)\mathrm{d}x\ (n=1,2,\ldots)}$，则反常积分 $\dm{\int_{a}^{+\infty}f(x)\mathrm{d}x}$ 与正项级数 $\dm{\sum_{n=1}^{\infty}u_{n}}$ 同时收敛或同时发散于 $+\infty$，且}
+\gsqdisp{\int_{a}^{+\infty}f(x)\mathrm{d}x=\sum_{n=1}^{\infty}u_{n}=\sum_{n=1}^{\infty}\int_{a_{n}}^{a_{n+1}}f(x)\mathrm{d}x.}
+\gsqpara{特殊地，当 $f(x)$\gsqred{单调减少}时，取 $a_{n}=n$，则}
+\gsqdisp{\text{反常积分}\ \int_{a}^{+\infty}f(x)\mathrm{d}x\ \text{与正项级数}\ \sum_{n=N}^{\infty}f(n)(N=[a]+1)\ \text{同时收敛或同时发散\gsqstop{}}}
+\end{gsqbox}
+\gsqsuppexample{01}{2023-2024 校内数学竞赛}{判断正项级数 $\dm{\sum_{n=2}^{\infty}\frac{1}{n\ln n}}$ 的敛散性\gsqstop{}}
+\gsqanswer{发散}
+\gsqsolutionmarknote{由于 $\dm{f(x)=\frac{1}{x\ln x}}$($x\geqslant2$) 单调递减，故 $\dm{\sum_{n=2}^{\infty}\frac{1}{n\ln n}}$ 与 $\dm{\int_{2}^{+\infty}\frac{1}{x\ln x}\mathrm{d}x}$ 同敛散\gsqstop{}}
+\gsqpara{由于 $\dm{\int_{2}^{+\infty}\frac{1}{x\ln x}\mathrm{d}x=\int_{2}^{+\infty}\frac{1}{\ln x}\mathrm{d}(\ln x)=\int_{\ln2}^{+\infty}\frac{1}{t}\mathrm{d}t=+\infty}$ 故该反常积分发散，}
+\gsqpara{即 $\dm{\sum_{n=2}^{\infty}\frac{1}{n\ln n}}$ 发散\gsqstop{}}
+\gsqeditornote{这个反常积分也可以用前面\gsqsuppref{44} 提到的 $p,q$ 积分快速判断\gsqstop{}}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{用比较审敛法判断下列级数的敛散性\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\sum\limits_{n=1}^{\infty}\frac{1}{4n+1}}$；}{2}{$\dm{\sum\limits_{n=1}^{\infty}\frac{1}{(n+1)(3n+2)}}$；}
+\gsqgridtwo{3}{$\dm{\sum\limits_{n=1}^{\infty}\frac{n}{(n+1)(n+2)}}$；}{4}{$\dm{\sum\limits_{n=1}^{\infty}\sin\frac{\pi}{2^{n}}}$；}
+\gsqgridtwo{5}{$\dm{\sum\limits_{n=1}^{\infty}\sin\frac{\pi}{n\sqrt[n]{n}}}$；}{6}{$\dm{\sum\limits_{n=1}^{\infty}\frac{\sqrt{n}+1}{2^{n}\sqrt{n}}}$；}
+\gsqgridtwo{7}{$\dm{\sum\limits_{n=1}^{\infty}(\sqrt{n}+1)\ln\left(1+\frac{1}{n^{2}}\right)}$；}{8}{$\dm{\sum\limits_{n=1}^{\infty}\frac{a^{n}}{1+a^{2n}}}\quad(a>0)$\gsqstop{}}
+\gsqanswer{(1)、(3)、(5) 发散；(2)、(4)、(6)、(7) 收敛；(8) 当 $a=1$ 时发散，其余情形收敛\gsqstop{}}
+\gsqnotice{常用的比较对象有 $p$ 级数、调和级数和等比级数\gsqstop{}正项级数若逐项不小于发散级数，则发散；若逐项不大于收敛级数，则收敛\gsqstop{}}
+\gsqsolutionlead{下面按照各级数一般项的数量级选择比较对象\gsqstop{}}{}
+\gsqsub{(1)}{$n\to\infty$，$\dm{\frac{1}{4n+1}\sim\frac{1}{4n}}$，而调和级数 $\dm{\sum_{n=1}^{\infty}\frac{1}{4n}}$ 发散，因此原级数发散\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$n\to\infty$，$\dm{\frac{1}{(n+1)(3n+2)}\sim\frac{1}{3n^{2}}}$，由于 $\dm{\sum_{n=1}^{\infty}\frac{1}{3n^{2}}}$ 收敛，则 $\dm{\sum_{n=1}^{\infty}\frac{1}{(n+1)(3n+2)}}$ 收敛\gsqstop{}}
+\gsqsub{(3)}{$n\to\infty$，$\dm{\frac{n}{(n+1)(n+2)}\sim\frac{1}{n}}$，而调和级数 $\dm{\sum_{n=1}^{\infty}\frac{1}{n}}$ 发散，因此原级数发散\gsqstop{}}
+\gsqsub{(4)}{$n\to\infty$，$\dm{\sin\frac{\pi}{2^{n}}\sim\frac{\pi}{2^{n}}}$，而等比级数 $\dm{\sum_{n=1}^{\infty}\frac{\pi}{2^{n}}(|q|<1)}$ 收敛，因此 $\dm{\sum_{n=1}^{\infty}\sin\frac{\pi}{2^{n}}}$ 收敛\gsqstop{}}
+\gsqsub{(5)}{由于 $\dm{\lim_{n\to\infty}\frac{\sin\frac{\pi}{n\sqrt[n]{n}}}{\frac{\pi}{n}}=\lim_{n\to\infty}\frac{1}{\sqrt[n]{n}}=1}$，而调和级数 $\dm{\sum_{n=1}^{\infty}\frac{\pi}{n}}$ 发散，故 $\dm{\sum_{n=1}^{\infty}\sin\frac{\pi}{n\sqrt[n]{n}}}$ 发散\gsqstop{}}
+\gsqsub{(6)}{由于 $\dm{\sum_{n=1}^{\infty}\frac{\sqrt{n}+1}{2^{n}\sqrt{n}}=\sum_{n=1}^{\infty}\frac{1}{2^{n}}+\sum_{n=1}^{\infty}\frac{1}{2^{n}\sqrt{n}}\leqslant\sum_{n=1}^{\infty}\frac{1}{2^{n}}+\sum_{n=1}^{\infty}\frac{1}{2^{n}}=\sum_{n=1}^{\infty}\frac{1}{2^{n-1}}=2}$，故收敛\gsqstop{}}
+\gsqsub{(7)}{由于 $n\to\infty$，$\dm{(\sqrt{n}+1)\ln\left(1+\frac{1}{n^{2}}\right)\sim\frac{\sqrt{n}+1}{n^{2}}=O\left(\frac{1}{n^{\frac{3}{2}}}\right)}$，而 $\dm{\sum_{n=1}^{\infty}\frac{1}{n^{\frac{3}{2}}}}$ 显然收敛，故原级数收敛\gsqstop{}}
+\gsqsub{(8)}{{\gsqsongfont \gsqrefnumcircle{1}}当 $a=1$ 时，$\dm{\sum_{n=1}^{\infty}\frac{a^{n}}{1+a^{2n}}=\sum_{n=1}^{\infty}\frac{1}{2}\to\infty}$，此时级数发散；}
+\begin{gsqsubflow}
+\gsqpara{{\gsqsongfont \gsqrefnumcircle{2}}当 $0<a<1$ 时，$\dm{\sum_{n=1}^{\infty}\frac{a^{n}}{1+a^{2n}}\leqslant\sum_{n=1}^{\infty}a^{n}=\frac{a}{1-a}}$，此时级数收敛；}
+\gsqpara{{\gsqsongfont \gsqrefnumcircle{3}}当 $a>1$ 时，$\dm{\sum_{n=1}^{\infty}\frac{a^{n}}{1+a^{2n}}\leqslant\sum_{n=1}^{\infty}\frac{a^{n}}{a^{2n}}=\sum_{n=1}^{\infty}\left(\frac{1}{a}\right)^{n}=\frac{\frac{1}{a}}{1-\frac{1}{a}}=\frac{1}{a-1}}$，此时级数收敛\gsqstop{}}
+\gsqpara{综上，当 $a=1$ 时，级数发散；当 $a\neq1$ 时，级数收敛\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{用比值审敛法判别下列级数的敛散性\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\sum\limits_{n=1}^{\infty}\frac{n^{3}}{3^{n}}}$；}{2}{$\dm{\sum\limits_{n=1}^{\infty}\frac{n!}{5^{n}}}$；}
+\gsqgridtwo{3}{$\dm{\sum\limits_{n=1}^{\infty}n\sin\frac{\pi}{2^{n}}}$；}{4}{$\dm{\sum\limits_{n=1}^{\infty}\frac{2^{n}n!}{n^{n}}}$；}
+\gsqgridtwo{5}{$\dm{\sum\limits_{n=1}^{\infty}\frac{n!}{n}}$；}{6}{$\dm{\sum\limits_{n=1}^{\infty}\frac{n!}{(2n-1)!!}}$\gsqstop{}}
+\gsqanswer{(2)、(5) 发散，其余收敛\gsqstop{}}
+\gsqsolutionmarknote{用正项级数的比值审敛法，即达朗贝尔（d'Alembert）比值审敛法\gsqstop{}}
+\gsqnotice{要取后一项与前一项的比值，再将其极限与 $1$ 比较\gsqstop{}}
+\gsqeditornote{比值审敛法失效时，还可以尝试拉阿贝（Raabe）审敛法和贝特朗（Bertrand）审敛法，其他方法还有 A-D 判别法等\gsqstop{}}
+\gsqsub{(1)}{由于 $\dm{\lim_{n\to\infty}\frac{u_{n+1}}{u_{n}}=\lim_{n\to\infty}\frac{(n+1)^{3}}{3^{n+1}}\cdot\frac{3^{n}}{n^{3}}=\frac{1}{3}<1}$，故 $\dm{\sum_{n=1}^{\infty}\frac{n^{3}}{3^{n}}}$ 收敛\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{由于 $\dm{\lim_{n\to\infty}\frac{(n+1)!}{5^{n+1}}\cdot\frac{5^{n}}{n!}=\lim_{n\to\infty}\frac{n+1}{5}=\infty}$，故 $\dm{\sum_{n=1}^{\infty}\frac{n!}{5^{n}}}$ 发散\gsqstop{}}
+\gsqsub{(3)}{$\dm{\begin{aligned}[t]\lim_{n\to\infty}\frac{(n+1)\sin\frac{\pi}{2^{n+1}}}{n\sin\frac{\pi}{2^{n}}}&=\lim_{n\to\infty}\frac{\sin\frac{\pi}{2^{n+1}}}{\sin\frac{\pi}{2^{n}}}\\&=\lim_{n\to\infty}\frac{\frac{\pi}{2^{n+1}}}{\frac{\pi}{2^{n}}}=\frac{1}{2}<1\end{aligned}}$}
+\begin{gsqsubflow}\gsqpara{故 $\dm{\sum_{n=1}^{\infty}n\sin\frac{\pi}{2^{n}}}$ 收敛\gsqstop{}}\end{gsqsubflow}
+\gsqsub{(4)}{$\dm{\begin{aligned}[t]\lim_{n\to\infty}\frac{2^{n+1}(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^{n}}{2^{n}n!}&=\lim_{n\to\infty}\frac{2n^{n}}{(n+1)^{n}}=\lim_{n\to\infty}2\left(\frac{n}{n+1}\right)^{n}\\&=2\lim_{n\to\infty}{\mathrm{e}}^{n\ln\frac{n}{n+1}}=\frac{2}{{\mathrm{e}}}<1\end{aligned}}$}
+\begin{gsqsubflow}\gsqpara{故 $\dm{\sum_{n=1}^{\infty}\frac{2^{n}n!}{n^{n}}}$ 收敛\gsqstop{}}\end{gsqsubflow}
+\gsqsub{(5)}{由于 $\dm{\lim_{n\to\infty}\frac{(n+1)!}{n+1}\cdot\frac{n}{n!}=\lim_{n\to\infty}n=\infty}$，故 $\dm{\sum_{n=1}^{\infty}\frac{n!}{n}}$ 发散\gsqstop{}}
+\gsqsub{(6)}{由于 $\dm{\lim_{n\to\infty}\frac{(n+1)!}{(2n+1)!!}\cdot\frac{(2n-1)!!}{n!}=\lim_{n\to\infty}\frac{n+1}{2n+1}=\frac{1}{2}<1}$，故 $\dm{\sum_{n=1}^{\infty}\frac{n!}{(2n-1)!!}}$ 收敛\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{用根值审敛法判别下列级数的敛散性\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\sum\limits_{n=1}^{\infty}(\sqrt[n]{3}-1)^{n}}$；}{2}{$\dm{\sum\limits_{n=1}^{\infty}\left(\frac{n}{2n-1}\right)^{2n+1}}$；}
+\gsqgridtwo{3}{$\dm{\sum\limits_{n=1}^{\infty}\frac{a}{[\ln(1+n)]^{n}}}\quad(a>0)$；}{4}{$\dm{\sum\limits_{n=1}^{\infty}\left(2n\sin\frac{1}{n}\right)^{\frac{n}{2}}}$；}
+\gsqgridone{5}{$\dm{\sum\limits_{n=1}^{\infty}\left(\frac{n}{n+1}\right)^{n^{2}}}$\gsqstop{}}
+\gsqanswer{(4) 发散，其余收敛\gsqstop{}}
+\gsqsolutionmarknote{正项级数的根值审敛法，即柯西(Cauchy)根值审敛法\gsqstop{}}
+\gsqpara{重要极限：$\dm{\lim_{n\to\infty}\sqrt[n]{n}=\lim_{n\to\infty}{\mathrm{e}}^{\frac{\ln n}{n}}={\mathrm{e}}^{{\displaystyle \lim_{n\to\infty}}\,\frac{\ln n}{n}}=1\,,\quad\lim_{n\to\infty}\sqrt[n]{a}=1(a>0)}$}
+\end{gsqpairstart}
+\gsqsubdisp{(1)}{\lim_{n\to\infty}\sqrt[n]{\left(\sqrt[n]{3}-1\right)^{n}}=\lim_{n\to\infty}\sqrt[n]{3}-1=0<1.}
+\begin{gsqsubflow}\gsqpara{故 $\dm{\sum_{n=1}^{\infty}\left(\sqrt[n]{3}-1\right)^{n}}$ 收敛\gsqstop{}}\end{gsqsubflow}
+\gsqsubdisp{(2)}{\lim_{n\to\infty}\sqrt[n]{\left(\frac{n}{2n-1}\right)^{2n+1}}=\lim_{n\to\infty}\left(\frac{n}{2n-1}\right)^{2}=\left(\frac{1}{2}\right)^{2}=\frac{1}{4}<1.}
+\begin{gsqsubflow}\gsqpara{故 $\dm{\sum_{n=1}^{\infty}\left(\frac{n}{2n-1}\right)^{2n+1}}$ 收敛\gsqstop{}}\end{gsqsubflow}
+\gsqsubdisp{(3)}{\lim_{n\to\infty}\sqrt[n]{\frac{a}{[\ln(1+n)]^{n}}}=\lim_{n\to\infty}\frac{1}{\ln(1+n)}=0<1.}
+\begin{gsqsubflow}\gsqpara{故 $\dm{\sum_{n=1}^{\infty}\frac{a}{[\ln(1+n)]^{n}}}$ 收敛\gsqstop{}}\end{gsqsubflow}
+\gsqsubdisp{(4)}{\lim_{n\to\infty}\sqrt[n]{\left(2n\sin\frac{1}{n}\right)^{\frac{n}{2}}}=\lim_{n\to\infty}\left(2n\sin\frac{1}{n}\right)^{\frac{1}{2}}=\lim_{n\to\infty}\left(\frac{2\sin\frac{1}{n}}{\frac{1}{n}}\right)^{\frac{1}{2}}=\sqrt{2}>1.}
+\begin{gsqsubflow}\gsqpara{故 $\dm{\sum_{n=1}^{\infty}\left(2n\sin\frac{1}{n}\right)^{\frac{n}{2}}}$ 发散\gsqstop{}}\end{gsqsubflow}
+\gsqsubdisp{(5)}{\lim_{n\to\infty}\sqrt[n]{\left(\frac{n}{n+1}\right)^{n^{2}}}=\lim_{n\to\infty}\left(\frac{n}{n+1}\right)^{n}=\lim_{n\to\infty}{\mathrm{e}}^{n\ln\left(1-\frac{1}{n+1}\right)}=\lim_{n\to\infty}{\mathrm{e}}^{-\frac{n}{n+1}}=\frac{1}{{\mathrm{e}}}<1.}
+\begin{gsqsubflow}\gsqpara{故 $\dm{\sum_{n=1}^{\infty}\left(\frac{n}{n+1}\right)^{n^{2}}}$ 收敛\gsqstop{}}\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{用适当的方法判别下列级数的敛散性\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\sum\limits_{n=1}^{\infty}\frac{1}{an+b}}\quad(a>0,\ b>0)$；}{2}{$\dm{\sum\limits_{n=1}^{\infty}n\left(\frac{4}{5}\right)^{n}}$；}
+\gsqgridtwo{3}{$\dm{\sum\limits_{n=1}^{\infty}\frac{n^{3}}{n!}}$；}{4}{$\dm{\sum\limits_{n=1}^{\infty}\left[\frac{n(\sqrt[n]{{\mathrm{e}}}-1)}{2}\right]^{n}}$；}
+\gsqgridone{5}{$\dm{\sum\limits_{n=1}^{\infty}\frac{1+a^{n}}{1+b^{n}}}\quad(a>0,\ b>0)$\gsqstop{}}
+\gsqanswer{(1) 发散；(2)–(4) 收敛；(5) 当且仅当 $b>1$ 且 $0<a<b$ 时收敛\gsqstop{}}
+\gsqnotice{本题需要运用适当的方法判别级数审敛性\gsqstop{} 在运用审敛法判断级数审敛性时，需要先确认是否为正项级数\gsqstop{} 如果是正项级数，可以运用比较判别法、比值判别法和根值判别法；如果为交错级数，可以运用莱布尼兹判别法判断审敛性；如果都不是，可以运用级数收敛的定义进行判断，即判断部分和数列极限是否存在\gsqstop{}}
+\gsqsolutionmarknote{首先，对五个级数进行判断，(1)(2)(3)(4)(5)均为正项级数}
+
+\end{gsqpairstart}
+\gsqsub{(1)}{由于 $\dm{\lim_{n\to\infty}\frac{\frac{1}{an+b}}{\frac{1}{n}}=\frac{1}{a}>0}$，故 $\dm{\sum_{n=1}^{\infty}\frac{1}{an+b}}$ 和 $\dm{\sum_{n=1}^{\infty}\frac{1}{n}}$ 同敛散，故该级数发散\gsqstop{}}
+\gsqsub{(2)}{由于 $\dm{\lim_{n\to\infty}\sqrt[n]{n\left(\frac{4}{5}\right)^{n}}=\lim_{n\to\infty}\sqrt[n]{n}\cdot\frac{4}{5}=\frac{4}{5}<1}$，故该级数收敛\gsqstop{}}
+\gsqsub{(3)}{由于 $\dm{\lim_{n\to\infty}\frac{(n+1)^{3}}{(n+1)!}\cdot\frac{n!}{n^{3}}=\lim_{n\to\infty}\left(\frac{n+1}{n}\right)^{2}\cdot\frac{1}{n}=0}$，故该级数收敛\gsqstop{}}
+\gsqsub{(4)}{由于 $\dm{\lim_{n\to\infty}\sqrt[n]{\left[\frac{n\left(\sqrt[n]{{\mathrm{e}}}-1\right)}{2}\right]^{n}}=\lim_{n\to\infty}\frac{n\left({\mathrm{e}}^{\frac{1}{n}}-1\right)}{2}=\frac{1}{2}<1}$，故该级数收敛\gsqstop{}}
+\gsqsub{(5)}{{\gsqsongfont \gsqrefnumcircle{1}}当 $a>1$，$b>1$ 时：$\dm{\lim_{n\to\infty}\frac{u_{n+1}}{u_{n}}=\lim_{n\to\infty}\frac{1+a^{n+1}}{1+b^{n+1}}\cdot\frac{1+b^{n}}{1+a^{n}}=\frac{a}{b}}$，}
+\begin{gsqsubflow}
+\gsqpara{{\gsqsongfont Ⅰ}\gsqstop{} 当 $a>b$ 时，$\dm{\lim_{n\to\infty}\frac{u_{n+1}}{u_{n}}=\frac{a}{b}>1}$，该级数发散；}
+\gsqpara{{\gsqsongfont Ⅱ}\gsqstop{} 当 $a<b$ 时，$\dm{\lim_{n\to\infty}\frac{u_{n+1}}{u_{n}}=\frac{a}{b}<1}$，该级数收敛；}
+\gsqpara{{\gsqsongfont Ⅲ}\gsqstop{} 当 $a=b$ 时，此时不能用比值审敛，但 $\dm{\sum_{n=1}^{\infty}\frac{1+a^{n}}{1+b^{n}}=\sum_{n=1}^{\infty}1}$ 显然发散；}
+\gsqpara{{\gsqsongfont \gsqrefnumcircle{2}}当 $a>1$，$0<b<1$ 时，$\dm{\lim_{n\to\infty}\frac{u_{n+1}}{u_{n}}=\lim_{n\to\infty}\frac{1+a^{n+1}}{1+b^{n+1}}\cdot\frac{1+b^{n}}{1+a^{n}}=a>1}$，该级数发散；}
+\gsqpara{{\gsqsongfont \gsqrefnumcircle{3}}当 $0<a<1$，$b>1$ 时，$\dm{\lim_{n\to\infty}\frac{u_{n+1}}{u_{n}}=\lim_{n\to\infty}\frac{1+a^{n+1}}{1+b^{n+1}}\cdot\frac{1+b^{n}}{1+a^{n}}=\frac{1}{b}<1}$，该级数收敛；}
+\gsqpara{{\gsqsongfont \gsqrefnumcircle{4}}当 $0<a<1$，$0<b<1$ 时，$\dm{\lim_{n\to\infty}\frac{u_{n+1}}{u_{n}}=\lim_{n\to\infty}\frac{1+a^{n+1}}{1+b^{n+1}}\cdot\frac{1+b^{n}}{1+a^{n}}=1}$，此时无法用比值审敛法判断敛散性，但此时 $\dm{\frac{1+a^{n}}{1+b^{n}}>\frac{1+a^{n}}{1+1}=\frac{1}{2}+\frac{a^{n}}{2}}$，而 $\dm{\sum_{n=1}^{\infty}\frac{1}{2}}$ 发散，公比为 $a$ 的等比级数 $\dm{\sum_{n=1}^{\infty}\frac{a^{n}}{2}}$ 收敛，所以此时级数发散\gsqstop{}}
+\gsqpara{综上，当 $b>1$，$0<a<b$ 时，该级数收敛；其余情形发散\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{判别下列级数是否收敛，如果收敛，是条件收敛还是绝对收敛？}
+\gsqgridtwo{1}{$\dm{\sum\limits_{n=1}^{\infty}\frac{(-1)^{n}}{\sqrt{n}}}$；}{2}{$\dm{\sum\limits_{n=1}^{\infty}\frac{(-1)^{n}n}{3^{n}}}$；}
+\gsqgridtwo{3}{$\dm{\sum\limits_{n=1}^{\infty}(-1)^{n+1}\sin\frac{1}{n}}$；}{4}{$\dm{\sum\limits_{n=1}^{\infty}(-1)^{n+1}\left(1-\cos\frac{1}{n}\right)}$；}
+\gsqgridtwo{5}{$\dm{\sum\limits_{n=1}^{\infty}\left[(-1)^{n+1}\frac{1}{n}-\frac{1}{n^{2}+1}\right]}$；}{6}{$\dm{\sum\limits_{n=1}^{\infty}\frac{(-1)^{n}2^{n}}{n!}}$\gsqstop{}}
+\gsqanswer{(1)、(3)、(5) 条件收敛；(2)、(4)、(6) 绝对收敛\gsqstop{}}
+\gsqsolutionmarknote{按照绝对收敛和条件收敛的定义判断即可\gsqstop{}}
+\gsqsubdisp{(1)}{\sum_{n=1}^{\infty}\frac{(-1)^{n}}{\sqrt{n}}}
+\begin{gsqsubflow}\gsqpara{为交错级数，根据莱布尼兹审敛法：$\dm{\lim_{n\to\infty}\frac{1}{\sqrt{n}}=0\,,\quad\frac{1}{\sqrt{n+1}}<\frac{1}{\sqrt{n}}}$}\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{所以该级数收敛\gsqstop{} 又由于 $p$ 级数的特点，$\dm{\sum_{n=1}^{\infty}\frac{1}{\sqrt{n}}}$ 发散，故该级数条件收敛；}
+\end{gsqsubflow}
+\gsqsubdisp{(2)}{\sum_{n=1}^{\infty}\frac{(-1)^{n}n}{3^{n}}}
+\begin{gsqsubflow}\gsqpara{为交错级数，根据莱布尼兹审敛法：$\dm{\lim_{n\to\infty}\frac{n}{3^{n}}=0\,,\quad\frac{n+1}{3^{n+1}}=\frac{n}{3^{n}}\cdot\frac{n+1}{3n}<\frac{n}{3^{n}}}$，}\end{gsqsubflow}
+\begin{gsqsubflow}
+\gsqpara{所以该级数收敛\gsqstop{} 又由于 $\dm{\lim_{n\to\infty}\frac{n+1}{3^{n+1}}\cdot\frac{3^{n}}{n}=\frac{1}{3}<1}$，则级数 $\dm{\sum_{n=1}^{\infty}\frac{n}{3^{n}}}$ 收敛，故该级数绝对收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(3)}{\sum_{n=1}^{\infty}(-1)^{n+1}\sin\frac{1}{n}}
+\begin{gsqsubflow}\gsqpara{为交错级数，由于 $\dm{\lim_{n\to\infty}\sin\frac{1}{n}=0\,,\quad\sin\frac{1}{n+1}<\sin\frac{1}{n}}$，所以级数收敛\gsqstop{}}\end{gsqsubflow}
+\begin{gsqsubflow}
+\gsqpara{由于 $\dm{\sum_{n=1}^{\infty}\sin\frac{1}{n}>\sum_{n=1}^{\infty}\frac{1}{n}-\frac{1}{6n^{3}}=\sum_{n=1}^{\infty}\frac{1}{n}-\sum_{n=1}^{\infty}\frac{1}{6n^{3}}}$，$\dm{\sum_{n=1}^{\infty}\frac{1}{n}}$ 发散，$\dm{\sum_{n=1}^{\infty}\frac{1}{6n^{3}}}$ 收敛，}
+\gsqpara{因此 $\dm{\sum_{n=1}^{\infty}\frac{1}{n}-\frac{1}{6n^{3}}}$ 发散，故级数 $\dm{\sum_{n=1}^{\infty}\sin\frac{1}{n}}$ 发散，从而原级数 $\dm{\sum_{n=1}^{\infty}(-1)^{n+1}\sin\frac{1}{n}}$ 条件收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(4)}{\sum_{n=1}^{\infty}(-1)^{n+1}\left(1-\cos\frac{1}{n}\right)}
+\begin{gsqsubflow}\gsqpara{为交错级数，而 $\dm{\lim_{n\to\infty}\left(1-\cos\frac{1}{n}\right)=0\,,\quad1-\cos\frac{1}{n+1}<1-\cos\frac{1}{n}}$，所以该级数收敛\gsqstop{}}\end{gsqsubflow}
+\begin{gsqsubflow}
+\gsqpara{又 $\dm{\sum_{n=1}^{\infty}\left(1-\cos\frac{1}{n}\right)<\sum_{n=1}^{\infty}\frac{1}{n^{2}}}$，而 $\dm{\sum_{n=1}^{\infty}\frac{1}{n^{2}}}$ 收敛，所以 $\dm{\sum_{n=1}^{\infty}\left(1-\cos\frac{1}{n}\right)}$ 收敛\gsqstop{}}
+\gsqpara{综上，$\dm{\sum_{n=1}^{\infty}(-1)^{n+1}\left(1-\cos\frac{1}{n}\right)}$ 绝对收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{$\dm{\sum_{n=1}^{\infty}\left[(-1)^{n+1}\frac{1}{n}-\frac{1}{n^{2}+1}\right]=\sum_{n=1}^{\infty}(-1)^{n+1}\frac{1}{n}-\sum_{n=1}^{\infty}\frac{1}{n^{2}+1}}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{注意到 $\left\{\dfrac{1}{n}\right\}$ 单调递减且 $\displaystyle\lim_{n\to\infty}\dfrac{1}{n}=0$，由莱布尼茨审敛法可知，等式右边的第一个级数收敛\gsqstop{} 又由比较审敛法，第二个级数也收敛，所以原级数收敛\gsqstop{}}
+\gsqpara{再看绝对值级数，有}
+\gsqdisp{\sum_{n=1}^{\infty}\left|(-1)^{n+1}\frac{1}{n}-\frac{1}{n^{2}+1}\right|
+=\sum_{n=1}^{\infty}\left[\frac{1}{n}-\frac{(-1)^{n+1}}{n^{2}+1}\right].}
+\gsqpara{调和级数 $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n}$ 发散，而 $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^{2}+1}$ 由莱布尼茨审敛法可知收敛，因此绝对值级数发散\gsqstop{} 综上，原级数条件收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(6)}{\sum_{n=1}^{\infty}\frac{(-1)^{n}2^{n}}{n!}}
+\begin{gsqsubflow}\gsqpara{为交错级数，且有 $\dm{\lim_{n\to\infty}\frac{2^{n}}{n!}=0\,,\quad\frac{2^{n+1}}{(n+1)!}\leqslant\frac{2^{n}}{n!}}$，所以原级数收敛\gsqstop{}}\end{gsqsubflow}
+\begin{gsqsubflow}
+\gsqpara{由于 $\dm{\lim_{n\to\infty}\frac{2^{n+1}}{(n+1)!}\cdot\frac{n!}{2^{n}}=\lim_{n\to\infty}\frac{2}{n+1}=0<1}$，所以 $\dm{\sum_{n=1}^{\infty}\frac{2^{n}}{n!}}$ 收敛\gsqstop{} 故 $\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n}2^{n}}{n!}}$ 绝对收敛\gsqstop{}}
+
+\end{gsqsubflow}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{如果正项级数 $\dm{\sum\limits_{n=1}^{\infty}a_{n}}$ 收敛，试证级数 $\dm{\sum\limits_{n=1}^{\infty}\frac{\sqrt{a_{n}}}{n}}$ 也收敛\gsqstop{}}
+\gsqsolutionmarknote{运用基本不等式配合比较不等式证明\gsqstop{}}
+\gsqpara{由于正项级数 $\dm{\sum_{n=1}^{\infty}a_{n}}$、$\dm{\sum_{n=1}^{\infty}\frac{1}{n^{2}}}$ 收敛，由于 $\dm{2\cdot\frac{1}{n}\cdot\sqrt{a_{n}}\leqslant\frac{1}{n^{2}}+a_{n}}$，由比较审敛法可得，}
+\end{gsqpairstart}
+\gsqpara{$\dm{\sum_{n=1}^{\infty}\frac{\sqrt{a_{n}}}{n}\leqslant\frac{1}{2}\left(\sum_{n=1}^{\infty}\frac{1}{n^{2}}+\sum_{n=1}^{\infty}a_{n}\right)}$，所以正项级数 $\dm{\sum_{n=1}^{\infty}\frac{\sqrt{a_{n}}}{n}}$ 收敛\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{设 $\dm{\sum\limits_{n=1}^{\infty}a_{n}^{+}}$、$\dm{\sum\limits_{n=1}^{\infty}a_{n}^{-}}$ 分别是收敛级数 $\dm{\sum\limits_{n=1}^{\infty}a_{n}}$ 的正部与负部，其中 $a_{n}^{+}=\dfrac{|a_{n}|+a_{n}}{2}$，$a_{n}^{-}=\dfrac{|a_{n}|-a_{n}}{2}$，证明：}
+\gsqgridone{1}{$\dm{\sum\limits_{n=1}^{\infty}a_{n}}$ 绝对收敛的充要条件是其正部与负部同时收敛；}
+\gsqgridone{2}{$\dm{\sum\limits_{n=1}^{\infty}a_{n}}$ 条件收敛的充要条件是其正部与负部同时发散\gsqstop{}}
+\gsqsolutionmarknote{在证明充分必要条件时，需要将充分性和必要性分开证明\gsqstop{}}
+\gsqsub{(1)}{先证必要性\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\sum_{n=1}^{\infty}a_{n}^{+}=\sum_{n=1}^{\infty}\frac{|a_{n}|+a_{n}}{2}=\frac{1}{2}\left(\sum_{n=1}^{\infty}a_{n}+\sum_{n=1}^{\infty}|a_{n}|\right);\quad\sum_{n=1}^{\infty}a_{n}^{-}=\sum_{n=1}^{\infty}\frac{|a_{n}|-a_{n}}{2}=\frac{1}{2}\left(\sum_{n=1}^{\infty}|a_{n}|-\sum_{n=1}^{\infty}a_{n}\right)\gsqstop{}}
+\gsqpara{由于 $\dm{\sum_{n=1}^{\infty}a_{n}}$ 绝对收敛，所以级数 $\dm{\sum_{n=1}^{\infty}a_{n}}$ 与 $\dm{\sum_{n=1}^{\infty}|a_{n}|}$ 收敛，故 $\dm{\sum_{n=1}^{\infty}a_{n}^{+}}$ 和 $\dm{\sum_{n=1}^{\infty}a_{n}^{-}}$ 同时收敛\gsqstop{}}
+\gsqpara{再证充分性\gsqstop{}}
+\gsqdisp{\sum_{n=1}^{\infty}a_{n}^{+}=\sum_{n=1}^{\infty}\frac{|a_{n}|+a_{n}}{2}=\frac{1}{2}\left(\sum_{n=1}^{\infty}a_{n}+\sum_{n=1}^{\infty}|a_{n}|\right);\quad\sum_{n=1}^{\infty}a_{n}^{-}=\sum_{n=1}^{\infty}\frac{|a_{n}|-a_{n}}{2}=\frac{1}{2}\left(\sum_{n=1}^{\infty}|a_{n}|-\sum_{n=1}^{\infty}a_{n}\right)\gsqstop{}}
+\gsqdisp{\text{所以}\ \sum_{n=1}^{\infty}a_{n}=\sum_{n=1}^{\infty}a_{n}^{+}-\sum_{n=1}^{\infty}a_{n}^{-}\,,\quad\sum_{n=1}^{\infty}|a_{n}|=\sum_{n=1}^{\infty}a_{n}^{+}+\sum_{n=1}^{\infty}a_{n}^{-}\,.}
+\gsqpara{又由于级数 $\dm{\sum_{n=1}^{\infty}a_{n}^{+}}$ 与 $\dm{\sum_{n=1}^{\infty}a_{n}^{-}}$ 同时收敛，故级数 $\dm{\sum_{n=1}^{\infty}a_{n}}$ 与 $\dm{\sum_{n=1}^{\infty}|a_{n}|}$ 收敛，级数 $\dm{\sum_{n=1}^{\infty}a_{n}}$ 绝对收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{先证必要性\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{由于 $\dm{\sum_{n=1}^{\infty}a_{n}}$ 条件收敛，故级数 $\dm{\sum_{n=1}^{\infty}a_{n}}$ 收敛，级数 $\dm{\sum_{n=1}^{\infty}|a_{n}|}$ 发散\gsqstop{}}
+\gsqdisp{\sum_{n=1}^{\infty}a_{n}^{+}=\sum_{n=1}^{\infty}\frac{|a_{n}|+a_{n}}{2}=\frac{1}{2}\left(\sum_{n=1}^{\infty}a_{n}+\sum_{n=1}^{\infty}|a_{n}|\right);\quad\sum_{n=1}^{\infty}a_{n}^{-}=\sum_{n=1}^{\infty}\frac{|a_{n}|-a_{n}}{2}=\frac{1}{2}\left(\sum_{n=1}^{\infty}|a_{n}|-\sum_{n=1}^{\infty}a_{n}\right)\gsqstop{}}
+\gsqpara{故 $\dm{\sum_{n=1}^{\infty}a_{n}^{+}}$ 和 $\dm{\sum_{n=1}^{\infty}a_{n}^{-}}$ 同时发散\gsqstop{} (发散 + 收敛 = 发散)}
+\gsqpara{再证充分性\gsqstop{}}
+\gsqdisp{\begin{aligned}\sum_{n=1}^{\infty}a_{n}^{+}&=\sum_{n=1}^{\infty}\frac{|a_{n}|+a_{n}}{2}=\frac{1}{2}\left(\sum_{n=1}^{\infty}a_{n}+\sum_{n=1}^{\infty}|a_{n}|\right)\quad\sum_{n=1}^{\infty}a_{n}^{-}=\sum_{n=1}^{\infty}\frac{|a_{n}|-a_{n}}{2}=\frac{1}{2}\left(\sum_{n=1}^{\infty}|a_{n}|-\sum_{n=1}^{\infty}a_{n}\right)\end{aligned}}
+\gsqpara{由于 $\dm{\sum_{n=1}^{\infty}a_{n}^{+}}$ 和 $\dm{\sum_{n=1}^{\infty}a_{n}^{-}}$ 同时发散，$\dm{\sum_{n=1}^{\infty}a_{n}}$ 收敛，}
+\gsqpara{若 $\dm{\sum_{n=1}^{\infty}|a_{n}|}$ 收敛，则 $\dm{\sum_{n=1}^{\infty}a_{n}^{+}=\frac{1}{2}\left(\sum_{n=1}^{\infty}a_{n}+\sum_{n=1}^{\infty}|a_{n}|\right)}$ 收敛，与 $\dm{\sum_{n=1}^{\infty}a_{n}^{+}}$ 发散相悖\gsqstop{} 故 $\dm{\sum_{n=1}^{\infty}|a_{n}|}$ 发散\gsqstop{}}
+\gsqpara{综上，$\dm{\sum_{n=1}^{\infty}a_{n}}$ 条件收敛\gsqstop{}}
+\end{gsqsubflow}

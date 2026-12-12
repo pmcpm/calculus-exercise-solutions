@@ -1,0 +1,265 @@
+% !TEX root = ../../preview/xiti7-5.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 7-5 —— 参考 PDF p.323 中–p.331 上
+\gsqsection{1}{7-5}{By.wjz}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{设 $\sin y+\mathrm{e}^{x}-xy^{2}=0$，求 $\dm{\frac{\mathrm{d}y}{\mathrm{d}x}}$\gsqstop{}}
+\gsqanswer{$\displaystyle \frac{\mathrm{d}y}{\mathrm{d}x}=\frac{y^2-\mathrm{e}^x}{\cos y-2xy}$\gsqstop{}}
+\gsqeditornote{隐函数求导的任何公式根本不用记，记了你们还容易混，会全微分的方法就可以了\gsqstop{}}
+\gsqsolutiondisp{F(x,y):=\sin y+{\mathrm{e}}^x-xy^2\Rightarrow\dm{\frac{\mathrm{d}y}{\mathrm{d}x}=-\frac{F_x(x,y)}{F_y(x,y)}=\frac{y^2-{\mathrm{e}}^x}{\cos y-2xy}}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{设 $\dm{\ln\sqrt{x^{2}+y^{2}}=\arctan\frac{y}{x}}$，求 $\dm{\frac{\mathrm{d}y}{\mathrm{d}x}}$\gsqstop{}}
+\gsqanswer{$\displaystyle \frac{\mathrm{d}y}{\mathrm{d}x}=\frac{x+y}{x-y}$\gsqstop{}}
+\gsqsolutiondisp{\gsqgreen{F(x,y):=\ln\sqrt{x^2+y^2}-\arctan\dfrac yx\Rightarrow\dm{\frac{\mathrm{d}y}{\mathrm{d}x}=-\frac{F_x(x,y)}{F_y(x,y)}=\frac{x+y}{x-y}}\gsqstop{}}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设 $\dm{\frac{x}{z}=\ln\frac{z}{y}}$，求 $\dm{\frac{\partial z}{\partial x}}$ 和 $\dm{\frac{\partial z}{\partial y}}$\gsqstop{}}
+\gsqanswer{$\displaystyle z_x=\frac{z}{x+z}$，$\displaystyle z_y=\frac{z^2}{y(x+z)}$\gsqstop{}}
+\gsqsolutiondisp{\gsqgreen{F(x,y,z):=\dfrac xz-\ln\dfrac zy\Rightarrow\dm{\frac{\partial z}{\partial x}=-\frac{F_x}{F_z}=\frac{z}{x+z},\quad\frac{\partial z}{\partial y}=-\frac{F_y}{F_z}=\frac{z^2}{y(x+z)}}\gsqstop{}}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{设 $x+2y+z-2\sqrt{xyz}=0$，求 $\dm{\frac{\partial z}{\partial x}}$ 和 $\dm{\frac{\partial z}{\partial y}}$\gsqstop{}}
+\gsqanswer{$\displaystyle z_x=\frac{yz-\sqrt{xyz}}{\sqrt{xyz}-xy}$，$\displaystyle z_y=\frac{xz-2\sqrt{xyz}}{\sqrt{xyz}-xy}$\gsqstop{}}
+\gsqsolutiondisp{\gsqgreen{F(x,y,z):=x+2y+z-2\sqrt{xyz}\Rightarrow\dm{\frac{\partial z}{\partial x}=-\frac{F_x}{F_z}=\frac{yz-\sqrt{xyz}}{\sqrt{xyz}-xy},\quad\frac{\partial z}{\partial y}=-\frac{F_y}{F_z}=\frac{xz-2\sqrt{xyz}}{\sqrt{xyz}-xy}}\gsqstop{}}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{设 $x=x(y,z)$，$y=y(x,z)$，$z=z(x,y)$ 都是由方程 $F(x,y,z)=0$ 所确定的具有连续偏导数的函数，证明：\gsqdisp{\frac{\partial x}{\partial y}\cdot\frac{\partial y}{\partial z}\cdot\frac{\partial z}{\partial x}=-1.}}
+\gsqsolutiondisp{\gsqgreen{\frac{\partial x}{\partial y}=-\frac{F_y}{F_x},\quad\frac{\partial y}{\partial z}=-\frac{F_z}{F_y},\quad\frac{\partial z}{\partial x}=-\frac{F_x}{F_z}\Rightarrow\frac{\partial x}{\partial y}\cdot\frac{\partial y}{\partial z}\cdot\frac{\partial z}{\partial x}=-1\gsqstop{}}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{求由方程 $2xz-2xyz+\ln(xyz)=0$ 所确定的函数 $z=f(x,y)$ 的全微分\gsqstop{}}
+\gsqsolutionlead{两边求全微分，得到}{}
+\end{gsqpairstart}
+\gsqdisp{2z\,\mathrm{d}x+2x\,\mathrm{d}z-2yz\,\mathrm{d}x-2xz\,\mathrm{d}y-2xy\,\mathrm{d}z+\frac{yz\,\mathrm{d}x+xz\,\mathrm{d}y+xy\,\mathrm{d}z}{xyz}=0}
+\gsqpara*{整理得到}
+\gsqdisp{\mathrm{d}z=-\frac zx\,\mathrm{d}x+\frac{z(2xyz-1)}{y(2xz-2xyz+1)}\mathrm{d}y}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{设 $F(u,v)$ 具有连续的偏导数，且 $F(x^{2}-y^{2},y^{2}-z^{2})=0$，求 $\dm{\frac{\partial z}{\partial x}}$ 和 $\dm{\frac{\partial z}{\partial y}}$\gsqstop{}}
+\gsqsolutionlead{两边求全微分，得到}{}
+\end{gsqpairstart}
+\gsqdisp{F_1'(2x\,\mathrm{d}x+2y\,\mathrm{d}y)+F_2'(2y\,\mathrm{d}y-2z\,\mathrm{d}z)=0}
+\gsqpara*{整理之，得到}
+\gsqdisp{\mathrm{d}z=\frac{xF_1'}{zF_2'}\mathrm{d}x+\frac{y(F_2'-F_1')}{zF_2'}\mathrm{d}y}
+\gsqpara*{所以}
+\gsqdisp{\frac{\partial z}{\partial x}=\frac{xF_1'}{zF_2'},\quad\frac{\partial z}{\partial y}=\frac{y(F_2'-F_1')}{zF_2'}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{设函数 $z=z(x,y)$ 由方程 $x-az=\varphi(y-bz)$ 所确定，其中 $\varphi(u)$ 有连续导数，$a,b$ 不全为零的常数，证明：\gsqdisp{a\frac{\partial z}{\partial x}+b\frac{\partial z}{\partial y}=1.}}
+\gsqeditornote{!!!!!所有微分全部启动启动启动启动}
+\gsqsolutionmarknote{分别对 $x$、$y$ 求偏导，其中 $\varphi'$ 取在 $y-bz$ 处，得到}
+\end{gsqpairstart}
+\gsqdisp{(a-b\varphi')z_x=1,\qquad (a-b\varphi')z_y=-\varphi'.}
+\gsqpara*{第一式表明 $a-b\varphi'\ne 0$，故}
+\gsqdisp{az_x+bz_y=\frac{a-b\varphi'}{a-b\varphi'}=1.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{设 $u=f(x,y,z)$，而 $z$ 由方程 $z^{5}+5xy+5z=1$ 所确定，其中 $f$ 具有连续偏导数，求 $\dm{\frac{\partial u}{\partial x}}$\gsqstop{}}
+\gsqeditornote{!!!!!所有微分全部启动启动启动启动}
+\gsqsolutionmarknote{对两个方程两边求全微分，得到}
+\end{gsqpairstart}
+\gsqdisp{\begin{cases}\mathrm{d}u=f_1'\mathrm{d}x+f_2'\mathrm{d}y+f_3'\mathrm{d}z\\5z^4\mathrm{d}z+5(x\,\mathrm{d}y+y\,\mathrm{d}x)+5\mathrm{d}z=0\end{cases}\gsqstop{}}
+\gsqpara*{由第二个方程，可以得到}
+\gsqdisp{\mathrm{d}z=-\frac{y\,\mathrm{d}x+x\,\mathrm{d}y}{z^4+1}}
+\gsqpara*{这样可以通过代入第一个方程消去 $\mathrm{d}z$，从而}
+\gsqdisp{\mathrm{d}u=f_1'\mathrm{d}x+f_2'\mathrm{d}y+f_3'\Bigl(-\frac{y\,\mathrm{d}x+x\,\mathrm{d}y}{z^4+1}\Bigr)}
+\gsqpara*{故}
+\gsqdisp{\frac{\partial u}{\partial x}=f_1'-\frac{f_3'y}{z^4+1}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{设 $F(u)$ 有连续导数，函数 $z=z(x,y)$ 由方程 $x+y+z=F(x^{2}+y^{2}+z^{2})$ 确定，证明：\gsqdisp{(y-z)\frac{\partial z}{\partial x}+(z-x)\frac{\partial z}{\partial y}=x-y.}}
+\gsqeditornote{!!!!!所有微分全部启动启动启动启动}
+\gsqsolutionmarknote{方程两边全微分，得到}
+\end{gsqpairstart}
+\gsqdisp{\mathrm{d}x+\mathrm{d}y+\mathrm{d}z=2(x\,\mathrm{d}x+y\,\mathrm{d}y+z\,\mathrm{d}z)F'}
+\gsqpara*{由第二个方程整理得到}
+\gsqdisp{\mathrm{d}z=\frac{2xF'-1}{1-2zF'}\mathrm{d}x+\frac{2yF'-1}{1-2zF'}\mathrm{d}y}
+\gsqpara*{所以}
+\gsqdisp{\frac{\partial z}{\partial x}=\frac{2xF'-1}{1-2zF'},\quad\frac{\partial z}{\partial y}=\frac{2yF'-1}{1-2zF'}}
+\gsqpara*{故}
+\gsqdisp{\begin{aligned}(y-z)\frac{\partial z}{\partial x}+(z-x)\frac{\partial z}{\partial y}&=\frac1{1-2zF'}[(y-z)(2xF'-1)+(z-x)(2yF'-1)]\\&=\frac1{1-2zF'}(2yzF'-2xzF'+x-y)\\&\xlongequal{\text{令 }z=F-x-y}(x-y)\frac{1-2FF'+2(x+y)F'}{1-2FF'+2(x+y)F'}=x-y.\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{设 $F(u,v)$ 具有连续的偏导数，函数 $z=z(x,y)$ 由方程 $\dm{F\left(x+\frac{z}{y},y+\frac{z}{x}\right)=0}$ 所确定，证明：\gsqdisp{x\frac{\partial z}{\partial x}+y\frac{\partial z}{\partial y}=z-xy.}}
+\gsqeditornote{!!!!!所有微分全部启动启动启动启动}
+\gsqsolutionmarknote{方程两边全微分，得到}
+\end{gsqpairstart}
+\gsqdisp{dF\Bigl(x+\frac zy,y+\frac zx\Bigr)=0\Rightarrow F_1'\Bigl(\mathrm{d}x+\frac{y\,\mathrm{d}z-z\,\mathrm{d}y}{y^2}\Bigr)+F_2'\Bigl(\mathrm{d}y+\frac{x\,\mathrm{d}z-z\,\mathrm{d}x}{x^2}\Bigr)=0}
+\gsqpara*{整理得到}
+\gsqdisp{\mathrm{d}z=-\frac1{\frac{F_1'}y+\frac{F_2'}x}\Bigl[\Bigl(F_1'-\frac z{x^2}F_2'\Bigr)\mathrm{d}x+\Bigl(F_2'-\frac z{y^2}F_1'\Bigr)\mathrm{d}y\Bigr]}
+\gsqpara*{所以}
+\gsqdisp{\frac{\partial z}{\partial x}=-\frac{F_1'-\frac z{x^2}F_2'}{\frac{F_1'}y+\frac{F_2'}x},\quad\frac{\partial z}{\partial y}=-\frac{F_2'-\frac z{y^2}F_1'}{\frac{F_1'}y+\frac{F_2'}x}\gsqstop{}}
+\gsqpara*{故}
+\gsqdisp{x\frac{\partial z}{\partial x}+y\frac{\partial z}{\partial y}=z-xy.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{设函数 $z=z(x,y)$ 由方程 $xz-y+\arctan y=0$ 所确定，求 $\dm{\frac{\partial^{2}z}{\partial x\partial y}}$\gsqstop{}}
+\gsqeditornote{!!!!!所有微分全部启动启动启动启动}
+\gsqsolutiondisp{z\,\mathrm{d}x+x\,\mathrm{d}z-\mathrm{d}y+\frac{\mathrm{d}y}{1+y^2}=0\Rightarrow \mathrm{d}z=\frac1x\Bigl(-z\,\mathrm{d}x+\frac{y^2}{1+y^2}\mathrm{d}y\Bigr),}
+\end{gsqpairstart}
+\gsqdisp{\Rightarrow\frac{\partial z}{\partial x}=-\frac zx,\quad\frac{\partial z}{\partial y}=\frac{y^2}{x(1+y^2)}\Rightarrow\frac{\partial^2 z}{\partial x\partial y}=-\frac1x\cdot\frac{\partial z}{\partial y}=-\frac{y^2}{x^2(1+y^2)}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{设 $z^{3}-3xyz=a^{3}$，求 $\dm{\frac{\partial^{2}z}{\partial x\partial y}}$\gsqstop{}}
+\gsqnotice{本题要严谨一些做的话，有一些注意事项需要验证\gsqstop{}}
+\gsqsolutionmarknote{对方程两边全微分，得到}
+\end{gsqpairstart}
+\gsqdisp{3z^2\mathrm{d}z-3(yz\,\mathrm{d}x+xz\,\mathrm{d}y+xy\,\mathrm{d}z)=0\Rightarrow \mathrm{d}z=\frac{yz\,\mathrm{d}x+xz\,\mathrm{d}y}{z^2-xy}\gsqstop{}}
+\gsqpara*{从而}
+\gsqdisp{\frac{\partial z}{\partial x}=\frac{yz}{z^2-xy},\quad\frac{\partial z}{\partial y}=\frac{xz}{z^2-xy}}
+\gsqpara*{由于 $\dfrac{\partial z}{\partial y}=\dfrac{xz}{z^2-xy}\neq0$，所以 $z$ 是与 $y$ 有关的函数，对 $y$ 求二阶混合偏导时应视为隐函数}
+\gsqdisp{\frac{\partial^2 z}{\partial x\partial y}=\frac{\partial}{\partial y}\Bigl(\frac{yz}{z^2-xy}\Bigr)=\frac{\Bigl(z+y\frac{\partial z}{\partial y}\Bigr)(z^2-xy)-yz\Bigl(2z\frac{\partial z}{\partial y}-x\Bigr)}{(z^2-xy)^2}=\frac{z^5-2xyz^3-x^2y^2z}{(z^2-xy)^3}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{设函数 $z=z(x,y)$ 由方程 $xy+yz+zx=1$ 所确定，求 $\dm{\frac{\partial^{2}z}{\partial x^{2}}}$，$\dm{\frac{\partial^{2}z}{\partial y^{2}}}$ 及 $\dm{\frac{\partial^{2}z}{\partial x\partial y}}$\gsqstop{}}
+\gsqsolutionlead{方程两边全微分，得到}{}
+\end{gsqpairstart}
+\gsqdisp{y\,\mathrm{d}x+x\,\mathrm{d}y+z\,\mathrm{d}y+y\,\mathrm{d}z+x\,\mathrm{d}z+z\,\mathrm{d}x=0\Rightarrow \mathrm{d}z=-\frac{y+z}{x+y}\mathrm{d}x-\frac{x+z}{x+y}\mathrm{d}y}
+\gsqpara*{所以}
+\gsqdisp{\frac{\partial z}{\partial x}=-\frac{y+z}{x+y},\quad\frac{\partial z}{\partial y}=-\frac{x+z}{x+y}}
+\gsqpara*{显然 $\dfrac{\partial z}{\partial x}\neq0$，$\dfrac{\partial z}{\partial y}\neq0$，但 $x,y$ 独立，所以接下来求二阶导需要注意隐函数求导\gsqstop{} 从而}
+\gsqdisp{\frac{\partial^2 z}{\partial x^2}=-\frac{\frac{\partial z}{\partial x}(x+y)-(y+z)}{(x+y)^2}=\frac{2(y+z)}{(x+y)^2};}
+\gsqdisp{\frac{\partial^2 z}{\partial x\partial y}=-\frac{\Bigl(1+\frac{\partial z}{\partial y}\Bigr)(x+y)-(y+z)}{(x+y)^2}=\frac{2z}{(x+y)^2};}
+\gsqdisp{\frac{\partial^2 z}{\partial y^2}=-\frac{\frac{\partial z}{\partial y}(x+y)-(x+z)}{(x+y)^2}=\frac{2(x+z)}{(x+y)^2}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{求由下列方程组所确定的函数的导数或偏导数\gsqstop{}}
+\gsqgridone{1}{设 $\dm{\begin{cases}z=x^{2}+y^{2},\\ x^{2}+2y^{2}+3z^{2}=20,\end{cases}}$ 求 $\dm{\frac{\mathrm{d}y}{\mathrm{d}x}}$，$\dm{\frac{\mathrm{d}z}{\mathrm{d}x}}$；}
+\gsqgridone{2}{设 $\dm{\begin{cases}x+y+z=0,\\ x^{2}+y^{2}+z^{2}=1,\end{cases}}$ 求 $\dm{\frac{\mathrm{d}x}{\mathrm{d}z}}$，$\dm{\frac{\mathrm{d}y}{\mathrm{d}z}}$；}
+\gsqgridone{3}{设 $\dm{\begin{cases}x=\mathrm{e}^{u}\cos v,\\ y=\mathrm{e}^{u}\sin v,\\ z=uv,\end{cases}}$ 求 $\dm{\frac{\partial z}{\partial x}}$，$\dm{\frac{\partial z}{\partial y}}$；}
+\gsqgridone{4}{设 $\dm{\begin{cases}x=\mathrm{e}^{u}+u\sin v,\\ y=\mathrm{e}^{u}-u\cos v,\end{cases}}$ 求 $\dm{\frac{\partial u}{\partial x}}$，$\dm{\frac{\partial u}{\partial y}}$，$\dm{\frac{\partial v}{\partial x}}$，$\dm{\frac{\partial v}{\partial y}}$\gsqstop{}}
+\gsqeditornote{计算量爆炸了\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{方程组两边全微分，得到}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\begin{cases}\mathrm{d}z=2x\,\mathrm{d}x+2y\,\mathrm{d}y\\2x\,\mathrm{d}x+4y\,\mathrm{d}y+6z\,\mathrm{d}z=0\end{cases}}
+\gsqpara*{欲求 $\dfrac{\mathrm{d}y}{\mathrm{d}x}$，需要消去 $\mathrm{d}z$，于是}
+\gsqdisp{(x+6xz)\mathrm{d}x+(2y+6yz)\mathrm{d}y=0\Rightarrow\frac{\mathrm{d}y}{\mathrm{d}x}=-\frac{x+6xz}{2y+6yz}\gsqstop{}}
+\gsqpara*{同理，欲求 $\dfrac{\mathrm{d}z}{\mathrm{d}x}$，需要消去 $\mathrm{d}y$，从而}
+\gsqdisp{-x\,\mathrm{d}x+(3z+1)\mathrm{d}z=0\Rightarrow\frac{\mathrm{d}z}{\mathrm{d}x}=\frac{x}{3z+1}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{方程组两边全微分，得到}
+\begin{gsqsubflow}
+\gsqdisp{\begin{cases}\mathrm{d}x+\mathrm{d}y+\mathrm{d}z=0\\x\,\mathrm{d}x+y\,\mathrm{d}y+z\,\mathrm{d}z=0\end{cases}}
+\gsqpara*{欲求 $\dfrac{\mathrm{d}x}{\mathrm{d}z}$，需要消去 $\mathrm{d}y$，于是}
+\gsqdisp{(x-y)\mathrm{d}x+(z-y)\mathrm{d}z=0\Rightarrow\frac{\mathrm{d}x}{\mathrm{d}z}=\frac{y-z}{x-y}\gsqstop{}}
+\gsqpara*{同理可得，$\dfrac{\mathrm{d}y}{\mathrm{d}z}=\dfrac{z-x}{x-y}$\gsqstop{}}
+\par\gsqclearwrap
+\end{gsqsubflow}
+\begin{gsqconclusion}[65]{Cramer 法则解线性方程组}
+\gsqpara{这个定理应该由你的线性代数老师教给你，此处我不写这个法则的原理，也不会告诉你什么情况下方程组有唯一解，你只需知道在高数题里用 Cramer 法则一定是能算出来的就行了，具体原因等你学了线代就知道了，你只需要会利用它计算即可，有时\gsqred{利用 Cramer 法则结合行列式的一些性质(比如提公因式、按行/列展开)，比高斯消元解方程组要快很多}\gsqstop{}}
+\gsqpara{给定非齐次线性方程组($b_i$ 不全为0)：(注意这里是 $n$ 个未知数、$n$ 个方程)}
+\gsqdisp{\begin{cases}a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1\\a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2\\\cdots\\a_{n1}x_1+a_{n2}x_2+\cdots+a_{nn}x_n=b_n\end{cases}}
+\gsqpara{我们记方程组等式左侧系数组成的行列式为 $D$，简称为\gsqred{系数行列式}，即}
+\gsqdisp{D=\begin{vmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&\ddots&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}\end{vmatrix}}
+\gsqpara{再引入一个行列式，\gsqred{这个行列式的下标是几，就把系数行列式中下标数对应列的元素换成方程组右边一列的 $\textcolor{gsqgreen}{b_i}$}，举个例子：}
+\gsqdisp{D_2=\begin{vmatrix}a_{11}&\textcolor{gsqgreen}{b_1}&\cdots&a_{1n}\\a_{21}&\textcolor{gsqgreen}{b_2}&\cdots&a_{2n}\\\vdots&\vdots&\ddots&\vdots\\a_{n1}&\textcolor{gsqgreen}{b_n}&\cdots&a_{nn}\end{vmatrix},\qquad D_n=\begin{vmatrix}a_{11}&a_{12}&\cdots&\textcolor{gsqgreen}{b_1}\\a_{21}&a_{22}&\cdots&\textcolor{gsqgreen}{b_2}\\\vdots&\vdots&\ddots&\vdots\\a_{n1}&a_{n2}&\cdots&\textcolor{gsqgreen}{b_n}\end{vmatrix}}
+\gsqpara{这样，我们就可以直接写出方程组在 $D\ne0$ 时的解 $x_i\ (i=1,2,\cdots,n)$ 为：}
+\gsqdisp{\textcolor{gsqgreen}{x_i=\frac{D_i}{D}}\gsqstop{}}
+\gsqpara{简单来说，方程组中未知数解的表达式是一个分式，其分母为系数行列式；而求第几个未知数，就把系数行列式的第几列换成方程组右端的常数 $\textcolor{gsqgreen}{b_i}$，再把这个行列式作为分子\gsqstop{} 但这样做的前提是必须\gsqred{先把未知数和常数移到等式两侧，且书写系数行列式时注意把零系数也补全}，防止出错\gsqstop{}\gsqred{在高数课程中最多只会出现三阶行列式的求解}，不会超出大家能力范围\gsqstop{}}
+\end{gsqconclusion}
+\gsqsub{(3)}{方程组两边全微分，得到}
+\begin{gsqsubflow}
+\gsqdisp{\begin{cases}\mathrm{d}x={\mathrm{e}}^u\cos v\,\mathrm{d}u-{\mathrm{e}}^u\sin v\,\mathrm{d}v\\\mathrm{d}y={\mathrm{e}}^u\sin v\,\mathrm{d}u+{\mathrm{e}}^u\cos v\,\mathrm{d}v\\\mathrm{d}z=v\,\mathrm{d}u+u\,\mathrm{d}v\end{cases}}
+\gsqpara*{这个方程组直接用 Cramer 法则硬解是最快的，从而}
+\gsqdisp{\mathrm{d}u=\frac{\begin{vmatrix}\mathrm{d}x&-{\mathrm{e}}^u\sin v\\\mathrm{d}y&{\mathrm{e}}^u\cos v\end{vmatrix}}{\begin{vmatrix}{\mathrm{e}}^u\cos v&-{\mathrm{e}}^u\sin v\\{\mathrm{e}}^u\sin v&{\mathrm{e}}^u\cos v\end{vmatrix}}=\frac{{\mathrm{e}}^u\begin{vmatrix}\mathrm{d}x&-\sin v\\\mathrm{d}y&\cos v\end{vmatrix}}{{\mathrm{e}}^{2u}\begin{vmatrix}\cos v&-\sin v\\\sin v&\cos v\end{vmatrix}}=\frac{\cos v\,\mathrm{d}x+\sin v\,\mathrm{d}y}{{\mathrm{e}}^u}}
+\gsqdisp{\mathrm{d}v=\frac{\begin{vmatrix}{\mathrm{e}}^u\cos v&\mathrm{d}x\\{\mathrm{e}}^u\sin v&\mathrm{d}y\end{vmatrix}}{\begin{vmatrix}{\mathrm{e}}^u\cos v&-{\mathrm{e}}^u\sin v\\{\mathrm{e}}^u\sin v&{\mathrm{e}}^u\cos v\end{vmatrix}}=\frac{{\mathrm{e}}^u\begin{vmatrix}\cos v&\mathrm{d}x\\\sin v&\mathrm{d}y\end{vmatrix}}{{\mathrm{e}}^{2u}\begin{vmatrix}\cos v&-\sin v\\\sin v&\cos v\end{vmatrix}}=\frac{\cos v\,\mathrm{d}y-\sin v\,\mathrm{d}x}{{\mathrm{e}}^u}}
+\gsqpara*{代入方程组的第三个方程消去 $\mathrm{d}u,\mathrm{d}v$，得到}
+\gsqdisp{\mathrm{d}z=\frac{(v\cos v-u\sin v)\mathrm{d}x+(v\sin v+u\cos v)\mathrm{d}y}{{\mathrm{e}}^u}}
+\gsqpara*{故}
+\gsqdisp{\frac{\partial z}{\partial x}=\frac{v\cos v-u\sin v}{{\mathrm{e}}^u},\quad\frac{\partial z}{\partial y}=\frac{v\sin v+u\cos v}{{\mathrm{e}}^u}\gsqstop{}}
+\gsqnotice{$\begin{vmatrix}\textcolor{gsqgreen}{t_1}a_{11}&\textcolor{gsqgreen}{t_1}a_{12}\\\textcolor{gsqgreen}{t_2}a_{21}&\textcolor{gsqgreen}{t_2}a_{22}\end{vmatrix}=t_1t_2\begin{vmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{vmatrix}$\gsqstop{} 竖着提和横着提都一样，因为转置不改变行列式的值\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{同上题，方程组两边全微分，得到}
+\begin{gsqsubflow}
+\gsqdisp{\begin{cases}\mathrm{d}x=({\mathrm{e}}^u+\sin v)\mathrm{d}u+u\cos v\,\mathrm{d}v\\\mathrm{d}y=({\mathrm{e}}^u-\cos v)\mathrm{d}u+u\sin v\,\mathrm{d}v\end{cases}}
+\gsqpara*{记 $D=\begin{vmatrix}{\mathrm{e}}^u+\sin v&u\cos v\\{\mathrm{e}}^u-\cos v&u\sin v\end{vmatrix}=u[{\mathrm{e}}^u(\sin v-\cos v)+1]$，运用 Cramer 法则，解得}
+\gsqdisp{\mathrm{d}u=\frac{\begin{vmatrix}\mathrm{d}x&u\cos v\\\mathrm{d}y&u\sin v\end{vmatrix}}{D}=\frac{\sin v\,\mathrm{d}x-\cos v\,\mathrm{d}y}{{\mathrm{e}}^u(\sin v-\cos v)+1},\quad \mathrm{d}v=\frac{\begin{vmatrix}{\mathrm{e}}^u+\sin v&\mathrm{d}x\\{\mathrm{e}}^u-\cos v&\mathrm{d}y\end{vmatrix}}{D}=\frac{({\mathrm{e}}^u+\sin v)\mathrm{d}y-({\mathrm{e}}^u-\cos v)\mathrm{d}x}{u[{\mathrm{e}}^u(\sin v-\cos v)+1]}}
+\gsqpara*{所以}
+\gsqdisp{\frac{\partial u}{\partial x}=\frac{\sin v}{{\mathrm{e}}^u(\sin v-\cos v)+1},\quad\frac{\partial u}{\partial y}=\frac{-\cos v}{{\mathrm{e}}^u(\sin v-\cos v)+1}}
+\gsqdisp{\frac{\partial v}{\partial x}=\frac{-({\mathrm{e}}^u-\cos v)}{u[{\mathrm{e}}^u(\sin v-\cos v)+1]},\quad\frac{\partial v}{\partial y}=\frac{{\mathrm{e}}^u+\sin v}{u[{\mathrm{e}}^u(\sin v-\cos v)+1]}}
+\end{gsqsubflow}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{16}{对于 $y=x+\varepsilon\sin y(0<\varepsilon<1)$，求 $\dm{\frac{\mathrm{d}y}{\mathrm{d}x}}$，$\dm{\frac{\mathrm{d}^{2}y}{\mathrm{d}x^{2}}}$\gsqstop{}}
+\gsqeditornote{这题应该放到上册，太水了，不怪你，去 A 组玩吧\gsqstop{}}
+\gsqsolutionmarknote{方程两边对 $x$ 求导，有 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=1+\varepsilon\cos y\cdot\dfrac{\mathrm{d}y}{\mathrm{d}x}\Rightarrow\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac1{1-\varepsilon\cos y}$，}
+\end{gsqpairstart}
+\gsqpara*{所以 $\dm{\frac{d^2y}{\mathrm{d}x^2}=\frac{-\varepsilon\sin y\cdot\frac{\mathrm{d}y}{\mathrm{d}x}}{(1-\varepsilon\cos y)^2}=\frac{-\varepsilon\sin y}{(1-\varepsilon\cos y)^3}=\frac{x-y}{(1-\varepsilon\cos y)^3}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{17}{设函数 $z=z(x,y)$ 由方程 $\mathrm{e}^{x}=2x+2y-1-z$ 所确定，求 $\dm{\frac{\partial^{2}z}{\partial x\partial y}}$\gsqstop{}}
+\gsqanswer{$0$\gsqstop{}}
+\gsqeditornote{又是水题\gsqstop{}}
+\gsqsolutionmarknote{方程两边对 $x$ 求导，有 ${\mathrm{e}}^x=2-\dfrac{\partial z}{\partial x}$；两边再对 $y$ 求导，得到 $0=-\dfrac{\partial^2 z}{\partial x\partial y}\Rightarrow\dfrac{\partial^2 z}{\partial x\partial y}=0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{18}{设 $u=f(x,y,z)$ 有连续的偏导数，$y=y(x)$，$z=z(x)$ 分别由方程 $\mathrm{e}^{xy}-y=0$ 和 $\mathrm{e}^{z}-xz=0$ 所确定，求 $\dm{\frac{\mathrm{d}u}{\mathrm{d}x}}$\gsqstop{}}
+\gsqeditornote{!!!!!所有微分全部启动启动启动启动}
+\gsqsolutionmarknote{方程两边求全微分，得到}
+\end{gsqpairstart}
+\gsqdisp{\begin{cases}\mathrm{d}u=f_1'\mathrm{d}x+f_2'\mathrm{d}y+f_3'\mathrm{d}z&\gsqrefnumcircle{1}\\{\mathrm{e}}^{xy}(y\,\mathrm{d}x+x\,\mathrm{d}y)-\mathrm{d}y=0&\gsqrefnumcircle{2}\\{\mathrm{e}}^z \mathrm{d}z-z\,\mathrm{d}x-x\,\mathrm{d}z=0&\gsqrefnumcircle{3}\end{cases}}
+\gsqpara*{欲求 $\dfrac{\mathrm{d}u}{\mathrm{d}x}$，方程组中消去 $\mathrm{d}y,\mathrm{d}z$ 即可\gsqstop{} 由\gsqrefnumcircle{2}\gsqrefnumcircle{3}可以分别用 $\mathrm{d}y,\mathrm{d}z$ 表示出 $\mathrm{d}x$，整理之得到}
+\gsqdisp{\begin{cases}\mathrm{d}y=\dfrac{y{\mathrm{e}}^{xy}}{1-x{\mathrm{e}}^{xy}}\mathrm{d}x\\[8pt] \mathrm{d}z=\dfrac{z}{{\mathrm{e}}^z-x}\mathrm{d}x\end{cases}}
+\gsqpara*{上式代入\gsqrefnumcircle{1}，得到}
+\gsqdisp{\mathrm{d}u=\Bigl(f_1'+f_2'\frac{y{\mathrm{e}}^{xy}}{1-x{\mathrm{e}}^{xy}}+f_3'\frac{z}{{\mathrm{e}}^z-x}\Bigr)\mathrm{d}x}
+\gsqpara*{而 ${\mathrm{e}}^{xy}-y=0$，${\mathrm{e}}^z-xz=0$，所以}
+\gsqdisp{\frac{\mathrm{d}u}{\mathrm{d}x}=f_1'+f_2'\frac{y{\mathrm{e}}^{xy}}{1-x{\mathrm{e}}^{xy}}+f_3'\frac{z}{{\mathrm{e}}^z-x}=f_1'+f_2'\frac{y^2}{1-y}+f_3'\frac{z}{xz-x}\gsqstop{}}
+\gsqpara*{当然，上式只化简到倒数第二步也是可以的\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{19}{设函数 $\dm{z=\frac{1}{x}f(xy)+y\varphi(x+y)}$，$f,\varphi$ 具有二阶连续偏导数，求 $\dm{\frac{\partial^{2}z}{\partial x\partial y}}$\gsqstop{}}
+\gsqeditornote{水题\gsqstop{}}
+\gsqsolutiondisp{\frac{\partial z}{\partial x}=-\frac1{x^2}f(xy)+\frac yx f'(xy)+y\varphi'(x+y)\text{，}}
+\end{gsqpairstart}
+\gsqpara*{$\dm{\begin{aligned}[t]\frac{\partial^2 z}{\partial x\partial y}&=-\frac1x f'(xy)+\frac1x[f'(xy)+xyf''(xy)]+\varphi'(x+y)+y\varphi''(x+y)\\&=yf''(xy)+\varphi'(x+y)+y\varphi''(x+y)\gsqstop{}\end{aligned}}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{20}{设函数 $\dm{f(x,y)=\int_{0}^{xy}\mathrm{e}^{-t^{2}}\,\mathrm{d}t}$，求 $\dm{\frac{x}{y}\frac{\partial^{2}f}{\partial x^{2}}-2\frac{\partial^{2}f}{\partial x\partial y}+\frac{y}{x}\frac{\partial^{2}f}{\partial y^{2}}}$\gsqstop{}}
+\gsqeditornote{很水的综合题，注意对称轮换性简化计算\gsqstop{}}
+\gsqsolutiondisp{\begin{gathered}[t]\frac{\partial f}{\partial x}=y{\mathrm{e}}^{-(xy)^2},\quad\frac{\partial f}{\partial y}=x{\mathrm{e}}^{-(xy)^2},\\\frac{\partial^2 f}{\partial x^2}=-2xy^3{\mathrm{e}}^{-(xy)^2},\quad\frac{\partial^2 f}{\partial x\partial y}=(1-2x^2y^2){\mathrm{e}}^{-(xy)^2},\quad\frac{\partial^2 f}{\partial y^2}=-2x^3y{\mathrm{e}}^{-(xy)^2}\gsqstop{}\end{gathered}}
+\end{gsqpairstart}
+\gsqpara*{$\dm{\frac xy\frac{\partial^2 f}{\partial x^2}-2\frac{\partial^2 f}{\partial x\partial y}+\frac yx\frac{\partial^2 f}{\partial y^2}=-\frac xy\cdot2xy^3{\mathrm{e}}^{-(xy)^2}-2(1-2x^2y^2){\mathrm{e}}^{-(xy)^2}-\frac yx\cdot2x^3y{\mathrm{e}}^{-(xy)^2}=-2{\mathrm{e}}^{-(xy)^2}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{21}{设 $\dm{x=u\cos\frac{v}{u}}$，$\dm{y=u\sin\frac{v}{u}}$，求 $\dm{\frac{\partial u}{\partial x}}$，$\dm{\frac{\partial u}{\partial y}}$，$\dm{\frac{\partial v}{\partial x}}$，$\dm{\frac{\partial v}{\partial y}}$\gsqstop{}}
+\gsqeditornote{!!!!!所有微分全部启动启动启动启动}
+\gsqsolutionmarknote{两个等式两边求全微分，得到}
+\end{gsqpairstart}
+\gsqdisp{\begin{cases}\mathrm{d}x=\cos\dfrac vu\,\mathrm{d}u-\dfrac{u\,\mathrm{d}v-v\,\mathrm{d}u}{u}\sin\dfrac vu\\[8pt] \mathrm{d}y=\sin\dfrac vu\,\mathrm{d}u+\dfrac{u\,\mathrm{d}v-v\,\mathrm{d}u}{u}\cos\dfrac vu\end{cases}}
+\gsqpara*{欲求 $u,v$ 的偏导数，因此这里将 $\mathrm{d}u,\mathrm{d}v$ 视为未知数来解方程，整理得到}
+\gsqdisp{\begin{cases}\mathrm{d}x=\Bigl(\cos\dfrac vu+\dfrac vu\sin\dfrac vu\Bigr)\mathrm{d}u-\sin\dfrac vu\,\mathrm{d}v\\[8pt] \mathrm{d}y=\Bigl(\sin\dfrac vu-\dfrac vu\cos\dfrac vu\Bigr)\mathrm{d}u+\cos\dfrac vu\,\mathrm{d}v\end{cases}}
+\gsqpara*{记 $D=\begin{vmatrix}\cos\frac vu+\frac vu\sin\frac vu&-\sin\frac vu\\\sin\frac vu-\frac vu\cos\frac vu&\cos\frac vu\end{vmatrix}$，由 Cramer 法则，有}
+\gsqdisp{\mathrm{d}u=\frac{\begin{vmatrix}\mathrm{d}x&-\sin\frac vu\\\mathrm{d}y&\cos\frac vu\end{vmatrix}}{D}=\cos\frac vu\,\mathrm{d}x+\sin\frac vu\,\mathrm{d}y,\quad \mathrm{d}v=\frac{\begin{vmatrix}\cos\frac vu+\frac vu\sin\frac vu&\mathrm{d}x\\\sin\frac vu-\frac vu\cos\frac vu&\mathrm{d}y\end{vmatrix}}{D}=\Bigl(\frac vu\cos\frac vu-\sin\frac vu\Bigr)\mathrm{d}x+\Bigl(\cos\frac vu+\frac vu\sin\frac vu\Bigr)\mathrm{d}y}
+\gsqpara*{因此，$\dm{\frac{\partial u}{\partial x}=\cos\frac vu,\quad\frac{\partial u}{\partial y}=\sin\frac vu,\quad\frac{\partial v}{\partial x}=\frac vu\cos\frac vu-\sin\frac vu,\quad\frac{\partial v}{\partial y}=\cos\frac vu+\frac vu\sin\frac vu}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{22}{设 $u=f(x,y,z)$ 具有连续偏导数，其中 $z=z(x,y)$ 由可微函数 $y=\varphi(x,t)$，$t=\psi(x,z)$ 确定，且 $\varphi_{t}\cdot\psi_{z}\ne 0$，求 $\dm{\frac{\partial u}{\partial x}}$，$\dm{\frac{\partial u}{\partial y}}$\gsqstop{}}
+\gsqeditornote{纯史，你能把全微分方程组列出来，知道视谁为未知数就够了，解起来计算量很大}
+\gsqsolutionmarknote{所有等式两边求全微分并整理之，得到}
+\end{gsqpairstart}
+\gsqdisp{\begin{cases}\mathrm{d}u-f_1'\mathrm{d}x=f_2'\mathrm{d}y+f_3'\mathrm{d}z+0\,\mathrm{d}t\\-\varphi_1'\mathrm{d}x=-\mathrm{d}y+0\,\mathrm{d}z+\varphi_2'\mathrm{d}t\\-\psi_1'\mathrm{d}x=0\,\mathrm{d}y+\psi_2'\mathrm{d}z-\mathrm{d}t\end{cases}}
+\gsqpara*{欲求 $\dfrac{\partial u}{\partial x}$，需要将 $\mathrm{d}y,\mathrm{d}z,\mathrm{d}t$ 表示出来，于是}
+\gsqdisp{\begin{aligned}\mathrm{d}y&=\frac{\begin{vmatrix}\mathrm{d}u-f_1'\mathrm{d}x&f_3'&0\\-\varphi_1'&0&\varphi_2'\\-\psi_1'&\psi_2'&-1\end{vmatrix}}{D}=\frac{\varphi_2'\psi_2'\mathrm{d}u+(\varphi_1'f_3'-f_1'\varphi_2'\psi_2')\mathrm{d}x}{\varphi_2'\psi_2'f_2'+f_3'},\\ \mathrm{d}z&=\frac{\begin{vmatrix}f_2'&\mathrm{d}u-f_1'\mathrm{d}x&0\\-1&-\varphi_1'&\varphi_2'\\0&-\psi_1'&-1\end{vmatrix}}{D}=\frac{[\varphi_1'f_2'+\varphi_2'\psi_1'f_2'+f_1']\mathrm{d}x+\mathrm{d}u}{-(\varphi_2'\psi_2'f_2'+f_3')}\end{aligned}}
+\gsqpara*{上述方程组的行列式\gsqred{按常数项较多的行或列展开}计算较为快捷，且没有必要求出 $\mathrm{d}t$ 的表达式，因为 $\mathrm{d}u$ 的表达式中该项系数为零\gsqstop{} 进而}
+\gsqdisp{\mathrm{d}u=f_1'\mathrm{d}x+f_2'\cdot\frac{\varphi_2'\psi_2'\mathrm{d}u+(\varphi_1'f_3'-f_1'\varphi_2'\psi_2')\mathrm{d}x}{\varphi_2'\psi_2'f_2'+f_3'}+f_3'\cdot\frac{[\varphi_1'f_2'+\varphi_2'\psi_1'f_2'+f_1']\mathrm{d}x+\mathrm{d}u}{-(\varphi_2'\psi_2'f_2'+f_3')}}
+\gsqpara*{整理可得 $\dm{\frac{\partial u}{\partial x}=f_1'-\frac{\varphi_1'f_3'+\varphi_2'\psi_1'f_3'}{\varphi_2'\psi_2'}}$；同理可得 $\dm{\frac{\partial u}{\partial y}=f_2'+\frac{f_3'}{\varphi_2'\psi_2'}}$\gsqstop{}}
+\end{gsqpairstart}

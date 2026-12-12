@@ -1,0 +1,134 @@
+% !TEX root = ../../preview/xiti1-3.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+\gsqsection{1}{1-3}{By.wjz}
+\gsqeditor{本节和上一节类似，介绍了函数的极限相关的概念\gsqstop{} 其中值得注意的是局部有界性和局部保号性的几个定理，虽然看起来很显然，但\gsqred{考试时经常出涉及到局部保号性结合函数极值的选择或大题}，大家经常想不到要用保号性\gsqstop{} 此外本节介绍的归并原则也是考试常见的扣分点，大家在\gsqred{把数列极限转化为函数极限时记得写一个“由归并原则得”}，不然会被扣分\gsqstop{}}
+
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{将下列正确答案的字母填入括号内，$f(x)$ 在 $x=x_{0}$ 处有定义是当 $x\to x_{0}$ 时 $f(x)$ 有极限的（\quad）\gsqstop{}}
+\gsqchoices{必要条件}{充分条件}{充要条件}{无关条件}
+\gsqanswer{D}
+\gsqsolutionlead{举一个分段函数的反例(其实就是下一题的函数)：}{}
+\end{gsqpairstart}
+\gsqdisp{f(x)=\begin{dcases}x+1,&x\leqslant 0\\ \frac{1}{2}x^{2},&x>0\end{dcases}}
+\gsqpara{在 $x=0$ 处有定义，但左右极限不相等，极限不存在\gsqstop{}}
+\gsqpara{再举一个著名反例：$f(x)=\dfrac{\sin x}{x}$，后面会讲到${\displaystyle \lim\limits_{x\to0}}\,\dfrac{\sin x}{x}=1$，但$x=0$处函数无定义\gsqstop{}}
+\gsqfig[485.6bp]{p024_00_6c6f88b4c4.png}
+
+\begin{gsqpairstart}
+\gsqquestion{2}{设 $f(x)=\dm{\begin{cases}\dfrac{1}{2}x^{2},&x>0,\\x+1,&x\leqslant 0.\end{cases}}$}
+\gsqgridthree{1}{作出函数 $f(x)$ 的图形；}{2}{根据函数图形写出 $f(0^{-})$，$f(0^{+})$；}{3}{极限 ${\displaystyle \lim\limits_{x\to 0}}\,f(x)$ 存在吗？}
+\gsqanswer{(1) 见下图;(2) $f(0^-)=1$，$f(0^+)=0$; (3) 不存在\gsqstop{}}
+\gsqsolutionmarknote{先根据分段表达式作图，再从图上读出左右极限\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqsub{(1)}{函数图像如下：}
+\begin{gsqsubflow}
+\gsqfig[207.0pt]{p025_00_babc6a140f.png}
+\end{gsqsubflow}
+\end{gsqkeep}
+\gsqsub{(2)}{考察左右极限\gsqstop{} $f(0^-)=1,\ f(0^+)=0$;}
+\gsqsub{(3)}{考察左右极限\gsqstop{} $f(0^-)\neq f(0^+)$，所以${\displaystyle \lim\limits_{x\to0}}\,f(x)$不存在\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{当 $x\to 0$ 时，函数 $y=\mathrm{e}^{\frac{1}{x}}$ 极限存在吗？为什么？}
+\gsqanswer{不存在\gsqstop{}}
+\gsqsolutionmarknote{分别考察左右极限\gsqstop{} 当 $x\to0^-$ 时，$\dfrac{1}{x}\to-\infty$；当 $x\to0^+$ 时，$\dfrac{1}{x}\to+\infty$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{因此显然${\displaystyle \lim\limits_{x\to0^-}}\,{\mathrm{e}}^{\frac{1}{x}}=0$，${\displaystyle \lim\limits_{x\to0^+}}\,{\mathrm{e}}^{\frac{1}{x}}=+\infty$，左右极限不相等，极限不存在\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqquestion{4}{设 $f(x)=\dm{\begin{cases}x+2,&x<2,\\4x-3,&x\geqslant 2,\end{cases}}$ 作出 $f(x)$ 的图形，并讨论当 $x\to 2$ 时 $f(x)$ 的左、右极限\gsqstop{}}
+
+\gsqanswer{$f(2^-)=4$，$f(2^+)=5$\gsqstop{}}
+\gsqsolutionmarknote{这实际上是跳跃间断点\gsqstop{}}
+\gsqfig[152.2bp]{p025_01_169a72b787.png}
+\end{gsqkeep}
+\gsqpara{$f(2^-)=2+2=4,\ f(2^+)=4\times2-3=5$\gsqstop{}}
+
+
+\begin{gsqpairstart}
+\gsqquestion{5}{指出以下哪些量是无穷小，哪些量是无穷大\gsqstop{}}
+\gsqgridtwo{1}{$f(x)=\dfrac{2x^{2}-x}{x+3}$，当 $x\to 0$ 时；}{2}{$f(x)=\dfrac{x-1}{x^{2}-9}$，当 $x\to -3$ 时；}
+\gsqgridtwo{3}{$f(x)=\ln x$，当 $x\to 0^{+}$ 时；}{4}{$f(x)=\ln(1+2x)$，当 $x\to 0$ 时；}
+\gsqgridone{5}{$f(x)=\dfrac{\pi}{2}-\arctan x$，当 $x\to +\infty$ 时\gsqstop{}}
+\gsqanswer{(1) 无穷小;(2) 无穷大;(3) 无穷大;(4) 无穷小;(5) 无穷小\gsqstop{}}
+\gsqsolutionlead{极限等于零就是这个过程的无穷小，极限等于无穷就是这个过程的无穷大\gsqstop{}}{}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{设 $f(x)=\dm{\begin{cases}x\sin\dfrac{1}{x},&x>0,\\a+x^{2},&x\leqslant 0,\end{cases}}$ 问 $a$ 为何值时，${\displaystyle \lim\limits_{x\to 0}}\,f(x)$ 存在，且极限为多少？}
+\gsqanswer{$a=0$，极限为 $0$\gsqstop{}}
+\gsqeditornote{这是考试常考题型\gsqstop{} 极限存在需要左右极限都存在且相等，往往考虑的是分段点处的极限\gsqstop{}}
+\end{gsqpairstart}
+\gsqsolutiondisp{f(0^+)=\lim\limits_{x\to0^+}x\sin\dfrac{1}{x}\xlongequal{\text{无穷小}\times\text{有界}}0,\ f(0^-)=\lim\limits_{x\to0^-}(a+x^{2})=a\Rightarrow a=0.}
+\gsqpara{此时极限为 $0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqquestion{7}{根据函数 $y=\left(\dfrac{1}{2}\right)^{x}$ 的图形，求下列极限，并讨论极限 ${\displaystyle \lim\limits_{x\to\infty}}\,\left(\dfrac{1}{2}\right)^{x}$ 是否存在\gsqstop{}}
+\gsqgridtwo{1}{${\displaystyle \lim\limits_{x\to+\infty}}\,\left(\dfrac{1}{2}\right)^{x}$；}{2}{${\displaystyle \lim\limits_{x\to-\infty}}\,\left(\dfrac{1}{2}\right)^{x}$\gsqstop{}}
+\begin{gsqkeep}
+\gsqanswer{(1) $0$；(2) $+\infty$；(3) 不存在\gsqstop{}}
+\gsqsolutionmarknote{图像如下：}
+\gsqfig[262.9pt]{p025_02_bac5a73ab2.png}
+\end{gsqkeep}
+\gsqsub{(3)}{这里的 $x\to\infty$，要同时看 $x\to+\infty$ 和 $x\to-\infty$\gsqstop{} 两侧极限都存在且相同，才能说 $x\to\infty$ 时的极限存在，后文、以及考试也都按这个约定理解\gsqstop{} 从图上可以看出，右边趋于 $0$，左边趋于 $+\infty$，所以这里的极限不存在\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{设 ${\displaystyle \lim\limits_{x\to x_{0}}}\,f(x)=A$ 且 $A>0$，证明：${\displaystyle \lim\limits_{x\to x_{0}}}\,\sqrt{f(x)}=\sqrt{A}$\gsqstop{}}
+\gsqeditornote{$\varepsilon-\delta$语言证明题，考试不考，分析性较强，看看就行\gsqstop{}}
+\gsqsolutiondisp{\lim_{x\to x_0}f(x)=A\Leftrightarrow\forall\varepsilon_1>0,\ \exists\delta>0,\ \text{s.t.}\ |f(x)-A|<\varepsilon_1\ (\text{when }x\in\mathring{U}(x_0,\delta))}
+\end{gsqpairstart}
+\gsqdisp{\left|\sqrt{f(x)}-\sqrt{A}\right|=\frac{|f(x)-A|}{\sqrt{f(x)}+\sqrt{A}}\leqslant\frac{\varepsilon_1}{\sqrt{A}}\ (\text{when }x\in\mathring{U}(x_0,\delta))}
+\gsqpara{对给定的 $\varepsilon>0$，取 $\varepsilon_1=\sqrt{A}\,\varepsilon$ 即可\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{用函数极限的定义证明下列各式\gsqstop{}}
+\gsqgridtwo{1}{${\displaystyle \lim\limits_{x\to 1}}\,(2x-1)=1$；}{2}{${\displaystyle \lim\limits_{x\to -2}}\,\dfrac{x^{2}-4}{x+2}=-4$；}
+\gsqgridtwo{3}{${\displaystyle \lim\limits_{x\to 1}}\,\dfrac{x-1}{\sqrt{x}-1}=2$；}{4}{${\displaystyle \lim\limits_{x\to 0}}\,x\sin\dfrac{1}{x}=0$；}
+\gsqgridtwo{5}{${\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{1+2x^{2}}{x^{2}}=2$；}{6}{${\displaystyle \lim\limits_{x\to +\infty}}\,\dfrac{\sin x}{\sqrt{x}}=0$\gsqstop{}}
+\gsqeditornote{这种题考试不考，看看就得了\gsqstop{} 下面简单写一下证明思路\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\left|(2x-1)-1\right|=2|x-1|<\varepsilon\Rightarrow|x-1|<\dfrac{\varepsilon}{2}\Rightarrow\delta=\dfrac{\varepsilon}{2}$}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\left|\dfrac{x^{2}-4}{x+2}-(-4)\right|=|x-(-2)|<\varepsilon\Rightarrow\delta=\varepsilon$}
+\gsqsub{(3)}{$\left|\dfrac{x-1}{\sqrt{x}-1}-2\right|=\left|\dfrac{x-2\sqrt{x}+1}{\sqrt{x}-1}\right|=\left|\dfrac{(\sqrt{x}-1)^{2}}{\sqrt{x}-1}\right|=\left|\sqrt{x}-1\right|=\left|\dfrac{x-1}{\sqrt{x}+1}\right|<|x-1|<\varepsilon\Rightarrow\delta=\varepsilon.$}
+\gsqsub{(4)}{$\left|x\sin\dfrac{1}{x}-0\right|=|x|\cdot\left|\sin\dfrac{1}{x}\right|<|x|\cdot1=|x-0|<\varepsilon\Rightarrow\delta=\varepsilon$}
+\gsqsub{(5)}{$\left|\dfrac{1+2x^{2}}{x^{2}}-2\right|=\left|\dfrac{1}{x^{2}}\right|<\varepsilon\Rightarrow|x|>\dfrac{1}{\sqrt{\varepsilon}}\Rightarrow X=\dfrac{1}{\sqrt{\varepsilon}}$}
+\gsqsub{(6)}{$\left|\dfrac{\sin x}{\sqrt{x}}-0\right|\leqslant\left|\dfrac{1}{\sqrt{x}}\right|<\varepsilon\Rightarrow|x|>\dfrac{1}{\varepsilon^{2}}\Rightarrow X=\dfrac{1}{\varepsilon^{2}}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{用无穷大量定义证明 ${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{1+x}{x}=\infty$\gsqstop{}}
+\gsqeditornote{考试不考这类证明，看看就得了，关键在于倒推\gsqstop{}}
+\gsqsolutionmarknote{\gsqmethodinline{分析}\hspace{.55em}${\displaystyle \lim\limits_{x\to0}}\,\dfrac{1+x}{x}=\infty\Leftrightarrow\forall M>0,\ \exists\delta>0$, s.t. $\left|\dfrac{1+x}{x}\right|>M\ (\text{when }x\in\mathring{U}(0,\delta))$}
+\end{gsqpairstart}
+\gsqpara{现在要说明$\delta$的存在性(就是需要随便找到一个$\delta$满足上面这个不等式)，为了找到$|x-0|<\delta$中的$\delta$，我们需要倒推，对$\left|\dfrac{1+x}{x}\right|>M$这个不等式进行放缩\gsqstop{} 然而这个不等式没有容易放缩的项(例如有界的三角函数)，但我们注意到这个极限是$x\to0$的，也就是说$x\in\mathring{U}(0)$，所以我们可以人为地找一个能放缩出$|x-0|<\delta$的$x$范围\gsqstop{}}
+\gsqpara{因此，先限制 $0<|x|\leqslant\dfrac12$，就有 $|1+x|\geqslant\dfrac12$\gsqstop{} 要使 $\left|\dfrac{1+x}{x}\right|\geqslant\dfrac{1}{2|x|}>M$，只需再令 $|x|<\dfrac{1}{2M}$\gsqstop{}}
+\gsqnotice{前面的放缩用到了 $|x|\leqslant\dfrac12$，取 $\delta$ 时要同时满足这两个限制\gsqstop{}}
+\gsqproof{}
+\gsqdisp{\forall M>0,\ \exists\delta=\min\left\{\frac{1}{2},\frac{1}{2M}\right\}>0,\ \text{s.t.}\ \left|\frac{1+x}{x}\right|>M\ (\text{when }x\in\mathring{U}(0,\delta))\Rightarrow\lim_{x\to0}\frac{1+x}{x}=\infty.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{单项选择题\gsqstop{}}
+\gsqgridone{1}{${\displaystyle \lim\limits_{x\to 0}}\,x\sqrt{\left|\cos\dfrac{2}{x^{2}}\right|}$（\quad）\gsqstop{}}
+\gsqchoices{等于 0}{等于 $\sqrt{2}$}{为无穷大}{不存在，也不是无穷大}
+\gsqgridone{2}{${\displaystyle \lim\limits_{x\to 0}}\,\tan x\arctan\dfrac{1}{x}$（\quad）\gsqstop{}}
+\gsqchoices{等于 $\dfrac{\pi}{2}$}{等于 $-\dfrac{\pi}{2}$}{等于 0}{不存在}
+\gsqgridone{3}{设 ${\displaystyle \lim\limits_{x\to x_{0}}}\,f(x)=a$，${\displaystyle \lim\limits_{x\to x_{0}}}\,g(x)=\infty$，则下列极限式成立的是（\quad）\gsqstop{}}
+\gsqchoices{${\displaystyle \lim\limits_{x\to x_{0}}}\,\dfrac{f(x)}{g(x)}=0$}{${\displaystyle \lim\limits_{x\to x_{0}}}\,\dfrac{f(x)}{g(x)}=\infty$}{${\displaystyle \lim\limits_{x\to x_{0}}}\,f(x)g(x)=\infty$}{${\displaystyle \lim\limits_{x\to x_{0}}}\,(f(x))^{g(x)}=\infty$}
+\gsqanswer{(1) A；(2) C；(3) A}
+\gsqsolutionmark
+\gsqsub{(1)}{无穷小$\times$有界$=$零；}
+\end{gsqpairstart}
+\gsqsub{(2)}{同上；}
+\gsqsub{(3)}{(A)(B)选项是无穷小$\times$有界，(C)选项的反例$f(x)=x,\ g(x)=\dfrac{1}{x},\ f(x)g(x)=1$，}
+\begin{gsqsubflow}
+\gsqpara{(D)选项的反例$f(x)=1+x,\ g(x)=\dfrac{1}{x},\ f(x)^{g(x)}\to {\mathrm{e}}\ (\text{when }x\to0)$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}

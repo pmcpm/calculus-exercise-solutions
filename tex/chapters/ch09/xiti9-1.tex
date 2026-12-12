@@ -1,0 +1,121 @@
+% !TEX root = ../../preview/xiti9-1.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 9-1 —— 参考 PDF p.411 下半–p.415 上部
+%% 习题 9-1 —— 教材 p.232–233（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{1}{9-1}{By.wjz}
+\gsqeditor{本章开始我们学习线面积分的计算\gsqstop{} 线面积分分为第一型与第二型：\gsqred{第一型的线面积分与我们前面学过的重积分有着类似的对称性；第二型的线面积分涉及到曲线、曲面的方向问题，因此对称性与第一型的相比有所区别，大家学习的时候需要格外注意，不要混淆\gsqstop{}}}
+\gsqindentpara{简单来说，含有$\mathrm{d}s$，$\mathrm{d}S$的就是第一类曲线/曲面积分；而含有$\mathrm{d}x/\mathrm{d}y$；$\mathrm{d}x\,\mathrm{d}y/\mathrm{d}z\,\mathrm{d}x/\mathrm{d}y\,\mathrm{d}z$的就是第二型曲线/曲面积分\gsqstop{}}
+\gsqindentpara{第一型曲线积分的计算较为简单，一个\gsqred{通法就是将积分域曲线参数化}，并牢记弧微分的参数形式，即若积分曲线以参数方程$\dm{\begin{cases}x=\varphi(t)\\ y=\psi(t)\end{cases}}$，$t\in[a,b]$给出，那么}
+\gsqdisp{\gsqblue{\mathrm{d}s=\sqrt{[\varphi'(t)]^2+[\psi'(t)]^2}\,\mathrm{d}t.}}
+\gsqindentpara{特殊地，若积分曲线以显式方程$y=y(x)$，$x=x(y)$给出，则依照上述公式可得到}
+\gsqdisp{\mathrm{d}s=\sqrt{1+y_x^2}\,\mathrm{d}x=\sqrt{1+x_y^2}\,\mathrm{d}y.}
+\gsqindentpara{此外，若积分曲线以极坐标$\rho=\rho(\theta)$的形式给出，同样可依照参数方程的弧微分得到}
+\gsqdisp{\mathrm{d}s=\sqrt{\rho^2+\rho'^2}\,\mathrm{d}\theta.}
+\gsqindentpara{通过上述的弧微分，最后我们就将第一型曲线积分转化为对$t$在$[a,b]$上的定积分来计算\gsqstop{} 总之，无论是显式方程还是极坐标方程，都可以通过一些求导手段化归成参数方程的弧微分形式，因此不必死记这些公式，自己推一遍脑海中就会有印象\gsqstop{} 另外，计算第二型曲线积分时，参数化依然是很有效的手段，建议大家掌握该方法\gsqstop{}}
+\gsqindentpara{第一型线面积分也具有积分区间的可加性，我们有时可以通过\gsqred{把积分曲线拆分成水平和竖直方向的线段，从而转化为显式曲线的积分}，这样计算更为方便，\gsqred{此时实际上就退化为了定积分}\gsqstop{}}
+\gsqindentpara{最后，\gsqred{无论是第一型还是第二型线面积分}，由于积分域是曲线或曲面，因此满足\gsqred{等式方程}，所以\gsqred{若被积函数里出现了积分域的表达式，可以直接代入简化计算\gsqstop{} 但重积分是不行的}，因为积分域通常是不等式所表示的闭区域\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[78]{第一型曲线积分的对称性}
+\gsqpara{第一型曲线积分的对称性与重积分类似，类比记忆即可\gsqstop{}}
+\gsqpara*{1. 若积分曲线$L$关于$x$轴对称，记$L_1$为$L$关于$x$轴对称的上半部分，则}
+\gsqdisp{\int_L f(x,y)\mathrm{d}s=\begin{dcases}0,&f(x,-y)=-f(x,y)\\ 2\int_{L_1}f(x,y)\mathrm{d}s,&f(x,-y)=f(x,y)\end{dcases}}
+\gsqpara*{2. 若积分曲线$L$关于$y$轴对称，记$L_1$为$L$关于$y$轴对称的右半部分，则}
+\gsqdisp{\int_L f(x,y)\mathrm{d}s=\begin{dcases}0,&f(-x,y)=-f(x,y)\\ 2\int_{L_1}f(x,y)\mathrm{d}s,&f(-x,y)=f(x,y)\end{dcases}}
+\gsqpara*{3. 若积分曲线$L$关于直线$y=x$对称，则}
+\gsqdisp{\int_L f(x,y)\mathrm{d}s=\int_L f(y,x)\mathrm{d}s}
+\gsqnotice{对于重积分和第一型线面积分，我们有\gsqred{“广义奇偶性”}\gsqstop{} 比如，当积分曲线$L$关于直线$x=x_0$对称时，若被积函数\gsqred{关于$x-x_0$这个整体为奇函数时，积分值为零}\gsqstop{} 在重积分中，我们没有提及这个性质，这是因为我们可以通过一般变量代换实现这个\gsqred{平移}操作\gsqstop{}}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{计算下列第一型曲线积分\gsqstop{}}
+\gsqgridone{1}{$\displaystyle \int_{C}(x^{2}+y^{2})\mathrm{d}s$，其中 $C$ 是以 $O(0,0)$，$A(2,0)$，$B(0,1)$ 为定点的三角形；}
+\gsqgridone{2}{$\displaystyle \int_{C}(x^{\frac{4}{3}}+y^{\frac{4}{3}})\mathrm{d}s$，其中 $C$ 是星形线 $x^{\frac{2}{3}}+y^{\frac{2}{3}}=a^{\frac{2}{3}}$ 的弧；}
+\gsqgridone{3}{$\displaystyle \int_{C}\mathrm{e}^{\sqrt{x^{2}+y^{2}}}\mathrm{d}s$，其中 $C$ 是由曲线 $x^{2}+y^{2}=a^{2}$，直线 $y=x$ 和 $x$ 轴在第一象限所围成的图形的边界；}
+\gsqgridtwo{4}{$\displaystyle \int_{C}y^{2}\mathrm{d}s$，其中 $C$ 是摆线 $x=a(t-\sin t)$，$y=a(1-\cos t)$，在 $0\le t\le 2\pi$ 的一拱；}{5}{$\displaystyle \int_{C}xyz\mathrm{d}s$，其中 $C$ 是曲线 $x=t$，$y=\frac{1}{3}\sqrt{8t^{3}}$，$z=\frac{1}{2}t^{2}$ 上对应于 $0\le t\le 1$ 的一段\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\begin{aligned}[t]
+\mathrm{HS}&=\left\{\int_{OB}+\int_{OA}+\int_{BA}\right\}(x^2+y^2)\mathrm{d}s\\
+&=\int_0^2x^2\mathrm{d}x+\int_0^1y^2\mathrm{d}y+\int_0^2\left[x^2+\left(1-\frac{x}{2}\right)^2\right]\sqrt{1+\frac14}\mathrm{d}x\\
+&=3+\frac{5\sqrt5}{3}\gsqstop{}
+\end{aligned}}
+\end{gsqpairstart}
+\gsqsub{(2)}{利用对称性，只需要计算第一象限的部分即可\gsqstop{} 同时注意到星形线的参数方程$\dm{\begin{cases}x=a\cos^3t\\ y=a\sin^3t\end{cases}}$，$0\leqslant t\leqslant2\pi$}
+\begin{gsqsubflow}
+\gsqpara{设$C_1=\left\{(x,y)\mid x^{\frac23}+y^{\frac23}=a^{\frac23},x,y\geqslant0\right\}$，那么}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=4\int_{C_1}\left(x^{\frac43}+y^{\frac43}\right)\mathrm{d}s=4a^{\frac43}\int_0^{\frac{\pi}{2}}(\cos^4t+\sin^4t)\sqrt{(-3a\cos^2t\sin t)^2+(3a\sin^2t\cos t)^2}\,\mathrm{d}t\\&=12a^{\frac73}\int_0^{\frac{\pi}{2}}(\cos^4t+\sin^4t)(\cos t\sin t)\mathrm{d}t=4a^{\frac73}\gsqstop{}\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$\dm{\mathrm{HS}=\int_0^a{\mathrm{e}}^x\mathrm{d}x+\int_0^{\frac{a}{\sqrt2}}{\mathrm{e}}^{\sqrt{x^2+x^2}}\sqrt{1^2+1^2}\,\mathrm{d}x+\int_0^{\frac{\pi}{4}}a{\mathrm{e}}^a\,\mathrm{d}\theta=2({\mathrm{e}}^a-1)+\frac{\pi}{4}a{\mathrm{e}}^a.}$}
+\gsqsubdisp{(4)}{\begin{aligned}[t]\mathrm{HS}&=\int_0^{2\pi}a^2(1-\cos t)^2\sqrt{[a(1-\cos t)]^2+(a\sin t)^2}\,\mathrm{d}t=8a^3\int_0^{2\pi}\sin^5\frac{t}{2}\,\mathrm{d}t\\&=16a^3\int_0^{\pi}\sin^5t\,\mathrm{d}t=32a^3\int_0^{\frac{\pi}{2}}\sin^5t\,\mathrm{d}t=\frac{256a^3}{15}\gsqstop{}\end{aligned}}
+\gsqsub{(5)}{$\dm{\mathrm{HS}=\int_0^1t\cdot\frac13\sqrt{8t^3}\cdot\frac12t^2\cdot\sqrt{1^2+(\sqrt2t)^2+t^2}\,\mathrm{d}t=\frac{\sqrt2}{3}\int_0^1t^{\frac92}(1+t)\mathrm{d}t=\frac{16\sqrt2}{143}\gsqstop{}}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$2}{求 $\displaystyle I=\int_{C}z\mathrm{d}s$，其中 $C$ 为曲线 $x^{2}+y^{2}=z^{2}$，$y^{2}=ax$ 上从点 $O(0,0,0)$ 到点 $A(a,a,a\sqrt{2})$ 的弧\gsqstop{}}
+\gsqeditornote{本题最终结果复杂，没什么计算技巧，主要是学习一下将曲线参数化的思路\gsqstop{}}
+\gsqsolutionmarknote{将$x$视为参变量$t$，则曲线的参数方程为$\dm{\begin{cases}x=t\\ y=\sqrt{at}\\ z=\sqrt{t^2+at}\end{cases}}$，$0\leqslant t\leqslant a$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{所以}
+\gsqdisp{I=\int_0^a\sqrt{t^2+at}\cdot\sqrt{x_t^2+y_t^2+z_t^2}\,\mathrm{d}t=\frac{a^2}{256\sqrt2}\left[100\sqrt{38}-72-17\ln\frac{25+4\sqrt{38}}{17}\right]\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设悬链线 $y=\frac{a}{2}(\mathrm{e}^{\frac{x}{a}}+\mathrm{e}^{-\frac{x}{a}})$ 上每一点的密度与该点的纵坐标成反比，且在点 $(0,a)$ 的密度等于 $\delta$，试求曲线在横坐标 $x_{1}=0$ 及 $x_{2}=a$ 之间一段的质量 $(a>0)$\gsqstop{}}
+\gsqanswer{$a\delta$\gsqstop{}}
+\gsqsolutionlead{由题意，$\rho(x,y)=\dfrac{k}{y}$，且$\rho(0,a)=\dfrac{k}{a}=\delta\Rightarrow k=a\delta$，进而$\rho(x,y)=\dfrac{a\delta}{y}$\gsqstop{}}{于是}
+\end{gsqpairstart}
+\gsqdisp{m=\int_C\rho(x,y)\mathrm{d}s=\int_0^a\frac{a\delta}{a\cosh\frac{x}{a}}\cdot\sqrt{1+\sinh^2\frac{x}{a}}\,\mathrm{d}x=\delta\int_0^a\frac{1}{\cosh\frac{x}{a}}\cdot\sqrt{\left(\cosh\frac{x}{a}\right)^2}\,\mathrm{d}x=\delta\int_0^a\mathrm{d}x=a\delta.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{计算 $\displaystyle \int_{C}x^{2}\mathrm{d}s$，其中 $C$ 是球面 $x^{2}+y^{2}+z^{2}=a^{2}$ 与平面 $x+y+z=0$ 相交的圆周\gsqstop{}}
+\gsqanswer{$\dfrac{2\pi a^3}{3}$\gsqstop{}}
+\gsqnotice{利用对称性，注意线面积分可以直接在被积函数中代入积分域方程\gsqstop{}}
+\gsqsolutionmarknote{显然积分曲线$C$：$\dm{\begin{cases}x^2+y^2+z^2=a^2\\ x+y+z=0\end{cases}}$是球大圆，半径为$a$，周长为$2\pi a$\gsqstop{} 由对称轮换性，有}
+\end{gsqpairstart}
+\gsqdisp{\int_Cx^2\mathrm{d}s=\frac13\int_C(x^2+y^2+z^2)\mathrm{d}s=\frac{a^2}{3}\int_C\mathrm{d}s=\frac{2\pi a^3}{3}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{计算 $\displaystyle \int_{C}xy\mathrm{d}s$，其中 $C$ 是抛物线 $y^{2}=2x$ 上从原点到点 $A(2,2)$ 的弧段\gsqstop{}}
+\gsqanswer{$\dfrac{5\sqrt5}{3}+\dfrac1{15}$\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]\mathrm{HS}&=\int_0^2\frac{y^2}{2}\cdot y\cdot\sqrt{1+y^2}\,\mathrm{d}y=\frac12\int_0^2y^3\sqrt{1+y^2}\,\mathrm{d}y=\frac14\int_0^2y^2\sqrt{1+y^2}\,\mathrm{d}y^2\\&=\frac14\int_0^4t\sqrt{1+t}\,\mathrm{d}t=\frac14\left[\frac23t(1+t)^{\frac32}-\frac{4}{15}(1+t)^{\frac52}\right]_0^4=\frac{5\sqrt5}{3}+\frac{1}{15}\gsqstop{}\end{aligned}}
+\end{gsqpairstart}
+
+\begin{gsqkeep}
+\gsqquestion{6}{计算 $\displaystyle I=\int_{C}x\mathrm{d}s$，其中 $C$ 为对数螺线 $\rho=a\mathrm{e}^{k\theta}(k>0)$ 在圆 $\rho=a$ 内的部分\gsqstop{}}
+\gsqanswer{$\dfrac{2a^2k\sqrt{1+k^2}}{1+4k^2}$\gsqstop{}}
+\gsqeditornote{快班同学自己再用费曼积分法算一遍这个反常积分\gsqstop{}}
+\gsqsolutionmarknote{由 $\rho\leqslant a$ 得 $-\infty<\theta\leqslant 0$\gsqstop{}}
+\gsqbigfigtrim[.53\linewidth]{p414_00_2357aedf35.png}{55bp 11bp 56bp 0bp}
+\end{gsqkeep}
+\gsqdisp{\int_Cx\mathrm{d}s=\int_{-\infty}^0\rho\cos\theta\sqrt{\rho^2+\rho'^2}\,\mathrm{d}\theta=a^2\sqrt{1+k^2}\int_{-\infty}^0{\mathrm{e}}^{2k\theta}\cos\theta\,\mathrm{d}\theta.}
+\gsqdisp{\begin{aligned}I:&=\int_{-\infty}^0{\mathrm{e}}^{2k\theta}\cos\theta\,\mathrm{d}\theta=\int_{-\infty}^0{\mathrm{e}}^{2k\theta}\mathrm{d}\sin\theta={\mathrm{e}}^{2k\theta}\sin\theta\Big|_{-\infty}^0-2k\int_{-\infty}^0{\mathrm{e}}^{2k\theta}\sin\theta\,\mathrm{d}\theta\\&=2k\int_{-\infty}^0{\mathrm{e}}^{2k\theta}\mathrm{d}\cos\theta=2k\left({\mathrm{e}}^{2k\theta}\cos\theta\Big|_{-\infty}^0-2k\int_{-\infty}^0{\mathrm{e}}^{2k\theta}\cos\theta\,\mathrm{d}\theta\right)\gsqstop{}\end{aligned}}
+\gsqpara{所以$I=2k(1-2kI)\Rightarrow I=\dfrac{2k}{1+4k^2}$\gsqstop{}}
+\gsqpara{因此$\dm{\int_Cx\mathrm{d}s=a^2\sqrt{1+k^2}\int_{-\infty}^0{\mathrm{e}}^{2k\theta}\cos\theta\,\mathrm{d}\theta=\frac{2a^2k\sqrt{1+k^2}}{1+4k^2}}$\gsqstop{}}
+
+\begin{gsqpairstart}
+\gsqquestion{7}{求曲线 $x=at$，$y=\frac{a}{2}t^{2}$，$z=\frac{a}{3}t^{3}(0\le t\le 1)$ 的一段弧质量，假定其密度按 $\rho=\sqrt{\frac{2y}{a}}$ 的规律变化\gsqstop{}}
+\gsqanswer{$\displaystyle \frac{a}{16}\left(6\sqrt3-2+3\ln\frac{2\sqrt3+3}{3}\right)$\gsqstop{}}
+\gsqeditornote{\gsqsuppref{72} 给过了，不说了\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]m&=\int_C\sqrt{\frac{2y}{a}}\,\mathrm{d}s=\int_0^1\sqrt{\frac{2}{a}\cdot\frac{a}{2}t^2}\cdot\sqrt{a^2+a^2t^2+a^2t^4}\,\mathrm{d}t=a\int_0^1t\sqrt{1+t^2+t^4}\,\mathrm{d}t\\&=\frac{a}{2}\int_0^1\sqrt{1+t^2+t^4}\,\mathrm{d}t^2=\frac{a}{2}\int_0^1\sqrt{1+u+u^2}\,\mathrm{d}u=\frac{a}{2}\int_0^1\sqrt{\left(u+\frac12\right)^2+\frac34}\,\mathrm{d}u\\&\xlongequal{u+\frac12=\frac{\sqrt3}{2}\tan\theta}\frac{3a}{8}\int_{\frac{\pi}{6}}^{\frac{\pi}{3}}\sec^3\theta\,\mathrm{d}\theta\xlongequal{\text{教材 4-4 例 4.50}}\frac{a}{16}\left(6\sqrt3-2+3\ln\frac{2\sqrt3+3}{3}\right)\gsqstop{}\end{aligned}}
+\end{gsqpairstart}
+
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{求曲线密度 $\mu=1$ 的均匀半圆周 $L$：$\begin{cases}x^{2}+y^{2}=a^{2}, x\ge 0,\\ z=0\end{cases}$ 对位于点 $(0,0,a)$ 处的单位质点的引力\gsqstop{}}
+\gsqanswer{$\displaystyle \symbfit{F}=\frac{G}{\sqrt2a}\left\{1,0,-\frac{\pi}{2}\right\}$\gsqstop{}}
+\gsqeditornote{\gsqsuppref{72} 给过了，不说了\gsqstop{}}
+\gsqsolutionmarknote{由对称性易知$F_y=0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}F_x&=\int_L\frac{G\mu x}{(x^2+y^2+a^2)^{\frac32}}\,\mathrm{d}s=G\int_L\frac{x\,\mathrm{d}s}{(a^2+a^2)^{\frac32}}=\frac{G}{2\sqrt2a^3}\int_Lx\,\mathrm{d}s\\&=\frac{G}{2\sqrt2a^3}\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}a\cos\theta\sqrt{(-a\sin\theta)^2+(a\cos\theta)^2+0^2}\,\mathrm{d}\theta=\frac{G}{\sqrt2a}\gsqstop{}\end{aligned}}
+\gsqdisp{F_z=-\int_L\frac{G\mu a}{(x^2+y^2+a^2)^{\frac32}}\,\mathrm{d}s=-Ga\int_L\frac{\mathrm{d}s}{(a^2+a^2)^{\frac32}}=\frac{-Ga}{2\sqrt2a^3}\cdot\pi a=-\frac{G\pi}{2\sqrt2a}\gsqstop{}}
+\gsqpara{故引力为$\symbfit{F}=\dfrac{G}{\sqrt2a}\left\{1,0,-\dfrac{\pi}{2}\right\}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{求平面曲线 $L_{1}$：$y=\frac{1}{3}x^{3}+2x$ $(0\le x\le 1)$ 绕直线 $L_{2}$：$y=\frac{4}{3}x$ 旋转所成的旋转曲面的面积\gsqstop{}}
+\gsqanswer{$\dfrac{\sqrt5\pi(2\sqrt2-1)}3$\gsqstop{}}
+\gsqeditornote{关注\gsqsuppref{73} 谢谢喵\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]S&=2\pi\int_{L_1}r(x,y;L_2)\,\mathrm{d}s=2\pi\int_{L_1}\frac{y-\frac43x}{\sqrt{1+\left(\frac43\right)^2}}\,\mathrm{d}s=\frac{6\pi}{5}\int_0^1\left(\frac{x^3}{3}+2x-\frac43x\right)\sqrt{1+(x^2+2)^2}\,\mathrm{d}x\\&=\frac{2\pi}{5}\int_0^1(x^3+2x)\sqrt{x^4+4x^2+5}\,\mathrm{d}x=\frac{\pi}{10}\int_0^1\sqrt{x^4+4x^2+5}\,\mathrm{d}(x^4+4x^2+5)\\&=\frac{\pi}{15}(x^4+4x^2+5)^{\frac32}\Big|_0^1=\frac{\sqrt5\pi(2\sqrt2-1)}{3}\gsqstop{}\end{aligned}}
+\end{gsqpairstart}

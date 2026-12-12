@@ -1,0 +1,220 @@
+% !TEX root = ../../preview/xiti10-2.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 10-2 —— 参考 PDF p.464–469 上半
+%% 习题 10-2 —— 教材 p.310–311（本机无下册教材扫描件，据既有题面转录）
+\gsqsection{1}{10-2}{By.wjz}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{求下列方程的通解\gsqstop{}}
+\gsqgridtwo{1}{$\dm{y'=\tan x\cdot\tan y}$；}{2}{$\dm{\ln(\cos y)\mathrm{d}x+x\tan y\mathrm{d}y=0}$；}
+\gsqgridtwo{3}{$\dm{\frac{x\mathrm{d}x}{\sqrt{1-y^{2}}}+\frac{y\mathrm{d}y}{\sqrt{1-x^{2}}}=0}$；}{4}{$\dm{x\sqrt{1+y^{2}}\mathrm{d}x+y\sqrt{1+x^{2}}\mathrm{d}y=0}$；}
+\gsqgridtwo{5}{$\dm{yy'=-2x\sec y}$；}{6}{$\dm{5\mathrm{e}^{x}\tan y\mathrm{d}x+(1-\mathrm{e}^{x})\sec^{2}y\mathrm{d}y=0}$；}
+\gsqgridtwo{7}{$\dm{y'=ay^{2}+(a+x)y'}$；}{8}{$\dm{(\mathrm{e}^{x+y}-\mathrm{e}^{x})\mathrm{d}x+(\mathrm{e}^{x+y}+\mathrm{e}^{y})\mathrm{d}y=0}$；}
+\gsqgridtwo{9}{$\dm{(y+1)^{2}y'+x^{3}=0}$；}{10}{$\dm{y'+\sin(x+y)=\sin(x-y)}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{在 $\cos x\cos y\ne0$ 的区间，原方程等价于 $(\sin y\cos x)'=0$\gsqstop{} 故 $\sin y\cos x=C$，其中 $C$ 可取任意使该式有解的实数\gsqstop{} $C=0$ 给出常值解 $y=k\pi$，$k\in\mathbb{Z}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{在 $\cos y>0$ 的区域，令 $w=\ln(\cos y)$，原方程化为 $xw'=w$\gsqstop{} 当 $x\ne0$ 时，$(\frac{w}{x})'=0$，故通解可写为 $\ln(\cos y)=Cx$\gsqstop{} 用隐式形式可保留余弦的各个分支；$C=0$ 给出 $y=2k\pi$，$k\in\mathbb{Z}$\gsqstop{}}
+\gsqsub{(3)}{两边乘以$\sqrt{1-x^2}\sqrt{1-y^2}$，得到$y\sqrt{1-y^2}\mathrm{d}y=-x\sqrt{1-x^2}\mathrm{d}x$\gsqstop{} 两边积分得}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}[t]
+\int y\sqrt{1-y^2}\,\mathrm{d}y&=-\int x\sqrt{1-x^2}\,\mathrm{d}x\\
+&\Rightarrow-\dfrac{1}{3}(1-y^2)^{\frac{3}{2}}=\dfrac{1}{3}(1-x^2)^{\frac{3}{2}}-\dfrac{1}{3}C\\
+&\Rightarrow(1-x^2)^{\frac{3}{2}}+(1-y^2)^{\frac{3}{2}}=C.
+\end{aligned}}
+\end{gsqsubflow}
+\gsqsubdisp{(4)}{\dfrac{y}{\sqrt{1+y^2}}\mathrm{d}y=-\dfrac{x}{\sqrt{1+x^2}}\mathrm{d}x\Rightarrow\int\dfrac{y}{\sqrt{1+y^2}}\mathrm{d}y=-\int\dfrac{x}{\sqrt{1+x^2}}\mathrm{d}x\Rightarrow\sqrt{1+x^2}+\sqrt{1+y^2}=C.}
+\gsqsubdisp{(5)}{y\dfrac{\mathrm{d}y}{\mathrm{d}x}=-2x\sec y\Rightarrow y\cos y\,\mathrm{d}y=-2x\,\mathrm{d}x\Rightarrow\int y\cos y\,\mathrm{d}y=-\int2x\,\mathrm{d}x\Rightarrow x^2+y\sin y+\cos y=C.}
+\gsqsub{(6)}{令 $w=\tan y$，原方程为 $(1-{\mathrm{e}}^x)w'+5{\mathrm{e}}^xw=0$\gsqstop{} 在 $x\ne0$ 的区间内，$\dm{\left(\frac{w}{({\mathrm{e}}^x-1)^5}\right)'=0}$，故 $\tan y=C({\mathrm{e}}^x-1)^5$，$C\in\mathbb{R}$\gsqstop{} $C=0$ 给出常值解 $y=k\pi$，$k\in\mathbb{Z}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqnotice{若区间跨越 $x=0$，两侧可取不同的 $C$，在同一个 $y(0)=k\pi$ 处拼接；两侧在 $x=0$ 的一阶导数均为零\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(7)}{原方程为 $(1-a-x)y'=ay^2$\gsqstop{} 若 $a=0$，解为任意常数\gsqstop{} 若 $a\ne0$，有常值解 $y=0$；在 $x\ne1-a$、$y\ne0$ 的区间内，}
+\begin{gsqsubflow}
+\gsqdisp{\left(\frac{1}{y}\right)'=\frac{a}{x+a-1}\Rightarrow\frac{1}{y}=a\ln|x+a-1|+C.}
+\end{gsqsubflow}
+\gsqsub{(8)}{左边是 $\mathrm{d}[({\mathrm{e}}^x+1)({\mathrm{e}}^y-1)]$，故 $({\mathrm{e}}^x+1)({\mathrm{e}}^y-1)=C$，其中 $C$ 可取任意使 $1+\frac{C}{({\mathrm{e}}^x+1)}>0$ 的实数\gsqstop{} $C=0$ 给出 $y=0$\gsqstop{}}
+\gsqsubdisp{(9)}{(y+1)^2\dfrac{\mathrm{d}y}{\mathrm{d}x}+x^3=0\Rightarrow(y+1)^2\mathrm{d}y=-x^3\mathrm{d}x\Rightarrow\int(y+1)^2\mathrm{d}y=-\int x^3\mathrm{d}x\Rightarrow3x^4+4(y+1)^3=C.}
+\gsqsubdisp{(10)}{\dfrac{\mathrm{d}y}{\mathrm{d}x}=\sin(x-y)-\sin(x+y)=-2\cos x\sin y\Rightarrow\csc y\,\mathrm{d}y=-2\cos x\,\mathrm{d}x\Rightarrow\int\csc y\,\mathrm{d}y=-\int2\cos x\,\mathrm{d}x}
+\begin{gsqsubflow}
+\gsqdisp{\ln\left|\tan\dfrac{y}{2}\right|=-2\sin x+C\Rightarrow2\sin x+\ln\left|\tan\dfrac{y}{2}\right|=C.}
+\gsqnotice{另有除以 $\sin y$ 时略去的常值解 $y=k\pi$，$k\in\mathbb{Z}$\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{2}{求满足初值条件的解\gsqstop{}}
+\gsqgridtwo{1}{$y'\sin x=y\ln y$，$y|_{x=\frac{\pi}{2}}=\mathrm{e}$；}{2}{$\cos y\mathrm{d}x+(1+\mathrm{e}^{-x})\sin y\mathrm{d}y=0$，$y|_{x=0}=\frac{\pi}{4}$；}
+\gsqgridtwo{3}{$y'\cos x=\frac{y}{\ln y}$，$y|_{x=0}=1$；}{4}{$(1+x^{2})\mathrm{d}y+y\mathrm{d}x=0$，$y|_{x=1}=1$；}
+\gsqgridtwo{5}{$3\mathrm{e}^{x}\tan y\mathrm{d}x+(1+\mathrm{e}^{x})\sec^{2}y\mathrm{d}y=0$，$y|_{x=0}=\frac{\pi}{4}$；}{6}{$(1+x^{2})y'=\arctan x$，$y|_{x=0}=0$；}
+\gsqgridone{7}{$xy'+x+\sin(x+y)=0$，$y|_{x=\frac{\pi}{2}}=0$\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\dfrac{\mathrm{d}y}{y\ln y}=\dfrac{\mathrm{d}x}{\sin x}\Rightarrow\int\dfrac{\mathrm{d}y}{y\ln y}=\int\dfrac{\mathrm{d}x}{\sin x}\Rightarrow\ln|\ln y|=\ln\left|\tan\dfrac{x}{2}\right|+\ln C\Rightarrow\ln y=C\tan\dfrac{x}{2}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara*{由初态$y\big|_{x=\frac{\pi}{2}}={\mathrm{e}}$，得到$C=1$，从而$y={\mathrm{e}}^{\tan\frac{x}{2}}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(2)}{\dfrac{\sin y}{\cos y}\mathrm{d}y=-\dfrac{\mathrm{d}x}{1+{\mathrm{e}}^{-x}}\Rightarrow\dfrac{\mathrm{d}\cos y}{\cos y}=\dfrac{\mathrm{d}{\mathrm{e}}^x}{{\mathrm{e}}^x+1}\Rightarrow\ln\cos y=\ln({\mathrm{e}}^x+1)+\ln C\Rightarrow\cos y=C({\mathrm{e}}^x+1)\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{由初态$y\big|_{x=0}=\dfrac{\pi}{4}$，得到$C=\dfrac{1}{2\sqrt2}$，从而$1+{\mathrm{e}}^x=2\sqrt2\cos y$或者$(1+{\mathrm{e}}^x)\sec y=2\sqrt2$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(3)}{\dfrac{\ln y}{y}\mathrm{d}y=\sec x\,\mathrm{d}x\Rightarrow\int\dfrac{\ln y}{y}\mathrm{d}y=\int\sec x\,\mathrm{d}x\Rightarrow\dfrac12\ln^2y=\ln|\sec x+\tan x|+C.}
+\begin{gsqsubflow}
+\gsqpara*{形式上代入初态$y\big|_{x=0}=1$，得到$C=0$，从而$\dfrac12\ln^2y=\ln|\sec x+\tan x|$\gsqstop{}}
+\gsqnotice{初值 $y(0)=1$ 使原方程右端 $\dfrac{y}{\ln y}$ 无定义\gsqstop{} 因此上式仅给出趋近初值的积分曲线，原初值问题没有经过 $(0,1)$ 的经典解\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(4)}{\dfrac{\mathrm{d}y}{y}=-\dfrac{\mathrm{d}x}{1+x^2}\Rightarrow\int\dfrac{\mathrm{d}y}{y}=-\int\dfrac{\mathrm{d}x}{1+x^2}\Rightarrow\ln|y|=-\arctan x+C.}
+\begin{gsqsubflow}
+\gsqpara*{由初态$y\big|_{x=1}=1$，得到$C=\dfrac{\pi}{4}$，从而$\ln|y|=-\arctan x+\dfrac{\pi}{4}\Rightarrow y={\mathrm{e}}^{\frac{\pi}{4}-\arctan x}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(5)}{\dfrac{\sec^2y\,\mathrm{d}y}{\tan y}=-\dfrac{3{\mathrm{e}}^x\,\mathrm{d}x}{1+{\mathrm{e}}^x}\Rightarrow\int\dfrac{\sec^2y\,\mathrm{d}y}{\tan y}=-\int\dfrac{3{\mathrm{e}}^x\,\mathrm{d}x}{1+{\mathrm{e}}^x}\Rightarrow\ln|\tan y|=-3\ln(1+{\mathrm{e}}^x)+\ln C}
+\begin{gsqsubflow}
+\gsqpara*{$\Rightarrow\tan y=C(1+{\mathrm{e}}^x)^{-3}$\gsqstop{} 由初态$y\big|_{x=0}=\dfrac{\pi}{4}$，得到$C=8$，从而$\tan y=8(1+{\mathrm{e}}^x)^{-3}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(6)}{(1+x^2)\dfrac{\mathrm{d}y}{\mathrm{d}x}=\arctan x\Rightarrow\mathrm{d}y=\dfrac{\arctan x}{1+x^2}\mathrm{d}x\Rightarrow\int\mathrm{d}y=\int\dfrac{\arctan x}{1+x^2}\mathrm{d}x\Rightarrow y=\dfrac12\arctan^2x+C.}
+\begin{gsqsubflow}
+\gsqpara*{由初态$y\big|_{x=0}=0$，得到$C=0$，从而$y=\dfrac12\arctan^2x$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(7)}{u:=x+y,\ \dfrac{\mathrm{d}u}{\mathrm{d}x}=1+\dfrac{\mathrm{d}y}{\mathrm{d}x}\Rightarrow x\left(\dfrac{\mathrm{d}u}{\mathrm{d}x}-1\right)+x+\sin u=0\Rightarrow\csc u\,\mathrm{d}u=-\dfrac{\mathrm{d}x}{x}}
+\begin{gsqsubflow}
+\gsqpara*{$\dm{\int\csc u\,\mathrm{d}u=-\int\dfrac{\mathrm{d}x}{x}\Rightarrow\ln\left|\tan\dfrac{u}{2}\right|=-\ln|x|+\ln C=\ln\dfrac{C}{|x|}}$\gsqstop{} 由初态$y\big|_{x=\frac{\pi}{2}}=0$，得到$C=\dfrac{\pi}{2}$，}
+\gsqpara*{从而$\tan\dfrac{u}{2}=\dfrac{\pi}{2x}\Rightarrow\tan\dfrac{x+y}{2}=\dfrac{\pi}{2x}$\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{已知放射性元素铀的衰变速度与当时未衰变的原子的含量 $M$ 成正比，设 $t=0$ 时铀的含量为 $M$\gsqstop{} 求在衰变过程中铀含量 $M(t)$ 随时间 $t$ 变化的规律\gsqstop{}}
+\gsqsolutionlead{铀的衰变速度为$\dfrac{\mathrm{d}M}{\mathrm{d}t}$，}{由题意，$\dfrac{\mathrm{d}M}{\mathrm{d}t}\propto M$，由此得到微分方程$\dfrac{\mathrm{d}M}{\mathrm{d}t}=-\lambda M\ (\lambda>0)$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara*{分离变量得到$\dfrac{\mathrm{d}M}{M}=-\lambda\mathrm{d}t\Rightarrow\ln M=-\lambda t+\ln C\Rightarrow M=C{\mathrm{e}}^{-\lambda t}$\gsqstop{}}
+\gsqpara*{而由题意，我们有初态$M(t=0)=M_0$，代入上式得到$C{\mathrm{e}}^{-\lambda\cdot0}=M_0\Rightarrow C=M_0$\gsqstop{}}
+\gsqpara*{所以$M=M_0{\mathrm{e}}^{-\lambda t}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{求下列微分方程的通解\gsqstop{}}
+\gsqgridfour{1}{$\dm{(x^{2}+y^{2})\mathrm{d}x-xy\mathrm{d}y=0}$；}{2}{$\dm{xy'\sin\left(\frac{y}{x}\right)+x=y\sin\left(\frac{y}{x}\right)}$；}{3}{$\dm{9yy'-18xy+4x^{3}=0}$；}{4}{$\dm{\left(y+x\tan\frac{y}{x}\right)\mathrm{d}x-x\mathrm{d}y=0}$；}
+\gsqgridone{5}{$\dm{\left(1+2\mathrm{e}^{\frac{x}{y}}\right)\mathrm{d}x+2\mathrm{e}^{\frac{x}{y}}\left(1-\frac{x}{y}\right)\mathrm{d}y=0}$；}
+\gsqgridthree{6}{$\dm{(2x-5y+3)\mathrm{d}x-(2x+4y-6)\mathrm{d}y=0}$；}{7}{$\dm{(x+y-3)\mathrm{d}y+(-x+y-1)\mathrm{d}x=0}$；}{8}{$\dm{(x^{2}y^{2}+1)\mathrm{d}x+2x^{2}\mathrm{d}y=0}$\gsqstop{}}
+\gsqeditornote{部分几道题的换元有些难度\gsqstop{}}
+\gsqsolutionmarknote{根据方程中 $x,y$ 的组合选择换元，将方程化为可分离变量的形式\gsqstop{}}
+\gsqsub{(1)}{原方程化为$\left[1+\left(\dfrac{y}{x}\right)^2\right]\mathrm{d}x-\dfrac{y}{x}\mathrm{d}y=0$\gsqstop{} 令$u=\dfrac{y}{x}\Rightarrow y=ux$，$\mathrm{d}y=u\,\mathrm{d}x+x\,\mathrm{d}u$，从而}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}[t]
+(1+u^2)\mathrm{d}x-u(u\,\mathrm{d}x+x\,\mathrm{d}u)&=0\Rightarrow u\,\mathrm{d}u=\dfrac{\mathrm{d}x}{x}\\
+&\Rightarrow\dfrac12u^2=\ln|x|+C_1\Rightarrow u^2=\ln x^2+C,\ \text{where }C=2C_1.
+\end{aligned}}
+\gsqpara*{回代$u=\dfrac{y}{x}$，故$y^2=x^2(\ln x^2+C)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{令$u=\dfrac{y}{x}\Rightarrow y=ux$，$\dfrac{\mathrm{d}y}{\mathrm{d}x}=u+x\dfrac{\mathrm{d}u}{\mathrm{d}x}$，从而原方程化为}
+\begin{gsqsubflow}
+\gsqpara{$\dm{x\left(x\dfrac{\mathrm{d}u}{\mathrm{d}x}+u\right)\sin u+x=ux\sin u\Rightarrow x\sin u\dfrac{\mathrm{d}u}{\mathrm{d}x}+1=0\Rightarrow\sin u\,\mathrm{d}u=-\dfrac{\mathrm{d}x}{x}\Rightarrow\int\sin u\,\mathrm{d}u=-\int\dfrac{\mathrm{d}x}{x}\gsqstop{}}$}
+\gsqpara*{于是$\cos u=\ln Cx\Rightarrow {\mathrm{e}}^{\cos\frac{y}{x}}=Cx$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{令$y=zx^2\Rightarrow\mathrm{d}y=x^2\mathrm{d}z+2xz\,\mathrm{d}x$，则原方程化为$9zx^2\cdot\dfrac{x^2\mathrm{d}z+2xz\,\mathrm{d}x}{\mathrm{d}x}-18zx^3+4x^3=0$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{分离变量得到$\dfrac{\mathrm{d}x}{x}=\dfrac{9z\,\mathrm{d}z}{18z-18z^2-4}$，两边积分得$\dm{\int\dfrac{\mathrm{d}x}{x}=\int\dfrac{9z\,\mathrm{d}z}{18z-18z^2-4}\Rightarrow(3y-2x^2)^2=C(3y-x^2)}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{原方程化为$\left(y+x\tan\dfrac{y}{x}\right)\mathrm{d}x-x\,\mathrm{d}y=0\Rightarrow\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{y}{x}+\tan\dfrac{y}{x}$\gsqstop{} 令$u=\dfrac{y}{x}\Rightarrow y=ux$，$\dfrac{\mathrm{d}y}{\mathrm{d}x}=u+x\dfrac{\mathrm{d}u}{\mathrm{d}x}$，则}
+\begin{gsqsubflow}
+\gsqpara*{$\dm{u+x\dfrac{\mathrm{d}u}{\mathrm{d}x}=u+\tan u\Rightarrow\cot u\,\mathrm{d}u=\dfrac{\mathrm{d}x}{x}}$，两边积分得到$\ln|\sin u|=\ln|x|+C\Rightarrow\sin u=Cx\Rightarrow\sin\dfrac{y}{x}=Cx$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{令$u=\dfrac{x}{y}\Rightarrow\dfrac{\mathrm{d}x}{\mathrm{d}y}=u+y\dfrac{\mathrm{d}u}{\mathrm{d}y}$，原方程化为$\dfrac{\mathrm{d}x}{\mathrm{d}y}=-\dfrac{2{\mathrm{e}}^u(1-u)}{1+2{\mathrm{e}}^u}\Rightarrow u+y\dfrac{\mathrm{d}u}{\mathrm{d}y}=\dfrac{2{\mathrm{e}}^u(u-1)}{2{\mathrm{e}}^u+1}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{分离变量，于是有$y\dfrac{\mathrm{d}u}{\mathrm{d}y}=-\dfrac{2{\mathrm{e}}^u+u}{2{\mathrm{e}}^u+1}\Rightarrow\dfrac{2{\mathrm{e}}^u+1}{2{\mathrm{e}}^u+u}\mathrm{d}u=-\dfrac{\mathrm{d}y}{y}$，两边积分得到$\ln(2{\mathrm{e}}^u+u)=-\ln y+\ln C$，}
+\gsqpara{所以$2{\mathrm{e}}^u+u=\dfrac{C}{y}\Rightarrow2y{\mathrm{e}}^{\frac{x}{y}}+x=C$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{原方程化为$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{2x-5y+3}{2x+4y-6}$，考虑$\left\{\begin{array}{@{}l@{}}2x-5y+3=0\\2x+4y-6=0\end{array}\right.\Rightarrow\left\{\begin{array}{@{}l@{}}x_0=\alpha=1\\y_0=\beta=1\end{array}\right.$，从而作代换$\left\{\begin{array}{@{}l@{}}x=X+\alpha=X+1\\y=Y+\beta=Y+1\end{array}\right.$}
+\begin{gsqsubflow}
+\gsqpara*{于是$\dfrac{\mathrm{d}Y}{\mathrm{d}X}=\dfrac{2X-5Y}{2X+4Y}=\dfrac{2-5\frac{Y}{X}}{2+4\frac{Y}{X}}$\gsqstop{} 令$u=\dfrac{Y}{X}$，则$\dfrac{\mathrm{d}Y}{\mathrm{d}X}=X\dfrac{\mathrm{d}u}{\mathrm{d}X}+u$，}
+\gsqpara*{代入原方程，得到$X\dfrac{\mathrm{d}u}{\mathrm{d}X}+u=\dfrac{2-5u}{2+4u}$\gsqstop{}}
+\gsqpara*{分离变量并两边积分，得到$\dm{\int\dfrac{4u+2}{4u^2+7u-2}\mathrm{d}u-\int\dfrac{1}{x}\mathrm{d}x\Rightarrow\dfrac23\ln|u+2|+\dfrac13\ln|4u-1|=-\ln|Cx|}$}
+\gsqleftdisp{\begin{aligned}[t]
+&\Rightarrow(u+2)^2(4u-1)X^3=C\\
+&\Rightarrow\left(\dfrac{y-1}{x-1}+2\right)^2\left(4\cdot\dfrac{y-1}{x-1}-1\right)(x-1)^3=C\\
+&\Rightarrow(2x+y-3)^2(4y-x-3)=C.
+\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(7)}{原方程化为$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{x-y+1}{x+y-3}$，考虑$\begin{cases}x-y+1=0\\x+y-3=0\end{cases}\Rightarrow\begin{cases}x_0=\alpha=1\\y_0=\beta=2\end{cases}$，从而作代换$\begin{cases}x=X+\alpha=X+1\\y=Y+\beta=Y+2\end{cases}$}
+\begin{gsqsubflow}
+\gsqpara*{于是$\dfrac{\mathrm{d}Y}{\mathrm{d}X}=\dfrac{X-Y}{X+Y}=\dfrac{1-\frac{Y}{X}}{1+\frac{Y}{X}}$\gsqstop{} 令$u=\dfrac{Y}{X}$，则$\dfrac{\mathrm{d}Y}{\mathrm{d}X}=X\dfrac{\mathrm{d}u}{\mathrm{d}X}+u$，代入原方程得到$\dfrac{\mathrm{d}u}{\mathrm{d}X}=\dfrac{1-2u-u^2}{(1+u)X}$\gsqstop{}}
+\gsqpara*{分离变量并两边积分，得到$\ln|u^2+2u-1|=-\ln X^2+C_1\Rightarrow u^2+2u-1=C_2X^{-2}$\gsqstop{}}
+\gsqpara*{回代，得到$y^2+2xy-x^2-6y-2x=C$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(8)}{原方程化为$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{x^2y^2+1}{2x^2}$，令$u=xy$，则$\dfrac{\mathrm{d}u}{\mathrm{d}x}=x\dfrac{\mathrm{d}y}{\mathrm{d}x}+y$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{代入原方程，得到$u^2+1+2x\left(\dfrac{\mathrm{d}u}{\mathrm{d}x}-y\right)=0\Rightarrow(u-1)^2+2x\dfrac{\mathrm{d}u}{\mathrm{d}x}=0$；分离变量得到$\dfrac{-2}{(u-1)^2}\mathrm{d}u=\dfrac{\mathrm{d}x}{x}$，}
+\gsqpara*{两边积分，得到$x=C{\mathrm{e}}^{\frac{2}{xy-1}}$\gsqstop{} 此外方程还有解$y=\dfrac{1}{x}$\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{求满足下列条件的特解\gsqstop{}}
+\gsqgridtwo{1}{$(x^{2}+2xy-y^{2})\mathrm{d}x+(y^{2}+2xy-x^{2})\mathrm{d}y=0$，$y|_{x=1}=1$；}{2}{$y'=\frac{y}{x}+\sin\frac{y}{x}$，$y|_{x=1}=\frac{\pi}{2}$；}
+\gsqgridtwo{3}{$xy'=x\mathrm{e}^{\frac{y}{x}}+y$，$y|_{x=1}=0$；}{4}{$(x^{4}+6x^{2}y^{2}+y^{4})\mathrm{d}x+4xy(x^{2}+y^{2})\mathrm{d}y=0$，$y|_{x=1}=0$；}
+\gsqgridone{5}{$2(x+y)\mathrm{d}y+(3x+3y-1)\mathrm{d}x=0$，$y|_{x=0}=2$\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\dfrac{\mathrm{d}y}{\mathrm{d}x}=-\dfrac{x^2+2xy-y^2}{y^2+2xy-x^2}\mbox{，}}
+\begin{gsqsubflow}
+\gsqpara*{令$u=\dfrac{y}{x}$，于是$x\dfrac{\mathrm{d}u}{\mathrm{d}x}=-\dfrac{u^3+u^2+u+1}{u^2+2u-1}\Rightarrow\dfrac{u^2+2u-1}{u^3+u^2+u+1}\mathrm{d}u=-\dfrac{\mathrm{d}x}{x}$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara*{两边积分得到$\ln x=\ln(u+1)-\ln(u^2+1)+\ln C\Rightarrow\dfrac{x(u^2+1)}{u+1}=C\Rightarrow\dfrac{x^2+y^2}{x+y}=C$\gsqstop{}}
+\gsqpara*{代入$y\big|_{x=1}=1$，得到$C=1$，所以特解为$\dfrac{x^2+y^2}{x+y}=1\Rightarrow x^2+y^2=x+y$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{令$u=\dfrac{y}{x}$，$\dfrac{\mathrm{d}y}{\mathrm{d}x}=x\dfrac{\mathrm{d}u}{\mathrm{d}x}+u$，原方程化为$\csc u\,\mathrm{d}u=\dfrac{\mathrm{d}x}{x}$，两边积分得到$y=2x\arctan(x{\mathrm{e}}^C)$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{代入$y\big|_{x=1}=\dfrac{\pi}{2}$，得到$C=0$，所以特解为$y=2x\arctan x$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{原方程化为$\left({\mathrm{e}}^{\frac{y}{x}}+\dfrac{y}{x}\right)\mathrm{d}x=\mathrm{d}y$，令$u=\dfrac{y}{x}$，$\dfrac{\mathrm{d}y}{\mathrm{d}x}=x\dfrac{\mathrm{d}u}{\mathrm{d}x}+u$，代入原方程，得到$\dfrac{\mathrm{d}x}{x}=\dfrac{\mathrm{d}u}{{\mathrm{e}}^u}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{两边积分得到$\ln x=-{\mathrm{e}}^u+C$\gsqstop{} 代入$y\big|_{x=1}=0$，得到$C=1$，从而特解为$\ln x=-{\mathrm{e}}^{-\frac{y}{x}}+1\Rightarrow y=-x\ln|1-\ln x|$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{原方程化为$\dfrac{\mathrm{d}y}{\mathrm{d}x}=-\dfrac{1+6\left(\frac{y}{x}\right)^2+\left(\frac{y}{x}\right)^4}{4\cdot\frac{y}{x}+4\cdot\frac{y^3}{x^3}}$，令$u=\dfrac{y}{x}$，$\dfrac{\mathrm{d}y}{\mathrm{d}x}=x\dfrac{\mathrm{d}u}{\mathrm{d}x}+u$，}
+\begin{gsqsubflow}
+\gsqpara*{代入原方程，得到$\dfrac{4u+4u^3}{1+10u^2+5u^4}\mathrm{d}u=-\dfrac{\mathrm{d}x}{x}$\gsqstop{} 两边积分得到$(1+10u^2+5u^4)^{\frac15}=\dfrac{{\mathrm{e}}^C}{x}$\gsqstop{}}
+\gsqpara*{代入$y\big|_{x=1}=0$，得到$C=0$，所以特解为$x^5+10x^3y^2+5xy^4=1$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{原方程化为$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{-3x-3y+1}{2x+2y}=\dfrac{-3(x+y)+1}{2(x+y)}=-\dfrac32+\dfrac{1}{2(x+y)}$\gsqstop{} 令$u=x+y\Rightarrow\dfrac{\mathrm{d}u}{\mathrm{d}x}=1+\dfrac{\mathrm{d}y}{\mathrm{d}x}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara*{代入原方程得到$\dfrac{\mathrm{d}u}{\mathrm{d}x}-1=-\dfrac32+\dfrac{1}{2u}$，分离变量得到$\dfrac{2u}{1-u}\mathrm{d}u=\mathrm{d}x$，两边积分之，$-u-\ln|1-u|=\dfrac{x}{2}+C_1$\gsqstop{}}
+\gsqpara*{整理回代得到$3x+2y+2\ln|x+y-1|=C$\gsqstop{} 代入$y\big|_{x=0}=2$，得到$C=4$，因此$3x+2y+2\ln|x+y-1|=4$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{已知曲线上任意点的横坐标与该点到法线和 $x$ 轴交点的距离之积，等于该点到原点距离的平方的 $2$ 倍，求该曲线的方程\gsqstop{}}
+\gsqnotice{本题的题干有歧义，应改为\gsqred{任意点的横坐标与法线横截距的乘积等于该点到原点距离平方的2倍}，按原题字面理解则为“任意点的横坐标与该点到\gsqred{法线与$x$轴交点}之间的距离的乘积等于该点到原点距离平方的2倍”\gsqstop{} 如果按原意，微分方程则为$x\sqrt{(yy')^2+y^2}=2(x^2+y^2)$，这个微分方程的求解远远超出本书的范围\gsqstop{}}
+\gsqsolutionmarknote{设曲线方程为$y=y(x)$，则任意点$(x,y)$处曲线的法线方程为}
+\end{gsqpairstart}
+\gsqdisp{Y-y=-\dfrac{1}{\frac{\mathrm{d}y}{\mathrm{d}x}}(X-x)\Rightarrow Y=-\dfrac{X}{\frac{\mathrm{d}y}{\mathrm{d}x}}+\dfrac{x}{\frac{\mathrm{d}y}{\mathrm{d}x}}+y.}
+\gsqpara*{令$Y=0$，得到横截距$X=x+y\dfrac{\mathrm{d}y}{\mathrm{d}x}$\gsqstop{}}
+\gsqpara*{由题意，可列出微分方程}
+\gsqdisp{x\left(x+y\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)=2(x^2+y^2)}
+\gsqpara*{两边除以$x^2$，得到}
+\gsqdisp{1+\dfrac{y}{x}\dfrac{\mathrm{d}y}{\mathrm{d}x}=2+2\left(\dfrac{y}{x}\right)^2}
+\gsqpara*{因此令$u=\dfrac{y}{x}$，$\dfrac{\mathrm{d}y}{\mathrm{d}x}=x\dfrac{\mathrm{d}u}{\mathrm{d}x}+u$，代入上述方程并分离变量，得到}
+\gsqdisp{1+u\left(x\dfrac{\mathrm{d}u}{\mathrm{d}x}+u\right)=2+2u^2\Rightarrow ux\,\mathrm{d}u=(1+u^2)\mathrm{d}x\Rightarrow\dfrac{u}{1+u^2}\mathrm{d}u=\dfrac{\mathrm{d}x}{x}}
+\gsqpara*{两边积分，于是有}
+\gsqdisp{\dfrac12\ln(1+u^2)=\ln|x|+C_1}
+\gsqpara*{整理并回代，得到}
+\gsqdisp{x^2+y^2=Cx^4,\ \text{where }C={\mathrm{e}}^{2C_1}\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{证明方程 $\frac{x}{y}\frac{\mathrm{d}y}{\mathrm{d}x}=f(xy)$ 经变换 $xy=u$ 可化为可变量分离方程，并由此求解下列方程：}
+\gsqgridtwo{1}{$\dm{y(1+x^{2}y^{2})\mathrm{d}x=x\mathrm{d}y}$；}{2}{$\dm{\frac{x}{y}\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{2+x^{2}y^{2}}{2-x^{2}y^{2}}}$\gsqstop{}}
+\gsqeditornote{这实际上为我们提供了一些套路化的求解方法\gsqstop{}}
+\gsqsolutionmarknote{变换$xy=u$两边对$x$求导，得到$y+x\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\mathrm{d}u}{\mathrm{d}x}\Rightarrow\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{1}{x}\left(\dfrac{\mathrm{d}u}{\mathrm{d}x}-y\right)$，代入原微分方程，得到}
+\end{gsqpairstart}
+\gsqdisp{\dfrac{x}{\frac{u}{x}}\cdot\dfrac{1}{x}\left(\dfrac{\mathrm{d}u}{\mathrm{d}x}-\dfrac{u}{x}\right)=f(u)\Rightarrow\dfrac{x}{u}\dfrac{\mathrm{d}u}{\mathrm{d}x}-1=f(u)}
+\gsqpara*{在 $x\ne0$ 且 $u[f(u)+1]\ne0$ 的区间内分离变量，得到}
+\gsqdisp{\dfrac{\mathrm{d}u}{[f(u)+1]u}=\dfrac{\mathrm{d}x}{x}}
+\gsqpara*{这样就化为了可分离变量的方程\gsqstop{} 若 $u_0\ne0$ 且 $f(u_0)=-1$，则 $u=u_0$ 也满足变换后的方程，回代得 $y=\frac{u_0}{x}$\gsqstop{}}
+\gsqsub{(1)}{原方程整理得到$\dfrac{x}{y}\dfrac{\mathrm{d}y}{\mathrm{d}x}=1+(xy)^2$，这里$f(xy)=1+(xy)^2$，于是可分离变量得到$\dfrac{\mathrm{d}u}{(2+u^2)u}=\dfrac{\mathrm{d}x}{x}$，}
+\begin{gsqsubflow}
+\gsqpara{两边积分，得到 $\dm{\dfrac14\ln\dfrac{u^2}{u^2+2}=\ln|x|+C_1}$\gsqstop{} 整理并回代，得 $\dm{\dfrac{y^2}{x^2y^2+2}=Cx^2}$，其中 $C>0$\gsqstop{} $C=0$ 对应可直接代入原方程验证的常值解 $y=0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{原方程中对应$f(xy)=\dfrac{2+(xy)^2}{2-(xy)^2}$，于是可分离变量得到$\dfrac{\mathrm{d}u}{\left(\frac{2+u^2}{2-u^2}+1\right)\cdot u}=\dfrac{\mathrm{d}x}{x}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{两边积分，得到 $-\dfrac18u^2+\dfrac12\ln|u|=\ln|x|+C_1$\gsqstop{} 整理并回代，得到 $\dm{\ln\left|\dfrac{y}{x}\right|=\dfrac14x^2y^2+C}$，其中 $C\in\mathbb{R}$\gsqstop{} 取满足原方程定义条件的区间，即 $y\ne0$、$(xy)^2\ne2$，且此推导中 $x\ne0$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}

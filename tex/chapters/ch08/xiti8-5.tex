@@ -1,0 +1,224 @@
+% !TEX root = ../../preview/xiti8-5.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% *习题 8-5 —— 参考 PDF p.398 下半–p.406 上部
+%% 习题 8-5 —— 第二版下册印刷页 246–247
+\gsqsection{1}{*8-5}{By.wjz}
+\gsqeditor{本节属于快班讲授内容，在工科数分的期末考试中大概占1个选择题或填空题的分值\gsqstop{} 这节涉及到的含参变量的积分在考研中并不太常用，无论数一/二/三属于超纲内容；在竞赛中有时会用到\gsqstop{}}
+\gsqindentpara{既然讲到了含参变量积分，我们接下来就介绍几个补充定理，能够更方便地为几类题提供思路\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[75]{Arzela 控制收敛定理}
+\begin{gsqbox}
+\gsqpara*{设$f(x)$，$f_n(x)$ ($n=1,2,\cdots$)是定义在$[a,b]$上的可积函数，若对于$x\in[a,b]$，有$|f_n(x)|\leqslant M$，且${\displaystyle \lim\limits_{n\to\infty}}\,f_n(x)=f(x)$，则$\displaystyle \lim\limits_{n\to\infty}\int_a^bf_n(x)\mathrm{d}x=\int_a^b\lim\limits_{n\to\infty}f_n(x)\mathrm{d}x=\int_a^bf(x)\mathrm{d}x$\gsqstop{}}
+\end{gsqbox}
+\gsqpara{本定理改写成了大家应该都能看懂的样子，不作证明，感兴趣的同学自行检索证明过程\gsqstop{}}
+\gsqsuppexample{01}{习题 4-6 第 8(1) 题}{计算极限$\displaystyle \lim\limits_{n\to\infty}\int_0^1\frac{x^n}{1+x}\mathrm{d}x$\gsqstop{}}
+\gsqpara{这道题在之前我们用的是积分中值定理的方法，现在我们尝试用控制收敛定理来解决\gsqstop{}}
+\gsqpara{显然$\left|\frac{x^n}{1+x}\right|\leqslant1$，并且$f_n(x):=\frac{x^n}{1+x}=\begin{cases}0,&0\leqslant x<1\\\frac{1}{1+x},&x=1\end{cases}$\quad$(n\to\infty)$}
+\gsqpara{有限个第一类间断点不影响可积性，因此可舍去$x=1$时的情况，从而}
+\gsqdisp{\lim_{n\to\infty}\int_0^1\frac{x^n}{1+x}\mathrm{d}x=\int_0^1\lim_{\substack{n\to\infty\\ x\in[0,1)}}\frac{x^n}{1+x}\mathrm{d}x=\int_0^10\mathrm{d}x=0.}
+\gsqsuppexample{02}{控制收敛}{计算极限$\displaystyle \lim\limits_{n\to\infty}\int_0^{\frac{\pi}{3n}}\frac{n\tan nx}{1+nx^2}\mathrm{d}x$\gsqstop{}}
+\gsqpara{控制收敛定理要求上下限与极限变量无关，所以考虑换元\gsqstop{}}
+\gsqpara{令$t=nx$，于是有}
+\gsqdisp{\int_0^{\frac{\pi}{3n}}\frac{n\tan nx}{1+nx^2}\mathrm{d}x=\int_0^{\frac{\pi}{3}}\frac{n\tan t}{1+n\cdot\frac{t^2}{n^2}}\cdot\frac{1}{n}\mathrm{d}t=\int_0^{\frac{\pi}{3}}\frac{\tan t}{1+\frac{t^2}{n}}\mathrm{d}t.}
+\gsqpara{考虑有界性\gsqstop{} 显然$\left|\frac{\tan t}{1+\frac{t^2}{n}}\right|\leqslant\tan t\leqslant\sqrt{3}$\gsqstop{} 则由控制收敛定理，有}
+\gsqdisp{\mathrm{HS}=\lim_{n\to\infty}\int_0^{\frac{\pi}{3}}\frac{\tan t}{1+\frac{t^2}{n}}\mathrm{d}t=\int_0^{\frac{\pi}{3}}\lim_{n\to\infty}\frac{\tan t}{1+\frac{t^2}{n}}\mathrm{d}t=\int_0^{\frac{\pi}{3}}\tan t\mathrm{d}t=\ln2.}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[76]{Laplace 方法与分段估计}
+\gsqpara{由于编者经常在高数 QQ 群看到一些网红积分极限题，但是此类题并不会出现在期末考试当中，所以我把这个方法放到了选讲章节的补充结论中，有意向参加竞赛的同学可以看一看\gsqstop{}}
+\gsqpara{Laplace 方法适用于形如$\dm{\int_a^bf(x)g(x;h)\mathrm{d}x\quad(h\to+\infty)}$的渐进估计，本质思想就在于\gsqred{寻找破坏点，以及将破坏点隔离开的$\varepsilon(n)$}\gsqstop{} 这里，使得$g(x;h)$取得极大值的点，或者使得$g(x;h)$在此处极限不存在的点$x_0$就称为破坏点\gsqstop{}}
+\gsqpara{值得注意的是，这里$h$也可以取正整数，从而变为函数列的积分极限题目，同时这也是多数题比较喜欢的考察方式，此时$n\to\infty$\gsqstop{}}
+\gsqpara{Laplace 方法的一个基础模型如下，我在推文\href{https://mp.weixin.qq.com/s/pEubG0SKYXTPGt1BaS-KlQ}{\gsqbblue{【微积分】一道有些难度的证明题(三种方法)}}中实际上给出过证明，感兴趣的读者可自行阅读，这里不再赘述\gsqstop{}}
+\begin{gsqbox}
+\gsqdisp{\text{设}f\in C_{[0,1]}\text{，则}\lim_{n\to\infty}n\int_0^1f(x)x^n\mathrm{d}x=f(1)\gsqstop{}}
+\end{gsqbox}
+\gsqpara{接下来我们以几道竞赛真题来说明 Laplace 方法的主要思想的应用\gsqstop{}}
+\gsqsuppexample{01}{第十二届预赛 第 7(1) 题}{计算极限$\displaystyle \lim\limits_{n\to\infty}\int_0^1\frac{\mathrm{d}t}{(1+t^4)^n}$\gsqstop{}}
+\gsqpara{\gsqbblue{[分析]}\ 这个显然不满足控制收敛定理的条件，我们尝试用 Laplace 方法来解决\gsqstop{}}
+\gsqpara{显然$t=0$处$\frac{1}{(1+t^4)^n}$取得极大值，从而选取破坏点$t=0$\gsqstop{}}
+\gsqpara{我们考虑使用$0<\varepsilon(n)<1$来分割积分区间，从而隔离破坏点，于是}
+\gsqdisp{\int_0^1\frac{\mathrm{d}t}{(1+t^4)^n}=\int_0^{\varepsilon(n)}\frac{\mathrm{d}t}{(1+t^4)^n}+\int_{\varepsilon(n)}^1\frac{\mathrm{d}t}{(1+t^4)^n}}
+\gsqpara{Laplace 方法希望\gsqred{远离破坏点一侧的积分收敛于零}，注意到被积函数非负，放缩得到}
+\gsqdisp{0\leqslant\int_{\varepsilon(n)}^1\frac{\mathrm{d}t}{(1+t^4)^n}\leqslant\int_{\varepsilon(n)}^1\frac{\mathrm{d}t}{(1+\varepsilon^4(n))^n}\leqslant\frac{1}{(1+\varepsilon^4(n))^n}}
+\gsqpara{现在只需要${\displaystyle \lim\limits_{n\to\infty}}\,\frac{1}{(1+\varepsilon^4(n))^n}=0$即可由夹逼准则得到上述积分收敛于零\gsqstop{}}
+\gsqpara{由$\varepsilon(n)$的任意性，我们不妨令$\varepsilon(n)\to0$，于是}
+\gsqdisp{\lim_{n\to\infty}\frac{1}{(1+\varepsilon^4(n))^n}=\lim_{n\to\infty}\exp\left\{-n\ln(1+\varepsilon^4(n))\right\}=\lim_{n\to\infty}\exp\left\{-n\varepsilon^4(n)\right\}=0}
+\gsqpara{上述极限要成立，只需要$n\varepsilon^4(n)\to+\infty$，那么不妨取$n\varepsilon^4(n)=\sqrt{n}\Rightarrow\varepsilon(n)=n^{-\frac{1}{8}}$\gsqstop{}}
+\gsqpara{实际上，这里的取法很多，只要保证$0<\varepsilon(n)<1$就都是可行的\gsqstop{}}
+\gsqpara{因此，接下来的计算中，我们只需要这样划分积分区间即可：}
+\gsqdisp{\int_0^1\frac{\mathrm{d}t}{(1+t^4)^n}=\int_0^{n^{-\frac{1}{8}}}\frac{\mathrm{d}t}{(1+t^4)^n}+\int_{n^{-\frac{1}{8}}}^1\frac{\mathrm{d}t}{(1+t^4)^n}}
+\gsqpara{\gsqbblue{[解]}\ 由积分区间的可加性，注意到}
+\gsqdisp{\begin{aligned}\int_0^1\frac{\mathrm{d}t}{(1+t^4)^n}&=\int_0^{n^{-\frac{1}{8}}}\frac{\mathrm{d}t}{(1+t^4)^n}+\int_{n^{-\frac{1}{8}}}^1\frac{\mathrm{d}t}{(1+t^4)^n}\leqslant\int_0^{n^{-\frac{1}{8}}}\mathrm{d}t+\int_{n^{-\frac{1}{8}}}^1\frac{\mathrm{d}t}{\left(1+n^{-\frac{1}{2}}\right)^n}\\&\leqslant n^{-\frac{1}{8}}+\frac{1}{\left(1+n^{-\frac{1}{2}}\right)^n}\end{aligned}}
+\gsqpara{而$n\to\infty$，$n^{-\frac{1}{8}}\to0$}
+\gsqdisp{\lim_{n\to\infty}\frac{1}{\left(1+n^{-\frac{1}{2}}\right)^n}=\lim_{n\to\infty}\exp\left\{-n\ln(1+n^{-\frac{1}{2}})\right\}=\lim_{n\to\infty}\exp\left\{-n\cdot n^{-\frac{1}{2}}\right\}=0}
+\gsqpara{综上，$\displaystyle \lim\limits_{n\to\infty}\int_0^1\frac{\mathrm{d}t}{(1+t^4)^n}=0$\gsqstop{}}
+\gsqsuppexample{02}{第三届决赛 第 6 题}{若$f\in C_{[0,1]}$，求$\displaystyle \lim\limits_{n\to\infty}\int_0^1\frac{nf(x)}{n^2x^2+1}\mathrm{d}x$\gsqstop{}}
+\gsqpara{{\gsqtitle\bfseries\color{black}分析}\hspace{.55em}显然$g(x;n)=\frac{n}{n^2x^2+1}$在$x=0$处取得极大值，从而破坏点为$x=0$\gsqstop{} 考虑}
+\gsqdisp{\int_0^1\frac{nf(x)}{n^2x^2+1}\mathrm{d}x=\int_0^{\varepsilon(n)}\frac{nf(x)}{n^2x^2+1}\mathrm{d}x+\int_{\varepsilon(n)}^1\frac{nf(x)}{n^2x^2+1}\mathrm{d}x}
+\gsqpara{因为$f\in C_{[0,1]}$，所以$\exists M>0$，$\mathrm{s.t.}\ |f(x)|\leqslant M$，所以对于远离破坏点一侧的积分，有}
+\gsqdisp{0\leqslant\int_{\varepsilon(n)}^1\frac{nf(x)}{n^2x^2+1}\mathrm{d}x\leqslant M\int_{\varepsilon(n)}^1\frac{n}{n^2x^2+1}\mathrm{d}x=M\left[\arctan n-\arctan(n\varepsilon(n))\right]}
+\gsqpara{当$n\to\infty$时，要满足$\arctan n-\arctan(n\varepsilon(n))\to0$，需要$\arctan(n\varepsilon(n))\to\frac{\pi}{2}$，也即}
+\gsqdisp{\lim_{n\to\infty}n\varepsilon(n)=+\infty}
+\gsqpara{那我们不妨就取$n\varepsilon(n)=\sqrt{n}\Rightarrow\varepsilon(n)=\frac{1}{\sqrt{n}}$\gsqstop{} 这样远离破坏点一侧的积分就收敛于零了\gsqstop{}}
+\gsqpara{接下来求含破坏点一侧积分的值\gsqstop{} 由积分第一中值定理，}
+\gsqdisp{\begin{aligned}\int_0^{\varepsilon(n)}\frac{nf(x)}{n^2x^2+1}\mathrm{d}x&=f(\xi)\int_0^{\varepsilon(n)}\frac{n}{n^2x^2+1}\mathrm{d}x=f(\xi)\arctan(n\varepsilon(n)),\ \text{where }\xi\in[0,\varepsilon(n)]\\&=f(\xi)\arctan\sqrt{n}\to\frac{\pi}{2}f(0)\end{aligned}}
+\gsqpara{综上，$\displaystyle \lim\limits_{n\to\infty}\int_0^1\frac{nf(x)}{n^2x^2+1}\mathrm{d}x=\frac{\pi}{2}f(0)$\gsqstop{}}
+\gsqpara{上述$\varepsilon(n)$的取法可不是巧合，这是Laplace方法原型题目设计好的“巧思”\gsqstop{}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[77]{含参量变限积分求导法则}
+\gsqpara{本补充结论是面向微积分讲台的同学的，快班的同学在含参变量积分这节肯定都学过这部分内容了，就不用看了\gsqstop{}}
+\begin{gsqbox}
+\gsqpara*{若函数$f(x,t)$及$\frac{\partial f(x,t)}{\partial x}$都在$[a,b]\times[c,d]$上连续，同时在$[c,d]$上$\alpha'(x)$和$\beta'(x)$都存在，并且$a\leqslant\alpha(x)\leqslant b$，$a\leqslant\beta(x)\leqslant b$ ($c\leqslant t\leqslant d$)，则}
+\gsqdisp{\frac{\mathrm{d}}{\mathrm{d}x}\int_{\alpha(x)}^{\beta(x)}f(x,t)\mathrm{d}t=\int_{\alpha(x)}^{\beta(x)}\frac{\partial f(x,t)}{\partial x}\mathrm{d}t+\beta'(x)f(x,\beta(x))-\alpha'(x)f(x,\alpha(x))}
+\end{gsqbox}
+\gsqpara{简单理解就是，被积函数有参数，若要直接求导，在原本的变限积分求导公式的基础上，\textcolor{gsqaccent}{再加一项被积函数对求导变量的偏导的积分}即可\gsqstop{} 由于上册我们没有学习含参变量积分的求导法则，所以部分题目只能够通过换元解决，现在学习了这个法则之后，若被积函数满足上述的性质，可以直接求导\gsqstop{}}
+\gsqsuppexample{01}{第十四届预赛 第 5 题}{设$z=f(x,y)$是区域$D=[0,1]\times[0,1]$上的可微函数，$f(0,0)=0$，且$\left.\mathrm{d}z\right|_{(0,0)}=3\mathrm{d}x+2\mathrm{d}y$\gsqstop{}}
+\gsqpara{求极限：${\displaystyle \lim\limits_{x\to0^+}}\,\frac{{\displaystyle \int_0^{x^2}}\,\mathrm{d}t{\displaystyle \int_x^{\sqrt{t}}}\,f(t,u)\mathrm{d}u}{1-\sqrt[4]{1-x^4}}$}
+\gsqpara{因为$\left.\mathrm{d}z\right|_{(0,0)}=3\mathrm{d}x+2\mathrm{d}y$，所以$f_1'(0,0)=3$，$f_2'(0,0)=2$\gsqstop{}}
+\gsqpara{\gsqred{看到累次积分相关极限，首先要想到交换积分次序或者积分中值定理\gsqstop{}}}
+\gsqpara{对分子交换积分次序，得到}
+\gsqdisp{\int_0^{x^2}\mathrm{d}t\int_x^{\sqrt{t}}f(t,u)\mathrm{d}u=-\int_0^x\mathrm{d}u\int_0^{u^2}f(t,u)\mathrm{d}t}
+\gsqpara{设$\displaystyle F(u)=\int_0^{u^2}f(t,u)\mathrm{d}t$，则$\displaystyle \int_0^{x^2}\mathrm{d}t\int_x^{\sqrt{t}}f(t,u)\mathrm{d}u=-\int_0^xF(u)\mathrm{d}u$\gsqstop{}}
+\gsqpara{容易知道$F(u)$在$u=0$的某邻域内连续，从而}
+\gsqdisp{\mathrm{HS}=-\lim_{x\to0^+}\frac{{\displaystyle \int_0^x}\,F(u)\mathrm{d}u}{\frac{1}{4}x^4}\xlongequal{\text{洛}}-\lim_{x\to0^+}\frac{F(x)}{x^3}=-\lim_{x\to0^+}\frac{{\displaystyle \int_0^{x^2}}\,f(t,x)\mathrm{d}t}{x^3}}
+\gsqmethod{法一：含参变量积分求导}
+\gsqpara{接下来再使用洛必达，需要对分子进行求导，从而}
+\gsqdisp{\frac{\mathrm{d}}{\mathrm{d}x}\int_0^{x^2}f(t,x)\mathrm{d}t=\int_0^{x^2}f_2'(t,x)\mathrm{d}t+2xf(x^2,x)}
+\gsqpara{于是}
+\gsqdisp{\lim_{x\to0^+}\frac{{\displaystyle \int_0^{x^2}}\,f(t,x)\mathrm{d}t}{x^3}\xlongequal{\text{洛}}\frac{1}{3}\lim_{x\to0^+}\frac{{\displaystyle \int_0^{x^2}}\,f_2'(t,x)\mathrm{d}t}{x^2}+\frac{2}{3}\lim_{x\to0^+}\frac{f(x^2,x)}{x}}
+\gsqpara{由积分中值定理，有}
+\gsqdisp{\lim_{x\to0^+}\frac{{\displaystyle \int_0^{x^2}}\,f_2'(t,x)\mathrm{d}t}{x^2}\xlongequal{0\leqslant\xi\leqslant x^2}\lim_{x\to0^+}\frac{x^2f_2'(\xi,x)}{x^2}=\lim_{x\to0^+}f_2'(\xi,x)=f_2'(0,0)=2.}
+\gsqpara{设$G(x)=f(x^2,x)$，则$G(0)=f(0,0)=0$，所以}
+\gsqdisp{\lim_{x\to0^+}\frac{f(x^2,x)}{x}=\lim_{x\to0^+}\frac{G(x)-G(0)}{x}=G'(0)=(2xf_1'+f_2')_{(0,0)}=2.}
+\gsqpara{综上，}
+\gsqdisp{\mathrm{HS}=-\lim_{x\to0^+}\frac{{\displaystyle \int_0^{x^2}}\,f(t,x)\mathrm{d}t}{x^3}=-\left[\frac{1}{3}\lim_{x\to0^+}\frac{{\displaystyle \int_0^{x^2}}\,f_2'(t,x)\mathrm{d}t}{x^2}+\frac{2}{3}\lim_{x\to0^+}\frac{f(x^2,x)}{x}\right]=-2.}
+\gsqmethod{法二：二元函数 Taylor 展开}
+\gsqpara{如果不求导，也可以使用积分中值定理，即}
+\gsqdisp{\mathrm{HS}=-\lim_{x\to0^+}\frac{{\displaystyle \int_0^{x^2}}\,f(t,x)\mathrm{d}t}{x^3}\xlongequal{0\leqslant\xi\leqslant x^2}-\lim_{x\to0^+}\frac{1}{x}f(\xi,x)}
+\gsqpara{在$(0,0)$处展开$f(\xi,x)$，于是}
+\gsqdisp{f(\xi,x)=f(0,0)+f_1'(0,0)\xi+f_2'(0,0)x+o\left(\sqrt{\xi^2+x^2}\right)=3\xi+2x+o\left(\sqrt{\xi^2+x^2}\right)}
+\gsqpara{从而}
+\gsqdisp{\mathrm{HS}=-\lim_{x\to0^+}\frac{3\xi+2x+o\left(\sqrt{\xi^2+x^2}\right)}{x}=-3\lim_{x\to0^+}\frac{\xi}{x}-2}
+\gsqpara{而$0\leqslant\xi\leqslant x^2\Rightarrow0\leqslant\frac{\xi}{x}\leqslant x$，当$x\to0^+$时，由夹逼准则可得${\displaystyle \lim\limits_{x\to0^+}}\,\frac{\xi}{x}=0$\gsqstop{}}
+\gsqpara{故$\mathrm{HS}=-2$\gsqstop{}}
+\gsqnotice{\ 本题的结果其实与$f_1'(0,0)$没什么关系\gsqstop{}}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{设 $\displaystyle F(y)=\int_{y}^{y^{2}} \mathrm{e}^{-x^{2}y}\mathrm{d}x$，计算 $F'(y)$\gsqstop{}}
+\gsqanswer{$\displaystyle F'(y)=2y\mathrm{e}^{-y^5}-\mathrm{e}^{-y^3}-\int_y^{y^2}x^2\mathrm{e}^{-x^2y}\,\mathrm{d}x$\gsqstop{}}
+\gsqsolutiondisp{\frac{\mathrm{d}}{\mathrm{d}y}\int_{a(y)}^{b(y)}f(x,y)\mathrm{d}x=\int_{a(y)}^{b(y)}\frac{\partial f(x,y)}{\partial y}\mathrm{d}x+f[b(y),y]b'(y)-f[a(y),y]a'(y)\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{取 $a(y)=y$、$b(y)=y^2$，并用 $\partial_y({\mathrm{e}}^{-x^2y})=-x^2{\mathrm{e}}^{-x^2y}$，得到}
+\gsqdisp{F'(y)=2y{\mathrm{e}}^{-y^5}-{\mathrm{e}}^{-y^3}-\int_y^{y^2}x^2{\mathrm{e}}^{-x^2y}\,\mathrm{d}x.}
+\gsqpara{此式对所有实数 $y$ 成立，特别地 $F'(0)=-1$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{求极限}
+\gsqgridtwo{1}{$\dm{\lim_{\alpha\to 0}\int_{0}^{1}\frac{\mathrm{d}x}{1+x^{2}\cos\alpha x}}$；}{2}{$\dm{\lim_{\alpha\to 0}\int_{-2}^{2}\sqrt{x^{2}+\alpha^{2}}\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\mathrm{HS}=\int_0^1\lim_{\alpha\to0}\frac{1}{1+x^2\cos\alpha x}\mathrm{d}x=\int_0^1\frac{1}{1+x^2}\mathrm{d}x=\frac{\pi}{4}\gsqstop{}}
+\end{gsqpairstart}
+\gsqsubdisp{(2)}{\mathrm{HS}=2\int_0^2\lim_{\alpha\to0}\sqrt{x^2+\alpha^2}\mathrm{d}x=2\int_0^2x\mathrm{d}x=4.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{应用对参数的微分法计算下列定积分\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\int_{0}^{1}\frac{\ln(1+x)}{1+x^{2}}\mathrm{d}x}$；}{2}{$\dm{\int_{0}^{\frac{\pi}{2}}\frac{1}{\cos x}\ln\frac{1+a\cos x}{1-a\cos x}\,\mathrm{d}x}$，其中 $0<a\leqslant 1$\gsqstop{}}
+\gsqnotice{使用费曼积分法时，一般考虑在$\ln$，$\arctan$内部引入参数，或引入收敛因子${\mathrm{e}}^{-tx}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{记 $\dm{I(t):=\int_0^1\frac{\ln(1+tx)}{1+x^2}\mathrm{d}x}$，对 $t$ 求导，得到}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{I'(t)=\int_0^1\frac{x}{(1+x^2)(1+tx)}\mathrm{d}x=\frac{1}{1+t^2}\left[\frac{1}{2}\ln2+\frac{\pi}{4}t-\ln(1+t)\right]\gsqstop{}}
+\gsqpara{解这个微分方程，两边积分，于是}
+\gsqdisp{I(1)-I(0)=\int_0^1\frac{1}{1+t^2}\left[\frac{1}{2}\ln2+\frac{\pi}{4}t-\ln(1+t)\right]\mathrm{d}t=\frac{\pi}{4}\ln2-I(1)}
+\gsqpara{因为$I(1)=I$，$I(0)=0$，所以}
+\gsqdisp{I=\int_0^1\frac{\ln(1+x)}{1+x^2}\mathrm{d}x=\frac{\pi}{8}\ln2.}
+\gsqpara{含参积分的方法还是太慢了，换元+区间再现是最方便的\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{记本问积分为 $J(a)$\gsqstop{} 当 $0\leqslant a<1$ 时，可在积分号下对 $a$ 求导\gsqstop{} 令 $t=\tan x$，得}
+\begin{gsqsubflow}
+\gsqdisp{J'(a)=\int_0^{\frac{\pi}{2}}\frac{2\,\mathrm{d}x}{1-a^2\cos^2x}=\int_0^{+\infty}\frac{2\,\mathrm{d}t}{t^2+1-a^2}=\frac{\pi}{\sqrt{1-a^2}}\gsqstop{}}
+\gsqpara{由 $J(0)=0$ 得 $J(a)=\pi\arcsin a$，其中 $0<a<1$\gsqstop{} 当 $a\uparrow1$ 时，被积函数逐点单调增加，由单调收敛定理知端点反常积分也收敛，$J(1)=\frac{\pi^2}{2}$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{计算下列积分：}
+\gsqgridtwo{1}{$\dm{\int_{0}^{1}\frac{\arctan x}{x\sqrt{1-x^{2}}}\mathrm{d}x}$；}{2}{$\dm{\int_{0}^{1}\sin\left(\ln\frac{1}{x}\right)\frac{x^{b}-x^{a}}{\ln x}\mathrm{d}x\;(0<a<b)}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsubdisp{(1)}{\begin{aligned}[t]\mathrm{HS}&=\int_0^1\mathrm{d}x\int_0^1\frac{\mathrm{d}y}{(1+x^2y^2)\sqrt{1-x^2}}\xlongequal{\text{令 }x=\sin\theta}\int_0^1\mathrm{d}y\int_0^{\frac{\pi}{2}}\frac{\mathrm{d}\theta}{1+y^2\sin^2\theta}\\&\xlongequal{\text{令 }t=\cot\theta}\int_0^1\mathrm{d}y\int_0^{+\infty}\frac{\mathrm{d}t}{1+y^2+t^2}=\frac{\pi}{2}\int_0^1\frac{1}{\sqrt{1+y^2}}\mathrm{d}y=\frac{\pi}{2}\ln\left(1+\sqrt{2}\right)\gsqstop{}\end{aligned}}
+\end{gsqpairstart}
+\gsqsubdisp{(2)}{\begin{aligned}[t]\mathrm{HS}&=\int_0^1\sin\left(\ln\frac{1}{x}\right)\mathrm{d}x\int_a^bx^y\mathrm{d}y=\int_a^b\mathrm{d}y\int_0^1\sin\left(\ln\frac{1}{x}\right)x^y\mathrm{d}x\\&\xlongequal{\text{令 }x={\mathrm{e}}^{-t}}\int_a^b\mathrm{d}y\int_0^{+\infty}{\mathrm{e}}^{-(1+y)t}\sin t\mathrm{d}t=\int_a^b\frac{1}{1+(y+1)^2}\mathrm{d}y\\&=\arctan(b+1)-\arctan(a+1)\gsqstop{}\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{证明下列含参变量反常积分在指定的区间上一致收敛：}
+\gsqgridthree{1}{$\displaystyle \int_{0}^{+\infty}\frac{\cos xy}{x^{2}+y^{2}}\mathrm{d}x$, $y\ge a>0$；}{2}{$\displaystyle \int_{0}^{+\infty}\frac{\sin 2x}{x+\alpha}\mathrm{e}^{-\alpha x}\mathrm{d}x$, $0\le \alpha\le \alpha_{0}$；}{3}{$\displaystyle \int_{0}^{+\infty}x\sin x^{4}\cos\alpha x\,\mathrm{d}x$, $a\le \alpha\le b$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{因为$\left|\frac{\cos xy}{x^2+y^2}\right|\leqslant\frac{1}{x^2+a^2}$，而$\displaystyle \int_0^{+\infty}\frac{1}{x^2+a^2}\mathrm{d}x$收敛，由 Weierstrass 判别法，}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{$\displaystyle \int_0^{+\infty}\frac{\cos xy}{x^2+y^2}\mathrm{d}x$在$[a,+\infty)$上一致收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$\displaystyle \left|\int_0^A\sin2x\mathrm{d}x\right|\leqslant1$，}
+\begin{gsqsubflow}
+\gsqpara{即$\displaystyle \int_0^A\sin2x\mathrm{d}x$关于$\alpha\in[0,\alpha_0]$一致有界；$\frac{{\mathrm{e}}^{-\alpha x}}{x+\alpha}$关于$x$单调，且由}
+
+\gsqpara{$\left|\frac{{\mathrm{e}}^{-\alpha x}}{x+\alpha}\right|\leqslant\frac{1}{x}$，可知当$x\to+\infty$时，$\frac{{\mathrm{e}}^{-\alpha x}}{x+\alpha}$关于$\alpha\in[0,\alpha_0]$一致趋于零\gsqstop{} 于是由狄利克雷判别法，}
+\gsqpara{可知$\displaystyle \int_0^{+\infty}\frac{\sin2x}{x+\alpha}{\mathrm{e}}^{-\alpha x}\mathrm{d}x$在$\alpha\in[0,\alpha_0]$上一致收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{由分部积分法，}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\int_A^{+\infty}x\sin x^4\cos\alpha x\mathrm{d}x&=-\frac{1}{4}\int_A^{+\infty}\frac{\cos\alpha x}{x^2}\mathrm{d}\cos x^4\\&=-\frac{\cos\alpha x\cos x^4}{4x^2}\Big|_A^{+\infty}-\frac{1}{4}\int_A^{+\infty}\frac{\alpha\sin\alpha x\cos x^4}{x^2}\mathrm{d}x-\frac{1}{2}\int_A^{+\infty}\frac{\cos\alpha x\cos x^4}{x^3}\mathrm{d}x\end{aligned}}
+\gsqpara{其中，$\left|\frac{\cos\alpha x\cos x^4}{4x^2}\Big|_A^{+\infty}\right|\leqslant\frac{1}{A^2}$\gsqstop{}}
+\gsqpara{再由$\left|\frac{\alpha\sin\alpha x\cos x^4}{x^2}\right|\leqslant\frac{\max\{|a|,|b|\}}{x^2}$，$\left|\frac{\cos\alpha x\cos x^4}{x^3}\right|\leqslant\frac{1}{x^3}$，可得到}
+\gsqdisp{\left|\int_A^{+\infty}\frac{\alpha\sin\alpha x\cos x^4}{x^2}\mathrm{d}x\right|\leqslant\max\{|a|,|b|\}\int_A^{+\infty}\frac{\mathrm{d}x}{x^2}=\frac{\max\{|a|,|b|\}}{A},}
+\gsqdisp{\left|\int_A^{+\infty}\frac{\cos\alpha x\cos x^4}{x^3}\mathrm{d}x\right|\leqslant\int_A^{+\infty}\frac{\mathrm{d}x}{x^3}=\frac{1}{2A^2}\gsqstop{}}
+\gsqpara{当$A\to+\infty$时，上述三式关于$\alpha$在$[a,b]$上一致趋于零，所以原积分关于$\alpha$在$[a,b]$上一致收敛\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\gsqquestion{6}{讨论下列含参变量积分的一致收敛性：}
+\gsqgridthree{1}{$\displaystyle \int_{0}^{+\infty}\frac{\cos xy}{\sqrt{x}}\mathrm{d}x$, $y\ge y_{0}>0$；}{2}{$\displaystyle \int_{-\infty}^{+\infty}\mathrm{e}^{-(x-\alpha)^{2}}\mathrm{d}x$, (i) $a<\alpha<b$, (ii) $-\infty<\alpha<+\infty$；}{3}{$\displaystyle \int_{0}^{+\infty}\mathrm{e}^{-\alpha x}\sin x\,\mathrm{d}x$, (i) $\alpha\ge \alpha_{0}>0$, (ii) $\alpha>0$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\displaystyle \int_0^{+\infty}\frac{\cos xy}{\sqrt{x}}\mathrm{d}x=\int_0^1\frac{\cos xy}{\sqrt{x}}\mathrm{d}x+\int_1^{+\infty}\frac{\cos xy}{\sqrt{x}}\mathrm{d}x$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{对于$\displaystyle \int_0^1\frac{\cos xy}{\sqrt{x}}\mathrm{d}x$，由于$\left|\frac{\cos xy}{\sqrt{x}}\right|\leqslant\frac{1}{\sqrt{x}}$，$\displaystyle \int_0^1\frac{\mathrm{d}x}{\sqrt{x}}$收敛，}
+\gsqpara{由 Weierstrass 判别法可知，$\displaystyle \int_0^1\frac{\cos xy}{\sqrt{x}}\mathrm{d}x$关于$y$一致收敛\gsqstop{}}
+\gsqpara{对于$\displaystyle \int_1^{+\infty}\frac{\cos xy}{\sqrt{x}}\mathrm{d}x$，由于$\displaystyle \left|\int_1^A\cos xy\mathrm{d}x\right|\leqslant\frac{2}{y_0}$，即$\displaystyle \int_1^A\cos xy\mathrm{d}x$关于$y\in[y_0,+\infty)$一致有界，并且$\frac{1}{\sqrt{x}}$单调，当$x\to+\infty$时，$\frac{1}{\sqrt{x}}$关于$y\in[y_0,+\infty)$一致趋于零，}
+\gsqpara{由 狄利克雷 判别法可知，$\displaystyle \int_1^{+\infty}\frac{\cos xy}{\sqrt{x}}\mathrm{d}x$关于$y$一致收敛\gsqstop{}}
+\gsqpara{综上，$\displaystyle \int_0^{+\infty}\frac{\cos xy}{\sqrt{x}}\mathrm{d}x$关于$y$一致收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{i. 当$a<\alpha<b$，取$A>0$，使$(a,b)\subset[-A,A]$，则$\forall|x|\geqslant A$，$\left|{\mathrm{e}}^{-(x-\alpha)^2}\right|\leqslant {\mathrm{e}}^{-(|x|-A)^2}$，}
+\begin{gsqsubflow}
+\gsqpara{而$\displaystyle \int_{-\infty}^{-A}{\mathrm{e}}^{-(|x|-A)^2}\mathrm{d}x$与$\displaystyle \int_A^{+\infty}{\mathrm{e}}^{-(|x|-A)^2}\mathrm{d}x$收敛，由 Weierstrass 判别法可知，反常积分}
+\gsqpara{$\displaystyle \int_{-\infty}^0{\mathrm{e}}^{-(x-\alpha)^2}\mathrm{d}x$，$\displaystyle \int_0^{+\infty}{\mathrm{e}}^{-(x-\alpha)^2}\mathrm{d}x$在$\alpha\in(a,b)$上一致收敛\gsqstop{} 所以原积分在$\alpha\in(a,b)$上一致收敛\gsqstop{}}
+\gsqpara{ii. 当$-\infty<\alpha<+\infty$，对于$\displaystyle \int_0^{+\infty}{\mathrm{e}}^{-(x-\alpha)^2}\mathrm{d}x$，取$\varepsilon_0=\frac{1}{{\mathrm{e}}}>0$，$\forall A_0>0$取$A'=n>A_0$，}
+\gsqpara{$A''=n+1$，$\alpha=\alpha_n=n$，则当$n$充分大时，}
+\gsqdisp{\left|\int_{A'}^{A''}{\mathrm{e}}^{-(x-\alpha)^2}\mathrm{d}x\right|=\int_n^{n+1}{\mathrm{e}}^{-(x-\alpha)^2}\mathrm{d}x=\int_0^1{\mathrm{e}}^{-x^2}\mathrm{d}x>\frac{1}{{\mathrm{e}}}=\varepsilon_0}
+\gsqpara{由 Cauchy 收敛准则，$\displaystyle \int_0^{+\infty}{\mathrm{e}}^{-(x-\alpha)^2}\mathrm{d}x$在$\alpha\in(-\infty,+\infty)$上不一致收敛\gsqstop{}}
+\gsqpara{同理，$\displaystyle \int_{-\infty}^0{\mathrm{e}}^{-(x-\alpha)^2}\mathrm{d}x$在$\alpha\in(-\infty,+\infty)$上也不一致收敛\gsqstop{}}
+\gsqpara{所以原积分在$\alpha\in(-\infty,+\infty)$上不一致收敛\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{i. 当$\alpha\geqslant\alpha_0>0$，$|{\mathrm{e}}^{-\alpha x}\sin x|\leqslant {\mathrm{e}}^{-\alpha_0x}\ (x\geqslant0)$，而$\displaystyle \int_0^{+\infty}{\mathrm{e}}^{-\alpha_0x}\mathrm{d}x$收敛，由 Weierstrass 判别法，}
+\begin{gsqsubflow}
+\gsqpara{可知$\displaystyle \int_0^{+\infty}{\mathrm{e}}^{-\alpha x}\sin x\mathrm{d}x$在$\alpha\in[\alpha_0,+\infty)$上一致收敛\gsqstop{}}
+\gsqpara{ii. 当$\alpha>0$，取$\varepsilon_0=2{\mathrm{e}}^{-\pi}$，$\forall A>0$，取$A'=n\pi$，$A''=(n+1)\pi$，$\alpha=\alpha_n=\frac{1}{n+1}$，则当$n$充分大时，$\displaystyle \left|\int_{n\pi}^{(n+1)\pi}{\mathrm{e}}^{-\alpha_nx}\sin x\mathrm{d}x\right|\geqslant2{\mathrm{e}}^{-\pi}=\varepsilon_0$，}
+\gsqpara{由 Cauchy 收敛准则，原积分在$\alpha\in(0,+\infty)$上不一致收敛\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{证明 $\displaystyle \int_{0}^{+\infty}\mathrm{e}^{-\alpha x}\frac{\sin x}{x}\mathrm{d}x$ 关于 $\alpha\in[0,+\infty)$ 一致收敛\gsqstop{}}
+\gsqsolutionlead{因为$\displaystyle \int_0^{+\infty}\frac{\sin x}{x}\mathrm{d}x$收敛，所以其关于$\alpha$一致收敛\gsqstop{}}{显然${\mathrm{e}}^{-\alpha x}$关于$x$单调，并且}
+\end{gsqpairstart}
+\gsqdisp{0\leqslant {\mathrm{e}}^{-\alpha x}\leqslant1,\ 0\leqslant\alpha<+\infty,\ 0\leqslant x<+\infty}
+\gsqpara{即${\mathrm{e}}^{-\alpha x}$一致有界\gsqstop{} 由 Abel 判别法可知，$\displaystyle \int_0^{+\infty}{\mathrm{e}}^{-\alpha x}\frac{\sin x}{x}\mathrm{d}x$关于$\alpha\in[0,+\infty)$一致收敛\gsqstop{}}
+\end{gsqpairstart}

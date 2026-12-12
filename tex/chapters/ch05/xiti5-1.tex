@@ -1,0 +1,104 @@
+% !TEX root = ../../preview/xiti5-1.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 5-1 —— 参考 PDF p.210 中部–p.213 上部（页顶为上一节习题尾部，已截断）
+%% 习题 5-1 —— 教材 p.335–336（物理页 349–350）
+\gsqsection{1}{5-1}{By.gwx}
+\gsqeditor{本节主要介绍了常数项级数的概念与性质，\gsqred{重点需要掌握收敛级数的定义和性质\gsqstop{}}}
+\gsqindentpara{柯西收敛原理是判断级数审敛性的充要条件，不过该原理较为复杂，一般不优先考虑运用柯西收敛原理证明级数收敛\gsqstop{} 同时，经常运用\gsqred{级数收敛的必要条件来判断级数不收敛}：如果一般项的极限不趋于 $0$，该级数一定发散\gsqstop{}}
+\gsqindentpara{首先需要牢记常见级数的审敛性，如\gsqred{等比级数、$p$ 级数}的审敛性\gsqstop{} 同时，在定义说明级数审敛性的过程中，在对部分和数列进行处理时，经常会运用\gsqred{裂项相消}的方法，化简部分和数列的表达方式，从而便于取极限，得到级数的和\gsqstop{}}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{单项选择题\gsqstop{}}
+\gsqgridone{1}{常数 $a\neq 0$，则等比级数 $\dm{\sum\limits_{n=1}^{\infty}aq^{n}}$ 的收敛条件是（\quad）\gsqstop{}}
+\gsqchoices{$0<q<1$}{$-1<q<1$}{$q<1$}{$q>1$}
+\gsqgridone{2}{如果级数 $\dm{\sum\limits_{n=1}^{\infty}u_{n}}$ 发散，$k$ 为常数，那么级数 $\dm{\sum\limits_{n=1}^{\infty}ku_{n}}$（\quad）\gsqstop{}}
+\gsqchoices{发散}{可能收敛，可能发散}{收敛}{无界}
+\gsqgridone{3}{如果级数 $\dm{\sum\limits_{n=1}^{\infty}u_{n}}$ 发散，那么 $\dm{\lim\limits_{n\to\infty}u_{n}}$（\quad）\gsqstop{}}
+\gsqchoices{为 $0$}{不为 $0$}{为 $\infty$}{以上三种说法都不对}
+\gsqgridone{4}{若级数 $\dm{\sum\limits_{n=1}^{\infty}u_{n}}$ 收敛，且 $u_{n}\neq 0\ (n=1,2,3,\cdots)$，其和为 $s$，则级数 $\dm{\sum\limits_{n=1}^{\infty}\frac{1}{u_{n}}}$（\quad）\gsqstop{}}
+\gsqchoices{收敛且其和为 $\dfrac{1}{s}$}{收敛但其和不一定为 $s$}{发散}{可能收敛，可能发散}
+\gsqanswer{(1) B；(2) B；(3) D；(4) C}
+\gsqsolutionmark
+\gsqsub{(1)}{考察等比级数的部分和\gsqstop{}}
+\gsqeditornote{本题是等比级数性质复习，用的还挺多的，也挺容易证明\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{若等比级数 $\dm{\sum_{n=1}^{\infty}aq^{n}}$ 收敛，则部分和数列的极限存在，即}
+\gsqdisp{\lim_{n\to\infty}S_{n}=\lim_{n\to\infty}\sum_{i=1}^{n}aq^{i}=\lim_{n\to\infty}\frac{aq(1-q^{n})}{1-q}=\frac{aq}{1-q}\cdot\lim_{n\to\infty}(1-q^{n})\text{，极限存在；}}
+\gsqpara{当 $-1<q<1$ 时，$|q|<1$，$\dm{\lim_{n\to\infty}q^{n}=0}$，故 $\dm{\lim_{n\to\infty}S_{n}=\frac{aq}{1-q}}$；}
+\gsqpara{当 $q>1$ 时，$\dm{\lim_{n\to\infty}q^{n}=+\infty}$，故 $\dm{\lim_{n\to\infty}S_{n}}$ 不存在，等比级数 $\dm{\sum_{n=1}^{\infty}aq^{n}}$ 发散；}
+\gsqpara{当 $q<-1$ 时，$\dm{\lim_{n\to\infty}q^{n}}$ 不存在，故 $\dm{\lim_{n\to\infty}S_{n}}$ 不存在，等比级数 $\dm{\sum_{n=1}^{\infty}aq^{n}}$ 发散\gsqstop{}}
+\gsqpara{综上，等比级数 $\dm{\sum_{n=1}^{\infty}aq^{n}}$ 收敛条件是 $-1<q<1$，选 B.}
+\end{gsqsubflow}
+\gsqsub{(2)}{注意题目条件，需要分类讨论\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{如果 $k=0$，则级数 $\dm{\sum_{n=1}^{\infty}ku_{n}=\sum_{n=1}^{\infty}0=0}$，级数收敛；如果 $k\neq0$，则级数 $\dm{\sum_{n=1}^{\infty}u_{n}}$ 与 $\dm{\sum_{n=1}^{\infty}ku_{n}}$ 具有相同的敛散性，}
+\gsqpara{此时由于 $\dm{\sum_{n=1}^{\infty}u_{n}}$ 发散，故 $\dm{\sum_{n=1}^{\infty}ku_{n}}$ 发散\gsqstop{} 综上所述，答案为 B.}
+\end{gsqsubflow}
+\gsqsub{(3)}{不要错把级数收敛的必要条件当成了充分条件\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{取 $\dm{u_{n}=1}$，则级数 $\dm{\sum_{n=1}^{\infty}u_{n}}$ 发散，但 $\dm{\lim_{n\to\infty}u_{n}=1\neq0}$，故 A 选项错误\gsqstop{}}
+\gsqpara{由于 $\dm{\sum_{n=1}^{\infty}\frac{1}{n}}$ 为调和级数，显然发散，但此时 $\dm{\lim_{n\to\infty}u_{n}=0}$，B、C 选项错误\gsqstop{} 综上所述，答案选 D.}
+\end{gsqsubflow}
+\gsqsub{(4)}{由于级数 $\dm{\sum_{n=1}^{\infty}u_{n}}$ 收敛且 $u_{n}\neq0$，所以 $\dm{\lim_{n\to\infty}u_{n}=0}$，从而 $\dm{\lim_{n\to\infty}\left|\frac{1}{u_{n}}\right|=+\infty}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{于是 $\dm{\frac{1}{u_{n}}}$ 不趋于 $0$，不满足级数收敛的必要条件，故级数 $\dm{\sum_{n=1}^{\infty}\frac{1}{u_{n}}}$ 发散\gsqstop{} 故选 C.}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{填空题\gsqstop{}}
+\gsqgridone{1}{写出级数 $\dm{\sum\limits_{n=1}^{\infty}\frac{1+n}{1+n^{3}}}$ 的前三项：\underline{\hspace{4cm}}；}
+\gsqgridone{2}{写出级数 $\dm{\sum\limits_{n=1}^{\infty}\frac{n!}{n^{n}}}$ 的前五项：\underline{\hspace{4cm}}；}
+\gsqgridone{3}{写出级数 $\dm{\sum\limits_{n=1}^{\infty}\frac{(-1)^{n-1}}{5^{n}}}$ 的前三项：\underline{\hspace{4cm}}\gsqstop{}}
+\gsqanswer{(1) $1$、$\tfrac13$、$\tfrac17$；(2) $1$、$\tfrac12$、$\tfrac29$、$\tfrac{3}{32}$、$\tfrac{24}{625}$；(3) $\tfrac15$、$-\tfrac{1}{25}$、$\tfrac{1}{125}$}
+\gsqsolutionmarknote{这个直接展开写就行\gsqstop{}}
+\gsqpara{$\dm{\sum_{n=1}^{\infty}\frac{1+n}{1+n^{3}}}$ 前三项为：$1$，$\dfrac{1}{3}$，$\dfrac{1}{7}$；$\dm{\sum_{n=1}^{\infty}\frac{n!}{n^{n}}}$ 的前五项为：$1$，$\dfrac{1}{2}$，$\dfrac{2}{9}$，$\dfrac{3}{32}$，$\dfrac{24}{625}$；}
+\end{gsqpairstart}
+\gsqpara{$\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{5^{n}}}$ 的前三项为：$\dfrac{1}{5}$，$-\dfrac{1}{25}$，$\dfrac{1}{125}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{已知级数 $\dm{\sum\limits_{n=1}^{\infty}u_{n}}$ 的部分和 $s_{n}=\dfrac{3^{n}-1}{3^{n}}$，试写出该级数，并求出它的和\gsqstop{}}
+\gsqsolutionmarknote{一个简单的技巧：$u_{n}=s_{n}-s_{n-1}$\gsqstop{}}
+\gsqpara{由于 $\dm{S_{n}=\sum_{i=1}^{n}u_{i}=\frac{3^{n}-1}{3^{n}}=1-\left(\frac{1}{3}\right)^{n}}$，故 $\dm{S_{n-1}=\sum_{i=1}^{n-1}u_{i}=\frac{3^{n-1}-1}{3^{n-1}}=1-\left(\frac{1}{3}\right)^{n-1}}$，}
+\end{gsqpairstart}
+\gsqpara{那么 $\dm{u_{n}=s_{n}-s_{n-1}=1-\left(\frac{1}{3}\right)^{n}-1+\left(\frac{1}{3}\right)^{n-1}=2\left(\frac{1}{3}\right)^{n}}$\gsqstop{}}
+\gsqpara{从而该级数为 $\dm{\sum_{n=1}^{\infty}2\left(\frac{1}{3}\right)^{n}}$，该级数的和为 $\dm{\lim_{n\to\infty}s_{n}=\lim_{n\to\infty}1-\left(\frac{1}{3}\right)^{n}=1}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{判别下列级数的敛散性，并求出其中收敛级数的和\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\sum\limits_{n=1}^{\infty}\frac{n}{(n+1)!}}$；}{2}{$\dm{\sum\limits_{n=2}^{\infty}\ln\dfrac{n^{2}-1}{n^{2}}}$；}
+\gsqgridtwo{3}{$\dm{\sum\limits_{n=1}^{\infty}\frac{3+(-1)^{n}}{2^{n}}}$；}{4}{$\dm{\sum\limits_{n=1}^{\infty}\frac{\sqrt[n]{n}}{\left(1+\dfrac{1}{n}\right)^{n}}}$；}
+\gsqgridone{5}{$\dm{\sum\limits_{n=1}^{\infty}n^{2}\ln\left(1+\dfrac{1}{n^{2}}\right)}$；}
+\gsqgridone{6}{$\dfrac{1}{5}-\dfrac{1}{2}+\dfrac{1}{10}-\dfrac{1}{2^{2}}+\dfrac{1}{15}-\dfrac{1}{2^{3}}+\cdots+\dfrac{1}{5n}-\dfrac{1}{2^{n}}+\cdots$\gsqstop{}}
+\gsqsolutionmarknote{需要一些技巧性，裂项相消\gsqstop{}}
+\gsqdisp{\sum_{n=1}^{\infty}\frac{n}{(n+1)!}=\sum_{n=1}^{\infty}\frac{n+1-1}{(n+1)!}=\sum_{n=1}^{\infty}\frac{1}{n!}-\frac{1}{(n+1)!}=\lim_{n\to\infty}\sum_{i=1}^{n}\frac{1}{i!}-\frac{1}{(i+1)!}=\lim_{n\to\infty}1-\frac{1}{(n+1)!}=1}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}\sum_{n=2}^{\infty}\ln\frac{n^{2}-1}{n^{2}}&=\sum_{n=2}^{\infty}\ln\left(\frac{n-1}{n}\right)+\ln\left(\frac{n+1}{n}\right)=\lim_{n\to\infty}\sum_{i=2}^{n}\ln\left(\frac{i-1}{i}\right)+\ln\left(\frac{i+1}{i}\right)\\&=\lim_{n\to\infty}\ln\left(\frac{1}{n}\right)+\ln\left(\frac{n+1}{2}\right)=\lim_{n\to\infty}\ln\left(\frac{n+1}{2n}\right)=-\ln2.\end{aligned}}
+\gsqdisp{\sum_{n=1}^{\infty}\frac{3+(-1)^{n}}{2^{n}}=\lim_{n\to\infty}\sum_{i=1}^{n}\frac{3+(-1)^{i}}{2^{i}}=\lim_{n\to\infty}\sum_{i=1}^{n}3\cdot\left(\frac{1}{2}\right)^{i}+\left(-\frac{1}{2}\right)^{i}=\lim_{n\to\infty}3-3\left(\frac{1}{2}\right)^{n}-\frac{1}{3}+\frac{1}{3}\left(-\frac{1}{2}\right)^{n}=\frac{8}{3}\gsqstop{}}
+\gsqpara{由于 $\dm{\lim_{n\to\infty}\frac{n^{\frac{1}{n}}}{\left(1+\frac{1}{n}\right)^{n}}=\frac{1}{{\mathrm{e}}}\neq0}$，故 $\dm{\sum_{n=1}^{\infty}\frac{n^{\frac{1}{n}}}{\left(1+\frac{1}{n}\right)^{n}}}$ 发散\gsqstop{}}
+\gsqpara{利用等价无穷小，由于 $\dm{\lim_{n\to\infty}n^{2}\ln\left(1+\frac{1}{n^{2}}\right)=1\neq0}$，故 $\dm{\sum_{n=1}^{\infty}n^{2}\ln\left(1+\frac{1}{n^{2}}\right)}$ 发散\gsqstop{}}
+\gsqdisp{\frac{1}{5}-\frac{1}{2}+\frac{1}{10}-\frac{1}{2^{2}}+\frac{1}{15}-\frac{1}{2^{3}}+\cdots+\frac{1}{5n}-\frac{1}{2^{n}}+\cdots=\sum_{n=1}^{\infty}\frac{1}{5n}-\frac{1}{2^{n}}\,,}
+\gsqpara{由于 $\dm{\sum_{n=1}^{\infty}\frac{1}{5n}}$ 发散，$\dm{\sum_{n=1}^{\infty}\left(\frac{1}{2}\right)^{n}}$ 收敛，故 $\dm{\sum_{n=1}^{\infty}\frac{1}{5n}-\frac{1}{2^{n}}}$ 发散\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{设 $\dm{\lim\limits_{n\to\infty}u_{n}}=0$，且级数 $\dm{\sum\limits_{n=1}^{\infty}(u_{2n-1}+u_{2n})}$ 收敛于 $s$，求证 $\dm{\sum\limits_{n=1}^{\infty}u_{n}}$ 收敛于 $s$\gsqstop{}}
+\gsqsolutionmarknote{需要分开考虑奇偶排列的数列\gsqstop{}}
+\gsqpara{由于 $\dm{\sum_{n=1}^{\infty}(u_{2n-1}+u_{2n})}$ 收敛于 $s$，$\dm{\lim_{n\to\infty}u_{n}=0}$，则 $\dm{\lim_{n\to\infty}u_{2n+1}=0}$，$\dm{s_{2n}=\sum_{i=1}^{n}(u_{2i-1}+u_{2i})}$，且 $\dm{\lim_{n\to\infty}s_{2n}=\lim_{n\to\infty}\sum_{i=1}^{2n}u_{i}=s}$，}
+\end{gsqpairstart}
+\gsqpara{又因为 $\dm{\lim_{n\to\infty}s_{2n+1}=\lim_{n\to\infty}(s_{2n}+u_{2n+1})=s}$，故 $\dm{\lim_{n\to\infty}s_{2n}=\lim_{n\to\infty}s_{2n+1}=s\Rightarrow\lim_{n\to\infty}s_{n}=s}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{设级数 $\dm{\sum\limits_{n=1}^{\infty}n(u_{n}-u_{n+1})}$ 收敛且极限 $\dm{\lim\limits_{n\to\infty}nu_{n}}$ 存在，证明级数 $\dm{\sum\limits_{n=1}^{\infty}u_{n}}$ 收敛\gsqstop{}}
+\gsqsolutionmarknote{一个小技巧，通过构造相消的项方法，简化部分和表达式\gsqstop{}}
+\gsqdisp{S_{n}=\sum_{k=1}^{n}k(u_{k}-u_{k+1})=(u_{1}-u_{2})+2(u_{2}-u_{3})+\cdots+n(u_{n}-u_{n+1})=u_{1}+u_{2}+\cdots+u_{n}-nu_{n+1}=\sum_{k=1}^{n}u_{k}-nu_{n+1}}
+\end{gsqpairstart}
+\gsqpara{所以 $\dm{\lim_{n\to\infty}S_{n}=\lim_{n\to\infty}\sum_{k=1}^{n}u_{k}-nu_{n+1}}$；而 $\dm{\sum_{n=1}^{\infty}n(u_{n}-u_{n+1})}$ 收敛，因此 $\dm{\lim_{n\to\infty}S_{n}}$ 存在\gsqstop{}}
+\gsqpara{又 $\dm{\lim_{n\to\infty}nu_{n}}$ 存在，进而 $\dm{\lim_{n\to\infty}(n+1)u_{n+1}=\lim_{n\to\infty}\left(nu_{n+1}\cdot\frac{n+1}{n}\right)=\lim_{n\to\infty}nu_{n+1}}$ 存在，}
+\gsqpara{故 $\dm{\lim_{n\to\infty}\sum_{k=1}^{n}u_{k}}$ 存在，即 $\dm{\sum_{n=1}^{\infty}u_{n}}$ 收敛\gsqstop{}}
+\end{gsqpairstart}

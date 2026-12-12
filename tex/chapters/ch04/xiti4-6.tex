@@ -1,0 +1,378 @@
+% !TEX root = ../../preview/xiti4-6.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 4-6 —— 教材 p.271–274（物理页 285–288）
+%% 习题 4-6 —— 参考 PDF p164 下半–p175 上半
+\gsqsection{1}{4-6}{By.wjz}
+\gsqeditor{这节主要涉及定积分的计算\gsqstop{} 实际上简单的定积分可以直接积出原函数，再用牛顿-莱布尼茨公式就可以算了\gsqstop{} 不过还有一些定积分的原函数十分复杂甚至无法初等表示，这个时候就需要我们利用定积分计算的一些技巧，\gsqred{比如偶倍奇零、周期性、区间再现公式、倒代换、点火公式}等等(之后还会学利用级数、二重积分、费曼积分法来求定积分，不过都是后话了，考试应该不会考这么难的)\gsqstop{} 此外，如果用换元的方法求定积分，记得\gsqred{换元必换限}\gsqstop{}}
+\gsqindentpara{教材上有几个有用的结论大家可以重点关注一下：\gsqred{例 6.5，例 6.7，习题 4-6 的第 5 题、第 6 题(1)\gsqstop{}}}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{单项选择题\gsqstop{}}
+\gsqgridone{1}{设函数 $\dm{f(x)=\int_{0}^{x^{2}}\ln(2+t)\,\mathrm{d}t}$，则 $f'(x)$ 的零点的个数是（\quad）；}
+\gsqchoices{0}{1}{2}{3}
+\gsqgridone{2}{设 $f(x)$ 连续，则 $\dm{\frac{\mathrm{d}}{\mathrm{d}x}\int_{0}^{x}tf(x^{2}-t^{2})\,\mathrm{d}t=}$（\quad）；}
+\gsqchoices{$xf(x^{2})$}{$\frac{1}{2}f(x^{2})$}{$2xf(x^{2})$}{$-2xf(x^{2})$}
+\gsqgridone{3}{设 $\dm{F(x)=\int_{x}^{x+2\pi}\mathrm{e}^{\sin t}\sin t\,\mathrm{d}t}$，则 $F(x)$（\quad）；}
+\gsqchoices{为正常数}{为负常数}{恒为零}{不为常数}
+\gsqgridone{4}{设 $\dm{M=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\frac{\sin x}{1+x^{2}}\cos^{4}x\,\mathrm{d}x}$，$\dm{N=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}(\sin^{3}x+\cos^{4}x)\,\mathrm{d}x}$，$\dm{P=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}(x^{2}\sin^{3}x-\cos^{4}x)\,\mathrm{d}x}$，则有（\quad）\gsqstop{}}
+\gsqchoices{$N<P<M$}{$M<P<N$}{$N<M<P$}{$P<M<N$}
+\gsqanswer{(1) B；(2) A；(3) A；(4) D}
+\gsqsolutionmark
+\gsqsub{(1)}{考察变限积分求导\gsqstop{} $f'(x)=2x\ln(2+x^2)=0\Rightarrow x=0.$}
+\end{gsqpairstart}
+\gsqsub{(2)}{\gsqred{本题是好题}，函数内部有参数，不能直接导，需要先换元\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\int_0^x tf(x^2-t^2)\mathrm{d}t=\frac{1}{2}\int_0^x f(x^2-t^2)\mathrm{d}t^2\xlongequal{\text{令 }u=t^2}\frac{1}{2}\int_0^{x^2}f(x^2-u)\mathrm{d}u}
+\gsqpara{令 $v=x^2-u$，$u=x^2-v$，$\mathrm{d}u=-\mathrm{d}v$，从而 $\dm{\int_0^x tf(x^2-t^2)\mathrm{d}t=\frac{1}{2}\int_0^{x^2}f(x^2-u)\mathrm{d}u=\frac{1}{2}\int_0^{x^2}f(v)\mathrm{d}v}$，}
+\gsqpara{所以 $\dm{\frac{\mathrm{d}}{\mathrm{d}x}\int_0^x tf(x^2-t^2)\mathrm{d}t=\frac{1}{2}\cdot\frac{\mathrm{d}}{\mathrm{d}x}\int_0^{x^2}f(v)\mathrm{d}v=xf(x^2)}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{利用本节习题第 5 题有关周期性的结论，则有}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}F(x)&=\int_{-\pi}^{\pi}{\mathrm{e}}^{\sin t}\sin t\mathrm{d}t\\&=\int_{-\pi}^0{\mathrm{e}}^{\sin t}\sin t\mathrm{d}t+\int_0^{\pi}{\mathrm{e}}^{\sin t}\sin t\mathrm{d}t\\&\xlongequal{\text{令 }u=-t}\int_{\pi}^0{\mathrm{e}}^{\sin(-u)}\sin(-u)\mathrm{d}(-u)+\int_0^{\pi}{\mathrm{e}}^{\sin t}\sin t\mathrm{d}t\\&=-\int_0^{\pi}{\mathrm{e}}^{-\sin u}\sin u\mathrm{d}u+\int_0^{\pi}{\mathrm{e}}^{\sin t}\sin t\mathrm{d}t=\int_0^{\pi}\sin t\bigl({\mathrm{e}}^{\sin t}-{\mathrm{e}}^{-\sin t}\bigr)\mathrm{d}t\end{aligned}}
+\gsqpara{显然在 $(0,\pi)$ 上，$\sin t\bigl({\mathrm{e}}^{\sin t}-{\mathrm{e}}^{-\sin t}\bigr)>0$，所以 $F(x)>0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{使用偶倍奇零，可以得到 $M=0$，$\dm{N=2\int_0^{\frac{\pi}{2}}\cos^4x\mathrm{d}x>0}$，$\dm{P=-2\int_0^{\frac{\pi}{2}}\cos^4x\mathrm{d}x<0}$\gsqstop{} 所以 $P<M<N$\gsqstop{}}
+\begin{gsqpairstart}
+\gsqquestion{2}{填空题\gsqstop{}}
+\gsqgridone{1}{$\dm{\int_{-1}^{1}\frac{x+|x|}{1+x^{2}}\,\mathrm{d}x=}$ \underline{\hspace{2.5cm}}；}
+\gsqgridone{2}{设 $\dm{f(x)=\int_{1}^{x}\frac{\ln t}{1+t^{2}}\,\mathrm{d}t}$，则 $\dm{f(x)-f\left(\frac{1}{x}\right)=}$ \underline{\hspace{2.5cm}}；}
+\gsqgridone{3}{$\dm{\int_{\frac{\pi}{2}}^{\frac{9\pi}{2}}(\sin^{2}x+\sin2x)|\sin x|\,\mathrm{d}x=}$ \underline{\hspace{2.5cm}}；}
+\gsqgridone{4}{设 $f(x)$ 有一个原函数为 $\frac{\sin x}{x}$，则 $\dm{\int_{\frac{\pi}{2}}^{\pi}xf'(x)\,\mathrm{d}x=}$ \underline{\hspace{2.5cm}}；}
+\gsqgridone{5}{设 $\dm{f(x)=\frac{1}{1+x^{2}}+\sqrt{1-x^{2}}\int_{0}^{1}f(x)\,\mathrm{d}x}$，则 $\dm{\int_{0}^{1}f(x)\,\mathrm{d}x=}$ \underline{\hspace{2.5cm}}\gsqstop{}}
+\gsqanswer{(1) $\ln 2$；(2) $0$；(3) $\tfrac{16}{3}$；(4) $\dfrac4\pi-1$；(5) $\dfrac{\pi}{4-\pi}$}
+\gsqsolutionmark
+\gsqsub{(1)}{根据不同积分区间来去绝对值号\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{HS}=\int_{-1}^0\frac{x-x}{1+x^2}\mathrm{d}x+\int_0^1\frac{x+x}{1+x^2}\mathrm{d}x=\int_0^1\frac{\mathrm{d}x^2}{1+x^2}=\ln(1+x^2)\Big|_0^1=\ln2.}
+\end{gsqsubflow}
+\gsqsub{(2)}{要计算的式子在提示你用倒代换\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{f(x)\xlongequal{\text{令 }u=\frac{1}{t}}\int_1^{\frac{1}{x}}\frac{\ln\frac{1}{u}}{1+\frac{1}{u^2}}\mathrm{d}\Bigl(\frac{1}{u}\Bigr)=\int_1^{\frac{1}{x}}\frac{\ln u}{u^2+1}\mathrm{d}u=f\Bigl(\frac{1}{x}\Bigr)\gsqstop{}\quad\text{所以}\ \mathrm{HS}=0.}
+\end{gsqsubflow}
+\gsqsub{(3)}{本题使用本节第 5 题的周期性结论计算比较快捷，下面介绍一下三角函数的周期问题\gsqstop{}}
+\par\gsqclearwrap
+\begin{gsqconclusion}[38]{有用的周期性结论}
+\gsqpara{值得一提的是，我们接下来介绍的周期性结论不一定是三角函数的最小正周期\gsqstop{} 毕竟我们随便找到一个周期就可以用第 5 题的周期性计算技巧\gsqstop{}}
+\begin{gsqbox}
+\gsqpara*{1.\ 若 $f$ 满足 $f(x+\frac{T}{2})=-f(x)$，加绝对值后 $\frac{T}{2}$ 就是 $|f|$ 的一个周期，即 $\Bigl|f\Bigl(x+\frac{T}{2}\Bigr)\Bigr|=|f(x)|$；}
+\gsqpara*{2.\ $\sin x,\cos x$ 的奇数次方周期为 $2\pi$，偶数次方周期为 $\pi$，即}
+\gsqdisp{\sin^{2k+1}(x+2\pi)=\sin^{2k+1}x\,,\ \cos^{2k+1}(x+2\pi)=\cos^{2k+1}x}
+\gsqdisp{\sin^{2k}(x+\pi)=\sin^{2k}x\,,\ \cos^{2k}(x+\pi)=\cos^{2k}x\,,\ k\in \mathbb{N}\text{；}}
+\gsqpara*{3.\ 当\gsqred{两个周期的比为有理数}时，可以取它们的一个公倍数作和、差、积、商的共同周期\gsqstop{} 即下式中的 $T$ 是一个周期，未必是最小正周期\gsqstop{}}
+\gsqpara*{若 $f(x+T_1)=f(x)$，$g(x+T_2)=g(x)$，$\dfrac{T_1}{T_2}\in \mathbb{Q}$，取 $T$ 为 $T_1,T_2$ 的任一正公倍数，那么}
+\gsqdisp{f(x+T)\pm g(x+T)=f(x)\pm g(x)\,,\ f(x+T)g(x+T)=f(x)g(x),}
+\gsqdisp{\frac{f(x+T)}{g(x+T)}=\frac{f(x)}{g(x)}\,,\ g(x)\neq0.}
+\end{gsqbox}
+\gsqpara{被积函数里有绝对值时，可以先用周期性找一个方便去绝对值的积分区间\gsqstop{} 区间若还关于原点对称，就可以再考虑偶倍奇零\gsqstop{}}
+\end{gsqconclusion}
+\begin{gsqsubflow}
+\gsqpara{$f(x)=(\sin^2x+\sin2x)|\sin x|$，我们首先分析这个函数的周期\gsqstop{}}
+\gsqpara{显然 $\sin^2x=\dfrac{1}{2}(1-\cos2x)$，周期为 $\pi$；$\sin2x$ 周期为 $\pi$，$|\sin x|$ 周期为 $\pi$，因此由\gsqsuppref{38}，不难判断出被积函数的周期为 $\pi$，所以我们用本节第 5 题的结论，将积分区间化归到被积函数恒为正的区间上：}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&=4\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}(\sin^2x+\sin2x)|\sin x|\mathrm{d}x\xlongequal{\text{偶倍奇零}}8\int_0^{\frac{\pi}{2}}\sin^2x|\sin x|\mathrm{d}x\\&=8\int_0^{\frac{\pi}{2}}\sin^3x\mathrm{d}x\xlongequal{\text{点火公式}}8\cdot\frac{2}{3}=\frac{16}{3}\gsqstop{}\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(4)}{由题意，$f(x)=\Bigl(\dfrac{\sin x}{x}\Bigr)'=\dfrac{x\cos x-\sin x}{x^2}$，所以}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\int_{\frac{\pi}{2}}^{\pi}x\mathrm{d}f(x)=xf(x)\Big|_{\frac{\pi}{2}}^{\pi}-\int_{\frac{\pi}{2}}^{\pi}f(x)\mathrm{d}x=\frac{x\cos x-\sin x}{x}\Big|_{\frac{\pi}{2}}^{\pi}-\frac{\sin x}{x}\Big|_{\frac{\pi}{2}}^{\pi}=\frac{4}{\pi}-1.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(5)}{典中典题型，只需要知道定积分的结果是一个数，可以设而不求\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{设 $\displaystyle A=\int_0^1f(x)\mathrm{d}x$，对 $f(x)$ 两边积分，得到}
+\gsqdisp{\int_0^1f(x)\mathrm{d}x=\int_0^1\Bigl(\frac{1}{1+x^2}+\sqrt{1-x^2}A\Bigr)\mathrm{d}x\Rightarrow A=\int_0^1\frac{\mathrm{d}x}{1+x^2}+A\int_0^1\sqrt{1-x^2}\mathrm{d}x}
+\gsqpara{第二项可以用定积分的几何意义，即四分之一圆的面积，于是 $A=\dfrac{\pi}{4}+\dfrac{\pi}{4}A\Rightarrow A=\dfrac{\pi}{4-\pi}$\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{3}{计算下列积分\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\int_{\frac{\pi}{3}}^{\pi}\cos\left(x+\frac{\pi}{3}\right)\mathrm{d}x}$；}{2}{$\dm{\int_{0}^{\frac{\pi}{2}}\sin x\cos^{4}x\,\mathrm{d}x}$；}
+\gsqgridtwo{3}{$\dm{\int_{0}^{\frac{\pi}{2}}(1-\cos^{3}x)\,\mathrm{d}x}$；}{4}{$\dm{\int_{-2}^{1}\frac{\mathrm{d}x}{(7+3x)^{3}}}$；}
+\gsqgridtwo{5}{$\dm{\int_{\frac{\pi}{6}}^{\frac{\pi}{2}}\sin^{2}x\,\mathrm{d}x}$；}{6}{$\dm{\int_{-\sqrt{2}}^{\sqrt{2}}\sqrt{8-2x^{2}}\,\mathrm{d}x}$；}
+\gsqgridtwo{7}{$\dm{\int_{\frac{1}{\sqrt{2}}}^{1}\frac{\sqrt{1-x^{2}}}{x^{2}}\,\mathrm{d}x}$；}{8}{$\dm{\int_{-2}^{0}\frac{1}{x^{2}+2x+2}\,\mathrm{d}x}$；}
+\gsqgridtwo{9}{$\dm{\int_{0}^{1}x\sqrt{\frac{1-x^{2}}{1+x^{2}}}\,\mathrm{d}x}$；}{10}{$\dm{\int_{0}^{1}\frac{1}{1+\mathrm{e}^{x}}\,\mathrm{d}x}$；}
+\gsqgridtwo{11}{$\dm{\int_{0}^{a}x^{2}\sqrt{a^{2}-x^{2}}\,\mathrm{d}x}$ $(a>0)$；}{12}{$\dm{\int_{1}^{\sqrt{3}}\frac{1}{x^{2}\sqrt{1+x^{2}}}\,\mathrm{d}x}$；}
+\gsqgridtwo{13}{$\dm{\int_{0}^{\frac{\pi}{2}}\sqrt{\cos x}\cdot\sin x\,\mathrm{d}x}$；}{14}{$\dm{\int_{0}^{1}\frac{1}{\mathrm{e}^{-x}+\mathrm{e}^{x}}\,\mathrm{d}x}$；}
+\gsqgridtwo{15}{$\dm{\int_{0}^{4}\frac{1}{1+\sqrt{x}}\,\mathrm{d}x}$；}{16}{$\dm{\int_{1}^{\mathrm{e}}\frac{2+3\ln x}{x}\,\mathrm{d}x}$；}
+\gsqgridtwo{17}{$\dm{\int_{0}^{\frac{\pi}{2}}\frac{\cos x}{1+\sin^{2}x}\,\mathrm{d}x}$；}{18}{$\dm{\int_{0}^{\frac{\pi}{2}}\mathrm{e}^{x}\sin x\,\mathrm{d}x}$；}
+\gsqgridtwo{19}{$\dm{\int_{0}^{1}\mathrm{e}^{\sqrt[3]{x}}\,\mathrm{d}x}$；}{20}{$\dm{\int_{\frac{1}{\mathrm{e}}}^{\mathrm{e}}\ln|x|\,\mathrm{d}x}$；}
+\gsqgridtwo{21}{$\dm{\int_{0}^{\frac{\pi}{2}}\frac{\cos x}{\sin x+\cos x}\,\mathrm{d}x}$；}{22}{$\dm{\int_{0}^{1}\arctan x\,\mathrm{d}x}$；}
+\gsqgridtwo{23}{$\dm{\int_{0}^{2\pi}x\cos^{2}x\,\mathrm{d}x}$；}{24}{$\dm{\int_{0}^{1}\frac{x^{2}}{(1+x^{2})^{2}}\,\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{HS}=\sin\Bigl(x+\dfrac{\pi}{3}\Bigr)\Big|_{\frac{\pi}{3}}^{\pi}=-\sqrt{3}\gsqstop{} $}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\displaystyle \mathrm{HS}=-\int_0^{\frac{\pi}{2}}\cos^4x\mathrm{d}\cos x=-\dfrac{1}{5}\cos^5x\Big|_0^{\frac{\pi}{2}}=\dfrac{1}{5}\gsqstop{} $}
+\gsqsub{(3)}{$\displaystyle \mathrm{HS}=\dfrac{\pi}{2}-\int_0^{\frac{\pi}{2}}\cos^3x\mathrm{d}x\xlongequal{\text{点火公式}}\dfrac{\pi}{2}-\dfrac{2}{3}\gsqstop{} $}
+\gsqsub{(4)}{$\displaystyle \mathrm{HS}=\dfrac{1}{3}\int_{-2}^1\dfrac{\mathrm{d}(7+3x)}{(7+3x)^3}=-\dfrac{1}{6}(7+3x)^{-2}\Big|_{-2}^1=\dfrac{33}{200}\gsqstop{} $}
+\gsqsub{(5)}{$\displaystyle \mathrm{HS}=\dfrac{1}{2}\int_{\frac{\pi}{6}}^{\frac{\pi}{2}}(1-\cos2x)\mathrm{d}x=\dfrac{1}{2}\Bigl(\dfrac{\pi}{3}-\int_{\frac{\pi}{6}}^{\frac{\pi}{2}}\cos2x\mathrm{d}x\Bigr)=\dfrac{1}{2}\Bigl(\dfrac{\pi}{3}-\dfrac{1}{2}\sin2x\Big|_{\frac{\pi}{6}}^{\frac{\pi}{2}}\Bigr)=\dfrac{\pi}{6}+\dfrac{\sqrt{3}}{8}\gsqstop{} $}
+\gsqsub{(6)}{$\dm{\begin{aligned}[t]\mathrm{HS}&=\sqrt{2}\int_{-\sqrt{2}}^{\sqrt{2}}\sqrt{4-x^2}\mathrm{d}x=2\sqrt{2}\int_0^{\sqrt{2}}\sqrt{4-x^2}\mathrm{d}x\xlongequal{\text{令 }x=2\sin t}8\sqrt{2}\int_0^{\frac{\pi}{4}}\cos^2t\mathrm{d}t\\&=4\sqrt{2}\int_0^{\frac{\pi}{4}}(1+\cos2t)\mathrm{d}t=\sqrt{2}\pi+2\sqrt{2}\sin2t\Big|_0^{\frac{\pi}{4}}=\sqrt{2}\pi+2\sqrt{2}\gsqstop{}\end{aligned}}$}
+\gsqsub{(7)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }x=\sin t}\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}\dfrac{\cos t}{\sin^2t}\mathrm{d}\sin t=\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}\cot^2t\mathrm{d}t=\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}(\csc^2t-1)\mathrm{d}t=(-\cot t-t)\Big|_{\frac{\pi}{4}}^{\frac{\pi}{2}}=1-\dfrac{\pi}{4}\gsqstop{} $}
+\gsqsub{(8)}{$\displaystyle \mathrm{HS}=\int_{-2}^0\dfrac{\mathrm{d}x}{(x+1)^2+1}=\arctan(x+1)\Big|_{-2}^0=\dfrac{\pi}{2}\gsqstop{} $}
+\gsqsub{(9)}{$\dm{\begin{aligned}[t]\mathrm{HS}&=\frac{1}{2}\int_0^1\sqrt{\frac{1-x^2}{1+x^2}}\mathrm{d}x^2\xlongequal{\text{令 }t=x^2}\frac{1}{2}\int_0^1\sqrt{\frac{1-t}{1+t}}\mathrm{d}t=\frac{1}{2}\int_0^1\frac{\sqrt{1-t^2}}{1+t}\mathrm{d}t\xlongequal{\text{令 }t=\sin u}\frac{1}{2}\int_0^{\frac{\pi}{2}}\frac{\cos^2u}{1+\sin u}\mathrm{d}u\\&=\frac{1}{2}\int_0^{\frac{\pi}{2}}\frac{1-\sin^2u}{1+\sin u}\mathrm{d}u=\frac{1}{2}\int_0^{\frac{\pi}{2}}(1-\sin u)\mathrm{d}u=\frac{\pi}{4}+\frac{1}{2}\cos u\Big|_0^{\frac{\pi}{2}}=\frac{\pi}{4}-\frac{1}{2}\gsqstop{}\end{aligned}}$}
+\gsqsub{(10)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }t={\mathrm{e}}^x}\int_1^{\mathrm{e}}\dfrac{\mathrm{d}\ln t}{1+t}=\int_1^{\mathrm{e}}\dfrac{\mathrm{d}t}{t(1+t)}=\int_1^{\mathrm{e}}\Bigl(\dfrac{1}{t}-\dfrac{1}{1+t}\Bigr)\mathrm{d}t=\ln\Bigl|\dfrac{t}{1+t}\Bigr|\Big|_1^{\mathrm{e}}=1+\ln\dfrac{2}{1+{\mathrm{e}}}\gsqstop{} $}
+\gsqsub{(11)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }x=a\sin t}a^4\int_0^{\frac{\pi}{2}}\sin^2t\cos^2t\mathrm{d}t=\dfrac{a^4}{4}\int_0^{\frac{\pi}{2}}\sin^22x\mathrm{d}t=\dfrac{a^4}{8}\int_0^{\frac{\pi}{2}}(1-\cos4t)\mathrm{d}t=\dfrac{a^4\pi}{16}\gsqstop{} $}
+\gsqsub{(12)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }x=\tan t}\int_{\frac{\pi}{4}}^{\frac{\pi}{3}}\dfrac{\sec t}{\tan^2t}\mathrm{d}t=\int_{\frac{\pi}{4}}^{\frac{\pi}{3}}\dfrac{\cos t}{\sin^2t}\mathrm{d}t=\int_{\frac{\pi}{4}}^{\frac{\pi}{3}}\dfrac{\mathrm{d}\sin t}{\sin^2t}=-\csc t\Big|_{\frac{\pi}{4}}^{\frac{\pi}{3}}=\sqrt{2}-\dfrac{2\sqrt{3}}{3}\gsqstop{} $}
+\gsqsub{(13)}{$\displaystyle \mathrm{HS}=-\int_0^{\frac{\pi}{2}}\sqrt{\cos x}\mathrm{d}\cos x=-\dfrac{2}{3}(\cos x)^{\frac{3}{2}}\Big|_0^{\frac{\pi}{2}}=\dfrac{2}{3}\gsqstop{} $}
+\gsqsub{(14)}{$\displaystyle \mathrm{HS}=\int_0^1\dfrac{{\mathrm{e}}^x}{1+{\mathrm{e}}^{2x}}\mathrm{d}x=\int_0^1\dfrac{\mathrm{d}{\mathrm{e}}^x}{1+{\mathrm{e}}^{2x}}=\arctan {\mathrm{e}}^x\Big|_0^1=\arctan {\mathrm{e}}-\dfrac{\pi}{4}\gsqstop{} $}
+\gsqsub{(15)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }t=\sqrt{x}}\int_0^2\dfrac{\mathrm{d}t^2}{1+t}=2\int_0^2\dfrac{t}{1+t}\mathrm{d}t=2\int_0^2\dfrac{1+t-1}{1+t}\mathrm{d}t=4-2\ln|1+t|_0^2=4-2\ln3.$}
+\gsqsub{(16)}{$\displaystyle \mathrm{HS}=\int_1^{\mathrm{e}}(2+3\ln x)\mathrm{d}\ln x=\Bigl(2\ln x+\dfrac{3}{2}\ln^2x\Bigr)\Big|_1^{\mathrm{e}}=\dfrac{7}{2}\gsqstop{} $}
+\gsqsub{(17)}{$\displaystyle \mathrm{HS}=\int_0^{\frac{\pi}{2}}\dfrac{\mathrm{d}\sin x}{1+\sin^2x}=\arctan(\sin x)\Big|_0^{\frac{\pi}{2}}=\dfrac{\pi}{4}\gsqstop{} $}
+\gsqsub{(18)}{$\mathrm{HS}=\dfrac{1}{2}{\mathrm{e}}^x(\sin x-\cos x)\Big|_0^{\frac{\pi}{2}}=\dfrac{1}{2}\Bigl({\mathrm{e}}^{\frac{\pi}{2}}+1\Bigr)\gsqstop{} $}
+\gsqsub{(19)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }t=\sqrt[3]{x}}\int_0^1{\mathrm{e}}^t\mathrm{d}t^3=3\int_0^1t^2{\mathrm{e}}^t\mathrm{d}t\xlongequal{\text{表格法或分部积分}}3({\mathrm{e}}-2)\gsqstop{} $}
+\gsqsub{(20)}{$\displaystyle \mathrm{HS}=\int_{\frac{1}{{\mathrm{e}}}}^{\mathrm{e}}\ln x\mathrm{d}x=x(\ln x-1)\Big|_{\frac{1}{{\mathrm{e}}}}^{\mathrm{e}}=\dfrac{2}{{\mathrm{e}}}\gsqstop{} $}
+\gsqsub{(21)}{$\dm{\frac{1}{2}\int_0^{\frac{\pi}{2}}\frac{\sin x+\cos x+(\sin x+\cos x)'}{\sin x+\cos x}\mathrm{d}x=\frac{\pi}{4}+\frac{1}{2}\ln|\sin x+\cos x|\Big|_0^{\frac{\pi}{2}}=\frac{\pi}{4}\gsqstop{}}$}
+\gsqsub{(22)}{$\displaystyle \mathrm{HS}=x\arctan x\Big|_0^1-\int_0^1\dfrac{x}{1+x^2}\mathrm{d}x=\dfrac{\pi}{4}-\dfrac{1}{2}\int_0^1\dfrac{\mathrm{d}x^2}{1+x^2}=\dfrac{\pi}{4}-\dfrac{1}{2}\ln(1+x^2)\Big|_0^1=\dfrac{\pi}{4}-\dfrac{\ln2}{2}\gsqstop{} $}
+\gsqsub{(23)}{$\dm{\mathrm{HS}=\frac{1}{2}\int_0^{2\pi}x(1+\cos2x)\mathrm{d}x=\frac{1}{2}\int_0^{2\pi}(x+x\cos2x)\mathrm{d}x\xlongequal{\text{第二项用表格法或分部积分}}\pi^2.}$}
+\gsqsub{(24)}{$\dm{\begin{aligned}[t]\mathrm{HS}&\xlongequal{\text{令 }x=\tan t}\int_0^{\frac{\pi}{4}}\frac{\tan^2t}{\sec^2t}\mathrm{d}t=\int_0^{\frac{\pi}{4}}\frac{\sec^2t-1}{\sec^2t}\mathrm{d}t=\frac{\pi}{4}-\int_0^{\frac{\pi}{4}}\cos^2t\mathrm{d}t=\frac{\pi}{4}-\frac{1}{2}\int_0^{\frac{\pi}{4}}(1+\cos2t)\mathrm{d}t\\&=\frac{\pi}{8}-\frac{1}{4}\sin2t\Big|_0^{\frac{\pi}{4}}=\frac{\pi}{8}-\frac{1}{4}\gsqstop{}\end{aligned}}$}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{利用函数的奇偶性计算下列积分\gsqstop{}}
+\gsqgridfour{1}{$\dm{\int_{-\pi}^{\pi}x^{6}\sin x\,\mathrm{d}x}$；}{2}{$\dm{\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\cos^{6}x\,\mathrm{d}x}$；}{3}{$\dm{\int_{-\frac{1}{2}}^{\frac{1}{2}}\frac{(\arcsin x)^{2}}{\sqrt{1-x^{2}}}\,\mathrm{d}x}$；}{4}{$\dm{\int_{-5}^{5}\frac{x^{5}\sin^{4}x}{x^{4}+x^{2}+1}\,\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionmarknote{全是偶倍奇零（见\gsqsuppref{29}）}
+\gsqsub{(1)}{被积函数是奇函数，积分域关于原点对称，积分为零\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\displaystyle \mathrm{HS}=2\int_0^{\frac{\pi}{2}}\cos^6x\mathrm{d}x=2\cdot\dfrac{5}{6}\cdot\dfrac{3}{4}\cdot\dfrac{1}{2}\cdot\dfrac{\pi}{2}=\dfrac{5}{16}\pi.$}
+\gsqsub{(3)}{$\displaystyle \mathrm{HS}=2\int_0^{\frac{1}{2}}\dfrac{(\arcsin x)^2}{\sqrt{1-x^2}}\mathrm{d}x\xlongequal{\text{令 }x=\sin t}2\int_0^{\frac{\pi}{6}}t^2\mathrm{d}t=\dfrac{\pi^3}{324}\gsqstop{} $}
+\gsqsub{(4)}{被积函数是奇函数，积分域关于原点对称，积分为零\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{设 $f$ 为 $(-\infty,+\infty)$ 上以 $T$ 为周期的连续周期函数\gsqstop{} 证明：对任何实数 $a$，恒有
+\gsqdisp{\int_{a}^{a+T}f(x)\,\mathrm{d}x=\int_{0}^{T}f(x)\,\mathrm{d}x.}}
+\gsqeditornote{这个结论很有用\gsqstop{}}
+\gsqsolutionmarknote{把平移后的积分拆分后，利用 $f(x+T)=f(x)$\gsqstop{}}
+\end{gsqpairstart}
+\par\gsqclearwrap
+\begin{gsqconclusion}[39]{周期函数的定积分}
+\begin{gsqbox}
+\gsqpara*{设 $f$ 为 $(-\infty,+\infty)$ 上以 $T$ 为周期的连续周期函数，则}
+\gsqdisp{\int_a^{a+nT}f(x)\mathrm{d}x=n\int_0^Tf(x)\mathrm{d}x.}
+\end{gsqbox}
+\gsqpara{上式说明，周期函数在以周期(或周期整数倍)为长度的积分区间上的积分值与\gsqred{积分起点}无关\gsqstop{}}
+\gsqpara{我们先证书上的结论，然后再证这个加强的结论\gsqstop{}}
+\gsqdisp{\begin{aligned}\int_a^{a+T}f(x)\mathrm{d}x&=\int_a^0f(x)\mathrm{d}x+\int_0^Tf(x)\mathrm{d}x+\gsqbblue{{\displaystyle \int_T^{a+T}}\,f(x)\mathrm{d}x}\\&\xlongequal{\text{令 }x=t+T}\int_a^0f(x)\mathrm{d}x+\int_0^Tf(x)\mathrm{d}x+\gsqbblue{{\displaystyle \int_0^a}\,f(t+T)\mathrm{d}t}\\&=\int_a^0f(x)\mathrm{d}x+\int_0^Tf(x)\mathrm{d}x+\int_0^af(x)\mathrm{d}x=\int_0^Tf(x)\mathrm{d}x.\end{aligned}}
+\gsqpara{到此书上的结论证毕\gsqstop{} 接下来证明上面的加强版\gsqstop{} 由于 $f$ 的周期是 $T$，那么 $nT$ 也是 $f$ 的周期，所以}
+\gsqdisp{\int_a^{a+nT}f(x)\mathrm{d}x=\int_0^{nT}f(x)\mathrm{d}x=\Bigl(\int_0^T+\int_T^{2T}+\cdots+\int_{(n-1)T}^{nT}\Bigr)f(x)\mathrm{d}x=n\int_0^Tf(x)\mathrm{d}x.}
+\end{gsqconclusion}
+\begin{gsqpairstart}
+\gsqquestion{6}{设 $f$ 为连续函数，证明：}
+\gsqgridthree{1}{$\dm{\int_{a}^{b}f(x)\,\mathrm{d}x=\int_{a}^{b}f(a+b-x)\,\mathrm{d}x}$；}{2}{$\dm{\int_{0}^{a}x^{3}f(x^{2})\,\mathrm{d}x=\frac{1}{2}\int_{0}^{a^{2}}xf(x)\,\mathrm{d}x}$；}{3}{$\dm{\int_{0}^{2\pi}f(|\cos x|)\,\mathrm{d}x=4\int_{0}^{\frac{\pi}{2}}f(|\cos x|)\,\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{此结论称为区间再现公式，很好用\gsqstop{}}
+\end{gsqpairstart}
+\par\gsqclearwrap
+\begin{gsqconclusion}[40]{区间再现公式}
+\begin{gsqbox}
+\gsqpara*{设 $f$ 为连续函数，则}
+\gsqdisp{\int_a^bf(x)\mathrm{d}x=\int_a^bf(a+b-x)\mathrm{d}x=\frac{1}{2}\Bigl[\int_a^bf(x)\mathrm{d}x+\int_a^bf(a+b-x)\mathrm{d}x\Bigr]\gsqstop{}}
+\end{gsqbox}
+\gsqpara{区间再现公式本质上就是换元法\gsqstop{} 令 $t=a+b-x$，$\mathrm{d}x=-\mathrm{d}t$，$x=a$，$t=b$；$x=b$，$t=a$\gsqstop{}}
+\gsqpara*{于是}
+\gsqdisp{\int_a^bf(x)\mathrm{d}x=-\int_b^af(a+b-t)\mathrm{d}t=\int_a^bf(a+b-t)\mathrm{d}t=\int_a^bf(a+b-x)\mathrm{d}x.}
+\end{gsqconclusion}
+\gsqsub{(2)}{$\displaystyle \mathrm{HS}=\dfrac{1}{2}\int_0^ax^2f(x^2)\mathrm{d}x^2\xlongequal{\text{令 }t=x^2}\dfrac{1}{2}\int_0^{a^2}tf(t)\mathrm{d}t=\dfrac{1}{2}\int_0^{a^2}xf(x)\mathrm{d}x.$}
+\gsqsub{(3)}{容易知道 $f(|\cos x|)$ 的周期为 $\pi$，从而 $\dm{\mathrm{HS}=2\int_0^{\pi}f(|\cos x|)\mathrm{d}x=2\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}f(|\cos x|)\mathrm{d}x\xlongequal{\text{偶倍奇零}}4\int_0^{\frac{\pi}{2}}f(\cos x)\mathrm{d}x}$\gsqstop{}}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{设 $\dm{J(m,n)=\int_{0}^{\frac{\pi}{2}}\sin^{m}x\cos^{n}x\,\mathrm{d}x}$ （$m,n$ 为非负整数），证明：
+\gsqdisp{\begin{aligned}
+J(m,n)&=\frac{n-1}{m+n}J(m,n-2),\quad n\geqslant2,\\
+J(m,n)&=\frac{m-1}{m+n}J(m-2,n),\quad m\geqslant2.
+\end{aligned}}}
+\gsqnotice{原题未注明递推式的适用范围\gsqstop{} 第一式要有 $n\geqslant2$，否则右边的 $J(m,n-2)$ 已超出定义范围；$n=1$ 时，分部积分的边界项也不能去掉，这时直接算得 $J(m,1)=\dfrac{1}{m+1}$\gsqstop{} 第二式同理，要有 $m\geqslant2$\gsqstop{}}
+\gsqsolutionlead{当 $n\geqslant2$ 时，用 $\sin^m x\cos x\,\mathrm{d}x=\dfrac{\mathrm{d}(\sin^{m+1}x)}{m+1}$ 分部积分\gsqstop{}}{两端的 $\sin^{m+1}x\cos^{n-1}x$ 均为零，故}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}
+J(m,n)&=\frac{n-1}{m+1}\int_0^{\frac{\pi}{2}}\sin^{m+2}x\cos^{n-2}x\,\mathrm{d}x\\
+&=\frac{n-1}{m+1}\bigl[J(m,n-2)-J(m,n)\bigr]\gsqstop{}
+\end{aligned}}
+\gsqpara{整理得第一式\gsqstop{} 令 $x=\dfrac{\pi}{2}-t$ 得 $J(m,n)=J(n,m)$，所以交换 $m,n$ 即得第二式\gsqstop{} 若需要递推的边界初值，直接积分得 $J(m,1)=\dfrac{1}{m+1}$，$J(1,n)=\dfrac{1}{n+1}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{求下列极限\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\lim_{n\to\infty}\int_{0}^{1}\frac{x^{n}}{1+x}\,\mathrm{d}x}$；}{2}{$\dm{\lim_{n\to\infty}\int_{n}^{n+p}\frac{\sin x}{x}\,\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionmarknote{全在考察积分中值定理啊\gsqstop{}}
+\gsqsub{(1)}{先考虑夹逼准则\gsqstop{}}
+\gsqeditornote{本题是好题\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqmethod{法一：夹逼准则}
+\gsqdisp{0\leqslant\int_0^1\frac{x^n}{1+x}\mathrm{d}x\leqslant\int_0^1x^n\mathrm{d}x=\frac{1}{n+1}\text{，当 }n\to\infty\text{，}\mathrm{RHS}\to0\text{，所以}\lim_{n\to\infty}\int_0^1\frac{x^n}{1+x}\mathrm{d}x=0.}
+\gsqmethod{法二：积分第一中值定理}
+\gsqpara{积分第一中值定理在教材的性质 2.7(推广的积分中值定理)有介绍，简单来说，就是把\gsqred{不变号的留在积分内，不好积的扔出去}\gsqstop{} $\dm{\mathrm{HS}=\lim_{n\to\infty}\frac{1}{1+\xi}\int_0^1x^n\mathrm{d}x=\lim_{n\to\infty}\frac{1}{1+\xi}\cdot\frac{1}{n+1}=0}$，$\xi\in[0,1]$\gsqstop{}}
+\gsqnotice{直接用积分中值定理也可以，最后会出现 $\dm{\lim_{n\to\infty}\frac{\xi^n}{1+\xi}}$，在习题 4-2 的编者注中我们已经证明过积分中值必定在开区间 $(0,1)$ 内取得，但这个加强结论考试需要慎用，因为教材没有提及，如果是大题，这样写步骤有被误判的风险\gsqstop{}}
+\gsqpara{另：实际上，本题改为 $\dm{\lim_{n\to\infty}n\int_0^1\frac{x^n}{1+x}\mathrm{d}x}$ 也可以做，见\gsqsuppref{76} 的 Laplace 方法\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{由积分中值定理，$\exists\xi\in[n,n+p]$，s.t. $\dm{\int_n^{n+p}\frac{\sin x}{x}\mathrm{d}x=p\cdot\frac{\sin\xi}{\xi}}$}
+\begin{gsqsubflow}
+\gsqpara{而 $n\to\infty$，$n+p\to\infty$，由夹逼准则可知 $\xi\to\infty$，又 $\dfrac{\sin\xi}{\xi}\to0$，所以 $\dm{\lim_{n\to\infty}\int_n^{n+p}\frac{\sin x}{x}\mathrm{d}x=\lim_{n\to\infty}p\cdot\frac{\sin\xi}{\xi}=0}$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqquestion{9}{设 $y=f(x)$ 为 $[a,b]$ 上单调递增的非负连续函数，证明：存在 $\xi\in(a,b)$，使得由 $y=f(x)$、$y=f(a)$ 及直线 $x=\xi$ 所围成图形的面积等于由 $y=f(x)$、$y=f(b)$ 及直线 $x=\xi$ 所围成图形的面积\gsqstop{}}
+\gsqsolutionmarknote{鉴定为过度包装的零点定理\gsqstop{}}
+\gsqfig[247bp]{p170_00_a0a9d1b324.png}
+\end{gsqkeep}
+\gsqpara{原问题等价于证明 $\displaystyle S(x)=\int_a^x[f(t)-f(a)]\,\mathrm{d}t-\int_x^b[f(b)-f(t)]\,\mathrm{d}t=0$ 在 $(a,b)$ 上存在一根\gsqstop{}}
+\gsqpara{由 $f$ 单调递增知 $f(b)\geqslant f(a)$\gsqstop{} 若 $f(b)=f(a)$，则对任意 $x\in[a,b]$ 有 $f(a)\leqslant f(x)\leqslant f(b)=f(a)$，即 $f$ 为常数，此时两块面积均为零，结论显然（任取 $\xi\in(a,b)$ 即可）；以下设 $f(b)>f(a)$\gsqstop{}}
+\gsqpara{显然 $\displaystyle S(a)=-\int_a^b[f(b)-f(t)]\,\mathrm{d}t<0$，$\displaystyle S(b)=\int_a^b[f(t)-f(a)]\,\mathrm{d}t>0$，}
+\gsqpara{则 $x=a$，$x=b$ 不是根\gsqstop{} 而 $S(x)\in C[a,b]$，$S(a)S(b)<0$，}
+\gsqpara{进而由零点定理，$\exists\xi\in(a,b)$，s.t. $S(\xi)=0$\gsqstop{} 得证\gsqstop{}}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{证明下列积分等式\gsqstop{}}
+\gsqgridone{1}{$\dm{\int_{0}^{1}x^{m}(1-x)^{n}\,\mathrm{d}x=\int_{0}^{1}x^{n}(1-x)^{m}\,\mathrm{d}x}$；}
+\gsqgridone{2}{$\dm{\int_{0}^{\frac{\pi}{2}}\sin^{m}x\cos^{m}x\,\mathrm{d}x=\frac{1}{2^{m}}\int_{0}^{\frac{\pi}{2}}\cos^{m}x\,\mathrm{d}x}$ ($m$ 为正整数)\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{一眼鉴定为区间再现公式，不过证明的话就稍微换元一下就行\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{LHS}\xlongequal{\text{令 }t=1-x}\int_0^1(1-t)^mt^n\mathrm{d}t=\int_0^1x^n(1-x)^m\mathrm{d}x=\mathrm{RHS}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{先降次，然后就通过换元硬把 $\sin$ 拧成 $\cos$ 就可以了\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{LHS}&=\frac{1}{2^m}\int_0^{\frac{\pi}{2}}\sin^m2x\mathrm{d}x\xlongequal{\text{令 }t=2x}\frac{1}{2^{m+1}}\int_0^{\pi}\sin^mt\mathrm{d}t\xlongequal{\text{令 }t=\frac{\pi}{2}-u}\frac{1}{2^{m+1}}\int_{\frac{\pi}{2}}^{-\frac{\pi}{2}}\sin^m\Bigl(\frac{\pi}{2}-u\Bigr)\mathrm{d}\Bigl(\frac{\pi}{2}-u\Bigr)\\&=\frac{1}{2^{m+1}}\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\cos^mu\mathrm{d}u\xlongequal{\text{偶倍奇零}}\frac{1}{2^m}\int_0^{\frac{\pi}{2}}\cos^mu\mathrm{d}u=\frac{1}{2^m}\int_0^{\frac{\pi}{2}}\cos^mx\mathrm{d}x.\end{aligned}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{求下列极限\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\lim_{n\to\infty}\frac{1}{n}\sqrt[n]{(n+1)(n+2)\cdots(2n)}}$；}{2}{$\dm{\lim_{n\to\infty}\left(\frac{1}{4n^{2}-2^{2}}+\frac{2}{4n^{2}-3^{2}}+\cdots+\frac{n-1}{4n^{2}-n^{2}}\right)}$\gsqstop{}}
+\gsqsolutionmarknote{\gsqsuppref{31} 介绍过此类题的套路了，不再赘述\gsqstop{}}
+\gsqsub{(1)}{$x_n\coloneqq \dfrac{1}{n}\sqrt[n]{{\displaystyle \prod_{k=1}^n}\,(n+k)}$，$\dm{\ln x_n=\ln\dfrac{1}{n}+\dfrac{1}{n}\sum_{k=1}^n\ln(n+k)=\dfrac{1}{n}\sum_{k=1}^n\ln\dfrac{n+k}{n}=\dfrac{1}{n}\sum_{k=1}^n\ln\Bigl(1+\dfrac{k}{n}\Bigr)}$}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{所以 $\dm{\lim_{n\to\infty}\ln x_n=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n\ln\Bigl(1+\frac{k}{n}\Bigr)=\int_0^1\ln(1+x)\mathrm{d}x\xlongequal{\text{分部积分}}2\ln2-1}$，故 $\mathrm{HS}={\displaystyle \lim\limits_{n\to\infty}}\,x_n={\mathrm{e}}^{2\ln2-1}=\dfrac{4}{{\mathrm{e}}}$}
+\end{gsqsubflow}
+\gsqsub{(2)}{$\dm{\begin{aligned}[t]\mathrm{HS}&=\lim_{n\to\infty}\sum_{k=2}^n\frac{k-1}{4n^2-k^2}=\lim_{n\to\infty}\Bigl(\sum_{k=1}^n\frac{k-1}{4n^2-k^2}-\frac{1-1}{4n^2-1^2}\Bigr)=\lim_{n\to\infty}\sum_{k=1}^n\frac{k-1}{4n^2-k^2}\\&=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n\frac{\frac{k}{n}-\frac{1}{n}}{4-\bigl(\frac{k}{n}\bigr)^2}\gsqstop{}\end{aligned}}$}
+\begin{gsqsubflow}
+\gsqmethod{法一：放缩再夹逼}
+\gsqdisp{\sum_{k=1}^n\frac{\frac{k-1}{n}}{4-\bigl(\frac{k-1}{n}\bigr)^2}\leqslant\sum_{k=1}^n\frac{\frac{k}{n}-\frac{1}{n}}{4-\bigl(\frac{k}{n}\bigr)^2}\leqslant\sum_{k=1}^n\frac{\frac{k}{n}}{4-\bigl(\frac{k}{n}\bigr)^2}\Rightarrow\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n\frac{\frac{k-1}{n}}{4-\bigl(\frac{k-1}{n}\bigr)^2}=\int_0^1\frac{x}{4-x^2}\mathrm{d}x=\frac{1}{2}\ln\frac{4}{3}\gsqstop{}}
+\gsqpara{(这个我们在\gsqsuppref{33} 中说过这样做的原理，$\dfrac{k-1}{n}$ 取的是另一个端点对应的函数值作为矩形微元的高；也可以直接作换元来变换求和的脚标，即令 $k=i-1$)}
+\gsqpara{对于 $\mathrm{RHS}$，显然 $\dm{\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n\frac{\frac{k}{n}}{4-\bigl(\frac{k}{n}\bigr)^2}=\int_0^1\frac{x}{4-x^2}\mathrm{d}x=\frac{1}{2}\ln\frac{4}{3}}$\gsqstop{}}
+\gsqpara{由夹逼准则，$\mathrm{HS}=\dfrac{1}{2}\ln\dfrac{4}{3}$\gsqstop{}}
+\gsqmethod{法二：利用\gsqsuppref{32} 介绍的等价结论}
+\gsqpara{\gsqred{实际上，如果你提前知道这个结论，就算你不用它，它也会指引你一个放缩方向}，}
+\gsqpara{即要向着 $\displaystyle \sum\limits_{k=1}^n\dfrac{\frac{k}{n}}{4-\bigl(\frac{k}{n}\bigr)^2}$ 的方向上靠\gsqstop{} 下面我们分析一下 $\dfrac{\frac{k}{n}-\frac{1}{n}}{4-\bigl(\frac{k}{n}\bigr)^2}$ 的等价关系\gsqstop{} 注意到 $n\to\infty$，$\dfrac{1}{n}\to0$，所以}
+\gsqdisp{\frac{\frac{k}{n}-\frac{1}{n}}{4-\bigl(\frac{k}{n}\bigr)^2}=\frac{\frac{k}{n}}{4-\bigl(\frac{k}{n}\bigr)^2}-\frac{\frac{1}{n}}{4-\bigl(\frac{k}{n}\bigr)^2}\sim\frac{\frac{k}{n}}{4-\bigl(\frac{k}{n}\bigr)^2}\ (\forall k)}
+\gsqpara{而第一项的极限我们知道其一定存在，所以可以用极限的四则运算来这样等价\gsqstop{}}
+\gsqpara{这里再强调一遍，这个方法中的 $\dfrac{k}{n}$ 不是无穷小，是一个遍历了 $[0,1]$ 的数，所以一定有 $\dfrac{\frac{k}{n}}{4-\bigl(\frac{k}{n}\bigr)^2}$ 极限存在\gsqstop{}}
+\gsqpara{这样，原极限就化为了 $\dm{\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n\frac{\frac{k}{n}}{4-\bigl(\frac{k}{n}\bigr)^2}=\int_0^1\frac{x}{4-x^2}\mathrm{d}x=\frac{1}{2}\ln\frac{4}{3}}$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{设函数 $f(x)$ 连续，$\dm{\varphi(x)=\int_{0}^{1}f(xt)\,\mathrm{d}t}$，且 $\dm{\lim_{x\to0}\frac{f(x)}{x}=A}$ ($A$ 为常数)，求 $\varphi'(x)$，并讨论 $\varphi'(x)$ 在 $x=0$ 处的连续性\gsqstop{}}
+\gsqeditornote{好题，有很多坑\gsqstop{}}
+\gsqsolutionmarknote{当 $x\ne 0$ 时，令 $u=xt$\gsqstop{}}
+\gsqdisp{\varphi(x)=\frac1x\int_0^xf(u)\mathrm{d}u,\qquad \varphi'(x)=-\frac1{x^2}\int_0^xf(u)\mathrm{d}u+\frac{f(x)}{x}.}
+\end{gsqpairstart}
+\gsqpara{要考察 $\varphi'(x)$ 在 $x=0$ 处的连续性，我们首先要求出 $\varphi'(x)$ 的表达式\gsqstop{}}
+\gsqpara{注意到 $\varphi(0)=0$，这里 $\displaystyle \int_0^xf(u)\mathrm{d}u\in D\bigl(\mathring{U}(0)\bigr)$，所以可以洛一次\gsqstop{}}
+\gsqdisp{\varphi'(0)=\lim_{x\to0}\frac{\varphi(x)-\varphi(0)}{x-0}=\lim_{x\to0}\frac{\varphi(x)}{x}=\lim_{x\to0}\frac{{\displaystyle \int_0^x}\,f(u)\mathrm{d}u}{x^2}=\lim_{x\to0}\frac{f(x)}{2x}=\frac{A}{2}\gsqstop{}}
+\gsqdisp{\text{故}\ \varphi'(x)=\begin{dcases}-\frac{1}{x^2}\int_0^xf(u)\mathrm{d}u+\frac{1}{x}f(x),&x\neq0\\ \frac{1}{2}A,&x=0\end{dcases}\gsqstop{}}
+\gsqpara{接下来我们考察 $\varphi'(x)$ 在 $x=0$ 处的连续性，也就是验证 $\varphi'(0)={\displaystyle \lim\limits_{x\to0}}\,\varphi'(x)$，}
+\gsqpara{也即考察下面极限：$\dm{\lim_{x\to0}\varphi'(x)=\lim_{x\to0}\Bigl[-\frac{1}{x^2}\int_0^xf(u)\mathrm{d}u+\frac{1}{x}f(x)\Bigr]=\lim_{x\to0}\frac{xf(x)-{\displaystyle \int_0^x}\,f(u)\mathrm{d}u}{x^2}}$}
+\gsqpara{题里还告诉我们 ${\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)}{x}=A$，这个极限存在说明一定是 $\dfrac{0}{0}$ 未定式，所以有 $f(0)=0$；该式同时也是点态导数定义，即 $A={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)}{x}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)-f(0)}{x-0}=f'(0)$\gsqstop{}}
+\gsqpara{现在回过头处理 ${\displaystyle \lim\limits_{x\to0}}\,\varphi'(x)$\gsqstop{}}
+\gsqnotice{对含抽象函数的极限应用洛必达法则前，先检查函数在去心邻域内是否可导\gsqstop{}题设仅保证 $f$ 在 $x=0$ 处可导，不能直接对含 $f(x)$ 的分子求导\gsqstop{}}
+\gsqpara{这里可以用带 Peano 型余项的 Taylor 展开，也可以凑导数定义\gsqstop{}于是}
+\gsqmethod{法一：Taylor 展开}
+\gsqdisp{\begin{aligned}\lim_{x\to0}\varphi'(x)&=\lim_{x\to0}\frac{x[f(0)+f'(0)x+o(x)]-{\displaystyle \int_0^x}\,[f(0)+f'(0)u+o(u)]\mathrm{d}u}{x^2}\\&=\lim_{x\to0}\frac{Ax^2+o(x^2)-{\displaystyle \int_0^x}\,[Au+o(u)]\mathrm{d}u}{x^2}=\lim_{x\to0}\frac{\frac{A}{2}x^2+o(x^2)}{x^2}=\frac{A}{2}\gsqstop{}\end{aligned}}
+\gsqmethod{法二：凑导数定义}
+\gsqdisp{\lim_{x\to0}\varphi'(x)=\lim_{x\to0}\frac{xf(x)-{\displaystyle \int_0^x}\,f(u)\mathrm{d}u}{x^2}=\lim_{x\to0}\frac{f(x)}{x}-\lim_{x\to0}\frac{{\displaystyle \int_0^x}\,f(u)\mathrm{d}u}{x^2}=f'(0)-\frac{f'(0)}{2}=\frac{A}{2}\gsqstop{}}
+\gsqpara{综上分析，$\varphi'(0)={\displaystyle \lim\limits_{x\to0}}\,\varphi'(x)=\dfrac{A}{2}$，所以 $\varphi'(x)$ 在 $x=0$ 处连续，且 $\displaystyle \varphi'(x)=\begin{dcases}-\frac{1}{x^2}\int_0^xf(u)\mathrm{d}u+\frac{1}{x}f(x),&x\neq0\\ \frac{1}{2}A,&x=0\end{dcases}$}
+\gsqeditornote{另：本题的 $\varphi(x)$ 属于含参变量的积分，也可以用含参变量积分的求导法则，这个下册快班的工科数学分析会讲\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{设 $f(x)$ 在 $[a,b]$ 上有连续导数，证明：$\dm{\lim_{\lambda\to\infty}\int_{a}^{b}f(x)\cos\lambda x\,\mathrm{d}x=0}$\gsqstop{}}
+\gsqsolutionmarknote{黔驴技穷法\gsqstop{}}
+\gsqpara{本题的被积函数是抽象函数和三角函数，直接积肯定不行；如果用中值定理也无济于事；要使用积分第一中值定理，被积函数也没有不变号的项\gsqstop{} 所以一通分析下来，留给我们的救赎之道就只有分部积分了，题里还告诉了 $f$ 有连续导数，所以就可以凑 $\sin\lambda x$ 了\gsqstop{} 于是}
+\end{gsqpairstart}
+\gsqdisp{\int_a^bf(x)\cos\lambda x\mathrm{d}x=\frac{1}{\lambda}\int_a^bf(x)\mathrm{d}\sin\lambda x=\frac{1}{\lambda}\Bigl[f(x)\sin\lambda x\Big|_a^b-\int_a^bf'(x)\sin\lambda x\mathrm{d}x\Bigr]}
+\gsqpara{由于 $f(x)$ 在 $[a,b]$ 上有连续导数，所以 $f(x)$，$f'(x)\in C[a,b]$，进而 $f(x)$，$f'(x)$ 都是有界的，即}
+\gsqdisp{\exists M_1,\ M_2>0,\ \text{s.t.}\ |f(x)|\leqslant M_1,\ |f'(x)|\leqslant M_2.}
+\gsqpara{进而}
+\gsqdisp{|f(x)\sin\lambda x|\leqslant|f(x)|\leqslant M_1\Leftrightarrow f(x)\sin\lambda x\text{ 在 }[a,b]\text{ 是有界的；}}
+\gsqdisp{\begin{aligned}\Bigl|\int_a^bf'(x)\sin\lambda x\mathrm{d}x\Bigr|\leqslant\int_a^b|f'(x)\sin\lambda x|\mathrm{d}x&\leqslant(b-a)M_2\\&\quad\Leftrightarrow f'(x)\sin\lambda x\text{ 在 }[a,b]\text{ 是有界的}\gsqstop{}\end{aligned}}
+\gsqpara{所以 $\displaystyle f(x)\sin\lambda x-\int_a^bf'(x)\sin\lambda x\mathrm{d}x$ 在 $[a,b]$ 也是有界的，且 $\dfrac{1}{\lambda}\to0$(when $\lambda\to\infty$)，故}
+\gsqdisp{\lim_{\lambda\to\infty}\int_a^bf(x)\cos\lambda x\mathrm{d}x=0.}
+\gsqpara{另：本题的条件很宽松，改为 $f(x)$ 在 $[a,b]$ 一阶可导且 $f'_+(a)\neq f'_-(b)$ 也是可以证明的，这里需要用到达布定理(即导函数的介值定理)，该定理在数学竞赛中或许会用到\gsqstop{}}
+\par\gsqclearwrap
+\begin{gsqconclusion}[41]{达布介值定理}
+\begin{gsqbox}
+\gsqpara*{若 $f(x)$ 在 $[a,b]$ 一阶可导，且 $f'_+(a)\neq f'_-(b)$，设 $k$ 是介于 $f'_+(a)$，$f'_-(b)$ 之间的任一实数，则至少存在一点 $\xi\in(a,b)$，使得 $f'(\xi)=k$\gsqstop{}}
+\end{gsqbox}
+\gsqpara{这个定理反直觉的地方是，明明没有说一阶导的连续性，却能够用连续函数的介值性质，但这实际上在一阶导上是可以用的\gsqstop{} 下面证明一下这个结论\gsqstop{}}
+\gsqdisp{F(x)\coloneqq f(x)-kx\in D[a,b]\,,\ F'(x)=f'(x)-k\text{，由于 }k\text{ 是介于 }f'_+(a)\text{，}f'_-(b)\text{ 之间的任一实数，所以}}
+\gsqdisp{F'_+(a)F'_-(b)=[f'_+(a)-k][f'_-(b)-k]<0.}
+\gsqpara{不妨设 $F'_+(a)>0$，$F'_-(b)<0$，不失一般性\gsqstop{} 于是由左右导数的定义，有}
+\gsqdisp{F'_+(a)=\lim_{x\to a^+}\frac{F(x)-F(a)}{x-a}>0\,,\ F'_-(b)=\lim_{x\to b^-}\frac{F(x)-F(b)}{x-b}<0}
+\gsqpara{由极限的保号性，}
+\gsqdisp{\exists\delta_1>0,\ \text{s.t.}\ \frac{F(x)-F(a)}{x-a}>0\Rightarrow F(x)>F(a)\ (\text{when }a<x<a+\delta_1)}
+\gsqdisp{\exists\delta_2>0,\ \text{s.t.}\ \frac{F(x)-F(b)}{x-b}<0\Rightarrow F(x)>F(b)\ (\text{when }b-\delta_2<x<b)}
+\gsqpara{由于 $F(x)\in D[a,b]$，所以 $F(x)\in C[a,b]$，由最值定理，$\exists\xi\in[a,b]$，s.t. $F(\xi)=\max\limits_{x\in[a,b]}\{F(x)\}$\gsqstop{} 而 $F(x)>F(a)$ (when $a<x<a+\delta_1$)，$F(x)>F(b)$ (when $b-\delta_2<x<b$)，可知 $\xi\neq a$，$\xi\neq b$\gsqstop{} 因此，由 Fermat 引理，$F'(\xi)=0$，即 $f'(\xi)=k$\gsqstop{}}
+\gsqeditornote{当然，这里用 Rolle 定理也是可以证明的，这里不再赘述，留给大家做练习吧\gsqstop{}}
+\end{gsqconclusion}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$14}{设 $f(x)$ 在 $[A,B]$ 上连续，$A<a<b<B$，证明：
+\gsqdisp{\lim_{h\to0}\int_{a}^{b}\frac{f(x+h)-f(x)}{h}\,\mathrm{d}x=f(b)-f(a)\gsqstop{}}}
+\gsqeditornote{有点像一致收敛的性质\gsqstop{}}
+\gsqsolutiondisp{\begin{aligned}[t]\mathrm{LHS}&=\lim_{h\to0}\frac{{\displaystyle \int_a^b}\,f(x+h)\mathrm{d}x-{\displaystyle \int_a^b}\,f(x)\mathrm{d}x}{h}\xlongequal{\text{令 }t=x+h}\lim_{h\to0}\frac{{\displaystyle \int_{a+h}^{b+h}}\,f(t)\mathrm{d}t-{\displaystyle \int_a^b}\,f(x)\mathrm{d}x}{h}\\&=\lim_{h\to0}\frac{\Bigl[{\displaystyle \int_{a+h}^b}\,f(t)\mathrm{d}t+{\displaystyle \int_b^{b+h}}\,f(t)\mathrm{d}t\Bigr]-\Bigl[{\displaystyle \int_a^{a+h}}\,f(x)\mathrm{d}x+{\displaystyle \int_{a+h}^{b}}\,f(x)\mathrm{d}x\Bigr]}{h}\\&=\lim_{h\to0}\frac{{\displaystyle \int_b^{b+h}}\,f(t)\mathrm{d}t-{\displaystyle \int_a^{a+h}}\,f(x)\mathrm{d}x}{h}=\lim_{h\to0}\frac{{\displaystyle \int_b^{b+h}}\,f(t)\mathrm{d}t}{h}-\lim_{h\to0}\frac{{\displaystyle \int_a^{a+h}}\,f(x)\mathrm{d}x}{h}\\&\xlongequal{\frac{\xi\in(b,b+h)}{\eta\in(a,a+h)}}\lim_{\xi\to b}f(\xi)-\lim_{\eta\to a}f(\eta)=f(b)-f(a)=\mathrm{RHS}\gsqstop{}\end{aligned}}
+
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{证明不等式：$\dm{\int_{0}^{\frac{\pi}{2}}\frac{\sin x}{1+x^{2}}\,\mathrm{d}x\leqslant\int_{0}^{\frac{\pi}{2}}\frac{\cos x}{1+x^{2}}\,\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionlead{原命题等价于证明 $\displaystyle I\coloneqq \int_0^{\frac{\pi}{2}}\dfrac{\cos x}{1+x^2}\mathrm{d}x-\int_0^{\frac{\pi}{2}}\dfrac{\sin x}{1+x^2}\mathrm{d}x=\int_0^{\frac{\pi}{2}}\dfrac{\cos x-\sin x}{1+x^2}\mathrm{d}x\geqslant0$\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}I&=\int_0^{\frac{\pi}{4}}\frac{\cos x-\sin x}{1+x^2}\mathrm{d}x+\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}\frac{\cos x-\sin x}{1+x^2}\mathrm{d}x\xlongequal{\text{令 }x=\frac{\pi}{2}-t}\int_0^{\frac{\pi}{4}}\frac{\cos x-\sin x}{1+x^2}\mathrm{d}x+\int_0^{\frac{\pi}{4}}\frac{\sin t-\cos t}{1+\bigl(\frac{\pi}{2}-t\bigr)^2}\mathrm{d}t\\&=\int_0^{\frac{\pi}{4}}(\cos x-\sin x)\Bigl[\frac{1}{1+x^2}-\frac{1}{1+\bigl(\frac{\pi}{2}-x\bigr)^2}\Bigr]\mathrm{d}x\geqslant0.\end{aligned}}
+\gsqpara{这里想到从 $\dfrac{\pi}{4}$ 拆区间是因为 $\cos x-\sin x=\sqrt{2}\cos\Bigl(x+\dfrac{\pi}{4}\Bigr)$\gsqstop{}}
+\gsqpara{其实本题也可以瞪眼法判断大小：由于}
+\gsqdisp{\int_0^{\frac{\pi}{2}}\frac{\cos x-\sin x}{1+x^2}\mathrm{d}x=\sqrt{2}\int_0^{\frac{\pi}{2}}\frac{\cos\bigl(x+\frac{\pi}{4}\bigr)}{1+x^2}\mathrm{d}x,}
+\gsqpara{这里 $0<x<\dfrac{\pi}{4}$，$\cos\Bigl(x+\dfrac{\pi}{4}\Bigr)>0$；$\dfrac{\pi}{4}<x<\dfrac{\pi}{2}$，$\cos\Bigl(x+\dfrac{\pi}{4}\Bigr)<0$，}
+\gsqpara{前半段 $\dfrac{1}{1+x^2}$ 累积得肯定比后半段多，因为 $\dfrac{1}{1+x^2}$ 在 $\Bigl(0,\dfrac{\pi}{2}\Bigr)$ 是递减的，因此正的面积一定比负的面积多\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{16}{设函数 $f(x)$ 在 $(-\infty,+\infty)$ 内连续，且
+\gsqdisp{F(x)=\int_{0}^{x}(x-2t)f(t)\,\mathrm{d}t,}
+试证：}
+\gsqgridtwo{1}{若 $f(x)$ 为偶函数，则 $F(x)$ 也为偶函数；}{2}{若 $f(x)$ 为单调不减函数，则 $F(x)$ 单调不增\gsqstop{}}
+\gsqsolutionmarknote{有参变量肯定要先换元\gsqstop{}}
+\gsqdisp{F(x)=x\int_0^xf(t)\mathrm{d}t-\int_0^x2tf(t)\mathrm{d}t.}
+\end{gsqpairstart}
+\gsqsub{(1)}{\gsqsubmath{\begin{aligned}[t]F(-x)&=-x\int_0^{-x}f(t)\mathrm{d}t-\int_0^{-x}2tf(t)\mathrm{d}t\\&\xlongequal{\text{令 }u=-t}x\int_0^xf(-u)\mathrm{d}u-\int_0^x2uf(-u)\mathrm{d}u\\&=x\int_0^xf(u)\mathrm{d}u-\int_0^x2uf(u)\mathrm{d}u=F(x).\end{aligned}}}
+\gsqsub{(2)}{$\displaystyle F'(x)=\int_0^xf(t)\mathrm{d}t+xf(x)-2xf(x)=\int_0^xf(t)\mathrm{d}t-xf(x)\xlongequal{\xi\in[0,x]}x[f(\xi)-f(x)]$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{由于 $f(x)$ 是单调不减的，所以 $f(\xi)\leqslant f(x)$，故 $F'(x)\leqslant0$，即 $F(x)$ 是单调不增的\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{17}{证明：沃利斯 (J. Wallis) 公式
+\gsqdisp{\lim_{n\to\infty}\frac{1}{2n+1}\left[\frac{(2n)!!}{(2n-1)!!}\right]^{2}=\frac{\pi}{2}\gsqstop{}}}
+\gsqsolutionlead{因为 $0<x<\dfrac{\pi}{2}$，$\sin x\in(0,1)$，所以 $\sin^{2n+1}x<\sin^{2n}x<\sin^{2n-1}x$\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqpara{由积分不等式}
+\gsqdisp{\int_0^{\frac{\pi}{2}}\sin^{2n+1}x\mathrm{d}x<\int_0^{\frac{\pi}{2}}\sin^{2n}x\mathrm{d}x<\int_0^{\frac{\pi}{2}}\sin^{2n-1}x\mathrm{d}x}
+\gsqpara{三个积分都可以用点火公式算出，即}
+\gsqdisp{\frac{(2n)!!}{(2n+1)!!}<\frac{(2n-1)!!}{(2n)!!}\cdot\frac{\pi}{2}<\frac{(2n-2)!!}{(2n-1)!!}}
+\gsqpara{进而}
+\gsqdisp{\left[\frac{(2n)!!}{(2n-1)!!}\right]^2\cdot\frac{1}{2n+1}<\frac{\pi}{2}<\left[\frac{(2n)!!}{(2n-1)!!}\right]^2\cdot\frac{1}{2n}}
+\gsqpara{估计上式左右两侧的差}
+\gsqdisp{\mathrm{RHS}-\mathrm{LHS}=\left[\frac{(2n)!!}{(2n-1)!!}\right]^2\left(\frac{1}{2n}-\frac{1}{2n+1}\right)<\frac{\pi}{2}\cdot\frac{1}{2n+1}\to0}
+\gsqpara{故由夹逼准则，}
+\gsqdisp{\lim_{n\to\infty}\frac{1}{2n+1}\left[\frac{(2n)!!}{(2n-1)!!}\right]^2=\frac{\pi}{2}\gsqstop{}}
+\par\gsqclearwrap
+\begin{gsqconclusion}[42]{点火公式的统一记法与常用变形}
+\gsqpara{计算 $\sin^nx$、$\cos^nx$ 在 $\Bigl[0,\dm{\frac{\pi}{2}}\Bigr]$ 上的积分时，记住递推式即可，不必每次分部积分\gsqstop{} 记}
+\gsqdisp{I_n=\int_0^{\frac{\pi}{2}}\sin^nx\,\mathrm{d}x=\int_0^{\frac{\pi}{2}}\cos^nx\,\mathrm{d}x,}
+\gsqpara{则由分部积分递推 $nI_n=(n-1)I_{n-2}$ 得“点火公式”：}
+\gsqdisp{\gsqblue{I_n=\frac{n-1}{n}I_{n-2}}\,,\qquad I_0=\frac{\pi}{2},\quad I_1=1,}
+\gsqpara{即 $n$ 为偶数时 $\dm{I_n=\frac{(n-1)!!}{n!!}\cdot\frac{\pi}{2}}$，$n$ 为奇数时 $\dm{I_n=\frac{(n-1)!!}{n!!}}$（其中 $0!!=1$）\gsqstop{}}
+\gsqpara{考试中更常用的是它在别的区间上的变形：}
+\gsqdisp{\int_0^{\pi}\sin^nx\,\mathrm{d}x=2I_n\,,\qquad \int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\cos^nx\,\mathrm{d}x=\begin{dcases}2I_n,&n\text{ 为偶数},\\0,&n\text{ 为奇数};\end{dcases}}
+\gsqdisp{\int_0^{2\pi}\cos^nx\,\mathrm{d}x=\begin{dcases}4I_n,&n\text{ 为偶数},\\0,&n\text{ 为奇数}\gsqstop{}\end{dcases}}
+\gsqpara{第 17 题要证的 Wallis 公式就是这套积分在 $n\to\infty$ 时的极限：}
+\gsqdisp{\lim_{n\to\infty}\frac{1}{2n+1}\Bigl[\frac{(2n)!!}{(2n-1)!!}\Bigr]^{2}=\frac{\pi}{2},}
+\gsqpara{它也常等价地写成 $\dm{\lim_{n\to\infty}\frac{1}{\sqrt n}\frac{(2n)!!}{(2n-1)!!}=\sqrt{\pi}}$\gsqstop{}}
+\gsqsuppexample{01}{习题 4-6 第 4(2) 题}{$\dm{\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\cos^6x\,\mathrm{d}x=2I_6=2\cdot\frac{5}{6}\cdot\frac{3}{4}\cdot\frac{1}{2}\cdot\frac{\pi}{2}=\frac{5}{16}\pi}$\gsqstop{} 第 17 题的 Wallis 公式也正是由 $0<\sin x<1$ 时的 $\sin^{2n+1}x<\sin^{2n}x<\sin^{2n-1}x$ 结合点火公式夹逼得到的\gsqstop{}}
+\end{gsqconclusion}

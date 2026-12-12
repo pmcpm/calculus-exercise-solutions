@@ -1,0 +1,481 @@
+% !TEX root = ../../preview/xiti4-7.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 4-7 —— 教材 p.289–292（物理页 303–306）
+%% 习题 4-7 —— 参考 PDF p175 下半–p189 上半
+\gsqsection{1}{4-7}{By.wjz}
+\gsqeditor{本节介绍定积分的应用，主要包括求面积、体积、弧长、做功、静压力、引力\gsqstop{} \gsqred{其中考试考察较多的是面积、体积}，对于物理应用考察很少，对于几何体的面积，包括直角坐标和极坐标的情形，这里需要大家看到\gsqred{极坐标方程能画出对应的图像，这样才能确定积分上下限}(对于极坐标的画图，这里推荐往届沈同学长录制的一个教程视频：\gsqurlb{https://www.bilibili.com/video/BV1SK4y1V7f4}{极坐标到底怎样简易画图？收到的表白公式如何才能画出来？这个视频给你答案 哔哩哔哩 bilibili})\gsqstop{}}
+\gsqindentpara{对于体积，考察较多的是\gsqred{旋转体体积}，大家需要熟记绕坐标轴旋转的旋转体的公式以及柱壳法\gsqstop{}}
+\gsqindentpara{对于曲线弧长，之前在学习微分的时候介绍过弧微分的概念\gsqstop{} 建议大家自己用微元法推一遍书上的公式，这样遇到公式解决不了的问题时可以返璞归真，以不变应万变\gsqstop{}}
+\gsqpart{A}
+\gsqquestion{1}{求由下列各曲线所围成平面图形的面积\gsqstop{}}
+\gsqsub{(1)}{抛物线 $\dm{y=\frac{1}{4}x^{2}}$ 与直线 $3x-2y-4=0$；}
+\gsqsub{(2)}{曲线 $y=9-x^{2}$，$y=x^{2}$ 与直线 $x=0$，$x=1$；}
+\gsqsub{(3)}{曲线 $\sqrt{x}+\sqrt{y}=\sqrt{a}$ $(a>0)$ 与坐标轴；}
+\gsqsub{(4)}{抛物线 $y=2-x^{2}$ 与 $y=x^{2}$；}
+\gsqsub{(5)}{曲线 $y=|\ln x|$ 与直线 $x=\frac{1}{10}$，$x=10$，$y=0$；}
+\gsqsub{(6)}{$y=x(x-1)(x-2)$ 与直线 $y=3(x-1)$；}
+\gsqsub{(7)}{闭曲线 $y^{2}=x^{2}-x^{4}$；}
+\gsqsub{(8)}{双纽线 $\rho^{2}=4\sin2\theta$；}
+\gsqsub{(9)}{双纽线 $\rho^{2}=2\cos2\theta$ 与圆 $\rho=1$ 围成图形的公共部分；}
+\gsqsub{(10)}{星形线 $\begin{cases}x=a\cos^{3}t,\\y=a\sin^{3}t\end{cases}$ 外，圆 $x^{2}+y^{2}=a^{2}$ $(a>0)$ 内的部分；}
+\gsqsub{(11)}{对数螺线 $\rho=a\mathrm{e}^{\theta}$ $(-\pi\leqslant\theta\leqslant\pi,\ a>0)$ 及射线 $\theta=\pi$ 所围成图形\gsqstop{}}
+\gsqsolutionmark
+\par\addvspace{3pt}\noindent%
+\begin{minipage}[t]{.489\linewidth}\vspace{0pt}%
+\gsqsub{(1)}{$\displaystyle S=\int_2^4\Bigl(\dfrac{3}{2}x-2-\dfrac{1}{4}x^2\Bigr)\mathrm{d}x=\dfrac{1}{3}\gsqstop{} $}
+\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.36\textheight,keepaspectratio]{p176_01_2864364bb5.png}}\par
+\end{minipage}\hfill%
+\begin{minipage}[t]{.489\linewidth}\vspace{0pt}%
+\gsqsub{(2)}{$\displaystyle S=\int_0^1[(9-x^2)-x^2]\mathrm{d}x=\dfrac{25}{3}\gsqstop{} $}
+\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.36\textheight,keepaspectratio]{p176_02_acb84bb32c.png}}\par
+\end{minipage}\par\addvspace{5pt}
+\gsqsub{(3)}{由于根号的限制，这里必有 $x,y\geqslant0$，而且由于 $\sqrt{x}+\sqrt{y}=\sqrt{a}$，进而有 $0\leqslant x,y\leqslant a$，这也说明 $(0,a)$，$(a,0)$ 是曲线的端点\gsqstop{} 接下来看看第一象限内的单调性：}
+\begin{gsqsubflow}
+\par\addvspace{3pt}\noindent%
+\begin{minipage}[c]{.568\linewidth}\vspace{0pt}%
+\gsqleftdisp{\begin{aligned}
+\sqrt{x}+\sqrt{y}=\sqrt{a}
+&\Rightarrow y=(\sqrt{a}-\sqrt{x})^2\\
+&\phantom{\Rightarrow y}=a+x-2\sqrt{ax},\\
+y'&=1-\sqrt{\frac{a}{x}}<0.
+\end{aligned}}
+\gsqpara{所以 $y$ 在 $0<x<a$ 递减\gsqstop{} 至于曲线的凹凸性这是无所谓的，算面积和这个无关\gsqstop{}}
+\gsqpara{如果实在想知道凹凸性，就算算 $\dfrac{f(0)+f(1)}{2}$ 和 $f\Bigl(\dfrac{1}{2}\Bigr)$ 的关系(显然这个曲线无拐点)}
+\end{minipage}\hfill%
+\begin{minipage}[c]{.411\linewidth}\vspace{0pt}%
+\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.36\textheight,keepaspectratio]{p176_00_58aeaa98b8.png}}\par
+\end{minipage}\par\addvspace{5pt}
+\gsqpara{由此我们可以绘制出草图，进而就有 $\displaystyle S=\int_0^a(x-2\sqrt{ax}+a)\mathrm{d}x=\dfrac{a^2}{6}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{$\displaystyle S=\int_{-1}^1[(2-x^2)-x^2]\mathrm{d}x=2\int_0^1(2-2x^2)\mathrm{d}x=\dfrac{8}{3}$}
+\begin{gsqsubflow}
+\gsqfig[169.9bp]{p177_03_fd3eb0b28b.png}
+\end{gsqsubflow}
+\gsqsub{(5)}{$\displaystyle S=\int_{\frac{1}{10}}^1(-\ln x)\mathrm{d}x+\int_1^{10}\ln x\mathrm{d}x=\dfrac{99}{10}\ln10-\dfrac{81}{10}\gsqstop{} $}
+\begin{gsqsubflow}
+\gsqfig[253.2bp]{p177_04_f8bd5d73a6.png}
+\end{gsqsubflow}
+\gsqsub{(6)}{画出图像后可知，要计算面积需分段讨论，被积函数需加上绝对值，从而}
+\begin{gsqsubflow}
+\gsqbigfig[258bp]{p177_00_4409aba96f.png}
+\gsqdisp{\begin{aligned}S&=\int_{-1}^3|x(x-1)(x-2)-3(x-1)|\mathrm{d}x\\&=\int_{-1}^1[x(x-1)(x-2)-3(x-1)]\mathrm{d}x+\int_1^3[3(x-1)-x(x-1)(x-2)]\mathrm{d}x=8.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(7)}{把 $x$ 换成 $-x$，方程不变，说明曲线关于 $y$ 轴对称；把 $y$ 换成 $-y$，方程不变，说明曲线关于 $x$ 轴对称，故只需要研究第一象限的部分就可以把全部图像都画出来\gsqstop{} 注意到 $y^2=x^2-x^4\geqslant0$，所以这个曲线的范围只能是 $-1\leqslant x\leqslant1$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqbigfig[258bp]{p177_01_1b782fc469.png}
+\gsqpara{进而 $y=x\sqrt{1-x^2}$，$0\leqslant x\leqslant1$\gsqstop{} 又 $y'=\sqrt{1-x^2}-\dfrac{x^2}{\sqrt{1-x^2}}=\dfrac{1-2x^2}{\sqrt{1-x^2}}$，}
+\gsqpara{从而 $\Bigl(0,\dfrac{1}{\sqrt{2}}\Bigr)$ 增，$\Bigl(\dfrac{1}{\sqrt{2}},1\Bigr)$ 减，由此第一象限的图像就出来了，然后对称到其余三个象限即可\gsqstop{}}
+\gsqpara{计算面积同理，只需要计算第一象限的面积，再乘以 $4$ 即可\gsqstop{} 故 $\displaystyle S=4\int_0^1x\sqrt{1-x^2}\mathrm{d}x=\dfrac{4}{3}$\gsqstop{}}
+\end{gsqsubflow}
+\par\addvspace{3pt}\noindent%
+\begin{minipage}[t]{.489\linewidth}\vspace{0pt}%
+\begin{minipage}[t][109bp][t]{\linewidth}\vspace{0pt}%
+\gsqsub{(8)}{曲线关于原点对称，只需将第一象限的面积乘 $2$\gsqstop{}}
+\par\vspace{5bp}%
+\gsqleftdisp{\begin{aligned}
+S&=2\cdot\frac12\int_0^{\frac{\pi}{2}}\rho^2(\theta)\,\mathrm{d}\theta\\
+ &=\int_0^{\frac{\pi}{2}}4\sin2\theta\,\mathrm{d}\theta=4.
+\end{aligned}}
+\end{minipage}\par
+\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.36\textheight,keepaspectratio]{p177_05_b76bc94826.png}}\par
+\end{minipage}\hfill%
+\begin{minipage}[t]{.489\linewidth}\vspace{0pt}%
+\begin{minipage}[t][109bp][t]{\linewidth}\vspace{0pt}%
+\gsqsub{(9)}{由对称性只计算第一象限的面积再乘 $4$ 即可\gsqstop{} 蓝色部分用双纽线的方程，橙色部分用圆的方程\gsqstop{}}
+\par\vspace{5bp}%
+\gsqleftdisp{\begin{aligned}
+S&=2\int_0^{\frac{\pi}{6}}\mathrm{d}\theta
++2\int_{\frac{\pi}{6}}^{\frac{\pi}{4}}2\cos2\theta\,\mathrm{d}\theta\\
+&=\frac{\pi}{3}+2-\sqrt{3}.
+\end{aligned}}
+\end{minipage}\par
+\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.36\textheight,keepaspectratio]{p177_02_4b13371b6a.png}}\par
+\end{minipage}\par\addvspace{5pt}
+\par\addvspace{3pt}\noindent%
+\begin{minipage}[t]{.489\linewidth}\vspace{0pt}%
+\begin{minipage}[t][130bp][t]{\linewidth}\vspace{0pt}%
+\gsqsubdisp{(10)}{\begin{aligned}[t]
+S&=4\Bigl(\frac{\pi a^2}{4}-\int_0^ay\,\mathrm{d}x\Bigr)\\
+&=\pi a^2-4\int_{\frac{\pi}{2}}^0a\sin^3t\,\mathrm{d}(a\cos^3t)\\
+&=\pi a^2-12a^2\int_0^{\frac{\pi}{2}}\sin^4t(1-\sin^2t)\,\mathrm{d}t\\
+&=\frac{5}{8}\pi a^2.
+\end{aligned}}
+\end{minipage}\par
+\begin{minipage}[t][50bp][t]{\linewidth}\vspace{0pt}%
+\gsqeditornote{星形线的形状建议牢记\gsqstop{}}
+\end{minipage}\par
+\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.36\textheight,keepaspectratio]{p178_01_368032bd7b.png}}\par
+\end{minipage}\hfill%
+\begin{minipage}[t]{.489\linewidth}\vspace{0pt}%
+\begin{minipage}[t][130bp][t]{\linewidth}\vspace{0pt}%
+\gsqsubdisp{(11)}{\begin{aligned}[t]
+S&=\frac{1}{2}\int_{-\pi}^{\pi}(a\mathrm{e}^{\theta})^2\,\mathrm{d}\theta\\
+&=\frac{a^2}{2}\int_{-\pi}^{\pi}\mathrm{e}^{2\theta}\,\mathrm{d}\theta\\
+&=\frac{a^2}{4}\mathrm{e}^{2\theta}\Big|_{-\pi}^{\pi}\\
+&=\frac{a^2}{4}\bigl(\mathrm{e}^{2\pi}-\mathrm{e}^{-2\pi}\bigr).
+\end{aligned}}
+\end{minipage}\par
+\begin{minipage}[t][50bp][t]{\linewidth}\vspace{0pt}%
+\gsqeditornote{这个螺线的形状建议熟记，下册计算曲线积分时还会涉及到它\gsqstop{}}
+\end{minipage}\par
+\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.36\textheight,keepaspectratio]{p178_02_0e3df2183d.png}}\par
+\end{minipage}\par\addvspace{5pt}
+\begin{gsqpairstart}
+\gsqquestion{2}{求由抛物线 $y^{2}=4ax$ 与过焦点的弦所围成的图形面积的最小值\gsqstop{}}
+\gsqeditornote{好新颖的解析几何，目测应该是竖直的焦点弦所围面积最小\gsqstop{}}
+\gsqsolutionmarknote{焦点弦的方程可设为 $x=a+\dfrac{y}{k}$，联立抛物线方程，有}
+
+\end{gsqpairstart}
+\gsqdisp{\begin{dcases}y^2=4ax\\x=a+\frac{y}{k}\end{dcases}\Rightarrow y^2-\frac{4a}{k}y-4a^2=0\,,\ y_1+y_2=\frac{4a}{k}\,,\ y_1y_2=-4a^2.\ (\text{suppose }y_2>y_1)}
+\gsqpara{面积可表示为 $\displaystyle S(k)=\int_{y_1}^{y_2}\Bigl(a+\dfrac{y}{k}-\dfrac{y^2}{4a}\Bigr)\mathrm{d}y=a(y_2-y_1)+\dfrac{y_2^2-y_1^2}{2k}-\dfrac{y_2^3-y_1^3}{12a}$\gsqstop{}}
+\gsqfig[192.8bp]{p178_00_ff0d287daa.png}
+\gsqpara{可以直接由联立方程硬解出 $y_1,y_2$，但用韦达定理化简更好一些，大家高中应该很熟悉\gsqstop{}}
+\gsqdisp{y_2-y_1=\sqrt{(y_2+y_1)^2-4y_2y_1}=\frac{4a}{k}\sqrt{k^2+1}}
+\gsqdisp{y_2^2-y_1^2=(y_2-y_1)(y_2+y_1)=\frac{4a}{k}\sqrt{k^2+1}\cdot\frac{4a}{k}=\frac{16a^2}{k^2}\sqrt{k^2+1}}
+\gsqdisp{\begin{aligned}y_2^3-y_1^3&=(y_2-y_1)(y_2^2+y_2y_1+y_1^2)=(y_2-y_1)\bigl[(y_2+y_1)^2-y_2y_1\bigr]\\&=\frac{4a}{k}\sqrt{k^2+1}\cdot\Bigl(\frac{16a^2}{k^2}+4a^2\Bigr)=\frac{16a^3}{k^3}(k^2+4)\sqrt{k^2+1}\end{aligned}}
+\gsqdisp{\begin{aligned}\text{所以}\ S(k)&=\frac{4a^2}{k}\sqrt{k^2+1}+\frac{8a^2}{k^3}\sqrt{k^2+1}-\frac{4a^2}{3k^3}(k^2+4)\sqrt{k^2+1}\\&=\frac{8a^2(1+k^2)^{\frac{3}{2}}}{3k^3}=\frac{8a^2}{3}\Bigl(1+\frac{1}{k^2}\Bigr)^{\frac{3}{2}}\to\frac{8a^2}{3}\ (\text{when }k\to\infty)\end{aligned}}
+\gsqpara{此时焦点弦为 $x=a$\gsqstop{}}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{求下列各曲线所围成的图形按指定轴旋转所产生旋转体的体积\gsqstop{}}
+\gsqgridfour{1}{$\dm{\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=1}$ $(a>0,\ b>0)$，分别绕 $x$ 轴与 $y$ 轴；}{2}{$y=\sin x$ $(0\leqslant x\leqslant\pi)$ 与 $x$ 轴围成，分别绕 $x$ 轴、$y$ 轴与直线 $y=1$；}{3}{$x^{2}+y^{2}=r^{2}$ 绕直线 $x=-b$ $(b>r>0)$；}{4}{心形线 $\rho=a(1+\cos\theta)$ $(a>0)$，绕极轴；}
+\gsqgridone{5}{摆线 $\begin{cases}x=a(t-\sin t),\\y=a(1-\cos t)\end{cases}$ 的一拱 $(0\leqslant t\leqslant2\pi)$ 与 $x$ 轴围成，绕 $y$ 轴；}
+\gsqgridone{6}{星形线 $\begin{cases}x=a\cos^{3}t,\\y=a\sin^{3}t\end{cases}$ $(a>0)$ 所围平面图形，绕 $x$ 轴\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{椭球体积的公式为 $V=\dfrac{4}{3}\pi abc$\gsqstop{}}
+\gsqeditornote{需要记忆，下册算重积分和曲面积分会用到\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{容易知道这个旋转体是对称的，而且椭圆的右半部分旋转一周会有部分重叠，故只计算第一象限的部分绕 $x$ 轴旋转一周的体积再乘以 $2$ 即可\gsqstop{}}
+\gsqpara{一般来说，积分域带有 $x^2+y^2$ 的形式，用参数方程计算起来更简单\gsqstop{} 因此令 $x=a\cos t$，$y=b\sin t$，$0\leqslant t\leqslant2\pi$}
+\gsqdisp{V_x=2\int_0^a\pi y^2\mathrm{d}x=2\pi\int_{\frac{\pi}{2}}^0b^2\sin^2t\mathrm{d}(a\cos t)=2\pi ab^2\int_0^{\frac{\pi}{2}}\sin^3t\mathrm{d}t=\frac{4}{3}\pi ab^2.}
+\gsqdisp{V_y=2\int_0^b\pi x^2\mathrm{d}y=2\pi\int_0^{\frac{\pi}{2}}a^2\cos^2t\mathrm{d}(a\sin t)=2\pi a^2b\int_0^{\frac{\pi}{2}}\cos^3t\mathrm{d}t=\frac{4}{3}\pi a^2b.}
+\end{gsqsubflow}
+\gsqsub{(2)}{\gsqbblue{i.}\ 绕 $x$ 轴旋转较为简单，可以直接套公式\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{V_x=\int_0^{\pi}\pi y^2\mathrm{d}x=\int_0^{\pi}\pi\sin^2x\mathrm{d}x=\pi\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\sin^2x\mathrm{d}x=2\pi\int_0^{\frac{\pi}{2}}\sin^2x\mathrm{d}x=\frac{\pi^2}{2}\gsqstop{}}
+\gsqpara{\gsqbblue{ii.}\ 对于 $V_y$，使用柱壳法，本质上就是微元法\gsqstop{}}
+\gsqpara{取下图的棕色矩形为面积微元，该面积微元绕 $y$ 轴会旋转出一个圆柱壳，壳厚为 $\mathrm{d}x$，则面积微元旋转得到的旋转体体积就是圆柱壳的体积\gsqstop{} 这个圆柱壳如果沿着高线剪开再铺平，就是一个长方体，因此长方体的长和高是 $C=2\pi x$，$h=y$，宽为 $\mathrm{d}x$，于是}
+\gsqdisp{\mathrm{d}V=Ch\,\mathrm{d}x=(2\pi x)y\mathrm{d}x=2\pi x\sin x\mathrm{d}x\,,\ 0\leqslant x\leqslant\pi.}
+\gsqpara{因此总体积就是从 $0$ 积到 $\pi$，故}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\begin{gsqsubflow}
+\gsqdisp{V_y=\int_0^{\pi}2\pi x\sin x\mathrm{d}x=2\pi^2.}
+\gsqfig[301.9bp]{p179_00_c0de20161f.png}
+\end{gsqsubflow}
+\end{gsqkeep}
+\begin{gsqsubflow}
+\gsqpara{\gsqbblue{iii.}\ 绕 $y=1$ 也是用柱壳法，此时的面积微元横向选取计算更为简单\gsqstop{} 但是要注意计算矩形微元的长时，由于反三角函数的值域问题，要注意 $x\in\Bigl[0,\dfrac{\pi}{2}\Bigr]$，$x=\arcsin y$；$x\in\Bigl[\dfrac{\pi}{2},\pi\Bigr]$，$x=\pi-\arcsin y$\gsqstop{} 因此矩形微元的长度是 $\pi-2\arcsin y$\gsqstop{} 同上分析可得圆柱壳的体积 $\mathrm{d}V=2\pi(1-y)(\pi-2\arcsin y)\mathrm{d}y$\gsqstop{} 则}
+\end{gsqsubflow}
+\begin{gsqkeep}
+\begin{gsqsubflow}
+\gsqdisp{V=2\pi\int_0^1(1-y)(\pi-2\arcsin y)\mathrm{d}y=\pi\Bigl(4-\frac{\pi}{2}\Bigr)\gsqstop{}}
+\gsqfig[389.1bp]{p180_00_7c0e325446.png}
+\end{gsqsubflow}
+\end{gsqkeep}
+\gsqsub{(3)}{同上题，使用微元法分析\gsqstop{} 首先分析对称性，注意到圆的上下两部分是对称的，所以旋转出来的体积也是相等的，因此这里只计算上半部分的旋转体再乘 $2$ 即可\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{如图取棕色的面积微元，该面积微元绕 $x=-b$ 可得到一个圆柱壳，此圆柱壳的体积即为体积微元，可以用底面周长$\times$高$\times$厚度来计算，所以 $\mathrm{d}V=2\pi(x+b)y\mathrm{d}x$，$-r\leqslant x\leqslant r$\gsqstop{}}
+\gsqdisp{\begin{aligned}V_1&=\int_{-r}^r2\pi(x+b)\sqrt{r^2-x^2}\mathrm{d}x=2\pi\Bigl(\int_{-r}^rx\sqrt{r^2-x^2}\mathrm{d}x+b\int_{-r}^r\sqrt{r^2-x^2}\mathrm{d}x\Bigr)\\&\xlongequal{\text{偶倍奇零}}4\pi b\int_0^r\sqrt{r^2-x^2}\mathrm{d}x\xlongequal{\text{几何意义}}\pi^2r^2b\Rightarrow V=2V_1=2\pi^2r^2b.\end{aligned}}
+\gsqfig[241.5bp]{p180_01_d1d64a9576.png}
+\gsqnotice{有的同学可能想在计算积分 $\displaystyle \int_{-r}^r2\pi(x+b)\sqrt{r^2-x^2}\mathrm{d}x$ 这步(或者体积微元这步)直接用三角换元，即令 $x=r\cos t$，于是当 $x=-r$，$t=-\pi$；$x=r$，$t=0$，接着就有
+\gsqdisp{\text{误式：}\quad \int_{-r}^r2\pi(x+b)\sqrt{r^2-x^2}\mathrm{d}x=-2\pi r^2\int_{-\pi}^0\sin^2t(r\cos t+b)\mathrm{d}t}
+上式与正确结果差了一个负号\gsqstop{}因为在 $-\pi\le t\le 0$ 上有 $\sin t\le0$，所以 $\sqrt{r^2-x^2}=r|\sin t|=-r\sin t$，不能直接写成 $r\sin t$\gsqstop{}先利用奇偶性把积分化到 $[0,r]$ 上，再作三角换元，可以避免这一错误\gsqstop{}}
+\end{gsqsubflow}
+\begin{gsqconclusion}[43]{极坐标图像绕极轴的旋转体体积}
+\gsqpara{我们推导一下极坐标表示的区域 $D=\{(r,\theta)|0\leqslant r\leqslant r(\theta),\theta_1\leqslant\theta\leqslant\theta_2\}$ 绕极轴一周所形成的旋转体体积\gsqstop{}}
+\gsqpara{如下图所示，蓝色阴影部分即为极坐标所表示的区域 $D$，它的面积可以用 $D$ 加上延展出来的棕色阴影部分共同构成的直角三角形的面积来近似表示(当 $\Delta\theta\to0$ 时)\gsqstop{} 因此，此时的旋转体可视为 $\triangle OBC$ 绕极轴一周形成的\gsqstop{} 而 $OB$，$OC$ 绕极轴一周会形成两个高相等，底面半径不同的圆锥，因此 $\triangle OBC$ 绕极轴一周的旋转体体积可以通过这两个圆锥的体积作差来得到\gsqstop{} 于是，我们可以得到体积的表达式}
+\gsqdisp{\begin{aligned}\Delta V&=\frac{\pi}{3}r(\theta)\cos\theta\bigl[r(\theta)\cos\theta\tan(\theta+\Delta\theta)\bigr]^2-\frac{\pi}{3}r(\theta)\cos\theta\bigl[r(\theta)\sin\theta\bigr]^2\\&=\frac{\pi}{3}r^3(\theta)\cos\theta\bigl[\cos\theta\tan(\theta+\Delta\theta)+\sin\theta\bigr]\bigl[\cos\theta\tan(\theta+\Delta\theta)-\sin\theta\bigr]\\&=\frac{\pi}{3}r^3(\theta)\cos\theta\Bigl[\frac{\cos\theta\sin(\theta+\Delta\theta)+\sin\theta\cos(\theta+\Delta\theta)}{\cos(\theta+\Delta\theta)}\Bigr]\Bigl[\frac{\cos\theta\sin(\theta+\Delta\theta)-\cos(\theta+\Delta\theta)\sin\theta}{\cos(\theta+\Delta\theta)}\Bigr]\\&=\frac{\pi}{3}r^3(\theta)\cos\theta\Bigl[\frac{\sin(2\theta+\Delta\theta)\sin(\Delta\theta)}{\cos^2(\theta+\Delta\theta)}\Bigr]\approx\frac{\pi}{3}r^3(\theta)\cos\theta\cdot\frac{\sin2\theta}{\cos^2\theta}\cdot\Delta\theta=\frac{2}{3}\pi r^3(\theta)\sin\theta\Delta\theta\end{aligned}}
+\gsqpara{这里当 $\Delta\theta\to0$ 时，根据等价无穷小，我们有 $\sin\Delta\theta\approx\Delta\theta$\gsqstop{} 这样，我们就得到了体积微元：}
+\begin{gsqbox}
+\gsqdisp{\mathrm{d}V=\frac{2}{3}\pi r^3(\theta)\sin\theta\mathrm{d}\theta}
+\end{gsqbox}
+\gsqbigfig[315bp]{p181_00_ffeb78d761.png}
+\gsqpara{实际上，当我们下学期学到二重积分后，对于旋转轴不经过旋转区域的旋转体体积，我们有计算旋转体体积的更一般的公式（见\gsqsuppref{73}）：}
+\begin{gsqbox}
+\gsqdisp{V=2\pi\iint_D r(x,y)\mathrm{d}\sigma}
+\end{gsqbox}
+\gsqpara{这里 $r(x,y)$ 是旋转区域 $D$ 内的任意一点到旋转轴的距离\gsqstop{}}
+\gsqpara{通过这个公式，我们能够很容易地推出更一般的极坐标区域的旋转体积表达式\gsqstop{} 例如}
+\gsqdisp{D_{r,\theta}=\{(r,\theta)|r_1\leqslant r\leqslant r_2,\theta_1\leqslant\theta\leqslant\theta_2\}\gsqstop{}}
+\gsqpara{通过极坐标代换，上述二重积分就化为了}
+\begin{gsqbox}
+\gsqdisp{V=2\pi\iint_{D_{x,y}}y\mathrm{d}x\mathrm{d}y=2\pi\iint_{D_{r,\theta}}r^2\sin\theta\mathrm{d}r\mathrm{d}\theta=2\pi\int_{\theta_1}^{\theta_2}\sin\theta\mathrm{d}\theta\int_{r_1}^{r_2}r^2\mathrm{d}r}
+\end{gsqbox}
+\gsqpara{同样可以得到与微元法类似的结果\gsqstop{} 实际上，上述二重积分公式的妙用不止于此，等到大家学完二重积分后就会慢慢体会到它的强大之处\gsqstop{}}
+\end{gsqconclusion}
+\gsqsub{(4)}{易知心形线上下部分绕极轴旋转后会有重叠部分，所以上半部分的旋转体就是总体积\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}V&=\frac{2}{3}\pi\int_0^{\pi}r^3(\theta)\sin\theta\mathrm{d}\theta=\frac{2}{3}\pi\int_0^{\pi}a^3(1+\cos\theta)^3\sin\theta\mathrm{d}\theta=-\frac{2}{3}\pi\int_0^{\pi}a^3(1+\cos\theta)^3\mathrm{d}\cos\theta\\&=-\frac{a^3}{6}\pi(1+\cos\theta)^4\Big|_0^{\pi}=\frac{8}{3}\pi a^3.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(5)}{还是微元法，分析过程前面说过很多次了，这里不再赘述\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{$\mathrm{d}V=2\pi xy\mathrm{d}x=2\pi a^3(t-\sin t)(1-\cos t)^2\mathrm{d}t$，$0\leqslant t\leqslant2\pi$\gsqstop{}}
+\gsqbigfig[255bp]{p182_01_4388035914.png}
+\gsqdisp{\begin{aligned}V&=\int_0^{2\pi}2\pi a^3(t-\sin t)(1-\cos t)^2\mathrm{d}t\\&=2\pi a^3\int_0^{2\pi}(t-2t\cos t+t\cos^2t-\sin t+2\sin t\cos t-\sin t\cos^2t)\mathrm{d}t\\&\xlongequal{\text{凑微分和表格法}}6\pi^3a^3.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(6)}{只研究第一象限内的旋转体再乘以 $2$ 即可\gsqstop{}}
+\begin{gsqsubflow}
+\gsqbigfig[249bp]{p182_00_d937d28093.png}
+\gsqdisp{\begin{aligned}V_1&=\int_0^a\pi y^2\mathrm{d}x=-3\pi a^3\int_{\frac{\pi}{2}}^0\sin^7x\cos^2x\mathrm{d}x=3\pi a^3\int_0^{\frac{\pi}{2}}\sin^7x(1-\sin^2x)\mathrm{d}x\\&=3\pi a^3\Bigl(\frac{6}{7}\cdot\frac{4}{5}\cdot\frac{2}{3}-\frac{8}{9}\cdot\frac{6}{7}\cdot\frac{4}{5}\cdot\frac{2}{3}\Bigr)=\frac{16}{105}\pi a^3\Rightarrow V=2V_1=\frac{32}{105}\pi a^3.\end{aligned}}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{4}{证明：曲边梯形 $0\leqslant y\leqslant f(x)$，$0\leqslant a\leqslant x\leqslant b$ 绕 $y$ 轴旋转所得立体的体积公式为
+\gsqdisp{V=2\pi\int_{a}^{b}xf(x)\,\mathrm{d}x.}}
+\gsqsolutiondisp{\mathrm{d}V=2\pi xf(x)\mathrm{d}x\,,\ V_y=2\pi\int_a^bx f(x)\mathrm{d}x.}
+\end{gsqpairstart}
+\begin{gsqkeep}
+
+\gsqfig[239.9bp]{p183_02_391a361309.png}
+\end{gsqkeep}
+\gsqquestion{5}{有一立体，以长半轴 $a=10$、短半轴 $b=5$ 的椭圆为底，而垂直于长轴的截面都是等边三角形，求其体积\gsqstop{}}
+\par\addvspace{3pt}\noindent%
+\begin{minipage}[c]{.537\linewidth}\vspace{0pt}%
+\gsqsolutionlead{截面等边三角形的边长为 $2y=\sqrt{100-x^2}$，因此截面三角形的面积为}{}
+\gsqleftdisp{S=\frac{\sqrt{3}}{4}(2y)^2=\frac{\sqrt{3}}{4}(100-x^2)\gsqstop{}}
+\gsqpara{于是体积微元}
+\gsqleftdisp{\mathrm{d}V=\frac{\sqrt{3}}{4}(100-x^2)\mathrm{d}x,}
+\gsqpara{因此}
+\gsqleftdisp{\begin{aligned}V&=\int_{-10}^{10}\frac{\sqrt3}{4}(100-x^2)\,\mathrm{d}x\\&=\frac{1000}{\sqrt3}.\end{aligned}}
+\end{minipage}\hfill%
+\begin{minipage}[c]{.441\linewidth}\vspace{0pt}%
+\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.36\textheight,keepaspectratio]{p183_00_91f7450142.png}}\par
+\end{minipage}\par\addvspace{5pt}
+\begin{gsqkeep}
+\gsqquestion{6}{求由 $y=x^{2}$ 与 $x=y^{2}$ 所围图形绕 $x$ 轴旋转所得立体的体积\gsqstop{}}
+\gsqsolutionmarknote{微元法，柱壳法\gsqstop{}}
+\gsqbigfig[255bp]{p183_01_4a0eb5ede8.png}
+\end{gsqkeep}
+\gsqdisp{\mathrm{d}V=2\pi y\bigl(\sqrt{y}-y^2\bigr)\mathrm{d}y\,,\ V=2\pi\int_0^1\Bigl(y^{\frac{3}{2}}-y^3\Bigr)\mathrm{d}y=2\pi\Bigl(\frac{2}{5}y^{\frac{5}{2}}-\frac{1}{4}y^4\Bigr)\Big|_0^1=\frac{3}{10}\pi.}
+\begin{gsqpairstart}
+\gsqquestion{7}{求曲线 $y=x(x-1)(x-2)$ 与 $x$ 轴所围平面区域绕 $y$ 轴旋转所得旋转体的体积\gsqstop{}}
+\gsqsolutionmarknote{还是柱壳法，这个图像我们在 1(6)画过了\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}V_y&=\int_0^22\pi x|y|\mathrm{d}x=2\pi\int_0^2x|x(x-1)(x-2)|\mathrm{d}x\\&\xlongequal{u=x-1}2\pi\int_{-1}^1(u+1)|(u+1)u(u-1)|\mathrm{d}u\\&=2\pi\int_{-1}^1(u+1)|u^3-u|\mathrm{d}u\xlongequal{\text{偶倍奇零}}4\pi\int_0^1(u-u^3)\mathrm{d}u=\pi.\end{aligned}}
+\begin{gsqpairstart}
+\gsqquestion{8}{求下列曲线段的长度\gsqstop{}}
+\gsqgridfour{1}{曲线 $y=\ln x$ 上相应于 $\sqrt{3}\leqslant x\leqslant\sqrt{8}$ 的一段弧；}{2}{曲线 $\dm{y=\frac{\sqrt{x}}{3}(3-x)}$ 上相应于 $1\leqslant x\leqslant3$ 的一段弧；}{3}{半立方抛物线 $y^{2}=\frac{2}{3}(x-1)^{3}$ 被抛物线 $y^{2}=\frac{x}{3}$ 截得的一段弧；}{4}{抛物线 $y^{2}=2px$ $(p>0)$ 从顶点到这曲线上的一点 $M(x,y)$ 的弧；}
+\gsqgridone{5}{星形线 $\begin{cases}x=a\cos^{3}t,\\y=a\sin^{3}t\end{cases}$ $(a>0)$ 的全长；}
+\gsqgridtwo{6}{曲线 $\rho=a\sin^{3}\frac{\theta}{3}$ $(a>0)$ 相应于 $\theta=0$ 到 $\theta=3\pi$ 的一段弧；}{7}{曲线段 $\dm{y=\int_{-\frac{\pi}{2}}^{x}\sqrt{\cos t}\,\mathrm{d}t}$\gsqstop{}}
+\gsqsolutionmarknote{计算曲线的长度关键在于弧微分的表示\gsqstop{}}
+\gsqpara{曲线的方程可能是显式表达，也有可能是参数方程或极坐标，那么弧微分就有不同的形式\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}L&=\int_C\mathrm{d}s=\int_a^b\sqrt{1+y'^2}\,\mathrm{d}x=\int_c^d\sqrt{1+x'^2}\,\mathrm{d}y\\
+&=\int_{t_1}^{t_2}\sqrt{[\varphi'(t)]^2+[\psi'(t)]^2}\,\mathrm{d}t=\int_{\theta_1}^{\theta_2}\sqrt{\rho'^2+\rho^2}\,\mathrm{d}\theta.\end{aligned}}
+\gsqsub{(1)}{$\dm{\begin{aligned}[t]L&=\int_{\sqrt{3}}^{\sqrt{8}}\sqrt{1+y'^2}\mathrm{d}x=\int_{\sqrt{3}}^{\sqrt{8}}\frac{\sqrt{1+x^2}}{x}\mathrm{d}x\\&\xlongequal{\text{令 }t=\sqrt{1+x^2}}\int_2^3\frac{t^2}{t^2-1}\mathrm{d}t=\int_2^3\frac{t^2-1+1}{t^2-1}\mathrm{d}t\\&=\Bigl(t+\frac{1}{2}\ln\Bigl|\frac{t-1}{t+1}\Bigr|\Bigr)_2^3=1+\frac{1}{2}\ln\frac{3}{2}\gsqstop{}\end{aligned}}$}
+\gsqsub{(2)}{$\displaystyle L=\int_1^3\sqrt{1+y'^2}\mathrm{d}x=\frac12\int_1^3\Bigl(\sqrt{x}+\dfrac{1}{\sqrt{x}}\Bigr)\mathrm{d}x=2\sqrt{3}-\dfrac{4}{3}\gsqstop{} $}
+\gsqsub{(3)}{看清楚是求谁的长度，进而就求谁的导数\gsqstop{} 这里是求半立方抛物线的弧长，所以对它的方程求导，得到 $2yy'=2(x-1)^2\Rightarrow y'=\dfrac{(x-1)^2}{y}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqbigfig[232bp]{p184_00_dc754f6cff.png}
+\gsqdisp{L=2\int_1^2\sqrt{1+y'^2}\mathrm{d}x=2\int_1^2\sqrt{\frac{3}{2}x-\frac{1}{2}}\mathrm{d}x=\frac{8}{9}\Bigl(\frac{3}{2}x-\frac{1}{2}\Bigr)^{\frac{3}{2}}\Big|_1^2=\frac{8}{9}\Bigl[\Bigl(\frac{5}{2}\Bigr)^{\frac{3}{2}}-1\Bigr]\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{$\displaystyle L=\int_0^y\sqrt{1+[x'(y)]^2}\mathrm{d}y=\int_0^y\sqrt{1+\Bigl(\dfrac{t}{p}\Bigr)^2}\mathrm{d}t=\dfrac{y}{2p}\sqrt{p^2+y^2}+\dfrac{p}{2}\ln\dfrac{y+\sqrt{p^2+y^2}}{p}\gsqstop{} $}
+\gsqsub{(5)}{星形线我们在 1(10)画过了，只求第一象限的长度再乘 $4$ 即可\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}L&=4\int_0^{\frac{\pi}{2}}\sqrt{\Bigl(\frac{\mathrm{d}x}{\mathrm{d}t}\Bigr)^2+\Bigl(\frac{\mathrm{d}y}{\mathrm{d}t}\Bigr)^2}\mathrm{d}t=4\int_0^{\frac{\pi}{2}}\sqrt{9a^2\sin^2t\cos^2t}\mathrm{d}t=12a\int_0^{\frac{\pi}{2}}\sin t\cos t\mathrm{d}t\\&=12a\int_0^{\frac{\pi}{2}}\sin t\mathrm{d}\sin t=6a\sin^2t\Big|_0^{\frac{\pi}{2}}=6a.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(6)}{$\displaystyle L=\int_0^{3\pi}\sqrt{\rho'^2+\rho^2}\mathrm{d}\theta=\int_0^{3\pi}\sqrt{a^2\sin^4\dfrac{\theta}{3}\cos^2\dfrac{\theta}{3}+a^2\sin^6\dfrac{\theta}{3}}\mathrm{d}\theta=a\int_0^{3\pi}\sin^2\dfrac{\theta}{3}\mathrm{d}\theta=\dfrac{3}{2}\pi a.$}
+\gsqsub{(7)}{根式限制了 $\cos x\geqslant0\Rightarrow-\dfrac{\pi}{2}\leqslant x\leqslant\dfrac{\pi}{2}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\mathrm{d}s=\sqrt{1+y'^2}\mathrm{d}x=\sqrt{1+(\sqrt{\cos x})^2}\mathrm{d}x=\sqrt{1+\cos x}\mathrm{d}x}
+\gsqdisp{L=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\sqrt{1+\cos x}\mathrm{d}x\xlongequal{\text{偶倍奇零}}2\int_0^{\frac{\pi}{2}}\sqrt{1+\cos x}\mathrm{d}x=2\sqrt{2}\int_0^{\frac{\pi}{2}}\cos\frac{x}{2}\mathrm{d}x=4.}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{9}{将绕在圆(半径为 $a$)上的细线放开拉直，使细线与圆周始终相切，如图 4-34 所示（图见教材第 291 页），细线端点画出的轨迹称为圆的渐伸线，它的方程为
+\gsqdisp{x=a(\cos t+t\sin t),\qquad y=a(\sin t-t\cos t)\gsqstop{}}
+求该曲线上相应于 $t$ 从 0 变到 $\pi$ 的一段弧的长度\gsqstop{}}
+\gsqeditornote{前面都是废话，就是求参数方程表示曲线的长度\gsqstop{}}
+\gsqsolutiondisp{L=\int_0^{\pi}\sqrt{\Bigl(\frac{\mathrm{d}x}{\mathrm{d}t}\Bigr)^2+\Bigl(\frac{\mathrm{d}y}{\mathrm{d}t}\Bigr)^2}\mathrm{d}t=\frac{a}{2}\pi^2.}
+
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{求正常数 $a,b$ 的值，使椭圆 $\begin{cases}x=a\cos t,\\y=b\sin t\end{cases}$ 的周长等于正弦曲线 $y=\sin x$ 在 $0\leqslant x\leqslant2\pi$ 上一段的长\gsqstop{}}
+\gsqsolutionmarknote{椭圆周长没有初等公式，涉及到椭圆积分\gsqstop{}}
+\gsqpara{椭圆的周长为 $\displaystyle L_1=\int_0^{2\pi}\sqrt{(-a\sin t)^2+(b\cos t)^2}\mathrm{d}t=\int_0^{2\pi}\sqrt{a^2\sin^2t+b^2\cos^2t}\mathrm{d}t$，}
+\end{gsqpairstart}
+\gsqpara{正弦曲线的长为 $\displaystyle L_2=\int_0^{2\pi}\sqrt{1+\cos^2t}\mathrm{d}t=\int_0^{2\pi}\sqrt{\sin^2t+2\cos^2t}\mathrm{d}t$\gsqstop{}}
+\gsqpara{例如 $(a,b)=(1,\sqrt{2})$ 满足要求\gsqstop{} 实际上，固定任意轴比 $\lambda=\frac{b}{a}>0$，椭圆周长就等于 $a$ 乘以只依赖 $\lambda$ 的正数，因此全部解可写为}
+\gsqdisp{a=\frac{L_2}{\displaystyle\int_0^{2\pi}\sqrt{\sin^2t+\lambda^2\cos^2t}\,\mathrm{d}t},\qquad b=\lambda a,\qquad \lambda>0.}
+\gsqpara{不同轴比给出不同的椭圆，题设有无穷多组解\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{有一圆锥形蓄水池，池口直径为 20 m，池深为 15 m，池中盛满了水，欲将池中水全部抽出池外，需做多少功?}
+\gsqeditornote{物理应用考试几乎不考，大物会考\gsqstop{}}
+\gsqsolutionmarknote{由相似关系，有 $\dfrac{r}{10}=\dfrac{15-x}{15}\Rightarrow r=10-\dfrac{2}{3}x$\gsqstop{} $\mathrm{d}W=\rho gx\cdot\pi\Bigl(10-\dfrac{2}{3}x\Bigr)^2\mathrm{d}x$，$0\leqslant x\leqslant15$\gsqstop{}}
+
+\end{gsqpairstart}
+\gsqdisp{\begin{aligned}W&=\int_0^{15}\rho gx\pi\Bigl(10-\frac{2}{3}x\Bigr)^2\mathrm{d}x=\rho g\pi\int_0^{15}x\Bigl(10-\frac{2}{3}x\Bigr)^2\mathrm{d}x=\rho g\pi\int_0^{15}\Bigl(100x-\frac{40}{3}x^2+\frac{4}{9}x^3\Bigr)\mathrm{d}x\\&=\rho g\pi\Bigl(50x^2-\frac{40}{9}x^3+\frac{1}{9}x^4\Bigr)\Big|_0^{15}=1875\rho g\pi\approx5.8\times10^7(J)\gsqstop{}\end{aligned}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{(1) 证明：缓慢将质量为 $m$ 的物体从地球表面升高到离地面 $h$ 处，外力所做的功为 $\dm{W=\frac{mgRh}{R+h}}$，其中 $g$ 为地面上的重力加速度，$R$ 为地球的半径；}
+\gsqgridone{2}{一颗人造地球卫星的质量为 173 kg，在高于地面 630 km 处进入轨道，问把这颗卫星从地面送到 630 km 的高空处，克服地球引力要做多少功？其中 $g$ 取 $9.8$ m/s$^{2}$，地球半径 $R=6\,370$ km.}
+\gsqeditornote{这是高中物理题，反正考试肯定不考，随便算一下吧\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{缓慢提升时，外力所做的功等于重力势能的增量，$W=\Delta E_G=\dfrac{GMm}{R}-\dfrac{GMm}{R+h}=GMm\Bigl(\dfrac{1}{R}-\dfrac{1}{R+h}\Bigr)\gsqstop{} $}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{现在消去地球质量 $M$，我们有 $\dfrac{GMm}{R^2}=mg\Rightarrow M=\dfrac{mgR^2}{Gm}$，代入上式则有}
+\gsqdisp{W=G\cdot\frac{mgR^2}{Gm}\cdot m\Bigl(\frac{1}{R}-\frac{1}{R+h}\Bigr)=\frac{mgRh}{R+h}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$W=\dfrac{mgRh}{R+h}=\dfrac{173\times9.8\times6370\times10^3\times630\times10^3}{6370\times10^3+630\times10^3}\approx9.72\times10^8(J)\gsqstop{} $}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{有一弹簧，原长 1 m，一端固定，压缩另一端，假定压缩 1 cm，需要 $49\times10^{-3}$ N 的力，今将弹簧自 80 cm 压缩到 60 cm，需做多少功?}
+\gsqsolutionmarknote{缓慢压缩时，外力所做的功等于弹性势能的增量\gsqstop{}}
+\gsqpara{由题易知，劲度系数 $k=4.9(\mathrm{N/m})$\gsqstop{} 而弹簧弹力遵循胡克定律，即 $F=k\Delta x$，这里 $\Delta x$ 为弹簧形变长度，于是}
+\end{gsqpairstart}
+\gsqdisp{\mathrm{d}W=k(1-x)\mathrm{d}x=4.9(1-x)\mathrm{d}x\,,\ W=\int_{0.6}^{0.8}4.9(1-x)\mathrm{d}x=0.294(\mathrm{J})\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{有一底为 $b$，高为 $a$ 的等腰三角形薄板，垂直地沉没在水中\gsqstop{}}
+\gsqgridone{1}{若底与水面相齐，顶点在下，求薄板承受的静水总压力；}
+\gsqgridone{2}{若顶点与水面相齐，底在水下，且与水面平行，求薄板承受的静水总压力\gsqstop{}}
+\gsqsolutionmarknote{水给予各个方向的压强都是相等的\gsqstop{}}
+\gsqsub{(1)}{如图建立坐标系\gsqstop{} 由相似关系，有 $\dfrac{s}{b}=\dfrac{a-x}{a}\Rightarrow s=b-\dfrac{b}{a}x$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{压力微元 $\mathrm{d}F=p\,\mathrm{d}S=\rho gx\cdot s\,\mathrm{d}x=\rho gx\Bigl(b-\dfrac{b}{a}x\Bigr)\mathrm{d}x$\gsqstop{}}
+\gsqpara{于是 $\displaystyle F=\rho g\int_0^a\Bigl(bx-\dfrac{b}{a}x^2\Bigr)\mathrm{d}x=\dfrac{1}{6}\rho ga^2b$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{同上题建系，由相似关系，有 $\dfrac{s}{b}=\dfrac{x}{a}\Rightarrow s=\dfrac{b}{a}x$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{压力微元 $\mathrm{d}F=p\,\mathrm{d}S=\rho gx\cdot s\,\mathrm{d}x=\dfrac{b}{a}\rho gx^2\mathrm{d}x$\gsqstop{}}
+\gsqpara{于是 $\displaystyle F=\dfrac{b}{a}\rho g\int_0^ax^2\mathrm{d}x=\dfrac{1}{3}\rho ga^2b$\gsqstop{}}
+\begin{center}\begin{adjustbox}{max width=\linewidth}\begin{tabular}{cc}
+\gsqinclude[width=206bp]{p185_00_35195d94ce.png} & \gsqinclude[width=206bp]{p185_01_37bc54c26a.png}\\
+\end{tabular}\end{adjustbox}\end{center}
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\gsqquestion{15}{洒水车上的水箱是一个横放的椭圆柱体，尺寸如图 4-35 所示（图见教材第 291 页），当水箱装满水时，计算水箱的一个端面所受的压力\gsqstop{}}
+\gsqsolutionmarknote{如图建系，则椭圆方程为 $x^2+\dfrac{y^2}{0.75^2}=1$\gsqstop{} 而压强 $p=\rho gh=\rho g(0.75-y)$，那么}
+\end{gsqpairstart}
+\begin{gsqkeep}
+
+\gsqbigfig[252bp]{p185_02_54d458ff54.png}
+\end{gsqkeep}
+\gsqpara{压力微元 $\mathrm{d}F=p\,\mathrm{d}S=\rho g(0.75-y)\cdot2|x|\mathrm{d}y=2\rho g(0.75-y)\sqrt{1-\dfrac{y^2}{0.75^2}}\mathrm{d}y=\dfrac{8}{3}\rho g(0.75-y)\sqrt{0.75^2-y^2}\mathrm{d}y$\gsqstop{}}
+\gsqdisp{\begin{aligned}F&=\frac{8}{3}\rho g\int_{-0.75}^{0.75}(0.75-y)\sqrt{0.75^2-y^2}\mathrm{d}y\xlongequal{\text{偶倍奇零}}4\rho g\int_0^{0.75}\sqrt{0.75^2-y^2}\mathrm{d}y\\&\xlongequal{\text{几何意义}}\rho g\pi0.75^2=\frac{9}{16}\rho g\pi\approx17.3(\mathrm{kN})\gsqstop{}\end{aligned}}
+\begin{gsqpairstart}
+\gsqquestion{16}{有一矩形闸门，它的形状和尺寸如图 4-36 所示（图见教材第 291 页），水面超过门顶 2 m，求闸门上所受的水压力\gsqstop{}}
+\gsqeditornote{简单题，上面的静压力都会算了这题就没必要做了\gsqstop{}}
+\gsqsolutiondisp{\mathrm{d}F=p\,\mathrm{d}S=\rho gx\cdot2\mathrm{d}x=2\rho gx\mathrm{d}x\,,\ F=\int_2^52\rho gx\mathrm{d}x\approx205.8(\mathrm{kN})\gsqstop{}}
+
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{17}{求一质量为 $M$，半径为 $R$ 的半圆形均匀细环对其圆心处质量为 $m$ 的质点的引力\gsqstop{}}
+\gsqeditornote{这题和下一题完全一样，只不过是把 $G$ 换成 $k$\gsqstop{}}
+\gsqsolutionmarknote{以半圆环圆心为原点，直径所在直线为 $x$ 轴建系，设弧微元所对的圆心角为 $\theta$（自 $x$ 轴正向逆时针量起），$0\leqslant\theta\leqslant\pi$\gsqstop{} 易知半圆环的线密度为 $\rho=\dfrac{M}{\pi R}$，取半圆环上一段很小的弧微元为 $\mathrm{d}s=R\mathrm{d}\theta$，则该段弧微元的质量为 $\mathrm{d}m=\rho\mathrm{d}s=\dfrac{M}{\pi R}\mathrm{d}s$\gsqstop{} 该段弧微元对圆心处质点的引力大小为}
+
+\end{gsqpairstart}
+\gsqdisp{\mathrm{d}F=\frac{G\mathrm{d}m\cdot m}{R^2}=\frac{GMm}{\pi R^3}\mathrm{d}s=\frac{GMm}{\pi R^2}\mathrm{d}\theta.}
+\gsqpara{若直接对 $\mathrm{d}F$ 的大小积分，得到的是各微元引力大小的和，而不是它们的矢量和，因此必须先正交分解\gsqstop{}}
+\gsqpara{对所有 $\mathrm{d}F$ 进行正交分解，水平（$x$ 方向）分量正负相消；竖直分量为 $\mathrm{d}F\sin\theta$，于是}
+\gsqdisp{F=\int_C\sin\theta\,\mathrm{d}F=\frac{GMm}{\pi R^2}\int_0^{\pi}\sin\theta\,\mathrm{d}\theta=\frac{2GMm}{\pi R^2}\gsqstop{}}
+\gsqpara{即半圆环对圆心处质点的引力大小为 $\dfrac{2GMm}{\pi R^2}$，方向过圆心且垂直于半圆直径\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{18}{一半径为 $R$ 的半圆环导线，均匀带电，电荷密度为 $\delta$\gsqstop{} 在圆心处放置一个带电量为 $q$ 的点电荷，求它们之间的作用力\gsqstop{}}
+\gsqsolutionmarknote{如图令上半圆位于 $y\geqslant0$，点电荷 $q$ 位于原点\gsqstop{} 带电弧微元的电荷为 $\mathrm{d}Q=\delta R\,\mathrm{d}\theta$，其中 $0\leqslant\theta\leqslant\pi$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqkeep}
+
+\gsqbigfig[285bp]{p186_00_f906fe2665.png}
+\end{gsqkeep}
+\gsqpara{令单位向量 $\hat{\mathbf r}=(\cos\theta,\sin\theta)$ 从原点指向带电弧微元\gsqstop{} 由库仑定律，微元对点电荷的力为}
+\gsqdisp{\mathrm{d}\vec F=-\frac{k\delta q}{R}(\cos\theta,\sin\theta)\,\mathrm{d}\theta.}
+\gsqpara{对 $0\leqslant\theta\leqslant\pi$ 积分，余弦分量抵消，得到合力 $\vec F=-\dfrac{2k\delta q}{R}\mathbf j$\gsqstop{} 点电荷对导线的合力方向相反\gsqstop{}}
+
+\begin{gsqpairstart}
+\gsqquestion{19}{一半径为 $R$ 的半圆环导线，均匀带电，电荷密度为 $\delta$\gsqstop{} 在圆心且垂直于环所在平面的直线上与圆心相距为 $a$ 处有一个带电荷量为 $q$ 的点电荷\gsqstop{} 求导线与点电荷之间的作用力\gsqstop{}}
+\gsqsolutionlead{将带电半圆放在平面 $z=a$，圆心为 $(0,0,a)$，半圆位于 $y\geqslant0$，点电荷位于原点\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqbigfig[278bp]{p186_01_314614386e.png}
+\gsqpara{弧微元的位置为 $\vec r=(R\cos\theta,R\sin\theta,a)$，电荷为 $\mathrm{d}Q=\delta R\,\mathrm{d}\theta$，$0\leqslant\theta\leqslant\pi$\gsqstop{} 对点电荷的力为}
+\gsqdisp{\mathrm{d}\vec F=-\frac{kq\delta R}{(R^2+a^2)^{\frac{3}{2}}}(R\cos\theta,R\sin\theta,a)\,\mathrm{d}\theta.}
+\gsqpara{积分后，$x$ 分量抵消，$y$、$z$ 分量分别由 $\displaystyle \int_0^\pi\sin\theta\,\mathrm{d}\theta=2$ 与 $\displaystyle \int_0^\pi\mathrm{d}\theta=\pi$ 得到\gsqstop{} 因此导线对点电荷的力为}
+\gsqdisp{\vec F=-\frac{kq\delta R}{(R^2+a^2)^{\frac{3}{2}}}\bigl(2R\,\mathbf j+\pi a\,\mathbf k\bigr)\gsqstop{}}
+\gsqpara{点电荷对导线的合力方向相反\gsqstop{} 令 $a=0$ 便回到第 18 题\gsqstop{}}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$20}{设函数 $f(x)$ 在闭区间 $[0,1]$ 上连续，在开区间 $(0,1)$ 内大于零，并满足 $xf'(x)=f(x)+\frac{3a}{2}x^{2}$ ($a$ 为常数)\gsqstop{} 又曲线 $y=f(x)$ 与 $x=1$，$y=0$ 所围的图形 $S$ 的面积值为 2. 求函数 $y=f(x)$，并问 $a$ 为何值时，图形 $S$ 绕 $x$ 轴旋转一周所得的旋转体的体积最小？}
+\gsqeditornote{本题涉及到微分方程，现阶段还做不了\gsqstop{}}
+\gsqsolutionmarknote{这个微分方程可以直接解出来\gsqstop{}}
+
+\end{gsqpairstart}
+\gsqdisp{\frac{1}{x}f'(x)-\frac{1}{x^2}f(x)=\frac{3a}{2}\Rightarrow\Bigl[\frac{1}{x}f(x)\Bigr]'=\frac{3a}{2}\Rightarrow\frac{1}{x}f(x)=\frac{3a}{2}x+C\Rightarrow f(x)=\frac{3}{2}ax^2+Cx.}
+\gsqpara{题中还告诉我们面积值，据此可以解出 $C$，}
+\gsqdisp{S=\int_0^1\Bigl(\frac{3}{2}ax^2+Cx\Bigr)\mathrm{d}x=\frac{a+C}{2}=2\Rightarrow C=4-a.}
+\gsqpara{所以 $f(x)=\dfrac{3}{2}ax^2+(4-a)x$\gsqstop{}}
+\gsqpara{旋转体的体积为 $\displaystyle V(a)=\int_0^1\pi y^2\mathrm{d}x=\int_0^1\pi\Bigl[\dfrac{3}{2}ax^2+(4-a)x\Bigr]^2\mathrm{d}x=\Bigl(\dfrac{1}{30}a^2+\dfrac{1}{3}a+\dfrac{16}{3}\Bigr)\pi$\gsqstop{}}
+\gsqpara{这是一个二次函数，易知 $a=-5$ 时 $V(a)$ 最小\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$21}{一个半球体状的雪堆，其体积融化的速率与半球面面积 $S$ 成正比，比例系数 $k>0$\gsqstop{} 假设在融化过程中雪堆始终保持半球体状，已知半径为 $r_{0}$ 的雪堆在开始融化的 3 h 内，融化了初始体积的 $\frac{7}{8}$，问雪堆全部融化需要多少小时？}
+\gsqsolutionmarknote{还是微分方程\gsqstop{}}
+\gsqpara{设 $t$ 时刻半球体雪堆的体积和侧面积为 $V=\dfrac{2}{3}\pi r^3$，$S=2\pi r^2$；题中说融化时始终保持半球形状，故融化过程中半球体的半径会越来越小，所以半径也是关于时间的函数，即 $r=r(t)$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{又体积融化速率与半球面积成正比(融化速率是负的)，据此可以得到 $\dfrac{\mathrm{d}V}{\mathrm{d}t}=-kS=-2k\pi r^2$\gsqstop{}}
+\gsqpara{而 $\dfrac{\mathrm{d}V}{\mathrm{d}t}=\dfrac{\mathrm{d}V}{\mathrm{d}r}\cdot\dfrac{\mathrm{d}r}{\mathrm{d}t}=2\pi r^2\cdot r'(t)=-2k\pi r^2\Rightarrow r'(t)=-k$，解之可得到 $r(t)=-kt+C$\gsqstop{}}
+\gsqpara{由 $r(0)=r_0\Rightarrow C=r_0$，$r(t)=-kt+r_0$\gsqstop{} 又因为半径为 $r_0$ 的雪堆在开始融化的 $3h$ 内融化了初始体积的 $\dfrac{7}{8}$，}
+\gsqpara{所以有 $V(t=3)=\dfrac{1}{8}V(t=0)\Rightarrow k=\dfrac{1}{6}r_0$\gsqstop{} 故 $r(t)=-\dfrac{1}{6}r_0t+r_0$\gsqstop{}}
+\gsqpara{因此，全部融化即 $r(t)=0$，解得 $t=6(h)$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$22}{某建筑工程打地基时，需用汽锤将桩打进土层\gsqstop{} 汽锤每次击打，都将克服土层对桩的阻力而做功\gsqstop{} 设土层对桩的阻力的大小与桩被打进地下的深度成正比(比例系数为 $k$，$k>0$)，汽锤第一次击打将桩打进地下 $a$ m，根据设计方案，要求汽锤每次击打桩时所做的功与前一次击打时所做的功之比为常数 $r$ $(0<r<1)$\gsqstop{} 问：}
+\gsqgridone{1}{汽锤击打桩 3 次后，可将桩打进地下多深？}
+\gsqgridone{2}{若击打次数不限，汽锤至多能将桩打进地下多深？}
+\gsqeditornote{读懂题就不难\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{记第 $j$ 次击打后桩的深度为 $x_j$，这一击中汽锤做功为 $W_j$，其中 $j=1,2,3,\ldots$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{由题意，当桩被打进地下 $x$ m 时，土层对桩的阻力为 $kx$，}
+\gsqdisp{W_1=\int_0^{x_1}kx\mathrm{d}x=\frac{k}{2}x_1^2=\frac{k}{2}a^2\,,\ W_2=\int_{x_1}^{x_2}kx\mathrm{d}x=\frac{k}{2}\bigl(x_2^2-a^2\bigr)\gsqstop{}}
+\gsqpara{又 $W_2=rW_1$，所以 $x_2^2-a^2=ra^2\Rightarrow x_2^2=(r+1)a^2$\gsqstop{}}
+\gsqdisp{\text{进而}\ W_3=\int_{x_2}^{x_3}kx\mathrm{d}x=\frac{k}{2}\bigl(x_3^2-x_2^2\bigr)=\frac{k}{2}\bigl[x_3^2-(r+1)a^2\bigr]\gsqstop{}}
+\gsqpara{又 $W_3=rW_2=r^2W_1$，所以 $x_3^2-(r+1)a^2=r^2a^2\Rightarrow x_3=\sqrt{1+r+r^2}a$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{由归纳法易得，$x_n=\sqrt{{\displaystyle \sum\limits_{j=0}^{n-1}}\,r^j}a=\sqrt{\dfrac{1-r^{n}}{1-r}}a$，所以 ${\displaystyle \lim\limits_{n\to\infty}}\,x_n={\displaystyle \lim\limits_{n\to\infty}}\,\sqrt{\dfrac{1-r^{n}}{1-r}}a=\sqrt{\dfrac{1}{1-r}}a$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{23}{设平面图形 $A$ 由 $x^{2}+y^{2}\leqslant2x$ 与 $y\geqslant x$ 所确定，求图形 $A$ 绕直线 $x=2$ 旋转一周所得旋转体的体积\gsqstop{}}
+\gsqnotice{注意圆柱壳的高的表达式是圆减去直线\gsqstop{}}
+\gsqsolutionmarknote{柱壳法的体积微元为 $\mathrm{d}V=2\pi(2-x)\bigl(\sqrt{2x-x^2}-x\bigr)\mathrm{d}x$，$0\leqslant x\leqslant1$\gsqstop{}}
+
+\end{gsqpairstart}
+\gsqbigfig[249bp]{p188_00_5a6d3fddca.png}
+\gsqdisp{\begin{aligned}V&=2\pi\int_0^1(2-x)\bigl[\sqrt{x(2-x)}-x\bigr]\mathrm{d}x\xlongequal{\text{区间再现}}2\pi\int_0^1(1+x)\bigl[\sqrt{(1-x)(1+x)}-1+x\bigr]\mathrm{d}x\\&=2\pi\int_0^1(1+x)\bigl(\sqrt{1-x^2}-1+x\bigr)\mathrm{d}x\xlongequal{x=\sin t}2\pi\int_0^{\frac{\pi}{2}}(1+\sin t)(\cos t+\sin t-1)\cos t\mathrm{d}t\\&=2\pi\int_0^{\frac{\pi}{2}}(\cos^2t+\sin t\cos^2t+\sin^2t\cos t-\cos t)\mathrm{d}t\\&=2\pi\Bigl(\int_0^{\frac{\pi}{2}}\cos^2t\mathrm{d}t-\int_0^{\frac{\pi}{2}}\cos^2t\mathrm{d}\cos t+\int_0^{\frac{\pi}{2}}\sin^2t\mathrm{d}\sin t-\int_0^{\frac{\pi}{2}}\cos t\mathrm{d}t\Bigr)=\frac{\pi^2}{2}-\frac{2\pi}{3}\gsqstop{}\end{aligned}}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{24}{某闸门的形状与大小如图 4-37 所示（图见教材第 292 页），其中直线 $l$ 为对称轴，闸门的上部为矩形 $ABCD$，下部由二次抛物线与线段 $AB$ 所围成，当水面与闸门的上端相平时，欲使闸门矩形部分承受的水压力与下部分承受的水压力之比为 $5:4$，闸门矩形部分的高 $h$ 为多少米？(图中 m 表示米)\gsqstop{}}
+\gsqeditornote{前面的静压力会求了本题也不用做了\gsqstop{}}
+\gsqsolutionmarknote{以抛物线顶点为原点，水平竖直方向为 $x,y$ 轴建系\gsqstop{}}
+
+\end{gsqpairstart}
+\gsqpara{记下方抛物线方程为 $y=x^2$，$-1\leqslant x\leqslant1$，则矩形部分所受压力为 $\displaystyle F_1=\int_1^{h+1}2\rho g(h+1-y)\mathrm{d}y=\rho gh^2$；}
+\gsqpara{下方抛物线部分所受压力为 $\displaystyle F_2=\int_0^12\rho g(h+1-y)\sqrt{y}\mathrm{d}y=4\rho g\Bigl(\dfrac{h}{3}+\dfrac{2}{15}\Bigr)$}
+\gsqpara{由题意，$\dfrac{F_1}{F_2}=\dfrac{5}{4}\Rightarrow h=2(\mathrm{m})$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{25}{一根长为 $l$，质量为 $M$ 的均匀直棒，在它的一端垂线上方距棒 $a$ 处有质量为 $m$ 的质点，求棒对质点的引力\gsqstop{}}
+\gsqeditornote{跟前面的引力问题一模一样，计算量稍大\gsqstop{}}
+\gsqsolutionmarknote{如图建系\gsqstop{} 由题意，棒的线密度为 $\lambda=\dfrac{M}{l}$，取长度微元 $\mathrm{d}x$，该段质量为 $\mathrm{d}m=\lambda\mathrm{d}x=\dfrac{M}{l}\mathrm{d}x$\gsqstop{}}
+
+\end{gsqpairstart}
+\gsqpara{引力微元 $\mathrm{d}F=\dfrac{G\mathrm{d}m\cdot m}{a^2+x^2}=\dfrac{GMm}{l}\cdot\dfrac{1}{a^2+x^2}\mathrm{d}x$\gsqstop{}}
+\gsqbigfig[275bp]{p188_01_a468e3ce56.png}
+\gsqdisp{\mathrm{d}F_x=\frac{GMm}{l}\cdot\frac{x}{\sqrt{a^2+x^2}}\cdot\frac{1}{a^2+x^2}\mathrm{d}x=\frac{GMm}{l}\cdot\frac{x}{(a^2+x^2)^{\frac{3}{2}}}\mathrm{d}x.}
+\gsqdisp{\mathrm{d}F_y=-\frac{GMm}{l}\cdot\frac{a}{\sqrt{a^2+x^2}}\cdot\frac{1}{a^2+x^2}\mathrm{d}x=-\frac{GMm}{l}\cdot\frac{a}{(a^2+x^2)^{\frac{3}{2}}}\mathrm{d}x.}
+\gsqpara{所以}
+\gsqdisp{F_x=\frac{GMm}{l}\int_0^l\frac{x}{(a^2+x^2)^{\frac{3}{2}}}\mathrm{d}x=\frac{GMm}{al\sqrt{a^2+l^2}}\bigl(\sqrt{a^2+l^2}-a\bigr),}
+\gsqdisp{F_y=-\frac{GMm}{l}\int_0^l\frac{a}{(a^2+x^2)^{\frac{3}{2}}}\mathrm{d}x=-\frac{GMm}{a\sqrt{a^2+l^2}}\gsqstop{}}

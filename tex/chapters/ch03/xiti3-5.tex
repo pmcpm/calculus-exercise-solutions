@@ -1,0 +1,205 @@
+% !TEX root = ../../preview/xiti3-5.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 3-5 —— 参考 PDF p.104 下半–p.110 上半
+%% 习题 3-5 —— 教材 p.184–185（扫描页 p198–199）
+\gsqsection{1}{3-5}{By.wjz}
+\gsqeditor{拐点是函数凹凸性发生变化的点，但需要注意的是，\gsqred{函数凹凸性的原始定义并不涉及函数的二阶导或一阶导}，这和极值的定义是一样的\gsqstop{} 同极值点，如果函数二阶可导，那么二阶导的变号零点就是拐点；二阶不可导点也有可能是拐点\gsqstop{} 因此，如果没有说函数是否二阶可导，就不要上来就求二阶导判断凹凸性了，此时需要回归定义\gsqstop{}}
+\gsqindentpara{\gsqred{有的教材对于凹凸性的说法不同，比如上凸、上凹、下凸、下凹等，有的甚至和我们教材完全是反过来的\gsqstop{}}叫法其实不是很重要，重要的是弄清楚 $\dfrac{f(a)+f(b)}{2}$，$f\Bigl(\dfrac{a+b}{2}\Bigr)$ 的关系\gsqstop{}}
+\gsqindentpara{此外，实际上还有比定义更推广的\gsqred{琴生不等式}，将两个点的均值推广到若干个点的加权平均\gsqstop{} 举个例子，若定义在 $I$ 上的 $f$ 为凹函数，即 $f\Bigl(\dfrac{a+b}{2}\Bigr)\leqslant\dfrac{f(a)+f(b)}{2}$，那么有}
+\begin{gsqbox}
+\gsqdisp{f\Bigl(\sum_{k=1}^n\lambda_kx_k\Bigr)\leqslant\sum_{k=1}^n\lambda_kf(x_k),\quad\text{where }\sum_{k=1}^n\lambda_k=1,\ x_k\in I.}
+\end{gsqbox}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[24]{凹凸性的推广形式}
+\begin{gsqbox}
+\gsqpara*{设 $f(x)$在区间$I$上连续\gsqstop{} 若$\forall x_1,x_2\in I$，$t\in[0,1]$，恒有}
+\gsqdisp{f\bigl(tx_1+(1-t)x_2\bigr)\leqslant tf(x_1)+(1-t)f(x_2)}
+\gsqpara*{则 $y=f(x)$在$I$上是凹函数；}
+\gsqpara*{设 $f(x)$在区间$I$上连续\gsqstop{} 若$\forall x_1,x_2\in I$，$t\in[0,1]$，恒有}
+\gsqdisp{f\bigl(tx_1+(1-t)x_2\bigr)\geqslant tf(x_1)+(1-t)f(x_2)}
+\gsqpara*{则 $y=f(x)$在$I$上是凸函数\gsqstop{}}
+\end{gsqbox}
+\gsqnotice{这里如果不取等号则为严格凹(凸)函数，书上也没有提到这个问题，大家可以不做区分\gsqstop{}}
+\gsqpara{下面简证一下这个推广结论\gsqstop{}}
+\gsqfig[269.4bp]{p105_00_ce031443a4.png}
+\gsqpara{切入点就是线段 $AB$ 在曲线 $ACB$ 上方，描述为数学语言就是：}
+\gsqdisp{\dfrac{f(x_2)-f(x_1)}{x_2-x_1}(x-x_1)+f(x_1)\geqslant f(x),\ \forall x\in[x_1,x_2]}
+\gsqpara{整理一下，}
+\gsqdisp{\dfrac{(x-x_1)f(x_2)+(x_2-x)f(x_1)+(x_1-x_2)f(x)}{x_2-x_1}\geqslant0}
+\gsqpara{因为 $x\in[x_1,x_2]$，所以可以表示为 $x=tx_1+(1-t)x_2$，$t\in[0,1]$\gsqstop{} 所以}
+\gsqdisp{\dfrac{(x_2-x_1)\bigl[tf(x_1)+(1-t)f(x_2)-f(tx_1+(1-t)x_2)\bigr]}{x_2-x_1}\geqslant0}
+\gsqpara{进而}
+\gsqdisp{f(tx_1+(1-t)x_2)\leqslant tf(x_1)+(1-t)f(x_2)}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[25]{凹凸性与一阶导的单调性}
+\begin{gsqbox}
+\gsqpara*{若 $f(x)$在$I$上一阶可导，且 $f(x)$为凹函数，则 $f'(x)$在$I$上是非递减的\gsqstop{}}
+\gsqpara*{若 $f(x)$在$I$上一阶可导，且 $f(x)$为凸函数，则 $f'(x)$在$I$上是非递增的\gsqstop{}}
+\end{gsqbox}
+\gsqpara{这两条结论其实画一下图就会发现很显然，但需要注意，这个结论教材上没有，如果实在要用，建议先证明一下\gsqstop{} 注意证明过程中不要用到二阶导，需要回归单调性的定义，因为这里只给到一阶可导\gsqstop{}}
+\gsqpara{$\forall x\in(x_1,x_2)\subseteq I$，有 $x=tx_1+(1-t)x_2$，这里 $t=\dfrac{x_2-x}{x_2-x_1}\in(0,1)$\gsqstop{}}
+\gsqpara{由\gsqsuppref{24}，若 $f$ 是凹的，则 $f(x)=f(tx_1+(1-t)x_2)\leqslant tf(x_1)+(1-t)f(x_2)$，}
+\gsqpara{并且 $f(x)=tf(x)+(1-t)f(x)$，进而有 $tf(x)+(1-t)f(x)\leqslant tf(x_1)+(1-t)f(x_2)$，}
+\gsqpara{于是就有 $t(f(x)-f(x_1))\leqslant(1-t)(f(x_2)-f(x))$\gsqstop{} 代入 $t=\dfrac{x_2-x}{x_2-x_1}$，则有 $\dfrac{f(x)-f(x_1)}{x-x_1}\leqslant\dfrac{f(x_2)-f(x)}{x_2-x}$\gsqstop{}}
+\gsqpara{又因为 $x-x_1>0$，$x_2-x>0$，所以 $\dfrac{f(x)-f(x_1)}{x-x_1}\leqslant\dfrac{f(x_2)-f(x_1)}{x_2-x_1}\leqslant\dfrac{f(x_2)-f(x)}{x_2-x}$\gsqstop{}}
+\gsqpara{由于 $f$ 一阶可导，令 $x\to x_1$，$x\to x_2$，则有 $f'(x_1)\leqslant\dfrac{f(x_2)-f(x_1)}{x_2-x_1}\leqslant f'(x_2)$\gsqstop{}}
+\gsqpara{这样就证明了 $f'(x_2)\geqslant f'(x_1)$，即 $f'(x)$ 是非递减的\gsqstop{}}
+\gsqpara{对于凸函数的情形，证明过程类似，这里不再赘述\gsqstop{}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[26]{凹凸性与切线的关系}
+\gsqpara{从几何意义上理解为，凹函数的切线总在曲线下方；凸函数的切线总在曲线上方\gsqstop{}}
+\begin{gsqbox}
+\gsqpara*{设 $f(x)$在区间$I$上可微\gsqstop{} $f(x)$在$I$上是凹函数的充要条件是：$\forall x_1,x_2\in I$，都有}
+\gsqdisp{f(x_2)\geqslant f(x_1)+f'(x_1)(x_2-x_1)}
+\gsqpara*{设 $f(x)$在区间$I$上可导\gsqstop{} $f(x)$在$I$上是凸函数的充要条件是：$\forall x_1,x_2\in I$，都有}
+\gsqdisp{f(x_2)\leqslant f(x_1)+f'(x_1)(x_2-x_1)}
+\end{gsqbox}
+\gsqpara{下面简证一下这个结论\gsqstop{}}
+\gsqpara*{\gsqred{对于必要性：}}
+\gsqpara{由\gsqsuppref{24}，对于凹函数，则有 $f((1-t)x_1+tx_2)\leqslant(1-t)f(x_1)+tf(x_2)$，}
+\gsqpara{设 $t\to0$，$x_2=x_1+h$，代入上式则有，$f(x_1+th)\leqslant(1-t)f(x_1)+tf(x_1+h)$}
+\gsqpara*{整理一下，得到 $f(x_1+th)-f(x_1)\leqslant t\bigl[f(x_1+h)-f(x_1)\bigr]$\gsqstop{}}
+\gsqpara{两边同时除以 $t(t>0)$，于是有 $\dfrac{f(x_1+th)-f(x_1)}{t}\leqslant f(x_1+h)-f(x_1)$\gsqstop{}}
+\gsqpara{令 $t\to0$，由导数定义，$f'(x_1)\cdot h={\displaystyle \lim\limits_{t\to0}}\,\dfrac{f(x_1+th)-f(x_1)}{t}$，进而 $f'(x_1)\cdot h\leqslant f(x_1+h)-f(x_1)$\gsqstop{}}
+\gsqpara{如果 $h=x_2-x_1>0$，则 $f'(x_1)\leqslant\dfrac{f(x_1+h)-f(x_1)}{h}=\dfrac{f(x_2)-f(x_1)}{x_2-x_1}$，}
+\gsqpara*{即 $f(x_2)\geqslant f(x_1)+f'(x_1)(x_2-x_1)$；}
+\gsqpara{如果 $h=x_2-x_1<0$，$f'(x_1)\geqslant\dfrac{f(x_1+h)-f(x_1)}{h}=\dfrac{f(x_2)-f(x_1)}{x_2-x_1}$，}
+\gsqpara*{同样有 $f(x_2)\geqslant f(x_1)+f'(x_1)(x_2-x_1)$\gsqstop{}}
+\gsqpara{刚才两边同时除以 $t$ 时我们假定了 $t>0$，而 $t<0$ 的情形是类似的，可仿照证明，不等号方向最后都能拧成和上面一样的，这里就不再赘述了\gsqstop{}}
+\gsqpara*{\gsqred{对于充分性：}}
+\gsqpara{由 Lagrange 中值定理，$\exists\xi\in(x_1,x_2)$，s.t. $f'(\xi)=\dfrac{f(x_1)-f(x_2)}{x_1-x_2}$\gsqstop{}}
+\gsqpara{由\gsqsuppref{24}，如果 $f$ 是凹的，则有 $f'(x_1)\leqslant f'(\xi)\leqslant f'(x_2)$}
+\gsqpara{于是就有 $f'(x_1)\leqslant\dfrac{f(x_1)-f(x_2)}{x_1-x_2}\leqslant f'(x_2)$，移项即可得到 $f(x_2)\geqslant f(x_1)+f'(x_1)(x_2-x_1)$\gsqstop{}}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{单项选择题\gsqstop{}}
+\gsqgridone{1}{曲线 $y=x^{3}-6x+5$ 在区间 $[0,1]$ 内的特性是（\quad）；}
+\gsqchoices{单调上升，曲线是凹的}{单调上升，曲线是凸的}{单调下降，曲线是凹的}{单调下降，曲线是凸的}
+\gsqgridone{2}{曲线 $y=3x^{5}-10x^{3}-360x$ 的拐点有（\quad）个；}
+\gsqchoices{1}{2}{3}{0}
+\gsqgridone{3}{设 $f(x)$ 有连续的二阶导数，且 $f'(0)=0$，${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{f''(x)}{|x|}=1$，则（\quad）；}
+\gsqchoices{$f(0)$ 是 $f(x)$ 的极大值}{$f(0)$ 是 $f(x)$ 的极小值}{$(0,f(0))$ 是曲线 $y=f(x)$ 的拐点}{以上都不对}
+\gsqgridone{4}{设 $f(x)$ 的导数在 $x=a$ 处连续，又 ${\displaystyle \lim\limits_{x\to a}}\,\dfrac{f'(x)}{x-a}=-1$，则（\quad）\gsqstop{}}
+\gsqchoices{$x=a$ 是 $f(x)$ 的极小值点}{$x=a$ 是 $f(x)$ 的极大值点}{$(a,f(a))$ 是曲线 $y=f(x)$ 的拐点}{$x=a$ 不是曲线 $y=f(x)$ 的极值点，$(a,f(a))$ 也不是曲线 $y=f(x)$ 的拐点}
+\gsqanswer{(1) C；(2) C；(3) B；(4) B}
+\gsqsolutionmark
+\gsqsub{(1)}{$y'=3x^2-6<0$，$y''=6x\geqslant0$，因此曲线在区间内递减，切线斜率递增，为凹函数\gsqstop{}}
+\end{gsqpairstart}
+\gsqsub{(2)}{$y'=15x^4-30x^2-360$，$y''=60x^3-60x=60x(x+1)(x-1)$，穿针可得二阶导变号零点有 3 个，即拐点有 3 个\gsqstop{}}
+\gsqsub{\gsqred{(3)}}{由极限的局部保号性，$\exists\delta>0$，s.t. $\dfrac{f''(x)}{|x|}>0\Rightarrow f''(x)>0\bigl(\text{when }x\in\mathring{U}(0,\delta)\bigr)$}
+\begin{gsqsubflow}
+\gsqeditornote{\gsqred{印象里这题去年高数上期中考试考的原题\gsqstop{}}}
+\gsqpara{这说明 $f$ 在 $x=0$ 附近是凹的\gsqstop{} 并且结合 $f'(0)=0$ 可以知道，$x=0$ 是极小值点\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{这个极限存在且不为零，说明必须满足 $\dfrac00$，因此可推得 $f'(a)=0$\gsqstop{} 接下来还是用局部保号性，考虑两侧极限：}
+\begin{gsqsubflow}
+\gsqpara*{$x\to a^+$，$\exists\delta_1>0$，s.t. $\dfrac{f'(x)}{x-a}<0\Rightarrow f'(x)<0\bigl(\text{when }x\in(a,\delta_1)\bigr)$；}
+\gsqpara*{$x\to a^-$，$\exists\delta_2>0$，s.t. $\dfrac{f'(x)}{x-a}<0\Rightarrow f'(x)>0\bigl(\text{when }x\in(\delta_2,a)\bigr)$}
+\gsqpara{所以 $f(x)$在$x=a$左侧递增，右侧递减，$x=a$ 是极大值点\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{求下列函数图形的凹凸区间及拐点\gsqstop{}}
+\gsqgridtwo{1}{$y=3x^{2}-x^{3}$；}{2}{$y=\dfrac{a^{2}}{a^{2}+x^{2}}$（$a>0$）；}
+\gsqgridtwo{3}{$y=x+x^{\frac{5}{3}}$；}{4}{$y=x+\sin x$；}
+\gsqgridtwo{5}{$y=\ln(1+x^{2})$；}{6}{$y=x\sin(\ln x)$（$x>0$）\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$y'=6x-3x^2$，$y''=6-6x$，易知 $x<1$，$y''>0$，$x>1$，$y''<0$，}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{故凹区间 $(-\infty,1)$，凸区间 $(1,+\infty)$，拐点 $(1,2)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$y'=-\dfrac{2a^2x}{(a^2+x^2)^2}$，$y''=\dfrac{2a^2(3x^2-a^2)}{(a^2+x^2)^3}$，$y''=0\Rightarrow x=\pm\dfrac{a}{\sqrt3}$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{易知 $|x|<\dfrac{a}{\sqrt3}$，$y''<0$；$|x|>\dfrac{a}{\sqrt3}$，$y''>0$，}
+\gsqpara{所以凹区间 $\Bigl(-\infty,-\dfrac{a}{\sqrt3}\Bigr)\cup\Bigl(\dfrac{a}{\sqrt3},+\infty\Bigr)$，凸区间 $\Bigl(-\dfrac{a}{\sqrt3},\dfrac{a}{\sqrt3}\Bigr)$，拐点 $\Bigl(\pm\dfrac{a}{\sqrt3},\dfrac34\Bigr)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$y'=1+\dfrac53x^{\frac23}$，$y''=\dfrac{10}{9}x^{-\frac13}$，易知 $x<0$，$y''<0$；$x>0$，$y''>0$，}
+\begin{gsqsubflow}
+\gsqpara{所以凸区间 $(-\infty,0)$，凹区间 $(0,+\infty)$，拐点 $(0,0)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(4)}{$y'=1+\cos x$，$y''=-\sin x$，易知 $2k\pi<x<\pi+2k\pi$，$y''<0$；\\$\pi+2k\pi<x<2\pi+2k\pi$，$y''>0$，}
+\begin{gsqsubflow}
+\gsqpara{所以凸区间 $(2k\pi,\pi+2k\pi)$，凹区间 $(\pi+2k\pi,2\pi+2k\pi)$，$k\in \mathbb{Z}$，拐点 $(k\pi,k\pi)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{$y'=\dfrac{2x}{1+x^2}$，$y''=\dfrac{2(1+x)(1-x)}{(1+x^2)^2}$，易知 $|x|<1$，$y''>0$；$|x|>1$，$y''<0$，}
+\begin{gsqsubflow}
+\gsqpara{所以凸区间 $(-\infty,-1)\cup(1,+\infty)$，凹区间 $(-1,1)$，拐点 $(\pm1,\ln2)$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(6)}{$y'=\sin\ln x+\cos\ln x$，$y''=\dfrac{\cos\ln x-\sin\ln x}{x}=\dfrac{\sqrt2\cos\bigl(\ln x+\frac{\pi}{4}\bigr)}{x}$}
+\begin{gsqsubflow}
+\gsqpara*{$y''>0\Rightarrow x\in\Bigl({\mathrm{e}}^{2k\pi-\frac34\pi},{\mathrm{e}}^{2k\pi+\frac{\pi}{4}}\Bigr)$，$y''<0\Rightarrow x\in\Bigl({\mathrm{e}}^{2k\pi+\frac{\pi}{4}},{\mathrm{e}}^{2k\pi+\frac{5\pi}{4}}\Bigr)$}
+\gsqpara*{凹区间 $\Bigl({\mathrm{e}}^{2k\pi-\frac34\pi},{\mathrm{e}}^{2k\pi+\frac{\pi}{4}}\Bigr)$，凸区间 $\Bigl({\mathrm{e}}^{2k\pi+\frac{\pi}{4}},{\mathrm{e}}^{2k\pi+\frac{5\pi}{4}}\Bigr)$，拐点 $\Bigl({\mathrm{e}}^{k\pi+\frac{\pi}{4}},(-1)^k\dfrac{\sqrt2}{2}{\mathrm{e}}^{k\pi+\frac{\pi}{4}}\Bigr)$\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{证明：曲线 $y=\dfrac{x-1}{x^{2}+1}$ 有三个拐点位于同一直线上\gsqstop{}}
+\gsqsolutionlead{$y'=\dfrac{-x^2+2x+1}{(x^2+1)^2}$，$y''=\dfrac{2(x+1)\bigl(x-2+\sqrt3\bigr)\bigl(x-2-\sqrt3\bigr)}{(x^2+1)^3}$\gsqstop{}}{令 $y''=0\Rightarrow x=-1$，$x=2\pm\sqrt3$，}
+\end{gsqpairstart}
+\gsqpara{穿针法易观察到二阶导变号零点，即拐点为 $(-1,-1)$，$\Bigl(2\pm\sqrt3,\dfrac{1\pm\sqrt3}{4(2\pm\sqrt3)}\Bigr)$\gsqstop{}}
+\gsqpara{计算任意两点的斜率，验证相等即可证明共线\gsqstop{} $k_1=\dfrac{\frac{1-\sqrt3}{4(2-\sqrt3)}+1}{2-\sqrt3+1}=\dfrac14$，$k_2=\dfrac{\frac{1+\sqrt3}{4(2+\sqrt3)}+1}{2+\sqrt3+1}=\dfrac14$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{讨论摆线 $x=a(t-\sin t)$，$y=a(1-\cos t)$（$a>0$）的凹凸性\gsqstop{}}
+\gsqsolutiondisp{\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\frac{\mathrm{d}y}{\mathrm{d}t}}{\frac{\mathrm{d}x}{\mathrm{d}t}}=\dfrac{\sin t}{1-\cos t}=\cot\dfrac t2}
+\gsqpara*{$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\mathrm{d}}{\mathrm{d}x}\Bigl(\dfrac{\mathrm{d}y}{\mathrm{d}x}\Bigr)=\dfrac{\mathrm{d}\bigl(\cot\frac t2\bigr)}{\mathrm{d}x}=-\dfrac{\csc^2\frac t2}{2a(1-\cos t)}<0$\gsqstop{}所以摆线的每一拱在两尖点之间是凸的\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{证明：曲线 $y=x^{n}$（$n>1$），$y=\mathrm{e}^{x}$，$y=x\ln x$ 在区间 $(0,+\infty)$ 上是凹的；曲线 $y=x^{n}$（$0<n<1$），$y=\ln x$ 在区间 $(0,+\infty)$ 上是凸的\gsqstop{}}
+\gsqsolutionlead{$(x^n)''=n(n-1)x^{n-2}>0$，$({\mathrm{e}}^x)''={\mathrm{e}}^x>0$，$(x\ln x)''=\dfrac1x>0$，所以其在 $(0,+\infty)$ 是凹的\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqpara*{$(x^n)''=n(n-1)x^{n-2}<0$，$(\ln x)''=-\dfrac{1}{x^2}<0$，所以其在 $(0,+\infty)$ 是凸的\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{试确定曲线 $y=ax^{3}+bx^{2}+cx+d$ 中的 $a,b,c,d$，使得曲线在 $x=-2$ 处有水平切线，$(1,-10)$ 为拐点，且点 $(-2,44)$ 在曲线上\gsqstop{}}
+\gsqanswer{$a=1$，$b=-3$，$c=-24$，$d=16$\gsqstop{}}
+\gsqsolutionlead{$y$ 在 $x=-2$ 处有水平切线 $\Rightarrow y'=3ax^2+2bx+c$，$y'(-2)=12a-4b+c=0$，}{}
+\end{gsqpairstart}
+\gsqpara{$(1,-10)$ 为拐点 $\Rightarrow y''=6ax+2b$，$y''(1)=6a+2b=0$，$y(1)=a+b+c+d=-10$，}
+\gsqpara*{曲线过 $(-2,44)\Rightarrow y(-2)=-8a+4b-2c+d=44$，联立 4 个方程，解得 $a=1$，$b=-3$，$c=-24$，$d=16$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{利用曲线的凹凸性，证明下列不等式，并解释其几何意义\gsqstop{}}
+\gsqgridthree{1}{$\dfrac{1}{2}(x^{n}+y^{n})>\left(\dfrac{x+y}{2}\right)^{n}$（$x>0$，$y>0$，$x\neq y$，$n>1$）；}{2}{$\dfrac{\mathrm{e}^{x}+\mathrm{e}^{y}}{2}>\mathrm{e}^{\frac{x+y}{2}}$（$x\neq y$）；}{3}{$x\ln x+y\ln y>(x+y)\ln\dfrac{x+y}{2}$（$x>0$，$y>0$，$x\neq y$）\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{置 $f(x)=x^n(n>1)$，第 5 题已经证明了 $f$ 在 $(0,+\infty)$ 是凹的，于是有}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqdisp{f\Bigl(\dfrac{x+y}{2}\Bigr)<\dfrac{f(x)+f(y)}{2}\Rightarrow\dfrac12(x^n+y^n)>\Bigl(\dfrac{x+y}{2}\Bigr)^n.}
+\end{gsqsubflow}
+\gsqsub{(2)}{置 $f(x)={\mathrm{e}}^x$，第 5 题已经证明了 $f$ 在 $(0,+\infty)$ 是凹的，于是有}
+\begin{gsqsubflow}
+\gsqdisp{f\Bigl(\dfrac{x+y}{2}\Bigr)<\dfrac{f(x)+f(y)}{2}\Rightarrow\dfrac12({\mathrm{e}}^x+{\mathrm{e}}^y)>{\mathrm{e}}^{\frac{x+y}{2}}\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{置 $f(x)=x\ln x$，第 5 题已经证明了 $f$ 在 $(0,+\infty)$ 是凹的，于是有}
+\begin{gsqsubflow}
+\gsqdisp{f\Bigl(\dfrac{x+y}{2}\Bigr)<\dfrac{f(x)+f(y)}{2}\Rightarrow x\ln x+y\ln y>(x+y)\ln\dfrac{x+y}{2}\gsqstop{}}
+\gsqpara{本题的 3 个函数都是凹的，其几何意义就是在函数图像上任意两点之间的线段位于图像的上方\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\gsqquestion{8}{求函数 $y=x^{4}(12\ln x-7)$ 图形的凹凸区间及拐点\gsqstop{}}
+\gsqsolutionlead{$y'=4x^3(12\ln x-7)+12x^3$，$y''=144x^2\ln x$ 显然 $(0,1)$ 是凸的，$(1,+\infty)$ 是凹的，拐点 $(1,-7)$\gsqstop{}}{}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{求函数 $y=(x+1)^{4}+\mathrm{e}^{x}$ 图形的凹凸区间及拐点\gsqstop{}}
+\gsqsolutionlead{$y'=4(x+1)^3+{\mathrm{e}}^x$，$y''=12(x+1)^2+{\mathrm{e}}^x>0$，因此没有拐点，$\mathbb{R}$ 上为凹的\gsqstop{}}{}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{设 $y=f(x)$ 在 $x=x_{0}$ 的某邻域内具有三阶连续导数，如果 $f''(x_{0})=0$，而 $f'''(x_{0})\neq 0$，试问 $(x_{0},f(x_{0}))$ 是否为拐点？为什么？}
+\gsqsolutionlead{$f'''(x_0)={\displaystyle \lim\limits_{x\to x_0}}\,\dfrac{f''(x)-f''(x_0)}{x-x_0}={\displaystyle \lim\limits_{x\to x_0}}\,\dfrac{f''(x)}{x-x_0}=k$\gsqstop{}}{假设 $k>0$，则由局部保号性，}
+\end{gsqpairstart}
+\gsqpara*{$\exists\delta_1>0$，s.t. $f''(x)>0(\text{when }x\in(x_0,x_0+\delta_1))$，$\exists\delta_2>0$，s.t. $f''(x)<0(\text{when }x\in(x_0-\delta_2,x_0))$}
+\gsqpara{这说明 $x=x_0$ 是二阶导的变号零点，所以为拐点\gsqstop{} 对于 $k<0$ 的情形证明类似\gsqstop{}}
+\end{gsqpairstart}

@@ -1,0 +1,234 @@
+% !TEX root = ../../preview/xiti4-5.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 4-5 —— 教材 p.265–266（物理页 279–280）
+%% 习题 4-5 —— 参考 PDF p155 下半–p164 上半
+\gsqsection{1}{4-5}{By.wjz}
+\gsqeditor{本节进一步介绍了几种类型的不定积分的积法，主要讲述了有理函数的积分以及如何将满足条件的积分化为有理函数的积分\gsqstop{} \gsqred{对于这些积分类型教材已经归纳总结得十分完善，建议大家好好熟读课本\gsqstop{}}}
+\gsqindentpara{有理函数积分这里稍微麻烦一些的地方就是分式的裂项，教材介绍了分式裂项的形式，以及如何用待定系数法、极限法、赋值法(包括赋复数)求系数\gsqstop{} 教材对于裂项形式的阐述有些太严谨了，大家啃起来可能稍费力，这里直接给大家说省流版：}
+\gsqindentpara{首先介绍有理函数、真分式和假分式的概念\gsqstop{} 有理函数是一个分式，分子分母都是多项式函数\gsqstop{} 类比我们小学就学过的真分数和假分数的概念，\gsqred{真分式就是分子最高次数低于分母的有理函数；假分式就是分子最高次数等于或高于分母的有理函数\gsqstop{}}对于有理函数的拆解，\gsqred{如果是假分式，我们需要先用长除法拆成多项式和真分式，然后再对真分式裂项\gsqstop{}}}
+\gsqindentpara{需要裂项的真分式一般形如}
+\gsqdisp{\frac{r(x)}{(x-A)^p(x^2+Mx+N)^q}}
+\gsqindentpara{这里\gsqred{分母必须因式分解完全}，即在实数范围内不能再因式分解\gsqstop{}}
+\gsqindentpara{对于上述的真分式，需要拆解成}
+\gsqdisp{\frac{a_1}{x-A}+\frac{a_2}{(x-A)^2}+\cdots+\frac{a_p}{(x-A)^p}+\frac{b_1x+c_1}{x^2+Mx+N}+\frac{b_2x+c_2}{(x^2+Mx+N)^2}+\cdots+\frac{b_qx+c_q}{(x^2+Mx+N)^q}}
+\gsqindentpara{这里的 $a_k,b_k,c_k$ 是我们要求的待定系数，可以通过前面提到的方法求出\gsqstop{}}
+\gsqindentpara{不过，待定系数法还是太麻烦了，希望大家不到万不得已不要用，\gsqred{建议大家把下面要介绍的留数法、极限法、赋值法结合起来用\gsqstop{}}}
+\par\gsqclearwrap
+\begin{gsqconclusion}[37]{留数法求有理函数的待定系数}
+\gsqpara{我们直接以具体例子讲解怎么使用留数法快速确定待定系数\gsqstop{}}
+\gsqsuppexample{01}{教材例 5.4}{$\dm{R(x)=\dfrac{x^4+x^3+3x^2-1}{(x^2+1)^2(x-1)}}$}
+\gsqpara{注意到分子最高为 4 次，分母最高为 5 次，是真分式，所以它可以拆成如下形式：}
+\gsqdisp{\frac{x^4+x^3+3x^2-1}{(x^2+1)^2(x-1)}=\frac{a_1}{x-1}+\frac{b_1x+c_1}{x^2+1}+\frac{b_2x+c_2}{(x^2+1)^2}}
+\gsqpara{接下来我们先求 $a_1$\gsqstop{} 等式两边同乘 $(x-1)$，得到}
+\gsqdisp{\frac{x^4+x^3+3x^2-1}{(x^2+1)^2}=a_1+\frac{b_1x+c_1}{x^2+1}(x-1)+\frac{b_2x+c_2}{(x^2+1)^2}(x-1)}
+\gsqpara{此时如果我们令 $x=1$，右边就只剩 $a_1$ 了，左边直接就是 $a_1$ 的值，所以很快就可以得到}
+\gsqdisp{a_1=\frac{1^4+1^3+3\cdot1^2-1}{(1^2+1)^2}=1.}
+\gsqpara{熟练了以后，\gsqred{可以直接把 $\mathrm{LHS}$ 的 $x-1$ 挡上，再令 $x=1$}即可直接算出 $a_1$ 的值\gsqstop{}}
+\gsqpara{同理，如果要求 $b_2,c_2$，等式两边同乘 $(x^2+1)^2$，得到}
+\gsqdisp{\frac{x^4+x^3+3x^2-1}{x-1}=\frac{a_1}{x-1}(x^2+1)^2+(b_1x+c_1)(x^2+1)+b_2x+c_2}
+\gsqpara{此时令 $x=i$，$\mathrm{RHS}=b_2i+c_2$，$\mathrm{LHS}=\dfrac{i^4+i^3+3i^2-1}{i-1}=\dfrac{-i-3}{i-1}\xlongequal{\text{有理化}}1+2i$\gsqstop{}}
+\gsqpara{此时两侧复数相等，则实部虚部对应相等，进而就有 $b_2=2$，$c_2=1$\gsqstop{}}
+\gsqpara{有的同学要问了，为啥刚才不乘以 $(x^2+1)$ 求 $b_1,c_1$？这是因为如果这样就会出现}
+\gsqdisp{\frac{x^4+x^3+3x^2-1}{(x^2+1)(x-1)}=\frac{1}{x-1}(x^2+1)+b_1x+c_1+\frac{2x+1}{x^2+1}}
+\gsqpara{直接令 $x=i$ 分母会无意义，那么此时就可以用\gsqred{赋值法}求 $c_1$，令 $x=0$，则可以得到 $1=-1+c_1+1\Rightarrow c_1=1$\gsqstop{}}
+\gsqpara{最后求 $b_1$，可以用\gsqred{极限法}，在上述等式两边除以 $x$，得到}
+\gsqdisp{\frac{x^4+x^3+3x^2-1}{x(x^2+1)(x-1)}=\frac{1}{x(x-1)}(x^2+1)+b_1+\frac{c_1}{x}+\frac{2x+1}{x(x^2+1)}}
+\gsqpara{令 $x\to\infty$，抓大头就可以得到 $1=b_1+1\Rightarrow b_1=0$\gsqstop{}}
+\gsqpara{综上，$\dm{\dfrac{x^4+x^3+3x^2-1}{(x^2+1)^2(x-1)}=\dfrac{1}{x-1}+\dfrac{1}{x^2+1}+\dfrac{2x+1}{(x^2+1)^2}}$\gsqstop{}}
+\gsqpara{总的来说，\gsqred{结合使用留数法、赋值法和极限法}会比单纯用待定系数法快很多，但前提是大家要掌握方法的思路以及基本的抓大头方法\gsqstop{}}
+\gsqpara{接下来的习题中我不会详细写明这些有理函数是怎么裂项的，只给出裂项的结果，相信大家已经学会怎么裂项了\gsqstop{}\gsqgrayA{(再说了考试真出有理函数积分你不写裂项过程他又不会扣你分，你就说你是当代拉马努金注意力惊人式子都是我一眼瞪出来的不就好了)}}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{求下列不定积分\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\int\frac{x^{3}}{x-1}\,\mathrm{d}x}$；}{2}{$\dm{\int\frac{x^{5}+x^{4}-8}{x^{3}-x}\,\mathrm{d}x}$；}
+\gsqgridtwo{3}{$\dm{\int\frac{2x+3}{x^{2}+3x-10}\,\mathrm{d}x}$；}{4}{$\dm{\int\frac{\mathrm{d}x}{x^{3}+1}}$；}
+\gsqgridtwo{5}{$\dm{\int\frac{x}{(x+1)(x+2)(x+3)}\,\mathrm{d}x}$；}{6}{$\dm{\int\frac{x^{2}+1}{(x+1)^{2}(x-1)}\,\mathrm{d}x}$；}
+\gsqgridtwo{7}{$\dm{\int\frac{1}{x(x^{2}+1)}\,\mathrm{d}x}$；}{8}{$\dm{\int\frac{1}{x^{4}+1}\,\mathrm{d}x}$；}
+\gsqgridtwo{9}{$\dm{\int\frac{x-2}{(2x^{2}+2x+1)^{2}}\,\mathrm{d}x}$；}{10}{$\dm{\int\frac{x}{x^{3}-3x+2}\,\mathrm{d}x}$；}
+\gsqgridtwo{11}{$\dm{\int\frac{1}{5-3\cos x}\,\mathrm{d}x}$；}{12}{$\dm{\int\frac{1}{2+\sin^{2}x}\,\mathrm{d}x}$；}
+\gsqgridtwo{13}{$\dm{\int\frac{1}{1+\tan x}\,\mathrm{d}x}$；}{14}{$\dm{\int\frac{1}{2+\sin x}\,\mathrm{d}x}$；}
+\gsqgridtwo{15}{$\dm{\int\frac{1}{1+\sin x+\cos x}\,\mathrm{d}x}$；}{16}{$\dm{\int\frac{1}{2\sin x-\cos x+5}\,\mathrm{d}x}$；}
+\gsqgridtwo{17}{$\dm{\int\frac{1}{\cos^{4}x}\,\mathrm{d}x}$；}{18}{$\dm{\int\frac{1}{\sin^{3}x\cos^{5}x}\,\mathrm{d}x}$；}
+\gsqgridtwo{19}{$\dm{\int\frac{1}{\sqrt{x}+\sqrt[3]{x}}\,\mathrm{d}x}$；}{20}{$\dm{\int\frac{1}{\sqrt{x}\,(1+\sqrt[4]{x})^{3}}\,\mathrm{d}x}$；}
+\gsqgridtwo{21}{$\dm{\int\sqrt{\frac{1-x}{1+x}}\cdot\frac{1}{x}\,\mathrm{d}x}$；}{22}{$\dm{\int\frac{\mathrm{d}x}{\sqrt[3]{(x+1)^{2}(x-1)^{4}}}}$；}
+\gsqgridone{23}{$\dm{\int\frac{\cos x-\sin x}{\cos x+2\sin x}\,\mathrm{d}x}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{这是假分式，先用长除法拆解成多项式和真分式后再裂项\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqleftdisp{\mathrm{HS}=\int\Bigl(x^2+x+1+\frac{1}{x-1}\Bigr)\mathrm{d}x=\frac{x^3}{3}+\frac{x^2}{2}+x+\ln|x-1|+C.}
+\end{gsqsubflow}
+\gsqsub{(2)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=\int\Bigl(x^2+x+1+\frac{8}{x}-\frac{3}{x-1}-\frac{4}{x+1}\Bigr)\mathrm{d}x\\&=\frac{x^3}{3}+\frac{x^2}{2}+x+8\ln|x|-3\ln|x-1|-4\ln|x+1|+C.\end{aligned}}}
+\gsqsub{(3)}{$\displaystyle \mathrm{HS}=\int\frac{\mathrm{d}(x^2+3x-10)}{x^2+3x-10}=\ln|x^2+3x-10|+C.$}
+\gsqsub{(4)}{注意到 $x=-1$ 是 $1+x^3=0$ 的一根，所以 $1+x^3=(x+1)(Ax^2+Bx+C)$，剩下的那个因式可以通过长除法、立方和公式或待定系数来解决\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\int\frac{1}{(x+1)(x^2-x+1)}\mathrm{d}x=\int\Bigl[\frac{1}{3(x+1)}-\frac{x-2}{3(x^2-x+1)}\Bigr]\mathrm{d}x=\frac{1}{3}\ln|x+1|-\frac{1}{3}\int\frac{x-2}{x^2-x+1}\mathrm{d}x\\&=\frac{1}{3}\ln|x+1|-\frac{1}{6}\int\frac{\mathrm{d}(x^2-x+1)}{x^2-x+1}\mathrm{d}x+\frac{1}{2}\int\frac{\mathrm{d}x}{\bigl(x-\frac{1}{2}\bigr)^2+\bigl(\frac{\sqrt{3}}{2}\bigr)^2}\\&=\frac{1}{3}\ln|x+1|-\frac{1}{6}\ln(x^2-x+1)+\frac{\sqrt{3}}{3}\arctan\frac{2x-1}{\sqrt{3}}+C.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(5)}{$\displaystyle \mathrm{HS}=\int\Bigl[-\frac{1}{2(x+1)}+\frac{2}{x+2}-\frac{3}{2(x+3)}\Bigr]\mathrm{d}x=-\frac{1}{2}\ln|x+1|+2\ln|x+2|-\frac{3}{2}\ln|x+3|+C.$}
+\gsqsub{(6)}{$\displaystyle \mathrm{HS}=\int\Bigl[-\frac{1}{(x+1)^2}+\frac{1}{2(x+1)}+\frac{1}{2(x-1)}\Bigr]\mathrm{d}x=\frac{1}{x+1}+\frac{1}{2}\ln|x+1|+\frac{1}{2}\ln|x-1|+C.$}
+\gsqsub{(7)}{$\displaystyle \mathrm{HS}=\int\Bigl(\frac{1}{x}-\frac{x}{x^2+1}\Bigr)\mathrm{d}x=\ln|x|-\frac{1}{2}\int\frac{\mathrm{d}x^2}{x^2+1}=\ln|x|-\frac{1}{2}\ln|x^2+1|+C.$}
+\gsqsub{(8)}{下面用组合积分法和其他方法计算\gsqstop{}}
+\gsqeditornote{这题是老钓鱼题了，绝对是积分小白杀手，看着挺简单的被积函数其实积起来很难，不过放心，考试不会考这种题\gsqstop{} 没记错的话这应该是课上组合积分法的例题\gsqstop{}}
+\begin{gsqsubflow}
+\gsqmethod{法一：组合积分法}
+\gsqpara{组合积分法的思想是通过两个与原积分结构相似的、且容易计算的积分的加减运算，避免了直接计算原积分\gsqstop{} 对于组合积分的构造经验和技巧性比较强，需要大家自己悟，一般而言是构造共轭式、对偶式等\gsqstop{}}
+\gsqdisp{I_1\coloneqq \int\frac{1+x^2}{1+x^4}\mathrm{d}x\,,\ I_2\coloneqq \int\frac{x^2-1}{1+x^4}\mathrm{d}x\,,\ I_1-I_2=2\int\frac{1}{1+x^4}\mathrm{d}x.}
+\gsqdisp{\begin{gathered}
+I_1=\int\frac{1+x^2}{1+x^4}\mathrm{d}x=\int\frac{1+\frac{1}{x^2}}{x^2+\frac{1}{x^2}}\mathrm{d}x=\int\frac{\mathrm{d}\bigl(x-\frac{1}{x}\bigr)}{\bigl(x-\frac{1}{x}\bigr)^2+2}=\frac{1}{\sqrt{2}}\arctan\frac{x-\frac{1}{x}}{\sqrt{2}}+C_1;\\
+I_2=\int\frac{x^2-1}{1+x^4}\mathrm{d}x=\int\frac{1-\frac{1}{x^2}}{x^2+\frac{1}{x^2}}\mathrm{d}x=\int\frac{\mathrm{d}\bigl(x+\frac{1}{x}\bigr)}{\bigl(x+\frac{1}{x}\bigr)^2-2}=\frac{1}{\sqrt{2}}\ln\Bigl|\frac{x+\frac{1}{x}-\sqrt{2}}{x+\frac{1}{x}+\sqrt{2}}\Bigr|+C_2;\\
+\text{所以}\int\frac{\mathrm{d}x}{1+x^4}=\frac{I_1-I_2}{2}=\frac{\sqrt{2}}{4}\arctan\frac{x-\frac{1}{x}}{\sqrt{2}}-\frac{\sqrt{2}}{8}\ln\Bigl|\frac{x+\frac{1}{x}-\sqrt{2}}{x+\frac{1}{x}+\sqrt{2}}\Bigr|+C.
+\end{gathered}}
+\gsqmethod{法二：有理函数积分}
+\gsqpara{正常来说 $1+x^4$ 已经无法继续因式分解下去了，不过为了裂项也可以 en 分解出来\gsqstop{}}
+\gsqpara{利用欧拉公式，不难注意到 $1+x^{2n}=0$ 的 $2n$ 个根为}
+\gsqdisp{x_k={\mathrm{e}}^{i\frac{2k-1}{2n}\pi}=\cos\frac{2k-1}{2n}\pi+i\sin\frac{2k-1}{2n}\pi,\ k=1,2,\cdots,2n.}
+\gsqpara{显然有 $|x_k|=1$，$x_k^{2n}={\mathrm{e}}^{i(2k-1)\pi}=\cos(2k-1)\pi=-1$\gsqstop{}}
+\gsqdisp{x_k=x_{2n-k+1},\ x_k\cdot\overline{x}_k=1,\ x_k+\overline{x}_k=2\cos\frac{2k-1}{2n}\pi.}
+\gsqpara{经过上述推导，我们实际上可以求出更一般的 $\dm{\int\frac{1}{1+x^n}\mathrm{d}x}$\gsqstop{}}
+\gsqpara{回到本题，这属于上述积分的一个简单情形\gsqstop{}}
+\gsqpara{由此我们可以得到 $1+x^4=0$ 的两对共轭复根：}
+\gsqdisp{x_1+x_4=-\sqrt{2},\ x_1x_4=1;\ x_2+x_3=\sqrt{2},\ x_2x_3=1.}
+\gsqpara{所以 $1+x^4=\bigl(x^2-\sqrt{2}x+1\bigr)\bigl(x^2+\sqrt{2}x+1\bigr)$\gsqstop{}}
+\gsqpara{这样就可以用有理函数裂项的方法来积分了，于是}
+\gsqdisp{\frac{1}{1+x^4}=\frac{ax+b}{x^2+\sqrt{2}x+1}+\frac{mx+n}{x^2-\sqrt{2}x+1}}
+\gsqpara{前面讲过怎么确定待定系数了，这里直接给出裂项结果}
+\gsqdisp{\frac{1}{1+x^4}=\frac{\frac{1}{2\sqrt{2}}x+\frac{1}{2}}{x^2+\sqrt{2}x+1}+\frac{-\frac{1}{2\sqrt{2}}x+\frac{1}{2}}{x^2-\sqrt{2}x+1}\gsqstop{}}
+\gsqpara{进而}
+\gsqleftdisp{\begin{aligned}\int\frac{\mathrm{d}x}{1+x^4}&=\frac{1}{2\sqrt{2}}\int\frac{x+\sqrt{2}}{x^2+\sqrt{2}x+1}\mathrm{d}x-\frac{1}{2\sqrt{2}}\int\frac{x-\sqrt{2}}{x^2-\sqrt{2}x+1}\mathrm{d}x\\&=\frac{1}{4\sqrt{2}}\int\frac{2x+\sqrt{2}+\sqrt{2}}{x^2+\sqrt{2}x+1}\mathrm{d}x-\frac{1}{4\sqrt{2}}\int\frac{2x-\sqrt{2}-\sqrt{2}}{x^2-\sqrt{2}x+1}\mathrm{d}x\\&=\frac{1}{4\sqrt{2}}\int\frac{\mathrm{d}(x^2+\sqrt{2}x+1)}{x^2+\sqrt{2}x+1}+\frac{1}{4}\int\frac{\mathrm{d}x}{\bigl(x+\frac{1}{\sqrt{2}}\bigr)^2+\bigl(\frac{1}{\sqrt{2}}\bigr)^2}\\&-\frac{1}{4\sqrt{2}}\int\frac{\mathrm{d}(x^2-\sqrt{2}x+1)}{x^2-\sqrt{2}x+1}+\frac{1}{4}\int\frac{\mathrm{d}x}{\bigl(x-\frac{1}{\sqrt{2}}\bigr)^2+\bigl(\frac{1}{\sqrt{2}}\bigr)^2}\\&=\frac{1}{4\sqrt{2}}\ln\frac{x^2+\sqrt{2}x+1}{x^2-\sqrt{2}x+1}+\frac{1}{2\sqrt{2}}\arctan(\sqrt{2}x+1)+\frac{1}{2\sqrt{2}}\arctan(\sqrt{2}x-1)+C.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(9)}{$\dm{\begin{aligned}[t]\mathrm{HS}&=\int\frac{\frac{1}{4}(4x+2)-\frac{5}{2}}{(2x^2+2x+1)^2}\mathrm{d}x=\frac{1}{4}\int\frac{\mathrm{d}(2x^2+2x+1)}{(2x^2+2x+1)^2}-\frac{5}{2}\int\frac{\mathrm{d}x}{(2x^2+2x+1)^2}\\&=-\frac{1}{4(2x^2+2x+1)}-\frac{5}{2}\int\frac{\mathrm{d}x}{(2x^2+2x+1)^2}\end{aligned}}$}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}\int\frac{\mathrm{d}x}{(2x^2+2x+1)^2}&=\frac{1}{4}\int\frac{\mathrm{d}x}{\bigl(x^2+x+\frac{1}{2}\bigr)^2}=\frac{1}{4}\int\frac{\mathrm{d}\bigl(x+\frac{1}{2}\bigr)}{\Bigl[\bigl(x+\frac{1}{2}\bigr)^2+\frac{1}{4}\Bigr]^2}\\&\xlongequal{\text{令 }u=x+\frac{1}{2}}\frac{1}{4}\int\frac{\mathrm{d}u}{\bigl(u^2+\frac{1}{4}\bigr)^2}\\&\xlongequal{\text{令 }u=\frac{1}{2}\tan t}\frac{1}{4}\int\frac{\mathrm{d}\bigl(\frac{1}{2}\tan t\bigr)}{\Bigl[\frac{1}{4}(\tan^2t+1)\Bigr]^2}=2\int\cos^2t\mathrm{d}t=\int(1+\cos2t)\mathrm{d}t\\&=t+\sin t\cos t+C_1=\arctan2u+\frac{2u}{4u^2+1}+C_1=\arctan(2x+1)+\frac{2x+1}{4\bigl(x+\frac{1}{2}\bigr)^2+1}+C_1.\end{aligned}}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&=-\frac{1}{4(2x^2+2x+1)}-\frac{5}{2}\int\frac{\mathrm{d}x}{(2x^2+2x+1)^2}\\&=-\frac{1}{4(2x^2+2x+1)}-\frac{5}{2}\Bigl[\arctan(2x+1)+\frac{2x+1}{4\bigl(x+\frac{1}{2}\bigr)^2+1}+C_1\Bigr]\\&=-\frac{5x+3}{2(2x^2+2x+1)}-\frac{5}{2}\arctan(2x+1)+C.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(10)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=\int\Bigl[\frac{-\frac{2}{9}}{(x+2)}+\frac{\frac{2}{9}x+\frac{1}{9}}{(x-1)^2}\Bigr]\mathrm{d}x=-\frac{2}{9}\ln|x+2|+\frac{1}{9}\int\frac{2x+1}{x^2-2x+1}\mathrm{d}x\\&=-\frac{2}{9}\ln|x+2|+\frac{1}{9}\int\frac{\mathrm{d}(x^2-2x+1)}{x^2-2x+1}+\frac{1}{3}\int\frac{1}{(x-1)^2}\mathrm{d}x\\&=-\frac{2}{9}\ln|x+2|+\frac{2}{9}\ln|x-1|-\frac{1}{3(x-1)}+C=\frac{2}{9}\ln\Bigl|\frac{x-1}{x+2}\Bigr|-\frac{1}{3(x-1)}+C.\end{aligned}}}
+\gsqsub{(11)}{令 $t=\tan\dfrac{x}{2}$，$\cos x=\dfrac{1-t^2}{1+t^2}$，$x=2\arctan t$，$\mathrm{d}x=\dfrac{2}{1+t^2}\mathrm{d}t$\gsqstop{}}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&=\int\frac{1}{5-3\cdot\frac{1-t^2}{1+t^2}}\cdot\frac{2}{1+t^2}\mathrm{d}t=\int\frac{\mathrm{d}t}{1+4t^2}\\&=\frac{1}{2}\int\frac{\mathrm{d}(2t)}{1+(2t)^2}=\frac{1}{2}\arctan2t+C=\frac{1}{2}\arctan\Bigl(2\tan\frac{x}{2}\Bigr)+C.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(12)}{\gsqmethodinline{法一：三角恒等变形}}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&=\int\frac{\sec^2x}{2\sec^2x+\tan^2x}\mathrm{d}x=\int\frac{\mathrm{d}\tan x}{3\tan^2x+2}\\&=\frac{1}{\sqrt{3}}\int\frac{\mathrm{d}\bigl(\sqrt{3}\tan x\bigr)}{\bigl(\sqrt{3}\tan x\bigr)^2+\bigl(\sqrt{2}\bigr)^2}=\frac{1}{\sqrt{6}}\arctan\frac{\sqrt{3}\tan x}{\sqrt{2}}+C.\end{aligned}}
+\gsqmethod{法二：$R(-\cos x,-\sin x)=R(\cos x,\sin x)$，$t=\tan x$\gsqstop{}}
+\gsqpara{令 $t=\tan x$，$\sin x=\dfrac{t}{\sqrt{1+t^2}}$，$\mathrm{d}x=\dfrac{1}{1+t^2}\mathrm{d}t$\gsqstop{}}
+\gsqleftdisp{\mathrm{HS}=\int\frac{1}{2+\frac{t^2}{1+t^2}}\cdot\frac{1}{1+t^2}\mathrm{d}t=\int\frac{1}{2+3t^2}\mathrm{d}t=\frac{1}{\sqrt{6}}\arctan\frac{\sqrt{3}t}{\sqrt{2}}+C=\frac{1}{\sqrt{6}}\arctan\frac{\sqrt{3}\tan x}{\sqrt{2}}+C.}
+\gsqmethod{法三：先降幂，再令 $t=\tan x$，和法二是一样的；如果上来直接万能公式替换则会麻烦一些\gsqstop{}}
+\end{gsqsubflow}
+\gsqsubdisp{(13)}{\displaystyle \mathrm{HS}=\int\frac{\cos x}{\cos x+\sin x}\mathrm{d}x.}
+\begin{gsqsubflow}\gsqpara{这就化为了教材例 5.8 下面归纳的题型\gsqstop{}}\end{gsqsubflow}
+\begin{gsqsubflow}
+\gsqdisp{\text{设}\ \cos x=A(\cos x+\sin x)+B(\cos x+\sin x)'=(A+B)\cos x+(A-B)\sin x}
+\gsqpara{解得 $A=B=\dfrac{1}{2}$，所以}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&=\int\frac{\cos x}{\cos x+\sin x}\mathrm{d}x=\frac{1}{2}\int\frac{\cos x+\sin x}{\cos x+\sin x}\mathrm{d}x+\frac{1}{2}\int\frac{\mathrm{d}(\cos x+\sin x)}{\cos x+\sin x}\mathrm{d}x\\&=\frac{x}{2}+\frac{1}{2}\ln|\cos x+\sin x|+C.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(14)}{\gsqmethodinline{法一：三角恒等变形}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\int\frac{\mathrm{d}x}{2+2\sin\frac{x}{2}\cos\frac{x}{2}}=\int\frac{\mathrm{d}\bigl(\frac{x}{2}\bigr)}{\sin^2\frac{x}{2}\bigl(\csc^2\frac{x}{2}+\cot\frac{x}{2}\bigr)}=-\int\frac{\mathrm{d}\cot\frac{x}{2}}{\cot^2\frac{x}{2}+\cot\frac{x}{2}+1}\\&=-\int\frac{\mathrm{d}\bigl(\cot\frac{x}{2}+1\bigr)}{\bigl(\cot\frac{x}{2}+\frac{1}{2}\bigr)^2+\bigl(\frac{\sqrt{3}}{2}\bigr)^2}=-\frac{2}{\sqrt{3}}\arctan\frac{2\cot\frac{x}{2}+1}{\sqrt{3}}+C.\end{aligned}}
+\gsqmethod{法二：万能公式}
+\gsqdisp{\begin{aligned}\mathrm{HS}&\xlongequal{\text{令 }t=\tan\frac{x}{2}}\int\frac{1}{2+\frac{2t}{1+t^2}}\cdot\frac{2}{1+t^2}\mathrm{d}t=\int\frac{\mathrm{d}t}{t^2+t+1}=\int\frac{\mathrm{d}t}{\bigl(t+\frac{1}{2}\bigr)^2+\bigl(\frac{\sqrt{3}}{2}\bigr)^2}\\&\quad=\frac{2}{\sqrt{3}}\arctan\frac{2t+1}{\sqrt{3}}+C=\frac{2}{\sqrt{3}}\arctan\frac{2\tan\frac{x}{2}+1}{\sqrt{3}}+C.\end{aligned}}
+\end{gsqsubflow}
+\gsqsub{(15)}{\gsqmethodinline{法一：三角恒等变形}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\int\frac{\mathrm{d}x}{\cos^2\frac{x}{2}+\sin^2\frac{x}{2}+2\sin\frac{x}{2}\cos\frac{x}{2}+\cos^2\frac{x}{2}-\sin^2\frac{x}{2}}=\frac{1}{2}\int\frac{\mathrm{d}x}{\cos\frac{x}{2}\bigl(\sin\frac{x}{2}+\cos\frac{x}{2}\bigr)}\\&=\frac{1}{2}\int\frac{\sec^2\frac{x}{2}}{\tan\frac{x}{2}+1}\mathrm{d}x=\int\frac{\mathrm{d}\tan\frac{x}{2}}{\tan\frac{x}{2}+1}=\ln\Bigl|\tan\frac{x}{2}+1\Bigr|+C.\end{aligned}}
+\gsqmethod{法二：万能公式}
+\gsqpara{令 $t=\tan\dfrac{x}{2}$，$\sin x=\dfrac{2t}{1+t^2}$，$\cos x=\dfrac{1-t^2}{1+t^2}$，$x=2\arctan t$，$\mathrm{d}x=\dfrac{2}{1+t^2}\mathrm{d}t$\gsqstop{}}
+\gsqleftdisp{\mathrm{HS}=\int\frac{1}{1+\frac{2t}{1+t^2}+\frac{1-t^2}{1+t^2}}\cdot\frac{2}{1+t^2}\mathrm{d}t=\int\frac{\mathrm{d}t}{t+1}=\ln|t+1|+C=\ln\Bigl|\tan\frac{x}{2}+1\Bigr|+C.}
+\end{gsqsubflow}
+\gsqsub{(16)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=\int\frac{\mathrm{d}x}{4\sin\frac{x}{2}\cos\frac{x}{2}+2\sin^2\frac{x}{2}+4}=\int\frac{\sec^2\frac{x}{2}}{4\tan\frac{x}{2}+2\tan^2\frac{x}{2}+4\sec^2\frac{x}{2}}\mathrm{d}x\\&=\int\frac{\mathrm{d}\tan\frac{x}{2}}{2\tan\frac{x}{2}+3\tan^2\frac{x}{2}+2}=\frac{1}{3}\int\frac{\mathrm{d}\tan\frac{x}{2}}{\bigl(\tan\frac{x}{2}+\frac{1}{3}\bigr)^2+\frac{5}{9}}\\&=\frac{1}{\sqrt{5}}\arctan\frac{\tan\frac{x}{2}+\frac{1}{3}}{\frac{\sqrt{5}}{3}}+C=\frac{1}{\sqrt{5}}\arctan\frac{3\tan\frac{x}{2}+1}{\sqrt{5}}+C.\end{aligned}}}
+\gsqpara{用万能公式也行，本质上与上述方法的二倍角一致\gsqstop{}}
+\gsqsub{(17)}{$\displaystyle \mathrm{HS}=\int\sec^4x\mathrm{d}x=\int\sec^2x\cdot\sec^2x\mathrm{d}x=\int(\tan^2x+1)\mathrm{d}\tan x=\frac{\tan^3x}{3}+\tan x+C$}
+\begin{gsqsubflow}
+\gsqeditornote{用万能公式或者 $R(-\cos x,-\sin x)=R(\cos x,\sin x)$，$t=\tan x$ 也可以做(可以试先降次再代换)，但还是希望大家熟练运用 $\sec^2=1+\tan^2$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(18)}{\gsqmethodinline{法一：}}
+\begin{gsqsubflow}
+\gsqleftdisp{\begin{aligned}\mathrm{HS}&=\int\frac{(\sin^2x+\cos^2x)^3}{\sin^3x\cos^3x}\cdot\frac{1}{\cos^2x}\mathrm{d}x=\int\frac{(\sin^2x+\cos^2x)^3}{\sin^3x\cos^3x}\mathrm{d}\tan x\xlongequal{\text{令 }t=\tan x}\int\frac{(t^2+1)^3}{t^3}\mathrm{d}t\\&=\int\Bigl(t^3+3t+\frac{3}{t}+\frac{1}{t^3}\Bigr)\mathrm{d}t=\frac{t^4}{4}+\frac{3}{2}t^2+3\ln|t|-\frac{1}{2t^2}+C\\&=\frac{1}{4}\tan^4x+\frac{3}{2}\tan^2x+3\ln|\tan x|-\frac12\cot^2x+C.\end{aligned}}
+\gsqmethod{法二：}
+\gsqpara{本题属于 $\dm{\int\frac{\mathrm{d}x}{\sin^mx\cos^nx}}$ 问题，直接用万能公式很麻烦，也可参考教材例 5.9 的做法\gsqstop{}}
+\gsqleftdisp{\mathrm{HS}=\int\frac{\sin^2x+\cos^2x}{\sin^3x\cos^5x}\mathrm{d}x=\int\frac{\mathrm{d}x}{\sin x\cos^5x}+\int\frac{\mathrm{d}x}{\sin^3x\cos^3x}=\int\frac{\sin^2x+\cos^2x}{\sin x\cos^5x}\mathrm{d}x+8\int\csc^32x\mathrm{d}x}
+\gsqdisp{\begin{gathered}
+\begin{aligned}\int\frac{\sin^2x+\cos^2x}{\sin x\cos^5x}\mathrm{d}x&=\int\frac{\sin x}{\cos^5x}\mathrm{d}x+\int\frac{\mathrm{d}x}{\sin x\cos^3x}=-\int\frac{\mathrm{d}\cos x}{\cos^5x}+\int\frac{\sin^2x+\cos^2x}{\sin x\cos^3x}\mathrm{d}x\\&=\frac{1}{4}\sec^4x+\int\frac{\sin x}{\cos^3x}\mathrm{d}x+\int\frac{\mathrm{d}x}{\sin x\cos x}=\frac{1}{4}\sec^4x-\int\frac{\mathrm{d}\cos x}{\cos^3x}+2\int\csc2x\mathrm{d}x\\&=\frac{1}{4}\sec^4x+\frac{1}{2}\sec^2x+\ln|\tan x|+C_1.\end{aligned}\\
+\begin{aligned}\mathrm{HS}&=\int\csc^22x\cdot\csc2x\mathrm{d}x=\int(1+\cot^22x)\cdot\csc2x\mathrm{d}x=\int\csc2x\mathrm{d}x+\int\cot^22x\cdot\csc2x\mathrm{d}x\\&=\frac{1}{2}\ln|\tan x|-\frac{1}{2}\int\cot2x\mathrm{d}\csc2x=\frac{1}{2}\ln|\tan x|-\frac{1}{2}\cot2x\csc2x-\int\csc^32x\mathrm{d}x.\end{aligned}\\
+\Rightarrow2\int\csc^32x\mathrm{d}x=\frac{1}{2}\ln|\tan x|-\frac{1}{2}\cot2x\csc2x\Rightarrow\int\csc^32x\mathrm{d}x=\frac{1}{4}\ln|\tan x|-\frac{1}{4}\cot2x\csc2x+C_2.\\
+\text{综上，}\ \mathrm{HS}=\int\frac{\sin^2x+\cos^2x}{\sin x\cos^5x}\mathrm{d}x+8\int\csc^32x\mathrm{d}x=\frac{1}{4}\sec^4x+\frac{1}{2}\sec^2x+3\ln|\tan x|-2\cot2x\csc2x+C.
+\end{gathered}}
+\end{gsqsubflow}
+\gsqsub{(19)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&\xlongequal{\text{令 }t=\sqrt[6]{x}}\int\frac{\mathrm{d}t^6}{t^3+t^2}=6\int\frac{t^5}{t^3+t^2}\mathrm{d}t=6\int\frac{t^3}{t+1}\mathrm{d}t=6\int\Bigl(t^2-t+\frac{t}{t+1}\Bigr)\mathrm{d}t\\&=6\Bigl(\frac{t^3}{3}-\frac{t^2}{2}+\int\frac{t+1-1}{t+1}\mathrm{d}t\Bigr)=2t^3-3t^2+6t-6\ln|t+1|+C\\&=2\sqrt{x}-3\sqrt[3]{x}+6\sqrt[6]{x}-6\ln\bigl(\sqrt[6]{x}+1\bigr)+C.\end{aligned}}}
+\gsqsub{(20)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&\xlongequal{\text{令 }t=\sqrt[4]{x}}\int\frac{4t^3}{t^2(1+t)^3}\mathrm{d}t=4\int\frac{t}{(1+t)^3}\mathrm{d}t=4\Bigl[\int\frac{\mathrm{d}t}{(1+t)^2}-\int\frac{\mathrm{d}t}{(1+t)^3}\Bigr]\\&=4\Bigl[\frac{1}{2(1+t)^2}-\frac{1}{1+t}\Bigr]+C=-\frac{2\bigl(1+2\sqrt[4]{x}\bigr)}{\bigl(1+\sqrt[4]{x}\bigr)^2}+C.\end{aligned}}}
+\gsqsub{(21)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&\xlongequal{\text{令 }t=\sqrt{\frac{1-x}{1+x}}}\int t\cdot\frac{1+t^2}{1-t^2}\mathrm{d}\Bigl(\frac{1-t^2}{1+t^2}\Bigr)=-\int\frac{4t^2}{(1-t^2)(1+t^2)}\mathrm{d}t=\int\Bigl(\frac{2}{1+t^2}-\frac{2}{1-t^2}\Bigr)\mathrm{d}t\\&=2\arctan t-\ln\Bigl|\frac{1+t}{1-t}\Bigr|+C=2\arctan\sqrt{\frac{1-x}{1+x}}-\ln\Bigl|\frac{\sqrt{1-x}+\sqrt{1+x}}{\sqrt{1-x}-\sqrt{1+x}}\Bigr|+C.\end{aligned}}}
+\gsqsub{(22)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=\int\frac{1}{x^2-1}\sqrt[3]{\frac{x+1}{x-1}}\mathrm{d}x\xlongequal{\text{令 }t=\sqrt[3]{\frac{x+1}{x-1}}}\int\frac{t}{\bigl(\frac{t^3+1}{t^3-1}\bigr)^2-1}\cdot\frac{-6t^2}{(t^3-1)^2}\mathrm{d}t\\&=-\frac{3}{2}\int\mathrm{d}t=-\frac{3}{2}t+C=-\frac{3}{2}\sqrt[3]{\frac{x+1}{x-1}}+C.\end{aligned}}}
+\gsqsub{(23)}{本题属于教材例 5.8 归纳的题型\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\cos x-\sin x=A(\cos x+2\sin x)+B(\cos x+2\sin x)'=(A+2B)\cos x+(2A-B)\sin x}
+\gsqdisp{\Rightarrow\begin{dcases}A+2B=1\\2A-B=-1\end{dcases}\Rightarrow\begin{dcases}A=-\frac{1}{5}\\B=\frac{3}{5}\end{dcases}\Rightarrow\cos x-\sin x=-\frac{1}{5}(\cos x+2\sin x)+\frac{3}{5}(\cos x+2\sin x)'}
+\gsqleftdisp{\mathrm{HS}=-\frac{1}{5}\int\frac{\cos x+2\sin x}{\cos x+2\sin x}\mathrm{d}x+\frac{3}{5}\int\frac{\mathrm{d}(\cos x+2\sin x)}{\cos x+2\sin x}=-\frac{1}{5}x+\frac{3}{5}\ln|\cos x+2\sin x|+C.}
+\end{gsqsubflow}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{求下列不定积分\gsqstop{}}
+\gsqgridtwo{1}{$\dm{\int\frac{2\cos x+3\sin x}{\cos x-2\sin x}\,\mathrm{d}x}$；}{2}{$\dm{\int\frac{\sqrt{x}}{1-\sqrt[3]{x}}\,\mathrm{d}x}$；}
+\gsqgridone{3}{$\dm{\int\frac{\sqrt{1+\ln x}}{x\ln x}\,\mathrm{d}x}$；\qquad ${}^{*}$(4) $\dm{\int\frac{x^{11}}{x^{8}+4x^{4}+5}\,\mathrm{d}x}$\gsqstop{}}
+\gsqeditornote{这几个题也太水了，为啥要放在 B 组里？}
+\gsqsolutionmark
+\gsqsub{(1)}{和 1(23)重复了，思路完全一样\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqleftdisp{\mathrm{HS}=-\frac{4}{5}\int\mathrm{d}x-\frac{7}{5}\int\frac{\mathrm{d}(\cos x-2\sin x)}{\cos x-2\sin x}=-\frac{4}{5}x-\frac{7}{5}\ln|\cos x-2\sin x|+C.}
+\end{gsqsubflow}
+\gsqsub{(2)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&\xlongequal{\text{令 }t=x^{\frac{1}{6}}}\int\frac{t^3}{1-t^2}\cdot6t^5\mathrm{d}t=6\int\Bigl[-t^6-t^4-t^2-1+\frac{1}{2(1+t)}-\frac{1}{2(t-1)}\Bigr]\mathrm{d}t\\&=-\frac{6}{7}t^7-\frac{6}{5}t^5-2t^3-6t+3\ln|1+t|-3\ln|t-1|+C\\&=-\frac{6}{7}x^{\frac{7}{6}}-\frac{6}{5}x^{\frac{5}{6}}-2x^{\frac{1}{2}}-6x^{\frac{1}{6}}+3\ln\Bigl|\frac{1+x^{\frac{1}{6}}}{1-x^{\frac{1}{6}}}\Bigr|+C.\end{aligned}}}
+\gsqsub{(3)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&=\int\frac{\sqrt{1+\ln x}}{\ln x}\mathrm{d}\ln x\xlongequal{\text{令 }t=\ln x}\int\frac{\sqrt{1+t}}{t}\mathrm{d}t\xlongequal{\text{令 }u=\sqrt{1+t}}2\int\frac{u^2}{u^2-1}\mathrm{d}u=2\int\frac{u^2-1+1}{u^2-1}\mathrm{d}u\\&=2u+2\int\frac{\mathrm{d}u}{u^2-1}=2u+\ln\Bigl|\frac{u-1}{u+1}\Bigr|+C=2\sqrt{1+\ln x}+\ln\Bigl|\frac{\sqrt{1+\ln x}-1}{\sqrt{1+\ln x}+1}\Bigr|+C.\end{aligned}}}
+\gsqsub{(4)}{\gsqsubmath{\begin{aligned}[t]\mathrm{HS}&\xlongequal{\text{令 }u=x^4}\frac{1}{4}\int\frac{u^2}{u^2+4u+5}\mathrm{d}u=\frac{1}{4}\int\Bigl[1-2\cdot\frac{2u+4}{u^2+4u+5}+3\cdot\frac{1}{(u+2)^2+1}\Bigr]\mathrm{d}u\\&=\frac{1}{4}\bigl[u-2\ln(u^2+4u+5)+3\arctan(u+2)\bigr]+C\\&=\frac{1}{4}\bigl[x^4-2\ln(x^8+4x^4+5)+3\arctan(x^4+2)\bigr]+C.\end{aligned}}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{设 $F(x)$ 是 $f(x)$ 的一个原函数，$F(1)=\frac{\sqrt{2}}{4}\pi$，若当 $x>0$ 时，有 $\dm{f(x)F(x)=\frac{\arctan\sqrt{x}}{\sqrt{x}(1+x)}}$，求 $f(x)$\gsqstop{}}
+\gsqeditornote{颇有考研风格，适合当考试题\gsqstop{}}
+\gsqsolutionmarknote{注意到 $\mathrm{d}F(x)=f(x)\mathrm{d}x$，并且已知等式的右侧可以积出来，所以两边积分，有}
+
+\end{gsqpairstart}
+\gsqdisp{\int f(x)F(x)\mathrm{d}x=\int\frac{\arctan\sqrt{x}}{\sqrt{x}(1+x)}\mathrm{d}x,}
+\gsqdisp{\mathrm{LHS}=\int F(x)\mathrm{d}F(x)=F^2(x)-\int F(x)f(x)\mathrm{d}x\Rightarrow\int F(x)f(x)\mathrm{d}x=\frac{1}{2}F^2(x)\gsqstop{}}
+\gsqdisp{\mathrm{RHS}\xlongequal{\text{令 }t=\sqrt{x}}2\int\frac{\arctan t}{1+t^2}\mathrm{d}t\xlongequal{\text{令 }t=\tan u}2\int u\mathrm{d}u=u^2+C_1=\arctan^2\sqrt{x}+C_1.}
+\gsqpara{所以 $\dfrac{1}{2}F^2(x)=\arctan^2\sqrt{x}+C_1\Rightarrow F^2(x)=2\arctan^2\sqrt{x}+C$\gsqstop{}}
+\gsqpara{由 $F(1)=\dfrac{\sqrt{2}}{4}\pi$，可以解得 $C=0$\gsqstop{} $F^2(x)=2\arctan^2\sqrt{x}\Rightarrow F(x)=\sqrt{2}\arctan\sqrt{x}$\gsqstop{}}
+\gsqpara{故 $f(x)=F'(x)=\dfrac{1}{\sqrt{2x}(1+x)}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{$^{*}$4}{设 $y=y(x)$ 是由 $y^{2}(x-y)=x^{2}$ 所确定的隐函数，求 $\dm{\int\frac{1}{y^{2}}\,\mathrm{d}x}$\gsqstop{}}
+\gsqeditornote{颇有竞赛风格\gsqstop{}}
+\gsqsolutionmarknote{\gsqmethodinline{法一：使用参数方程，转化为对参数 $t$ 的积分(计算量小，但不好想)\gsqstop{}}}
+
+\gsqpara{小结论：若曲线 $f(x,y)=0$ 的自交点为 $(a,b)$，则可以作换元 $y=t(x-a)+b$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{令 $y=tx$，则我们可以用参数方程来表达该曲线，进而求解不定积分\gsqstop{}}
+\gsqpara{代入原始方程，得到曲线的参数方程为 $\begin{dcases}x=\frac{1}{t^2(1-t)}\\y=\frac{1}{t(1-t)}\end{dcases}$\gsqstop{} 所以 $\mathrm{d}x=\dfrac{3t-2}{t^3(1-t)^2}\mathrm{d}t$\gsqstop{}}
+\gsqdisp{\int\frac{1}{y^2}\mathrm{d}x=\int t^2(1-t)^2\cdot\frac{3t-2}{t^3(1-t)^2}\mathrm{d}t=\int\Bigl(3-\frac{2}{t}\Bigr)\mathrm{d}t=3t-2\ln|t|+C=\frac{3y}{x}-2\ln\Bigl|\frac{y}{x}\Bigr|+C.}
+\gsqeditornote{顺便提一句，不知道大家还记不记得 \textbf{2024-2025} 第一次管院高数月考的第 \textbf{22} 题，实际上就需要作这个换元，但考虑到大家才入学，不给换元太绝情了，所以就设置了 2 问做铺垫\gsqstop{}}
+\gsqmethod{法二：转化为极坐标方程(通法，但计算量大，仅提供一种思路)}
+\gsqpara{参数方程的换元需要我们求出自交点，这种往往很难观察到，自交点的计算也稍为复杂，所以用极坐标是一种通法，最后我们只需要把积分化为对 $\theta$ 的积分即可\gsqstop{} 下面只提供一种思路，就不计算了\gsqstop{}}
+\gsqpara{通过代换 $x=r\cos\theta$，$y=r\sin\theta$，我们可以从题干的直角坐标系下的曲线方程中解出}
+\gsqleftdisp{r=r(\theta)=\frac{\cos^2\theta}{\sin^2\theta(\cos\theta-\sin\theta)}.}
+\gsqpara{进而就有 $\begin{dcases}x=r(\theta)\cos\theta,\\y=r(\theta)\sin\theta,\end{dcases}$ 所以 $\mathrm{d}x=\bigl[r'(\theta)\cos\theta-r(\theta)\sin\theta\bigr]\,\mathrm{d}\theta$\gsqstop{}}
+\gsqpara{所以原积分化为}
+\gsqleftdisp{\begin{aligned}
+\int\frac{\mathrm{d}x}{y^2}
+&=\int\frac{r'(\theta)\cos\theta-r(\theta)\sin\theta}{r^2(\theta)\sin^2\theta}\,\mathrm{d}\theta\\
+&=-\int\frac{\cos\theta}{\sin^2\theta}\,\mathrm{d}\Bigl(\frac{1}{r(\theta)}\Bigr)-\int\frac{\mathrm{d}\theta}{r(\theta)\sin\theta}.
+\end{aligned}}
+\gsqpara{第一项可以分部积分，}
+\gsqleftdisp{\begin{aligned}
+\int\frac{\cos\theta}{\sin^2\theta}\,\mathrm{d}\Bigl(\frac{1}{r(\theta)}\Bigr)
+&=\frac{\cos\theta}{r(\theta)\sin^2\theta}+\int\frac{\sin^2\theta+2\cos^2\theta}{r(\theta)\sin^3\theta}\,\mathrm{d}\theta\\
+&=\frac{\cos\theta-\sin\theta}{\cos\theta}+\int\frac{(\sin^2\theta+2\cos^2\theta)(\cos\theta-\sin\theta)}{\sin\theta\cos^2\theta}\,\mathrm{d}\theta.
+\end{aligned}}
+\gsqpara{第二项正常算，}
+\gsqleftdisp{\begin{aligned}
+\int\frac{\mathrm{d}\theta}{r(\theta)\sin\theta}
+&=\int\frac{\sin\theta(\cos\theta-\sin\theta)}{\cos^2\theta}\,\mathrm{d}\theta\\
+&=\int(\tan\theta-\tan^2\theta)\,\mathrm{d}\theta.
+\end{aligned}}
+\gsqpara{解出原积分 $\dm{\int\frac{\mathrm{d}x}{y^2}=f(\theta)}$，之后把式子里面的 $\theta$ 还原回 $x,y$ 就可以了\gsqstop{}}
+\end{gsqpairstart}

@@ -1,0 +1,307 @@
+% !TEX root = ../../preview/xiti6-4.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 6-4 —— 参考 PDF p.269 中部–p.279 中部
+\gsqsection{1}{6-4}{By.wjz}
+\gsqeditor{本节介绍平面和直线，是\gsqred{考试常考的题型\gsqstop{} 平面的方程}可类比我们中学学过的直线方程，\gsqred{分为点法式、一般式}和三点式(用的很少)；直线的方程分为\gsqred{点向式、一般式、参数式}、两点式\gsqstop{}}
+\gsqindentpara{考试经常考察对于平面与平面、平面与直线、直线与直线之间的位置关系，例如直线之间或平面之间的平行、垂直、重合关系；直线与平面之间的属于、垂直关系；点到平面的距离、平面与平面的距离和夹角、异面直线的距离和夹角等\gsqstop{} 教材和课后习题对于上述内容给出了很多公式，但都不必记忆\gsqstop{} \gsqred{我们只需要把直线与平面的关系都转化为直线的方向向量与平面的法向量之间的关系}即可，因为向量之间的运算是我们中学就很熟悉的\gsqstop{} 因此，\gsqred{如果给出任意形式的直线或平面的方程，你需要能识别出它们的“特征向量”是什么\gsqstop{}}(直线一般考察方向向量，而平面一般考察法向量)}
+\gsqindentpara{对于平面而言，找法向量是十分简单的\gsqstop{} 无论平面的方程以何种形式给出，我们都先把它化成一般式 $Ax+By+Cz+D=0$，那么此时未知数前的系数就是平面的法向量，即 $\vec n=\{A,B,C\}$\gsqstop{} 另外，\gsqred{平面平行于哪个轴，方程就不含有哪个变量；如果经过原点，则不包含常数项\gsqstop{}}}
+\gsqindentpara{对于直线而言，找方向向量需要大家熟悉直线的点向式、一般式、参数式方程的意义\gsqstop{} 对于点法式和参数式，本质上都是已知直线的方向向量和一点；也就是说，给定方向向量 $\vec s=\{m,n,p\}$ 和直线上一点 $(x_0,y_0,z_0)$，下面两个方程是等价的：}
+\gsqdisp{\frac{x-x_0}{m}=\frac{y-y_0}{n}=\frac{z-z_0}{p}:=t\Rightarrow\begin{dcases}x=mt+x_0\\y=nt+y_0\\z=pt+z_0\end{dcases}}
+\gsqindentpara{所以，若要从点向式和参数式方程里找到直线的方向向量，看分母或者参数前的系数即可\gsqstop{}}
+\gsqindentpara{若直线以一般式给出，而直线的一般式的几何意义就是两个平面的交线，因此我们只需要找到同时垂直于这两个平面的法向量的向量就是直线的方向向量(通过简单画图，容易知道它一定与直线平行)，这就需要我们会找平面的法向量，并且会用到叉积\gsqstop{}}
+\gsqdisp{s:\begin{dcases}A_1x+B_1y+C_1z=D_1\\A_2x+B_2y+C_2z=D_2\end{dcases}\Rightarrow\overrightarrow{n_1}=\{A_1,B_1,C_1\},\ \overrightarrow{n_2}=\{A_2,B_2,C_2\}}
+\gsqindentpara{从而 $\vec s=\overrightarrow{n_1}\times\overrightarrow{n_2}$\gsqstop{}}
+\gsqindentpara{有时我们需要研究特定的题型(比如直线相交、旋转曲面等问题)，需要\gsqred{将直线从一个形式的方程化成另外一种形式的方程\gsqstop{}}点向式与参数式的互化上面已经提到过，这里不再赘述，下面简单说一下点向式与一般式的互化：}
+\gsqdisp{\frac{x-x_0}{m}=\frac{y-y_0}{n}=\frac{z-z_0}{p}\Leftrightarrow\begin{dcases}\frac{x-x_0}{m}=\frac{y-y_0}{n}\\\frac{y-y_0}{n}=\frac{z-z_0}{p}\end{dcases}\Leftrightarrow\begin{dcases}n(x-x_0)=m(y-y_0)\\p(y-y_0)=n(z-z_0)\end{dcases}}
+\gsqindentpara{很简单吧\gsqstop{} 点向式本质是一个连等式，可以等价为两个方程的方程组，稍微整理一下就可以得到一般式\gsqstop{}}
+\gsqindentpara{此外，本节还介绍了平面束方程的概念\gsqstop{} \gsqred{平面束方程对于解决投影或交线问题十分有用\gsqstop{}}但要注意，平面束方程不能表示参数后面那个平面\gsqstop{}}
+\gsqindentpara{举个例子，以一般式给出直线方程 $\begin{cases}x+y+4z=5\\x+4y+z=9\end{cases}$，它的平面束表示经过这条直线的所有平面的集合\gsqstop{} 平面束方程有两种设法：}
+\gsqindentpara{第一种是引入一个参数，即 $(x+y+4z-5)+\lambda(x+4y+z-9)=0$，此时平面束不能表示参数 $\lambda$ 后面那个平面，即这个平面束\gsqred{不包含} $x+4y+z=9$；}
+\gsqindentpara{第二种是引入两个参数，即 $\mu(x+y+4z-5)+\lambda(x+4y+z-9)=0$，此时直线一般是方程中的两个平面，平面束都不包含\gsqstop{}}
+
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{单项选择题\gsqstop{}}
+\gsqgridone{1}{过点 $A(1,-5,1)$ 及 $B(3,2,-2)$ 且平行于 $y$ 轴的平面方程为（\quad）\gsqstop{}}
+\gsqchoices{$3x+2z-5=0$}{$2x+3z-5=0$}{$3x-2z+13=0$}{$2x-3z+1=0$}
+\gsqgridone{2}{经过已知点 $A(1,-1,4)$ 和直线 $\dm{\frac{x+1}{2}=\frac{y}{5}=\frac{z-1}{1}}$ 的平面方程为（\quad）\gsqstop{}}
+\gsqchoices{$3x+3y-z+4=0$}{$3x-6y-4z+7=0$}{$x-y-z+2=0$}{$4x-y-3z+7=0$}
+\gsqgridone{3}{已知直线 $\dm{\frac{x}{2}=\frac{y+2}{-2}=\frac{z-1}{1}}$ 与直线 $\dm{\frac{x-1}{4}=\frac{y-3}{n}=\frac{z+1}{-2}}$ 垂直，则 $n=$（\quad）\gsqstop{}}
+\gsqchoices{$1$}{$2$}{$3$}{$4$}
+\gsqgridone{4}{平面 $x+2y-z+3=0$ 与空间直线 $\dm{\frac{x-1}{3}=\frac{y+1}{-1}=\frac{z-2}{1}}$ 的位置关系是（\quad）\gsqstop{}}
+\gsqchoices{互相垂直}{互相平行但直线不在平面上}{既不平行也不垂直}{直线在平面上}
+\gsqgridone{5}{已知两直线 $\dm{\frac{x-4}{2}=\frac{y+1}{3}=\frac{z+2}{5}}$ 和 $\dm{\frac{x+1}{-3}=\frac{y-1}{2}=\frac{z-3}{4}}$，则它们是（\quad）\gsqstop{}}
+\gsqchoices{两条相交的直线}{两条异面直线}{两条平行但不重合的直线}{两条重合的直线}
+\gsqanswer{(1) A；(2) D；(3) C；(4) D；(5) B}
+\gsqsolutionmark
+\gsqsub{(1)}{设所求平面的一般式方程，代入两个已知点的坐标\gsqstop{}}
+\gsqeditornote{作为一个小题，挨个试选项就可以了，但还是要学会如何正经去做\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{平面平行于 $y$ 轴，从而不含 $y$，设 $Ax+Cz+D=0(C\neq0)$，代入 $A,B$ 坐标，得到}
+\gsqdisp{\begin{dcases}A+C+D=0 & \gsqrefnumcircle{1}\\3A-2C+D=0 & \gsqrefnumcircle{2}\end{dcases}}
+\gsqpara{这个方程组有 $3$ 个未知数，$2$ 个方程，自由度为 $1$，是不定方程，有无数组解，但可以进行约分：}
+\gsqpara{\gsqrefnumcircle{1}$-$\gsqrefnumcircle{2}，得到}
+\gsqdisp{2A-3C=0\Rightarrow A=\frac{3}{2}C}
+\gsqpara{代入\gsqrefnumcircle{1}，用 $C$ 表示 $D$，得到}
+\gsqdisp{\frac{3}{2}C+C+D=0\Rightarrow D=-\frac{5}{2}C}
+\gsqpara{所以原方程化为}
+\gsqdisp{\frac{3}{2}Cx+Cz-\frac{5}{2}C=0\Rightarrow3x+2z-5=0}
+\end{gsqsubflow}
+\gsqsub{(2)}{由题，该平面过已知直线，所以直线的方向向量 $\{2,5,1\}$ 就在平面内\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{平面方程 $x,y,z$ 前的系数就是平面的法向量分量，因此只需要找选项中哪个平面的法向量与方向向量垂直即可，只有 D 符合题意\gsqstop{} 如果要正经做的话应如下：}
+\gsqpara{已知直线显然过 $(-1,0,1)$，方向向量为 $\{2,5,1\}$，设平面方程 $Ax+By+Cz+D=0$，}
+\gsqpara{则平面的法向量为 $\{A,B,C\}$\gsqstop{} 由于平面过直线，所以直线的方向向量在平面内，而方向向量与平面的法向量垂直，故有 $\{2,5,1\}\cdot\{A,B,C\}=2A+5B+C=0$}
+\gsqpara{再将过的两个已知点代入，则有 $\begin{cases}A-B+4C+D=0\\-A+0B+C+D=0\end{cases}$}
+\gsqpara{同上一题，$4$ 个未知数，$3$ 个方程，自由度为 $1$，可以用 $1$ 个变量表示其他 $3$ 个变量，代入到平面方程再约分即为所求，这里不再赘述\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{直线与直线垂直转化为方向向量之间的垂直关系\gsqstop{} $\{2,-2,1\}\cdot\{4,n,-2\}=0\Rightarrow n=3$}
+\gsqsub{(4)}{本题空间直线方向向量 $\{3,-1,1\}$，平面法向量 $\{1,2,-1\}$，显然方向向量与法向量垂直，所以直线在面上或直线与平面平行\gsqstop{} 令空间直线方程的分子等于零，得到直线过点 $(1,-1,2)$，满足平面方程，所以直线在平面上\gsqstop{}}
+\gsqnotice{方向向量与法向量垂直时，还须代入直线上任一点，区分直线在平面内和直线与平面平行两种情形\gsqstop{}}
+\gsqsub{(5)}{两直线方向向量为 $\{2,3,5\}$, $\{-3,2,4\}$，显然不平行也不垂直；又两直线分别过点 $(4,-1,-2)$, $(-1,1,3)$，而 $\left[\{2,3,5\},\{-3,2,4\},\{-5,2,5\}\right]=9\neq0$，故两直线异面\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{求下列各平面的方程\gsqstop{}}
+\gsqgridthree{1}{通过 $x$ 轴和点 $M(4,-3,-1)$ 的平面；}{2}{从原点到平面的垂足为点 $P(3,-6,2)$ 的平面；}{3}{过点 $A(3,-2,-1)$，$B(-1,-2,3)$ 和 $C(2,0,3)$ 的平面\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{平面过 $x$ 轴，说明平面与 $x$ 轴重合(平行)，则方程不含 $x$ 和常数，设方程为 $By+Cz=0$，}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{过 $M(4,-3,-1)$，得到 $-3B-C=0\Rightarrow C=-3B$，代入原方程，得到 $By-3Bz=0\Rightarrow y-3z=0$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{易知平面法向量为 $\{3,-6,2\}$，由点法式方程得}
+\begin{gsqsubflow}
+\gsqdisp{3(x-3)-6(y+6)+2(z-2)=0\Rightarrow3x-6y+2z-49=0}
+\end{gsqsubflow}
+\gsqsub{(3)}{用三点式方程比较快，当然像前两题那样设一般式约分也行，不过那就太慢了\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{\begin{vmatrix}x-3&y+2&z+1\\-1-3&-2-(-2)&3-(-1)\\2-3&0-(-2)&3-(-1)\end{vmatrix}=0\Rightarrow2x-3y+2z-10=0}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{求平面 $2x-2y+z+3=0$ 与各坐标面的夹角的余弦\gsqstop{}}
+\gsqanswer{与 $xOy,xOz,yOz$ 面夹角的余弦依次为 $\dfrac13,\dfrac23,\dfrac23$\gsqstop{}}
+\gsqsolutionmarknote{转化为向量问题，和大家高中立体几何学的面面夹角计算方法一样\gsqstop{}}
+\gsqpara*{已知平面的法向量为 $\vec n=\{2,-2,1\}$，}
+\end{gsqpairstart}
+\gsqpara*{$xOy$, $xOz$, $yOz$ 面的一个法向量分别为 $\overrightarrow{m_1}=\{0,0,1\}$, $\overrightarrow{m_2}=\{0,1,0\}$, $\overrightarrow{m_3}=\{1,0,0\}$，}
+\gsqpara*{由题意，有 $\cos\alpha=\dfrac{\left|\vec n\cdot\overrightarrow{m_1}\right|}{|\vec n|\left|\overrightarrow{m_1}\right|}=\dfrac{1}{3}$, $\cos\beta=\dfrac{\left|\vec n\cdot\overrightarrow{m_2}\right|}{|\vec n|\left|\overrightarrow{m_2}\right|}=\dfrac{2}{3}$, $\cos\gamma=\dfrac{\left|\vec n\cdot\overrightarrow{m_3}\right|}{|\vec n|\left|\overrightarrow{m_3}\right|}=\dfrac{2}{3}$}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{求三平面 $x+3y+z-1=0$，$2x-y-z=0$，$x-2y-2z+3=0$ 的交点\gsqstop{}}
+\gsqanswer{$(1,-1,3)$}
+\gsqsolutionmarknote{直线和平面求交点都一样，都是联立，只不过方程个数多了点\gsqstop{}}
+\gsqdisp{\begin{dcases}x+3y+z-1=0\\2x-y-z=0\\x-2y-2z+3=0\end{dcases}\Rightarrow(x,y,z)=(1,-1,3)\gsqstop{}}
+\end{gsqpairstart}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[53]{异面直线相交题目的一般方法}
+\begin{gsqbox}
+\gsqpara{异面直线相交问题大致分三步：}
+\gsqpara{\gsqbblue{Step1.} 首先找这两条直线的\gsqred{方向向量}；}
+\gsqpara{\gsqbblue{Step2.} 再\gsqred{分别找两条直线上的一点}，计算出两点构成的向量；}
+\gsqpara{\gsqbblue{Step3.} 最后令两个方向向量与第二步所求向量的\gsqred{混合积为零}\gsqstop{}}
+\end{gsqbox}
+
+\gsqbigfigtrim[.90\linewidth]{p273_00_634398ca21.png}{24bp 30bp 39bp 19bp}
+
+\gsqpara{这样做其实是利用了\gsqred{不共线的三点确定一个平面的原理}，可配合上图理解\gsqstop{}}
+\gsqpara{(这个方法很好用，也很重要，后面的 *15,*16 题都有用到)}
+\end{gsqconclusion}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{已知直线 $\dm{\frac{x-1}{2}=\frac{y-1}{3}=\frac{z}{1}}$ 与直线 $\dm{\frac{x+1}{-1}=y+2=z+1}$，验证它们相交，并求它们所确定的平面方程\gsqstop{}}
+\gsqsolutionmarknote{利用\gsqsuppref{53} 即可\gsqstop{}}
+\gsqpara*{两条直线的方向向量易知为 $\overrightarrow{v_1}=\{2,3,1\}$, $\overrightarrow{v_2}=\{-1,1,1\}$，}
+\end{gsqpairstart}
+\gsqpara*{并且显然这两条直线分别过点 $(1,1,0)$, $(-1,-2,-1)$，那么取这两点构成的向量 $\vec s=\{2,3,1\}$，考察}
+\gsqdisp{\left[\overrightarrow{v_1},\overrightarrow{v_2},\vec s\right]=\begin{vmatrix}2&3&1\\-1&1&1\\2&3&1\end{vmatrix}=0\ (\text{行列式某两行或某两列成比例，行列式为零})}
+\gsqpara*{从而就验证了两直线相交\gsqstop{} 接下来只需要求出平面的法向量，运用点法式方程求平面即可\gsqstop{}}
+\gsqpara*{平面的法向量同时垂直于这两条相交直线的方向向量，所以对其求叉积即可，即}
+\gsqdisp{\vec n=\overrightarrow{v_1}\times\overrightarrow{v_2}=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\2&3&1\\-1&1&1\end{vmatrix}=\{2,-3,5\}}
+\gsqpara*{而由于其中一条直线过 $(1,1,0)$，也即该点在平面上，于是用点法式方程可以得到}
+\gsqdisp{2(x-1)-3(y-1)+5(z-0)=0\Rightarrow2x-3y+5z+1=0}
+\gsqpara*{这其实就是我们高中求平面法向量的过程，只不过我们现在用叉积求，比列方程组更快\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{求过平面 $\pi_{1}$：$x+5y+z=0$ 与 $\pi_{2}$：$x-z+4=0$ 的交线，且与平面 $x-4y-8z+12=0$ 交成 $\dm{\frac{\pi}{4}}$ 角的平面方程\gsqstop{}}
+\gsqsolutionlead{用过两已知平面交线的平面束表示待求平面\gsqstop{}}{}
+\gsqpara*{设平面束 $x+5y+z+\lambda(x-z+4)=0\Rightarrow(1+\lambda)x+5y+(1-\lambda)z+4\lambda=0$}
+\end{gsqpairstart}
+\gsqnotice{这个平面束方程不包括 $x-z+4=0$ 这个平面，需要单独检验\gsqstop{}}
+\gsqpara*{平面束的法向量为 $\vec m=\{1+\lambda,5,1-\lambda\}$，平面的法向量为 $\vec n=\{1,-4,-8\}$}
+\gsqpara*{因为它们成角为 $\dfrac{\pi}{4}$，运用大家高中最熟悉的面面夹角，可得到}
+\gsqdisp{\cos\frac{\pi}{4}=\frac{|\vec m\cdot\vec n|}{|\vec m||\vec n|}\Rightarrow\frac{|9\lambda-27|}{9\sqrt{2\lambda^2+27}}=\frac{1}{\sqrt{2}}\Rightarrow\lambda=-\frac{3}{4}}
+\gsqpara*{因此所求平面\gsqred{之一}为 $x+20y+7z-12=0$\gsqstop{} 再检验平面 $x-z+4=0$ 是否符合题意\gsqstop{}}
+\gsqpara*{注意到}
+\gsqdisp{\frac{1\times1+0\times(-4)+(-1)\times(-8)}{\sqrt{1^2+0^2+(-1)^2}\sqrt{1^2+(-4)^2+(-8)^2}}=\frac{1}{\sqrt{2}}}
+\gsqpara*{故 $x-z+4=0$ 也与 $x-4y-8z+12=0$ 成角为 $\dfrac{\pi}{4}$\gsqstop{}}
+\gsqpara*{综上，所求平面方程为 $x-z+4=0$ 或 $x+20y+7z-12=0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{求过原点并含有直线 $L:x=3-t$，$y=1+2t$，$z=t$（$t\in\mathbb{R}$）的平面方程\gsqstop{}}
+\gsqanswer{$x-3y+7z=0$\gsqstop{}}
+\gsqsolutionlead{题中给出平面过的一点，所以想到用点法式方程求解\gsqstop{}}{现在主要矛盾是求出平面的法向量，只需要任取直线上两点与原点连线(这样得到的两个向量仍然在平面上)，求这两个向量的叉积就是平面的法向量\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara*{分别令 $t=0$, $t=1$，得到直线上的两点 $A(3,1,0)$, $B(2,3,1)$，}
+\gsqpara*{于是向量 $\overrightarrow{OA}=\{3,1,0\}$, $\overrightarrow{OB}=\{2,3,1\}$ 都在平面上，所以平面的法向量为}
+\gsqdisp{\vec n=\overrightarrow{OA}\times\overrightarrow{OB}=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\3&1&0\\2&3&1\end{vmatrix}=\{1,-3,7\}}
+\gsqpara*{又因为平面过原点，运用点法式方程，得到平面方程为 $x-3y+7z=0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{求直线 $\dm{L:\begin{cases}3x-2y+4z+1=0,\\x+2y-z+2=0\end{cases}}$ 的对称式方程和参数式方程\gsqstop{}}
+\gsqanswer{$\dfrac{x+3}{-6}=\dfrac{y-2}{7}=\dfrac{z-3}{8}$；$\begin{cases}x=-3-6t,\\y=2+7t,\\z=3+8t.\end{cases}$}
+\gsqsolutionmarknote{\gsqred{无论是对称式方程还是参数式方程，主要矛盾都是求直线的方向向量和直线过的一点\gsqstop{} 而直线的一般式方程实际上就是两个平面联立得到的交线，因此只需要对两个平面的法向量作叉积就可以得到与直线平行的方向向量\gsqstop{}}}
+
+\end{gsqpairstart}
+\gsqpara*{直线的方向向量为}
+\gsqdisp{\vec v=\vec m\times\vec n=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\3&-2&4\\1&2&-1\end{vmatrix}=\{-6,7,8\}}
+\gsqpara*{然后求直线过的任意一点\gsqstop{}}
+\gsqpara*{用直线的一般式方程，上式加下式，得到 $4x+3z+3=0$\gsqstop{}}
+\gsqpara*{令 $x=-3$，得到 $z=3$，进而代入原方程得到 $y=2$\gsqstop{}}
+\gsqpara*{于是点向式方程与参数式方程为}
+\gsqdisp{\frac{x+3}{-6}=\frac{y-2}{7}=\frac{z-3}{8};\ \begin{dcases}x=-3-6t\\y=2+7t\\z=3+8t\end{dcases}}
+\gsqnotice{对称式方程和参数式方程的写法不唯一\gsqstop{}例如也可以取 $x=0$、$z=-1$，得到点 $(0,-\tfrac32,-1)$\gsqstop{}方向向量可以换成它的任意非零倍\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{求直线 $\dm{L:\begin{cases}2x-4y+z=0,\\3x-y-2z-9=0\end{cases}}$ 在三个坐标面上的投影直线\gsqstop{}}
+\gsqeditornote{建议你直接去做第 $10$ 题，思路都是一样的\gsqstop{}}
+\gsqsolutionmarknote{设平面束 $2x-4y+z+\lambda(3x-y-2z-9)=0$，整理得到}
+
+\end{gsqpairstart}
+\gsqdisp{(2+3\lambda)x-(4+\lambda)y+(1-2\lambda)z=9\lambda}
+\gsqpara*{平面束的法向量为 $\vec n=(2+3\lambda,-4-\lambda,1-2\lambda)$，}
+\gsqpara*{坐标面 $yOz$, $xOz$, $xOy$ 的法向量分别为 $\mathbf{i}=\{1,0,0\}$, $\mathbf{j}=\{0,1,0\}$, $\mathbf{k}=\{0,0,1\}$，}
+\gsqpara*{由题意，有}
+\gsqdisp{\vec n\cdot\mathbf{i}=0,\ \vec n\cdot\mathbf{j}=0,\ \vec n\cdot\mathbf{k}=0\Rightarrow\lambda=-\frac{2}{3};-4;\frac{1}{2}}
+\gsqpara*{从而投影直线为}
+\gsqdisp{\begin{dcases}7x-9y=9\\z=0\end{dcases},\ \begin{dcases}10x-9z=36\\y=0\end{dcases},\ \begin{dcases}10y-7z=18\\x=0\end{dcases}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{求直线 $\dm{L:\begin{cases}4x-y+3z-1=0,\\x+5y-z+2=0\end{cases}}$ 在平面 $2x-y+5z-3=0$ 上的投影直线\gsqstop{}}
+\gsqsolutionlead{先求过已知直线且与投影面垂直的平面，再求两平面的交线\gsqstop{}}{}
+\end{gsqpairstart}
+\par\gsqclearwrap
+\begin{gsqconclusion}[54]{利用平面束方程求投影直线}
+\gsqpara{空间直线的一般式方程可视为两个平面的交线(类比高中学过的直线系和圆系方程)，所以求投影直线，实际上就是在求过这条直线的平面束中的哪一个平面与题中要求的平面垂直的问题，求出来目标平面后，与要求平面联立得到的交线实际上就是投影直线\gsqstop{}}
+\gsqpara{因此，欲求已知空间直线在某平面上的投影：\gsqred{首先求经过这条直线的平面束方程；再令平面束方程的法向量与所投影的平面的法向量垂直即可\gsqstop{}}}
+\gsqsuppexample{01}{习题 6-4 第 10 题}{我们设平面束 $4x-y+3z-1+\lambda(x+5y-z+2)=0$，整理得到}
+\gsqdisp{(4+\lambda)x+(5\lambda-1)y+(3-\lambda)z+2\lambda-1=0}
+\gsqpara*{平面束的目标平面要与要求的平面垂直，所以法向量点积为零，于是}
+\gsqdisp{2(4+\lambda)-(5\lambda-1)+5(3-\lambda)=0\Rightarrow\lambda=3.}
+\gsqpara*{所以所求直线方程为 $\begin{cases}7x+14y+5=0\\2x-y+5z-3=0\end{cases}$\gsqstop{}}
+\end{gsqconclusion}
+\gsqpart{B}
+\begin{gsqpairstart}
+\gsqquestion{11}{已知两平面 $\pi_{1}$：$x-2y-2z+1=0$，$\pi_{2}$：$3x-4y+5=0$，求与平面 $\pi_{1}$ 和 $\pi_{2}$ 夹角相等的平面方程\gsqstop{}}
+\gsqeditornote{这题好像没留作业，但是也挺有意思的，非常反直觉\gsqstop{} (也可以用平面夹角相等直接得到二次方程)}
+\gsqsolutionmarknote{需要用到习题 6-2T$_{13}$ 的角平分线定理的向量形式\gsqstop{}}
+
+\end{gsqpairstart}
+\gsqbigfigtrim[.50\linewidth]{p276_00_638e8dd48d.png}{96bp 6bp 88bp 56bp}
+\gsqpara*{这题第一反应是利用角平分面的性质，即角平分面上的点到二面角两半平面的距离相等，利用这个性质求过角平分面的一个点 $(x,y,z)$：}
+\gsqdisp{\frac{x-2y-2z+1}{\sqrt{1^2+(-2)^2+(-2)^2}}=\frac{3x-4y+5}{\sqrt{3^2+(-4)^2+0^2}}\Rightarrow2x-y+5z+5=0}
+\gsqpara*{这些满足角平分面性质的点的集合实际上就构成了所求平面之一(\gsqred{红色平面})\gsqstop{}}
+\gsqpara*{实际上，这只是一种情形，却不是我们第一直觉上想象出的平面\gsqstop{}}
+\gsqpara*{我们想象中的角平分面应该是\textcolor{gsqorange2}{黄色}的平面\gsqstop{} 下面我们来求一下理想中的平面\gsqstop{}}
+\gsqbigfigtrim[.50\linewidth]{p276_01_0040a0109e.png}{96bp 86bp 96bp 20bp}
+\gsqpara*{易知 $\pi_1,\pi_2$ 的法向量为 $\vec a=\{1,-2,-2\}$, $\vec b=\{3,-4,0\}$，}
+\gsqpara*{由角平分线定理的向量形式，所求平面的法向量为}
+\gsqdisp{\vec c=\frac{|\vec a|\vec b+|\vec b|\vec a}{|\vec a|+|\vec b|}=\frac{1}{4}\{7,-11,-5\}}
+\gsqpara*{现在再求一个点就可以了，因为所求平面一定过已知两平面的交点，联立得}
+\gsqdisp{\begin{dcases}x-2y-2z+1=0\\3x-4y+5=0\end{dcases}\Rightarrow x+4z+3=0}
+\gsqpara*{取一个交点 $(1,2,-1)$，用点法式方程得到}
+\gsqdisp{7(x-1)-11(y-2)-5(z+1)=0\Rightarrow7x-11y-5z+10=0}
+\gsqpara*{这就是符合我们第一直觉的平面\gsqstop{}}
+\gsqpara*{求出来两种平面是因为，平面之间的夹角一定是 $\left[0,\dfrac{\pi}{2}\right]$ 的，因此第一种情形看似是钝角，实则是它的互补锐角\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{设有两条不平行的直线$\dm{L_{i}:\frac{x-x_{i}}{m_{i}}=\frac{y-y_{i}}{n_{i}}=\frac{z-z_{i}}{p_{i}}}$，$i=1,2$，证明：过点 $M_{0}(x_{0},y_{0},z_{0})$，且平行于 $L_{1}$ 与 $L_{2}$ 的平面方程可以写成\gsqdisp{\begin{vmatrix}x-x_{0} & y-y_{0} & z-z_{0}\\m_{1} & n_{1} & p_{1}\\m_{2} & n_{2} & p_{2}\end{vmatrix}=0.}}
+\gsqeditornote{这题也没留作业，那我就放飞自我地证明了\gsqstop{}}
+\gsqsolutionmarknote{看到这个形式，我们会联想到我们熟悉的三点式：点 $M_0$ 以及 $M_0$ 沿 $s_1$, $s_2$ 平移得到的点 $M_0+s_1$, $M_0+s_2$ 都在所求平面上(所求平面过 $M_0$ 且包含方向 $s_1,s_2$)，以这三点写出三点式，第二、三行恰好是 $(m_1,n_1,p_1)$ 与 $(m_2,n_2,p_2)$，于是所求平面的方程为}
+
+\end{gsqpairstart}
+\gsqdisp{\begin{vmatrix}x-x_0&y-y_0&z-z_0\\m_1&n_1&p_1\\m_2&n_2&p_2\end{vmatrix}=0.}
+\gsqpara*{反过来，这个方程说明向量 $\{x-x_0,y-y_0,z-z_0\}$ 可由 $s_1,s_2$ 线性表示，即点 $(x,y,z)$ 在过 $M_0$ 且平行于 $L_1,L_2$ 的平面上，所以它就是所求平面的方程\gsqstop{}}
+\gsqpara*{搜题搜出来的证法没意思，看我这个方法，懂不懂什么叫学科交叉啊(恼)\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{求直线 $\dm{L_{1}:\frac{x-3}{2}=y=\frac{z-1}{0}}$ 与 $\dm{L_{2}:\frac{x+1}{1}=\frac{y-2}{0}=z}$ 的公垂线方程\gsqstop{}}
+\gsqsolutionmarknote{这题要用到上题的结论，也是求公垂线方程的套路模板\gsqstop{}}
+\gsqpara*{因为公垂线 $L$ 与 $L_1,L_2$ 都垂直，所以其方向向量为 $\vec v=\vec l_1\times\vec l_2=\{1,-2,-1\}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara*{而公垂线可视为两个平面 $\pi_i$ 的交线，这两个平面满足：}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\noindent\begin{minipage}[c]{.34\linewidth}
+\centering$\displaystyle\begin{dcases}L_i\in\pi_i\\\vec v\parallel\pi_i\end{dcases},\quad i=1,2.$
+\end{minipage}\hfill%
+\begin{minipage}[c]{.64\linewidth}\centering
+\gsqinclude[trim=40bp 51bp 25bp 69bp,clip,width=.995\linewidth,height=.34\textheight,keepaspectratio]{p277_00_c92bcd86b8.png}
+\end{minipage}\par
+\end{gsqkeep}
+\gsqpara*{这样我们就得到了 $\pi_i$ 过的定点(由 $L_i$ 的点向式方程所得出)，}
+\gsqpara*{以及我们所需的两个方向向量\gsqstop{}}
+\gsqpara*{最后只需联立这两个平面即可，该平面方程由上一题的结论得出，因此}
+\gsqdisp{\begin{dcases}\begin{vmatrix}x-3&y&z-1\\2&1&0\\1&-2&-1\end{vmatrix}=0\\\begin{vmatrix}x+1&y-2&z\\1&0&1\\1&-2&-1\end{vmatrix}=0\end{dcases}\Rightarrow\begin{dcases}x-2y+5z-8=0\\x+y-z-1=0\end{dcases}\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{求直线 $\dm{L_{1}:\frac{x+5}{6}=1-y=z+3}$ 与直线 $\dm{L_{2}:\begin{cases}x+5y+z=0,\\x+y-z+4=0\end{cases}}$ 之间的距离\gsqstop{}}
+\gsqanswer{$\dfrac9{\sqrt{91}}$}
+\gsqsolutionmarknote{本题需要用到一个结论，这个结论在总习题六 T$_5$ 有证明，我们先用着这个结论，对于它的证明暂且按下不表，到时候再说\gsqstop{}}
+\gsqpara*{易知 $L_1$ 的方向向量 $\vec l_1=\{6,-1,1\}$，$L_2$ 的方向向量 $\vec l_2=\{1,5,1\}\times\{1,1,-1\}=-2\{3,-1,2\}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara*{取 $M_1(-5,1,-3)$, $M_2(1,-1,4)$, $\overrightarrow{M_1M_2}=(6,-2,7)$，所以}
+\gsqdisp{\mathrm{d}=\frac{\left|\overrightarrow{M_1M_2}\cdot\left(\vec l_1\times\vec l_2\right)\right|}{\left|\vec l_1\times\vec l_2\right|}=\frac{9}{\sqrt{91}}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{求经过点 $M(2,3,1)$ 且与两直线\gsqdisp{L_{1}:\begin{cases}x+y=0,\\x-y+z+4=0\end{cases}\quad\text{和}\quad L_{2}:\begin{cases}x+3y-1=0,\\y+z-2=0\end{cases}}相交的直线方程\gsqstop{}}
+\gsqsolutionmarknote{处理异面直线相交的方法详见\gsqsuppref{53}，本题细节比较多，请耐心阅读完\gsqstop{}}
+\gsqpara*{易知 $L_1$ 的方向向量}
+\end{gsqpairstart}
+\gsqdisp{\vec l_1=\{1,1,0\}\times\{1,-1,1\}=\{1,-1,-2\};}
+\gsqpara*{$L_2$ 的方向向量}
+\gsqdisp{\vec l_2=\{1,3,0\}\times\{0,1,1\}=\{3,-1,1\}\gsqstop{}}
+\gsqpara*{取 $L_1$ 上一点 $A(0,0,-4)$，$L_2$ 上一点 $B(-2,1,1)$，于是有向量}
+\gsqdisp{\overrightarrow{AM}=\{2,3,5\},\ \overrightarrow{BM}=\{4,2,0\}\gsqstop{}}
+\gsqpara*{设 $L$ 的方向向量为 $\vec s=\{x,y,z\}$，则}
+\gsqdisp{\begin{dcases}\left[\vec l_1,\overrightarrow{AM},\vec s\right]=0\\\left[\vec l_2,\overrightarrow{BM},\vec s\right]=0\end{dcases}\Rightarrow\begin{dcases}x-9y+5z=0\\x-2y-5z=0\end{dcases}}
+\gsqpara*{这个方程组表达的是两个平面的交线，也可以视为直线的一般式方程，我们通过联立混合积等于零所得到的这个“直线”实际上和欲求交线的方向向量是平行的，于是我们可以通过叉积的方式求得欲求直线的方向向量，即}
+\gsqdisp{\vec l=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\1&-9&5\\1&-2&-5\end{vmatrix}=\{55,10,7\}}
+\gsqpara*{结合该交线过点 $M(2,3,1)$，由点向式方程，有}
+\gsqdisp{\frac{x-2}{55}=\frac{y-3}{10}=\frac{z-1}{7}\gsqstop{}}
+\gsqeditornote{本题答案的形式很多，求交线的方向向量时也可以这样：}
+\gsqpara{考察之前联立混合积得到的，与方向向量平行的直线 $\begin{cases}x-9y+5z=0\\x-2y-5z=0\end{cases}$，由于我们\gsqred{并不能确定这条与方向向量平行的直线一定就与交线重合}，因此我们可以\gsqred{待定常系数}，然后利用交线过 $M(2,3,1)$ 来解出这个常数，即设}
+\gsqdisp{\begin{dcases}x-9y+5z+D_1=0\\x-2y-5z+D_2=0\end{dcases}\Rightarrow\begin{dcases}2-9\times3+5\times1+D_1=0\\2-2\times3-5\times1+D_2=0\end{dcases}\Rightarrow\begin{dcases}D_1=20\\D_2=9\end{dcases}}
+\gsqpara{这样我们最终得到的交线就是一般式，即}
+\gsqdisp{\begin{dcases}x-9y+5z+20=0\\x-2y-5z+9=0\end{dcases}\gsqstop{}}
+\gsqpara{教材的参考答案给的就是上述的一般式，推测可能是这样得到的\gsqstop{}}
+\gsqeditornote{求交线的方向向量时还可以这样：}
+\gsqpara{方程组 $\begin{cases}x-9y+5z=0\\x-2y-5z=0\end{cases}$ 中任意消去一个未知数，这里以消 $z$ 为例，两式相加}
+\gsqdisp{2x-11y=0}
+\gsqpara{不妨就令 $x=11$, $y=2$，此时代入原方程，可以得到 $z=\dfrac{7}{5}$，从而交线的方向向量}
+\gsqdisp{\vec l'=\left\{11,2,\frac{7}{5}\right\}=\frac{1}{5}\{55,10,7\}\Rightarrow\vec l=\{55,10,7\}}
+\gsqpara{这样也是可行的\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{16}{求过点 $M(-1,0,1)$，且垂直于直线 $\dm{L_{1}:\frac{x-2}{3}=\frac{y+1}{-4}=\frac{z}{1}}$，又与直线 $\dm{L_{2}:\frac{x+1}{1}=\frac{y-3}{1}=\frac{z}{2}}$ 相交的直线方程\gsqstop{}}
+\gsqsolutionlead{在上一题的方程组中补充方向向量垂直的条件\gsqstop{}}{}
+\gsqnotice{空间中两条直线垂直，未必相交\gsqstop{}}
+\gsqpara*{易知 $L_1$ 的方向向量 $\vec l_1=\{3,-4,1\}$，$L_2$ 的方向向量 $\vec l_2=\{1,1,2\}$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara*{取 $L_2$ 上一点 $B(-1,3,0)$，于是有向量 $\overrightarrow{BM}=\{0,-3,1\}$\gsqstop{}}
+\gsqpara*{设 $L$ 的方向向量为 $\vec s=\{x,y,z\}$，则 $\begin{cases}\left[\vec l_2,\overrightarrow{BM},\vec s\right]=0\\\vec s\cdot\vec l_1=0\end{cases}\Rightarrow\begin{cases}-7x+y+3z=0\\3x-4y+z=0\end{cases}$}
+\gsqpara*{上述方程组消去 $z$，从而得到 $16x-13y=0$，取 $x=13$, $y=16\Rightarrow z=25$，那么 $\vec s=\{13,16,25\}$\gsqstop{}}
+\gsqpara*{又因为 $L$ 过 $M(-1,0,1)$，用点向式可得 $L$ 的方程为 $\dfrac{x+1}{13}=\dfrac{y}{16}=\dfrac{z-1}{25}$\gsqstop{}}
+\end{gsqpairstart}

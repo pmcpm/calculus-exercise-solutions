@@ -1,0 +1,298 @@
+% !TEX root = ../../preview/xiti1-6.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+\gsqsection{1}{1-6}{By.wjz}
+\gsqeditor{本章主要介绍了连续和间断的概念，以及闭区间上连续函数的诸多性质，算是考试中比较爱考的点\gsqstop{} 要学会找第一类间断点(可去间断点与跳跃间断点，本质上都要考察左右极限，可以从字面意义上理解)与第二类间断点(如无穷间断点)；看到点态连续，要能翻译出该点有定义、函数值等于极限值、左右极限存在且相等\gsqstop{} 另外，闭区间上连续函数的最值定理、有界性、零点定理、介值定理在后面的证明中也有应用\gsqstop{} 此外，需要注意的是复合函数的连续性，尤其是要清楚为什么定理 6.2 中$\varphi(x)\neq a$这个条件不是必要的，往年期中考试有考察\gsqstop{}}
+\gsqindentpara{一致连续微积分不讲，工科数学分析考察得也比较少，没有精力可以不看这部分\gsqstop{}}
+
+\gsqpart{A}
+\begin{gsqpairstart}
+\gsqquestion{1}{单项选择题\gsqstop{}}
+\gsqgridone{1}{设函数 $f(x)=\dm{\begin{cases}\dfrac{\ln(1+x)}{x},&x>0,\\0,&x=0,\\\dfrac{\sqrt{1+x}-\sqrt{1-x}}{x},&-1\leqslant x<0,\end{cases}}$ 则 $x=0$ 是 $f(x)$ 的（\quad）\gsqstop{}}
+\gsqchoices{连续点}{第一类间断点}{第二类间断点}{连续点或间断点不能确定}
+\gsqgridone{2}{设 $f(x)={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{x+x^{2}\mathrm{e}^{nx}}{1+\mathrm{e}^{nx}}$，则（\quad）\gsqstop{}}
+\gsqchoices{$f(x)=x^{2}$}{$f(x)=x$}{$f(x)=\begin{cases}x,&x\leqslant 0,\\x^{2},&x>0\end{cases}$}{以上都不对}
+\gsqgridone{3}{设 $f(x)=(1-x)^{\cot x}$，则定义 $f(0)=$（\quad）时，$f(x)$ 在 $x=0$ 点连续\gsqstop{}}
+\gsqchoices{$\dfrac{1}{\mathrm{e}}$}{$\mathrm{e}$}{$-\mathrm{e}$}{无论怎样定义 $f(0)$，$f(x)$ 在 $x=0$ 点都不连续}
+\gsqgridone{4}{${\displaystyle \lim\limits_{x\to 0^{+}}}\,(\cos\sqrt{x})^{\frac{1}{x}}=(\quad)$\gsqstop{}}
+\gsqchoices{1}{0}{$\sqrt{\mathrm{e}}$}{$\dfrac{1}{\sqrt{\mathrm{e}}}$}
+\gsqanswer{(1) B；(2) C；(3) A；(4) D}
+\gsqsolutionmark
+\gsqsub{(1)}{$f(0)=0$，}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\[\begin{aligned}
+f(0^-)&=\lim_{x\to0^-}\frac{\sqrt{1+x}-\sqrt{1-x}}{x}=\lim_{x\to0^-}\frac{2x}{x\left(\sqrt{1+x}+\sqrt{1-x}\right)}=\lim_{x\to0^-}\frac{2}{\sqrt{1+x}+\sqrt{1-x}}=1,\\
+f(0^+)&=\lim_{x\to0^+}\frac{\ln(1+x)}{x}=1.
+\end{aligned}\]
+\gsqpara{$f(0^-)=f(0^+)=1\neq f(0)=0\Rightarrow$第一类间断点(可去间断点)}
+\end{gsqsubflow}
+\gsqsub{(2)}{这是一个极限变量为$n$的极限！}
+\begin{gsqsubflow}
+\gsqpara{主要是使用抓大头的方法，因此需要根据$x$的取值范围确定${\mathrm{e}}^{nx}$的增长速度\gsqstop{}}
+\gsqpara{显然$x>0$，${\mathrm{e}}^{x}>1$，${\mathrm{e}}^{nx}=({\mathrm{e}}^{x})^{n}$增长速度比$x$和常值函数快，故此时$f(x)=x^{2}$；}
+\gsqpara{而$x<0$时，${\mathrm{e}}^{x}<1$，${\mathrm{e}}^{nx}=({\mathrm{e}}^{x})^{n}$的增长速度不如$x$和常值函数\gsqstop{}}
+\gsqpara{因此$n\to\infty$时指数项可忽略，此时$f(x)=x$\gsqstop{} 最后单独计算$x=0$，$f(x)=x$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{${\displaystyle \lim\limits_{x\to0}}\,f(x)={\displaystyle \lim\limits_{x\to0}}\,\exp\{\cot x\ln(1-x)\}=\exp\left\{{\displaystyle \lim\limits_{x\to0}}\,\dfrac{\ln(1-x)}{\tan x}\right\}={\mathrm{e}}^{-1}=f(0)$\gsqstop{}}
+\gsqsub{(4)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0^{+}}}\,\exp\left\{\dfrac{\ln\cos\sqrt{x}}{x}\right\}=\exp\left\{{\displaystyle \lim\limits_{x\to0^{+}}}\,\dfrac{\cos\sqrt{x}-1}{x}\right\}=\exp\left\{{\displaystyle \lim\limits_{x\to0^{+}}}\,\dfrac{-\frac{1}{2}x}{x}\right\}={\mathrm{e}}^{-\frac{1}{2}}$\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{填空题\gsqstop{}}
+\gsqgridone{1}{设 $f(x)={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{1-x^{2n}}{1+x^{2n}}$，则 $f(x)$ 的间断点为 \underline{\hspace{3cm}}；}
+\gsqgridone{2}{函数 $f(x)={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{n\sin x}{n\sin x+a}$（$a\neq 0$）的间断点是 \underline{\hspace{3cm}}\gsqstop{}}
+\gsqanswer{(1) $x=\pm1$; (2) $x=n\pi(n\in \mathbb{Z})$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$f(x)={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{1-(x^{2})^{n}}{1+(x^{2})^{n}}$，还是抓大头\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{这里需要根据$x^{2}$的范围来确定指数函数$(x^{2})^{n}$的增长速度(这里是把极限变量$n$视为函数自变量)\gsqstop{}}
+\gsqpara{因此到这里，分段讨论点就很显然了\gsqstop{}}
+\gsqpara{即$x^{2}<1\Rightarrow-1<x<1$时，指数函数的增长率不如常值函数，此时$f(x)=1$\gsqstop{}}
+\gsqpara{$x>1\lor x<-1$时，指数函数增长最快，此时$f(x)=-1$\gsqstop{} $x=\pm1$，$f(\pm1)=\dfrac{1-1}{1+1}=0$\gsqstop{}}
+\gsqpara{所以$f(x)=\begin{dcases}1,&|x|<1\\ -1,&|x|>1,\\ 0,&x=\pm1.\end{dcases}$，故$x=\pm1$是跳跃间断点\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$f(x)=\begin{dcases}0,&x=n\pi\\ 1,&x\neq n\pi\end{dcases},\ n\in \mathbb{Z}$}
+\end{gsqpairstart}
+\gsqquestion{3}{计算下列极限\gsqstop{}}
+\gsqgridfourpair{\gsqgridrowfour{1}{${\displaystyle \lim\limits_{x\to\frac{\pi}{4}}}\,(\sin 2x)^{2}$}{2}{ ${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\ln(1+kx)}{x}$（$k>0$）}{3}{${\displaystyle \lim\limits_{x\to 0}}\,\ln\dfrac{\sin x}{x}$}{4}{${\displaystyle \lim\limits_{x\to\infty}}\,\left(1+\dfrac{2}{x}\right)^{\frac{x}{4}}$}}{\gsqgridrowfour{5}{${\displaystyle \lim\limits_{x\to +\infty}}\,\left(1-\dfrac{3}{x^{2}}\right)^{x}$}{6}{${\displaystyle \lim\limits_{n\to\infty}}\,n[\ln(n+2)-\ln n]$}{7}{${\displaystyle \lim\limits_{x\to\infty}}\,\left(\dfrac{2+x}{3+x}\right)^{\frac{x}{2}}$}{8}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{(1+x^{2})^{\frac{1}{3}}-1}{\cos x-1}$\gsqstop{}}}
+\gsqanswer{(1) 1; (2) $k$; (3) 0; (4) $\sqrt{{\mathrm{e}}}$; (5) 1; (6) 2; (7) $\frac{1}{\sqrt{{\mathrm{e}}}}$; (8) $-\frac{2}{3}$\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{HS}=\left(\sin\dfrac{\pi}{2}\right)^{2}=1$；}
+\gsqsub{(2)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{kx}{x}=k$；}
+\gsqsub{(3)}{$\mathrm{HS}=\ln{\displaystyle \lim\limits_{x\to0}}\,\dfrac{\sin x}{x}=\ln1=0$\gsqstop{}}
+\gsqsub{(4)}{$\mathrm{HS}=\exp\left\{{\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{x}{4}\ln\left(1+\dfrac{2}{x}\right)\right\}=\exp\left\{{\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{x}{4}\cdot\dfrac{2}{x}\right\}={\mathrm{e}}^{\frac{1}{2}}$；}
+\gsqsub{(5)}{$\mathrm{HS}=\exp\left\{{\displaystyle \lim\limits_{x\to+\infty}}\,x\ln\left(1-\dfrac{3}{x^{2}}\right)\right\}=\exp\left\{-{\displaystyle \lim\limits_{x\to+\infty}}\,x\cdot\dfrac{3}{x^{2}}\right\}=1$；}
+\gsqsub{(6)}{$\mathrm{HS}={\displaystyle \lim\limits_{n\to\infty}}\,\ln\left(\dfrac{n+2}{n}\right)^{n}=\ln{\displaystyle \lim\limits_{n\to\infty}}\,\left(1+\dfrac{2}{n}\right)^{\frac{n}{2}\cdot\frac{2}{n}\cdot n}=\ln {\mathrm{e}}^{2}=2$；}
+\gsqsub{(7)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to\infty}}\,\left(1+\dfrac{-1}{3+x}\right)^{\frac{3+x}{-1}\cdot\frac{-1}{3+x}\cdot\frac{x}{2}}={\displaystyle \lim\limits_{x\to\infty}}\,{\mathrm{e}}^{\frac{-x}{6+2x}}={\mathrm{e}}^{-\frac{1}{2}}$；}
+\gsqsub{(8)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\frac{1}{3}x^{2}}{-\frac{1}{2}x^{2}}=-\dfrac{2}{3}$\gsqstop{}}
+
+\gsqquestion{4}{指出下列函数的间断点及其类型\gsqstop{}}
+\gsqgridthreepair{\gsqgridrowthree{1}{$f(x)=\dfrac{x^{2}-1}{x^{2}-3x+2}$}{2}{$f(x)={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{x^{2n}-1}{x^{2n}+1}x$}{3}{$f(x)=\dm{\begin{cases}0,&x<1,\\2x+1,&1\leqslant x<2,\\1+x^{2},&x\geqslant 2;\end{cases}}$}}{\gsqgridrowthree{4}{$f(x)=\dfrac{1}{1-\mathrm{e}^{\frac{x}{1+x}}}$}{5}{$f(x)=\dm{\begin{cases}\dfrac{\sin x}{|x|},&x\neq 0,\\1,&x=0;\end{cases}}$}{6}{$f(x)={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{1}{1+x^{n}}$}}
+
+\gsqanswer{(1) $1$ 可去，$2$ 无穷；(2) $\pm1$ 跳跃；(3) $1$ 跳跃；(4) $0$ 无穷，$-1$ 跳跃；(5) $0$ 跳跃；(6) $\pm1$ 跳跃\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{$f(x)=\dfrac{(x+1)(x-1)}{(x-1)(x-2)}=\dfrac{x+1}{x-2}$，约去的$x=1$为可去间断点，分母无意义的$x=2$为无穷间断点；}
+\gsqsub{(2)}{这个抓大头前面说过了，本质上是讨论$(x^{2})^{n}$的增长速度，主要矛盾是$x^{2}$与$1$的大小\gsqstop{}}
+\begin{gsqsubflow}
+\gsqdisp{f(x)=\begin{dcases}x,&|x|>1\\ 0,&x=\pm1\\ -x,&|x|<1\end{dcases}}
+\gsqpara{所以 $x=\pm1$ 是跳跃间断点\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{$f(1^-)=0\neq f(1^+)=2\times1+1=3\Rightarrow x=1$为跳跃间断点；}
+\begin{gsqsubflow}
+\gsqpara{$f(2^-)=2\times2+1=5=f(2^+)=1+2^{2}=5=f(2)\Rightarrow x=2$处连续}
+\end{gsqsubflow}
+\gsqsub{(4)}{首先易知当$x=0$时大分式的分母无意义，此时为无穷间断点\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{再考虑指数的次数的分母，当$x\to-1^{+}$时，$\frac{x}{1+x}\to-\infty$，${\mathrm{e}}^{\frac{x}{1+x}}\to0$，$f(-1^+)\to1$；当$x\to-1^{-}$时，$\frac{x}{1+x}\to+\infty$，${\mathrm{e}}^{\frac{x}{1+x}}\to+\infty$，$f(-1^-)\to0$，因此$x=-1$为跳跃间断点\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(5)}{$f(0^-)={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{\sin x}{-x}=-1$，$f(0^+)={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{\sin x}{x}=1\Rightarrow x=0$为跳跃间断点\gsqstop{}}
+\gsqsub{(6)}{$f(x)=\begin{dcases}0,&x>1\\ \dfrac{1}{2},&x=1\\ 1,&-1<x<1\\ 0,&x<-1\\ \text{不存在},&x=-1\end{dcases}$，$x=1$为跳跃间断点\gsqstop{}}
+\begin{gsqsubflow}
+\gsqpara{这里需要指出，$x<-1$时$x^{n}\to+\infty$或$-\infty$，但无论哪种情形都有$\dfrac{1}{1+x^{n}}\to0$，故$f(x)\equiv0$，于是$f(-1^-)=0\neq f(-1^+)=1$，所以$x=-1$也是跳跃间断点\gsqstop{}}
+\gsqeditornote{另外，大家掌握这个分析的思路就可以，至于间断点的概念纯属应试要求，不必过分钻牛角尖\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{设函数 $f(x)=\dm{\begin{cases}3x+b,&0\leqslant x<1,\\a,&x=1,\\x-b,&1<x\leqslant 2,\end{cases}}$ 且 $f(x)$ 在 $x=1$ 处连续，求 $a,b$ 的值\gsqstop{}}
+\gsqanswer{$a=2,\ b=-1$\gsqstop{}}
+\gsqsolutionlead{$f(1^-)=3+b$，$f(1^+)=1-b$，$f(1)=a$，若满足$x=1$处连续，则需要$3+b=1-b=a$，}{}
+\end{gsqpairstart}
+\gsqpara{这个连等式相当于一个二元一次方程组，解之得$a=2$，$b=-1$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{证明：方程 $\mathrm{e}^{x}-2=x$ 在 $(0,2)$ 内至少有一个实根\gsqstop{}}
+\gsqeditornote{纯纯的高中题，找点大家应该最擅长\gsqstop{}}
+\gsqsolutionmarknote{$f(x)\coloneqq {\mathrm{e}}^{x}-x-2$，$x\in(0,2)$，$f(0)=-1<0$，$f(2)={\mathrm{e}}^{2}-4>0$，$f(0)f(2)<0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{由于 $f(x)\in C[0,2]$，由零点定理即可得证\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{7}{证明：方程 $x=2+\sin x$ 至少有一个小于 3 的正根\gsqstop{}}
+\gsqeditornote{还是高中题}
+\gsqsolutionmarknote{$f(x)\coloneqq \sin x-x+2$，$f(0)=2>0$，$f(3)=\sin3-1<0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{由 $f$ 在 $[0,3]$ 上连续及零点定理，方程在 $(0,3)$ 内至少有一根\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{设 $f(x)$ 在区间 $[0,2a]$ 上连续，且 $f(0)=f(2a)$，证明：至少存在一点 $\xi\in[0,a]$，使得}
+\gsqdisp{f(\xi)=f(a+\xi)\gsqstop{}}
+\gsqnotice{如果考试考了零点定理，除了找点，也要记得写连续性条件，大家高中不学连续性，容易忽略零点定理的这个使用前提\gsqstop{}}
+\gsqsolutionmarknote{$F(x)\coloneqq f(x)-f(a+x)$，易知$F(x)\in C[0,a]$\gsqstop{} 又因为$f(0)=f(2a)$，}
+\end{gsqpairstart}
+\gsqpara{进而$F(0)=f(0)-f(a)$，$F(a)=f(a)-f(2a)=f(a)-f(0)=-F(0)$}
+\gsqpara{于是$F(0)F(a)=-F^{2}(0)\leqslant0$，}
+\gsqpara{由零点定理，$\exists\xi\in[0,a]$, s.t. $F(\xi)=0\Rightarrow f(\xi)=f(a+\xi)$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{设 $f(x)$ 在 $[a,b]$ 上连续，且 $a<c<d<b$，证明：对任何正数 $p,q$，至少存在一点 $\xi\in(a,b)$，使得}
+\gsqdisp{pf(c)+qf(d)=(p+q)f(\xi)\gsqstop{}}
+\gsqsolutionmarknote{套路和上几个题一样，都是构造函数方程，转化为根的存在性问题\gsqstop{}}
+\gsqdisp{F(x)\coloneqq pf(c)+qf(d)-(p+q)f(x)\in C[a,b]}
+\end{gsqpairstart}
+\gsqdisp{F(c)=q[f(d)-f(c)],\ F(d)=p[f(c)-f(d)]}
+\gsqdisp{F(c)F(d)=-pq[f(c)-f(d)]^{2}\leqslant0.}
+\gsqpara{由零点定理即可得证\gsqstop{}}
+\end{gsqpairstart}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{计算下列极限\gsqstop{}}
+\gsqgridtwo{1}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\ln(x+a)-\ln a}{x}$（$a>0$）；}{2}{${\displaystyle \lim\limits_{x\to +\infty}}\,\dfrac{2\mathrm{e}^{x}-3\mathrm{e}^{-x}}{5\mathrm{e}^{x}+\mathrm{e}^{-x}}$；}
+\gsqgridtwo{3}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{4\sin x-3x^{3}\cos\dfrac{2}{x}}{\tan 2x}$；}{4}{${\displaystyle \lim\limits_{x\to 0}}\,\left(\dfrac{1}{x}\ln\sqrt{\dfrac{1+x}{1-x}}\right)$；}
+\gsqgridtwo{5}{${\displaystyle \lim\limits_{n\to\infty}}\,\left(1+\dfrac{1}{n}+\dfrac{1}{n^{2}}\right)^{n}$；}{6}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{1-\cos x}{(\mathrm{e}^{2x}-1)\ln(1+3x)}$；}
+\gsqgridtwo{7}{${\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\sqrt{1+x\sin x}-1}{\mathrm{e}^{x^{2}}-1}$；}{8}{${\displaystyle \lim\limits_{x\to +\infty}}\,(x-1)(\mathrm{e}^{\frac{1}{x}}-1)$\gsqstop{}}
+\gsqanswer{(1) $\frac{1}{a}$; (2) $\frac{2}{5}$; (3) 2; (4) 1; (5) ${\mathrm{e}}$; (6) $\frac{1}{12}$; (7) $\frac{1}{2}$; (8) 1.}
+\gsqsolutionmark
+\gsqsub{(1)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\ln\left(\dfrac{x+a}{a}\right)^{\frac{1}{x}}=\ln{\displaystyle \lim\limits_{x\to0}}\,\left(1+\dfrac{x}{a}\right)^{\frac{1}{x}}=\ln{\displaystyle \lim\limits_{x\to0}}\,\left(1+\dfrac{x}{a}\right)^{\frac{a}{x}\cdot\frac{x}{a}\cdot\frac{1}{x}}=\ln {\mathrm{e}}^{\frac{1}{a}}=\dfrac{1}{a}$；}
+\end{gsqpairstart}
+\gsqsub{(2)}{$\mathrm{HS}\xlongequal{\text{抓大头}}\dfrac{2}{5}$；}
+\gsqsub{(3)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{4\sin x}{\tan2x}-{\displaystyle \lim\limits_{x\to0}}\,\dfrac{3x^{3}\cos\frac{2}{x}}{\tan2x}=2-{\displaystyle \lim\limits_{x\to0}}\,\dfrac{3x^{2}\cos\frac{2}{x}}{2}=2-0=2$；}
+\gsqsub{(4)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\left[\dfrac{\frac{1}{2}\ln(1+x)}{x}-\dfrac{\frac{1}{2}\ln(1-x)}{x}\right]=\dfrac{1}{2}+\dfrac{1}{2}=1$；}
+\gsqsub{(5)}{$\mathrm{HS}={\displaystyle \lim\limits_{n\to\infty}}\,\exp\left\{n\ln\left(1+\gsqred{\dfrac{1}{n}}+\gsqred{\dfrac{1}{n^{2}}}\right)\right\}={\displaystyle \lim\limits_{n\to\infty}}\,\exp\left\{n\left(\gsqred{\dfrac{1}{n}}+\gsqred{\dfrac{1}{n^{2}}}\right)\right\}={\displaystyle \lim\limits_{n\to\infty}}\,\exp\left\{1+\dfrac{1}{n}\right\}={\mathrm{e}}$；}
+\gsqsub{(6)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\frac{1}{2}x^{2}}{2x\cdot3x}=\dfrac{1}{12}$；}
+\gsqsub{(7)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\frac{1}{2}x\sin x}{x^{2}}=\dfrac{1}{2}$；}
+\gsqsub{(8)}{$\mathrm{HS}={\displaystyle \lim\limits_{x\to+\infty}}\,(x-1)\cdot\dfrac{1}{x}\xlongequal{\text{抓大头}}1$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{指出下列函数的间断点及其类型\gsqstop{}}
+\gsqgridtwo{1}{$f(x)=\dfrac{x}{\tan x}$；}{2}{$f(x)=\dfrac{\ln|x|}{x^{2}-3x+2}$\gsqstop{}}
+\gsqanswer{(1) $0$ 和 $\dfrac\pi2+k\pi$ 可去，$k\pi$（$k\ne0$）无穷，其中 $k\in\mathbb{Z}$；(2) $1$ 可去，$0$ 和 $2$ 无穷\gsqstop{}}
+\gsqsolutionmark
+\gsqsub{(1)}{考察取何值时会出现未定式即可\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara{注意到分母取零的情形是$x=k\pi$，由于$\tan x\sim x(x\to0)$，所以$x=0$是可去间断点，其余的$x=k\pi(k\neq0)$为无穷间断点；再考察分母无意义的情形，$x=\dfrac{\pi}{2}+k\pi$，此时$f(x)\to0$，为可去间断点\gsqstop{}}
+\gsqpara{综上，$x=0$、$x=\dfrac{\pi}{2}+k\pi$为可去间断点；$x=k\pi(k\neq0)$为无穷间断点\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{$f(x)=\dfrac{\ln|x|}{(x-1)(x-2)}$}
+\begin{gsqsubflow}
+\gsqpara{首先考察分母无意义的情形，注意到$\ln x\sim x-1(x\to1)$，所以我们先看$x\to1$的情况\gsqstop{}}
+\gsqpara{由于在$1$的某个邻域内$|x|>0$，所以直接去绝对值：}
+\gsqdisp{\lim_{x\to1}\frac{\ln x}{(x-1)(x-2)}=\lim_{x\to1}\frac{x-1}{(x-1)(x-2)}=\lim_{x\to1}\frac{1}{x-2}=-1.}
+\gsqpara{因此$x=1$为可去间断点\gsqstop{}}
+\gsqpara{分母无意义还有$x=2$，此时$f(x)\to\infty$，为无穷间断点\gsqstop{}}
+\gsqpara{此外，$\ln|x|$也对定义域作了要求，$\ln|x|\to-\infty(x\to0)$，因此$x=0$也是无穷间断点\gsqstop{}}
+\end{gsqsubflow}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{试确定 $a,b$ 的值，使 $f(x)=\dfrac{\mathrm{e}^{x}-b}{(x-a)(x-1)}$ 有无穷间断点 $x=0$ 和可去间断点 $x=1$\gsqstop{}}
+\gsqanswer{$a=0$，$b=\mathrm{e}$\gsqstop{}}
+\gsqsolutionlead{若要$x=0$是无穷间断点，则$x=0$时分母需要无意义，因此需要$a=0$\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqpara{同时也要保证分母的$x$在取极限的过程中不会被约掉，这就要求分子不能构成等价于$x$的无穷小，因此$b\neq1$\gsqstop{}}
+\gsqpara{若要$x=1$是可去间断点，就必须约掉$x-1$这一项，因此分子需要含有可约去的因子 $x-1$，}
+\gsqpara{所以则需要${\mathrm{e}}^{x}-{\mathrm{e}}={\mathrm{e}}({\mathrm{e}}^{x-1}-1)\sim\mathrm{e}(x-1)\ (x\to1)$，因此$b={\mathrm{e}}$\gsqstop{} 同时要保证$a\neq1$，否则就会变成无穷间断点\gsqstop{}}
+\gsqpara{综上，$a=0$，$b={\mathrm{e}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{设 $f(x)=\dm{\begin{cases}x,&x<1,\\a,&x\geqslant 1,\end{cases}}$ $g(x)=\dm{\begin{cases}b,&x\leqslant 0,\\x+1,&x>0,\end{cases}}$ 求 $a,b$，使得 $f(x)+g(x)$ 在 $(-\infty,+\infty)$ 上连续\gsqstop{}}
+\gsqanswer{$a=b=1$\gsqstop{}}
+\gsqsolutiondisp{f(x)+g(x)=\begin{dcases}2x+1,&0<x<1\\ x+a+1,&x\geqslant1\\ x+b,&x\leqslant0\end{dcases}}
+\end{gsqpairstart}
+\gsqpara{考虑分段点$x=0$，$x=1$\gsqstop{}}
+\gsqpara{记 $F=f+g$\gsqstop{} 由 $F(0^-)=b=F(0^+)=1$ 得 $b=1$，由 $F(1^-)=3=F(1^+)=2+a$ 得 $a=1$\gsqstop{} 这两个值也使极限等于对应的函数值\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{设 $f(x)={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{x^{2n+1}+ax^{2}+bx}{x^{2n}+1}$，当 $a,b$ 取何值时，$f(x)$ 在 $(-\infty,+\infty)$ 上连续？}
+\gsqanswer{$a=0$，$b=1$\gsqstop{}}
+\gsqsolutionmarknote{经典的抓大头讨论}
+\gsqdisp{f(x)=\lim_{n\to\infty}\frac{x\cdot(x^{2})^{n}+ax^{2}+bx}{(x^{2})^{n}+1}}
+\end{gsqpairstart}
+\gsqpara{现在需要确定$x$的范围，来判断$(x^{2})^{n}$的增长速度\gsqstop{}}
+\gsqpara{显然当$x^{2}<1\Rightarrow-1<x<1$时，$(x^{2})^{n}\to0(n\to\infty)$，此时$f(x)=ax^{2}+bx$；}
+\gsqpara{而反之，$|x|>1$，$(x^{2})^{n}$很快，抓大头可以知道此时$f(x)=x$\gsqstop{}}
+\gsqpara{再分别考察取等时的情形\gsqstop{}}
+\gsqdisp{f(1)=\frac{1\cdot1^{2n}+a+b}{1^{2n}+1}=\frac{a+b+1}{2},f(-1)=\frac{-1\cdot1^{2n}+a-b}{1^{2n}+1}=\frac{a-b-1}{2}}
+\gsqpara{综上，}
+\gsqdisp{f(x)=\begin{dcases}x,&|x|>1\\ ax^{2}+bx,&-1<x<1\\ \frac{a-b-1}{2},&x=-1\\ \frac{a+b+1}{2},&x=1\end{dcases}\gsqstop{}}
+\gsqpara{考察分段点$x=\pm1$，根据连续的定义，需要左右极限相等并等于函数值，那么}
+\gsqdisp{\begin{dcases}f(-1^-)=-1=f(-1^+)=a-b=f(-1)=\frac{a-b-1}{2}\\ f(1^-)=a+b=f(1^+)=1=f(1)=\frac{a+b+1}{2}\end{dcases}\Rightarrow a=0,\ b=1.}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{证明：方程 $x^{3}-3x^{2}-9x+1=0$ 在区间 $(0,1)$ 内至少有一实根\gsqstop{}}
+\gsqeditornote{高中题\gsqstop{}}
+\gsqsolutionmarknote{$f(x)\coloneqq x^{3}-3x^{2}-9x+1$，$x\in(0,1)$，$f(0)f(1)<0$\gsqstop{} 根据连续性，由零点定理即可得证\gsqstop{}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\gsqquestion{16}{设 $f(x)$ 在 $[a,b]$ 上连续，且 $f(a)>a$，$f(b)<b$，证明：在 $(a,b)$ 内至少存在一点 $\xi$，使得 $f(\xi)=\xi$\gsqstop{}}
+\gsqeditornote{有点像不动点问题，不过还是高中题\gsqstop{}}
+\gsqsolutionmarknote{$F(x)\coloneqq f(x)-x$，$x\in[a,b]$\gsqstop{} $F(a)F(b)<0$\gsqstop{} 根据连续性，由零点定理即可得证\gsqstop{}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{17}{设 $f(x)$ 在 $[0,1]$ 上连续，且 $f(0)=f(1)$，证明：存在 $x_{0}\in[0,\dfrac{3}{4}]$，使得}
+\gsqdisp{f(x_{0})=f\left(x_{0}+\dfrac{1}{4}\right)\gsqstop{}}
+\gsqeditornote{我记得这个是工科数学分析选讲课上的例题，原来是出自这里啊\gsqstop{}}
+\gsqsolutiondisp{F(x)\coloneqq f(x)-f\left(x+\frac{1}{4}\right),\ \begin{dcases}F(0)=f(0)-f\left(\frac{1}{4}\right)\\ F\left(\frac{1}{4}\right)=f\left(\frac{1}{4}\right)-f\left(\frac{1}{2}\right)\\ F\left(\frac{1}{2}\right)=f\left(\frac{1}{2}\right)-f\left(\frac{3}{4}\right)\\ F\left(\frac{3}{4}\right)=f\left(\frac{3}{4}\right)-f(1)\end{dcases}}
+\end{gsqpairstart}
+\gsqmethod{法一：直接证明}
+\gsqpara{注意到$F(0)+F\left(\dfrac{1}{4}\right)+F\left(\dfrac{1}{2}\right)+F\left(\dfrac{3}{4}\right)=0$，这说明这四项要么全为零，要么必有一负一正\gsqstop{}}
+\gsqpara{若其中某项为零，其对应点就是所求\gsqstop{} 否则取任意两项异号的对应点，由 $F$ 的连续性和零点定理，两个点之间存在 $x_0$ 使 $F(x_0)=0$\gsqstop{}}
+\gsqmethod{法二：反证法}
+\gsqpara{$F(x)\coloneqq f(x)-f\left(x+\dfrac{1}{4}\right)$\gsqstop{} 假设$\forall x\in\left[0,\dfrac{3}{4}\right]$，有$F(x)=f(x)-f\left(x+\dfrac{1}{4}\right)\neq0$，}
+\gsqpara{则$F(x)$在定义域内不变号\gsqstop{}}
+\gsqpara{不妨假设$F(x)>0$，不失一般性，}
+\gsqpara{于是$F(0)+F\left(\dfrac{1}{4}\right)+F\left(\dfrac{1}{2}\right)+F\left(\dfrac{3}{4}\right)=f(0)-f(1)>0$，这与题设$f(0)=f(1)$矛盾，得证\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{18}{设 $f(x)$ 在 $[a,b]$ 上连续，且恒为正，证明：对任意的 $x_{1},x_{2}\in(a,b)$，$x_{1}<x_{2}$，至少存在一点 $\xi\in[x_{1},x_{2}]$，使得}
+\gsqdisp{f(\xi)=\sqrt{f(x_{1})f(x_{2})}\gsqstop{}}
+\gsqsolutionlead{令$F(x)=f(x)-\sqrt{f(x_1)f(x_2)}$，则}{}
+\end{gsqpairstart}
+\[\begin{aligned}
+F(x_1)F(x_2)&=\left[f(x_1)-\sqrt{f(x_1)f(x_2)}\right]\left[f(x_2)-\sqrt{f(x_1)f(x_2)}\right]\\
+&=2f(x_1)f(x_2)-[f(x_1)+f(x_2)]\sqrt{f(x_1)f(x_2)}\\
+&=-\sqrt{f(x_1)f(x_2)}\left[\sqrt{f(x_1)}-\sqrt{f(x_2)}\right]^{2}\leqslant0
+\end{aligned}\]
+\gsqpara{由零点定理即可得证\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{19}{设函数 $f(x)$ 在 $x=0$ 处连续，$f(0)=0$，且对于任意的 $x,y\in(-\infty,+\infty)$，都有 $f(x+y)=f(x)+f(y)$，试证明：$f(x)$ 为 $(-\infty,+\infty)$ 上的连续函数\gsqstop{}}
+\gsqsolutiondisp{\lim_{\Delta x\to0}\Delta y=\lim_{\Delta x\to0}[f(x+\Delta x)-f(x)]=\lim_{\Delta x\to0}[f(x)+f(\Delta x)-f(x)]=\lim_{\Delta x\to0}f(\Delta x)=f(0)=0.}
+\end{gsqpairstart}
+\gsqpara{得证\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{20}{证明：$f(x)=x^{2}$ 在 $[a,b]$ 上一致连续，但在 $(-\infty,+\infty)$ 上不一致连续\gsqstop{}}
+\gsqsolutionlead{由于$f(x)=x^{2}\in C[a,b]$，所以必有$f(x)=x^{2}$在$[a,b]$一致连续\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqdisp{\left|f\left(x+\frac{\delta}{2}\right)-f(x)\right|=\left(x+\frac{\delta}{2}\right)^{2}-x^{2}=\delta x+\frac{\delta^{2}}{4}>\delta x\quad(\forall\delta>0)}
+\gsqpara{取$\varepsilon_0=1$，$\delta x>\varepsilon_0\Rightarrow x>\dfrac{\varepsilon_0}{\delta}=\dfrac{1}{\delta}$，因此无论$\delta$多么小，总存在$x_1=\dfrac{1}{\delta}+1$，$x_2=\dfrac{1}{\delta}+1+\dfrac{\delta}{2}$, s.t. $|x_1-x_2|<\delta$但$|f(x_1)-f(x_2)|>1$\gsqstop{} 得证\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{21}{证明：$\sin\dfrac{1}{x}$ 在区间 $(0,1]$ 上不一致连续\gsqstop{}}
+\gsqsolutionlead{令 $x_n=\dfrac{1}{2n\pi+\frac{\pi}{2}}$，$y_n=\dfrac{1}{n\pi}$\gsqstop{}}{两列都趋于零，所以 $|x_n-y_n|\to0$\gsqstop{}}
+\end{gsqpairstart}
+\gsqdisp{|f(x_n)-f(y_n)|=\left|\sin(2n\pi+\frac{\pi}{2})-\sin(n\pi)\right|=1.}
+\gsqpara{因此取 $\varepsilon=\dfrac12$ 时，无论 $\delta>0$ 多小，都能找到 $|x_n-y_n|<\delta$ 而 $|f(x_n)-f(y_n)|>\varepsilon$，故 $f$ 不一致连续\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{22}{证明：$\sin x$ 在 $(-\infty,+\infty)$ 上一致连续\gsqstop{}}
+\gsqsolutiondisp{|\sin x_1-\sin x_2|=\left|2\cos\frac{x_1+x_2}{2}\sin\frac{x_1-x_2}{2}\right|\leqslant\left|2\sin\frac{x_1-x_2}{2}\right|\leqslant|x_1-x_2|<\varepsilon.}
+\gsqpara{取 $\delta=\varepsilon$ 即可得证\gsqstop{}}
+\end{gsqpairstart}
+\par\gsqclearwrap
+\begin{gsqconclusion}[10]{导数有界与一致连续}
+\gsqpara{判断函数在区间上是否一致连续时，若导数有界，可由拉格朗日中值定理直接验证（Lipschitz 判别法）\gsqstop{} 先回顾定义：$f$ 在区间 $I$ 上一致连续，是指对任意 $\varepsilon>0$，存在 $\delta>0$，使对任意 $x_1,x_2\in I$，只要 $\vert x_1-x_2\vert<\delta$，就有 $\vert f(x_1)-f(x_2)\vert<\varepsilon$\gsqstop{} 设 $f$ 在区间 $I$ 上可导，且存在 $M>0$ 使 $\vert f'(x)\vert\leqslant M$（$x\in I$），则对任意 $x_1,x_2\in I$ 有}
+\gsqdisp{\vert f(x_1)-f(x_2)\vert=\vert f'(\xi)\vert\,\vert x_1-x_2\vert\leqslant\gsqblue{M\vert x_1-x_2\vert},}
+\gsqpara{取 $\dm{\delta=\frac{\varepsilon}{M}}$，即得 $f$ 在 $I$ 上一致连续\gsqstop{}}
+\gsqsuppexample{01}{习题 1-6 第 22 题}{$\vert(\sin x)'\vert=\vert\cos x\vert\leqslant1$，故 $\sin x$ 在 $(-\infty,+\infty)$ 上一致连续\gsqstop{}}
+\gsqsuppexample{02}{习题 1-6 第 20 题}{在 $[a,b]$ 上 $\vert(x^{2})'\vert=\vert2x\vert\leqslant2\max\{\vert a\vert,\vert b\vert\}$，故 $x^{2}$ 在 $[a,b]$ 上一致连续；但在 $(-\infty,+\infty)$ 上 $\vert2x\vert$ 无界，且 $x^{2}$ 确实不一致连续，可见定理的条件只是充分条件\gsqstop{}}
+\gsqnotice{本法要用到第三章的拉格朗日中值定理与导数，属于本章之后的拓展工具；对判断“不一致连续”仍需像第20、21题那样直接构造反例（取 $x_n,y_n$ 使 $\vert x_n-y_n\vert\to0$ 而函数值之差不为 $0$）\gsqstop{}}
+\end{gsqconclusion}
+

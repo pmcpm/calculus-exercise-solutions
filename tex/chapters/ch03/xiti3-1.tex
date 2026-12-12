@@ -1,0 +1,378 @@
+% !TEX root = ../../preview/xiti3-1.tex
+%% 一题一解析（由 impl/make_interleaved.py 生成）
+%% 习题 3-1 —— 参考 PDF p.68–79 上半
+%% 习题 3-1 —— 教材 p.148–149（扫描页 p162–163）
+\gsqsection{1}{3-1}{By.wjz}
+\gsqeditor{本节主要介绍了\gsqred{微分中值定理(Rolle 中值定理、Lagrange 中值定理、Cauchy 中值定理)，很重要！！}考试证明题很喜欢出微分中值定理，务必掌握\gsqstop{}}
+\gsqindentpara{其中，在计算极限时，有时也\gsqred{可以用 Lagrange 中值定理或 Cauchy 中值定理来简化计算}，常见的套路就是分子或分母出现了 $f(a(x))-f(b(x))$ 的形式，或者我们可以通过恒等变形凑出该种形式，接下来就可以把 $f(a(x))-f(b(x))$ 用 $f'(\xi)\bigl(a(x)-b(x)\bigr)$ 换掉，这样就脱掉了 $f$，方便计算\gsqstop{} 值得注意的是，这里 $a(x)<\xi<b(x)$，这里 $\xi$ 必须能通过夹逼准则夹出来极限，否则 $f'(\xi)$ 就是不确定的\gsqstop{} 例如\gsqred{习题 3-2 第 1 题(6)和习题 3-2 第 6 题(1)(2)}\gsqstop{}}
+\gsqindentpara{这里需要注意的是，使用 Rolle 定理涉及到辅助函数的构造，下面会给出一些比较常用的构造技巧\gsqstop{} 先别问这些模板是怎么来的了，等大家学完微分方程就懂了，现在先记住吧\gsqstop{} (其实还有推广的 Rolle 定理，但用得不多)}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[16]{Rolle 定理的辅助函数构造技巧}
+\gsqpara{Rolle 定理的应用难点就在于\gsqred{找函数值相等的点}，往往需要通过构造函数实现\gsqstop{}}
+\begin{gsqbox}
+\gsqsub{1.}{若要证明 $f'(\xi)+g(\xi)f(\xi)=0$，构造辅助函数 $\dm{F(x)={\mathrm{e}}^{{\displaystyle \int}\, g(x)\mathrm{d}x}f(x)}$；}
+\gsqsub{2.}{若要证明 $f'(\xi)+pf(\xi)=g(\xi),$，构造辅助函数 $F(x)=\mathrm{e}^{px}[f(x)-y^*(x)]$，\\
+此处$y^*(x)$是微分方程$f'(x)+pf(x)=g(x),$的一个特解；}
+\gsqsub{3.}{若要证明 $f''(\xi)+af'(\xi)+bf(\xi)=0$，构造辅助函数 $F(x)={\mathrm{e}}^{\alpha x}\bigl[f'(x)+\beta f(x)\bigr]$，\\
+其中，$\alpha+\beta=a$，$\alpha\beta=b$\gsqstop{}}
+\end{gsqbox}
+\gsqeditornote{前2个技巧涉及到一些后面才会讲的内容.
+
+第1个技巧涉及到不定积分 $\dm{\int g(x)\mathrm{d}x}$ 的计算，我们后面在第四章会学到\gsqstop{} 简单来说就是找一个 $G(x)$，使得 $G'(x)=g(x)$\gsqstop{} 这里的原函数不需要 $+C$\gsqstop{}
+
+第2个技巧涉及到微分方程的求解，我们后面在第十章会学到\gsqstop{} 特解就是某个满足微分方程的函数. 特解的快速求解方法可参考\gsqsuppref{92}的算子法.}
+
+\gsqpara{有时证明的结论也会出现两个中值，例如 $\xi$，$\eta$ 同时存在的情况，则考虑分割区间分别使用中值定理\gsqstop{} 上述的技巧不是绝对的，出现不符合模板的需要大家做题积累感觉\gsqstop{} 具体怎么去用我们用课后习题举例说明\gsqstop{}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[17]{数列极限的压缩映射原理}
+\gsqeditornote{本节已经学习了 Lagrange 中值定理，我们现在可以介绍数列的压缩映射原理来简化极限存在的证明了\gsqstop{} 不过这里需要注意的是，教材没有这个定理的介绍，如果实在需要用这个定理，记得证明一下\gsqstop{} (实际上这也是推广后的结论，原始表述其实是 $f:[a,b]\to[a,b]$)}
+\begin{gsqbox}
+\gsqpara*{设函数 $f(x)$ 可微\gsqstop{} 若存在 $k\in(0,1)$，使得 $|f'(x)|\leqslant k$，则由 $x_{n+1}=f(x_n)$ 产生的数列 $\{x_n\}$ 一定收敛于 $f(x)$ 的不动点 $\xi$(注：满足 $f(\xi)=\xi$ 的点叫不动点，可以证明该条件下的不动点唯一，证明过程参考 2023-2024 第一次管院月考 24 题)}
+\end{gsqbox}
+\gsqpara{下面我们证明一下\gsqstop{} 这里用到了\gsqsuppref{3}\gsqstop{}}
+\gsqdisp{0\leqslant|x_n-\xi|=|f(x_{n-1})-f(\xi)|\xlongequal{\gsqred{\text{Lagrange}}}|f'(\varepsilon_1)(x_{n-1}-\xi)|\leqslant k|x_{n-1}-\xi|}
+\gsqpara{这是前面证数列极限存在的经典递推放缩，即我们有 $|x_n-\xi|\leqslant k|x_{n-1}-\xi|$，于是}
+\gsqdisp{0\leqslant|x_n-\xi|\leqslant k|x_{n-1}-\xi|\leqslant\cdots\leqslant k^n|x_0-\xi|\to0\,(\text{when }n\to\infty,\ 0<k<1)}
+\gsqpara{由夹逼准则和\gsqsuppref{3} 可知，$\dm{\lim_{n\to\infty}x_n=\xi}$\gsqstop{}}
+\gsqpara{这就是为什么不能直接两边取极限，如果想这样做，必须满足压缩映射原理的条件\gsqstop{}}
+\gsqpara{\gsqred{压缩映射原理适合解决大多数的数列极限问题，尤其是不单调的数列\gsqstop{}}}
+\gsqpara{那么在正式考试中该怎么写步骤呢？我们以 2023-2024 学年高数上期中考试的第 23 题举例，实际上本题并不是难题，用单调有界准则的话，稍微有点困难的地方就是找上界，而我们如果用压缩映射原理的话，只需要找出下界就可以放缩了\gsqstop{}}
+\gsqsuppexample{01}{2023-2024 期中 第 23 题}{设 $x_1=1$，$x_n=1+\dfrac{x_{n-1}}{1+x_{n-1}}$\gsqstop{} 证明数列 $\{x_n\}$ 收敛并求其极限\gsqstop{}}
+\begin{gsqbox}
+\gsqpara*{使用压缩映射原理证明数列极限存在，关键在于找到迭代放缩用的不等式：}
+\gsqdisp{\gsqred{|x_{n+1}-A|\leqslant k|x_n-A|,\quad\text{where }k\in(0,1)}}
+\end{gsqbox}
+\gsqpara{令 $\phi=\dm{\dfrac{\sqrt5+1}{2}}$，$f(x)=1+\dm{\dfrac{x}{1+x}}$，$|f'(x)|=\dm{\dfrac{1}{(1+x)^2}}$}
+\gsqpara{这里我们没法直接放缩出 $|f'(x)|\leqslant k$，但我们可以限制一下导函数的定义域\gsqstop{}}
+\gsqpara{注意到 $x_1=1$，$x_2=\dm{\dfrac32}$，$x_3=\dm{\dfrac85}$，猜测 $\{x_n\}$ 可能是递增的，而且从第二项开始 $x_n\geqslant\dm{\dfrac32}$\gsqstop{}}
+\gsqpara{接下来我们用归纳法证明\gsqstop{} 已知 $x_2=\dm{\dfrac32}$，假设 $x_n\geqslant\dm{\dfrac32}\,(n\geqslant2)$，考察}
+\gsqpara*{$\dm{x_{n+1}-\dfrac32=1+\dfrac{x_n}{1+x_n}-\dfrac32=\dfrac12\cdot\dfrac{x_n-1}{1+x_n}}$，要证明这个式子 $\geqslant0$，只需要证明 $x_n\geqslant1$\gsqstop{}}
+\gsqpara{同样用归纳法\gsqstop{} 已知 $x_1=1$，假设 $x_n\geqslant1$，考察}
+\gsqpara*{$\dm{x_{n+1}-1=\dfrac{x_n}{1+x_n}>0}$(显然能递推得到 $x_n>0$)，这样就证明了 $x_n\geqslant\dm{\dfrac32}$\gsqstop{}}
+\gsqpara*{所以对所有 $x\geqslant1$，都有 $|f'(x)|=\dfrac{1}{(1+x)^2}\leqslant\dfrac14<\dfrac9{25}$\gsqstop{}}
+\gsqpara{由\gsqred{Lagrange 中值定理}，存在介于 $x_n$ 和 $\phi$ 之间的 $\xi$，使得}
+\gsqdisp{\gsqred{|x_{n+1}-\phi|=|f(x_n)-f(\phi)|=|f'(\xi)||x_n-\phi|\leqslant\dfrac{9}{25}|x_n-\phi|\quad(\forall n\geqslant1)}}
+\gsqpara{这样我们就得到了最重要的递推不等式\gsqstop{} 接下来迭代放缩：}
+\gsqdisp{0<|x_{n+1}-\phi|\leqslant\Bigl(\dfrac{9}{25}\Bigr)^1|x_n-\phi|\leqslant\Bigl(\dfrac{9}{25}\Bigr)^2|x_{n-1}-\phi|\leqslant\cdots\leqslant\Bigl(\dfrac{9}{25}\Bigr)^{n-1}|x_2-\phi|\to0\,(n\to\infty)}
+\gsqpara{由夹逼准则和\gsqsuppref{3} 可知，$\dm{\lim_{n\to\infty}x_n=\dfrac{\sqrt5+1}{2}}$\gsqstop{}}
+\gsqnotice{这里不要写假设极限存在，这里直接写令 $\phi=\dm{\dfrac{\sqrt5+1}{2}}$，这个 $\phi$ 是我们在草纸上先两边取极限偷偷算出来的，相当于先斩后奏，不要在试卷上体现出来，问就是瞪出来的\gsqstop{}}
+\end{gsqconclusion}
+\par\gsqclearwrap
+\begin{gsqconclusion}[18]{递推数列的单调性与数列初态的关系}
+\gsqnotice{对于\gsqsuppref{17}的例题 $x_1=1$，$x_n=1+\dfrac{x_{n-1}}{1+x_{n-1}}$，我们不难知道数列 $\{x_n\}$ 是单调递增的，但有的同学是这样判断的：\\
+$$f(t):=1+\dfrac{t}{1+t},\quad t\geqslant1\Rightarrow f'(t)=\dfrac{1}{(1+t)^2}>0$$
+由此推得数列是单调递增的\gsqstop{} 这实际上是\gsqred{错误的做法}，直接把 $x_n$ 视为因变量 $f(t)$，$x_{n-1}$ 视为自变量 $t$，再考察导函数 $f'$ 的符号(或者说 $f$ 的单调性)是欠妥的\gsqstop{} 为此我们有一个非常简单的反例：$$a_{n+1}=-a_n, \quad a_1=1.$$
+此时 $g(t)=-t$，显然 $g'(t)<0$，但数列 $\{a_n\}$ 却是震荡而非递减的\gsqstop{}\\
+实际上，\gsqred{递推数列的单调性由递推函数的单调性和数列初态共同决定}\gsqstop{}}
+\begin{gsqbox}
+\gsqpara*{假设 $f$ 是分析性质良好的，则对于递推数列}
+\gsqdisp{a_{n+1}=f(a_n),\quad n=1,2,\cdots,\quad a_n\in I,}
+\gsqpara*{若 $f(x)$ 在区间 $I$ 上单调递增，且 $a_2>a_1\,(a_2<a_1)$，则数列 $\{a_n\}$ 单调递增\gsqgrayD{(单调递减)}；}
+\gsqpara*{若 $f(x)$ 在区间 $I$ 上单调递减，则数列 $\{a_n\}$ 不具有单调性\gsqstop{}}
+\end{gsqbox}
+\gsqpara{这个结论我们在 2025-2026 高数上的第一次月考中有提及\gsqstop{} 简证如下：}
+\gsqdisp{\begin{aligned}
+a_{n+1}-a_n&=f(a_n)-f(a_{n-1})\xlongequal{\text{Lagrange}}f'(\xi_1)(a_n-a_{n-1})=f'(\xi_2)\bigl[f(a_{n-1})-f(a_{n-2})\bigr]\\
+&=f'(\xi_1)f'(\xi_2)(a_{n-1}-a_{n-2})\\
+&=\cdots=\prod_{i=1}^{n-1}f'(\xi_i)(a_2-a_1)
+\end{aligned}}
+\gsqpara{若 $f$ 单调递增，则 $f'(\xi)>0$，此时若 $a_2>a_1$，则 $a_{n+1}-a_n>0$，即数列单调递增；反之若 $a_2<a_1$，$a_{n+1}-a_n<0$，数列单调递减；若 $f$ 单调递减，则 $f'(\xi)<0$，此时连乘和 $a_2-a_1$ 的符号不固定，数列不具有单调性\gsqstop{}}
+\gsqpara{因此，对于数列的单调性，大家需要区分两种情形：}
+\gsqsub{(1)}{给出数列的\gsqred{直接}表达式 $a_n=f(n)$，可以使用考察 $f(x)$ 的单调性推得数列的单调性；}
+\gsqsub{(2)}{给出数列的\gsqred{递推}表达式 $a_{n+1}=f(a_n)$，此时若只考察 $f$ 的单调性，则会忽略每次迭代前输入的 $a_k$ 的位置，进而会引起初值问题导致的整个数列的单调性，此时则应使用\gsqsuppref{18} 进行判断\gsqstop{}}
+\end{gsqconclusion}
+\gsqpart{A}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{1}{验证罗尔定理对函数 $f(x)=x^{3}-6x^{2}+11x-6$ 在区间 $[2,3]$ 上的正确性\gsqstop{}}
+\gsqsolutionlead{$f(x)\in C[2,3]$，$f(x)\in D(2,3)$，$f(2)=f(3)=0$，由 Rolle 定理，$\exists\xi\in(2,3)$，s.t. $f'(\xi)=0$\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqpara{接下来验证\gsqstop{} $f'(x)=3x^2-12x+11$，令 $f'(x)=0\Rightarrow x=\dfrac{6+\sqrt3}{3}\in(2,3)$\gsqstop{} 验证正确\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{2}{验证拉格朗日中值定理对函数 $f(x)=\cos x$ 在区间 $\left[0,\dfrac{\pi}{2}\right]$ 上的正确性\gsqstop{}}
+\gsqsolutionlead{$f(x)\in C\Bigl[0,\dfrac{\pi}{2}\Bigr]$，$f(x)\in D\Bigl(0,\dfrac{\pi}{2}\Bigr)$，由 Lagrange 中值定理，}{}
+\end{gsqpairstart}
+\gsqpara*{$\exists\xi\in\Bigl(0,\dfrac{\pi}{2}\Bigr)$，s.t. $f'(\xi)=\dfrac{\cos\frac{\pi}{2}-\cos0}{\frac{\pi}{2}-0}\Rightarrow\sin\xi=\dfrac{2}{\pi}\Rightarrow\xi=\arcsin\dfrac{2}{\pi}$\gsqstop{} 验证正确\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{3}{对函数 $f(x)=\ln(1+x)$ 和 $g(x)=x+1$，在区间 $[0,1]$ 上验证柯西中值定理的正确性\gsqstop{}}
+\gsqsolutionlead{$f,g\in C[0,1]$，$f,g\in D(0,1)$，$g'(x)=1\neq0$（$x\in(0,1)$），由 Cauchy 中值定理}{}
+\end{gsqpairstart}
+\gsqpara*{$\dm{\dfrac{f'(\xi)}{g'(\xi)}=\dfrac{\ln2-\ln1}{2-1}}\Rightarrow\dfrac{1}{1+\xi}=\ln2\Rightarrow\xi=\dfrac{1}{\ln2}-1\in(0,1)$\gsqstop{} 验证正确\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{4}{证明：对于任意 $x\in(-\infty,+\infty)$，有 $\arctan x=\arcsin\dfrac{x}{\sqrt{1+x^{2}}}$\gsqstop{}}
+\gsqsolutionmarknote{先证构造的函数恒为常数，然后随便代值确认该常数的值\gsqstop{}}
+\gsqdisp{F(x)\coloneqq \arctan x-\arcsin\dfrac{x}{\sqrt{1+x^2}},\quad F'(x)=\dfrac{1}{1+x^2}-\dfrac{\dfrac{\sqrt{1+x^2}-x\cdot\frac{x}{\sqrt{1+x^2}}}{1+x^2}}{\sqrt{1-\dfrac{x^2}{1+x^2}}}=0.}
+\end{gsqpairstart}
+\gsqpara{所以 $F(x)=C$\gsqstop{} 而 $F(0)=\arctan0-\arcsin\dfrac{0}{\sqrt{1+0}}=0$，所以 $F(x)\equiv0$\gsqstop{} 即 $\arctan x=\arcsin\dfrac{x}{\sqrt{1+x^2}}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{5}{证明：恒等式 $2\arctan(\sec x+\tan x)-x=\dfrac{\pi}{2}$ 当 $-\dfrac{\pi}{2}<x<\dfrac{\pi}{2}$ 时成立\gsqstop{}}
+\gsqsolutionmarknote{同上\gsqstop{}}
+\gsqdisp{f(x)=2\arctan(\sec x+\tan x)-x-\dfrac{\pi}{2},\quad x\in\Bigl(-\dfrac{\pi}{2},\dfrac{\pi}{2}\Bigr)}
+\end{gsqpairstart}
+\gsqdisp{f'(x)=\dfrac{2(\sec x\tan x+\sec^2 x)}{1+(\sec x+\tan x)^2}-1=\dfrac{2(\sec x\tan x+\tan^2 x+1)-(2+2\sec x\tan x+2\tan^2 x)}{2+2\sec x\tan x+2\tan^2 x}=0.}
+\gsqpara{所以 $f(x)=C$\gsqstop{} 而 $f(0)=2\arctan(1+0)-0-\dfrac{\pi}{2}=0$，所以 $f(x)\equiv0$}
+\gsqpara*{即 $2\arctan(\sec x+\tan x)-x=\dfrac{\pi}{2}$，$x\in\Bigl(-\dfrac{\pi}{2},\dfrac{\pi}{2}\Bigr)$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{6}{不必求出函数 $f(x)=x(x-1)(x-2)(x-3)(x-4)$ 的导数，说明方程 $f'(x)=0$ 有几个实根，并指出它们所在的区间\gsqstop{}}
+\gsqanswer{共有 $4$ 个实根，分别位于 $(0,1)$、$(1,2)$、$(2,3)$ 和 $(3,4)$\gsqstop{}}
+\gsqsolutionmarknote{本题考查 Rolle 定理\gsqstop{}}
+\gsqpara{易知 $f(0)=f(1)=f(2)=f(3)=f(4)$，且满足 $f(x)$ 在 $\mathbb{R}$ 上连续可导，所以由 Rolle 定理，}
+\end{gsqpairstart}
+\gsqpara*{$\exists x_1\in(0,1)$，$x_2\in(1,2)$，$x_3\in(2,3)$，$x_4\in(3,4)$，s.t. $f'(x_i)=0,\ i=1,2,3,4$\gsqstop{}}
+\gsqpara{而一阶导是四次方程，由代数基本定理可知，四次方程至多有 4 个实根\gsqstop{}}
+\gsqpara{因此在上述范围内有且只有 4 个实根\gsqstop{}}
+\gsqeditornote{这里再拓展一道我们之前出过的题，进一步结合了极值与拐点的内容\gsqstop{} (大家高中就学过\gsqred{一阶导的变号零点就是极值点}，这里提前说明，类似地，\gsqred{二阶导的变号零点就是拐点}\gsqstop{} 但拐点不一定只是二阶导的变号零点，也有可能是二阶导不存在的点，需要单独验证；同理，一阶导不存在的点也可能是极值点\gsqstop{})}
+\gsqquestion{推广}{$f(x)=(x-1)^2(x-2)^3$ 有\underline{\hspace{2.5em}}个极值点，\underline{\hspace{2.5em}}个拐点\gsqstop{}}
+\gsqanswer{极值点 $2$ 个，拐点 $3$ 个\gsqstop{}}
+\gsqsolutionmarknote{由代数基本定理，$n$ 次方程 $f(x)=0$ 最多有 $n$ 个实根；}
+\gsqpara{若 $f$ 有 $n$ 个互异实根，则由 Rolle 定理，$f'$ 有 $n-1$ 个互异实根\gsqstop{} 对于重根，先看求导后重数如何变化\gsqstop{}}
+\gsqpara{不难看出 $f(x)=0$ 的根有 $x_1=1$，$x_2=1$，$x_3=2$，$x_4=2$，$x_5=2$，且 $f(x)$ 连续可导\gsqstop{}}
+\gsqpara{重根每求导一次，重数降低一阶；由 Rolle 定理，在 $1$ 和 $2$ 之间另有一个根 $\xi_1$\gsqstop{} 因此 $f'$ 在 $1$、$\xi_1$ 处各有一个单根，在 $2$ 处有一个二重根，}
+\gsqpara{则 $f'(x)=k(x-1)(x-\xi_1)(x-2)^2$，$k$ 为待定系数\gsqstop{}}
+\gsqpara{利用穿根法，奇穿偶回(不一定需要系数 $k$ 化为正，但由于这里我们只要找出变号零点即可，至于到底哪边为正那边为负都无所谓)，得到变号驻点有 $x_1'=1$，$x_2'=\xi_1$，因此极值点有 2 个\gsqstop{}}
+\gsqpara{同样地，再次在驻点组成的区间内分别使用 Rolle 定理，}
+\gsqpara{得到 $f''(\varepsilon_1)=0$，$f''(\varepsilon_2)=0$，$f''(2)=0$，其中 $\varepsilon_1\in(1,\xi_1)$，$\varepsilon_2\in(\xi_1,2)$\gsqstop{}}
+\gsqpara{再次使用穿根法，得到变号零点为 $x_1''=\varepsilon_1$，$x_2''=\varepsilon_2$，$x_3''=2$，因此拐点有 3 个\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqkeep}
+\gsqpara{可配合下图理解：}
+\gsqfig[462.5bp]{p073_00_3f1d8b4342.png}
+\end{gsqkeep}
+
+\begin{gsqpairstart}
+\gsqquestion{7}{证明下列不等式\gsqstop{}}
+\gsqgridthree{1}{$|\sin x-\sin y|\leqslant|x-y|$；}{2}{$|\arctan a-\arctan b|\leqslant|a-b|$；}{3}{$\dfrac{a-b}{a}<\ln\dfrac{a}{b}<\dfrac{a-b}{b}$，设 $0<b<a$\gsqstop{}}
+\gsqeditornote{好怀念啊，证不等式仿佛回到了高中……}
+\gsqsolutionmark
+\gsqsub{(1)}{由于 $\sin u$ 连续可导，不妨假设 $x\leqslant y$，不失一般性\gsqstop{} 由 Lagrange 中值定理，}
+\end{gsqpairstart}
+\begin{gsqsubflow}
+\gsqpara*{$\exists\xi\in(x,y)$，s.t. $\sin x-\sin y=\cos\xi(x-y)$\gsqstop{} 所以 $|\sin x-\sin y|=|\cos\xi||x-y|\leqslant|x-y|$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(2)}{\gsqmethodinline{法一：Lagrange 中值定理}}
+\begin{gsqsubflow}
+\gsqpara{由于 $\arctan x$ 连续可导，不妨假设 $a\leqslant b$，不失一般性\gsqstop{} 由 Lagrange 中值定理，}
+\gsqpara*{$\exists\xi\in(a,b)$，s.t. $\arctan a-\arctan b=\dfrac{1}{1+\xi^2}(a-b)$\gsqstop{} 所以 $|\arctan a-\arctan b|=\dfrac{1}{1+\xi^2}|a-b|\leqslant|a-b|$\gsqstop{}}
+
+\par\gsqclearwrap
+\end{gsqsubflow}
+\begin{gsqconclusion}[19]{arctan 的和差角公式}
+\begin{gsqbox}
+\gsqdisp{\arctan x+\arctan y=\begin{dcases}
+\arctan\dfrac{x+y}{1-xy},&xy<1\\
+\arctan\dfrac{x+y}{1-xy}+\pi,&xy>1,\ x>0,\ y>0\\
+\arctan\dfrac{x+y}{1-xy}-\pi,&xy>1,\ x<0,\ y<0
+\end{dcases}}
+\end{gsqbox}
+\end{gsqconclusion}
+\begin{gsqsubflow}
+\gsqmethod{法二：所以本题还有一个高中证法}
+\gsqpara*{(下面只讨论 $ab\geqslant0$ 的情形，其余情形类似)}
+\gsqpara*{$|\arctan a-\arctan b|=\Bigl|\arctan\dfrac{a-b}{1+ab}\Bigr|$，下面我们证一下 $|\arctan x|\leqslant|x|$\gsqstop{}}
+\gsqpara{当 $x\geqslant0$ 时，等价于证明 $\arctan x-x\leqslant0$\gsqstop{} $f(x)\coloneqq \arctan x-x$，$f'(x)=\dfrac{-x^2}{1+x^2}<0\Rightarrow f(x)\leqslant f(0)=0$\gsqstop{}}
+\gsqpara{当 $x\leqslant0$ 时，等价于证明 $\arctan x-x\geqslant0$\gsqstop{} $f(x)\coloneqq \arctan x-x$，$f'(x)=\dfrac{-x^2}{1+x^2}<0\Rightarrow f(x)\geqslant f(0)=0$\gsqstop{}}
+\gsqpara*{所以 $|\arctan a-\arctan b|=\Bigl|\arctan\dfrac{a-b}{1+ab}\Bigr|\leqslant\Bigl|\dfrac{a-b}{1+ab}\Bigr|\leqslant|a-b|$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{由于 $\ln x$ 在定义域内连续可导，由 Lagrange 中值定理}
+\begin{gsqsubflow}
+\gsqpara*{$\exists\xi\in(b,a)$，s.t. $\ln a-\ln b=\ln\dfrac{a}{b}=\dfrac{1}{\xi}(a-b)$}
+\gsqpara{由于 $0<b<\xi<a$，所以 $\dfrac{1}{a}<\dfrac{1}{\xi}<\dfrac{1}{b}$，$\dfrac{a-b}{a}<\dfrac{a-b}{\xi}<\dfrac{a-b}{b}$，进而 $\dfrac{a-b}{a}<\ln\dfrac{a}{b}<\dfrac{a-b}{b}$\gsqstop{}}
+
+\end{gsqsubflow}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{8}{若 $0<x_{1}<x_{2}<\dfrac{\pi}{2}$，证明：$\mathrm{e}^{x_{2}}-\mathrm{e}^{x_{1}}>(\cos x_{1}-\cos x_{2})\mathrm{e}^{x_{1}}$\gsqstop{}}
+\gsqsolutionmarknote{你可能感觉到了需要用 Cauchy 中值定理，不过我们先试着分析一下\gsqstop{}}
+\gsqanalysis{先凑一下 Cauchy 中值定理的形式，相当于要证：}
+\end{gsqpairstart}
+\gsqdisp{{\mathrm{e}}^{x_2}-{\mathrm{e}}^{x_1}>(\cos x_1-\cos x_2){\mathrm{e}}^{x_1}\Rightarrow\dfrac{{\mathrm{e}}^{x_2}-{\mathrm{e}}^{x_1}}{-(\cos x_2-\cos x_1)}>{\mathrm{e}}^{x_1}\Rightarrow\dfrac{{\mathrm{e}}^{\xi}}{\sin\xi}>{\mathrm{e}}^{x_1}}
+\gsqpara{这里 $\xi\in(x_1,x_2)\subseteq\Bigl(0,\dfrac{\pi}{2}\Bigr)$，而且 $\dfrac{1}{\sin\xi}>1$，${\mathrm{e}}^{\xi}>{\mathrm{e}}^{x_1}$，所以 $\dfrac{{\mathrm{e}}^{\xi}}{\sin\xi}>{\mathrm{e}}^{x_1}$\gsqstop{} 这样最右侧的不等式就成立了\gsqstop{}}
+\gsqproof{设 $f(x)={\mathrm{e}}^x$，$g(x)=\cos x$，$x\in(x_1,x_2)\subseteq\Bigl(0,\dfrac{\pi}{2}\Bigr)$，易知 $f,g$ 在定义域内连续可导，由 Cauchy 中值定理，}
+\gsqdisp{\exists\xi\in(x_1,x_2),\ \text{s.t.}\ \dfrac{f'(\xi)}{g'(\xi)}=\dfrac{{\mathrm{e}}^{x_2}-{\mathrm{e}}^{x_1}}{-(\cos x_2-\cos x_1)}=\dfrac{{\mathrm{e}}^{\xi}}{\sin\xi}\gsqstop{}}
+\gsqpara{由于 $x\in(x_1,x_2)\subseteq\Bigl(0,\dfrac{\pi}{2}\Bigr)$，所以 $\dfrac{1}{\sin\xi}>1$，$\dfrac{{\mathrm{e}}^{\xi}}{\sin\xi}>{\mathrm{e}}^{x_1}$，于是}
+\gsqdisp{\dfrac{{\mathrm{e}}^{x_2}-{\mathrm{e}}^{x_1}}{-(\cos x_2-\cos x_1)}=\dfrac{{\mathrm{e}}^{\xi}}{\sin\xi}>{\mathrm{e}}^{x_1}\Rightarrow {\mathrm{e}}^{x_2}-{\mathrm{e}}^{x_1}>(\cos x_1-\cos x_2){\mathrm{e}}^{x_1}\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{9}{若 $0<y<x$ 及 $p>1$，证明：}
+\gsqdisp{p y^{p-1}(x-y)<x^{p}-y^{p}<p x^{p-1}(x-y)\gsqstop{}}
+\gsqsolutionmarknote{还是用 Lagrange 中值定理\gsqstop{}}
+\gsqpara{设 $f(x)=u^p$，$p>1$，易知 $f$ 满足 Lagrange 中值定理的条件，}
+\end{gsqpairstart}
+\gsqpara*{于是 $\exists\xi\in(y,x)$，s.t. $f'(\xi)=p\xi^{p-1}=\dfrac{x^p-y^p}{x-y}\Rightarrow x^p-y^p=(x-y)p\xi^{p-1}$\gsqstop{}}
+\gsqpara{由于 $y<\xi<x$，$py^{p-1}<p\xi^{p-1}<px^{p-1}$，所以 $py^{p-1}(x-y)<(x-y)p\xi^{p-1}<px^{p-1}(x-y)$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{10}{设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且当 $x\in(a,b)$ 时，$f(x)\neq 0$\gsqstop{} 若 $f(a)=f(b)=0$，证明：对任意实数 $k$，存在点 $\xi\ (a<\xi<b)$，使得 $\dfrac{f'(\xi)}{f(\xi)}=k$\gsqstop{}}
+\gsqsolutionmarknote{\gsqmethodinline{分析}\hspace{.55em}\gsqsuppref{16}，启动！}
+\end{gsqpairstart}
+\begin{gsqbox}
+\gsqpara*{若要证明 $f^\prime(\xi)+g(\xi)f(\xi)=0$，构造辅助函数 $F(x)=\mathrm{e}^{{\displaystyle \int}\, g(x)\,\mathrm{d}x}f(x)$\gsqstop{}}
+\end{gsqbox}
+\gsqpara{要证结论化为 $f'(\xi)-kf(\xi)=0\Rightarrow$构造辅助函数 $F(x)={\mathrm{e}}^{{\displaystyle \int}\,(-k)\mathrm{d}x}f(x)={\mathrm{e}}^{-kx}f(x)$\gsqstop{}}
+\gsqpara{所以必有 $F(a)={\mathrm{e}}^{-ka}f(a)=0$，$F(b)={\mathrm{e}}^{-kb}f(b)=0$\gsqstop{}}
+\gsqproof{$F(x)\coloneqq {\mathrm{e}}^{-kx}f(x)$，$a\leqslant x\leqslant b$\gsqstop{} 而 $F(x)\in C[a,b]$，$F(x)\in D(a,b)$，$F(a)=F(b)=0$，}
+\gsqpara{由 Rolle 定理 $\exists\xi\in(a,b)$，s.t. $F'(\xi)={\mathrm{e}}^{-k\xi}\bigl[f'(\xi)-kf(\xi)\bigr]=0\Rightarrow f'(\xi)-kf(\xi)=0$，所以 $\dfrac{f'(\xi)}{f(\xi)}=k$\gsqstop{}}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{11}{设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(1)=0$\gsqstop{} 证明：在 $(0,1)$ 内存在一点 $\xi$，使得 $f(\xi)+(1-\mathrm{e}^{-\xi})f'(\xi)=0$\gsqstop{}}
+\gsqsolutionmarknote{\gsqsuppref{16}，再启动！}
+\gsqanalysis{要证结论化为 $f'(\xi)+\dfrac{1}{1-{\mathrm{e}}^{-\xi}}f(\xi)=f'(\xi)+\dfrac{{\mathrm{e}}^{\xi}}{{\mathrm{e}}^{\xi}-1}f(\xi)=0$\gsqstop{} 因此构造辅助函数 $F(x)={\mathrm{e}}^{{\displaystyle \int}\,\frac{{\mathrm{e}}^x}{{\mathrm{e}}^x-1}\mathrm{d}x}f(x)$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{这里简单说明一下这个不定积分的计算，用到了换元：}
+\gsqdisp{\int\dfrac{{\mathrm{e}}^x}{{\mathrm{e}}^x-1}\mathrm{d}x=\int\dfrac{1}{{\mathrm{e}}^x-1}\mathrm{d}{\mathrm{e}}^x\xlongequal{\text{令 }t={\mathrm{e}}^x}\int\dfrac{1}{t-1}\mathrm{d}t=\ln|t-1|+C=\ln({\mathrm{e}}^x-1)+C}
+\gsqpara{由于我们构造的辅助函数以简单为主，所以不加 $C$ 也行，于是}
+\gsqdisp{F(x)={\mathrm{e}}^{{\displaystyle \int}\,\frac{{\mathrm{e}}^x}{{\mathrm{e}}^x-1}\mathrm{d}x}f(x)=\exp\{\ln({\mathrm{e}}^x-1)\}f(x)=({\mathrm{e}}^x-1)f(x)\gsqstop{}}
+\gsqpara{这样就必有 $F(0)=F(1)=0$\gsqstop{}}
+\gsqproof{$F(x)\coloneqq ({\mathrm{e}}^x-1)f(x)$，$F(x)\in C[0,1]$，$F(x)\in D(0,1)$，$F(0)=F(1)=0$\gsqstop{}}
+\gsqpara{由 Rolle 定理，$\exists\xi\in(0,1)$，s.t. $F'(\xi)={\mathrm{e}}^{\xi}\bigl[f'(\xi)+f(\xi)\bigr]-f'(\xi)=0$\gsqstop{} 所以 $f'(\xi)+\dfrac{1}{1-{\mathrm{e}}^{-\xi}}f(\xi)=0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{12}{设 $a,b,c$ 是任意给定实数，求证方程 $\mathrm{e}^{x}=ax^{2}+bx+c$ 至多有三个根\gsqstop{}}
+\gsqeditornote{其实画画图也能看出来\gsqstop{}}
+\gsqsolutionmarknote{用反证法\gsqstop{} $f(x)\coloneqq {\mathrm{e}}^x-(ax^2+bx+c)$\gsqstop{} 假设该方程有 4 个根，分别在这 4 个根构成的 3 个区间内应用 Rolle 定理，则 $f'(x)=0$ 有 3 个根；继续在 3 个根构成的 2 个区间内用 Rolle 定理，可得 $f''(x)=0$ 有 2 个根；继续在这 2 个根构成的区间内用 Rolle 定理，则有 $f'''(\xi)=0$\gsqstop{} 但 $f'''(x)={\mathrm{e}}^x\neq0$，矛盾\gsqstop{} 故得证\gsqstop{}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{13}{设函数 $f(x)$ 在 $\left[0,\dfrac{\pi}{4}\right]$ 上连续，在 $\left(0,\dfrac{\pi}{4}\right)$ 内可导，且 $f\left(\dfrac{\pi}{4}\right)=0$，证明：存在一点 $c\in\left(0,\dfrac{\pi}{4}\right)$，使得 $2f(c)+\sin 2c\cdot f'(c)=0$\gsqstop{}}
+\gsqsolutionmarknote{\gsqmethodinline{分析}\hspace{.55em}$2f(c)+\sin2c\cdot f'(c)=0\Rightarrow f'(c)+2\csc2cf(c)=0$}
+\end{gsqpairstart}
+\gsqpara{构造辅助函数 $F(x)={\mathrm{e}}^{{\displaystyle \int}\,2\csc2x\mathrm{d}x}f(x)$\gsqstop{} }
+\gsqeditornote{本题辅助函数中的积分对于现在的大家来说有点难算，不过总比拍脑袋想出来易理解\gsqstop{}
+
+这里需要大家知道谁的导数是 $\csc x$\gsqstop{} 反正后面大家都要背积分表，也包括这个函数，那不妨大家现在就记一下吧：$\dm{\int\csc x\mathrm{d}x=\ln\Bigl|\tan\dfrac{x}{2}\Bigr|+C}$\gsqstop{}}
+\gsqpara{进而 $\dm{\int\csc2x\mathrm{d}x=\dfrac12\int\csc2x\mathrm{d}(2x)=\dfrac12\ln|\tan x|+C}$\gsqstop{}}
+\gsqpara{所以 $F(x)={\mathrm{e}}^{{\displaystyle \int}\,2\csc2x\mathrm{d}x}f(x)=\exp\{\ln\tan x\}f(x)=\tan x\cdot f(x)$\gsqstop{}}
+\gsqpara{你可以验证一下，反正肯定有 $F(0)=F\Bigl(\dfrac{\pi}{4}\Bigr)=0$\gsqstop{}}
+\gsqproof{$F(x)\coloneqq \tan x\cdot f(x)$，$F(x)\in C\Bigl[0,\dfrac{\pi}{4}\Bigr]$，$F(x)\in D\Bigl(0,\dfrac{\pi}{4}\Bigr)$，$F(0)=F\Bigl(\dfrac{\pi}{4}\Bigr)=0$\gsqstop{}}
+\gsqpara{由 Rolle 定理，$\exists c\in\Bigl(0,\dfrac{\pi}{4}\Bigr)$，s.t. $F'(c)=\sec^2c\cdot f(c)+\tan c\cdot f'(c)=0$}
+\gsqpara{所以 $f(c)+\sin c\cos c\cdot f'(c)=0\Rightarrow2f(c)+\sin2c\cdot f'(c)=0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{14}{设函数 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(0)=f(1)=0$，$f\left(\dfrac{1}{2}\right)=1$，试证：至少存在一点 $\xi\in(0,1)$，使 $f'(\xi)=1$\gsqstop{}}
+\gsqeditornote{这种题一般建议大家画个草图给自己提供分析思路\gsqstop{}}
+\gsqsolutionmarknote{\gsqmethodinline{法一：利用 Lagrange 中值定理的几何意义，一种比较通用的思路，证明其他有些难度的题也可以借鉴此思路\gsqstop{}}}
+\end{gsqpairstart}
+\gsqwrap[192.1bp]{p076_00_f1b96dca8f.png}
+\gsqanalysis{先随便画一个满足题意的 $f(x)$ 图像草图，我们现在证明的目标就是找到这个橙色的 $\xi$\gsqstop{} 我们注意到这条橙色切线的斜率为 1，由\gsqred{Lagrange 中值定理的几何意义，我们一定可以找到一条和这个橙色切线平行的割线}，这里图上的就是蓝线\gsqstop{} 因此，现在的问题就转化为：我们需要在 $f(x)$ 上找到一点 $(\varepsilon,f(\varepsilon))$，使得它和 $(0,0)$ 构成的割线斜率也为 1，即 $\dm{\dfrac{f(\varepsilon)-f(0)}{\varepsilon-0}=1}\Rightarrow f(\varepsilon)=\varepsilon.(\varepsilon\neq0)$ 所以现在的主要矛盾就是，说明 $\varepsilon$ 的存在性\gsqstop{} 这类问题实际上就是之前习题 1-6 里面屡见不鲜的方程根的存在问题\gsqstop{} 因此只需要构造 $F(x)=f(x)-x$，找到一个零点即可\gsqstop{}}
+
+\gsqeditornote{顺便提一句，这里割线过的其中一点只能是 $(0,0)$ 或者 $(1,0)$，用 $\Bigl(\dfrac12,1\Bigr)$ 是不行的，至于原因大家自己推导一遍就知道了\gsqstop{} 接下来就是找点\gsqstop{} 不难发现 $F\Bigl(\dfrac12\Bigr)=f\Bigl(\dfrac12\Bigr)-\dfrac12=1-\dfrac12>0$，$F(1)=f(1)-1<0$\gsqstop{} 这样就用零点定理找到了 $\varepsilon$，所以证明就迎刃而解了\gsqstop{}}
+\gsqnotice{这种\gsqred{数形结合}的思想在\gsqred{2020 年考研数一、数三 19 题}中也有应用，可以帮助大家确认分类讨论的区间\gsqstop{} (当年那道题需要分极值点左偏、右偏和不偏三种图像的情形来讨论)}
+\gsqproof{$F(x)\coloneqq f(x)-x$，$F\Bigl(\dfrac12\Bigr)=f\Bigl(\dfrac12\Bigr)-\dfrac12=\dfrac12>0$，$F(1)=f(1)-1=-1<0$，}
+\gsqpara{而 $F(x)\in C[0,1]$，由零点定理，$\exists\varepsilon\in\Bigl[\dfrac12,1\Bigr]$，s.t. $F(\varepsilon)=0\Rightarrow f(\varepsilon)=\varepsilon$\gsqstop{}}
+\gsqpara{又由于 $f(x)\in D(0,1)$，由 Lagrange 中值定理，$\exists\xi\in(0,\varepsilon)$，s.t. $f'(\xi)=\dfrac{f(\varepsilon)-f(0)}{\varepsilon-0}=\dfrac{\varepsilon-0}{\varepsilon-0}=1$\gsqstop{}}
+\gsqmethod{法二：Rolle 定理还原法，与法一构造的函数殊途同归}
+\gsqanalysis{$f'(\xi)=1\Rightarrow f'(\xi)-1=0\Rightarrow\bigl[f(x)-x\bigr]'_{x=\xi}=0$，因此构造 $F(x)=f(x)-x$\gsqstop{}}
+\gsqpara{因此接下来我们需要用 Rolle 定理，让 $F'(\xi)=0$，所以我们需要找函数值相等的点\gsqstop{}}
+\gsqpara{注意到 $F(0)=f(0)-0=0$，$F(1)=f(1)-1=-1<0$，我们需要再找一个零点\gsqstop{} 此时注意到 $F(\frac12)F(1)<0$，可以用零点定理找到 $F(\varepsilon)=0$，这样就可以用 Rolle 定理了\gsqstop{}}
+\gsqproof{$F(x)\coloneqq f(x)-x$，$F\Bigl(\dfrac12\Bigr)=f\Bigl(\dfrac12\Bigr)-\dfrac12=\dfrac12>0$，$F(1)=f(1)-1=-1<0$}
+\gsqpara{而 $F(x)\in C[0,1]$，由零点定理，$\exists\varepsilon\in\Bigl[\dfrac12,1\Bigr]$，s.t. $F(\varepsilon)=0$\gsqstop{} 又由于 $f(x)\in D(0,1)$，由 Rolle 中值定理，}
+\gsqdisp{\exists\xi\in(0,\varepsilon),\ \text{s.t.}\ F'(\xi)=f'(\xi)-1=0\Rightarrow f'(\xi)=1.}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{15}{证明：$f(x)=x^{3}-3x+a$ 在 $[0,1]$ 上不可能有两个零点\gsqstop{}}
+\gsqsolutionmarknote{和 12 题一样，用反证法即可\gsqstop{}}
+\gsqpara{假设 $f(x)$ 在 $[0,1]$ 上有 2 个零点 $x_1$，$x_2$，不妨令 $x_1<x_2$\gsqstop{} 由于 $f(x)\in C[0,1]$，$f(x)\in D(0,1)$，}
+\end{gsqpairstart}
+\gsqpara{由 Rolle 定理，$\exists\xi\in(x_1,x_2)$，s.t. $f'(\xi)=0$\gsqstop{}}
+\gsqpara{而 $f'(x)=3x^2-3=0\Rightarrow x=\pm1$，但 $\xi\in(x_1,x_2)\subseteq(0,1)$ 是取不到 $x=\pm1$ 的，矛盾\gsqstop{} 因此得证\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{16}{设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $0<a<b$\gsqstop{} 试证：在 $(a,b)$ 内至少存在一点 $\xi$，使得}
+\gsqdisp{f(b)-f(a)=\mathrm{e}^{-\xi}f'(\xi)(\mathrm{e}^{b}-\mathrm{e}^{a})\gsqstop{}}
+\gsqeditornote{好题！建议两种方法都学一下\gsqstop{}}
+\gsqsolutionmarknote{\gsqmethodinline{法一：Cauchy 中值定理}}
+\gsqpara{这应该是大家看到本题的第一反应\gsqstop{} 由 Cauchy 中值定理，}
+\end{gsqpairstart}
+\gsqdisp{\exists\xi\in(a,b),\ \text{s.t.}\ \dfrac{f(b)-f(a)}{{\mathrm{e}}^b-{\mathrm{e}}^a}=\dfrac{f'(\xi)}{{\mathrm{e}}^{\xi}}\Rightarrow f(b)-f(a)={\mathrm{e}}^{-\xi}f'(\xi)({\mathrm{e}}^b-{\mathrm{e}}^a)\gsqstop{}}
+\gsqmethod{法二：常数 K 值法}
+\gsqpara{实际上 Cauchy 中值定理就可以用常数 K 值法来证明，这属于降维打击了\gsqstop{}}
+
+\par\gsqclearwrap
+\begin{gsqconclusion}[20]{常数 K 值法}
+\begin{gsqbox}
+\gsqpara*{\textbf{使用条件：}}
+\gsqsub{1.}{等式一端仅是与区间端点 $a,b$ 及其\gsqred{函数值、导数值}有关的\gsqred{常数}；另一端是只含\gsqred{导数函数和函数在区间内某点\gsqred{(中值点)}的值}，即 $\xi$ 与 $a,b$ 是分离的\gsqstop{}}
+\gsqsub{2.}{如果把式中的 $b$ 换成 $a$，原式呈 \gsqred{$0=0$} 形式，则称它为对称式\gsqstop{}}
+\gsqpara*{\textbf{证明步骤：}}
+\gsqsub{1.}{把原式化成分离形式，$a,b$ 放等号一边，令等式一端常数等于 $K$；}
+\gsqsub{2.}{把等于 $K$ 的式子化成乘法与加减法关系，避免 $a,b$ 作分母\gsqstop{}}
+\gsqsub{3.}{将要证结论中带有 $\xi$ 的部分用 $K$ 换掉，把 $b$ 换成 $x$，再将右端移至左端，把所得式子记作 $F(x)$，这就是作出的辅助函数；}
+\gsqsub{4.}{由 $F(a)=F(b)$，根据 Rolle 定理，得到 $\exists\xi\in(a,b)$，s.t. $F'(\xi)=0$；}
+\gsqsub{5.}{若代证结论含有二阶导数，则需要多次使用中值定理\gsqstop{}}
+\end{gsqbox}
+\gsqsuppexample{01}{习题 3-1 第 16 题}{用常数 K 值法证明本题\gsqstop{}}
+\gsqanalysis{先分离 $a,b,\xi$，于是 $\dm{\dfrac{f(b)-f(a)}{{\mathrm{e}}^b-{\mathrm{e}}^a}={\mathrm{e}}^{-\xi}f'(\xi)=K}$\gsqstop{} 此时待证结论变为 $f(b)-f(a)=K({\mathrm{e}}^b-{\mathrm{e}}^a)$，}
+\gsqpara{于是构造辅助函数 $F(x)=f(x)-f(a)-K({\mathrm{e}}^x-{\mathrm{e}}^a)$\gsqstop{}}
+\gsqproof{$F(x)\coloneqq f(x)-f(a)-K({\mathrm{e}}^x-{\mathrm{e}}^a)$，$F(x)\in C[a,b]$，$F(x)\in D(a,b)$\gsqstop{}}
+\gsqpara{而 $F(b)=F(a)=0$，由 Rolle 定理，}
+\gsqdisp{\begin{aligned}
+&\exists\xi\in(a,b),\ \text{s.t.}\ F'(\xi)=f'(\xi)-K{\mathrm{e}}^{\xi}=0\Rightarrow f'(\xi)-\dfrac{f(b)-f(a)}{{\mathrm{e}}^b-{\mathrm{e}}^a}{\mathrm{e}}^{\xi}=0\\
+&\Rightarrow f(b)-f(a)={\mathrm{e}}^{-\xi}f'(\xi)({\mathrm{e}}^b-{\mathrm{e}}^a)\gsqstop{}
+\end{aligned}}
+\gsqpara{本题太简单了，感受不到常数 K 值法的威力\gsqstop{}}
+\end{gsqconclusion}
+\gsqpart{B}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{17}{设 $f(x)$ 在 $[0,3]$ 上连续，在 $(0,3)$ 内可导\gsqstop{} 且 $f(0)+f(1)+f(2)=3$，$f(3)=1$，试证明：必存在 $\xi\in(0,3)$，使 $f'(\xi)=0$\gsqstop{}}
+\gsqsolutionmarknote{需要用到总习题一第 9 题的结论\gsqstop{}}
+\gsqpara{由于 $f(0)+f(1)+f(2)=3$，所以 $\exists x_0\in(0,3)$，s.t. $f(x_0)=\dfrac{f(0)+f(1)+f(2)}{3}=1$\gsqstop{}}
+\end{gsqpairstart}
+\gsqpara{而 $f(x)\in C[0,3]$，$f(x)\in D(0,3)$，由 Rolle 定理，$\exists\xi\in(0,3)$，s.t. $f'(\xi)=0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{18}{设 $f(x)$ 在 $[0,a]$ 上存在三阶导数，且 $f(0)=f(a)=0$\gsqstop{} 设 $F(x)=x^{3}f(x)$，证明：存在 $\xi\in(0,a)$，使 $F'''(\xi)=0$\gsqstop{}}
+\gsqeditornote{简单写思路了，就不写规范过程了，细节大家自己补充\gsqstop{}}
+\gsqsolutiondisp{F'(x)=3x^2f(x)+x^3f'(x),\qquad F''(x)=6xf(x)+6x^2f'(x)+x^3f''(x)}
+\end{gsqpairstart}
+\gsqpara{$F'(0)=0$，$F''(0)=0$\gsqstop{} $F(0)=F(a)=0\Rightarrow F'(\xi_1)=0$；$F'(0)=F'(\xi_1)=0\Rightarrow F''(\xi_2)=0$；}
+\gsqpara{$F''(0)=F''(\xi_2)=0\Rightarrow F'''(\xi)=0$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{19}{设函数 $y=f(x)$ 在 $x=0$ 的某邻域内具有直到 $n$ 阶导数，且 $f(0)=f'(0)=\cdots=f^{(n-1)}(0)=0$，试用柯西中值定理证明：}
+\gsqdisp{\frac{f(x)}{x^{n}}=\frac{f^{(n)}(\theta x)}{n!}\quad(0<\theta<1)\gsqstop{}}
+\gsqeditornote{纸老虎，顺着思路写着写着就证出来了}
+\gsqsolutionlead{$\dfrac{f(x)}{x^n}=\dfrac{f(x)-f(0)}{x^n-0^n}=\dfrac{f'(\xi_1)}{n\xi_1^{n-1}}$，$0<\xi_1<x$；接下来把 $\xi_i$ 看成变量\gsqstop{}}{}
+\end{gsqpairstart}
+\gsqpara{$\dfrac{f'(\xi_1)}{n\xi^{n-1}}=\dfrac{f'(\xi_1)-f'(0)}{n\xi^{n-1}-0}=\dfrac{f''(\xi_2)}{n(n-1)\xi_2^{n-2}}$，$0<\xi_2<\xi_1<x$；}
+\gsqpara{以此类推，于是有}
+\gsqpara*{$\dfrac{f^{(n-1)}(\xi_{n-1})}{n(n-1)\cdots2\xi_{n-1}}=\dfrac{f^{(n-1)}(\xi_{n-1})-f^{(n-1)}(0)}{n(n-1)\cdots2\xi_{n-1}-0}=\dfrac{f^{(n)}(\xi_n)}{n!}$，$0<\xi_n<\xi_{n-1}<\cdots<\xi_2<\xi_1<x$\gsqstop{}}
+\gsqpara{这里令 $\xi_n=\theta x$，$\theta\in(0,1)$，所以 $\dfrac{f(x)}{x^n}=\dfrac{f^{(n)}(\theta x)}{n!}$\gsqstop{}}
+\end{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{20}{设函数 $f(x)$，$g(x)$ 在 $(a,b)$ 内可微，$g(x)\neq 0$，且}
+\gsqdisp{f(x)g'(x)-f'(x)g(x)\equiv 0,\quad x\in(a,b),}
+\gsqpara*{证明：存在常数 $C$，使得 $f(x)=Cg(x)$，$\forall x\in(a,b)$\gsqstop{}}
+\gsqsolutionmarknote{导数除法的形式\gsqstop{}}
+\gsqpara{$F(x)\coloneqq \dfrac{f(x)}{g(x)}$，$F'(x)=\dfrac{f'(x)g(x)-f(x)g'(x)}{g^2(x)}\equiv0\Rightarrow F(x)=\dfrac{f(x)}{g(x)}=C\Rightarrow f(x)=Cg(x)$\gsqstop{}}
+\end{gsqpairstart}
+
+\begin{gsqpairstart}
+\begin{gsqpairstart}
+\gsqquestion{21}{设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，$0<a<b$\gsqstop{} 试证：存在 $\xi,\eta\in(a,b)$，使得 $f'(\xi)=\dfrac{a+b}{2\eta}f'(\eta)$ 成立\gsqstop{}}
+\gsqsolutionmarknote{用了 Cauchy 和 Lagrange.}
+\gsqanalysis{首先凭感觉先把变量分离到一侧：$\dfrac{f'(\eta)}{2\eta}=\dfrac{f'(\xi)}{a+b}$，接下来需要一些注意力，注意到 $\dfrac{f'(\eta)}{2\eta}=\dfrac{f'(x)}{(x^2)'_{x=\eta}}$，而 $f'(\xi)$ 没有配对，可以用 Lagrange 中值定理，于是 $f'(\xi)=\dfrac{f(a)-f(b)}{a-b}$，进而 $\dfrac{f'(\xi)}{a+b}=\dfrac{f(a)-f(b)}{a^2-b^2}=\dfrac{f(x)\big|_b^a}{x^2\big|_b^a}$，所以接下来的证明，我们令 $g(x)=x^2$\gsqstop{}}
+\end{gsqpairstart}
+\gsqproof{$g(x)\coloneqq x^2$，$\dfrac{f(a)-f(b)}{g(a)-g(b)}=\dfrac{f(a)-f(b)}{a^2-b^2}$\gsqstop{} 易知 $f,g$ 都满足 Cauchy 中值定理的条件，}
+\gsqpara{因此 $\exists\eta\in(a,b)$，s.t. $\dfrac{f(a)-f(b)}{a^2-b^2}=\dfrac{f'(\eta)}{g'(\eta)}=\dfrac{f'(\eta)}{2\eta}$\gsqstop{}}
+\gsqpara{由 Lagrange 中值定理，$\exists\xi\in(a,b)$，s.t. $f'(\xi)=\dfrac{f(a)-f(b)}{a-b}$，}
+\gsqpara{那么 $\dfrac{f(a)-f(b)}{a^2-b^2}=\dfrac{f'(\xi)(a-b)}{a^2-b^2}=\dfrac{f'(\xi)}{a+b}$，故 $\dfrac{f'(\eta)}{2\eta}=\dfrac{f'(\xi)}{a+b}$，即 $f'(\xi)=\dfrac{a+b}{2\eta}f'(\eta)$\gsqstop{}}
+\end{gsqpairstart}
