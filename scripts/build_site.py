@@ -108,6 +108,7 @@ class Reader:
                   "minorViolet": "#92278f", "minorExcluded": "#bdbdbd"}
         text = re.sub(r"(\\(?:textcolor|color)\{)([A-Za-z0-9]+)(\})",
                       lambda m: m[1] + colors.get(m[2], m[2]) + m[3], text)
+        text = re.sub(r"\\text\{\\text\{([^{}]+)\}", r"\\text{\1", text)
         text = re.sub(r"\\gsqstop\s*(?:\{\})?", ".", text)
         if display:
             return r'<div class="display-math">\[' + escape(text) + r"\]</div>"

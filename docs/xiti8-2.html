@@ -495,7 +495,7 @@
 <div class="sub"><span>(2)</span><div>注意到待证结论的函数体中有<span class="math">\(ax+by+c\to u\sqrt{a^2+b^2}+c\)</span>，所以猜测<span class="math">\(u=\frac{ax+by}{\sqrt{a^2+b^2}}\)</span>，</div></div>
 
 <div class="para">这样可以刚好还原回去；那么与之对应的对偶式可尝试<span class="math">\(v=\frac{by-ax}{\sqrt{a^2+b^2}}\)</span>.</div>
-<div class="display-math">\[\text{令}\begin{cases}u=\dfrac{ax+by}{\sqrt{a^2+b^2}}\\[5pt]v=\dfrac{bx-ay}{\sqrt{a^2+b^2}}\end{cases}\Rightarrow\begin{cases}x=\dfrac{au+bv}{\sqrt{a^2+b^2}}\\[5pt]y=\dfrac{bu-av}{\sqrt{a^2+b^2}}\end{cases}\text{\text{，}则 }|J|=\begin{vmatrix}\dfrac{a}{\sqrt{a^2+b^2}}&amp;\dfrac{b}{\sqrt{a^2+b^2}}\\[5pt]\dfrac{b}{\sqrt{a^2+b^2}}&amp;-\dfrac{a}{\sqrt{a^2+b^2}}\end{vmatrix}=1.\]</div>
+<div class="display-math">\[\text{令}\begin{cases}u=\dfrac{ax+by}{\sqrt{a^2+b^2}}\\[5pt]v=\dfrac{bx-ay}{\sqrt{a^2+b^2}}\end{cases}\Rightarrow\begin{cases}x=\dfrac{au+bv}{\sqrt{a^2+b^2}}\\[5pt]y=\dfrac{bu-av}{\sqrt{a^2+b^2}}\end{cases}\text{，则 }|J|=\begin{vmatrix}\dfrac{a}{\sqrt{a^2+b^2}}&amp;\dfrac{b}{\sqrt{a^2+b^2}}\\[5pt]\dfrac{b}{\sqrt{a^2+b^2}}&amp;-\dfrac{a}{\sqrt{a^2+b^2}}\end{vmatrix}=1.\]</div>
 <div class="para">而<span class="math">\(x^2+y^2\leqslant1\Rightarrow u^2+v^2\leqslant1\)</span>，所以<span class="math">\(D&#x27;=\{(u,v)|u^2+v^2\leqslant1\}\)</span>.</div>
 <div class="display-math">\[\begin{aligned}\text{故}\mathrm{LHS}&amp;=\iint_{D&#x27;}f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u\mathrm{d}v=\int_{-1}^1f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u\int_{-\sqrt{1-u^2}}^{\sqrt{1-u^2}}\mathrm{d}v\\&amp;=2\int_{-1}^1\sqrt{1-u^2}f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u=\mathrm{RHS}.\end{aligned}\]</div>
 <div class="para">现在我们来“马后炮”地看一下作的这个变换的几何意义.</div>
