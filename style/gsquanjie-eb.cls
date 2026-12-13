@@ -620,7 +620,7 @@
   \fancyfoot[L]{\scriptsize\color{gsqmuted}%
     Release: \href{\gsq@release}{\textcolor{gsqaccent}{\texttt{\gsq@releaseshort}}}%
     \ifx\gsq@reader\@empty\else
-      \qquad 在线浏览 \href{\gsq@reader}{\textcolor{gsqaccent}{\texttt{\gsq@reader}}}%
+      \qquad 在线浏览: \href{\gsq@reader}{\textcolor{gsqaccent}{\texttt{\gsq@reader}}}%
     \fi}%
   \fancyfoot[R]{\scriptsize\color{gsqmuted}\gsq@version}%
   \renewcommand{\headrule}{}%
