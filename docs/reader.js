@@ -1,14 +1,43 @@
 (() => {
   const sidebar = document.querySelector("#sidebar");
   const menu = document.querySelector("#menu-button");
-  const setMenu = (open) => {
-    if (!sidebar || !menu) return;
-    sidebar.classList.toggle("is-open", open);
-    menu.setAttribute("aria-expanded", String(open));
+  const backdrop = document.querySelector("#sidebar-backdrop");
+  const mobileMq = window.matchMedia("(max-width: 900px)");
+  let lockedScrollY = 0;
+
+  const unlockBody = (restoreScroll = true) => {
+    if (!document.body.classList.contains("drawer-open")) return;
+    document.body.classList.remove("drawer-open");
+    document.body.style.top = "";
+    if (restoreScroll) window.scrollTo(0, lockedScrollY);
   };
+
+  const setMenu = (open, restoreScroll = true) => {
+    if (!sidebar || !menu) return;
+    const isMobile = mobileMq.matches;
+    const shouldOpen = Boolean(open) && isMobile;
+    const wasOpen = sidebar.classList.contains("is-open");
+    sidebar.classList.toggle("is-open", shouldOpen);
+    menu.setAttribute("aria-expanded", String(shouldOpen));
+    if (backdrop) backdrop.hidden = !shouldOpen;
+    if (shouldOpen && !wasOpen) {
+      lockedScrollY = window.scrollY;
+      document.body.style.top = `-${lockedScrollY}px`;
+      document.body.classList.add("drawer-open");
+    } else if (!shouldOpen && wasOpen) {
+      unlockBody(restoreScroll);
+    }
+  };
+
   menu?.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+  backdrop?.addEventListener("click", () => setMenu(false));
+  backdrop?.addEventListener("touchmove", (event) => event.preventDefault(), { passive: false });
   sidebar?.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setMenu(false);
+    const link = event.target.closest("a");
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+    const isSamePageHash = href.startsWith("#") || (href.includes("#") && href.split("#")[0] === window.location.pathname.split("/").pop());
+    setMenu(false, !isSamePageHash);
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menu?.getAttribute("aria-expanded") === "true") {
@@ -17,13 +46,21 @@
     }
   });
   document.addEventListener("click", (event) => {
-    if (sidebar && menu && !sidebar.contains(event.target) && !menu.contains(event.target)) {
+    if (
+      sidebar?.classList.contains("is-open") &&
+      menu &&
+      !sidebar.contains(event.target) &&
+      !menu.contains(event.target)
+    ) {
       setMenu(false);
     }
   });
+  mobileMq.addEventListener?.("change", (event) => {
+    if (!event.matches) setMenu(false);
+  });
 
   const blockSelector =
-    ".sub-content, .integral-expr, .question-text, .example-body, .callout, .para, .indentpara, .answer, .analysis, .proof, .conclusion-body, .loc-title, td, li, .book-paper";
+    ".sub-content, .integral-expr, .question-text, .example-body, .callout-para, .callout, .para, .indentpara, .answer, .analysis, .proof, .conclusion-body, .loc-title, td, li, .book-paper";
 
   function syncScrollHint(el) {
     const canScrollMore = el.scrollWidth - el.clientWidth - el.scrollLeft > 4;
@@ -37,9 +74,9 @@
   }
 
   function updateMathOverflow(root = document) {
-    // Inline formulas: promote any formula wider than its containing block to a touch-scrollable block
+    // Inline formulas in main content: promote wide formulas to touch-scrollable blocks
     root.querySelectorAll(".math").forEach((el) => {
-      if (el.offsetParent === null) return;
+      if (el.offsetParent === null || el.closest(".sidebar")) return;
       const mjx = el.querySelector("mjx-container");
       if (!mjx) return;
       const block = el.closest(blockSelector) || el.parentElement;

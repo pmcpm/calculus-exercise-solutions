@@ -51,10 +51,19 @@ button:hover:not(:disabled), .secondary:hover { background: var(--accent-soft); 
 .masthead {
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: 10;
   background: rgba(255, 255, 255, .96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--rule);
+}
+.sidebar-backdrop { display: none; }
+body.drawer-open {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 .top-inner {
   max-width: 1520px;
@@ -182,8 +191,11 @@ button:hover:not(:disabled), .secondary:hover { background: var(--accent-soft); 
 .nav-conclusions-list {
   max-height: 22rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
 }
+.sidebar .math { display: inline; max-width: none; }
+.sidebar .math mjx-container { font-size: 94% !important; }
 .nav-conclusions-all {
   font-weight: 600;
   color: var(--accent-dark) !important;
@@ -487,7 +499,10 @@ main.home-page { width: min(100%, 74rem); }
   min-width: 0;
   max-width: 100%;
 }
-.callout > strong {
+.callout-para { margin: .42em 0 0; min-width: 0; max-width: 100%; }
+.callout-para:first-child { margin-top: 0; }
+.callout > strong,
+.callout-para > strong {
   color: var(--warm);
   font-family: var(--sans);
   font-weight: 700;
@@ -841,19 +856,36 @@ td { padding: .52rem 1.05rem; border: 1px solid var(--rule); }
 /* Responsive */
 @media (max-width: 900px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 3.35rem 0 0 0;
+    z-index: 8;
+    background: rgba(16, 78, 84, .28);
+    touch-action: none;
+  }
   .sidebar {
     display: none;
     position: fixed;
-    z-index: 6;
-    top: 3.45rem;
+    z-index: 9;
+    top: 3.35rem;
     bottom: 0;
     left: 0;
-    width: min(21.5rem, 88vw);
+    width: min(21.5rem, 86vw);
+    height: calc(100vh - 3.35rem);
+    height: calc(100dvh - 3.35rem);
+    padding: 1.2rem .95rem 5rem 1.05rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
     background: #ffffff;
-    box-shadow: 6px 0 24px rgba(16, 78, 84, .18);
+    box-shadow: 6px 0 24px rgba(16, 78, 84, .2);
     max-height: none;
   }
   .sidebar.is-open { display: block; }
+  .nav-conclusions-list { max-height: none; overflow: visible; }
   .menu-button { display: block; padding: .3rem .58rem; font-size: .82rem; }
   .loc-grid { grid-template-columns: 1fr; }
 }

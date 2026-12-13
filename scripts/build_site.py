@@ -140,6 +140,56 @@ def split_cells(source: str, sep: str):
     yield source[start:]
 
 
+def split_paragraphs(source: str) -> list[str]:
+    """Split TeX text on top-level blank lines or \\par commands (outside braces and math)."""
+    parts: list[str] = []
+    depth = 0
+    in_math = ""
+    pos = start = 0
+    n = len(source)
+    while pos < n:
+        ch = source[pos]
+        if ch == "\\":
+            if not in_math and depth == 0:
+                m = re.match(r"\\par(?![A-Za-z@])", source[pos:])
+                if m:
+                    seg = source[start:pos].strip()
+                    if seg:
+                        parts.append(seg)
+                    pos += m.end()
+                    start = pos
+                    continue
+            pos += 2
+            continue
+        if ch == "$":
+            delim = "$$" if source.startswith("$$", pos) else "$"
+            if in_math == delim:
+                in_math = ""
+            elif not in_math:
+                in_math = delim
+            pos += len(delim)
+            continue
+        if not in_math:
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth = max(0, depth - 1)
+            elif depth == 0 and ch in ("\r", "\n"):
+                m = re.match(r"\r?\n[ \t]*\r?\n+", source[pos:])
+                if m:
+                    seg = source[start:pos].strip()
+                    if seg:
+                        parts.append(seg)
+                    pos += m.end()
+                    start = pos
+                    continue
+        pos += 1
+    tail = source[start:].strip()
+    if tail:
+        parts.append(tail)
+    return parts
+
+
 def expand_math_color_macros(text: str) -> str:
     """Replace \\gsqred{...}, \\gsqblue{...}, etc. inside math mode with {\\color{#HEX}...}."""
     pattern = re.compile(r"\\(" + "|".join(MATH_COLOR_MACROS) + r")(?![A-Za-z@])")
@@ -250,7 +300,10 @@ class Reader:
     def figure(self, original: str, caption: str = "", trim: str = "") -> str:
         name = original.strip()
         suffix = "-" + re.sub(r"[^0-9]+", "-", trim).strip("-") if trim else ""
-        file = Path(name).stem + suffix + ".png"
+        mapped = self.figures.get(name)
+        is_vector = bool(mapped and Path(mapped).suffix.lower() == ".pdf")
+        ext = ".svg" if is_vector else ".png"
+        file = Path(name).stem + suffix + ext
         self.used[file] = (name, trim)
         raw_label = self.labels.get(name, "")
         if r"\thegsqsupp" in raw_label:
@@ -421,7 +474,16 @@ class Reader:
             elif name in ("gsqnotice", "gsqeditornote"):
                 value, pos = group(src, pos)
                 label = "注意" if name == "gsqnotice" else "编者注"
-                out.append(f'<div class="callout {name[3:]}"><strong>{label}</strong> {self.render(value)}</div>')
+                paras = split_paragraphs(value) or [value]
+                rendered_paras = []
+                for idx_p, para_src in enumerate(paras):
+                    para_html = self.render(para_src)
+                    para_html = re.sub(r"<br>\s*(<div class=\"display-math\")", r"\1", para_html)
+                    if idx_p == 0:
+                        rendered_paras.append(f'<div class="callout-para"><strong>{label}</strong> {para_html}</div>')
+                    else:
+                        rendered_paras.append(f'<div class="callout-para">{para_html}</div>')
+                out.append(f'<div class="callout {name[3:]}">{"".join(rendered_paras)}</div>')
             elif name == "gsqanswer":
                 value, pos = group(src, pos)
                 out.append(f'<div class="answer"><span class="answer-pill">答案</span> {self.render(value)}</div>')
@@ -639,6 +701,10 @@ class Reader:
     def export_images(self, pdf: Path) -> None:
         destination = SITE / "figures"
         destination.mkdir(parents=True, exist_ok=True)
+        # Remove obsolete generated images (e.g., old PNGs replaced by vector SVGs)
+        for existing in destination.iterdir():
+            if existing.is_file() and existing.name not in self.used:
+                existing.unlink()
         for file, (original, trim) in self.used.items():
             source = self.figures.get(original)
             if not source:
@@ -659,8 +725,13 @@ class Reader:
                     candidate = pymupdf.Rect(clip.x0 + left, clip.y0 + top, clip.x1 - right, clip.y1 - bottom)
                     if not candidate.is_empty:
                         clip = candidate
-                scale = min(3, 1000 / clip.width)
-                page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), clip=clip, alpha=False).save(destination / file)
+                        page.set_cropbox(clip)
+                if file.endswith(".svg"):
+                    svg_text = page.get_svg_image(text_as_path=True)
+                    write(destination / file, svg_text)
+                else:
+                    scale = min(3, 1000 / clip.width)
+                    page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), clip=clip, alpha=False).save(destination / file)
         with pymupdf.open(pdf) as document:
             document[0].get_pixmap(matrix=pymupdf.Matrix(0.66, 0.66), alpha=False).save(SITE / "cover.png")
 
@@ -693,6 +764,12 @@ def build(pdf: Path) -> None:
     release = f"https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/{version}"
     template = read(ROOT / "scripts/page.html")
 
+    # Pre-render sidebar conclusion titles with compact inline MathJax (no \displaystyle)
+    sidebar_conclusion_titles = [
+        reader.render(re.sub(r"\\displaystyle\b", "", item["title_tex"]))
+        for item in reader.conclusions
+    ]
+
     def build_nav(current: str = "", current_chapter: int = 0) -> str:
         nav = []
         # 1. Preface group
@@ -712,9 +789,9 @@ def build(pdf: Path) -> None:
         conc_open = " open" if current == "conclusions" else ""
         conc_cur = ' aria-current="page"' if current == "conclusions" else ""
         conc_links = [f'<a class="nav-conclusions-all" href="conclusions.html"{conc_cur}>全部补充结论目录（{len(reader.conclusions)} 条）</a>']
-        for item in reader.conclusions:
+        for item, rendered_title in zip(reader.conclusions, sidebar_conclusion_titles):
             conc_links.append(
-                f'<a href="{item["href"]}">补充结论 {escape(item["number"])}：{escape(item["plain_title"])}</a>'
+                f'<a href="{item["href"]}">补充结论 {escape(item["number"])}：{rendered_title}</a>'
             )
         nav.append(
             f'<details class="nav-chapter nav-conclusions"{conc_open}>'
