@@ -77,20 +77,23 @@
 \end{gsqpairstart}
 \begin{gsqkeep}
 \begin{gsqsubflow}
-\gsqdisp{\text{所以}S=\iint_\Sigma\mathrm{d}S=\iint_D\sqrt{2}\mathrm{d}x\mathrm{d}y=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{2\cos\theta}\rho\mathrm{d}\rho=\sqrt{2}\pi.}
+\gsqpara{所以}
+\gsqdisp{S=\iint_\Sigma\mathrm{d}S=\iint_D\sqrt{2}\mathrm{d}x\mathrm{d}y=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{2\cos\theta}\rho\mathrm{d}\rho=\sqrt{2}\pi.}
 \gsqfig[165.4bp]{p394_00_ac4e6e4ca0.png}
 \end{gsqsubflow}
 \end{gsqkeep}
 \gsqsub{(2)}{由题意，$D:2x^2+y^2\leqslant1$\gsqstop{} 记所求曲面为$\Sigma$\gsqstop{}}
 \begin{gsqsubflow}
 \gsqpara{被截曲面的方程为$z=1-3x-2y\Rightarrow\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\sqrt{14}\mathrm{d}x\mathrm{d}y$，}
-\gsqdisp{\text{所以}S=\iint_\Sigma\mathrm{d}S=\iint_D\sqrt{14}\mathrm{d}x\mathrm{d}y=\sqrt{14}\cdot\frac{1}{\sqrt{2}}\pi=\sqrt{7}\pi.}
+\gsqpara{所以}
+\gsqdisp{S=\iint_\Sigma\mathrm{d}S=\iint_D\sqrt{14}\mathrm{d}x\mathrm{d}y=\sqrt{14}\cdot\frac{1}{\sqrt{2}}\pi=\sqrt{7}\pi.}
 \end{gsqsubflow}
 \gsqsub{(3)}{由题意，$D:x^2+y^2\leqslant ax$\gsqstop{} 记所求曲面为$\Sigma$\gsqstop{}}
 \begin{gsqsubflow}
 \gsqpara{被截曲面的方程为$z=\sqrt{a^2-x^2-y^2}$，而$z_x=\frac{-x}{\sqrt{a^2-x^2-y^2}}$，$z_y=\frac{-y}{\sqrt{a^2-x^2-y^2}}$，}
 \gsqpara{那么$\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\frac{|a|}{\sqrt{a^2-x^2-y^2}}\mathrm{d}x\mathrm{d}y$\gsqstop{}}
-\gsqdisp{\begin{aligned}\text{所以}S&=\iint_\Sigma\mathrm{d}S=\iint_D\frac{|a|}{\sqrt{a^2-x^2-y^2}}\mathrm{d}x\mathrm{d}y=|a|\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{\rho}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho\\&=2|a|\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{\rho}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho=|a|\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{1}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho^2\\&=|a|\int_0^{\frac{\pi}{2}}\left[-2\sqrt{a^2-\rho^2}\right]_0^{a\cos\theta}\mathrm{d}\theta=2a^2\int_0^{\frac{\pi}{2}}(1-\sin\theta)\mathrm{d}\theta=a^2(\pi-2)\gsqstop{}\end{aligned}}
+\gsqpara{所以}
+\gsqdisp{\begin{aligned}S&=\iint_\Sigma\mathrm{d}S=\iint_D\frac{|a|}{\sqrt{a^2-x^2-y^2}}\mathrm{d}x\mathrm{d}y=|a|\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{\rho}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho\\&=2|a|\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{\rho}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho=|a|\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{1}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho^2\\&=|a|\int_0^{\frac{\pi}{2}}\left[-2\sqrt{a^2-\rho^2}\right]_0^{a\cos\theta}\mathrm{d}\theta=2a^2\int_0^{\frac{\pi}{2}}(1-\sin\theta)\mathrm{d}\theta=a^2(\pi-2)\gsqstop{}\end{aligned}}
 \gsqbigfigtrim[.48\linewidth]{p394_01_32dec656af.png}{104bp 38bp 44bp 46bp}
 
 \end{gsqsubflow}

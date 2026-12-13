@@ -112,7 +112,8 @@
 \gsqpara{\gsqred{本题的积分域并不是光滑的，因此需要分块使用球坐标系\gsqstop{}}}
 \gsqpara{令$x=r\cos\theta\sin\varphi$，$y=r\sin\theta\sin\varphi$，$z=r\cos\varphi$\gsqstop{}}
 \gsqpara{由于我们使用球坐标代换，因此这里作圆锥面$\varphi=\arccos\frac{1}{2}=\frac{\pi}{3}$分割积分域，}
-\gsqdisp{\text{从而}\Omega_1=\left\{(\theta,\varphi,r)\Big|0\leqslant\theta\leqslant2\pi,0\leqslant\varphi\leqslant\frac{\pi}{3},0\leqslant r\leqslant R\right\},}
+\gsqpara{从而}
+\gsqdisp{\Omega_1=\left\{(\theta,\varphi,r)\Big|0\leqslant\theta\leqslant2\pi,0\leqslant\varphi\leqslant\frac{\pi}{3},0\leqslant r\leqslant R\right\},}
 \gsqdisp{\Omega_2=\left\{(\theta,\varphi,r)\Big|0\leqslant\theta\leqslant2\pi,\frac{\pi}{3}\leqslant\varphi\leqslant\frac{\pi}{2},0\leqslant r\leqslant2R\cos\varphi\right\}}
 \gsqdisp{\begin{aligned}\mathrm{HS}&=\left\{\iiint_{\Omega_1}+\iiint_{\Omega_2}\right\}z^2\mathrm{d}x\mathrm{d}y\mathrm{d}z=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{3}}\cos^2\varphi\sin\varphi\mathrm{d}\varphi\int_0^Rr^4\mathrm{d}r+\int_0^{2\pi}\mathrm{d}\theta\int_{\frac{\pi}{3}}^{\frac{\pi}{2}}\cos^2\varphi\sin\varphi\mathrm{d}\varphi\int_0^{2R\cos\varphi}r^4\mathrm{d}r\\&=\frac{7}{60}\pi R^5+\frac{1}{160}\pi R^5=\frac{59}{480}\pi R^5.\end{aligned}}
 \gsqbigfigtrim[.54\linewidth]{p408_01_4e54702cf7.png}{0bp 0bp 0bp 47bp}

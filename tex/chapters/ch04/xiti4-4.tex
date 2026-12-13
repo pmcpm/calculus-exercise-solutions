@@ -404,7 +404,8 @@ $\sin t$ & $-\cos t$ & $-\sin t$ & $\cos t$
 \gsqsub{(13)}{$\displaystyle \mathrm{HS}=x\arctan\sqrt{x}-\int x\,\mathrm{d}\arctan\sqrt{x}=x\arctan\sqrt{x}-\dfrac{1}{2}\int\dfrac{\sqrt{x}}{1+x}\mathrm{d}x$，}
 \begin{gsqsubflow}
 \gsqleftdisp{\begin{aligned}\int\frac{\sqrt{x}}{1+x}\mathrm{d}x&\xlongequal{\text{令 }t=\sqrt{x}}\int\frac{t}{1+t^{2}}\mathrm{d}t^{2}=2\int\frac{t^{2}}{1+t^{2}}\mathrm{d}t\\&=2\int\frac{1+t^{2}-1}{1+t^{2}}\mathrm{d}t=2(t-\arctan t)+C=2\left(\sqrt{x}-\arctan\sqrt{x}\right)+C.\end{aligned}}
-\gsqdisp{\text{故 }\mathrm{HS}=(x+1)\arctan\sqrt{x}-\sqrt{x}+C.}
+\gsqpara{故}
+\gsqdisp{\mathrm{HS}=(x+1)\arctan\sqrt{x}-\sqrt{x}+C.}
 \end{gsqsubflow}
 \gsqsub{(14)}{$\displaystyle \mathrm{HS}\xlongequal{\text{令 }t=\sqrt{x}}\int {\mathrm{e}}^{t}\mathrm{d}t^{2}=2\int t{\mathrm{e}}^{t}\mathrm{d}t=2(t-1){\mathrm{e}}^{t}+C=2\left(\sqrt{x}-1\right){\mathrm{e}}^{\sqrt{x}}+C$\gsqstop{}}
 \begin{gsqsubflow}
@@ -436,8 +437,11 @@ ${\mathrm{e}}^{t}$ & ${\mathrm{e}}^{t}$ & ${\mathrm{e}}^{t}$
 \gsqsub{(18)}{$\displaystyle \mathrm{HS}=\dfrac{1}{2}\int {\mathrm{e}}^{x}(1-\cos2x)\mathrm{d}x=\dfrac{1}{2}\left({\mathrm{e}}^{x}-\int {\mathrm{e}}^{x}\cos2x\,\mathrm{d}x\right)=\dfrac{{\mathrm{e}}^{x}}{2}-\dfrac{1}{10}{\mathrm{e}}^{x}(\cos2x+2\sin2x)+C$\gsqstop{}}
 \gsqsub{(19)}{这种积分方法称为“\gsqbblue{en}凑法”}
 \begin{gsqsubflow}
-\gsqdisp{\text{注意到 }\int\frac{\mathrm{d}x}{\left(1+x^{2}\right)^{\frac{3}{2}}}\xlongequal{\text{令 }x=\tan t}\int\frac{\mathrm{d}\tan t}{\sec^{3}t}=\int\cos t\,\mathrm{d}t=\sin t+C=\frac{x}{\sqrt{1+x^{2}}}+C}
-\gsqdisp{\text{所以就有 }\left(\frac{x}{\sqrt{1+x^{2}}}\right)'=\frac{1}{\left(1+x^{2}\right)^{\frac{3}{2}}}\gsqstop{}\text{进而}}
+\gsqpara{注意到}
+\gsqdisp{\int\frac{\mathrm{d}x}{\left(1+x^{2}\right)^{\frac{3}{2}}}\xlongequal{\text{令 }x=\tan t}\int\frac{\mathrm{d}\tan t}{\sec^{3}t}=\int\cos t\,\mathrm{d}t=\sin t+C=\frac{x}{\sqrt{1+x^{2}}}+C}
+\gsqpara{所以就有}
+\gsqdisp{\left(\frac{x}{\sqrt{1+x^{2}}}\right)'=\frac{1}{\left(1+x^{2}\right)^{\frac{3}{2}}}\gsqstop{}}
+\gsqpara{进而}
 \gsqdisp{\mathrm{HS}=\int\ln x\,\mathrm{d}\left(\frac{x}{\sqrt{1+x^{2}}}\right)=\frac{x\ln x}{\sqrt{1+x^{2}}}-\int\frac{\mathrm{d}x}{\sqrt{1+x^{2}}}=\frac{x\ln x}{\sqrt{1+x^{2}}}-\ln\left(x+\sqrt{x^{2}+1}\right)+C.}
 \end{gsqsubflow}
 \gsqsub{(20)}{需要大家有一些数感\gsqstop{}}

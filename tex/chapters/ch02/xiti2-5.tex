@@ -82,7 +82,8 @@
 \gsqsub{(4)}{本题答案有误，通项不含有$y^{(1)}=1+\ln x$，正确的应为：}
 \begin{gsqsubflow}
 \gsqdisp{y^{(1)}=1+\ln x\,,\ y^{(2)}=\frac{1}{x}\,,\ y^{(3)}=-\frac{1}{x^2}\,,\ y^{(4)}=\frac{2}{x^3}\,,\ y^{(5)}=-\frac{2\times3}{x^4}\,,\ \cdots}
-\gsqdisp{\text{归纳可得}\quad y^{(n)}=\begin{dcases}1+\ln x,&n=1\\(-1)^n\frac{(n-2)!}{x^{n-1}},&n\geqslant2\end{dcases}\gsqstop{}}
+\gsqpara{归纳可得}
+\gsqdisp{y^{(n)}=\begin{dcases}1+\ln x,&n=1\\(-1)^n\frac{(n-2)!}{x^{n-1}},&n\geqslant2\end{dcases}\gsqstop{}}
 \end{gsqsubflow}
 \end{gsqpairstart}
 \begin{gsqpairstart}
@@ -173,6 +174,7 @@
 \gsqpara{接下来计算$(i+1)^n$\gsqstop{} 易知$i+1$的模为$\sqrt{2}$，辐角为$\dfrac{\pi}{4}$，所以$i+1=\sqrt{2}\Bigl(\cos\dfrac{\pi}{4}+i\sin\dfrac{\pi}{4}\Bigr)=\sqrt{2}{\mathrm{e}}^{\frac{\pi}{4}i}$\gsqstop{}}
 \gsqpara{两边取$n$次方，就化为了倍角问题：$(i+1)^n=(\sqrt{2})^n\Bigl(\cos\dfrac{n\pi}{4}+i\sin\dfrac{n\pi}{4}\Bigr)=(\sqrt{2})^n{\mathrm{e}}^{\frac{n\pi}{4}i}$\gsqstop{}}
 \gsqpara{这里的几何意义就是，每次乘方，复数表示的向量的长度就会变为$\sqrt{2}$倍，同时旋转$45^\circ$\gsqstop{}}
-\gsqdisp{\begin{aligned}\text{所以}\ y^{(n)}=\mathrm{Im}\bigl\{(i+1)^n{\mathrm{e}}^{(i+1)x}\bigr\}&=\mathrm{Im}\Bigl\{(\sqrt{2})^n\Bigl(\cos\frac{n\pi}{4}+i\sin\frac{n\pi}{4}\Bigr){\mathrm{e}}^x(\cos x+i\sin x)\Bigr\}\\&={\mathrm{e}}^x(\sqrt{2})^n\Bigl(\sin x\cos\frac{n\pi}{4}+\cos x\sin\frac{n\pi}{4}\Bigr)={\mathrm{e}}^x(\sqrt{2})^n\sin\Bigl(x+\frac{n\pi}{4}\Bigr)\gsqstop{}\end{aligned}}
+\gsqpara{所以}
+\gsqdisp{\begin{aligned}y^{(n)}=\mathrm{Im}\bigl\{(i+1)^n{\mathrm{e}}^{(i+1)x}\bigr\}&=\mathrm{Im}\Bigl\{(\sqrt{2})^n\Bigl(\cos\frac{n\pi}{4}+i\sin\frac{n\pi}{4}\Bigr){\mathrm{e}}^x(\cos x+i\sin x)\Bigr\}\\&={\mathrm{e}}^x(\sqrt{2})^n\Bigl(\sin x\cos\frac{n\pi}{4}+\cos x\sin\frac{n\pi}{4}\Bigr)={\mathrm{e}}^x(\sqrt{2})^n\sin\Bigl(x+\frac{n\pi}{4}\Bigr)\gsqstop{}\end{aligned}}
 \gsqpara{这样，我们就不用数学归纳法求出了答案\gsqstop{}}
 \end{gsqconclusion}

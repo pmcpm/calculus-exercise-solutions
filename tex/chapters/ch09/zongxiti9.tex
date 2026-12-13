@@ -145,7 +145,8 @@
 \begin{gsqsubflow}
 \gsqdisp{\iint_{\Sigma+\Sigma_1}(y^2-z)\mathrm{d}y\mathrm{d}z+(z^2-x)\mathrm{d}z\mathrm{d}x+(x^2-y)\mathrm{d}x\mathrm{d}y=\iiint_\Omega0\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=0.}
 \gsqdisp{\iint_{\Sigma_1}(y^2-z)\mathrm{d}y\mathrm{d}z+(z^2-x)\mathrm{d}z\mathrm{d}x+(x^2-y)\mathrm{d}x\mathrm{d}y=\iint_{\Sigma_1}(x^2-y)\mathrm{d}x\mathrm{d}y=\int_0^{2\pi}\mathrm{d}\theta\int_0^h(\rho^2\cos^2\theta-\rho\sin\theta)\rho\,\mathrm{d}\rho=\frac{\pi h^4}{4}\gsqstop{}}
-\gsqdisp{\text{所以}\ \mathrm{HS}=\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}=-\frac{\pi h^4}{4}\gsqstop{}}
+\gsqpara{所以}
+\gsqdisp{\mathrm{HS}=\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}=-\frac{\pi h^4}{4}\gsqstop{}}
 \end{gsqsubflow}
 \gsqsub{(2)}{\gsqmethodinline{法一：投影法}}
 \begin{gsqsubflow}
@@ -178,7 +179,8 @@
 \begin{gsqsubflow}
 \gsqdisp{\begin{cases}x^2+z^2=2az\\ z=\sqrt{x^2+y^2}\end{cases}\Rightarrow y^2=2a^2+2a\sqrt{a^2-x^2}-2x^2\Rightarrow\frac{\partial z}{\partial y}=0.}
 \gsqpara{因此$\mathrm{d}S=\sqrt{1+\left(\dfrac{\partial z}{\partial x}\right)^2+\left(\dfrac{\partial z}{\partial y}\right)^2}\,\mathrm{d}x\mathrm{d}y=\dfrac{a}{\sqrt{a^2-x^2}}\,\mathrm{d}x\mathrm{d}y$\gsqstop{}}
-\gsqdisp{\begin{aligned}\text{故}\ \mathrm{HS}&=\iint_D\frac{x^2}{a+\sqrt{a^2-x^2}}\cdot\frac{a}{\sqrt{a^2-x^2}}\,\mathrm{d}x\mathrm{d}y=a\iint_D\left(\frac{a}{\sqrt{a^2-x^2}}-1\right)\mathrm{d}x\mathrm{d}y\\&=4a\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{\frac{2a}{1+\cos^2\theta}}\left(\frac{a}{\sqrt{a^2-r^2\cos^2\theta}}-1\right)r\,\mathrm{d}r=8a^3\int_0^{\frac{\pi}{2}}\frac{\cos^2\theta}{(1+\cos^2\theta)^2}\,\mathrm{d}\theta\\&\xlongequal{\text{令 }t=\tan\theta}8a^3\int_0^{+\infty}\frac{\mathrm{d}t}{(t^2+2)^2}=8a^3\left[\frac14\left(\frac{t}{2-t^2}+\frac{1}{\sqrt2}\arctan\frac{t}{\sqrt2}\right)\right]_0^{+\infty}=\frac{\pi a^3}{\sqrt2}\gsqstop{}\end{aligned}}
+\gsqpara{故}
+\gsqdisp{\begin{aligned}\mathrm{HS}&=\iint_D\frac{x^2}{a+\sqrt{a^2-x^2}}\cdot\frac{a}{\sqrt{a^2-x^2}}\,\mathrm{d}x\mathrm{d}y=a\iint_D\left(\frac{a}{\sqrt{a^2-x^2}}-1\right)\mathrm{d}x\mathrm{d}y\\&=4a\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{\frac{2a}{1+\cos^2\theta}}\left(\frac{a}{\sqrt{a^2-r^2\cos^2\theta}}-1\right)r\,\mathrm{d}r=8a^3\int_0^{\frac{\pi}{2}}\frac{\cos^2\theta}{(1+\cos^2\theta)^2}\,\mathrm{d}\theta\\&\xlongequal{\text{令 }t=\tan\theta}8a^3\int_0^{+\infty}\frac{\mathrm{d}t}{(t^2+2)^2}=8a^3\left[\frac14\left(\frac{t}{2-t^2}+\frac{1}{\sqrt2}\arctan\frac{t}{\sqrt2}\right)\right]_0^{+\infty}=\frac{\pi a^3}{\sqrt2}\gsqstop{}\end{aligned}}
 \gsqfig[320.8bp]{p456_00_d4cf42a469.png}
 \end{gsqsubflow}
 \gsqsub{(5)}{补底面$\Sigma_1:\dm{\begin{cases}z=0\\ x^2+y^2\leqslant a^2\end{cases}}$，取下侧\gsqstop{} 设$\Omega=\left\{(x,y,z)\mid z\geqslant-\sqrt{a^2-x^2-y^2},\ z\leqslant0\right\}$\gsqstop{}}
@@ -186,7 +188,8 @@
 \gsqpara{由于$(0,0,0)$为奇点，不可直接使用 Gauss 公式，所以先代入积分曲面方程\gsqstop{}}
 \gsqdisp{\begin{aligned}\iint_{\Sigma+\Sigma_1}&=-\frac1a\iiint_\Omega(3a+2z)\mathrm{d}x\mathrm{d}y\mathrm{d}z=-\frac1a\left(3\cdot\frac23\pi a^4+2\iiint_\Omega z\,\mathrm{d}x\mathrm{d}y\mathrm{d}z\right)=-\frac2a\left(\pi a^4+\iiint_\Omega z\,\mathrm{d}x\mathrm{d}y\mathrm{d}z\right)\\&=-\frac2a\left(\pi a^4+\int_{-a}^0z\,\mathrm{d}z\iint_{x^2+y^2\leqslant a^2-z^2}\mathrm{d}x\mathrm{d}y\right)=-\frac2a\left[\pi a^4+\pi\int_{-a}^0(a^2z-z^3)\mathrm{d}z\right]=-\frac32\pi a^3.\end{aligned}}
 \gsqdisp{\iint_{\Sigma_1}=\frac1a\iint_{\Sigma_1}(z+a)^2\,\mathrm{d}x\mathrm{d}y=\frac1a\iint_{\Sigma_1}a^2\,\mathrm{d}x\mathrm{d}y=-\pi a^3.}
-\gsqdisp{\text{故}\ \mathrm{HS}=\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}=-\frac32\pi a^3-(-\pi a^3)=-\frac12\pi a^3.}
+\gsqpara{故}
+\gsqdisp{\mathrm{HS}=\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}=-\frac32\pi a^3-(-\pi a^3)=-\frac12\pi a^3.}
 
 \end{gsqsubflow}
 \begin{gsqpairstart}

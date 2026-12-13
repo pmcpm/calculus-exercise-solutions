@@ -61,7 +61,8 @@
 \gsqsolutionlead{两边求全微分，得到$4x\,\mathrm{d}x+2y\,\mathrm{d}y+2z\,\mathrm{d}z+2x\,\mathrm{d}y+2y\,\mathrm{d}x-2\,\mathrm{d}x-2\,\mathrm{d}y-4\,\mathrm{d}z=0$，}{}
 \end{gsqpairstart}
 \gsqpara*{整理得到$\mathrm{d}z=\dfrac{1}{2-z}\left[(2x+y-1)\mathrm{d}x+(x+y-1)\mathrm{d}y\right]$\gsqstop{}}
-\gsqdisp{\text{令}\ \begin{cases}z_x=\dfrac{2x+y-1}{2-z}=0\\[2bp]z_y=\dfrac{x+y-1}{2-z}=0\end{cases}\Rightarrow(x,y,z)=(0,1,1)\vee(x,y,z)=(0,1,3)\gsqstop{}}
+\gsqpara{令}
+\gsqdisp{\begin{cases}z_x=\dfrac{2x+y-1}{2-z}=0\\[2bp]z_y=\dfrac{x+y-1}{2-z}=0\end{cases}\Rightarrow(x,y,z)=(0,1,1)\vee(x,y,z)=(0,1,3)\gsqstop{}}
 \gsqpara*{接下来考虑 Hessian 矩阵的情况，即考察$A=z_{xx}$，$B=z_{xy}$，$C=z_{yy}$\gsqstop{}}
 \gsqdisp{z_{xx}=\frac{2(2-z)+(2x+y-1)z_x}{(2-z)^2},\quad z_{xy}=\frac{2-z+(2x+y-1)z_y}{(2-z)^2},\quad z_{yy}=\frac{2-z+(x+y-1)z_y}{(2-z)^2}}
 \gsqpara*{当$(x,y,z)=(0,1,1)$时，$A=2$，$B=1$，$C=1$，$AC-B^2>0$，$A>0$；}

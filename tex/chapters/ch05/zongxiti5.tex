@@ -179,7 +179,8 @@
 \gsqdisp{\begin{aligned}\frac{1}{\sqrt{1+x}}&=\left(2\sqrt{1+x}\right)'=\left(2+x+\sum_{n=2}^{\infty}(-1)^{n-1}\frac{2(2n-3)!!}{(2n)!!}x^{n}\right)'\\&=1+\sum_{n=2}^{\infty}(-1)^{n-1}\frac{2n(2n-3)!!}{(2n)!!}x^{n-1}=1+\sum_{n=2}^{\infty}(-1)^{n-1}\frac{(2n-3)!!}{(2n-2)!!}x^{n-1}\gsqstop{}\end{aligned}}
 \gsqdisp{\frac{1}{\sqrt{1+x^{2}}}=1+\sum_{n=2}^{\infty}(-1)^{n-1}\frac{(2n-3)!!}{(2n-2)!!}\cdot x^{2n-2}=1+\sum_{n=1}^{\infty}(-1)^{n}\frac{(2n-1)!!}{(2n)!!}\cdot x^{2n}}
 \gsqpara{由于 $\dm{\left[\ln\left(x+\sqrt{x^{2}+1}\right)\right]'=\frac{1+\frac{x}{\sqrt{x^{2}+1}}}{x+\sqrt{x^{2}+1}}=\frac{1}{\sqrt{x^{2}+1}}}$，}
-\gsqdisp{\begin{aligned}\text{所以}\ln\left(x+\sqrt{x^{2}+1}\right)&=\int_{0}^{x}\frac{1}{\sqrt{x^{2}+1}}\mathrm{d}x=\int_{0}^{x}1+\sum_{n=1}^{\infty}(-1)^{n}\frac{(2n-1)!!}{(2n)!!}x^{2n}\mathrm{d}x\\&=x+\sum_{n=1}^{\infty}\int_{0}^{x}(-1)^{n}\frac{(2n-1)!!}{(2n)!!}x^{2n}\mathrm{d}x=x+\sum_{n=1}^{\infty}(-1)^{n}\frac{(2n-1)!!}{(2n)!!}\frac{x^{2n+1}}{2n+1}\gsqstop{}\end{aligned}}
+\gsqpara{所以}
+\gsqdisp{\begin{aligned}\ln\left(x+\sqrt{x^{2}+1}\right)&=\int_{0}^{x}\frac{1}{\sqrt{x^{2}+1}}\mathrm{d}x=\int_{0}^{x}1+\sum_{n=1}^{\infty}(-1)^{n}\frac{(2n-1)!!}{(2n)!!}x^{2n}\mathrm{d}x\\&=x+\sum_{n=1}^{\infty}\int_{0}^{x}(-1)^{n}\frac{(2n-1)!!}{(2n)!!}x^{2n}\mathrm{d}x=x+\sum_{n=1}^{\infty}(-1)^{n}\frac{(2n-1)!!}{(2n)!!}\frac{x^{2n+1}}{2n+1}\gsqstop{}\end{aligned}}
 \gsqpara{即 $x\ln\left(x+\sqrt{x^{2}+1}\right)=x^{2}+\dm{\sum_{n=1}^{\infty}(-1)^{n}\frac{(2n-1)!!}{(2n)!!}\frac{x^{2n+2}}{2n+1}}$}
 \gsqpara{当 $x=\pm1$ 时，$x\ln\left(x+\sqrt{x^{2}+1}\right)=x^{2}+\dm{\sum_{n=1}^{\infty}(-1)^{n}\frac{(2n-1)!!}{(2n)!!}\frac{1}{2n+1}}$ 收敛；}
 \gsqpara{综上，$x\ln\left(x+\sqrt{x^{2}+1}\right)=x^{2}+\dm{\sum_{n=1}^{\infty}(-1)^{n}\frac{(2n-1)!!}{(2n)!!}\frac{x^{2n+2}}{2n+1}}$，$x\in[-1,1]$\gsqstop{}}

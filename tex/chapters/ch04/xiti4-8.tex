@@ -71,7 +71,8 @@
 \gsqsub{(1)}{$\dm{\int_0^{\frac{\pi}{2}}\frac{x\mathrm{d}x}{\tan x}=\int_0^{\frac{\pi}{2}}x\mathrm{d}(\ln\sin x)=x\ln\sin x\Big|_{0^+}^{\frac{\pi}{2}}-\int_0^{\frac{\pi}{2}}\ln\sin x\mathrm{d}x=-\lim_{x\to0^+}x\ln\sin x+\frac{\pi}{2}\ln2}$}
 \end{gsqpairstart}
 \begin{gsqsubflow}
-\gsqdisp{\text{而}\ \lim_{x\to0^+}x\ln\sin x=\lim_{x\to0^+}\frac{\ln\sin x}{\frac{1}{x}}\xlongequal{\text{洛必达}}\lim_{x\to0^+}\frac{\frac{\cos x}{\sin x}}{-\frac{1}{x^2}}=-\lim_{x\to0^+}\frac{x^2\cos x}{\sin x}\xlongequal{\cos x\to1}-\lim_{x\to0^+}\frac{x^2}{x}=0.}
+\gsqpara{而}
+\gsqdisp{\lim_{x\to0^+}x\ln\sin x=\lim_{x\to0^+}\frac{\ln\sin x}{\frac{1}{x}}\xlongequal{\text{洛必达}}\lim_{x\to0^+}\frac{\frac{\cos x}{\sin x}}{-\frac{1}{x^2}}=-\lim_{x\to0^+}\frac{x^2\cos x}{\sin x}\xlongequal{\cos x\to1}-\lim_{x\to0^+}\frac{x^2}{x}=0.}
 \gsqpara{所以 $\mathrm{HS}=0+\dfrac{\pi}{2}\ln2=\dfrac{\pi}{2}\ln2$\gsqstop{}}
 \end{gsqsubflow}
 \gsqsub{(2)}{$\dm{\int_0^1\frac{\ln x\mathrm{d}x}{\sqrt{1-x^2}}\xlongequal{\text{令 }x=\sin t}\int_0^{\frac{\pi}{2}}\ln\sin t\mathrm{d}t=-\frac{\pi}{2}\ln2.}$}

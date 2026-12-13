@@ -18,6 +18,7 @@
         <a href="index.html">习题目录</a>
         <a href="calculus-exercises-a4.pdf" target="_blank" rel="noopener">在线 PDF</a>
         <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
       </nav>
     </div>
   </header>
@@ -64,14 +65,16 @@
 <div class="para"><span class="gsqbblue">ii.</span> 设<span class="math">\(\Omega=\left\{(x,y,z)\mid x^2+y^2\leqslant R^2,\ 0\leqslant z\leqslant1\right\}\)</span>. 补面：<span class="math">\(\Sigma_1:\dm{\begin{cases}z=0\\ x^2+y^2\leqslant R^2\end{cases}}\)</span>取下侧，<span class="math">\(\Sigma_2:\dm{\begin{cases}z=1\\ x^2+y^2\leqslant R^2\end{cases}}\)</span>取上侧.</div>
 <div class="display-math">\[\iint_{\Sigma+\Sigma_1+\Sigma_2}=\iiint_\Omega(x^2+1)\mathrm{d}x\mathrm{d}y\mathrm{d}z=\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho\,\mathrm{d}\rho\int_0^1(\rho^2\cos^2\theta+1)\mathrm{d}z=\frac{\pi R^4}{4}+\pi R^2;\]</div>
 <div class="display-math">\[\iint_{\Sigma_1}=\iint_{\Sigma_1}0\,\mathrm{d}x\mathrm{d}y=0\,;\qquad\iint_{\Sigma_2}=\iint_{\Sigma_2}\mathrm{d}x\mathrm{d}y=\iint_{x^2+y^2\leqslant R^2}\mathrm{d}\sigma=\pi R^2.\]</div>
-<div class="display-math">\[\text{所以}\ \mathrm{HS}=\iint_{\Sigma+\Sigma_1+\Sigma_2}-\iint_{\Sigma_1}-\iint_{\Sigma_2}=\frac{\pi R^4}{4}.\]</div>
+<div class="para">所以</div>
+<div class="display-math">\[\mathrm{HS}=\iint_{\Sigma+\Sigma_1+\Sigma_2}-\iint_{\Sigma_1}-\iint_{\Sigma_2}=\frac{\pi R^4}{4}.\]</div>
 <div class="callout notice"><div class="callout-para"><strong>注意</strong> <span class="gsqred">本题的(ii)答案有误</span>. <span class="math">\(x^2+y^2=R^2\)</span>，<span class="math">\(0\leqslant z\leqslant1\)</span>代表的是<span class="gsqred">空心圆柱面</span>，其外侧是不包含圆柱上下底面的，因此用 Gauss 公式需要补面；而<span class="math">\(x^2+y^2\leqslant R^2\)</span>，<span class="math">\(0\leqslant z\leqslant1\)</span>代表的是<span class="gsqred">实心圆柱</span>，是包含上下底面的，此时使用 Gauss 公式不需要补面，答案就是教材给的<span class="math">\(\dfrac{\pi R^4}{4}+\pi R^2\)</span>.</div></div>
 </div>
 <div class="sub"><span class="sub-label">(5)</span><div class="sub-content">补面<span class="math">\(\Sigma_1:\dm{\begin{cases}z=0\\ x^2+y^2\leqslant1\end{cases}}\)</span>取下侧.</div></div>
 <div class="subflow">
 <div class="display-math">\[\iint_{\Sigma_1}(x^2-yz)\mathrm{d}y\mathrm{d}z+(y^2-zx)\mathrm{d}z\mathrm{d}x+2z\,\mathrm{d}x\mathrm{d}y=\iint_{\Sigma_1}2z\,\mathrm{d}x\mathrm{d}y=0.\]</div>
 <div class="display-math">\[\begin{aligned}\iint_{\Sigma+\Sigma_1}(x^2-yz)\mathrm{d}y\mathrm{d}z&amp;+(y^2-zx)\mathrm{d}z\mathrm{d}x+2z\,\mathrm{d}x\mathrm{d}y=2\iiint_{0\leqslant z\leqslant1-\sqrt{x^2+y^2}}(x+y+1)\mathrm{d}x\mathrm{d}y\mathrm{d}z\\&amp;=2\int_0^{2\pi}\mathrm{d}\theta\int_0^1\rho\,\mathrm{d}\rho\int_0^{1-\rho}(\rho\cos\theta+\rho\sin\theta+1)\mathrm{d}z=\frac23\pi.\end{aligned}\]</div>
-<div class="display-math">\[\text{所以}\ \mathrm{HS}=\left\{\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}\right\}(x^2-yz)\mathrm{d}y\mathrm{d}z+(y^2-zx)\mathrm{d}z\mathrm{d}x+2z\,\mathrm{d}x\mathrm{d}y=\frac23\pi-0=\frac23\pi.\]</div>
+<div class="para">所以</div>
+<div class="display-math">\[\mathrm{HS}=\left\{\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}\right\}(x^2-yz)\mathrm{d}y\mathrm{d}z+(y^2-zx)\mathrm{d}z\mathrm{d}x+2z\,\mathrm{d}x\mathrm{d}y=\frac23\pi-0=\frac23\pi.\]</div>
 </div>
 <div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><div class="display-math">\[\mathrm{HS}=2\iiint_{[0,a]^3}(x+y+z)\mathrm{d}x\mathrm{d}y\mathrm{d}z\xlongequal{\text{对称轮换性}}6\iiint_{[0,a]^3}x\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=6\int_0^ax\,\mathrm{d}x\int_0^a\mathrm{d}y\int_0^a\mathrm{d}z=3a^4.\]</div></div></div>
 <div class="sub"><span class="sub-label">(7)</span><div class="sub-content">令<span class="math">\(x=a+r\cos\theta\sin\varphi\)</span>，<span class="math">\(y=b+r\sin\theta\sin\varphi\)</span>，<span class="math">\(z=c+r\cos\varphi\)</span>.</div></div>
@@ -83,7 +86,8 @@
 <div class="display-math">\[\iint_{\Sigma+\Sigma_1+\Sigma_2}(-y)\mathrm{d}z\mathrm{d}x+(z+1)\mathrm{d}x\mathrm{d}y=\iiint_\Omega(-1+1)\mathrm{d}x\mathrm{d}y\mathrm{d}z=0.\]</div>
 <div class="display-math">\[\iint_{\Sigma_1}(-y)\mathrm{d}z\mathrm{d}x+(z+1)\mathrm{d}x\mathrm{d}y=\iint_{\Sigma_1}(0+1)\mathrm{d}x\mathrm{d}y=-\iint_D\mathrm{d}x\mathrm{d}y=-4\pi.\]</div>
 <div class="display-math">\[\iint_{\Sigma_2}(-y)\mathrm{d}z\mathrm{d}x+(z+1)\mathrm{d}x\mathrm{d}y=\iint_{\Sigma_2}(z+1)\mathrm{d}x\mathrm{d}y=\iint_D(3-x)\mathrm{d}x\mathrm{d}y\xlongequal{\text{对称性}}3\iint_D\mathrm{d}x\mathrm{d}y=12\pi.\]</div>
-<div class="display-math">\[\text{所以}\ \mathrm{HS}=\left\{\iint_{\Sigma+\Sigma_1+\Sigma_2}-\iint_{\Sigma_1}-\iint_{\Sigma_2}\right\}=0-(-4\pi)-12\pi=-8\pi.\]</div>
+<div class="para">所以</div>
+<div class="display-math">\[\mathrm{HS}=\left\{\iint_{\Sigma+\Sigma_1+\Sigma_2}-\iint_{\Sigma_1}-\iint_{\Sigma_2}\right\}=0-(-4\pi)-12\pi=-8\pi.\]</div>
 
 </div>
 
@@ -134,8 +138,9 @@
 <figure><img loading="lazy" decoding="async" src="figures/p447_00_4f5a80dc15-58-106-79-91.svg" alt="图9-6-2 第2题(4)"><figcaption>图9-6-2 第2题(4)</figcaption></figure>
 </div>
 
-<div class="sub"><span class="sub-label">(5)</span><div class="sub-content">由于这段螺线不是闭合曲线，所以需要补线段<span class="math">\(BA\)</span>，于是<span class="math">\(\dm{\int_{\widehat{AmB}}=\oint_{\widehat{AmB}+BA}-\int_{BA}}\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><strong class="gsqmethodinline">法一：Stokes 公式+补边</strong></div></div>
 <div class="subflow">
+<div class="para">由于这段螺线不是闭合曲线，所以需要补线段<span class="math">\(BA\)</span>，于是<span class="math">\(\dm{\int_{\widehat{AmB}}=\oint_{\widehat{AmB}+BA}-\int_{BA}}\)</span>.</div>
 <div class="display-math">\[\oint_{\widehat{AmB}+BA}=\iint_\Sigma\begin{vmatrix}\mathrm{d}y\mathrm{d}z&amp;\mathrm{d}z\mathrm{d}x&amp;\mathrm{d}x\mathrm{d}y\\ \frac{\partial}{\partial x}&amp;\frac{\partial}{\partial y}&amp;\frac{\partial}{\partial z}\\ x^2-yz&amp;y^2-xz&amp;z^2-xy\end{vmatrix}=\iint_\Sigma0\,\mathrm{d}\vec{S}=0.\]</div>
 <div class="display-math">\[\int_{BA}=\int_{BA}(z^2-xy)\mathrm{d}z=\int_h^0z^2\,\mathrm{d}z=-\frac13h^3.\quad\text{故}\ \int_{\widehat{AmB}}=\oint_{\widehat{AmB}+BA}-\int_{BA}=\frac{h^3}{3}.\]</div>
 <div class="method">法二：参数方程.</div>
@@ -157,7 +162,8 @@
 
 <div class="display-math">\[\iint_{\Sigma+\Sigma_1}=\iiint_{{\mathrm{e}}^{\sqrt{x^2+y^2}}\leqslant z\leqslant {\mathrm{e}}^a}(4z-2z-2z)\mathrm{d}x\mathrm{d}y\mathrm{d}z=0.\]</div>
 <div class="display-math">\[\iint_{\Sigma_1}=\iint_{\Sigma_1}(1-z^2)\mathrm{d}x\mathrm{d}y=\iint_{\Sigma_1}(1-{\mathrm{e}}^{2a})\mathrm{d}x\mathrm{d}y=\iint_{x^2+y^2\leqslant a^2}(1-{\mathrm{e}}^{2a})\mathrm{d}x\mathrm{d}y=(1-{\mathrm{e}}^{2a})\pi a^2.\]</div>
-<div class="display-math">\[\text{故}\ \mathrm{HS}=\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}=({\mathrm{e}}^{2a}-1)\pi a^2.\]</div>
+<div class="para">故</div>
+<div class="display-math">\[\mathrm{HS}=\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}=({\mathrm{e}}^{2a}-1)\pi a^2.\]</div>
 
 </div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
 

@@ -18,6 +18,7 @@
         <a href="index.html">习题目录</a>
         <a href="calculus-exercises-a4.pdf" target="_blank" rel="noopener">在线 PDF</a>
         <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
       </nav>
     </div>
   </header>
@@ -121,8 +122,10 @@
 </div>
 <div class="sub"><span class="sub-label">(5)</span><div class="sub-content">同上题，拆成三个单变量积分的和，再用切片法.</div></div>
 <div class="subflow">
-<div class="display-math">\[\text{于是}\mathrm{HS}=\iiint_\Omega\frac{x^2}{a^2}\mathrm{d}v+\iiint_\Omega\frac{y^2}{b^2}\mathrm{d}v+\iiint_\Omega\frac{z^2}{c^2}\mathrm{d}v:=I_x+I_y+I_z.\]</div>
-<div class="display-math">\[\text{设}D_x:\frac{y^2}{b^2}+\frac{z^2}{c^2}\leqslant1-\frac{x^2}{a^2}\text{，}D_y:\frac{x^2}{a^2}+\frac{z^2}{c^2}\leqslant1-\frac{y^2}{b^2}\text{，}D_z:\frac{x^2}{a^2}+\frac{y^2}{b^2}\leqslant1-\frac{z^2}{c^2}.\]</div>
+<div class="para">于是</div>
+<div class="display-math">\[\mathrm{HS}=\iiint_\Omega\frac{x^2}{a^2}\mathrm{d}v+\iiint_\Omega\frac{y^2}{b^2}\mathrm{d}v+\iiint_\Omega\frac{z^2}{c^2}\mathrm{d}v:=I_x+I_y+I_z.\]</div>
+<div class="para">设</div>
+<div class="display-math">\[D_x:\frac{y^2}{b^2}+\frac{z^2}{c^2}\leqslant1-\frac{x^2}{a^2}\text{，}D_y:\frac{x^2}{a^2}+\frac{z^2}{c^2}\leqslant1-\frac{y^2}{b^2}\text{，}D_z:\frac{x^2}{a^2}+\frac{y^2}{b^2}\leqslant1-\frac{z^2}{c^2}.\]</div>
 <div class="para">对于<span class="math">\(D_x\)</span>，将<span class="math">\(x\)</span>视为常数，则易知其为长短半轴分别为<span class="math">\(b\sqrt{1-\frac{x^2}{a^2}}\)</span>，<span class="math">\(c\sqrt{1-\frac{x^2}{a^2}}\)</span>的椭圆，</div>
 <div class="para">从而其面积为<span class="math">\(S_{D_x}=\dm{\iint_{D_x}\mathrm{d}y\mathrm{d}z=\pi bc\left(1-\frac{x^2}{a^2}\right)}\)</span>.</div>
 <div class="para">而<span class="math">\(I_x=\dm{\int_{-a}^a\frac{x^2}{a^2}\mathrm{d}x\iint_{D_x}\mathrm{d}y\mathrm{d}z=\int_{-a}^a\frac{x^2}{a^2}\cdot\pi bc\left(1-\frac{x^2}{a^2}\right)\mathrm{d}x=\frac{4\pi abc}{15}}\)</span>.</div>

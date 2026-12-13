@@ -268,7 +268,8 @@ J(m,n)&=\frac{n-1}{m+1}\int_0^{\frac{\pi}{2}}\sin^{m+2}x\cos^{n-2}x\,\mathrm{d}x
 \gsqpara{要考察 $\varphi'(x)$ 在 $x=0$ 处的连续性，我们首先要求出 $\varphi'(x)$ 的表达式\gsqstop{}}
 \gsqpara{注意到 $\varphi(0)=0$，这里 $\displaystyle \int_0^xf(u)\mathrm{d}u\in D\bigl(\mathring{U}(0)\bigr)$，所以可以洛一次\gsqstop{}}
 \gsqdisp{\varphi'(0)=\lim_{x\to0}\frac{\varphi(x)-\varphi(0)}{x-0}=\lim_{x\to0}\frac{\varphi(x)}{x}=\lim_{x\to0}\frac{{\displaystyle \int_0^x}\,f(u)\mathrm{d}u}{x^2}=\lim_{x\to0}\frac{f(x)}{2x}=\frac{A}{2}\gsqstop{}}
-\gsqdisp{\text{故}\ \varphi'(x)=\begin{dcases}-\frac{1}{x^2}\int_0^xf(u)\mathrm{d}u+\frac{1}{x}f(x),&x\neq0\\ \frac{1}{2}A,&x=0\end{dcases}\gsqstop{}}
+\gsqpara{故}
+\gsqdisp{\varphi'(x)=\begin{dcases}-\frac{1}{x^2}\int_0^xf(u)\mathrm{d}u+\frac{1}{x}f(x),&x\neq0\\ \frac{1}{2}A,&x=0\end{dcases}\gsqstop{}}
 \gsqpara{接下来我们考察 $\varphi'(x)$ 在 $x=0$ 处的连续性，也就是验证 $\varphi'(0)={\displaystyle \lim\limits_{x\to0}}\,\varphi'(x)$，}
 \gsqpara{也即考察下面极限：$\dm{\lim_{x\to0}\varphi'(x)=\lim_{x\to0}\Bigl[-\frac{1}{x^2}\int_0^xf(u)\mathrm{d}u+\frac{1}{x}f(x)\Bigr]=\lim_{x\to0}\frac{xf(x)-{\displaystyle \int_0^x}\,f(u)\mathrm{d}u}{x^2}}$}
 \gsqpara{题里还告诉我们 ${\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)}{x}=A$，这个极限存在说明一定是 $\dfrac{0}{0}$ 未定式，所以有 $f(0)=0$；该式同时也是点态导数定义，即 $A={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)}{x}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)-f(0)}{x-0}=f'(0)$\gsqstop{}}

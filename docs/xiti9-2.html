@@ -18,6 +18,7 @@
         <a href="index.html">习题目录</a>
         <a href="calculus-exercises-a4.pdf" target="_blank" rel="noopener">在线 PDF</a>
         <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
       </nav>
     </div>
   </header>
@@ -211,8 +212,10 @@
 <div class="subflow">
 <div class="method">法一：对称性.</div>
 <div class="para">上述积分如果投影到<span class="math">\(xOy\)</span> en 算计算量很大，但注意到<span class="math">\(\Sigma\)</span>关于<span class="math">\(z=a\)</span>对称，从而有<span class="math">\(\displaystyle \iint_\Sigma(z-a)\mathrm{d}S=0\)</span></div>
-<div class="display-math">\[\text{进而}\ \iint_\Sigma(z-a)\mathrm{d}S=\iint_\Sigma z\,\mathrm{d}S-a\iint_\Sigma\mathrm{d}S=0\Rightarrow\iint_\Sigma z\,\mathrm{d}S=a\iint_\Sigma\mathrm{d}S=4\pi a^3.\]</div>
-<div class="display-math">\[\text{故}\ \mathrm{HS}=2a\iint_\Sigma z\,\mathrm{d}S=8\pi a^4.\]</div>
+<div class="para">进而</div>
+<div class="display-math">\[\iint_\Sigma(z-a)\mathrm{d}S=\iint_\Sigma z\,\mathrm{d}S-a\iint_\Sigma\mathrm{d}S=0\Rightarrow\iint_\Sigma z\,\mathrm{d}S=a\iint_\Sigma\mathrm{d}S=4\pi a^3.\]</div>
+<div class="para">故</div>
+<div class="display-math">\[\mathrm{HS}=2a\iint_\Sigma z\,\mathrm{d}S=8\pi a^4.\]</div>
 <div class="method">法二：利用形心.</div>
 <div class="para">另一方面，观察<span class="math">\(\displaystyle \iint_\Sigma z\,\mathrm{d}S\)</span>这个式子，容易联想到<span class="gsqred">形心</span>的计算公式. 而不难看出这个球体的形心就是球心，因此有<span class="math">\(\overline{z}=a\)</span>，从而<span class="math">\(\displaystyle \iint_\Sigma z\,\mathrm{d}S=\overline{z}\iint_\Sigma\mathrm{d}S=a\cdot4\pi a^2=4\pi a^3\)</span>. 故<span class="math">\(\displaystyle \mathrm{HS}=2a\iint_\Sigma z\,\mathrm{d}S=8\pi a^4\)</span>.</div>
 </div>
@@ -220,7 +223,8 @@
 <div class="subflow">
 <div class="display-math">\[\mathrm{HS}=2\iint_{\Sigma_1}x^2\,\mathrm{d}S,\quad\Sigma_1\colon y=\sqrt{a^2-x^2},\ 0\leqslant z\leqslant h.\]</div>
 <div class="para">进而，<span class="math">\(\mathrm{d}S=\sqrt{1+y_x^2+y_z^2}\,\mathrm{d}z\mathrm{d}x=\dfrac{a}{\sqrt{a^2-x^2}}\,\mathrm{d}z\mathrm{d}x\)</span>.</div>
-<div class="display-math">\[\text{故}\ \mathrm{HS}=2\iint_{\Sigma_1}x^2\,\mathrm{d}S=2a\iint_D\frac{x^2}{\sqrt{a^2-x^2}}\,\mathrm{d}z\mathrm{d}x=2a\int_{-a}^a\frac{x^2}{\sqrt{a^2-x^2}}\,\mathrm{d}x\int_0^h\mathrm{d}z=\pi a^3h.\]</div>
+<div class="para">故</div>
+<div class="display-math">\[\mathrm{HS}=2\iint_{\Sigma_1}x^2\,\mathrm{d}S=2a\iint_D\frac{x^2}{\sqrt{a^2-x^2}}\,\mathrm{d}z\mathrm{d}x=2a\int_{-a}^a\frac{x^2}{\sqrt{a^2-x^2}}\,\mathrm{d}x\int_0^h\mathrm{d}z=\pi a^3h.\]</div>
 </div>
 <div class="sub"><span class="sub-label">(11)</span><div class="sub-content">由对称轮换性，只需计算第一卦限的部分<span class="math">\(\Sigma_1\)</span>即可.</div></div>
 <div class="subflow">

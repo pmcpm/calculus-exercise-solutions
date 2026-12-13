@@ -401,17 +401,20 @@
 \end{gsqsubflow}
 \gsqsub{(2)}{前面推导过广义极坐标代换，令$x=ar\cos\theta$，$y=br\sin\theta$，$|J|=abr$，从而$D':r\leqslant1$\gsqstop{}}
 \begin{gsqsubflow}
-\gsqdisp{\text{故}\mathrm{HS}=\iint_{D'}abr\cdot r^2\mathrm{d}r\mathrm{d}\theta=ab\int_0^{2\pi}\mathrm{d}\theta\int_0^1r^3\mathrm{d}r=\frac{ab\pi}{2}\gsqstop{}}
+\gsqpara{故}
+\gsqdisp{\mathrm{HS}=\iint_{D'}abr\cdot r^2\mathrm{d}r\mathrm{d}\theta=ab\int_0^{2\pi}\mathrm{d}\theta\int_0^1r^3\mathrm{d}r=\frac{ab\pi}{2}\gsqstop{}}
 \end{gsqsubflow}
 \gsqsub{(3)}{看到\gsqbblue{反比例函数和正比例函数}，要想到这对常见的对偶式变换：$\begin{cases}u=xy\\v=\frac{y}{x}\end{cases}$\gsqstop{}}
 \begin{gsqsubflow}
-\gsqdisp{\text{于是}|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[3bp]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}y&x\\[3bp]-\frac{y}{x^2}&\frac{1}{x}\end{vmatrix}^{-1}=\frac{x}{2y}=\frac{1}{2v}\gsqstop{}}
+\gsqpara{于是}
+\gsqdisp{|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[3bp]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}y&x\\[3bp]-\frac{y}{x^2}&\frac{1}{x}\end{vmatrix}^{-1}=\frac{x}{2y}=\frac{1}{2v}\gsqstop{}}
 \gsqpara{进而$xy=1$，$xy=2\Rightarrow u=xy:1\to2$；$y=x$，$y=4x\Rightarrow v=\frac{y}{x}:1\to4$，}
 \gsqpara{所以$D'=[1,2]\times[1,4]$\gsqstop{} 故$\mathrm{HS}=\dm{\iint_{D'}\frac{u^2}{2v}\mathrm{d}u\mathrm{d}v=\frac{1}{2}\int_1^2u^2\mathrm{d}u\int_1^4\frac{1}{v}\mathrm{d}v=\frac{7\ln2}{3}}$\gsqstop{}}
 \end{gsqsubflow}
 \gsqsub{(4)}{积分域有$x+y$，被积函数有$\frac{y}{x+y}$，可以简单粗暴地换元$\begin{cases}u=x+y\\v=\frac{y}{x+y}\end{cases}$\gsqstop{}}
 \begin{gsqsubflow}
-\gsqdisp{\text{于是}|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[3bp]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}1&1\\[3bp]-\frac{y}{(x+y)^2}&\frac{x}{(x+y)^2}\end{vmatrix}^{-1}=x+y=u.}
+\gsqpara{于是}
+\gsqdisp{|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[3bp]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}1&1\\[3bp]-\frac{y}{(x+y)^2}&\frac{x}{(x+y)^2}\end{vmatrix}^{-1}=x+y=u.}
 \gsqpara{积分域的表达式为$\begin{cases}x+y\leqslant1\\x\geqslant0\\y\geqslant0\end{cases}$，而$\begin{cases}u=x+y\\v=\frac{y}{x+y}\end{cases}\Rightarrow\begin{cases}x=u-uv\\y=uv\end{cases}$，}
 \gsqpara{代入有$\begin{cases}u\leqslant1\\u-uv\geqslant0\\uv\geqslant0\end{cases}\Rightarrow\begin{cases}0\leqslant u\leqslant1\\0\leqslant v\leqslant1\end{cases}$，这样就得到了$D'=[0,1]\times[0,1]$\gsqstop{}}
 \gsqpara{所以$\mathrm{HS}=\dm{\iint_{D'}u{\mathrm{e}}^v\mathrm{d}u\mathrm{d}v=\int_0^1u\mathrm{d}u\int_0^1{\mathrm{e}}^v\mathrm{d}v=\frac{{\mathrm{e}}-1}{2}}$\gsqstop{}}
@@ -427,12 +430,15 @@
 \gsqsub{(1)}{积分域的直线方程可以显然分离出$\frac{y}{x^3}$，$\frac{x^3}{y}$，所以令$\begin{cases}u=\frac{x^3}{y}\\v=\frac{y^3}{x}\end{cases}$\gsqstop{}}
 \end{gsqpairstart}
 \begin{gsqsubflow}
-\gsqdisp{\text{那么}|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[3bp]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}\frac{3x^2}{y}&-\frac{x^3}{y^2}\\[3bp]-\frac{y^3}{x^2}&\frac{3y^2}{x}\end{vmatrix}^{-1}=\frac{1}{8xy}=\frac{1}{8\sqrt{uv}}\gsqstop{}\text{显然 }D'=\left[\frac{1}{4},1\right]^2.}
-\gsqdisp{\text{故}S=\iint_D\mathrm{d}\sigma=\iint_{D'}\frac{1}{8\sqrt{uv}}\mathrm{d}u\mathrm{d}v=\frac{1}{8}\int_{\frac{1}{4}}^1\frac{1}{\sqrt{u}}\mathrm{d}u\int_{\frac{1}{4}}^1\frac{1}{\sqrt{v}}\mathrm{d}v=\frac{1}{8}\gsqstop{}}
+\gsqpara{那么}
+\gsqdisp{|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&\frac{\partial u}{\partial y}\\[3bp]\frac{\partial v}{\partial x}&\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}\frac{3x^2}{y}&-\frac{x^3}{y^2}\\[3bp]-\frac{y^3}{x^2}&\frac{3y^2}{x}\end{vmatrix}^{-1}=\frac{1}{8xy}=\frac{1}{8\sqrt{uv}}\gsqstop{}\text{显然 }D'=\left[\frac{1}{4},1\right]^2.}
+\gsqpara{故}
+\gsqdisp{S=\iint_D\mathrm{d}\sigma=\iint_{D'}\frac{1}{8\sqrt{uv}}\mathrm{d}u\mathrm{d}v=\frac{1}{8}\int_{\frac{1}{4}}^1\frac{1}{\sqrt{u}}\mathrm{d}u\int_{\frac{1}{4}}^1\frac{1}{\sqrt{v}}\mathrm{d}v=\frac{1}{8}\gsqstop{}}
 \end{gsqsubflow}
 \gsqsub{(2)}{这显然是一个椭圆域，不难知道需要令$\begin{cases}u=2x+3y+4\\v=5x+6y+7\end{cases}$，$|J|=\frac{1}{3}\Rightarrow D':u^2+v^2\leqslant9$\gsqstop{}}
 \begin{gsqsubflow}
-\gsqdisp{\text{故}S=\iint_D\mathrm{d}\sigma=\iint_{D'}\frac{1}{3}\mathrm{d}u\mathrm{d}v=\frac{1}{3}\int_0^{2\pi}\mathrm{d}\theta\int_0^3r\mathrm{d}r=3\pi.}
+\gsqpara{故}
+\gsqdisp{S=\iint_D\mathrm{d}\sigma=\iint_{D'}\frac{1}{3}\mathrm{d}u\mathrm{d}v=\frac{1}{3}\int_0^{2\pi}\mathrm{d}\theta\int_0^3r\mathrm{d}r=3\pi.}
 \end{gsqsubflow}
 \end{gsqpairstart}
 \begin{gsqkeep}
@@ -467,14 +473,17 @@
 \gsqpara{当然，这是从矩阵的几何意义来考虑，如果你并没学过线性代数，也可以通过纯代数方法来解决\gsqstop{} 原积分域$D$}
 \gsqpara{可改写为$\begin{cases}x+y\leqslant1,&x\geqslant0,\ y\geqslant0\\x-y\leqslant1,&x\geqslant0,\ y\leqslant0\\-x+y\leqslant1,&x\leqslant0,\ y\geqslant0\\-x-y\leqslant1,&x\leqslant0,\ y\leqslant0\end{cases}\Rightarrow\begin{cases}-1\leqslant u=x+y\leqslant1\\-1\leqslant v=x-y\leqslant1\end{cases}$\gsqstop{}}
 \gsqpara{这样同样可以得到$D'=[-1,1]\times[-1,1]$\gsqstop{}}
-\gsqdisp{\text{故}\mathrm{LHS}=\iint_{D'}\frac{1}{2}f(u)\mathrm{d}u\mathrm{d}v=\frac{1}{2}\int_{-1}^1f(u)\mathrm{d}u\int_{-1}^1\mathrm{d}v=\int_{-1}^1f(u)\mathrm{d}u=\mathrm{RHS}\gsqstop{}}
+\gsqpara{故}
+\gsqdisp{\mathrm{LHS}=\iint_{D'}\frac{1}{2}f(u)\mathrm{d}u\mathrm{d}v=\frac{1}{2}\int_{-1}^1f(u)\mathrm{d}u\int_{-1}^1\mathrm{d}v=\int_{-1}^1f(u)\mathrm{d}u=\mathrm{RHS}\gsqstop{}}
 \end{gsqsubflow}
 \gsqsub{(2)}{注意到待证结论的函数体中有$ax+by+c\to u\sqrt{a^2+b^2}+c$，所以猜测$u=\frac{ax+by}{\sqrt{a^2+b^2}}$，}
 \begin{gsqsubflow}
 \gsqpara{这样可以刚好还原回去；那么与之对应的对偶式可尝试$v=\frac{by-ax}{\sqrt{a^2+b^2}}$\gsqstop{}}
-\gsqdisp{\text{令}\begin{cases}u=\dfrac{ax+by}{\sqrt{a^2+b^2}}\\[5bp]v=\dfrac{bx-ay}{\sqrt{a^2+b^2}}\end{cases}\Rightarrow\begin{cases}x=\dfrac{au+bv}{\sqrt{a^2+b^2}}\\[5bp]y=\dfrac{bu-av}{\sqrt{a^2+b^2}}\end{cases}\text{\text{，}则 }|J|=\begin{vmatrix}\dfrac{a}{\sqrt{a^2+b^2}}&\dfrac{b}{\sqrt{a^2+b^2}}\\[5bp]\dfrac{b}{\sqrt{a^2+b^2}}&-\dfrac{a}{\sqrt{a^2+b^2}}\end{vmatrix}=1.}
+\gsqpara{令}
+\gsqdisp{\begin{cases}u=\dfrac{ax+by}{\sqrt{a^2+b^2}}\\[5bp]v=\dfrac{bx-ay}{\sqrt{a^2+b^2}}\end{cases}\Rightarrow\begin{cases}x=\dfrac{au+bv}{\sqrt{a^2+b^2}}\\[5bp]y=\dfrac{bu-av}{\sqrt{a^2+b^2}}\end{cases}\text{\text{，}则 }|J|=\begin{vmatrix}\dfrac{a}{\sqrt{a^2+b^2}}&\dfrac{b}{\sqrt{a^2+b^2}}\\[5bp]\dfrac{b}{\sqrt{a^2+b^2}}&-\dfrac{a}{\sqrt{a^2+b^2}}\end{vmatrix}=1.}
 \gsqpara{而$x^2+y^2\leqslant1\Rightarrow u^2+v^2\leqslant1$，所以$D'=\{(u,v)|u^2+v^2\leqslant1\}$\gsqstop{}}
-\gsqdisp{\begin{aligned}\text{故}\mathrm{LHS}&=\iint_{D'}f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u\mathrm{d}v=\int_{-1}^1f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u\int_{-\sqrt{1-u^2}}^{\sqrt{1-u^2}}\mathrm{d}v\\&=2\int_{-1}^1\sqrt{1-u^2}f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u=\mathrm{RHS}\gsqstop{}\end{aligned}}
+\gsqpara{故}
+\gsqdisp{\begin{aligned}\mathrm{LHS}&=\iint_{D'}f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u\mathrm{d}v=\int_{-1}^1f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u\int_{-\sqrt{1-u^2}}^{\sqrt{1-u^2}}\mathrm{d}v\\&=2\int_{-1}^1\sqrt{1-u^2}f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u=\mathrm{RHS}\gsqstop{}\end{aligned}}
 \gsqpara{现在我们来“马后炮”地看一下作的这个变换的几何意义\gsqstop{}}
 \gsqpara{还是先把变换改写为矩阵方程形式，则有$\begin{pmatrix}u\\v\end{pmatrix}=\frac{1}{\sqrt{a^2+b^2}}\begin{pmatrix}a&b\\b&-a\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}$\gsqstop{} 你发现了吗？脱了马甲，不难发现这道题所作的变换和(1)中的$\begin{pmatrix}1&1\\1&-1\end{pmatrix}$是大差不差的，基底旋转的方法完全一样，只不过把基底拉伸的长度改了一下，变成了$\frac{a}{\sqrt{a^2+b^2}}$，$\frac{b}{\sqrt{a^2+b^2}}$倍而已\gsqstop{}}
 \gsqeditornote{所以说，(2)实际上是(1)的一般情形，在此类问题中，这个变换也是更为普适的方法\gsqstop{} 值得注意的是，(1)的积分域可视为1-范数；(2)的积分域可视为2-范数，感兴趣的同学可以自行了解一下有关范数的知识\gsqstop{}}

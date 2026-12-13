@@ -105,7 +105,8 @@
 \end{gsqsubflow}
 \gsqsub{(3)}{$\dm{\cos x=\sum_{n=0}^{\infty}(-1)^{n}\frac{x^{2n}}{(2n)!}}$，$x\in(-\infty,\infty)$，$\dm{\sin x=\sum_{n=0}^{\infty}(-1)^{n}\frac{x^{2n+1}}{(2n+1)!}}$，$x\in(-\infty,+\infty)$，}
 \begin{gsqsubflow}
-\gsqdisp{\begin{aligned}\text{所以}\cos x&=\cos\left[\left(x+\frac{\pi}{3}\right)-\frac{\pi}{3}\right]=\frac{1}{2}\cos\left(x+\frac{\pi}{3}\right)+\frac{\sqrt{3}}{2}\sin\left(x+\frac{\pi}{3}\right)\\&=\frac{1}{2}\sum_{n=0}^{\infty}(-1)^{n}\frac{\left(x+\frac{\pi}{3}\right)^{2n}}{(2n)!}+\frac{\sqrt{3}}{2}\sum_{n=0}^{\infty}(-1)^{n}\frac{\left(x+\frac{\pi}{3}\right)^{2n+1}}{(2n+1)!}\,,\ x\in(-\infty,+\infty)\end{aligned}}
+\gsqpara{所以}
+\gsqdisp{\begin{aligned}\cos x&=\cos\left[\left(x+\frac{\pi}{3}\right)-\frac{\pi}{3}\right]=\frac{1}{2}\cos\left(x+\frac{\pi}{3}\right)+\frac{\sqrt{3}}{2}\sin\left(x+\frac{\pi}{3}\right)\\&=\frac{1}{2}\sum_{n=0}^{\infty}(-1)^{n}\frac{\left(x+\frac{\pi}{3}\right)^{2n}}{(2n)!}+\frac{\sqrt{3}}{2}\sum_{n=0}^{\infty}(-1)^{n}\frac{\left(x+\frac{\pi}{3}\right)^{2n+1}}{(2n+1)!}\,,\ x\in(-\infty,+\infty)\end{aligned}}
 \gsqpara{整理可得 $\dm{\cos x=\frac{1}{2}\sum_{n=0}^{\infty}(-1)^{n}\left[\frac{\left(x+\frac{\pi}{3}\right)^{2n}}{(2n)!}+\sqrt{3}\frac{\left(x+\frac{\pi}{3}\right)^{2n+1}}{(2n+1)!}\right]}$，$x\in(-\infty,+\infty)$}
 \end{gsqsubflow}
 \gsqsub{(4)}{由于 $\dm{\frac{1}{1+x}=1+(-x)+(-x)^{2}+\cdots=\sum_{n=0}^{\infty}(-x)^{n}}$，$x\in(-1,1)$}
@@ -144,9 +145,11 @@
 \begin{gsqsubflow}
 \gsqpara{进而 $|r_{n1}|=\dm{\sum_{k=n+1}^{\infty}\frac{1}{k!}}$，从而 $\sqrt{{\mathrm{e}}}=A+|r_{n}|$，$A=\sqrt{A_{1}}$，}
 \gsqdisp{|r_{n}|=\sqrt{{\mathrm{e}}}-A=\sqrt{A_{1}+|r_{n1}|}-\sqrt{A_{1}}=\frac{|r_{n1}|}{\sqrt{A_{1}+|r_{n1}|}+\sqrt{A_{1}}}<\frac{|r_{n1}|}{2\sqrt{A_{1}}}<\frac{|r_{n1}|}{2\sqrt{2}}<10^{-3}\gsqstop{}}
-\gsqdisp{\text{又 }|r_{n1}|=\sum_{k=n+1}^{\infty}\frac{1}{k!}<\frac{1}{(n+1)!}\sum_{k=0}^{\infty}\left(\frac{1}{n+1}\right)^{k}=\frac{1}{(n+1)!}\cdot\frac{n+1}{n}=\frac{1}{n!\cdot n}<2\sqrt{2}\times10^{-3},}
+\gsqpara{又}
+\gsqdisp{|r_{n1}|=\sum_{k=n+1}^{\infty}\frac{1}{k!}<\frac{1}{(n+1)!}\sum_{k=0}^{\infty}\left(\frac{1}{n+1}\right)^{k}=\frac{1}{(n+1)!}\cdot\frac{n+1}{n}=\frac{1}{n!\cdot n}<2\sqrt{2}\times10^{-3},}
 \gsqpara{解得，只要 $n=5$ 就满足 $|r_{n}|<10^{-3}$\gsqstop{}}
-\gsqdisp{\text{故 }{\mathrm{e}}\approx\sum_{n=0}^{5}\frac{1}{n!}=1+1+\frac{1}{2}+\frac{1}{6}+\frac{1}{24}+\frac{1}{120}\approx2.7167\,,\quad\sqrt{{\mathrm{e}}}\approx\sqrt{2.7167}\approx1.648.}
+\gsqpara{故}
+\gsqdisp{{\mathrm{e}}\approx\sum_{n=0}^{5}\frac{1}{n!}=1+1+\frac{1}{2}+\frac{1}{6}+\frac{1}{24}+\frac{1}{120}\approx2.7167\,,\quad\sqrt{{\mathrm{e}}}\approx\sqrt{2.7167}\approx1.648.}
 \end{gsqsubflow}
 \gsqsub{(3)}{$\dm{\sqrt[3]{500}=8\sqrt[3]{\frac{500}{512}}=8\sqrt[3]{\frac{125}{128}}=8\sqrt[3]{1-\frac{3}{128}}}$}
 \begin{gsqsubflow}

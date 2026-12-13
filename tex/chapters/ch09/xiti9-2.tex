@@ -187,8 +187,10 @@
 \begin{gsqsubflow}
 \gsqmethod{法一：对称性\gsqstop{}}
 \gsqpara{上述积分如果投影到$xOy$ en 算计算量很大，但注意到$\Sigma$关于$z=a$对称，从而有$\displaystyle \iint_\Sigma(z-a)\mathrm{d}S=0$}
-\gsqdisp{\text{进而}\ \iint_\Sigma(z-a)\mathrm{d}S=\iint_\Sigma z\,\mathrm{d}S-a\iint_\Sigma\mathrm{d}S=0\Rightarrow\iint_\Sigma z\,\mathrm{d}S=a\iint_\Sigma\mathrm{d}S=4\pi a^3.}
-\gsqdisp{\text{故}\ \mathrm{HS}=2a\iint_\Sigma z\,\mathrm{d}S=8\pi a^4.}
+\gsqpara{进而}
+\gsqdisp{\iint_\Sigma(z-a)\mathrm{d}S=\iint_\Sigma z\,\mathrm{d}S-a\iint_\Sigma\mathrm{d}S=0\Rightarrow\iint_\Sigma z\,\mathrm{d}S=a\iint_\Sigma\mathrm{d}S=4\pi a^3.}
+\gsqpara{故}
+\gsqdisp{\mathrm{HS}=2a\iint_\Sigma z\,\mathrm{d}S=8\pi a^4.}
 \gsqmethod{法二：利用形心\gsqstop{}}
 \gsqpara{另一方面，观察$\displaystyle \iint_\Sigma z\,\mathrm{d}S$这个式子，容易联想到\gsqred{形心}的计算公式\gsqstop{} 而不难看出这个球体的形心就是球心，因此有$\overline{z}=a$，从而$\displaystyle \iint_\Sigma z\,\mathrm{d}S=\overline{z}\iint_\Sigma\mathrm{d}S=a\cdot4\pi a^2=4\pi a^3$\gsqstop{} 故$\displaystyle \mathrm{HS}=2a\iint_\Sigma z\,\mathrm{d}S=8\pi a^4$\gsqstop{}}
 \end{gsqsubflow}
@@ -196,7 +198,8 @@
 \begin{gsqsubflow}
 \gsqdisp{\mathrm{HS}=2\iint_{\Sigma_1}x^2\,\mathrm{d}S,\quad\Sigma_1\colon y=\sqrt{a^2-x^2},\ 0\leqslant z\leqslant h.}
 \gsqpara{进而，$\mathrm{d}S=\sqrt{1+y_x^2+y_z^2}\,\mathrm{d}z\mathrm{d}x=\dfrac{a}{\sqrt{a^2-x^2}}\,\mathrm{d}z\mathrm{d}x$\gsqstop{}}
-\gsqdisp{\text{故}\ \mathrm{HS}=2\iint_{\Sigma_1}x^2\,\mathrm{d}S=2a\iint_D\frac{x^2}{\sqrt{a^2-x^2}}\,\mathrm{d}z\mathrm{d}x=2a\int_{-a}^a\frac{x^2}{\sqrt{a^2-x^2}}\,\mathrm{d}x\int_0^h\mathrm{d}z=\pi a^3h.}
+\gsqpara{故}
+\gsqdisp{\mathrm{HS}=2\iint_{\Sigma_1}x^2\,\mathrm{d}S=2a\iint_D\frac{x^2}{\sqrt{a^2-x^2}}\,\mathrm{d}z\mathrm{d}x=2a\int_{-a}^a\frac{x^2}{\sqrt{a^2-x^2}}\,\mathrm{d}x\int_0^h\mathrm{d}z=\pi a^3h.}
 \end{gsqsubflow}
 \gsqsub{(11)}{由对称轮换性，只需计算第一卦限的部分$\Sigma_1$即可\gsqstop{}}
 \begin{gsqsubflow}

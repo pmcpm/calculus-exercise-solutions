@@ -40,14 +40,16 @@
 \gsqpara{\gsqbblue{ii.}\ 设$\Omega=\left\{(x,y,z)\mid x^2+y^2\leqslant R^2,\ 0\leqslant z\leqslant1\right\}$\gsqstop{} 补面：$\Sigma_1:\dm{\begin{cases}z=0\\ x^2+y^2\leqslant R^2\end{cases}}$取下侧，$\Sigma_2:\dm{\begin{cases}z=1\\ x^2+y^2\leqslant R^2\end{cases}}$取上侧\gsqstop{}}
 \gsqdisp{\iint_{\Sigma+\Sigma_1+\Sigma_2}=\iiint_\Omega(x^2+1)\mathrm{d}x\mathrm{d}y\mathrm{d}z=\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho\,\mathrm{d}\rho\int_0^1(\rho^2\cos^2\theta+1)\mathrm{d}z=\frac{\pi R^4}{4}+\pi R^2;}
 \gsqdisp{\iint_{\Sigma_1}=\iint_{\Sigma_1}0\,\mathrm{d}x\mathrm{d}y=0\,;\qquad\iint_{\Sigma_2}=\iint_{\Sigma_2}\mathrm{d}x\mathrm{d}y=\iint_{x^2+y^2\leqslant R^2}\mathrm{d}\sigma=\pi R^2.}
-\gsqdisp{\text{所以}\ \mathrm{HS}=\iint_{\Sigma+\Sigma_1+\Sigma_2}-\iint_{\Sigma_1}-\iint_{\Sigma_2}=\frac{\pi R^4}{4}\gsqstop{}}
+\gsqpara{所以}
+\gsqdisp{\mathrm{HS}=\iint_{\Sigma+\Sigma_1+\Sigma_2}-\iint_{\Sigma_1}-\iint_{\Sigma_2}=\frac{\pi R^4}{4}\gsqstop{}}
 \gsqnotice{\gsqred{本题的(ii)答案有误}\gsqstop{} $x^2+y^2=R^2$，$0\leqslant z\leqslant1$代表的是\gsqred{空心圆柱面}，其外侧是不包含圆柱上下底面的，因此用 Gauss 公式需要补面；而$x^2+y^2\leqslant R^2$，$0\leqslant z\leqslant1$代表的是\gsqred{实心圆柱}，是包含上下底面的，此时使用 Gauss 公式不需要补面，答案就是教材给的$\dfrac{\pi R^4}{4}+\pi R^2$\gsqstop{}}
 \end{gsqsubflow}
 \gsqsub{(5)}{补面$\Sigma_1:\dm{\begin{cases}z=0\\ x^2+y^2\leqslant1\end{cases}}$取下侧\gsqstop{}}
 \begin{gsqsubflow}
 \gsqdisp{\iint_{\Sigma_1}(x^2-yz)\mathrm{d}y\mathrm{d}z+(y^2-zx)\mathrm{d}z\mathrm{d}x+2z\,\mathrm{d}x\mathrm{d}y=\iint_{\Sigma_1}2z\,\mathrm{d}x\mathrm{d}y=0.}
 \gsqdisp{\begin{aligned}\iint_{\Sigma+\Sigma_1}(x^2-yz)\mathrm{d}y\mathrm{d}z&+(y^2-zx)\mathrm{d}z\mathrm{d}x+2z\,\mathrm{d}x\mathrm{d}y=2\iiint_{0\leqslant z\leqslant1-\sqrt{x^2+y^2}}(x+y+1)\mathrm{d}x\mathrm{d}y\mathrm{d}z\\&=2\int_0^{2\pi}\mathrm{d}\theta\int_0^1\rho\,\mathrm{d}\rho\int_0^{1-\rho}(\rho\cos\theta+\rho\sin\theta+1)\mathrm{d}z=\frac23\pi.\end{aligned}}
-\gsqdisp{\text{所以}\ \mathrm{HS}=\left\{\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}\right\}(x^2-yz)\mathrm{d}y\mathrm{d}z+(y^2-zx)\mathrm{d}z\mathrm{d}x+2z\,\mathrm{d}x\mathrm{d}y=\frac23\pi-0=\frac23\pi.}
+\gsqpara{所以}
+\gsqdisp{\mathrm{HS}=\left\{\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}\right\}(x^2-yz)\mathrm{d}y\mathrm{d}z+(y^2-zx)\mathrm{d}z\mathrm{d}x+2z\,\mathrm{d}x\mathrm{d}y=\frac23\pi-0=\frac23\pi.}
 \end{gsqsubflow}
 \gsqsubdisp{(6)}{\mathrm{HS}=2\iiint_{[0,a]^3}(x+y+z)\mathrm{d}x\mathrm{d}y\mathrm{d}z\xlongequal{\text{对称轮换性}}6\iiint_{[0,a]^3}x\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=6\int_0^ax\,\mathrm{d}x\int_0^a\mathrm{d}y\int_0^a\mathrm{d}z=3a^4.}
 \gsqsub{(7)}{令$x=a+r\cos\theta\sin\varphi$，$y=b+r\sin\theta\sin\varphi$，$z=c+r\cos\varphi$\gsqstop{}}
@@ -59,7 +61,8 @@
 \gsqdisp{\iint_{\Sigma+\Sigma_1+\Sigma_2}(-y)\mathrm{d}z\mathrm{d}x+(z+1)\mathrm{d}x\mathrm{d}y=\iiint_\Omega(-1+1)\mathrm{d}x\mathrm{d}y\mathrm{d}z=0.}
 \gsqdisp{\iint_{\Sigma_1}(-y)\mathrm{d}z\mathrm{d}x+(z+1)\mathrm{d}x\mathrm{d}y=\iint_{\Sigma_1}(0+1)\mathrm{d}x\mathrm{d}y=-\iint_D\mathrm{d}x\mathrm{d}y=-4\pi.}
 \gsqdisp{\iint_{\Sigma_2}(-y)\mathrm{d}z\mathrm{d}x+(z+1)\mathrm{d}x\mathrm{d}y=\iint_{\Sigma_2}(z+1)\mathrm{d}x\mathrm{d}y=\iint_D(3-x)\mathrm{d}x\mathrm{d}y\xlongequal{\text{对称性}}3\iint_D\mathrm{d}x\mathrm{d}y=12\pi.}
-\gsqdisp{\text{所以}\ \mathrm{HS}=\left\{\iint_{\Sigma+\Sigma_1+\Sigma_2}-\iint_{\Sigma_1}-\iint_{\Sigma_2}\right\}=0-(-4\pi)-12\pi=-8\pi.}
+\gsqpara{所以}
+\gsqdisp{\mathrm{HS}=\left\{\iint_{\Sigma+\Sigma_1+\Sigma_2}-\iint_{\Sigma_1}-\iint_{\Sigma_2}\right\}=0-(-4\pi)-12\pi=-8\pi.}
 
 \end{gsqsubflow}
 \begin{gsqpairstart}
@@ -110,8 +113,9 @@
 \gsqbigfigtrim[.56\linewidth]{p447_00_4f5a80dc15.png}{58bp 106bp 79bp 91bp}
 \end{gsqsubflow}
 \end{gsqkeep}
-\gsqsub{(5)}{由于这段螺线不是闭合曲线，所以需要补线段$BA$，于是$\dm{\int_{\widehat{AmB}}=\oint_{\widehat{AmB}+BA}-\int_{BA}}$\gsqstop{}}
+\gsqsub{(5)}{\gsqmethodinline{法一：Stokes 公式+补边}}
 \begin{gsqsubflow}
+\gsqpara{由于这段螺线不是闭合曲线，所以需要补线段$BA$，于是$\dm{\int_{\widehat{AmB}}=\oint_{\widehat{AmB}+BA}-\int_{BA}}$\gsqstop{}}
 \gsqdisp{\oint_{\widehat{AmB}+BA}=\iint_\Sigma\begin{vmatrix}\mathrm{d}y\mathrm{d}z&\mathrm{d}z\mathrm{d}x&\mathrm{d}x\mathrm{d}y\\ \frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\ x^2-yz&y^2-xz&z^2-xy\end{vmatrix}=\iint_\Sigma0\,\mathrm{d}\vec{S}=0.}
 \gsqdisp{\int_{BA}=\int_{BA}(z^2-xy)\mathrm{d}z=\int_h^0z^2\,\mathrm{d}z=-\frac13h^3.\quad\text{故}\ \int_{\widehat{AmB}}=\oint_{\widehat{AmB}+BA}-\int_{BA}=\frac{h^3}{3}\gsqstop{}}
 \gsqmethod{法二：参数方程\gsqstop{}}
@@ -133,7 +137,8 @@
 \end{gsqpairstart}
 \gsqdisp{\iint_{\Sigma+\Sigma_1}=\iiint_{{\mathrm{e}}^{\sqrt{x^2+y^2}}\leqslant z\leqslant {\mathrm{e}}^a}(4z-2z-2z)\mathrm{d}x\mathrm{d}y\mathrm{d}z=0.}
 \gsqdisp{\iint_{\Sigma_1}=\iint_{\Sigma_1}(1-z^2)\mathrm{d}x\mathrm{d}y=\iint_{\Sigma_1}(1-{\mathrm{e}}^{2a})\mathrm{d}x\mathrm{d}y=\iint_{x^2+y^2\leqslant a^2}(1-{\mathrm{e}}^{2a})\mathrm{d}x\mathrm{d}y=(1-{\mathrm{e}}^{2a})\pi a^2.}
-\gsqdisp{\text{故}\ \mathrm{HS}=\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}=({\mathrm{e}}^{2a}-1)\pi a^2.}
+\gsqpara{故}
+\gsqdisp{\mathrm{HS}=\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}=({\mathrm{e}}^{2a}-1)\pi a^2.}
 \end{gsqpairstart}
 \gsqpart{B}
 \begin{gsqpairstart}

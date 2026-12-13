@@ -18,6 +18,7 @@
         <a href="index.html">习题目录</a>
         <a href="calculus-exercises-a4.pdf" target="_blank" rel="noopener">在线 PDF</a>
         <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
       </nav>
     </div>
   </header>
@@ -425,17 +426,20 @@
 </div>
 <div class="sub"><span class="sub-label">(2)</span><div class="sub-content">前面推导过广义极坐标代换，令<span class="math">\(x=ar\cos\theta\)</span>，<span class="math">\(y=br\sin\theta\)</span>，<span class="math">\(|J|=abr\)</span>，从而<span class="math">\(D&#x27;:r\leqslant1\)</span>.</div></div>
 <div class="subflow">
-<div class="display-math">\[\text{故}\mathrm{HS}=\iint_{D&#x27;}abr\cdot r^2\mathrm{d}r\mathrm{d}\theta=ab\int_0^{2\pi}\mathrm{d}\theta\int_0^1r^3\mathrm{d}r=\frac{ab\pi}{2}.\]</div>
+<div class="para">故</div>
+<div class="display-math">\[\mathrm{HS}=\iint_{D&#x27;}abr\cdot r^2\mathrm{d}r\mathrm{d}\theta=ab\int_0^{2\pi}\mathrm{d}\theta\int_0^1r^3\mathrm{d}r=\frac{ab\pi}{2}.\]</div>
 </div>
 <div class="sub"><span class="sub-label">(3)</span><div class="sub-content">看到<span class="gsqbblue">反比例函数和正比例函数</span>，要想到这对常见的对偶式变换：<span class="math">\(\begin{cases}u=xy\\v=\frac{y}{x}\end{cases}\)</span>.</div></div>
 <div class="subflow">
-<div class="display-math">\[\text{于是}|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&amp;\frac{\partial u}{\partial y}\\[3pt]\frac{\partial v}{\partial x}&amp;\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}y&amp;x\\[3pt]-\frac{y}{x^2}&amp;\frac{1}{x}\end{vmatrix}^{-1}=\frac{x}{2y}=\frac{1}{2v}.\]</div>
+<div class="para">于是</div>
+<div class="display-math">\[|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&amp;\frac{\partial u}{\partial y}\\[3pt]\frac{\partial v}{\partial x}&amp;\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}y&amp;x\\[3pt]-\frac{y}{x^2}&amp;\frac{1}{x}\end{vmatrix}^{-1}=\frac{x}{2y}=\frac{1}{2v}.\]</div>
 <div class="para">进而<span class="math">\(xy=1\)</span>，<span class="math">\(xy=2\Rightarrow u=xy:1\to2\)</span>；<span class="math">\(y=x\)</span>，<span class="math">\(y=4x\Rightarrow v=\frac{y}{x}:1\to4\)</span>，</div>
 <div class="para">所以<span class="math">\(D&#x27;=[1,2]\times[1,4]\)</span>. 故<span class="math">\(\mathrm{HS}=\dm{\iint_{D&#x27;}\frac{u^2}{2v}\mathrm{d}u\mathrm{d}v=\frac{1}{2}\int_1^2u^2\mathrm{d}u\int_1^4\frac{1}{v}\mathrm{d}v=\frac{7\ln2}{3}}\)</span>.</div>
 </div>
 <div class="sub"><span class="sub-label">(4)</span><div class="sub-content">积分域有<span class="math">\(x+y\)</span>，被积函数有<span class="math">\(\frac{y}{x+y}\)</span>，可以简单粗暴地换元<span class="math">\(\begin{cases}u=x+y\\v=\frac{y}{x+y}\end{cases}\)</span>.</div></div>
 <div class="subflow">
-<div class="display-math">\[\text{于是}|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&amp;\frac{\partial u}{\partial y}\\[3pt]\frac{\partial v}{\partial x}&amp;\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}1&amp;1\\[3pt]-\frac{y}{(x+y)^2}&amp;\frac{x}{(x+y)^2}\end{vmatrix}^{-1}=x+y=u.\]</div>
+<div class="para">于是</div>
+<div class="display-math">\[|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&amp;\frac{\partial u}{\partial y}\\[3pt]\frac{\partial v}{\partial x}&amp;\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}1&amp;1\\[3pt]-\frac{y}{(x+y)^2}&amp;\frac{x}{(x+y)^2}\end{vmatrix}^{-1}=x+y=u.\]</div>
 <div class="para">积分域的表达式为<span class="math">\(\begin{cases}x+y\leqslant1\\x\geqslant0\\y\geqslant0\end{cases}\)</span>，而<span class="math">\(\begin{cases}u=x+y\\v=\frac{y}{x+y}\end{cases}\Rightarrow\begin{cases}x=u-uv\\y=uv\end{cases}\)</span>，</div>
 <div class="para">代入有<span class="math">\(\begin{cases}u\leqslant1\\u-uv\geqslant0\\uv\geqslant0\end{cases}\Rightarrow\begin{cases}0\leqslant u\leqslant1\\0\leqslant v\leqslant1\end{cases}\)</span>，这样就得到了<span class="math">\(D&#x27;=[0,1]\times[0,1]\)</span>.</div>
 <div class="para">所以<span class="math">\(\mathrm{HS}=\dm{\iint_{D&#x27;}u{\mathrm{e}}^v\mathrm{d}u\mathrm{d}v=\int_0^1u\mathrm{d}u\int_0^1{\mathrm{e}}^v\mathrm{d}v=\frac{{\mathrm{e}}-1}{2}}\)</span>.</div>
@@ -451,12 +455,15 @@
 <div class="sub"><span class="sub-label">(1)</span><div class="sub-content">积分域的直线方程可以显然分离出<span class="math">\(\frac{y}{x^3}\)</span>，<span class="math">\(\frac{x^3}{y}\)</span>，所以令<span class="math">\(\begin{cases}u=\frac{x^3}{y}\\v=\frac{y^3}{x}\end{cases}\)</span>.</div></div>
 
 <div class="subflow">
-<div class="display-math">\[\text{那么}|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&amp;\frac{\partial u}{\partial y}\\[3pt]\frac{\partial v}{\partial x}&amp;\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}\frac{3x^2}{y}&amp;-\frac{x^3}{y^2}\\[3pt]-\frac{y^3}{x^2}&amp;\frac{3y^2}{x}\end{vmatrix}^{-1}=\frac{1}{8xy}=\frac{1}{8\sqrt{uv}}.\text{显然 }D&#x27;=\left[\frac{1}{4},1\right]^2.\]</div>
-<div class="display-math">\[\text{故}S=\iint_D\mathrm{d}\sigma=\iint_{D&#x27;}\frac{1}{8\sqrt{uv}}\mathrm{d}u\mathrm{d}v=\frac{1}{8}\int_{\frac{1}{4}}^1\frac{1}{\sqrt{u}}\mathrm{d}u\int_{\frac{1}{4}}^1\frac{1}{\sqrt{v}}\mathrm{d}v=\frac{1}{8}.\]</div>
+<div class="para">那么</div>
+<div class="display-math">\[|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&amp;\frac{\partial u}{\partial y}\\[3pt]\frac{\partial v}{\partial x}&amp;\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}\frac{3x^2}{y}&amp;-\frac{x^3}{y^2}\\[3pt]-\frac{y^3}{x^2}&amp;\frac{3y^2}{x}\end{vmatrix}^{-1}=\frac{1}{8xy}=\frac{1}{8\sqrt{uv}}.\text{显然 }D&#x27;=\left[\frac{1}{4},1\right]^2.\]</div>
+<div class="para">故</div>
+<div class="display-math">\[S=\iint_D\mathrm{d}\sigma=\iint_{D&#x27;}\frac{1}{8\sqrt{uv}}\mathrm{d}u\mathrm{d}v=\frac{1}{8}\int_{\frac{1}{4}}^1\frac{1}{\sqrt{u}}\mathrm{d}u\int_{\frac{1}{4}}^1\frac{1}{\sqrt{v}}\mathrm{d}v=\frac{1}{8}.\]</div>
 </div>
 <div class="sub"><span class="sub-label">(2)</span><div class="sub-content">这显然是一个椭圆域，不难知道需要令<span class="math">\(\begin{cases}u=2x+3y+4\\v=5x+6y+7\end{cases}\)</span>，<span class="math">\(|J|=\frac{1}{3}\Rightarrow D&#x27;:u^2+v^2\leqslant9\)</span>.</div></div>
 <div class="subflow">
-<div class="display-math">\[\text{故}S=\iint_D\mathrm{d}\sigma=\iint_{D&#x27;}\frac{1}{3}\mathrm{d}u\mathrm{d}v=\frac{1}{3}\int_0^{2\pi}\mathrm{d}\theta\int_0^3r\mathrm{d}r=3\pi.\]</div>
+<div class="para">故</div>
+<div class="display-math">\[S=\iint_D\mathrm{d}\sigma=\iint_{D&#x27;}\frac{1}{3}\mathrm{d}u\mathrm{d}v=\frac{1}{3}\int_0^{2\pi}\mathrm{d}\theta\int_0^3r\mathrm{d}r=3\pi.\]</div>
 </div>
 
 
@@ -491,14 +498,17 @@
 <div class="para">当然，这是从矩阵的几何意义来考虑，如果你并没学过线性代数，也可以通过纯代数方法来解决. 原积分域<span class="math">\(D\)</span></div>
 <div class="para">可改写为<span class="math">\(\begin{cases}x+y\leqslant1,&amp;x\geqslant0,\ y\geqslant0\\x-y\leqslant1,&amp;x\geqslant0,\ y\leqslant0\\-x+y\leqslant1,&amp;x\leqslant0,\ y\geqslant0\\-x-y\leqslant1,&amp;x\leqslant0,\ y\leqslant0\end{cases}\Rightarrow\begin{cases}-1\leqslant u=x+y\leqslant1\\-1\leqslant v=x-y\leqslant1\end{cases}\)</span>.</div>
 <div class="para">这样同样可以得到<span class="math">\(D&#x27;=[-1,1]\times[-1,1]\)</span>.</div>
-<div class="display-math">\[\text{故}\mathrm{LHS}=\iint_{D&#x27;}\frac{1}{2}f(u)\mathrm{d}u\mathrm{d}v=\frac{1}{2}\int_{-1}^1f(u)\mathrm{d}u\int_{-1}^1\mathrm{d}v=\int_{-1}^1f(u)\mathrm{d}u=\mathrm{RHS}.\]</div>
+<div class="para">故</div>
+<div class="display-math">\[\mathrm{LHS}=\iint_{D&#x27;}\frac{1}{2}f(u)\mathrm{d}u\mathrm{d}v=\frac{1}{2}\int_{-1}^1f(u)\mathrm{d}u\int_{-1}^1\mathrm{d}v=\int_{-1}^1f(u)\mathrm{d}u=\mathrm{RHS}.\]</div>
 </div>
 <div class="sub"><span class="sub-label">(2)</span><div class="sub-content">注意到待证结论的函数体中有<span class="math">\(ax+by+c\to u\sqrt{a^2+b^2}+c\)</span>，所以猜测<span class="math">\(u=\frac{ax+by}{\sqrt{a^2+b^2}}\)</span>，</div></div>
 <div class="subflow">
 <div class="para">这样可以刚好还原回去；那么与之对应的对偶式可尝试<span class="math">\(v=\frac{by-ax}{\sqrt{a^2+b^2}}\)</span>.</div>
-<div class="display-math">\[\text{令}\begin{cases}u=\dfrac{ax+by}{\sqrt{a^2+b^2}}\\[5pt]v=\dfrac{bx-ay}{\sqrt{a^2+b^2}}\end{cases}\Rightarrow\begin{cases}x=\dfrac{au+bv}{\sqrt{a^2+b^2}}\\[5pt]y=\dfrac{bu-av}{\sqrt{a^2+b^2}}\end{cases}\text{，则 }|J|=\begin{vmatrix}\dfrac{a}{\sqrt{a^2+b^2}}&amp;\dfrac{b}{\sqrt{a^2+b^2}}\\[5pt]\dfrac{b}{\sqrt{a^2+b^2}}&amp;-\dfrac{a}{\sqrt{a^2+b^2}}\end{vmatrix}=1.\]</div>
+<div class="para">令</div>
+<div class="display-math">\[\begin{cases}u=\dfrac{ax+by}{\sqrt{a^2+b^2}}\\[5pt]v=\dfrac{bx-ay}{\sqrt{a^2+b^2}}\end{cases}\Rightarrow\begin{cases}x=\dfrac{au+bv}{\sqrt{a^2+b^2}}\\[5pt]y=\dfrac{bu-av}{\sqrt{a^2+b^2}}\end{cases}\text{，则 }|J|=\begin{vmatrix}\dfrac{a}{\sqrt{a^2+b^2}}&amp;\dfrac{b}{\sqrt{a^2+b^2}}\\[5pt]\dfrac{b}{\sqrt{a^2+b^2}}&amp;-\dfrac{a}{\sqrt{a^2+b^2}}\end{vmatrix}=1.\]</div>
 <div class="para">而<span class="math">\(x^2+y^2\leqslant1\Rightarrow u^2+v^2\leqslant1\)</span>，所以<span class="math">\(D&#x27;=\{(u,v)|u^2+v^2\leqslant1\}\)</span>.</div>
-<div class="display-math">\[\begin{aligned}\text{故}\mathrm{LHS}&amp;=\iint_{D&#x27;}f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u\mathrm{d}v=\int_{-1}^1f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u\int_{-\sqrt{1-u^2}}^{\sqrt{1-u^2}}\mathrm{d}v\\&amp;=2\int_{-1}^1\sqrt{1-u^2}f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u=\mathrm{RHS}.\end{aligned}\]</div>
+<div class="para">故</div>
+<div class="display-math">\[\begin{aligned}\mathrm{LHS}&amp;=\iint_{D&#x27;}f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u\mathrm{d}v=\int_{-1}^1f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u\int_{-\sqrt{1-u^2}}^{\sqrt{1-u^2}}\mathrm{d}v\\&amp;=2\int_{-1}^1\sqrt{1-u^2}f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u=\mathrm{RHS}.\end{aligned}\]</div>
 <div class="para">现在我们来“马后炮”地看一下作的这个变换的几何意义.</div>
 <div class="para">还是先把变换改写为矩阵方程形式，则有<span class="math">\(\begin{pmatrix}u\\v\end{pmatrix}=\frac{1}{\sqrt{a^2+b^2}}\begin{pmatrix}a&amp;b\\b&amp;-a\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}\)</span>. 你发现了吗？脱了马甲，不难发现这道题所作的变换和(1)中的<span class="math">\(\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}\)</span>是大差不差的，基底旋转的方法完全一样，只不过把基底拉伸的长度改了一下，变成了<span class="math">\(\frac{a}{\sqrt{a^2+b^2}}\)</span>，<span class="math">\(\frac{b}{\sqrt{a^2+b^2}}\)</span>倍而已.</div>
 <div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 所以说，(2)实际上是(1)的一般情形，在此类问题中，这个变换也是更为普适的方法. 值得注意的是，(1)的积分域可视为1-范数；(2)的积分域可视为2-范数，感兴趣的同学可以自行了解一下有关范数的知识.</div></div>

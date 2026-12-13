@@ -18,6 +18,7 @@
         <a href="index.html">习题目录</a>
         <a href="calculus-exercises-a4.pdf" target="_blank" rel="noopener">在线 PDF</a>
         <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
       </nav>
     </div>
   </header>
@@ -157,7 +158,8 @@ S&amp;=\frac{1}{2}\int_{-\pi}^{\pi}(a\mathrm{e}^{\theta})^2\,\mathrm{d}\theta\\
 <div class="display-math">\[y_2-y_1=\sqrt{(y_2+y_1)^2-4y_2y_1}=\frac{4a}{k}\sqrt{k^2+1}\]</div>
 <div class="display-math">\[y_2^2-y_1^2=(y_2-y_1)(y_2+y_1)=\frac{4a}{k}\sqrt{k^2+1}\cdot\frac{4a}{k}=\frac{16a^2}{k^2}\sqrt{k^2+1}\]</div>
 <div class="display-math">\[\begin{aligned}y_2^3-y_1^3&amp;=(y_2-y_1)(y_2^2+y_2y_1+y_1^2)=(y_2-y_1)\bigl[(y_2+y_1)^2-y_2y_1\bigr]\\&amp;=\frac{4a}{k}\sqrt{k^2+1}\cdot\Bigl(\frac{16a^2}{k^2}+4a^2\Bigr)=\frac{16a^3}{k^3}(k^2+4)\sqrt{k^2+1}\end{aligned}\]</div>
-<div class="display-math">\[\begin{aligned}\text{所以}\ S(k)&amp;=\frac{4a^2}{k}\sqrt{k^2+1}+\frac{8a^2}{k^3}\sqrt{k^2+1}-\frac{4a^2}{3k^3}(k^2+4)\sqrt{k^2+1}\\&amp;=\frac{8a^2(1+k^2)^{\frac{3}{2}}}{3k^3}=\frac{8a^2}{3}\Bigl(1+\frac{1}{k^2}\Bigr)^{\frac{3}{2}}\to\frac{8a^2}{3}\ (\text{when }k\to\infty)\end{aligned}\]</div>
+<div class="para">所以</div>
+<div class="display-math">\[\begin{aligned}S(k)&amp;=\frac{4a^2}{k}\sqrt{k^2+1}+\frac{8a^2}{k^3}\sqrt{k^2+1}-\frac{4a^2}{3k^3}(k^2+4)\sqrt{k^2+1}\\&amp;=\frac{8a^2(1+k^2)^{\frac{3}{2}}}{3k^3}=\frac{8a^2}{3}\Bigl(1+\frac{1}{k^2}\Bigr)^{\frac{3}{2}}\to\frac{8a^2}{3}\ (\text{when }k\to\infty)\end{aligned}\]</div>
 <div class="para">此时焦点弦为 <span class="math">\(x=a\)</span>.</div>
 
 
@@ -471,7 +473,8 @@ S&amp;=\frac{1}{2}\int_{-\pi}^{\pi}(a\mathrm{e}^{\theta})^2\,\mathrm{d}\theta\\
 <div class="para">由题意，当桩被打进地下 <span class="math">\(x\)</span> m 时，土层对桩的阻力为 <span class="math">\(kx\)</span>，</div>
 <div class="display-math">\[W_1=\int_0^{x_1}kx\mathrm{d}x=\frac{k}{2}x_1^2=\frac{k}{2}a^2\,,\ W_2=\int_{x_1}^{x_2}kx\mathrm{d}x=\frac{k}{2}\bigl(x_2^2-a^2\bigr).\]</div>
 <div class="para">又 <span class="math">\(W_2=rW_1\)</span>，所以 <span class="math">\(x_2^2-a^2=ra^2\Rightarrow x_2^2=(r+1)a^2\)</span>.</div>
-<div class="display-math">\[\text{进而}\ W_3=\int_{x_2}^{x_3}kx\mathrm{d}x=\frac{k}{2}\bigl(x_3^2-x_2^2\bigr)=\frac{k}{2}\bigl[x_3^2-(r+1)a^2\bigr].\]</div>
+<div class="para">进而</div>
+<div class="display-math">\[W_3=\int_{x_2}^{x_3}kx\mathrm{d}x=\frac{k}{2}\bigl(x_3^2-x_2^2\bigr)=\frac{k}{2}\bigl[x_3^2-(r+1)a^2\bigr].\]</div>
 <div class="para">又 <span class="math">\(W_3=rW_2=r^2W_1\)</span>，所以 <span class="math">\(x_3^2-(r+1)a^2=r^2a^2\Rightarrow x_3=\sqrt{1+r+r^2}a\)</span>.</div>
 </div>
 <div class="sub"><span class="sub-label">(2)</span><div class="sub-content">由归纳法易得，<span class="math">\(x_n=\sqrt{{\displaystyle \sum\limits_{j=0}^{n-1}}\,r^j}a=\sqrt{\dfrac{1-r^{n}}{1-r}}a\)</span>，所以 <span class="math">\({\displaystyle \lim\limits_{n\to\infty}}\,x_n={\displaystyle \lim\limits_{n\to\infty}}\,\sqrt{\dfrac{1-r^{n}}{1-r}}a=\sqrt{\dfrac{1}{1-r}}a\)</span>.</div></div>

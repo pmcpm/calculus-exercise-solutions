@@ -111,6 +111,22 @@ body.drawer-open {
   font-variant-numeric: tabular-nums;
 }
 .version:hover { border-color: var(--accent); color: var(--accent-dark) !important; text-decoration: none !important; }
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  color: var(--ink);
+  transition: background-color .15s ease, color .15s ease;
+}
+.github-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  text-decoration: none !important;
+}
+.github-link svg { display: block; }
 .menu-button { display: none; }
 
 /* Layout Shell & Sidebar */
@@ -604,17 +620,25 @@ main.home-page { width: min(100%, 74rem); }
 .gsqgrayB { color: #a6a6a6; }
 .gsqgrayC { color: #d9d9d9; }
 .gsqgrayD { color: #7f807f; }
-.gsqmethodinline, .gsqtablelabel { font-weight: 700; }
+.gsqmethodinline { font-weight: 700; font-family: var(--sans); }
+.gsqtablelabel { font-weight: 700; }
 
 .circled {
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid currentColor;
   border-radius: 50%;
-  width: 1.38em;
-  height: 1.38em;
-  font-size: .76em;
-  vertical-align: .08em;
+  width: 1.32em;
+  height: 1.32em;
+  line-height: 1;
+  font-family: Arial, "Helvetica Neue", "Segoe UI", sans-serif;
+  font-size: .74em;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  vertical-align: .1em;
+  padding: 0;
+  margin-inline: .08em;
   text-indent: 0;
 }
 .space { display: inline-block; width: 3em; text-indent: 0; }
@@ -898,11 +922,15 @@ td { padding: .52rem 1.05rem; border: 1px solid var(--rule); }
 }
 
 @media (max-width: 525px) {
-  .top-inner { gap: .45rem; padding-inline: .65rem; }
-  .brand { font-size: .88rem; gap: .38rem; }
-  .brand-mark { width: 1.68rem; height: 1.68rem; font-size: 1.24rem; }
-  .top-inner nav { font-size: .8rem; gap: .6rem; }
+  .top-inner { gap: .32rem; padding: .58rem .55rem; }
+  .menu-button { white-space: nowrap; flex-shrink: 0; padding: .24rem .46rem; font-size: .78rem; }
+  .brand { font-size: .82rem; gap: .3rem; white-space: nowrap; min-width: 0; }
+  .brand-mark { width: 1.5rem; height: 1.5rem; font-size: 1.12rem; flex-shrink: 0; }
+  .top-inner nav { font-size: .76rem; gap: .35rem; flex-shrink: 0; }
   .top-inner nav a:first-child { display: none; }
+  .version { padding: .1rem .42rem; font-size: .72rem; }
+  .github-link { width: 1.55rem; height: 1.55rem; }
+  .github-link svg { width: 15px; height: 15px; }
   main { padding: .65rem .45rem 2.6rem; }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(4.5rem, .48fr); gap: .75rem; padding: 1.15rem; }
   .hero h1 { font-size: clamp(1.65rem, 7.6vw, 2.3rem); }

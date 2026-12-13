@@ -133,7 +133,8 @@ S&=\frac{1}{2}\int_{-\pi}^{\pi}(a\mathrm{e}^{\theta})^2\,\mathrm{d}\theta\\
 \gsqdisp{y_2-y_1=\sqrt{(y_2+y_1)^2-4y_2y_1}=\frac{4a}{k}\sqrt{k^2+1}}
 \gsqdisp{y_2^2-y_1^2=(y_2-y_1)(y_2+y_1)=\frac{4a}{k}\sqrt{k^2+1}\cdot\frac{4a}{k}=\frac{16a^2}{k^2}\sqrt{k^2+1}}
 \gsqdisp{\begin{aligned}y_2^3-y_1^3&=(y_2-y_1)(y_2^2+y_2y_1+y_1^2)=(y_2-y_1)\bigl[(y_2+y_1)^2-y_2y_1\bigr]\\&=\frac{4a}{k}\sqrt{k^2+1}\cdot\Bigl(\frac{16a^2}{k^2}+4a^2\Bigr)=\frac{16a^3}{k^3}(k^2+4)\sqrt{k^2+1}\end{aligned}}
-\gsqdisp{\begin{aligned}\text{所以}\ S(k)&=\frac{4a^2}{k}\sqrt{k^2+1}+\frac{8a^2}{k^3}\sqrt{k^2+1}-\frac{4a^2}{3k^3}(k^2+4)\sqrt{k^2+1}\\&=\frac{8a^2(1+k^2)^{\frac{3}{2}}}{3k^3}=\frac{8a^2}{3}\Bigl(1+\frac{1}{k^2}\Bigr)^{\frac{3}{2}}\to\frac{8a^2}{3}\ (\text{when }k\to\infty)\end{aligned}}
+\gsqpara{所以}
+\gsqdisp{\begin{aligned}S(k)&=\frac{4a^2}{k}\sqrt{k^2+1}+\frac{8a^2}{k^3}\sqrt{k^2+1}-\frac{4a^2}{3k^3}(k^2+4)\sqrt{k^2+1}\\&=\frac{8a^2(1+k^2)^{\frac{3}{2}}}{3k^3}=\frac{8a^2}{3}\Bigl(1+\frac{1}{k^2}\Bigr)^{\frac{3}{2}}\to\frac{8a^2}{3}\ (\text{when }k\to\infty)\end{aligned}}
 \gsqpara{此时焦点弦为 $x=a$\gsqstop{}}
 \begin{gsqpairstart}
 \begin{gsqpairstart}
@@ -448,7 +449,8 @@ S&=\frac{1}{2}\int_{-\pi}^{\pi}(a\mathrm{e}^{\theta})^2\,\mathrm{d}\theta\\
 \gsqpara{由题意，当桩被打进地下 $x$ m 时，土层对桩的阻力为 $kx$，}
 \gsqdisp{W_1=\int_0^{x_1}kx\mathrm{d}x=\frac{k}{2}x_1^2=\frac{k}{2}a^2\,,\ W_2=\int_{x_1}^{x_2}kx\mathrm{d}x=\frac{k}{2}\bigl(x_2^2-a^2\bigr)\gsqstop{}}
 \gsqpara{又 $W_2=rW_1$，所以 $x_2^2-a^2=ra^2\Rightarrow x_2^2=(r+1)a^2$\gsqstop{}}
-\gsqdisp{\text{进而}\ W_3=\int_{x_2}^{x_3}kx\mathrm{d}x=\frac{k}{2}\bigl(x_3^2-x_2^2\bigr)=\frac{k}{2}\bigl[x_3^2-(r+1)a^2\bigr]\gsqstop{}}
+\gsqpara{进而}
+\gsqdisp{W_3=\int_{x_2}^{x_3}kx\mathrm{d}x=\frac{k}{2}\bigl(x_3^2-x_2^2\bigr)=\frac{k}{2}\bigl[x_3^2-(r+1)a^2\bigr]\gsqstop{}}
 \gsqpara{又 $W_3=rW_2=r^2W_1$，所以 $x_3^2-(r+1)a^2=r^2a^2\Rightarrow x_3=\sqrt{1+r+r^2}a$\gsqstop{}}
 \end{gsqsubflow}
 \gsqsub{(2)}{由归纳法易得，$x_n=\sqrt{{\displaystyle \sum\limits_{j=0}^{n-1}}\,r^j}a=\sqrt{\dfrac{1-r^{n}}{1-r}}a$，所以 ${\displaystyle \lim\limits_{n\to\infty}}\,x_n={\displaystyle \lim\limits_{n\to\infty}}\,\sqrt{\dfrac{1-r^{n}}{1-r}}a=\sqrt{\dfrac{1}{1-r}}a$\gsqstop{}}

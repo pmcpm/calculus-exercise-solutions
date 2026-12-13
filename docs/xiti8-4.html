@@ -18,6 +18,7 @@
         <a href="index.html">习题目录</a>
         <a href="calculus-exercises-a4.pdf" target="_blank" rel="noopener">在线 PDF</a>
         <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
       </nav>
     </div>
   </header>
@@ -100,20 +101,23 @@
 
 
 <div class="subflow">
-<div class="display-math">\[\text{所以}S=\iint_\Sigma\mathrm{d}S=\iint_D\sqrt{2}\mathrm{d}x\mathrm{d}y=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{2\cos\theta}\rho\mathrm{d}\rho=\sqrt{2}\pi.\]</div>
+<div class="para">所以</div>
+<div class="display-math">\[S=\iint_\Sigma\mathrm{d}S=\iint_D\sqrt{2}\mathrm{d}x\mathrm{d}y=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{2\cos\theta}\rho\mathrm{d}\rho=\sqrt{2}\pi.\]</div>
 <figure><img loading="lazy" decoding="async" src="figures/p394_00_ac4e6e4ca0.svg" alt="图8-4-1 第1题(1)"><figcaption>图8-4-1 第1题(1)</figcaption></figure>
 </div>
 
 <div class="sub"><span class="sub-label">(2)</span><div class="sub-content">由题意，<span class="math">\(D:2x^2+y^2\leqslant1\)</span>. 记所求曲面为<span class="math">\(\Sigma\)</span>.</div></div>
 <div class="subflow">
 <div class="para">被截曲面的方程为<span class="math">\(z=1-3x-2y\Rightarrow\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\sqrt{14}\mathrm{d}x\mathrm{d}y\)</span>，</div>
-<div class="display-math">\[\text{所以}S=\iint_\Sigma\mathrm{d}S=\iint_D\sqrt{14}\mathrm{d}x\mathrm{d}y=\sqrt{14}\cdot\frac{1}{\sqrt{2}}\pi=\sqrt{7}\pi.\]</div>
+<div class="para">所以</div>
+<div class="display-math">\[S=\iint_\Sigma\mathrm{d}S=\iint_D\sqrt{14}\mathrm{d}x\mathrm{d}y=\sqrt{14}\cdot\frac{1}{\sqrt{2}}\pi=\sqrt{7}\pi.\]</div>
 </div>
 <div class="sub"><span class="sub-label">(3)</span><div class="sub-content">由题意，<span class="math">\(D:x^2+y^2\leqslant ax\)</span>. 记所求曲面为<span class="math">\(\Sigma\)</span>.</div></div>
 <div class="subflow">
 <div class="para">被截曲面的方程为<span class="math">\(z=\sqrt{a^2-x^2-y^2}\)</span>，而<span class="math">\(z_x=\frac{-x}{\sqrt{a^2-x^2-y^2}}\)</span>，<span class="math">\(z_y=\frac{-y}{\sqrt{a^2-x^2-y^2}}\)</span>，</div>
 <div class="para">那么<span class="math">\(\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\frac{|a|}{\sqrt{a^2-x^2-y^2}}\mathrm{d}x\mathrm{d}y\)</span>.</div>
-<div class="display-math">\[\begin{aligned}\text{所以}S&amp;=\iint_\Sigma\mathrm{d}S=\iint_D\frac{|a|}{\sqrt{a^2-x^2-y^2}}\mathrm{d}x\mathrm{d}y=|a|\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{\rho}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho\\&amp;=2|a|\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{\rho}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho=|a|\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{1}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho^2\\&amp;=|a|\int_0^{\frac{\pi}{2}}\left[-2\sqrt{a^2-\rho^2}\right]_0^{a\cos\theta}\mathrm{d}\theta=2a^2\int_0^{\frac{\pi}{2}}(1-\sin\theta)\mathrm{d}\theta=a^2(\pi-2).\end{aligned}\]</div>
+<div class="para">所以</div>
+<div class="display-math">\[\begin{aligned}S&amp;=\iint_\Sigma\mathrm{d}S=\iint_D\frac{|a|}{\sqrt{a^2-x^2-y^2}}\mathrm{d}x\mathrm{d}y=|a|\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{\rho}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho\\&amp;=2|a|\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{\rho}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho=|a|\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{1}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho^2\\&amp;=|a|\int_0^{\frac{\pi}{2}}\left[-2\sqrt{a^2-\rho^2}\right]_0^{a\cos\theta}\mathrm{d}\theta=2a^2\int_0^{\frac{\pi}{2}}(1-\sin\theta)\mathrm{d}\theta=a^2(\pi-2).\end{aligned}\]</div>
 <figure><img loading="lazy" decoding="async" src="figures/p394_01_32dec656af-104-38-44-46.svg" alt="图8-4-2 第1题(3)"><figcaption>图8-4-2 第1题(3)</figcaption></figure>
 
 </div>
