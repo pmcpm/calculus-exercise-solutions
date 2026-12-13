@@ -1,4 +1,4 @@
-% !TEX root = ../../preview/xiti4-4.tex
+% !TEX root = ../../../main.tex
 %% 一题一解析（由 impl/make_interleaved.py 生成）
 %% 习题 4-4 —— 教材 p.253–256（物理页 267–270）
 %% 习题 4-4 —— 参考 PDF p.142 中部–p.155 上部（页顶/底已截断）
@@ -15,22 +15,18 @@
 \par\gsqclearwrap
 \begin{gsqconclusion}[35]{常见函数的积分表}
 \gsqpara{这其实不能算补充结论，因为第三版教材已经归纳得很清楚了，但奈何总有同学不看教材还来问积分表里面的东西怎么积，真是气煞我也\gsqstop{} 考场上积分表内的东西要做到直接口算写答案，不要现场积分\gsqstop{}}
-\par\smallskip\begingroup
-\setlength{\tabcolsep}{0pt}
-\noindent\begin{tabular*}{\linewidth}{@{}ll@{\hspace{.018\linewidth}}ll@{}}
-\makebox[2.15em][l]{(1)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int k\,\mathrm{d}x=kx+C}$，$k$ 为常数；} & \makebox[2.15em][l]{(2)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int x^{\alpha}\mathrm{d}x=\frac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\neq-1)}$}\\[6bp]
-\makebox[2.15em][l]{(3)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\frac{1}{x}\mathrm{d}x=\ln|x|+C}$；} & \makebox[2.15em][l]{(4)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\frac{1}{1+x^{2}}\mathrm{d}x=\arctan x+C}$；}\\[6bp]
-\makebox[2.15em][l]{(5)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\frac{1}{\sqrt{1-x^{2}}}\mathrm{d}x=\arcsin x+C}$；} & \makebox[2.15em][l]{(6)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\cos x\,\mathrm{d}x=\sin x+C}$；}\\[6bp]
-\makebox[2.15em][l]{(7)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\sin x\,\mathrm{d}x=-\cos x+C}$；} & \makebox[2.15em][l]{(8)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\sec^{2}x\,\mathrm{d}x=\tan x+C}$；}\\[6bp]
-\makebox[2.15em][l]{(9)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\csc^{2}x\,\mathrm{d}x=-\cot x+C}$；} & \makebox[2.15em][l]{(10)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\sec x\tan x\,\mathrm{d}x=\sec x+C}$；}\\[6bp]
-\makebox[2.15em][l]{(11)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\csc x\cot x\,\mathrm{d}x=-\csc x+C}$；} & \makebox[2.15em][l]{(12)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int {\mathrm{e}}^{x}\mathrm{d}x={\mathrm{e}}^{x}+C}$；}\\[6bp]
-\makebox[2.15em][l]{(13)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int a^{x}\mathrm{d}x=\frac{a^{x}}{\ln a}+C\ (a>0,\ a\ne 1)}$；} & \makebox[2.15em][l]{(14)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\sinh x\,\mathrm{d}x=\cosh x+C}$；}\\[6bp]
-\makebox[2.15em][l]{(15)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\cosh x\,\mathrm{d}x=\sinh x+C}$；} & \makebox[2.15em][l]{(16)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\tan x\,\mathrm{d}x=-\ln|\cos x|+C}$；}\\[6bp]
-\makebox[2.15em][l]{(17)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\cot x\,\mathrm{d}x=\ln|\sin x|+C}$；} & \makebox[2.15em][l]{(18)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\displaystyle\begin{aligned}[t]\int\sec x\,\mathrm{d}x&=\ln|\sec x+\tan x|+C_1\\&=\ln\left|\frac{\tan\frac{x}{2}+1}{\tan\frac{x}{2}-1}\right|+C_1\\&=\frac12\ln\left|\frac{1+\sin x}{1-\sin x}\right|+C_2\end{aligned}$；}\\[6bp]
-\makebox[2.15em][l]{(19)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\displaystyle\begin{aligned}[t]\int\csc x\,\mathrm{d}x&=\ln|\csc x-\cot x|+C\\&=\ln\left|\tan\frac{x}{2}\right|+C\end{aligned}$；} & \makebox[2.15em][l]{(20)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\frac{1}{x^{2}+a^{2}}\mathrm{d}x=\frac{1}{a}\arctan\frac{x}{a}+C}$；}\\[6bp]
-\makebox[2.15em][l]{(21)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\frac{1}{x^{2}-a^{2}}\mathrm{d}x=\frac{1}{2a}\ln\left|\frac{x-a}{x+a}\right|+C}$；} & \makebox[2.15em][l]{(22)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\frac{1}{\sqrt{a^{2}-x^{2}}}\mathrm{d}x=\arcsin\frac{x}{a}+C}$；}\\[6bp]
-\makebox[2.15em][l]{(23)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\dm{\int\frac{1}{\sqrt{x^{2}\pm a^{2}}}\mathrm{d}x=\ln\left|x+\sqrt{x^{2}\pm a^{2}}\right|+C}$；} & \makebox[2.15em][l]{(24)}&\adjustbox{max width=\dimexpr .488\linewidth-2.15em\relax}{$\displaystyle\begin{aligned}[t]&\int\mathrm{e}^{ax}\cos bx\,\mathrm{d}x\\&\quad=\frac{\mathrm{e}^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}+C;\\[2pt]&\int\mathrm{e}^{ax}\sin bx\,\mathrm{d}x\\&\quad=\frac{\mathrm{e}^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C.\end{aligned}$}
-\end{tabular*}\par\endgroup
+\gsqintegralrow{1}{$\dm{\int k\,\mathrm{d}x=kx+C}$，$k$ 为常数；}{2}{$\dm{\int x^{\alpha}\mathrm{d}x=\frac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\neq-1)}$}
+\gsqintegralrow{3}{$\dm{\int\frac{1}{x}\mathrm{d}x=\ln|x|+C}$；}{4}{$\dm{\int\frac{1}{1+x^{2}}\mathrm{d}x=\arctan x+C}$；}
+\gsqintegralrow{5}{$\dm{\int\frac{1}{\sqrt{1-x^{2}}}\mathrm{d}x=\arcsin x+C}$；}{6}{$\dm{\int\cos x\,\mathrm{d}x=\sin x+C}$；}
+\gsqintegralrow{7}{$\dm{\int\sin x\,\mathrm{d}x=-\cos x+C}$；}{8}{$\dm{\int\sec^{2}x\,\mathrm{d}x=\tan x+C}$；}
+\gsqintegralrow{9}{$\dm{\int\csc^{2}x\,\mathrm{d}x=-\cot x+C}$；}{10}{$\dm{\int\sec x\tan x\,\mathrm{d}x=\sec x+C}$；}
+\gsqintegralrow{11}{$\dm{\int\csc x\cot x\,\mathrm{d}x=-\csc x+C}$；}{12}{$\dm{\int {\mathrm{e}}^{x}\mathrm{d}x={\mathrm{e}}^{x}+C}$；}
+\gsqintegralrow{13}{$\dm{\int a^{x}\mathrm{d}x=\frac{a^{x}}{\ln a}+C\ (a>0,\ a\ne 1)}$；}{14}{$\dm{\int\sinh x\,\mathrm{d}x=\cosh x+C}$；}
+\gsqintegralrow{15}{$\dm{\int\cosh x\,\mathrm{d}x=\sinh x+C}$；}{16}{$\dm{\int\tan x\,\mathrm{d}x=-\ln|\cos x|+C}$；}
+\gsqintegralrow{17}{$\dm{\int\cot x\,\mathrm{d}x=\ln|\sin x|+C}$；}{18}{$\displaystyle\begin{aligned}[t]\int\sec x\,\mathrm{d}x&=\ln|\sec x+\tan x|+C_1\\&=\ln\left|\frac{\tan\frac{x}{2}+1}{\tan\frac{x}{2}-1}\right|+C_1\\&=\frac12\ln\left|\frac{1+\sin x}{1-\sin x}\right|+C_2\end{aligned}$；}
+\gsqintegralrow{19}{$\displaystyle\begin{aligned}[t]\int\csc x\,\mathrm{d}x&=\ln|\csc x-\cot x|+C\\&=\ln\left|\tan\frac{x}{2}\right|+C\end{aligned}$；}{20}{$\dm{\int\frac{1}{x^{2}+a^{2}}\mathrm{d}x=\frac{1}{a}\arctan\frac{x}{a}+C}$；}
+\gsqintegralrow{21}{$\dm{\int\frac{1}{x^{2}-a^{2}}\mathrm{d}x=\frac{1}{2a}\ln\left|\frac{x-a}{x+a}\right|+C}$；}{22}{$\dm{\int\frac{1}{\sqrt{a^{2}-x^{2}}}\mathrm{d}x=\arcsin\frac{x}{a}+C}$；}
+\gsqintegralrow{23}{$\dm{\int\frac{1}{\sqrt{x^{2}\pm a^{2}}}\mathrm{d}x=\ln\left|x+\sqrt{x^{2}\pm a^{2}}\right|+C}$；}{24}{$\displaystyle\begin{aligned}[t]&\int\mathrm{e}^{ax}\cos bx\,\mathrm{d}x\\&\quad=\frac{\mathrm{e}^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}+C;\\[2pt]&\int\mathrm{e}^{ax}\sin bx\,\mathrm{d}x\\&\quad=\frac{\mathrm{e}^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C.\end{aligned}$}
 \end{gsqconclusion}
 \gsqpart{A}
 \begin{gsqpairstart}

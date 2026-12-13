@@ -1,10 +1,10 @@
-% !TEX root = ../../preview/xiti10-7.tex
+% !TEX root = ../../../main.tex
 %% 一题一解析（由 impl/make_interleaved.py 生成）
 %% 习题 10-7 —— 参考 PDF p.482 中部–p.492 上端
 %% 习题 10-7 —— 教材 p.334（本机无下册教材扫描件，据既有题面转录）
 \gsqsection{1}{10-7}{By.wjz}
 \gsqeditor{本节学习\gsqred{常系数线性微分方程，是考试考察较为频繁的重点内容\gsqstop{}}知道大家学到这里时都差不多是期末了，也没啥心思学下去了，但这节无论如何也要掌握\gsqsuppref{92} 中的算子法(记不住书上的待定系数法特解结构，就记算子法吧，相对容易一些)\gsqstop{}}
-\gsqindentpara{\gsqred{常系数线性微分方程解的结构为：齐次通解$(\bar y)$ + 非齐次特解$(y^*)$\gsqstop{}}我们逐一来解释一下这几个名词\gsqstop{}}
+\gsqindentpara{\gsqred{常系数线性微分方程解的结构为：齐次通解$(\tilde{y})$ + 非齐次特解$(y^*)$\gsqstop{}}我们逐一来解释一下这几个名词\gsqstop{}}
 \gsqindentpara{首先，常系数非齐次线性微分方程，简称非齐次方程，是指形如$y^{(n)}+a_1y^{(n-1)}+\cdots+a_{n-1}y'+a_ny=f(x)$的方程\gsqstop{} 简单来说，就是微分方程的左边必须不含$x$，并且导数$y^{(k)}$都是线性的，不允许出现$\sin y''$，${\mathrm{e}}^{y'}$，$(y')^2$等非线性结构；此外，方程中有关$y$前面的系数必须是常数，不可出现$x,y$；最后，方程的右边必须是非零项\gsqstop{} 非齐次方程的特解是指随便一个满足非齐次方程的解\gsqstop{}}
 \gsqindentpara{接下来我们介绍常系数齐次线性微分方程，简称齐次方程\gsqstop{} 形如$y^{(n)}+a_1y^{(n-1)}+\cdots+a_{n-1}y'+a_ny=0$的方程称为齐次方程\gsqstop{} 齐次方程就是把非齐次方程的右端换为零\gsqstop{} }
 \gsqindentpara{我们下面介绍齐次通解和非齐次特解的求法\gsqstop{}}
@@ -12,19 +12,19 @@
 \gsqindentpara{对于齐次方程$y^{(n)}+a_1y^{(n-1)}+\cdots+a_{n-1}y'+a_ny=0$，我们把$r^n+a_1r^{n-1}+\cdots+a_{n-1}r+a_n=0$称为齐次方程的特征方程，特征方程的根$r_k(k=1,2,\cdots,n)$称为齐次方程的特征根\gsqstop{} 根据特征根的不同情况，我们有不同的齐次通解结构\gsqstop{}}
 \gsqindentpara{大家可能会发现第三版教材 P$_{330}$ 下方有很长一段的齐次通解结构的总结表，但实际上\gsqred{大家只需要记住一种情形就可以推导出其他任意情形\gsqstop{}}首先我们回忆一下重根的相关内容\gsqstop{} 举个简单的例子，对于四次方程$(x-1)^3(x+2)=0$，我们有根$x_1=x_2=x_3=1$，$x_4=-2$，这里的$x=1$被称为\gsqred{三重根}，$x=-2$被称为\gsqred{单重根}\gsqstop{}}
 \gsqindentpara{如果齐次方程具有$k$重根$r$，即$x_1=x_2=\cdots=x_k=r$，那么齐次通解的结构为}
-\gsqdisp{\gsqblue{\bar y=C_1{\mathrm{e}}^{rx}+C_2x{\mathrm{e}}^{rx}+C_3x^2{\mathrm{e}}^{rx}+\cdots+C_kx^{k-1}{\mathrm{e}}^{rx}}\gsqstop{}}
+\gsqdisp{\gsqblue{\tilde{y}=C_1{\mathrm{e}}^{rx}+C_2x{\mathrm{e}}^{rx}+C_3x^2{\mathrm{e}}^{rx}+\cdots+C_kx^{k-1}{\mathrm{e}}^{rx}}\gsqstop{}}
 \gsqindentpara{举个例子，对于齐次方程$y^{(4)}-5y^{(3)}+6y''=0$，特征方程为$r^4-5r^3+6r^2=r^2(r-2)(r-3)=0$，容易知道这个齐次方程有两重根$r=0$，单重根$r=2$和$r=3$，那么这个齐次方程的通解就为}
-\gsqdisp{\gsqblue{\bar y=C_1{\mathrm{e}}^{0x}+C_2x{\mathrm{e}}^{0x}+C_3{\mathrm{e}}^{2x}+C_4{\mathrm{e}}^{3x}=C_1+C_2x+C_3{\mathrm{e}}^{2x}+C_4{\mathrm{e}}^{3x}}\gsqstop{}}
+\gsqdisp{\gsqblue{\tilde{y}=C_1{\mathrm{e}}^{0x}+C_2x{\mathrm{e}}^{0x}+C_3{\mathrm{e}}^{2x}+C_4{\mathrm{e}}^{3x}=C_1+C_2x+C_3{\mathrm{e}}^{2x}+C_4{\mathrm{e}}^{3x}}\gsqstop{}}
 \gsqnotice{注意，上面说的是“根”，没说必须得是“实根”，言外之意，当然虚根也是可以的，此时需要用到欧拉公式${\mathrm{e}}^{ix}=\cos x+i\sin x$来实现正余弦函数与指数函数的转化\gsqstop{}}
 \gsqindentpara{再举个例子，对于齐次方程$y^{(4)}-y=0$，特征方程为$r^4-1=(r^2+1)(r-1)(r+1)=0$，容易知道这个齐次方程有一对虚根$r=\pm i$(实际上也是2个单重根)和2个单重根$r=\pm1$，那么该齐次方程的通解结构就类似于}
 \gsqdisp{\gsqblue{a{\mathrm{e}}^{ix}+b{\mathrm{e}}^{-ix}+C_3{\mathrm{e}}^x+C_4{\mathrm{e}}^{-x}}\gsqstop{}}
 \gsqindentpara{不过，由于我们的通解是不能够含有虚数单位$i$的，因此使用欧拉公式，可以得到}
 \gsqdisp{\gsqblue{\begin{aligned}a{\mathrm{e}}^{ix}+b{\mathrm{e}}^{-ix}+C_3{\mathrm{e}}^x+C_4{\mathrm{e}}^{-x}&=a(\cos x+i\sin x)+b(\cos x-i\sin x)+C_3{\mathrm{e}}^x+C_4{\mathrm{e}}^{-x}\\&=(a+b)\cos x+(a-b)i\sin x+C_3{\mathrm{e}}^x+C_4{\mathrm{e}}^{-x}\\&=C_1\cos x+C_2\sin x+C_3{\mathrm{e}}^x+C_4{\mathrm{e}}^{-x}\gsqstop{}\end{aligned}}}
 \gsqindentpara{因此，遇到特征根为一对复根$r=\alpha\pm\beta i$时，齐次通解形式为}
-\gsqdisp{\gsqblue{\bar y=a{\mathrm{e}}^{(\alpha+\beta i)x}+b{\mathrm{e}}^{(\alpha-\beta i)x}={\mathrm{e}}^{\alpha x}(a{\mathrm{e}}^{\beta ix}+b{\mathrm{e}}^{-\beta ix})={\mathrm{e}}^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)},}
+\gsqdisp{\gsqblue{\tilde{y}=a{\mathrm{e}}^{(\alpha+\beta i)x}+b{\mathrm{e}}^{(\alpha-\beta i)x}={\mathrm{e}}^{\alpha x}(a{\mathrm{e}}^{\beta ix}+b{\mathrm{e}}^{-\beta ix})={\mathrm{e}}^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)},}
 \gsqindentpara{就不必再像上述一样合并常数项了，这样记忆更加方便\gsqstop{} 至于为什么可以把复数也合并进去，其合理性在哪呢？有兴趣的同学可以用解的叠加原理来证明，这里不展开详细阐述\gsqstop{}}
 \gsqindentpara{再举个复杂点的例子，假如特征根为3重的复根$r=\alpha\pm\beta i$，2重实根$r=3$，1重实根$r=1$，那么齐次通解为}
-\gsqdisp{\gsqblue{\begin{aligned}\bar y&={\mathrm{e}}^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)+x{\mathrm{e}}^{\alpha x}(C_3\cos\beta x+C_4\sin\beta x)+x^2{\mathrm{e}}^{\alpha x}(C_5\cos\beta x+C_6\sin\beta x)\\&\quad+(C_7{\mathrm{e}}^{3x}+C_8x{\mathrm{e}}^{3x})+C_9{\mathrm{e}}^x.\end{aligned}}}
+\gsqdisp{\gsqblue{\begin{aligned}\tilde{y}&={\mathrm{e}}^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)+x{\mathrm{e}}^{\alpha x}(C_3\cos\beta x+C_4\sin\beta x)+x^2{\mathrm{e}}^{\alpha x}(C_5\cos\beta x+C_6\sin\beta x)\\&\quad+(C_7{\mathrm{e}}^{3x}+C_8x{\mathrm{e}}^{3x})+C_9{\mathrm{e}}^x.\end{aligned}}}
 \gsqpara*{\gsqbblue{2. 非齐次特解的求法}}
 \gsqindentpara{非齐次方程的特解，绝大多数教材给出的是记忆不同形式的特解形式，通过代入方程和待定系数法解决，但有时这个方法的计算量非常大，这里介绍常系数线性微分方程非齐次特解的算子法\gsqstop{}}
 \par\gsqclearwrap

@@ -1,4 +1,4 @@
-% !TEX root = ../../preview/xiti5-3.tex
+% !TEX root = ../../../main.tex
 %% 一题一解析（由 impl/make_interleaved.py 生成）
 %% 习题 5-3 —— 参考 PDF p.220 中部–p.228 上部
 %% 习题 5-3 —— 教材 p.360（物理页 374；p.375 为正文，无习题）
@@ -51,11 +51,13 @@ x^{3}\cdot x & x^{3}\cdot\frac{1}{2}x^{2} & x^{3}\cdot\frac{1}{3}x^{3} & x^{3}\c
 \begin{gsqsubflow}
 \gsqpara{所以 $r=\frac{1}{\rho}=+\infty$\gsqstop{} 故幂级数 $\dm{\sum_{n=1}^{\infty}\frac{x^{n}}{(2n)!!}}$ 的收敛域为 $(-\infty,+\infty)$\gsqstop{}}
 \gsqnotice{若 $r=\infty$，这种情况下无需检验端点是否收敛，因为收敛域一定是开区间\gsqstop{}}
-\gsqpara{\gsqred{(3) 本题的级数只含有偶数次方，不符合标准幂级数的定义，不能直接使用定理 3.2 和定理 3.3 求解，所以需要先进行换元\gsqstop{} 令 $t=(x+1)^{2}$，这就化为了幂级数 $\dm{\sum_{n=1}^{\infty}2^{n}t^{n}}$ 的收敛域问题\gsqstop{}}}
-\gsqpara{这里含有 $n$ 次方，显然用根值审敛较为简单：$\dm{\rho=\lim_{n\to\infty}\sqrt[n]{|2^{n}|}=2\Rightarrow R=\frac{1}{\rho}=\frac{1}{2}}$\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(3)}{这里含有 $n$ 次方，令 $t=(x+1)^2$，用根值审敛法较为简单：$\dm{\rho=\lim_{n\to\infty}\sqrt[n]{|2^{n}|}=2\Rightarrow R=\frac{1}{\rho}=\frac{1}{2}}$\gsqstop{}}
+\begin{gsqsubflow}
 \gsqpara{进而就有 $\dm{|t|=|(x+1)^{2}|<\frac{1}{2}\Rightarrow-1-\frac{\sqrt{2}}{2}<x<-1+\frac{\sqrt{2}}{2}}$\gsqstop{}}
 \gsqpara{下面判断端点值的敛散性\gsqstop{} 当 $x=-1\pm\frac{\sqrt{2}}{2}$ 时，级数 $\dm{\sum_{n=1}^{\infty}2^{n}\left(\pm\frac{\sqrt{2}}{2}\right)^{2n}=\sum_{n=1}^{\infty}1}$ 发散\gsqstop{}}
 \gsqpara{综上，收敛域为 $\dm{\left(-1-\frac{\sqrt{2}}{2},-1+\frac{\sqrt{2}}{2}\right)}$\gsqstop{}}
+\gsqnotice{\textcolor{black}{本题的级数只含有 $x+1$ 的偶数次幂，奇数次幂的系数都是 $0$，不能直接套用定理 3.2 和定理 3.3 中的系数公式\gsqstop{} 令 $t=(x+1)^2$，这就化为了求幂级数 $\dm{\sum_{n=1}^{\infty}2^nt^n}$ 的收敛域问题\gsqstop{}}}
 \end{gsqsubflow}
 \gsqsub{(4)}{由于 $a_{n}=\frac{n!}{a^{n^{2}}}$，$\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\left|\frac{(n+1)!}{a^{(n+1)^{2}}}\cdot\frac{a^{n^{2}}}{n!}\right|=\lim_{n\to\infty}\left|\frac{n+1}{a^{2n+1}}\right|}$，}
 \begin{gsqsubflow}
@@ -72,13 +74,15 @@ x^{3}\cdot x & x^{3}\cdot\frac{1}{2}x^{2} & x^{3}\cdot\frac{1}{3}x^{3} & x^{3}\c
 \gsqsub{(6)}{由于 $a_{n}=\left[\frac{3+(-1)^{n}}{n}\right]^{n}$，$\dm{\rho=\lim_{n\to\infty}\sqrt[n]{\left[\frac{3+(-1)^{n}}{n}\right]^{n}}=\lim_{n\to\infty}\frac{3+(-1)^{n}}{n}=0}$，$r=\frac{1}{\rho}=+\infty$}
 \begin{gsqsubflow}
 \gsqpara{故级数 $\dm{\sum_{n=1}^{\infty}\left[\frac{3+(-1)^{n}}{n}\right]^{n}x^{n}}$ 的收敛域为 $(-\infty,+\infty)$\gsqstop{}}
-\gsqpara{\gsqred{(7) 本题的注意事项同(3)\gsqstop{}}}
-\gsqpara{令 $t=x^{3}$，则接下来相当于考察标准幂级数 $\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n}}{2^{n}\cdot n}t^{n}}$ 的敛散性\gsqstop{}}
+\end{gsqsubflow}
+\gsqsub{(7)}{令 $t=x^{3}$，则接下来相当于考察标准幂级数 $\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n}}{2^{n}\cdot n}t^{n}}$ 的敛散性\gsqstop{}}
+\begin{gsqsubflow}
 \gsqdisp{\rho=\lim_{n\to\infty}\left|\frac{\frac{(-1)^{n+1}}{2^{n+1}\cdot(n+1)}}{\frac{(-1)^{n}}{2^{n}\cdot n}}\right|=\frac{1}{2}\lim_{n\to\infty}\frac{n}{n+1}=\frac{1}{2}\Rightarrow R=\frac{1}{\rho}=2.\text{于是 }|x^{3}|<2\Rightarrow-\sqrt[3]{2}<x<\sqrt[3]{2}\gsqstop{}}
 \gsqpara{接下来考察端点的敛散性\gsqstop{}}
 \gsqpara{i. 当 $x=\sqrt[3]{2}$ 时，由莱布尼兹审敛法，级数 $\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n}}{n}}$ 收敛；}
 \gsqpara{ii. 当 $x=-\sqrt[3]{2}$ 时，级数 $\dm{\sum_{n=1}^{\infty}\frac{1}{n}}$ 为调和级数，发散\gsqstop{}}
 \gsqpara{综上所述，级数 $\dm{\sum_{n=1}^{\infty}(-1)^{n}\frac{x^{3n}}{2^{n}\cdot n}}$ 的收敛域为 $\bigl(-\sqrt[3]{2},\sqrt[3]{2}\bigr]$\gsqstop{}}
+\gsqnotice{\textcolor{black}{本题的注意事项同 (3)\gsqstop{} 这里 $x$ 的幂次都是 $3$ 的倍数，故令 $t=x^3$\gsqstop{}}}
 
 \end{gsqsubflow}
 \begin{gsqpairstart}
@@ -174,8 +178,22 @@ x^{3}\cdot x & x^{3}\cdot\frac{1}{2}x^{2} & x^{3}\cdot\frac{1}{3}x^{3} & x^{3}\c
 \gsqsub{(1)}{$\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n(2n-1)}\left(\frac{1}{3}\right)^{n}=2\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{2n(2n-1)}\left(\sqrt{\frac{1}{3}}\right)^{2n}}$}
 \end{gsqpairstart}
 \begin{gsqsubflow}
-\gsqpara{令 $x=\sqrt{\frac{1}{3}}$，则下面求解 $\dm{\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^{2n}}{2n(2n-1)}}$ 的和函数\gsqstop{}}
-\gsqdisp{\begin{aligned}\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^{2n}}{2n(2n-1)}&=\sum_{n=1}^{\infty}\int_{0}^{x}(-1)^{n-1}\frac{x^{2n-1}}{2n-1}\mathrm{d}x=\int_{0}^{x}\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^{2n-1}}{2n-1}\mathrm{d}x\\&=\int_{0}^{x}\left(\sum_{n=1}^{\infty}\int_{0}^{x}(-1)^{n-1}x^{2n-2}\mathrm{d}x\right)\mathrm{d}x=\int_{0}^{x}\left(\int_{0}^{x}\sum_{n=1}^{\infty}(-x^{2})^{n-1}\mathrm{d}x\right)\mathrm{d}x=\int_{0}^{x}\left(\int_{0}^{x}\frac{1}{1+x^{2}}\mathrm{d}x\right)\mathrm{d}x\\&=\int_{0}^{x}\arctan x\mathrm{d}x\xlongequal{\text{令 }u=\arctan x}\int_{0}^{u}u\,\mathrm{d}(\tan u)=u\tan u\Big|_{0}^{u}-\int_{0}^{u}\tan u\,\mathrm{d}u\\&=u\tan u-\ln\frac{1}{\cos u}=x\arctan x-\ln\sqrt{1+x^{2}}\gsqstop{}\end{aligned}}
+\gsqpara{令 $x=\sqrt{\frac{1}{3}}$，则下面求解 $\dm{\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^{2n}}{2n(2n-1)}}$ 的和函数 $S(x)$\gsqstop{}}
+\gsqdisp{\begin{aligned}
+S(x)=\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^{2n}}{2n(2n-1)}
+&=\sum_{n=1}^{\infty}\int_0^x(-1)^{n-1}\frac{t^{2n-1}}{2n-1}\,\mathrm{d}t
+=\int_0^x\sum_{n=1}^{\infty}(-1)^{n-1}\frac{t^{2n-1}}{2n-1}\,\mathrm{d}t\\
+&=\int_0^x\left(\sum_{n=1}^{\infty}\int_0^t(-1)^{n-1}s^{2n-2}\,\mathrm{d}s\right)\mathrm{d}t
+=\int_0^x\left(\int_0^t\sum_{n=1}^{\infty}(-s^2)^{n-1}\,\mathrm{d}s\right)\mathrm{d}t
+\end{aligned}}
+\gsqdisp{\begin{aligned}
+S(x)&=\int_0^x\left(\int_0^t\frac{1}{1+s^2}\,\mathrm{d}s\right)\mathrm{d}t
+=\int_0^x\arctan t\,\mathrm{d}t\\
+&\xlongequal{\text{令 }u=\arctan t}\int_0^{\arctan x}u\,\mathrm{d}(\tan u)
+=u\tan u\Big|_0^{\arctan x}-\int_0^{\arctan x}\tan u\,\mathrm{d}u\\
+&=\left(u\tan u-\ln\frac{1}{\cos u}\right)\Bigg|_0^{\arctan x}
+=x\arctan x-\ln\sqrt{1+x^2}\gsqstop{}
+\end{aligned}}
 \gsqpara{将 $x=\sqrt{\frac{1}{3}}$ 代入，得}
 \gsqdisp{\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n(2n-1)}\left(\frac{1}{3}\right)^{n}=2\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{2n(2n-1)}\left(\sqrt{\frac{1}{3}}\right)^{2n}=2\left(\frac{\sqrt{3}}{3}\cdot\frac{\pi}{6}-\frac{1}{2}\ln\frac{4}{3}\right)=\frac{\sqrt{3}\pi}{9}-\ln\frac{4}{3}}
 \end{gsqsubflow}

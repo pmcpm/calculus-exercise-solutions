@@ -1,4 +1,4 @@
-% !TEX root = ../../preview/xiti9-3.tex
+% !TEX root = ../../../main.tex
 %% 一题一解析（由 impl/make_interleaved.py 生成）
 %% 习题 9-3 —— 参考 PDF p.425–p.431 上部
 %% 习题 9-3 —— 教材 p.245–246（本机无下册教材扫描件，据既有题面转录）
@@ -16,19 +16,25 @@
 \par\gsqclearwrap
 \begin{gsqconclusion}[83]{第二型曲线积分的对称性}
 \gsqpara{由于第二型的线面积分涉及到曲线和曲面的方向问题，因此二型线面积分的对称性与一型的传统对称性有所区别，使用时务必注意区分\gsqstop{} 如果难以接受或区分不开，那么不掌握此结论也是可以的，通过常规计算也可以得到和对称性一样的结果\gsqstop{}}
-\gsqpara{第二型曲线积分可理解为变力沿有向曲线做的功\gsqstop{} 力与前进方向的夹角小于、等于或大于 $\frac{\pi}{2}$ 时，功的微元分别为正、零或负\gsqstop{}}
-\gsqpara{设$L$是关于$y$轴对称的曲线(\gsqorange{取顺时针方向})，$L_1$为$L$关于$y$轴对称的右半部分，那么曲线积分}
-\gsqdisp{\int_LP(x,y)\mathrm{d}x+Q(x,y)\mathrm{d}y}
-\gsqpara{就可以视为变力$\boldsymbol{F}=\{P(x,y),Q(x,y)\}$沿着$L$做的功\gsqstop{}}
-\gsqpara{设 $R(x,y)=(-x,y)$\gsqstop{} 左半弧的取向与右半弧 $L_1$ 经 $R$ 反射后相反\gsqstop{} 按左半弧实际取向换元，$P\,\mathrm{d}x$ 的两半积分相加化为 $\dm{\int_{L_1}[P(x,y)+P(-x,y)]\,\mathrm{d}x}$\gsqstop{} 因此 $P$ 关于 $x$ 为奇函数时两半抵消，为偶函数时全弧积分是右半弧的两倍\gsqstop{}}
+\gsqpara{第二型曲线积分的物理意义是变力沿着有向曲线所做的功，因此我们不妨用做功来解释这个对称性\gsqstop{} 首先大家回顾一下正功与负功的概念\gsqstop{} 力的方向与前进方向的夹角小于 $\dfrac{\pi}{2}$ 时，力做正功；大于 $\dfrac{\pi}{2}$ 时，力做负功；等于 $\dfrac{\pi}{2}$ 时，力不做功\gsqstop{} 功是标量，正功与负功是可以抵消的\gsqstop{}}
+\gsqpara{设 $L$ 是图中关于 $y$ 轴对称的弧，\gsqorange{取顺时针方向}，$L_1$ 为它的右半弧，方向与 $L$ 一致\gsqstop{} 那么第二型曲线积分}
+\gsqdisp{\int_L P(x,y)\,\mathrm{d}x+Q(x,y)\,\mathrm{d}y}
+\gsqpara{就是变力 $\boldsymbol{F}=(P(x,y),Q(x,y))$ 沿着 $L$ 所做的功\gsqstop{} 下面分别看两个分力做的功\gsqstop{}}
+\gsqpara{先看水平方向的分力\gsqstop{} 大家顺着图中的箭头走一遍就会发现，虽然在左半弧上是往右上方走，在右半弧上是往右下方走，但\gsqred{水平方向都是往右走的}，而且在两个对称位置上，水平方向的位移微元相同\gsqstop{}}
 \gsqfigpair{}{p426_02_01b089d766.png}{}{p426_03_318ed04d8b.png}
-\gsqpara{对 $Q\,\mathrm{d}y$，反射保持 $\mathrm{d}y$，取向反转后，两半积分相加化为 $\dm{\int_{L_1}[Q(x,y)-Q(-x,y)]\,\mathrm{d}y}$\gsqstop{} 因此 $Q$ 关于 $x$ 为奇函数时全弧积分是右半弧的两倍，为偶函数时两半抵消\gsqstop{}}
+\gsqpara{若 $P$ 关于 $x$ 是奇函数，如图 9-3-1，在两个对称位置上，水平分力大小相等、方向相反\gsqstop{} 图中右边的力向右，做正功；左边的力向左，做负功\gsqstop{} 两边做功的绝对值相等，恰好抵消，故 $\dm{\int_L P(x,y)\,\mathrm{d}x=0}$\gsqstop{}}
+\gsqpara{若 $P$ 关于 $x$ 是偶函数，如图 9-3-2，两边的水平分力大小相等、方向相同\gsqstop{} 图中两个力都向右，都做正功，且做的功相等，故 $\dm{\int_L P(x,y)\,\mathrm{d}x=2\int_{L_1} P(x,y)\,\mathrm{d}x}$\gsqstop{}}
+\gsqpara{接下来同理，我们看竖直方向的分力\gsqstop{} 这次要注意，\gsqred{左边是往上走，右边是往下走}，两个对称位置上竖直方向的位移微元大小相等、方向相反\gsqstop{}}
 \gsqfig[.92\linewidth]{p426_00_36b69db5f1.png}
+\gsqpara{若 $Q$ 关于 $x$ 是奇函数，如图 9-3-3 左图，右边的力向上，人往下走，力做负功；左边的力向下，人往上走，力也做负功\gsqstop{} 两边做的功相等，故 $\dm{\int_L Q(x,y)\,\mathrm{d}y=2\int_{L_1} Q(x,y)\,\mathrm{d}y}$\gsqstop{}}
+\gsqpara{若 $Q$ 关于 $x$ 是偶函数，如图 9-3-3 右图，两个力都向上，左边做正功，右边做负功，正负抵消，故 $\dm{\int_L Q(x,y)\,\mathrm{d}y=0}$\gsqstop{}}
 \gsqpara{上述是理解第二型曲线积分对称性的方法，下面介绍一下应试时该如何快速判断，总不能每次都看正负功能不能抵消吧？可以这样记忆：\gsqred{考察被积函数中哪个变量的奇偶性，如果是对这个变量积分，那么就是偶倍奇零；如果不是对这个变量积分，那么就是偶零奇倍}\gsqstop{}}
+\par\noindent\begin{minipage}{\linewidth}
 \gsqpara{\gsqbblue{1. 平面曲线情形}}
 \gsqpara{若积分曲线$L$关于$y$轴对称，我们考察被积函数关于$x$的奇偶性，有}
 \gsqdisp{\int_LP(x,y)\mathrm{d}x=\begin{dcases}0,&P(x,y)\text{关于}x\text{是奇函数}\\ 2\int_{L_1}P(x,y)\mathrm{d}x,&P(x,y)\text{关于}x\text{是偶函数}\end{dcases}}
 \gsqdisp{\int_LQ(x,y)\mathrm{d}y=\begin{dcases}2\int_{L_1}Q(x,y)\mathrm{d}y,&Q(x,y)\text{关于}x\text{是奇函数}\\ 0,&Q(x,y)\text{关于}x\text{是偶函数}\end{dcases}}
+\end{minipage}\par
 \gsqpara{若积分曲线$L$关于$x$轴对称，我们考察被积函数关于$y$的奇偶性，有}
 \gsqdisp{\int_LP(x,y)\mathrm{d}x=\begin{dcases}2\int_{L_1}P(x,y)\mathrm{d}x,&P(x,y)\text{关于}y\text{是奇函数}\\ 0,&P(x,y)\text{关于}y\text{是偶函数}\end{dcases}}
 \gsqdisp{\int_LQ(x,y)\mathrm{d}y=\begin{dcases}0,&Q(x,y)\text{关于}y\text{是奇函数}\\ 2\int_{L_1}Q(x,y)\mathrm{d}y,&Q(x,y)\text{关于}y\text{是偶函数}\end{dcases}}

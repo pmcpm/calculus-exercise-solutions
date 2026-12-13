@@ -33,3 +33,12 @@
 }
 \newcommand{\gsqdiag}[2]{\draw[#1,line width=1.15bp,line cap=round] (#2-0.045,0.66)--(#2+0.045,0.32);}
 \newcommand{\gsqvline}[2]{\draw[#1,line width=1.15bp,line cap=round] (#2,0.66)--(#2,0.32);}
+
+% 双列积分表以一行两式为单位分页，续页沿用结论框标题。
+\newcommand{\gsq@integralcell}[2]{%
+  \makebox[2.15em][l]{(#1)}%
+  \adjustbox{max width=\dimexpr.488\linewidth-2.15em\relax}{#2}}
+\newcommand{\gsqintegralrow}[4]{%
+  \par\addvspace{5bp}\noindent
+  \makebox[.488\linewidth][l]{\gsq@integralcell{#1}{#2}}\hfill
+  \makebox[.488\linewidth][l]{\gsq@integralcell{#3}{#4}}\par}

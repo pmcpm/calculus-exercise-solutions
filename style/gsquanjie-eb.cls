@@ -15,6 +15,8 @@
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{gsqeb-base}}
 \ProcessOptions\relax
 \LoadClass[lang=cn,10pt]{gsqeb-base}
+\RequirePackage{bookmark}
+\bookmarksetup{open,openlevel=0}
 \InputIfFileExists{gsq-svg-figures.tex}{}{}
 
 % ---- 版心：侧栏之外左右等距，正文宽度 170 mm ----
@@ -240,12 +242,24 @@
 \newenvironment{gsqkeep}{%
   \par\gsqclearwrap
 }{\par}
-\NewDocumentCommand{\gsqinclude}{O{} m}{%
-  \ifcsname gsq@svglabel@#2\endcsname
-    \shortstack[c]{\includegraphics[#1]{#2}\\[2pt]%
-      {\gsqtitlelatin\fontsize{9}{11}\selectfont\color{gsqaccentdark}\csname gsq@svglabel@#2\endcsname}}%
+% 只给补充结论内的图像加细框，图号留在框外。
+\newif\ifgsq@inconclusion
+\newcommand{\gsq@graphic}[2]{%
+  \ifgsq@inconclusion
+    \begingroup
+    \setlength{\fboxrule}{.42bp}\setlength{\fboxsep}{0pt}%
+    \adjustbox{max width=\linewidth}{%
+      \fcolorbox{gsqaccent!75}{white}{\includegraphics[#1]{#2}}}%
+    \endgroup
   \else
     \includegraphics[#1]{#2}%
+  \fi}
+\NewDocumentCommand{\gsqinclude}{O{} m}{%
+  \ifcsname gsq@svglabel@#2\endcsname
+    \shortstack[c]{\gsq@graphic{#1}{#2}\\[2pt]%
+      {\gsqtitlelatin\fontsize{9}{11}\selectfont\color{gsqaccentdark}\csname gsq@svglabel@#2\endcsname}}%
+  \else
+    \gsq@graphic{#1}{#2}%
   \fi}
 \newcommand{\gsqfig}[2][\linewidth]{%
   \par\gsqclearwrap\addvspace{4pt}%
@@ -338,6 +352,9 @@
   \fi
   \ifgsq@suppbook\addvspace{4pt}\fi
   \ifgsq@styledbox\addvspace{2pt}\fi}
+% 小问的续行公式与首行文字左缘对齐。
+\newcommand{\gsqsubcontinuation}[1]{%
+  \par\noindent\gsq@markcontent\hspace*{\gsqsubindent}\gsqsubmath{#1}\par}
 \newcommand{\gsqleftdisp}[1]{%
   \gsqclearwrap\par\noindent\gsq@markcontent
   \adjustbox{max width=\linewidth}{$\displaystyle #1$}\par}
@@ -488,6 +505,8 @@
 \input{gsq-tables.tex}
 \gdef\gsq@sectionlabel{函数与极限}
 \newcommand{\BookRelease}[2][]{\gdef\gsq@release{#2}\gdef\gsq@releaseshort{#1}}
+\newcommand{\BookReader}[1]{\gdef\gsq@reader{#1}}
+\gdef\gsq@reader{}
 \newcommand{\BookVersion}[1]{\gdef\gsq@version{#1}}
 \gdef\gsq@release{}\gdef\gsq@releaseshort{}
 \gdef\gsq@version{}
@@ -598,7 +617,11 @@
 \fi
 \fancypagestyle{gsqbody}{%
   \fancyhf{}%
-  \fancyfoot[L]{\scriptsize\color{gsqmuted}Release: \href{\gsq@release}{\textcolor{gsqaccent}{\gsq@releaseshort}}}%
+  \fancyfoot[L]{\scriptsize\color{gsqmuted}%
+    Release: \href{\gsq@release}{\textcolor{gsqaccent}{\texttt{\gsq@releaseshort}}}%
+    \ifx\gsq@reader\@empty\else
+      \qquad 在线浏览 \href{\gsq@reader}{\textcolor{gsqaccent}{\texttt{\gsq@reader}}}%
+    \fi}%
   \fancyfoot[R]{\scriptsize\color{gsqmuted}\gsq@version}%
   \renewcommand{\headrule}{}%
   \renewcommand{\headrulewidth}{0pt}%
@@ -639,6 +662,7 @@
   \chapter*{补充结论}%
   \gsq@insidemark
   \phantomsection\hypertarget{loc}{}%
+  \addcontentsline{toc}{chapter}{补充结论}%
   \gsqcontentscolumns{loc}{\small\setlength{\parskip}{2.5pt}\linespread{1.12}\selectfont}%
   \clearpage}
 
@@ -742,6 +766,7 @@
 \NewDocumentEnvironment{gsqconclusion}{O{0} m}{%
   \par\gsqclearwrap\gsqneedspace{5\baselineskip}%
   \gsq@registerconclusion{#1}{#2}%
+  \gsq@inconclusiontrue
   \begin{gsqstyledbox}[
     arc=1.5mm,boxrule=.6pt,
     left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,
@@ -770,11 +795,27 @@
 
 % ---- 双栏目录 + 双向跳转 ----
 \makeatletter
+% 含数学式的标题另给 PDF 书签提供纯文本，印刷目录仍用原公式。
+\@namedef{gsq@outline@gsqsupp.9}{补充结论 9：1\string^∞ 型极限的统一公式}
+\@namedef{gsq@outline@gsqsupp.13}{补充结论 13：f(x) = x\string^n|x| 的可导性}
+\@namedef{gsq@outline@gsqsupp.28}{补充结论 28：(1+x)\string^(1/x) 的 Maclaurin 展开}
+\@namedef{gsq@outline@gsqsupp.49}{补充结论 49：用 Parseval 等式求 ∑(n=1 至 ∞) 1/n⁴}
+\@namedef{gsq@outline@gsqsupp.52}{补充结论 52：n 维 Cauchy 不等式}
+\@namedef{gsq@outline@gsqsupp.64}{补充结论 64：欧拉定理(k 次齐次函数的性质)}
+\newcommand{\gsq@conclusionbookmark}[2]{%
+  \begingroup
+  \pdfstringdefDisableCommands{\def\,{ }}%
+  \ifcsname gsq@outline@#1\endcsname
+    \bookmark[level=1,dest={#1}]{\csname gsq@outline@#1\endcsname}%
+  \else
+    \bookmark[level=1,dest={#1}]{#2}%
+  \fi\endgroup}
 \newcommand{\gsqcontentscolumns}[2]{%
   \begingroup
   \hypersetup{linktoc=all,linkcolor=gsqink}%
   \let\gsq@contentsline\contentsline
   \def\contentsline##1##2##3##4{%
+    \ifstrequal{#1}{loc}{\gsq@conclusionbookmark{##4}{##2}}{}%
     \gsq@contentsline{##1}{##2}{\textcolor{gsqaccent}{##3}}{##4}}%
   \begin{multicols}{2}#2\@starttoc{#1}\end{multicols}%
   \endgroup}

@@ -1,4 +1,4 @@
-% !TEX root = ../../preview/xiti4-7.tex
+% !TEX root = ../../../main.tex
 %% 一题一解析（由 impl/make_interleaved.py 生成）
 %% 习题 4-7 —— 教材 p.289–292（物理页 303–306）
 %% 习题 4-7 —— 参考 PDF p175 下半–p189 上半
@@ -33,12 +33,8 @@
 \begin{gsqsubflow}
 \par\addvspace{3pt}\noindent%
 \begin{minipage}[c]{.568\linewidth}\vspace{0pt}%
-\gsqleftdisp{\begin{aligned}
-\sqrt{x}+\sqrt{y}=\sqrt{a}
-&\Rightarrow y=(\sqrt{a}-\sqrt{x})^2\\
-&\phantom{\Rightarrow y}=a+x-2\sqrt{ax},\\
-y'&=1-\sqrt{\frac{a}{x}}<0.
-\end{aligned}}
+\gsqleftdisp{\sqrt{x}+\sqrt{y}=\sqrt{a}\Rightarrow y=(\sqrt{a}-\sqrt{x})^2=a+x-2\sqrt{ax},}
+\gsqleftdisp{y'=1-\sqrt{\frac{a}{x}}<0.}
 \gsqpara{所以 $y$ 在 $0<x<a$ 递减\gsqstop{} 至于曲线的凹凸性这是无所谓的，算面积和这个无关\gsqstop{}}
 \gsqpara{如果实在想知道凹凸性，就算算 $\dfrac{f(0)+f(1)}{2}$ 和 $f\Bigl(\dfrac{1}{2}\Bigr)$ 的关系(显然这个曲线无拐点)}
 \end{minipage}\hfill%
@@ -47,53 +43,56 @@ y'&=1-\sqrt{\frac{a}{x}}<0.
 \end{minipage}\par\addvspace{5pt}
 \gsqpara{由此我们可以绘制出草图，进而就有 $\displaystyle S=\int_0^a(x-2\sqrt{ax}+a)\mathrm{d}x=\dfrac{a^2}{6}$\gsqstop{}}
 \end{gsqsubflow}
+\gsqneedspace{225bp}
 \gsqsub{(4)}{$\displaystyle S=\int_{-1}^1[(2-x^2)-x^2]\mathrm{d}x=2\int_0^1(2-2x^2)\mathrm{d}x=\dfrac{8}{3}$}
 \begin{gsqsubflow}
-\gsqfig[169.9bp]{p177_03_fd3eb0b28b.png}
+\gsqbigfig[265bp]{p177_03_fd3eb0b28b.png}
 \end{gsqsubflow}
 \gsqsub{(5)}{$\displaystyle S=\int_{\frac{1}{10}}^1(-\ln x)\mathrm{d}x+\int_1^{10}\ln x\mathrm{d}x=\dfrac{99}{10}\ln10-\dfrac{81}{10}\gsqstop{} $}
 \begin{gsqsubflow}
-\gsqfig[253.2bp]{p177_04_f8bd5d73a6.png}
+\gsqbigfig[357bp]{p177_04_f8bd5d73a6.png}
 \end{gsqsubflow}
+\gsqneedspace{295bp}
 \gsqsub{(6)}{画出图像后可知，要计算面积需分段讨论，被积函数需加上绝对值，从而}
 \begin{gsqsubflow}
-\gsqbigfig[258bp]{p177_00_4409aba96f.png}
+\gsqbigfig[288bp]{p177_00_4409aba96f.png}
 \gsqdisp{\begin{aligned}S&=\int_{-1}^3|x(x-1)(x-2)-3(x-1)|\mathrm{d}x\\&=\int_{-1}^1[x(x-1)(x-2)-3(x-1)]\mathrm{d}x+\int_1^3[3(x-1)-x(x-1)(x-2)]\mathrm{d}x=8.\end{aligned}}
 \end{gsqsubflow}
 \gsqsub{(7)}{把 $x$ 换成 $-x$，方程不变，说明曲线关于 $y$ 轴对称；把 $y$ 换成 $-y$，方程不变，说明曲线关于 $x$ 轴对称，故只需要研究第一象限的部分就可以把全部图像都画出来\gsqstop{} 注意到 $y^2=x^2-x^4\geqslant0$，所以这个曲线的范围只能是 $-1\leqslant x\leqslant1$\gsqstop{}}
 \begin{gsqsubflow}
-\gsqbigfig[258bp]{p177_01_1b782fc469.png}
+\gsqbigfig[288bp]{p177_01_1b782fc469.png}
 \gsqpara{进而 $y=x\sqrt{1-x^2}$，$0\leqslant x\leqslant1$\gsqstop{} 又 $y'=\sqrt{1-x^2}-\dfrac{x^2}{\sqrt{1-x^2}}=\dfrac{1-2x^2}{\sqrt{1-x^2}}$，}
 \gsqpara{从而 $\Bigl(0,\dfrac{1}{\sqrt{2}}\Bigr)$ 增，$\Bigl(\dfrac{1}{\sqrt{2}},1\Bigr)$ 减，由此第一象限的图像就出来了，然后对称到其余三个象限即可\gsqstop{}}
 \gsqpara{计算面积同理，只需要计算第一象限的面积，再乘以 $4$ 即可\gsqstop{} 故 $\displaystyle S=4\int_0^1x\sqrt{1-x^2}\mathrm{d}x=\dfrac{4}{3}$\gsqstop{}}
 \end{gsqsubflow}
+\gsqneedspace{690bp}
 \par\addvspace{3pt}\noindent%
 \begin{minipage}[t]{.489\linewidth}\vspace{0pt}%
-\begin{minipage}[t][109bp][t]{\linewidth}\vspace{0pt}%
+\begin{minipage}[t][103bp][t]{\linewidth}\vspace{0pt}%
 \gsqsub{(8)}{曲线关于原点对称，只需将第一象限的面积乘 $2$\gsqstop{}}
-\par\vspace{5bp}%
-\gsqleftdisp{\begin{aligned}
+\par\vspace{2bp}%
+\gsqsubcontinuation{\begin{aligned}
 S&=2\cdot\frac12\int_0^{\frac{\pi}{2}}\rho^2(\theta)\,\mathrm{d}\theta\\
  &=\int_0^{\frac{\pi}{2}}4\sin2\theta\,\mathrm{d}\theta=4.
 \end{aligned}}
 \end{minipage}\par
-\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.36\textheight,keepaspectratio]{p177_05_b76bc94826.png}}\par
+\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.221\textheight,keepaspectratio]{p177_05_b76bc94826.png}}\par
 \end{minipage}\hfill%
 \begin{minipage}[t]{.489\linewidth}\vspace{0pt}%
-\begin{minipage}[t][109bp][t]{\linewidth}\vspace{0pt}%
+\begin{minipage}[t][103bp][t]{\linewidth}\vspace{0pt}%
 \gsqsub{(9)}{由对称性只计算第一象限的面积再乘 $4$ 即可\gsqstop{} 蓝色部分用双纽线的方程，橙色部分用圆的方程\gsqstop{}}
-\par\vspace{5bp}%
-\gsqleftdisp{\begin{aligned}
+\par\vspace{2bp}%
+\gsqsubcontinuation{\begin{aligned}
 S&=2\int_0^{\frac{\pi}{6}}\mathrm{d}\theta
 +2\int_{\frac{\pi}{6}}^{\frac{\pi}{4}}2\cos2\theta\,\mathrm{d}\theta\\
 &=\frac{\pi}{3}+2-\sqrt{3}.
 \end{aligned}}
 \end{minipage}\par
-\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.36\textheight,keepaspectratio]{p177_02_4b13371b6a.png}}\par
+\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.221\textheight,keepaspectratio]{p177_02_4b13371b6a.png}}\par
 \end{minipage}\par\addvspace{5pt}
 \par\addvspace{3pt}\noindent%
 \begin{minipage}[t]{.489\linewidth}\vspace{0pt}%
-\begin{minipage}[t][130bp][t]{\linewidth}\vspace{0pt}%
+\begin{minipage}[t][138bp][t]{\linewidth}\vspace{0pt}%
 \gsqsubdisp{(10)}{\begin{aligned}[t]
 S&=4\Bigl(\frac{\pi a^2}{4}-\int_0^ay\,\mathrm{d}x\Bigr)\\
 &=\pi a^2-4\int_{\frac{\pi}{2}}^0a\sin^3t\,\mathrm{d}(a\cos^3t)\\
@@ -101,13 +100,13 @@ S&=4\Bigl(\frac{\pi a^2}{4}-\int_0^ay\,\mathrm{d}x\Bigr)\\
 &=\frac{5}{8}\pi a^2.
 \end{aligned}}
 \end{minipage}\par
-\begin{minipage}[t][50bp][t]{\linewidth}\vspace{0pt}%
+\begin{minipage}[t][53bp][t]{\linewidth}\vspace{0pt}%
 \gsqeditornote{星形线的形状建议牢记\gsqstop{}}
 \end{minipage}\par
-\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.36\textheight,keepaspectratio]{p178_01_368032bd7b.png}}\par
+\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.221\textheight,keepaspectratio]{p178_01_368032bd7b.png}}\par
 \end{minipage}\hfill%
 \begin{minipage}[t]{.489\linewidth}\vspace{0pt}%
-\begin{minipage}[t][130bp][t]{\linewidth}\vspace{0pt}%
+\begin{minipage}[t][138bp][t]{\linewidth}\vspace{0pt}%
 \gsqsubdisp{(11)}{\begin{aligned}[t]
 S&=\frac{1}{2}\int_{-\pi}^{\pi}(a\mathrm{e}^{\theta})^2\,\mathrm{d}\theta\\
 &=\frac{a^2}{2}\int_{-\pi}^{\pi}\mathrm{e}^{2\theta}\,\mathrm{d}\theta\\
@@ -115,12 +114,13 @@ S&=\frac{1}{2}\int_{-\pi}^{\pi}(a\mathrm{e}^{\theta})^2\,\mathrm{d}\theta\\
 &=\frac{a^2}{4}\bigl(\mathrm{e}^{2\pi}-\mathrm{e}^{-2\pi}\bigr).
 \end{aligned}}
 \end{minipage}\par
-\begin{minipage}[t][50bp][t]{\linewidth}\vspace{0pt}%
+\begin{minipage}[t][53bp][t]{\linewidth}\vspace{0pt}%
 \gsqeditornote{这个螺线的形状建议熟记，下册计算曲线积分时还会涉及到它\gsqstop{}}
 \end{minipage}\par
-\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.36\textheight,keepaspectratio]{p178_02_0e3df2183d.png}}\par
+\par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.221\textheight,keepaspectratio]{p178_02_0e3df2183d.png}}\par
 \end{minipage}\par\addvspace{5pt}
 \begin{gsqpairstart}
+\gsqneedspace{185bp}
 \gsqquestion{2}{求由抛物线 $y^{2}=4ax$ 与过焦点的弦所围成的图形面积的最小值\gsqstop{}}
 \gsqeditornote{好新颖的解析几何，目测应该是竖直的焦点弦所围面积最小\gsqstop{}}
 \gsqsolutionmarknote{焦点弦的方程可设为 $x=a+\dfrac{y}{k}$，联立抛物线方程，有}
@@ -137,6 +137,7 @@ S&=\frac{1}{2}\int_{-\pi}^{\pi}(a\mathrm{e}^{\theta})^2\,\mathrm{d}\theta\\
 \gsqpara{此时焦点弦为 $x=a$\gsqstop{}}
 \begin{gsqpairstart}
 \begin{gsqpairstart}
+\gsqneedspace{235bp}
 \gsqquestion{3}{求下列各曲线所围成的图形按指定轴旋转所产生旋转体的体积\gsqstop{}}
 \gsqgridfour{1}{$\dm{\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=1}$ $(a>0,\ b>0)$，分别绕 $x$ 轴与 $y$ 轴；}{2}{$y=\sin x$ $(0\leqslant x\leqslant\pi)$ 与 $x$ 轴围成，分别绕 $x$ 轴、$y$ 轴与直线 $y=1$；}{3}{$x^{2}+y^{2}=r^{2}$ 绕直线 $x=-b$ $(b>r>0)$；}{4}{心形线 $\rho=a(1+\cos\theta)$ $(a>0)$，绕极轴；}
 \gsqgridone{5}{摆线 $\begin{cases}x=a(t-\sin t),\\y=a(1-\cos t)\end{cases}$ 的一拱 $(0\leqslant t\leqslant2\pi)$ 与 $x$ 轴围成，绕 $y$ 轴；}
@@ -222,6 +223,7 @@ S&=\frac{1}{2}\int_{-\pi}^{\pi}(a\mathrm{e}^{\theta})^2\,\mathrm{d}\theta\\
 \gsqdisp{\begin{aligned}V_1&=\int_0^a\pi y^2\mathrm{d}x=-3\pi a^3\int_{\frac{\pi}{2}}^0\sin^7x\cos^2x\mathrm{d}x=3\pi a^3\int_0^{\frac{\pi}{2}}\sin^7x(1-\sin^2x)\mathrm{d}x\\&=3\pi a^3\Bigl(\frac{6}{7}\cdot\frac{4}{5}\cdot\frac{2}{3}-\frac{8}{9}\cdot\frac{6}{7}\cdot\frac{4}{5}\cdot\frac{2}{3}\Bigr)=\frac{16}{105}\pi a^3\Rightarrow V=2V_1=\frac{32}{105}\pi a^3.\end{aligned}}
 \end{gsqsubflow}
 \begin{gsqpairstart}
+\gsqneedspace{315bp}
 \gsqquestion{4}{证明：曲边梯形 $0\leqslant y\leqslant f(x)$，$0\leqslant a\leqslant x\leqslant b$ 绕 $y$ 轴旋转所得立体的体积公式为
 \gsqdisp{V=2\pi\int_{a}^{b}xf(x)\,\mathrm{d}x.}}
 \gsqsolutiondisp{\mathrm{d}V=2\pi xf(x)\mathrm{d}x\,,\ V_y=2\pi\int_a^bx f(x)\mathrm{d}x.}
@@ -230,31 +232,35 @@ S&=\frac{1}{2}\int_{-\pi}^{\pi}(a\mathrm{e}^{\theta})^2\,\mathrm{d}\theta\\
 
 \gsqfig[239.9bp]{p183_02_391a361309.png}
 \end{gsqkeep}
+\gsqneedspace{235bp}
 \gsqquestion{5}{有一立体，以长半轴 $a=10$、短半轴 $b=5$ 的椭圆为底，而垂直于长轴的截面都是等边三角形，求其体积\gsqstop{}}
 \par\addvspace{3pt}\noindent%
 \begin{minipage}[c]{.537\linewidth}\vspace{0pt}%
 \gsqsolutionlead{截面等边三角形的边长为 $2y=\sqrt{100-x^2}$，因此截面三角形的面积为}{}
-\gsqleftdisp{S=\frac{\sqrt{3}}{4}(2y)^2=\frac{\sqrt{3}}{4}(100-x^2)\gsqstop{}}
+\gsqdisp{S=\frac{\sqrt{3}}{4}(2y)^2=\frac{\sqrt{3}}{4}(100-x^2)\gsqstop{}}
 \gsqpara{于是体积微元}
-\gsqleftdisp{\mathrm{d}V=\frac{\sqrt{3}}{4}(100-x^2)\mathrm{d}x,}
+\gsqdisp{\mathrm{d}V=\frac{\sqrt{3}}{4}(100-x^2)\mathrm{d}x,}
 \gsqpara{因此}
-\gsqleftdisp{\begin{aligned}V&=\int_{-10}^{10}\frac{\sqrt3}{4}(100-x^2)\,\mathrm{d}x\\&=\frac{1000}{\sqrt3}.\end{aligned}}
+\gsqdisp{V=\int_{-10}^{10}\frac{\sqrt3}{4}(100-x^2)\,\mathrm{d}x=\frac{1000}{\sqrt3}.}
 \end{minipage}\hfill%
 \begin{minipage}[c]{.441\linewidth}\vspace{0pt}%
 \par\noindent\makebox[\linewidth][c]{\gsqinclude[width=1\linewidth,height=.36\textheight,keepaspectratio]{p183_00_91f7450142.png}}\par
 \end{minipage}\par\addvspace{5pt}
 \begin{gsqkeep}
+\gsqneedspace{265bp}
 \gsqquestion{6}{求由 $y=x^{2}$ 与 $x=y^{2}$ 所围图形绕 $x$ 轴旋转所得立体的体积\gsqstop{}}
 \gsqsolutionmarknote{微元法，柱壳法\gsqstop{}}
 \gsqbigfig[255bp]{p183_01_4a0eb5ede8.png}
 \end{gsqkeep}
 \gsqdisp{\mathrm{d}V=2\pi y\bigl(\sqrt{y}-y^2\bigr)\mathrm{d}y\,,\ V=2\pi\int_0^1\Bigl(y^{\frac{3}{2}}-y^3\Bigr)\mathrm{d}y=2\pi\Bigl(\frac{2}{5}y^{\frac{5}{2}}-\frac{1}{4}y^4\Bigr)\Big|_0^1=\frac{3}{10}\pi.}
 \begin{gsqpairstart}
+\gsqneedspace{155bp}
 \gsqquestion{7}{求曲线 $y=x(x-1)(x-2)$ 与 $x$ 轴所围平面区域绕 $y$ 轴旋转所得旋转体的体积\gsqstop{}}
 \gsqsolutionmarknote{还是柱壳法，这个图像我们在 1(6)画过了\gsqstop{}}
 \end{gsqpairstart}
 \gsqdisp{\begin{aligned}V_y&=\int_0^22\pi x|y|\mathrm{d}x=2\pi\int_0^2x|x(x-1)(x-2)|\mathrm{d}x\\&\xlongequal{u=x-1}2\pi\int_{-1}^1(u+1)|(u+1)u(u-1)|\mathrm{d}u\\&=2\pi\int_{-1}^1(u+1)|u^3-u|\mathrm{d}u\xlongequal{\text{偶倍奇零}}4\pi\int_0^1(u-u^3)\mathrm{d}u=\pi.\end{aligned}}
 \begin{gsqpairstart}
+\gsqneedspace{245bp}
 \gsqquestion{8}{求下列曲线段的长度\gsqstop{}}
 \gsqgridfour{1}{曲线 $y=\ln x$ 上相应于 $\sqrt{3}\leqslant x\leqslant\sqrt{8}$ 的一段弧；}{2}{曲线 $\dm{y=\frac{\sqrt{x}}{3}(3-x)}$ 上相应于 $1\leqslant x\leqslant3$ 的一段弧；}{3}{半立方抛物线 $y^{2}=\frac{2}{3}(x-1)^{3}$ 被抛物线 $y^{2}=\frac{x}{3}$ 截得的一段弧；}{4}{抛物线 $y^{2}=2px$ $(p>0)$ 从顶点到这曲线上的一点 $M(x,y)$ 的弧；}
 \gsqgridone{5}{星形线 $\begin{cases}x=a\cos^{3}t,\\y=a\sin^{3}t\end{cases}$ $(a>0)$ 的全长；}

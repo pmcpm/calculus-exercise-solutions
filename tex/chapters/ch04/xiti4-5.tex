@@ -1,4 +1,4 @@
-% !TEX root = ../../preview/xiti4-5.tex
+% !TEX root = ../../../main.tex
 %% 一题一解析（由 impl/make_interleaved.py 生成）
 %% 习题 4-5 —— 教材 p.265–266（物理页 279–280）
 %% 习题 4-5 —— 参考 PDF p155 下半–p164 上半
@@ -225,10 +225,6 @@ I_2=\int\frac{x^2-1}{1+x^4}\mathrm{d}x=\int\frac{1-\frac{1}{x^2}}{x^2+\frac{1}{x
 &=\frac{\cos\theta-\sin\theta}{\cos\theta}+\int\frac{(\sin^2\theta+2\cos^2\theta)(\cos\theta-\sin\theta)}{\sin\theta\cos^2\theta}\,\mathrm{d}\theta.
 \end{aligned}}
 \gsqpara{第二项正常算，}
-\gsqleftdisp{\begin{aligned}
-\int\frac{\mathrm{d}\theta}{r(\theta)\sin\theta}
-&=\int\frac{\sin\theta(\cos\theta-\sin\theta)}{\cos^2\theta}\,\mathrm{d}\theta\\
-&=\int(\tan\theta-\tan^2\theta)\,\mathrm{d}\theta.
-\end{aligned}}
+\gsqleftdisp{\int\frac{\mathrm{d}\theta}{r(\theta)\sin\theta}=\int\frac{\sin\theta(\cos\theta-\sin\theta)}{\cos^2\theta}\,\mathrm{d}\theta=\int(\tan\theta-\tan^2\theta)\,\mathrm{d}\theta.}
 \gsqpara{解出原积分 $\dm{\int\frac{\mathrm{d}x}{y^2}=f(\theta)}$，之后把式子里面的 $\theta$ 还原回 $x,y$ 就可以了\gsqstop{}}
 \end{gsqpairstart}
