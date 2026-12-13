@@ -22,6 +22,66 @@
     }
   });
 
+  const blockSelector =
+    ".sub-content, .integral-expr, .question-text, .example-body, .callout, .para, .indentpara, .answer, .analysis, .proof, .conclusion-body, .loc-title, td, li, .book-paper";
+
+  function syncScrollHint(el) {
+    const canScrollMore = el.scrollWidth - el.clientWidth - el.scrollLeft > 4;
+    el.classList.toggle("has-more-right", canScrollMore);
+  }
+
+  function bindScrollHint(el) {
+    if (el.dataset.scrollBound) return;
+    el.dataset.scrollBound = "1";
+    el.addEventListener("scroll", () => syncScrollHint(el), { passive: true });
+  }
+
+  function updateMathOverflow(root = document) {
+    // Inline formulas: promote any formula wider than its containing block to a touch-scrollable block
+    root.querySelectorAll(".math").forEach((el) => {
+      if (el.offsetParent === null) return;
+      const mjx = el.querySelector("mjx-container");
+      if (!mjx) return;
+      const block = el.closest(blockSelector) || el.parentElement;
+      if (!block) return;
+      const style = getComputedStyle(block);
+      const pad = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+      const avail = block.clientWidth - pad;
+      if (avail <= 0) return;
+      const inner = mjx.querySelector("mjx-math") || mjx;
+      const mathWidth = Math.ceil(inner.getBoundingClientRect().width);
+      const overflow = mathWidth > avail - 2;
+      el.classList.toggle("is-overflow", overflow);
+      if (overflow) {
+        el.setAttribute("tabindex", "0");
+        bindScrollHint(el);
+        syncScrollHint(el);
+      } else {
+        el.removeAttribute("tabindex");
+        el.classList.remove("has-more-right");
+      }
+    });
+
+    // Display formulas, tables, and integral cells: mark overflow state and scroll hint
+    root.querySelectorAll(".display-math, .table-scroll, .integral-expr").forEach((el) => {
+      if (el.offsetParent === null) return;
+      const overflow = el.scrollWidth > el.clientWidth + 2;
+      el.classList.toggle("is-overflow", overflow);
+      if (overflow) {
+        bindScrollHint(el);
+        syncScrollHint(el);
+      } else {
+        el.classList.remove("has-more-right");
+      }
+    });
+  }
+
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => updateMathOverflow(document), 120);
+  });
+
   const solutions = Array.from(document.querySelectorAll("details.solution"));
   const toggle = document.querySelector("#toggle-solutions");
   const syncToggle = () => {
@@ -33,8 +93,14 @@
     const open = !solutions.every((solution) => solution.open);
     solutions.forEach((solution) => { solution.open = open; });
     syncToggle();
+    if (open) requestAnimationFrame(() => updateMathOverflow(document));
   });
-  solutions.forEach((solution) => solution.addEventListener("toggle", syncToggle));
+  solutions.forEach((solution) => {
+    solution.addEventListener("toggle", () => {
+      syncToggle();
+      if (solution.open) requestAnimationFrame(() => updateMathOverflow(solution));
+    });
+  });
 
   function revealAnchor() {
     const link = window.location.hash.slice(1);
@@ -51,7 +117,10 @@
       solution.open = true;
       syncToggle();
     }
-    requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+    requestAnimationFrame(() => {
+      updateMathOverflow(solution || document);
+      target.scrollIntoView({ block: "start" });
+    });
   }
   revealAnchor();
   window.addEventListener("hashchange", revealAnchor);
@@ -82,7 +151,11 @@
     startup: {
       ready() {
         MathJax.startup.defaultReady();
-        MathJax.startup.promise.then(revealAnchor);
+        MathJax.startup.promise.then(() => {
+          updateMathOverflow(document);
+          revealAnchor();
+          document.fonts?.ready.then(() => updateMathOverflow(document));
+        });
       },
     },
   };

@@ -25,7 +25,8 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); }
+html { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
 a:hover { color: var(--accent-dark); }
 button, input { font: inherit; }
@@ -363,6 +364,8 @@ main.home-page { width: min(100%, 74rem); }
   padding: 1.05rem 0 1.15rem;
   border-bottom: 1px solid #edf2f2;
   scroll-margin-top: 4.6rem;
+  min-width: 0;
+  max-width: 100%;
 }
 .exercise:last-of-type { border-bottom: none; }
 .exercise:target {
@@ -373,8 +376,8 @@ main.home-page { width: min(100%, 74rem); }
   box-shadow: inset 3px 0 0 var(--accent);
 }
 
-.question { display: flex; align-items: baseline; gap: .58rem; }
-.question-text { min-width: 0; flex: 1 1 auto; }
+.question { display: flex; align-items: baseline; gap: .58rem; min-width: 0; }
+.question-text { min-width: 0; max-width: 100%; flex: 1 1 auto; }
 .question-text:empty { display: none; }
 
 /* Question Number Pill (\gsq@numberpill) */
@@ -394,7 +397,7 @@ main.home-page { width: min(100%, 74rem); }
 .question-number:hover { background: var(--accent-dark); color: #ffffff; }
 
 /* Collapsible Solution with PDF-style soft-teal pill (\gsq@solutionpill) */
-.solution { margin-top: .58rem; }
+.solution { margin-top: .58rem; min-width: 0; max-width: 100%; }
 .solution > summary {
   display: inline-flex;
   align-items: center;
@@ -424,10 +427,10 @@ main.home-page { width: min(100%, 74rem); }
 }
 .solution[open] > summary .solution-pill::after { transform: rotate(90deg); }
 .solution > summary:hover .solution-pill { background: var(--accent-light); }
-.solution-body { padding-top: .32rem; }
+.solution-body { padding-top: .32rem; min-width: 0; max-width: 100%; }
 
 /* Answer Pill (\gsqanswer) */
-.answer { margin: .48rem 0; }
+.answer { margin: .48rem 0; min-width: 0; max-width: 100%; }
 .answer-pill {
   display: inline-block;
   background: #ffffff;
@@ -441,7 +444,7 @@ main.home-page { width: min(100%, 74rem); }
 }
 
 /* Paragraphs, Sub-questions, Subflow, Grids */
-.para, .indentpara, .center, .analysis, .proof, .method { margin: .38rem 0; }
+.para, .indentpara, .center, .analysis, .proof, .method { margin: .38rem 0; min-width: 0; max-width: 100%; }
 .indentpara { text-indent: 2em; }
 .center { text-align: center; }
 .analysis > strong, .proof > strong { font-family: var(--sans); color: var(--ink); margin-right: .35em; }
@@ -453,10 +456,12 @@ main.home-page { width: min(100%, 74rem); }
   gap: .45rem;
   align-items: start;
   margin: .36rem 0;
+  min-width: 0;
+  max-width: 100%;
 }
 .sub-label { min-width: 1.75em; }
-.sub-content { min-width: 0; }
-.subflow { margin-left: 2.15em; min-width: 0; }
+.sub-content { min-width: 0; max-width: 100%; }
+.subflow { margin-left: 2.15em; min-width: 0; max-width: 100%; }
 
 .part-grid {
   margin: .42rem 0;
@@ -466,8 +471,9 @@ main.home-page { width: min(100%, 74rem); }
   grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
   gap: .25rem 1.2rem;
 }
+.part-grid li { min-width: 0; max-width: 100%; }
 .part-grid .sub { margin: .12rem 0; }
-.part-grid .sub-content { overflow-x: auto; overflow-y: hidden; }
+.part-grid .sub-content { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
 
 /* Inline Callout Boxes (\gsqnotice & \gsqeditornote -> \gsq@callout) */
 .callout {
@@ -478,6 +484,8 @@ main.home-page { width: min(100%, 74rem); }
   border-left: 2.5px solid var(--warm);
   border-radius: 4px;
   color: var(--ink);
+  min-width: 0;
+  max-width: 100%;
 }
 .callout > strong {
   color: var(--warm);
@@ -525,7 +533,7 @@ main.home-page { width: min(100%, 74rem); }
   white-space: nowrap;
 }
 .back-to-loc:hover { background: rgba(255, 255, 255, .14); color: #ffffff; }
-.conclusion-body { padding: .68rem .95rem .8rem; }
+.conclusion-body { padding: .68rem .95rem .8rem; min-width: 0; max-width: 100%; }
 
 /* Conclusion Examples (\gsqsuppexample) */
 .example {
@@ -533,8 +541,9 @@ main.home-page { width: min(100%, 74rem); }
   align-items: baseline;
   gap: .55rem;
   margin: .75rem 0 .4rem;
+  min-width: 0;
 }
-.example-body { min-width: 0; flex: 1 1 auto; }
+.example-body { min-width: 0; max-width: 100%; flex: 1 1 auto; }
 .exam-tag {
   font-family: var(--sans);
   font-weight: 700;
@@ -561,7 +570,16 @@ main.home-page { width: min(100%, 74rem); }
   font-size: .95rem;
 }
 .integral-num { font-variant-numeric: tabular-nums; color: var(--ink); }
-.integral-expr { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: .15rem 0; }
+.integral-expr {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  padding: .15rem 0 .25rem;
+  scrollbar-width: thin;
+}
 
 /* Inline Emphasis Colors (1:1 match with gsquanjie-eb.cls) */
 .gsqred, .gsqblue, .gsqbblue, .gsqgreen, .gsqteal { color: var(--accent); }
@@ -595,12 +613,83 @@ u > .space { border-bottom: 1px solid currentColor; height: 1.05em; vertical-ali
   overflow-wrap: normal;
   text-indent: 0;
 }
-.math mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; margin-bottom: -.25em; padding-bottom: .25em; text-indent: 0; }
-.display-math { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .24rem .1rem; scrollbar-width: thin; text-indent: 0; }
-.display-math mjx-container[display="true"] { margin: .55rem 0; }
+.math mjx-container {
+  max-width: 100%;
+  text-indent: 0;
+}
+.math.is-overflow {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  padding: .24rem .12rem .34rem;
+  margin: .22rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(22, 105, 112, .38) transparent;
+}
+.math.is-overflow mjx-container {
+  display: inline-block !important;
+  max-width: none !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding-right: .8rem;
+}
+.display-math {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  padding: .24rem .1rem .34rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(22, 105, 112, .38) transparent;
+  text-indent: 0;
+}
+.display-math mjx-container[display="true"] {
+  display: inline-block !important;
+  min-width: 100%;
+  margin: .45rem 0 !important;
+  text-align: center;
+}
+.display-math.is-overflow mjx-container[display="true"] {
+  padding-right: .8rem;
+}
 .display-math.left-disp mjx-container[display="true"] { text-align: left !important; }
 .display-math.sub-continuation { margin-left: 2.15em; }
 .display-math.sub-continuation mjx-container[display="true"] { text-align: left !important; }
+
+.math.is-overflow::-webkit-scrollbar,
+.display-math.is-overflow::-webkit-scrollbar,
+.table-scroll.is-overflow::-webkit-scrollbar,
+.integral-expr.is-overflow::-webkit-scrollbar {
+  height: 4px;
+}
+.math.is-overflow::-webkit-scrollbar-track,
+.display-math.is-overflow::-webkit-scrollbar-track,
+.table-scroll.is-overflow::-webkit-scrollbar-track,
+.integral-expr.is-overflow::-webkit-scrollbar-track {
+  background: rgba(22, 105, 112, .08);
+  border-radius: 999px;
+}
+.math.is-overflow::-webkit-scrollbar-thumb,
+.display-math.is-overflow::-webkit-scrollbar-thumb,
+.table-scroll.is-overflow::-webkit-scrollbar-thumb,
+.integral-expr.is-overflow::-webkit-scrollbar-thumb {
+  background: rgba(22, 105, 112, .42);
+  border-radius: 999px;
+}
+.has-more-right {
+  background-image: linear-gradient(to left, rgba(22, 105, 112, .12), rgba(22, 105, 112, 0) 18px);
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 18px 100%;
+}
 
 /* Figures (with v4.0.1 green border inside .conclusion) */
 figure { width: min(100%, 32rem); margin: .85rem auto; text-align: center; }
@@ -633,7 +722,17 @@ figcaption {
 .figure-pair figure { width: 100%; }
 
 /* Tables & Tabular Integration */
-.table-scroll { overflow-x: auto; margin: .75rem 0; text-align: center; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  margin: .75rem 0;
+  padding-bottom: .25rem;
+  text-align: center;
+  scrollbar-width: thin;
+}
 .table-inner { display: inline-block; min-width: min(22rem, 100%); position: relative; }
 table { border-collapse: collapse; width: 100%; }
 td { padding: .52rem 1.05rem; border: 1px solid var(--rule); }
@@ -711,7 +810,7 @@ td { padding: .52rem 1.05rem; border: 1px solid var(--rule); }
 }
 .loc-item a:hover { background: var(--accent-soft); color: var(--accent-dark); }
 .loc-item:target a { background: var(--accent-light); color: var(--accent-dark); font-weight: 600; }
-.loc-title { flex: 0 1 auto; }
+.loc-title { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .loc-dots {
   flex: 1 0 1rem;
   border-bottom: 1px dotted #b7c8ca;
@@ -772,11 +871,18 @@ td { padding: .52rem 1.05rem; border: 1px solid var(--rule); }
   .brand-mark { width: 1.68rem; height: 1.68rem; font-size: 1.24rem; }
   .top-inner nav { font-size: .8rem; gap: .6rem; }
   .top-inner nav a:first-child { display: none; }
+  main { padding: .65rem .45rem 2.6rem; }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(4.5rem, .48fr); gap: .75rem; padding: 1.15rem; }
   .hero h1 { font-size: clamp(1.65rem, 7.6vw, 2.3rem); }
   .hero p { font-size: .85rem; }
   .hero-actions { gap: .45rem; }
   .hero-actions a { font-size: .82rem; padding: .4rem .68rem; }
-  .book-paper { padding: 1.1rem .92rem 1.4rem; font-size: .96rem; }
-  .subflow, .display-math.sub-continuation { margin-left: 1.15em; }
+  .book-paper { padding: 1rem .78rem 1.35rem; font-size: .95rem; border-radius: 6px; }
+  .conclusion-head { padding: .46rem .72rem; }
+  .conclusion-body { padding: .56rem .7rem .68rem; }
+  .callout { padding: .44rem .65rem .44rem .72rem; }
+  .sub { gap: .32rem; }
+  .sub-label { min-width: 1.55em; }
+  .subflow, .display-math.sub-continuation { margin-left: .95em; }
+  .book-paper mjx-container { font-size: 94% !important; }
 }
