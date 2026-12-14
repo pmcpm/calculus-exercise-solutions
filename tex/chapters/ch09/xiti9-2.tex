@@ -125,8 +125,8 @@
 \begin{gsqbox}
 \gsqdisp{\int_0^{\frac{\pi}{2}}\sin^mx\cos^nx\,\mathrm{d}x=\frac12B\left(\frac{m+1}{2},\frac{n+1}{2}\right)=\begin{dcases}\frac{(m-1)!!(n-1)!!}{(m+n)!!}\cdot\frac{\pi}{2},&m,n\text{均为偶数}\\[2bp]\frac{(m-1)!!(n-1)!!}{(m+n)!!},&\text{else}\end{dcases}}
 \end{gsqbox}
-\gsqpara{该公式可以使用数学归纳法证明，具体过程留给读者练习\gsqstop{} 其中，$B$为 Beta 函数，$\Gamma$为 Gamma 函数\gsqstop{}}
-\gsqdisp{B(p,q)=\int_0^1x^{p-1}(1-x)^{q-1}\,\mathrm{d}x=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)},\quad\Gamma(s)=\int_0^{+\infty}x^{s-1}{\mathrm{e}}^{-x}\,\mathrm{d}x\ (x>0)\gsqstop{}}
+\gsqpara{该公式可以令 Beta 函数中的 $t=\sin^2 x$ 来证明，具体过程留给读者练习\gsqstop{} 其中，$B$为 Beta 函数，$\Gamma$为 Gamma 函数\gsqstop{}}
+\gsqdisp{B(p,q)=\int_0^1 t^{p-1}(1-t)^{q-1}\,\mathrm{d}t=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)},\quad\Gamma(s)=\int_0^{+\infty}t^{s-1}{\mathrm{e}}^{-t}\,\mathrm{d}t\ (t>0)\gsqstop{}}
 \end{gsqconclusion}
 \gsqpart{A}
 \begin{gsqpairstart}
