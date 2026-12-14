@@ -417,12 +417,12 @@ class Reader:
             elif name in ("gsqdisp", "gsqdispwide", "gsqsolutiondisp", "gsqleftdisp", "gsqsubdisp", "gsqsubmath", "gsqsubcontinuation"):
                 values, pos = args(src, pos, 2 if name == "gsqsubdisp" else 1)
                 extra = ""
-                if name == "gsqleftdisp":
+                if name in ("gsqleftdisp", "gsqsubdisp", "gsqsubmath"):
                     extra = "left-disp"
                 elif name == "gsqsubcontinuation":
                     extra = "sub-continuation"
                 formula = self.math(values[-1], True, extra_class=extra)
-                out.append(self.sub(values[0], formula) if len(values) == 2 else formula)
+                out.append(self.sub(values[0], formula, extra_class="sub-disp") if len(values) == 2 else formula)
             elif name == "gsqintegralrow":
                 (n1, e1, n2, e2), pos = args(src, pos, 4)
                 out.append(
@@ -623,8 +623,9 @@ class Reader:
         return "".join(out)
 
     @staticmethod
-    def sub(label: str, value: str) -> str:
-        return f'<div class="sub"><span class="sub-label">{label}</span><div class="sub-content">{value}</div></div>'
+    def sub(label: str, value: str, extra_class: str = "") -> str:
+        cls = f"sub {extra_class}".strip()
+        return f'<div class="{cls}"><span class="sub-label">{label}</span><div class="sub-content">{value}</div></div>'
 
     def render_preface(self, path: Path) -> str:
         src = strip_comments(read(path))

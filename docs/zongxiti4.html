@@ -63,7 +63,7 @@
 <details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
 <div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\begin{aligned}[t]\mathrm{HS}&amp;=\int_0^{\frac{\pi}{2}}\frac{x}{1+\cos x}\mathrm{d}x+\int_0^{\frac{\pi}{2}}\frac{\sin x}{1+\cos x}\mathrm{d}x=\int_0^{\frac{\pi}{2}}\frac{x}{2\cos^2\frac{x}{2}}\mathrm{d}x-\int_0^{\frac{\pi}{2}}\frac{\mathrm{d}\cos x}{1+\cos x}\\&amp;=\int_0^{\frac{\pi}{2}}x\mathrm{d}\tan\frac{x}{2}-\ln(1+\cos x)\Big|_0^{\frac{\pi}{2}}=x\tan\frac{x}{2}\Big|_0^{\frac{\pi}{2}}-\int_0^{\frac{\pi}{2}}\tan\frac{x}{2}\mathrm{d}x+\ln2\\&amp;=\frac{\pi}{2}+\ln2+2\ln\cos\frac{x}{2}\Big|_0^{\frac{\pi}{2}}=\frac{\pi}{2}.\end{aligned}}\)</span></div></div>
 
-<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math">\[\begin{aligned}[t]
+<div class="sub sub-disp"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
 \sin x\sin2x\sin3x
 &amp;=\frac{\mathrm{e}^{ix}-\mathrm{e}^{-ix}}{2i}\cdot\frac{\mathrm{e}^{2ix}-\mathrm{e}^{-2ix}}{2i}\cdot\frac{\mathrm{e}^{3ix}-\mathrm{e}^{-3ix}}{2i}\\
 &amp;=-\frac{\mathrm{e}^{6ix}-\mathrm{e}^{-6ix}}{8i}+\frac{\mathrm{e}^{4ix}-\mathrm{e}^{-4ix}}{8i}+\frac{\mathrm{e}^{2ix}-\mathrm{e}^{-2ix}}{8i}\\
@@ -274,7 +274,7 @@
 </div></details></article><article class="exercise" id="q-18"><header class="question"><a class="question-number" href="#q-18" aria-label="链接到本题">18</a><div class="question-text">设有半径为 <span class="math">\(R\)</span> 的圆盘，密度 <span class="math">\(\mu\)</span> 分别为：(1) <span class="math">\(\mu=2\rho\)</span> (<span class="math">\(\rho\)</span> 为极径)；(2) <span class="math">\(\mu=\theta\)</span> (<span class="math">\(\theta\)</span> 为极角)，求圆盘的质量.</div></header>
 <div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 其实用二重积分算平面薄片的质量更明显.</div></div>
 <details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
-<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math">\[\begin{aligned}[t]
+<div class="sub sub-disp"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
 \Delta S&amp;=\pi(\rho+\Delta\rho)^2-\pi\rho^2
 =2\pi\rho\Delta\rho+\pi(\Delta\rho)^2
 \quad\Rightarrow\quad \mathrm{d}S=2\pi\rho\,\mathrm{d}\rho,\\
@@ -464,7 +464,7 @@ m&amp;=\int_0^{2\pi}\mu\cdot\frac12R^2\,\mathrm{d}\theta
 <div class="para">这是一阶线性微分方程，通解为 <span class="math">\(z=C{\mathrm{e}}^{-{\displaystyle \int_0^x}\,\frac{x+2}{x+1}\mathrm{d}x}=\dfrac{C{\mathrm{e}}^{-x}}{x+1}\)</span></div>
 <div class="para">由 <span class="math">\(f(0)=1\)</span>，<span class="math">\(f&#x27;(0)+f(0)=0\)</span> 可知 <span class="math">\(f&#x27;(0)=-1\Rightarrow C=-1\)</span>. 所以 <span class="math">\(f&#x27;(x)=-\dfrac{{\mathrm{e}}^{-x}}{x+1}\)</span></div>
 </div>
-<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math">\[f&#x27;(x)=-\dfrac{{\mathrm{e}}^{-x}}{x+1}&lt;0.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[f&#x27;(x)=-\dfrac{{\mathrm{e}}^{-x}}{x+1}&lt;0.\]</div></div></div>
 <div class="subflow"><div class="para">所以 <span class="math">\(f(x)\)</span> 在 <span class="math">\(x\geqslant0\)</span> 单调递减，于是有 <span class="math">\(f(x)\leqslant f(0)=1\)</span>；</div></div>
 <div class="subflow">
 <div class="para">对于左侧，构造 <span class="math">\(F(x)\coloneqq  f(x)-{\mathrm{e}}^{-x}\)</span>，<span class="math">\(F&#x27;(x)=\dfrac{x{\mathrm{e}}^{-x}}{x+1}\)</span>，</div>
@@ -490,7 +490,7 @@ m&amp;=\int_0^{2\pi}\mu\cdot\frac12R^2\,\mathrm{d}\theta
 <ol class="part-grid"><li><div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\int_{0}^{+\infty}\frac{\sin x}{\sqrt{x^{3}}}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\int_{0}^{+\infty}\frac{1}{\sqrt[3]{x^{2}(x-1)(x-2)}}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\int_{3}^{+\infty}\frac{1}{x\sqrt[3]{(x^{2}-5x+6)}}\,\mathrm{d}x}\)</span>.</div></div></li></ol>
 <details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1)–(3) 均绝对收敛.</div>
 
-<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math">\[\mathrm{HS}=\left(\displaystyle\int_0^1+\displaystyle\int_1^{+\infty}\right)\dfrac{\sin x}{x^{\frac{3}{2}}}\,\mathrm{d}x.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\left(\displaystyle\int_0^1+\displaystyle\int_1^{+\infty}\right)\dfrac{\sin x}{x^{\frac{3}{2}}}\,\mathrm{d}x.\]</div></div></div>
 <div class="subflow"><div class="para">当 <span class="math">\(x\to0^+\)</span> 时，<span class="math">\(\dfrac{\sin x}{x^{\frac{3}{2}}}\sim x^{-\frac{1}{2}}\)</span>，<span class="math">\(q=\dfrac12&lt;1\)</span>，第一项收敛. 当 <span class="math">\(x\to+\infty\)</span> 时，<span class="math">\(\left|\dfrac{\sin x}{x^{\frac{3}{2}}}\right|\leqslant x^{-\frac{3}{2}}\)</span>，<span class="math">\(p=\dfrac32&gt;1\)</span>，第二项绝对收敛. 所以原积分收敛.</div></div>
 
 <div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\Bigl(\int_0^{0.5}+\int_{0.5}^1+\int_1^{1.5}+\int_{1.5}^2+\int_2^3+\int_3^{+\infty}\Bigr)\dfrac{1}{\sqrt[3]{x^2(x-1)(x-2)}}\mathrm{d}x.\)</span></div></div>

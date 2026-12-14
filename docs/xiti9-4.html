@@ -44,7 +44,7 @@
 <ol class="part-grid"><li><div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\displaystyle \oint_{C}(x^{2}y\cos x+2xy\sin x-y^{2}\mathrm{e}^{x})\mathrm{d}x+(x^{2}\sin x-2y\mathrm{e}^{x})\mathrm{d}y\)</span>，其中 <span class="math">\(C\)</span> 为正向星形线 <span class="math">\(x^{\frac{2}{3}}+y^{\frac{2}{3}}=a^{\frac{2}{3}}(a&gt;0)\)</span>；</div></div></li></ol>
 <ol class="part-grid"><li><div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\displaystyle \oint_{C}\mathrm{e}^{x}[(1-\cos y)\mathrm{d}x-(y-\sin y)\mathrm{d}y]\)</span>，其中 <span class="math">\(C\)</span> 为区域 <span class="math">\(0&lt;x&lt;\pi\)</span>，<span class="math">\(0&lt;y&lt;\sin x\)</span> 的边界，方向取逆时针方向.</div></div></li></ol>
 <details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
-<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math">\[\mathrm{HS}=\iint_{[-1,1]^2}\begin{vmatrix}\frac{\partial}{\partial x}&amp;\frac{\partial}{\partial y}\\ x^2+xy&amp;x^2+y^2\end{vmatrix}\mathrm{d}x\mathrm{d}y=\iint_{[-1,1]^2}x\,\mathrm{d}x\mathrm{d}y=0.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\iint_{[-1,1]^2}\begin{vmatrix}\frac{\partial}{\partial x}&amp;\frac{\partial}{\partial y}\\ x^2+xy&amp;x^2+y^2\end{vmatrix}\mathrm{d}x\mathrm{d}y=\iint_{[-1,1]^2}x\,\mathrm{d}x\mathrm{d}y=0.\]</div></div></div>
 
 <div class="sub"><span class="sub-label">(2)</span><div class="sub-content">积分域不是闭合曲线，考虑补边，并且要注意补边后的闭曲线为顺时针的负方向.</div></div>
 
@@ -59,12 +59,12 @@
 <div class="display-math">\[\int_{AB}-(x+\sin^2y)\mathrm{d}y=-\int_1^0(1+\sin^2y)\mathrm{d}y=\frac{6-\sin2}{4}\,,\quad\int_{BO}(x^2-y)\mathrm{d}x=\int_1^0x^2\,\mathrm{d}x=-\frac13.\]</div>
 <div class="para">所以<span class="math">\(\mathrm{HS}=0-\dfrac{6-\sin2}{4}+\dfrac13=\dfrac{\sin2}{4}-\dfrac76\)</span>.</div>
 </div>
-<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><div class="display-math">\[\mathrm{HS}=\iint_D\begin{vmatrix}\frac{\partial}{\partial x}&amp;\frac{\partial}{\partial y}\\ \frac1y&amp;\frac1x\end{vmatrix}\mathrm{d}x\mathrm{d}y=\iint_D\left(\frac{1}{y^2}-\frac{1}{x^2}\right)\mathrm{d}x\mathrm{d}y=\int_1^4\mathrm{d}x\int_1^{\sqrt x}\left(\frac{1}{y^2}-\frac{1}{x^2}\right)\mathrm{d}y=\frac34.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(3)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\iint_D\begin{vmatrix}\frac{\partial}{\partial x}&amp;\frac{\partial}{\partial y}\\ \frac1y&amp;\frac1x\end{vmatrix}\mathrm{d}x\mathrm{d}y=\iint_D\left(\frac{1}{y^2}-\frac{1}{x^2}\right)\mathrm{d}x\mathrm{d}y=\int_1^4\mathrm{d}x\int_1^{\sqrt x}\left(\frac{1}{y^2}-\frac{1}{x^2}\right)\mathrm{d}y=\frac34.\]</div></div></div>
 <div class="subflow">
 <div class="para">其中，<span class="math">\(D=\left\{(x,y)\mid y\leqslant\sqrt x,\ y\geqslant1,\ x\leqslant4\right\}\)</span>.</div>
 </div>
-<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><div class="display-math">\[\mathrm{HS}=\iint_{x^{\frac23}+y^{\frac23}\leqslant a^{\frac23}}\left[(2x\sin x+x^2\cos x-2y{\mathrm{e}}^x)-(x^2\cos x+2x\sin x-2y{\mathrm{e}}^x)\right]\mathrm{d}x\mathrm{d}y=\iint_{x^{\frac23}+y^{\frac23}\leqslant a^{\frac23}}0\,\mathrm{d}x\mathrm{d}y=0.\]</div></div></div>
-<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><div class="display-math">\[\mathrm{HS}=\iint_D\begin{vmatrix}\frac{\partial}{\partial x}&amp;\frac{\partial}{\partial y}\\ {\mathrm{e}}^x(1-\cos y)&amp;-(y-\sin y)\end{vmatrix}\mathrm{d}x\mathrm{d}y=-\iint_D{\mathrm{e}}^xy\,\mathrm{d}x\mathrm{d}y=-\int_0^{\pi}{\mathrm{e}}^x\,\mathrm{d}x\int_0^{\sin x}y\,\mathrm{d}y=\frac{1-{\mathrm{e}}^{\pi}}{5}.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(4)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\iint_{x^{\frac23}+y^{\frac23}\leqslant a^{\frac23}}\left[(2x\sin x+x^2\cos x-2y{\mathrm{e}}^x)-(x^2\cos x+2x\sin x-2y{\mathrm{e}}^x)\right]\mathrm{d}x\mathrm{d}y=\iint_{x^{\frac23}+y^{\frac23}\leqslant a^{\frac23}}0\,\mathrm{d}x\mathrm{d}y=0.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(5)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\iint_D\begin{vmatrix}\frac{\partial}{\partial x}&amp;\frac{\partial}{\partial y}\\ {\mathrm{e}}^x(1-\cos y)&amp;-(y-\sin y)\end{vmatrix}\mathrm{d}x\mathrm{d}y=-\iint_D{\mathrm{e}}^xy\,\mathrm{d}x\mathrm{d}y=-\int_0^{\pi}{\mathrm{e}}^x\,\mathrm{d}x\int_0^{\sin x}y\,\mathrm{d}y=\frac{1-{\mathrm{e}}^{\pi}}{5}.\]</div></div></div>
 <div class="subflow">
 <div class="para">其中，<span class="math">\(D=\{(x,y)\mid0&lt;x&lt;\pi,\ 0&lt;y&lt;\sin x\}\)</span>.</div>
 </div>

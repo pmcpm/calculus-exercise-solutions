@@ -146,9 +146,9 @@
 </div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">求极限</div></header>
 <ol class="part-grid"><li><div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\lim_{\alpha\to 0}\int_{0}^{1}\frac{\mathrm{d}x}{1+x^{2}\cos\alpha x}}\)</span>；</div></div></li><li><div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\lim_{\alpha\to 0}\int_{-2}^{2}\sqrt{x^{2}+\alpha^{2}}\mathrm{d}x}\)</span>.</div></div></li></ol>
 <details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
-<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math">\[\mathrm{HS}=\int_0^1\lim_{\alpha\to0}\frac{1}{1+x^2\cos\alpha x}\mathrm{d}x=\int_0^1\frac{1}{1+x^2}\mathrm{d}x=\frac{\pi}{4}.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\int_0^1\lim_{\alpha\to0}\frac{1}{1+x^2\cos\alpha x}\mathrm{d}x=\int_0^1\frac{1}{1+x^2}\mathrm{d}x=\frac{\pi}{4}.\]</div></div></div>
 
-<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math">\[\mathrm{HS}=2\int_0^2\lim_{\alpha\to0}\sqrt{x^2+\alpha^2}\mathrm{d}x=2\int_0^2x\mathrm{d}x=4.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=2\int_0^2\lim_{\alpha\to0}\sqrt{x^2+\alpha^2}\mathrm{d}x=2\int_0^2x\mathrm{d}x=4.\]</div></div></div>
 
 
 
@@ -177,9 +177,9 @@
 </div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">计算下列积分：</div></header>
 <ol class="part-grid"><li><div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\int_{0}^{1}\frac{\arctan x}{x\sqrt{1-x^{2}}}\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\int_{0}^{1}\sin\left(\ln\frac{1}{x}\right)\frac{x^{b}-x^{a}}{\ln x}\mathrm{d}x\;(0&lt;a&lt;b)}\)</span>.</div></div></li></ol>
 <details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
-<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math">\[\begin{aligned}[t]\mathrm{HS}&amp;=\int_0^1\mathrm{d}x\int_0^1\frac{\mathrm{d}y}{(1+x^2y^2)\sqrt{1-x^2}}\xlongequal{\text{令 }x=\sin\theta}\int_0^1\mathrm{d}y\int_0^{\frac{\pi}{2}}\frac{\mathrm{d}\theta}{1+y^2\sin^2\theta}\\&amp;\xlongequal{\text{令 }t=\cot\theta}\int_0^1\mathrm{d}y\int_0^{+\infty}\frac{\mathrm{d}t}{1+y^2+t^2}=\frac{\pi}{2}\int_0^1\frac{1}{\sqrt{1+y^2}}\mathrm{d}y=\frac{\pi}{2}\ln\left(1+\sqrt{2}\right).\end{aligned}\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=\int_0^1\mathrm{d}x\int_0^1\frac{\mathrm{d}y}{(1+x^2y^2)\sqrt{1-x^2}}\xlongequal{\text{令 }x=\sin\theta}\int_0^1\mathrm{d}y\int_0^{\frac{\pi}{2}}\frac{\mathrm{d}\theta}{1+y^2\sin^2\theta}\\&amp;\xlongequal{\text{令 }t=\cot\theta}\int_0^1\mathrm{d}y\int_0^{+\infty}\frac{\mathrm{d}t}{1+y^2+t^2}=\frac{\pi}{2}\int_0^1\frac{1}{\sqrt{1+y^2}}\mathrm{d}y=\frac{\pi}{2}\ln\left(1+\sqrt{2}\right).\end{aligned}\]</div></div></div>
 
-<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math">\[\begin{aligned}[t]\mathrm{HS}&amp;=\int_0^1\sin\left(\ln\frac{1}{x}\right)\mathrm{d}x\int_a^bx^y\mathrm{d}y=\int_a^b\mathrm{d}y\int_0^1\sin\left(\ln\frac{1}{x}\right)x^y\mathrm{d}x\\&amp;\xlongequal{\text{令 }x={\mathrm{e}}^{-t}}\int_a^b\mathrm{d}y\int_0^{+\infty}{\mathrm{e}}^{-(1+y)t}\sin t\mathrm{d}t=\int_a^b\frac{1}{1+(y+1)^2}\mathrm{d}y\\&amp;=\arctan(b+1)-\arctan(a+1).\end{aligned}\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=\int_0^1\sin\left(\ln\frac{1}{x}\right)\mathrm{d}x\int_a^bx^y\mathrm{d}y=\int_a^b\mathrm{d}y\int_0^1\sin\left(\ln\frac{1}{x}\right)x^y\mathrm{d}x\\&amp;\xlongequal{\text{令 }x={\mathrm{e}}^{-t}}\int_a^b\mathrm{d}y\int_0^{+\infty}{\mathrm{e}}^{-(1+y)t}\sin t\mathrm{d}t=\int_a^b\frac{1}{1+(y+1)^2}\mathrm{d}y\\&amp;=\arctan(b+1)-\arctan(a+1).\end{aligned}\]</div></div></div>
 
 
 

@@ -482,13 +482,25 @@ main.home-page { width: min(100%, 74rem); }
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: .45rem;
-  align-items: start;
+  align-items: baseline;
   margin: .36rem 0;
   min-width: 0;
   max-width: 100%;
 }
+.sub.sub-disp,
+.sub:has(> .sub-content > .display-math:only-child),
+.sub:has(> .sub-content > .math.is-overflow:only-child) {
+  align-items: center;
+}
 .sub-label { min-width: 1.75em; }
 .sub-content { min-width: 0; max-width: 100%; }
+.sub-content > .display-math {
+  padding: .1rem .1rem .18rem;
+}
+.sub-content > .display-math mjx-container[display="true"] {
+  text-align: left !important;
+  margin: .14rem 0 !important;
+}
 .subflow { margin-left: 2.15em; min-width: 0; max-width: 100%; }
 
 .part-grid {
@@ -500,8 +512,7 @@ main.home-page { width: min(100%, 74rem); }
   gap: .25rem 1.2rem;
 }
 .part-grid li { min-width: 0; max-width: 100%; }
-.part-grid .sub { margin: .12rem 0; }
-.part-grid .sub-content { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+.part-grid .sub { margin: .18rem 0; }
 
 /* Inline Callout Boxes (\gsqnotice & \gsqeditornote -> \gsq@callout) */
 .callout {

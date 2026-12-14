@@ -366,7 +366,7 @@ J(m,n)&amp;=\frac{n-1}{m+1}\int_0^{\frac{\pi}{2}}\sin^{m+2}x\cos^{n-2}x\,\mathrm
 <details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">有参变量肯定要先换元.</div>
 <div class="display-math">\[F(x)=x\int_0^xf(t)\mathrm{d}t-\int_0^x2tf(t)\mathrm{d}t.\]</div>
 
-<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math">\[\begin{aligned}[t]F(-x)&amp;=-x\int_0^{-x}f(t)\mathrm{d}t-\int_0^{-x}2tf(t)\mathrm{d}t\\&amp;\xlongequal{\text{令 }u=-t}x\int_0^xf(-u)\mathrm{d}u-\int_0^x2uf(-u)\mathrm{d}u\\&amp;=x\int_0^xf(u)\mathrm{d}u-\int_0^x2uf(u)\mathrm{d}u=F(x).\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]F(-x)&amp;=-x\int_0^{-x}f(t)\mathrm{d}t-\int_0^{-x}2tf(t)\mathrm{d}t\\&amp;\xlongequal{\text{令 }u=-t}x\int_0^xf(-u)\mathrm{d}u-\int_0^x2uf(-u)\mathrm{d}u\\&amp;=x\int_0^xf(u)\mathrm{d}u-\int_0^x2uf(u)\mathrm{d}u=F(x).\end{aligned}\]</div></div></div>
 <div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\displaystyle F&#x27;(x)=\int_0^xf(t)\mathrm{d}t+xf(x)-2xf(x)=\int_0^xf(t)\mathrm{d}t-xf(x)\xlongequal{\xi\in[0,x]}x[f(\xi)-f(x)]\)</span>.</div></div>
 <div class="subflow">
 <div class="para">由于 <span class="math">\(f(x)\)</span> 是单调不减的，所以 <span class="math">\(f(\xi)\leqslant f(x)\)</span>，故 <span class="math">\(F&#x27;(x)\leqslant0\)</span>，即 <span class="math">\(F(x)\)</span> 是单调不增的.</div>

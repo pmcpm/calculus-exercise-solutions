@@ -99,7 +99,7 @@
 <div class="method">法二：等价无穷小和 Taylor</div>
 <div class="para"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to1}\dfrac{x-1-\ln[1-(1-x)]}{(x-1)\ln x}=\lim_{x\to1}\dfrac{x-1+(1-x)+\frac{(1-x)^2}{2}}{(x-1)^2}=\dfrac12}\)</span>.</div>
 </div>
-<div class="sub"><span class="sub-label">(12)</span><div class="sub-content"><div class="display-math">\[\begin{aligned}[t]
+<div class="sub sub-disp"><span class="sub-label">(12)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
 \mathrm{HS}&amp;=\lim_{x\to0}\exp\Bigl\{\dfrac{\ln\tan x-\ln x}{x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\frac{\sec^2x}{\tan x}-\frac1x}{2x}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{x-\sin x\cos x}{2x^2\sin x\cos x}\Bigr\}\\[3pt]
 &amp;\xlongequal{{\color{#166970}\cos x\to1}}\lim_{x\to0}\exp\Bigl\{\dfrac{x-\frac12\sin2x}{2x^3}\Bigr\}\xlongequal{{\color{#166970}\text{洛必达}}}\lim_{x\to0}\exp\Bigl\{\dfrac{1-\cos2x}{6x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\frac12(2x)^2}{6x^2}\Bigr\}={\mathrm{e}}^{\frac13}.
 \end{aligned}\]</div></div></div>
@@ -110,7 +110,7 @@
 <div class="callout notice"><div class="callout-para"><strong>注意</strong> 这里 <span class="math">\(o(x)\)</span> 是 <span class="math">\(x\)</span> 的高阶无穷小，却不一定是 <span class="math">\(x^3\)</span> 的高阶无穷小. 因此，建议大家后面在学 Taylor 展开计算极限时，初学先<span class="gsqred">把高阶无穷小写上，防止精度缺失</span>.</div></div>
 </div>
 <div class="sub"><span class="sub-label">(13)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to1}\dfrac{(1-x)\sin\frac{\pi x}{2}}{\cos\frac{\pi x}{2}}\xlongequal{{\color{#166970}\text{洛必达}}}\lim_{x\to1}\dfrac{-\sin\frac{\pi x}{2}+\frac{\pi}{2}(1-x)\cos\frac{\pi x}{2}}{-\frac{\pi}{2}\sin\frac{\pi x}{2}}=\dfrac{-1+0}{-\frac{\pi}{2}}=\dfrac{2}{\pi}}\)</span>.</div></div>
-<div class="sub"><span class="sub-label">(14)</span><div class="sub-content"><div class="display-math">\[\begin{aligned}[t]
+<div class="sub sub-disp"><span class="sub-label">(14)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
 \mathrm{HS}&amp;=\lim_{x\to0^+}\exp\Bigl\{\tan x\ln\Bigl(\dfrac1x\Bigr)\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\sin x\ln(\frac1x)}{\cos x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\sin x\ln\Bigl(\dfrac1x\Bigr)\Bigr\}\\[3pt]
 &amp;=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\ln(\frac1x)}{\csc x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{x\cdot\bigl(-\frac{1}{x^2}\bigr)}{-\csc x\cot x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\sin x\tan x}{x}\Bigr\}={\mathrm{e}}^0=1.
 \end{aligned}\]</div></div></div>
@@ -177,7 +177,7 @@ f(0^+)&amp;=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\ln\frac{(1+x)^{\frac1x}}{{\mathrm{e
 <ol class="part-grid"><li><div class="sub"><span class="sub-label">(7)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\left(\dfrac{\arcsin x}{x}\right)^{\frac{1}{1-\cos x}}\)</span>；</div></div></li><li><div class="sub"><span class="sub-label">(8)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to+\infty}}\,\left[\dfrac{\ln(1+x)}{x}\right]^{\frac{1}{x}}\)</span>.</div></div></li></ol>
 <div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 考试不会限定大家做题方法的，只要做出来就行，没必要非得洛.</div></div>
 <details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
-<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math">\[\begin{aligned}[t]
+<div class="sub sub-disp"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
 \mathrm{HS}&amp;\xlongequal{\text{Lagrange}}\lim_{x\to\frac12}\dfrac{(2x-1)^2}{{\mathrm{e}}^{\xi}(\sin\pi x+\sin3\pi x)}=\dfrac1{\mathrm{e}}\lim_{x\to\frac12}\dfrac{(2x-1)^2}{\sin\pi x+\sin3\pi x}\xlongequal{{\color{#166970}\text{洛必达}}}\dfrac{4}{{\mathrm{e}}\pi}\lim_{x\to\frac12}\dfrac{2x-1}{\cos\pi x+3\cos3\pi x}\\[3pt]
 &amp;\xlongequal{{\color{#166970}\text{洛必达}}}-\dfrac{4}{{\mathrm{e}}\pi^2}\lim_{x\to\frac12}\dfrac{2}{\sin\pi x+9\sin3\pi x}=\dfrac{1}{{\mathrm{e}}\pi^2}
 \end{aligned}\]</div></div></div>
@@ -236,7 +236,7 @@ f(0^+)&amp;=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\ln\frac{(1+x)^{\frac1x}}{{\mathrm{e
 <div class="para"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\exp\Bigl\{\dfrac{\ln\bigl(\frac{\arcsin x}{x}\bigr)}{1-\cos x}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\ln\arcsin x-\ln x}{\frac12x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\frac{x}{\xi}\cdot(\arcsin x-x)}{\frac12x^3}\Bigr\}}\)</span></div>
 <div class="para">这里 <span class="math">\(\xi\)</span> 位于 <span class="math">\(\dfrac{x}{\arcsin x}\)</span> 和 <span class="math">\(\dfrac{x}{x}\)</span> 之间，能夹出 <span class="math">\(\dfrac{x}{\xi}\to1\)</span>，<span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,{\mathrm{e}}^{\frac{\arcsin x-x}{\frac12x^3}}={\displaystyle \lim\limits_{x\to0}}\,{\mathrm{e}}^{\frac{\frac16x^3}{\frac12x^3}}={\mathrm{e}}^{\frac13}\)</span>.</div>
 </div>
-<div class="sub"><span class="sub-label">(8)</span><div class="sub-content"><div class="display-math">\[\begin{aligned}[t]
+<div class="sub sub-disp"><span class="sub-label">(8)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
 \mathrm{HS}&amp;=\lim_{x\to+\infty}\exp\Bigl\{\dfrac{\ln\ln(1+x)-\ln x}{x}\Bigr\}=\lim_{x\to+\infty}\exp\Bigl\{\frac{1}{1+x}\cdot\frac{1}{\ln(1+x)}-\frac1x\Bigr\}\\[3pt]
 &amp;=\lim_{x\to+\infty}\exp\Bigl\{\dfrac{x-(1+x)\ln(1+x)}{x(1+x)\ln(1+x)}\Bigr\}=1.
 \end{aligned}\]</div></div></div>

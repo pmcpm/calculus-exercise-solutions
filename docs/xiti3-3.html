@@ -252,7 +252,7 @@ R_3(x)&amp;=\frac{f^{(4)}(\xi)}{4!}(x-1)^4=-\frac{1}{4\xi^4}(x-1)^4.
 \end{aligned}\]</div>
 <div class="callout notice"><div class="callout-para"><strong>注意</strong> 这里需要注意的是，<span class="math">\(o(x^a)-o(x^a)\)</span> 不一定等于零，因为 <span class="math">\(x^a\)</span> 的高阶无穷小的形式有很多，不一定都是相同的.</div></div>
 </div>
-<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math">\[\begin{aligned}[t]
+<div class="sub sub-disp"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
 \mathrm{HS}&amp;=\lim_{x\to0}\dfrac{\Bigl(1+x+\dfrac{x^2}{2}+o(x^2)\Bigr)\Bigl(x-\dfrac{x^3}{6}+o(x^3)\Bigr)-x(1+x)}{x^3}\\[3pt]
 &amp;=\lim_{x\to0}\dfrac{\Bigl(x-\dfrac{x^3}{6}+x^2+\dfrac{x^3}{2}+o(x^3)\Bigr)-x(1+x)}{x^3}\\[3pt]
 &amp;=\lim_{x\to0}\dfrac{\dfrac{x^3}{3}+o(x^3)}{x^3}=\dfrac13.
@@ -260,7 +260,7 @@ R_3(x)&amp;=\frac{f^{(4)}(\xi)}{4!}(x-1)^4=-\frac{1}{4\xi^4}(x-1)^4.
 <div class="subflow">
 <div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这里展开有一个技巧，<span class="gsqred">因为分母是三次方，所以分子也应该展开到三次方</span>，但注意到分子是两项展开式的乘积，第二项最低次数是 1 次，因此和第一项相乘完次数至少为 1，因此没必要展开到 <span class="math">\(\dfrac{x^3}{6}\)</span>，这样和第二项乘完就一定是四次方，根据“低阶吸收高阶”，会被并入到 <span class="math">\(o(x^3)\)</span> 中去；另外，这些多项式也不是所有项都要计算，所有高于 <span class="math">\(x^3\)</span> 的项都可以直接并入 <span class="math">\(o(x^3)\)</span>，因此只计算 <span class="math">\(x^3\)</span> 及其以下的项就可以了.</div></div>
 </div>
-<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><div class="display-math">\[\begin{aligned}[t]
+<div class="sub sub-disp"><span class="sub-label">(3)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
 \mathrm{HS}&amp;={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\Bigl(1-\dfrac{x^2}{2}+\dfrac{x^4}{4!}+o(x^4)\Bigr)-\Bigl(1-\dfrac{x^2}{2}+\dfrac{1}{2!}\Bigl(-\dfrac{x^2}{2}\Bigr)^2+o(x^4)\Bigr)}{x^2\Bigl[x+\Bigl(-x-\dfrac{(-x)^2}{2}+o(x^2)\Bigr)\Bigr]}\\[3pt]
 &amp;={\displaystyle \lim\limits_{x\to0}}\,\dfrac{-\dfrac{x^4}{12}+o(x^4)}{-\dfrac{x^4}{2}+o(x^4)}=\dfrac16.
 \end{aligned}\]</div></div></div>

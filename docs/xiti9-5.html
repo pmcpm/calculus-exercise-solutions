@@ -101,22 +101,22 @@
 <div class="sub"><span class="sub-label"><span class="math">\({}^{*}\)</span>(9)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{\Sigma}\frac{\mathrm{d}y\mathrm{d}z}{x}+\frac{\mathrm{d}z\mathrm{d}x}{y}+\frac{\mathrm{d}x\mathrm{d}y}{z}\)</span>，其中 <span class="math">\(\Sigma\)</span> 是椭球面 <span class="math">\(\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}+\frac{z^{2}}{c^{2}}=1\)</span> 的外侧.</div></div>
 <div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 有的题用下一节的 Gauss 公式做更简单，大家不要浪费时间寻找当前知识能做的方法.</div></div>
 <details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
-<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math">\[\mathrm{HS}=-\iint_{x^2+y^2\leqslant R^2}(x^2+y^2)\mathrm{d}x\mathrm{d}y=-\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho^3\,\mathrm{d}\rho=-\frac{\pi R^4}{2}.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=-\iint_{x^2+y^2\leqslant R^2}(x^2+y^2)\mathrm{d}x\mathrm{d}y=-\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho^3\,\mathrm{d}\rho=-\frac{\pi R^4}{2}.\]</div></div></div>
 
-<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math">\[\mathrm{HS}\xlongequal{\text{Gauss}}\iiint_\Omega(z+x^2+y^2)\mathrm{d}x\mathrm{d}y\mathrm{d}z=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^1\rho\,\mathrm{d}\rho\int_0^{\rho^2}(z+\rho^2)\mathrm{d}z=\frac{\pi}{8}.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}\xlongequal{\text{Gauss}}\iiint_\Omega(z+x^2+y^2)\mathrm{d}x\mathrm{d}y\mathrm{d}z=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^1\rho\,\mathrm{d}\rho\int_0^{\rho^2}(z+\rho^2)\mathrm{d}z=\frac{\pi}{8}.\]</div></div></div>
 <div class="sub"><span class="sub-label">(3)</span><div class="sub-content">锥面<span class="math">\(z=\sqrt{x^2+y^2}\)</span>投影到<span class="math">\(xOz\)</span>，<span class="math">\(yOz\)</span>计算不太方便，因此考虑合一投影法.</div></div>
 <div class="subflow">
 <div class="para">锥面外侧的法向量与<span class="math">\(z\)</span>轴正向夹角为钝角，为负方向，故向量点积常数项应为<span class="math">\(-1\)</span>，所以</div>
 <div class="display-math">\[z_x=\frac{x}{\sqrt{x^2+y^2}},\quad z_y=\frac{y}{\sqrt{x^2+y^2}},\quad\vec{n}=\left\{\frac{x}{\sqrt{x^2+y^2}},\frac{y}{\sqrt{x^2+y^2}},-1\right\}.\]</div>
 <div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;=\iint_\Sigma\{x,y,z^2-2z\}\cdot\vec{n}\,\mathrm{d}x\mathrm{d}y=\iint_{x^2+y^2\leqslant1}\left(3\sqrt{x^2+y^2}-x^2-y^2\right)\mathrm{d}x\mathrm{d}y\\&amp;=\int_0^{2\pi}\mathrm{d}\theta\int_0^1(3\rho-\rho^2)\rho\,\mathrm{d}\rho=\frac{3\pi}{2}.\end{aligned}\]</div>
 </div>
-<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><div class="display-math">\[\mathrm{HS}\xlongequal{\text{Gauss}}3\iiint_\Omega x^2\,\mathrm{d}x\mathrm{d}y\mathrm{d}z\xlongequal{\text{广义极坐标}}3a^3bc\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\cos^2\theta\,\mathrm{d}\theta\int_0^{\pi}\sin^3\varphi\,\mathrm{d}\varphi\int_0^1r^4\,\mathrm{d}r=\frac{2}{5}\pi a^3bc.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(4)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}\xlongequal{\text{Gauss}}3\iiint_\Omega x^2\,\mathrm{d}x\mathrm{d}y\mathrm{d}z\xlongequal{\text{广义极坐标}}3a^3bc\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\cos^2\theta\,\mathrm{d}\theta\int_0^{\pi}\sin^3\varphi\,\mathrm{d}\varphi\int_0^1r^4\,\mathrm{d}r=\frac{2}{5}\pi a^3bc.\]</div></div></div>
 <div class="sub"><span class="sub-label">(5)</span><div class="sub-content">用合一投影法. <span class="math">\(z=1-x+y\)</span>，上侧为正方向，从而<span class="math">\(\vec{n}=-\{-1,1,-1\}=\{1,-1,1\}\)</span>.</div></div>
 <div class="subflow">
 <div class="para">设<span class="math">\(D=\{(x,y)\mid x-y\leqslant1,\ x\geqslant0,\ y\leqslant0\}\)</span></div>
 <div class="display-math">\[\mathrm{HS}=\iint_\Sigma\{f+x,2f+y,f+(1-x+y)\}\cdot\{1,-1,1\}\mathrm{d}x\mathrm{d}y=\iint_D\mathrm{d}x\mathrm{d}y=\frac12.\]</div>
 </div>
-<div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><div class="display-math">\[\mathrm{HS}\xlongequal{\text{Gauss}}\iiint_\Omega0\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=0.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(6)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}\xlongequal{\text{Gauss}}\iiint_\Omega0\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=0.\]</div></div></div>
 <div class="sub"><span class="sub-label">(7)</span><div class="sub-content">用 Gauss 公式计算.</div></div>
 <div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 建议直接用 Gauss 公式，用本节学的内容计算量爆炸.</div></div>
 <div class="subflow">

@@ -45,7 +45,7 @@
 <ol class="part-grid"><li><div class="sub"><span class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{\Sigma} x^{2}\,\mathrm{d}y\,\mathrm{d}z+y^{2}\,\mathrm{d}z\,\mathrm{d}x\)</span>，其中 <span class="math">\(\Sigma\)</span> 是球面 <span class="math">\((x-a)^{2}+(y-b)^{2}+(z-c)^{2}=R^{2}\)</span> 的外侧；</div></div></li></ol>
 <ol class="part-grid"><li><div class="sub"><span class="sub-label">(8)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{\Sigma} (-y)\,\mathrm{d}z\,\mathrm{d}x+(z+1)\,\mathrm{d}x\,\mathrm{d}y\)</span>，其中 <span class="math">\(\Sigma\)</span> 是圆柱面 <span class="math">\(x^{2}+y^{2}=4\)</span> 被平面 <span class="math">\(x+z=2\)</span> 和 <span class="math">\(z=0\)</span> 所截出的部分的外侧.</div></div></li></ol>
 <details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
-<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math">\[\mathrm{HS}=\iiint_\Omega(x^2+y^2+2xz)\mathrm{d}x\mathrm{d}y\mathrm{d}z=\iiint_\Omega(x^2+y^2)\mathrm{d}x\mathrm{d}y\mathrm{d}z=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{2}}\sin^3\varphi\,\mathrm{d}\varphi\int_0^ar^4\,\mathrm{d}r=\frac{4}{15}\pi a^5.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\iiint_\Omega(x^2+y^2+2xz)\mathrm{d}x\mathrm{d}y\mathrm{d}z=\iiint_\Omega(x^2+y^2)\mathrm{d}x\mathrm{d}y\mathrm{d}z=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{2}}\sin^3\varphi\,\mathrm{d}\varphi\int_0^ar^4\,\mathrm{d}r=\frac{4}{15}\pi a^5.\]</div></div></div>
 
 <div class="subflow">
 <div class="para"><span class="math">\(\Omega=\left\{(x,y,z)\mid z\leqslant\sqrt{a^2-x^2-y^2},\ z\geqslant0\right\}\)</span>.</div>
@@ -76,7 +76,7 @@
 <div class="para">所以</div>
 <div class="display-math">\[\mathrm{HS}=\left\{\iint_{\Sigma+\Sigma_1}-\iint_{\Sigma_1}\right\}(x^2-yz)\mathrm{d}y\mathrm{d}z+(y^2-zx)\mathrm{d}z\mathrm{d}x+2z\,\mathrm{d}x\mathrm{d}y=\frac23\pi-0=\frac23\pi.\]</div>
 </div>
-<div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><div class="display-math">\[\mathrm{HS}=2\iiint_{[0,a]^3}(x+y+z)\mathrm{d}x\mathrm{d}y\mathrm{d}z\xlongequal{\text{对称轮换性}}6\iiint_{[0,a]^3}x\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=6\int_0^ax\,\mathrm{d}x\int_0^a\mathrm{d}y\int_0^a\mathrm{d}z=3a^4.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(6)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=2\iiint_{[0,a]^3}(x+y+z)\mathrm{d}x\mathrm{d}y\mathrm{d}z\xlongequal{\text{对称轮换性}}6\iiint_{[0,a]^3}x\,\mathrm{d}x\mathrm{d}y\mathrm{d}z=6\int_0^ax\,\mathrm{d}x\int_0^a\mathrm{d}y\int_0^a\mathrm{d}z=3a^4.\]</div></div></div>
 <div class="sub"><span class="sub-label">(7)</span><div class="sub-content">令<span class="math">\(x=a+r\cos\theta\sin\varphi\)</span>，<span class="math">\(y=b+r\sin\theta\sin\varphi\)</span>，<span class="math">\(z=c+r\cos\varphi\)</span>.</div></div>
 <div class="subflow">
 <div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;=2\iiint_{(x-a)^2+(y-b)^2+(z-c)^2\leqslant R^2}(x+y)\mathrm{d}x\mathrm{d}y\mathrm{d}z\\&amp;\xlongequal{\text{球坐标}}2\int_0^{2\pi}\mathrm{d}\theta\int_0^{\pi}\sin\varphi\,\mathrm{d}\varphi\int_0^Rr^2\left[r\sin\varphi(\cos\theta+\sin\theta)+a+b\right]\mathrm{d}r=\frac83\pi R^3(a+b).\end{aligned}\]</div>

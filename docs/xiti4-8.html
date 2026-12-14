@@ -118,7 +118,7 @@
 <details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
 <div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}\xlongequal{\text{令 }x=\tan t}\int_0^{\frac{\pi}{2}}\dfrac{\mathrm{d}\tan t}{\sec^4t}=\int_0^{\frac{\pi}{2}}\cos^2t\mathrm{d}t=\dfrac{\pi}{4}.\)</span></div></div>
 
-<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math">\[\displaystyle \mathrm{HS}\xlongequal{\text{令 }t=\sqrt{\tan x}}\int_0^{+\infty}\dfrac{\mathrm{d}\arctan t^2}{t}=2\int_0^{+\infty}\dfrac{\mathrm{d}t}{1+t^4}.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\displaystyle \mathrm{HS}\xlongequal{\text{令 }t=\sqrt{\tan x}}\int_0^{+\infty}\dfrac{\mathrm{d}\arctan t^2}{t}=2\int_0^{+\infty}\dfrac{\mathrm{d}t}{1+t^4}.\]</div></div></div>
 <div class="subflow"><div class="para">设 <span class="math">\(\displaystyle I\coloneqq \int_0^{+\infty}\dfrac{\mathrm{d}t}{1+t^4}\xlongequal{\text{令 }u=\frac{1}{t}}\int_0^{+\infty}\dfrac{u^2}{1+u^4}\mathrm{d}u\)</span>.</div></div>
 <div class="subflow">
 <div class="display-math">\[\begin{aligned}2I&amp;=\int_0^{+\infty}\frac{\mathrm{d}t}{1+t^4}+\int_0^{+\infty}\frac{t^2\mathrm{d}t}{1+t^4}=\int_0^{+\infty}\frac{1+t^2}{1+t^4}\mathrm{d}t=\int_0^{+\infty}\frac{1+\frac{1}{t^2}}{t^2+\frac{1}{t^2}}\mathrm{d}t=\int_0^{+\infty}\frac{\mathrm{d}\bigl(t-\frac{1}{t}\bigr)}{\bigl(t-\frac{1}{t}\bigr)^2+2}\\&amp;=\frac{1}{\sqrt{2}}\arctan\frac{t-\frac{1}{t}}{\sqrt{2}}\Big|_0^{+\infty}=\frac{1}{\sqrt{2}}\Bigl[\frac{\pi}{2}-\Bigl(-\frac{\pi}{2}\Bigr)\Bigr]=\frac{\pi}{\sqrt{2}}.\end{aligned}\]</div>
@@ -139,7 +139,7 @@
 <details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (3)、(7)、(10) 发散；(5) 当且仅当 <span class="math">\(p&gt;1\)</span> 时收敛；(14) 当且仅当 <span class="math">\(p&lt;1\)</span> 且 <span class="math">\(q&lt;1\)</span> 时收敛；(16) 当且仅当 <span class="math">\(p&gt;1\)</span> 且 <span class="math">\(q&lt;1\)</span> 时收敛；(17) 当且仅当 <span class="math">\(1&lt;n&lt;2\)</span> 时收敛；其余各项均收敛.</div>
 <div class="para">利用<a class="supp-ref" href="xiti4-8.html#supp-44">补充结论 44</a>，会找等价无穷小即可.</div>
 <div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 此类型不考大题，会判断即可.</div></div>
-<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math">\[\dfrac{1}{x^3+x^2+1}\sim\dfrac{1}{(x+1)^3}(x\to+\infty).\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\dfrac{1}{x^3+x^2+1}\sim\dfrac{1}{(x+1)^3}(x\to+\infty).\]</div></div></div>
 <div class="subflow"><div class="para">而 <span class="math">\(\displaystyle \int_0^{+\infty}\dfrac{\mathrm{d}x}{(x+1)^3}=\int_1^{+\infty}\dfrac{\mathrm{d}x}{x^3}\)</span>，<span class="math">\(p=3&gt;1\)</span>，收敛.</div></div>
 
 <div class="subflow">
@@ -147,9 +147,9 @@
 </div>
 <div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dfrac{1}{x(x+2)^{\frac{1}{2}}}\sim\dfrac{1}{x^{\frac{3}{2}}}\)</span>，<span class="math">\(p=\dfrac{3}{2}&gt;1\)</span>，收敛.</div></div>
 <div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dfrac{1}{\sqrt{x\sqrt{x}}}\sim\dfrac{1}{x^{\frac{3}{4}}}\)</span>，<span class="math">\(p=\dfrac{3}{4}\leqslant1\)</span>，发散.</div></div>
-<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><div class="display-math">\[0\leqslant\left|\mathrm{e}^{-ax}\cos x\right|\leqslant\mathrm{e}^{-ax}.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(4)</span><div class="sub-content"><div class="display-math left-disp">\[0\leqslant\left|\mathrm{e}^{-ax}\cos x\right|\leqslant\mathrm{e}^{-ax}.\]</div></div></div>
 <div class="subflow"><div class="para">而 <span class="math">\(\displaystyle \int_0^{+\infty}{\mathrm{e}}^{-ax}\mathrm{d}x=\dfrac{1}{a}\)</span> 收敛，所以原积分绝对收敛.</div></div>
-<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><div class="display-math">\[\dfrac{\arctan x}{x^p}\sim\dfrac{\frac{\pi}{2}}{x^p}.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(5)</span><div class="sub-content"><div class="display-math left-disp">\[\dfrac{\arctan x}{x^p}\sim\dfrac{\frac{\pi}{2}}{x^p}.\]</div></div></div>
 <div class="subflow"><div class="para">所以 <span class="math">\(p&gt;1\)</span> 收敛，<span class="math">\(p\leqslant1\)</span> 发散.</div></div>
 <div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\dfrac{x\arctan x}{1+x^3}\sim\dfrac{\pi}{2}\cdot\dfrac{x}{1+x^3}\sim\dfrac{\pi}{2x^2}\)</span>，<span class="math">\(p=2&gt;1\)</span>，收敛.</div></div>
 <div class="sub"><span class="sub-label">(7)</span><div class="sub-content">当 <span class="math">\(x\to1\)</span> 时，<span class="math">\(\ln x\sim x-1\)</span>，所以 <span class="math">\(\dfrac1{\ln x}\sim\dfrac1{x-1}\)</span>. 在 <span class="math">\(x=1\)</span> 两侧分别积分，左侧趋于 <span class="math">\(-\infty\)</span>，右侧趋于 <span class="math">\(+\infty\)</span>，故原积分发散.</div></div>
