@@ -158,7 +158,8 @@
 \end{gsqsubflow}
 \begin{gsqconclusion}[1]{迭代函数的倒数代换}
 \gsqpara{求形如 $f_n(x)=\underbrace{f(f(\cdots f(x)\cdots))}_{n\text{ 个 }f}$ 的表达式时，若 $f(x)$ 含根式，可尝试对 $f_n(x)$ 取倒数或平方，把递推关系化为等差（比）数列\gsqstop{}}
-\gsqsuppexample{01}{习题 1-1 第 12(3) 题}{$\dm{f(x)=\frac{x}{\sqrt{1+x^{2}}}}$\gsqstop{} 令 $\dm{y_n=\frac{1}{f_n^{2}(x)}}$，则 $\dm{y_1=\frac{1}{x^{2}}+1}$，且由 $\dm{f_{n}=\frac{f_{n-1}}{\sqrt{1+f_{n-1}^{2}}}}$ 得}
+\gsqsuppexample{01}{习题 1-1 第 12(3) 题}{}
+\gsqpara{$\dm{f(x)=\frac{x}{\sqrt{1+x^{2}}}}$\gsqstop{} 令 $\dm{y_n=\frac{1}{f_n^{2}(x)}}$，则 $\dm{y_1=\frac{1}{x^{2}}+1}$，且由 $\dm{f_{n}=\frac{f_{n-1}}{\sqrt{1+f_{n-1}^{2}}}}$ 得}
 \gsqdisp{y_n=\frac{1+f_{n-1}^{2}}{f_{n-1}^{2}}=y_{n-1}+1,}
 \gsqpara{即 $\{y_n\}$ 是公差为 $1$ 的等差数列，故 $\dm{y_n=\frac{1}{x^{2}}+n}$，从而}
 \gsqdisp{f_n(x)=\gsqblue{\frac{x}{\sqrt{1+nx^{2}}}}\gsqstop{}}

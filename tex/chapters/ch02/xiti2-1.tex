@@ -173,10 +173,12 @@
 \gsqpara{Leibniz 公式：若 $u,v$ 都有 $n$ 阶导数，则}
 \gsqdisp{(uv)^{(n)}=\sum_{k=0}^{n}\binom{n}{k}u^{(k)}v^{(n-k)}\gsqstop{}}
 \gsqpara{它把高阶乘积求导化成有限项之和；当其中一个因子是低次多项式时，只有少数项非零，特别适合求乘积型函数在零点处的某阶导数\gsqstop{}}
-\gsqsuppexample{01}{习题 2-1 第 9 题}{$f(x)=x(x-1)(x-2)\cdots(x-1000)$，求 $f'(0)$\gsqstop{} 不必展开；取 $u=x$，$v=(x-1)(x-2)\cdots(x-1000)$，则 $(uv)'=u'v+uv'$，而在 $x=0$ 处 $u(0)=0$，故}
+\gsqsuppexample{01}{习题 2-1 第 9 题}{$f(x)=x(x-1)(x-2)\cdots(x-1000)$，求 $f'(0)$\gsqstop{}}
+\gsqsolutionmarknote{不必展开；取 $u=x$，$v=(x-1)(x-2)\cdots(x-1000)$，则 $(uv)'=u'v+uv'$，而在 $x=0$ 处 $u(0)=0$，故}
 \gsqdisp{f'(0)=v(0)=(-1)(-2)\cdots(-1000)=1000!.}
 \gsqpara{这正是“提因子法”：它是 Leibniz 公式在零点处的特例，不必把 1000 个因子全部展开\gsqstop{}}
-\gsqsuppexample{02}{}{$f(x)=x^{2}\mathrm{e}^{x}$，求 $f^{(n)}(0)$（$n\geqslant2$）\gsqstop{} 取 $u=x^{2}$，$v=\mathrm{e}^{x}$，则 $u(0)=u'(0)=0$，$u''(0)=2$；Leibniz 公式中只有 $k=2$ 项留下非零值：}
+\gsqsuppexample{02}{}{$f(x)=x^{2}\mathrm{e}^{x}$，求 $f^{(n)}(0)$（$n\geqslant2$）\gsqstop{}}
+\gsqsolutionmarknote{取 $u=x^{2}$，$v=\mathrm{e}^{x}$，则 $u(0)=u'(0)=0$，$u''(0)=2$；Leibniz 公式中只有 $k=2$ 项留下非零值：}
 \gsqdisp{f^{(n)}(0)=\binom{n}{2}u''(0)v^{(n-2)}(0)=n(n-1)\gsqstop{}}
 \gsqpara{若要求一般的 $f^{(n)}(x)$，则三项都要保留：}
 \gsqdisp{(x^{2}\mathrm{e}^{x})^{(n)}=\mathrm{e}^{x}\left[x^{2}+2nx+n(n-1)\right]\gsqstop{}}

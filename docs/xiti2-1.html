@@ -199,10 +199,12 @@
 <div class="para">Leibniz 公式：若 <span class="math">\(u,v\)</span> 都有 <span class="math">\(n\)</span> 阶导数，则</div>
 <div class="display-math">\[(uv)^{(n)}=\sum_{k=0}^{n}\binom{n}{k}u^{(k)}v^{(n-k)}.\]</div>
 <div class="para">它把高阶乘积求导化成有限项之和；当其中一个因子是低次多项式时，只有少数项非零，特别适合求乘积型函数在零点处的某阶导数.</div>
-<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">习题 2-1 第 9 题</span><span class="math">\(f(x)=x(x-1)(x-2)\cdots(x-1000)\)</span>，求 <span class="math">\(f&#x27;(0)\)</span>. 不必展开；取 <span class="math">\(u=x\)</span>，<span class="math">\(v=(x-1)(x-2)\cdots(x-1000)\)</span>，则 <span class="math">\((uv)&#x27;=u&#x27;v+uv&#x27;\)</span>，而在 <span class="math">\(x=0\)</span> 处 <span class="math">\(u(0)=0\)</span>，故</div></div>
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">习题 2-1 第 9 题</span><span class="math">\(f(x)=x(x-1)(x-2)\cdots(x-1000)\)</span>，求 <span class="math">\(f&#x27;(0)\)</span>.</div></div>
+<div class="para supp-solution"><span class="solution-pill solution-pill-static">解析</span> 不必展开；取 <span class="math">\(u=x\)</span>，<span class="math">\(v=(x-1)(x-2)\cdots(x-1000)\)</span>，则 <span class="math">\((uv)&#x27;=u&#x27;v+uv&#x27;\)</span>，而在 <span class="math">\(x=0\)</span> 处 <span class="math">\(u(0)=0\)</span>，故</div>
 <div class="display-math">\[f&#x27;(0)=v(0)=(-1)(-2)\cdots(-1000)=1000!.\]</div>
 <div class="para">这正是“提因子法”：它是 Leibniz 公式在零点处的特例，不必把 1000 个因子全部展开.</div>
-<div class="example"><span class="question-number example-pill">例 02</span><div class="example-body"><span class="math">\(f(x)=x^{2}\mathrm{e}^{x}\)</span>，求 <span class="math">\(f^{(n)}(0)\)</span>（<span class="math">\(n\geqslant2\)</span>）. 取 <span class="math">\(u=x^{2}\)</span>，<span class="math">\(v=\mathrm{e}^{x}\)</span>，则 <span class="math">\(u(0)=u&#x27;(0)=0\)</span>，<span class="math">\(u&#x27;&#x27;(0)=2\)</span>；Leibniz 公式中只有 <span class="math">\(k=2\)</span> 项留下非零值：</div></div>
+<div class="example"><span class="question-number example-pill">例 02</span><div class="example-body"><span class="math">\(f(x)=x^{2}\mathrm{e}^{x}\)</span>，求 <span class="math">\(f^{(n)}(0)\)</span>（<span class="math">\(n\geqslant2\)</span>）.</div></div>
+<div class="para supp-solution"><span class="solution-pill solution-pill-static">解析</span> 取 <span class="math">\(u=x^{2}\)</span>，<span class="math">\(v=\mathrm{e}^{x}\)</span>，则 <span class="math">\(u(0)=u&#x27;(0)=0\)</span>，<span class="math">\(u&#x27;&#x27;(0)=2\)</span>；Leibniz 公式中只有 <span class="math">\(k=2\)</span> 项留下非零值：</div>
 <div class="display-math">\[f^{(n)}(0)=\binom{n}{2}u&#x27;&#x27;(0)v^{(n-2)}(0)=n(n-1).\]</div>
 <div class="para">若要求一般的 <span class="math">\(f^{(n)}(x)\)</span>，则三项都要保留：</div>
 <div class="display-math">\[(x^{2}\mathrm{e}^{x})^{(n)}=\mathrm{e}^{x}\left[x^{2}+2nx+n(n-1)\right].\]</div>

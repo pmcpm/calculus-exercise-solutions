@@ -383,9 +383,11 @@ f(x)&=\dfrac12\Bigl(1+x+\dfrac{x^2}{2!}+\cdots+\dfrac{x^{2n}}{(2n)!}+\dfrac{x^{2
 \par\gsqclearwrap
 \begin{gsqconclusion}[23]{利用奇偶性简化 Taylor 展开}
 \gsqpara{求奇（偶）函数在 $x=0$ 处的 Maclaurin 展开时，可先用奇偶性判断哪些项系数为零，再只算非零项：若 $f$ 是奇函数（或偶函数），则其展开式中只含奇次项（或偶次项），可用来快速核对展开式、减少计算量\gsqstop{}}
-\gsqsuppexample{01}{习题 3-3 第 8 题}{$\dm{f(x)=\ln\frac{1+x}{1-x}}$：它满足 $f(-x)=-f(x)$，是奇函数，故展开式中 $x^2,x^4,\cdots$ 的系数必为 $0$，只需把 $\ln(1+x)$ 与 $-\ln(1-x)$ 的奇次项相加：}
+\gsqsuppexample{01}{习题 3-3 第 8 题}{}
+\gsqpara{$\dm{f(x)=\ln\frac{1+x}{1-x}}$：它满足 $f(-x)=-f(x)$，是奇函数，故展开式中 $x^2,x^4,\cdots$ 的系数必为 $0$，只需把 $\ln(1+x)$ 与 $-\ln(1-x)$ 的奇次项相加：}
 \gsqdisp{\ln\frac{1+x}{1-x}=\gsqblue{2\Bigl(x+\frac{x^3}{3}+\frac{x^5}{5}+\cdots+\frac{x^{2n-1}}{2n-1}\Bigr)}+o(x^{2n})\gsqstop{}}
-\gsqsuppexample{02}{习题 3-3 第 18 题}{$\dm{\cosh x=\frac{{\mathrm{e}}^x+{\mathrm{e}}^{-x}}{2}}$ 是偶函数，展开式中只出现偶次项，奇次项自动为 $0$，于是 $2n+1$ 阶展开实际只需写到 $x^{2n}$：}
+\gsqsuppexample{02}{习题 3-3 第 18 题}{}
+\gsqpara{$\dm{\cosh x=\frac{{\mathrm{e}}^x+{\mathrm{e}}^{-x}}{2}}$ 是偶函数，展开式中只出现偶次项，奇次项自动为 $0$，于是 $2n+1$ 阶展开实际只需写到 $x^{2n}$：}
 \gsqdisp{\cosh x=1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots+\frac{x^{2n}}{(2n)!}+\frac{\cosh\xi}{(2n+2)!}x^{2n+2},\qquad \xi\text{ 介于 }0,x\text{ 之间}\gsqstop{}}
 \gsqpara{做题时先用奇偶性确定“哪些系数为 $0$”，再只算非零项，可明显降低出错率\gsqstop{}}
 \end{gsqconclusion}

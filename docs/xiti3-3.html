@@ -79,7 +79,7 @@
 <div class="para">再次提醒，上述 Maclaurin 展开的结论都是在 <span class="math">\(x=0\)</span> 处展开，如果要展开具体函数，<span class="gsqred">一定要确保其形式与上述结论的形式相同，且自变量整体是趋于 0 的</span>.</div>
 <div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">2021-2022 期中</span><span class="math">\(f(x)=\dfrac{x}{2x^2-3x+1}\)</span>，<span class="math">\(f^{(2021)}(0)=\)</span><u class="underline"><span class="space"></span></u>.</div></div>
 <div class="answer"><span class="answer-pill">答案</span> <span class="math">\(2021!\,(2^{2021}-1)\)</span></div>
-<div class="para">Step 1. 展抽象函数</div>
+<div class="para supp-solution"><span class="solution-pill solution-pill-static">解析</span> Step 1. 展抽象函数</div>
 <div class="display-math">\[f(x)=f(0)+f&#x27;(0)x+\dfrac{f&#x27;&#x27;(0)}{2!}x^2+\cdots+\dfrac{f^{(n)}(0)}{n!}x^n+o(x^n)\]</div>
 <div class="para">Step 2. 展具体函数</div>
 <div class="para">本题大抵是该类题难度的天花板了，期中考试不会出比这种还难的，这题难点就在这里，需要把已知的具体函数进行恒等变换，变成我们熟知的 Maclaurin 展开的结论形式.</div>
@@ -407,9 +407,11 @@ f(x)&amp;=\dfrac12\Bigl(1+x+\dfrac{x^2}{2!}+\cdots+\dfrac{x^{2n}}{(2n)!}+\dfrac{
 <br>
 <aside class="conclusion" id="supp-23"><div class="conclusion-head"><h3>补充结论 23：利用奇偶性简化 Taylor 展开</h3><a class="back-to-loc" href="conclusions.html#loc-23">返回目录</a></div><div class="conclusion-body">
 <div class="para">求奇（偶）函数在 <span class="math">\(x=0\)</span> 处的 Maclaurin 展开时，可先用奇偶性判断哪些项系数为零，再只算非零项：若 <span class="math">\(f\)</span> 是奇函数（或偶函数），则其展开式中只含奇次项（或偶次项），可用来快速核对展开式、减少计算量.</div>
-<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">习题 3-3 第 8 题</span><span class="math">\(\dm{f(x)=\ln\frac{1+x}{1-x}}\)</span>：它满足 <span class="math">\(f(-x)=-f(x)\)</span>，是奇函数，故展开式中 <span class="math">\(x^2,x^4,\cdots\)</span> 的系数必为 <span class="math">\(0\)</span>，只需把 <span class="math">\(\ln(1+x)\)</span> 与 <span class="math">\(-\ln(1-x)\)</span> 的奇次项相加：</div></div>
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">习题 3-3 第 8 题</span></div></div>
+<div class="para"><span class="math">\(\dm{f(x)=\ln\frac{1+x}{1-x}}\)</span>：它满足 <span class="math">\(f(-x)=-f(x)\)</span>，是奇函数，故展开式中 <span class="math">\(x^2,x^4,\cdots\)</span> 的系数必为 <span class="math">\(0\)</span>，只需把 <span class="math">\(\ln(1+x)\)</span> 与 <span class="math">\(-\ln(1-x)\)</span> 的奇次项相加：</div>
 <div class="display-math">\[\ln\frac{1+x}{1-x}={\color{#166970}2\Bigl(x+\frac{x^3}{3}+\frac{x^5}{5}+\cdots+\frac{x^{2n-1}}{2n-1}\Bigr)}+o(x^{2n}).\]</div>
-<div class="example"><span class="question-number example-pill">例 02</span><div class="example-body"><span class="exam-tag">习题 3-3 第 18 题</span><span class="math">\(\dm{\cosh x=\frac{{\mathrm{e}}^x+{\mathrm{e}}^{-x}}{2}}\)</span> 是偶函数，展开式中只出现偶次项，奇次项自动为 <span class="math">\(0\)</span>，于是 <span class="math">\(2n+1\)</span> 阶展开实际只需写到 <span class="math">\(x^{2n}\)</span>：</div></div>
+<div class="example"><span class="question-number example-pill">例 02</span><div class="example-body"><span class="exam-tag">习题 3-3 第 18 题</span></div></div>
+<div class="para"><span class="math">\(\dm{\cosh x=\frac{{\mathrm{e}}^x+{\mathrm{e}}^{-x}}{2}}\)</span> 是偶函数，展开式中只出现偶次项，奇次项自动为 <span class="math">\(0\)</span>，于是 <span class="math">\(2n+1\)</span> 阶展开实际只需写到 <span class="math">\(x^{2n}\)</span>：</div>
 <div class="display-math">\[\cosh x=1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots+\frac{x^{2n}}{(2n)!}+\frac{\cosh\xi}{(2n+2)!}x^{2n+2},\qquad \xi\text{ 介于 }0,x\text{ 之间}.\]</div>
 <div class="para">做题时先用奇偶性确定“哪些系数为 <span class="math">\(0\)</span>”，再只算非零项，可明显降低出错率.</div>
 </div></aside>

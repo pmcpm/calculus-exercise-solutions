@@ -295,7 +295,8 @@
 \begin{gsqconclusion}[5]{递推数列求极限的先猜后证法}
 \gsqpara{对单调有界型递推数列，可“先猜后证”：先设极限存在为 $A$，代入递推式解出候选值，再用数学归纳法证明 $\{x_n\}$ 单调且有界（上界或下界就取 $A$），最后由单调有界准则确认极限存在\gsqstop{} 原理是}
 \gsqdisp{x_{n+1}=\varphi(x_n),\quad \lim_{n\to\infty}x_n=A\ \Longrightarrow\ \gsqblue{A=\varphi(A)},}
-\gsqsuppexample{01}{习题 1-2 第 8 题}{$x_1=\sqrt{2}$，$x_{n+1}=\sqrt{2+x_n}$\gsqstop{} 先解 $A=\sqrt{2+A}$ 得 $A=2$（舍去负根）；再归纳证明 $x_n<2$：$x_1=\sqrt2<2$，设 $x_k<2$，则 $x_{k+1}=\sqrt{2+x_k}<\sqrt{2+2}=2$\gsqstop{}}
+\gsqsuppexample{01}{习题 1-2 第 8 题}{}
+\gsqpara{$x_1=\sqrt{2}$，$x_{n+1}=\sqrt{2+x_n}$\gsqstop{} 先解 $A=\sqrt{2+A}$ 得 $A=2$（舍去负根）；再归纳证明 $x_n<2$：$x_1=\sqrt2<2$，设 $x_k<2$，则 $x_{k+1}=\sqrt{2+x_k}<\sqrt{2+2}=2$\gsqstop{}}
 \gsqpara{单调性同样用归纳法证：$x_2>x_1$，且 $x_k>x_{k-1}$ 时 $x_{k+1}-x_k=\sqrt{2+x_k}-\sqrt{2+x_{k-1}}>0$\gsqstop{} 于是数列单调递增有上界，极限存在，再由递推式取极限得 $A=2$\gsqstop{}}
 \gsqpara{这样“猜极限”与“证有界”互相配合，比原解中利用单调性 $x_n<x_{n+1}$ 去反解 $x_{n+1}<2$ 的写法更直接；习题1-2 第16题（$x_{n+1}=\sqrt{3+2x_n}$，极限 $3$）可完全照搬\gsqstop{}}
 \end{gsqconclusion}

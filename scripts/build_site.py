@@ -422,7 +422,12 @@ class Reader:
                 elif name == "gsqsubcontinuation":
                     extra = "sub-continuation"
                 formula = self.math(values[-1], True, extra_class=extra)
-                out.append(self.sub(values[0], formula, extra_class="sub-disp") if len(values) == 2 else formula)
+                if len(values) == 2:
+                    out.append(self.sub(values[0], formula, extra_class="sub-disp"))
+                elif name == "gsqsolutiondisp" and self.current_supp:
+                    out.append('<div class="supp-solution-head"><span class="solution-pill solution-pill-static">解析</span></div>' + formula)
+                else:
+                    out.append(formula)
             elif name == "gsqintegralrow":
                 (n1, e1, n2, e2), pos = args(src, pos, 4)
                 out.append(
@@ -430,6 +435,16 @@ class Reader:
                     f'<div class="integral-cell"><span class="integral-num">({escape(n1)})</span>'
                     f'<div class="integral-expr">{self.render(e1)}</div></div>'
                     f'<div class="integral-cell"><span class="integral-num">({escape(n2)})</span>'
+                    f'<div class="integral-expr">{self.render(e2)}</div></div>'
+                    "</div>"
+                )
+            elif name == "gsqfactorrow":
+                (n1, e1, n2, e2), pos = args(src, pos, 4)
+                out.append(
+                    '<div class="integral-row factor-row">'
+                    f'<div class="integral-cell factor-cell"><span class="circled">{escape(n1)}</span>'
+                    f'<div class="integral-expr">{self.render(e1)}</div></div>'
+                    f'<div class="integral-cell factor-cell"><span class="circled">{escape(n2)}</span>'
                     f'<div class="integral-expr">{self.render(e2)}</div></div>'
                     "</div>"
                 )
@@ -498,7 +513,11 @@ class Reader:
                 )
             elif name in ("gsqsolutionlead", "gsqsolutionmarknote"):
                 values, pos = args(src, pos, 2 if name == "gsqsolutionlead" else 1)
-                out.append('<div class="para">' + " ".join(self.render(v) for v in values) + "</div>")
+                prefix = '<span class="solution-pill solution-pill-static">解析</span> ' if self.current_supp else ""
+                out.append('<div class="para supp-solution">' + prefix + " ".join(self.render(v) for v in values) + "</div>" if self.current_supp else '<div class="para">' + " ".join(self.render(v) for v in values) + "</div>")
+            elif name == "gsqsolutionmark":
+                if self.current_supp:
+                    out.append('<div class="supp-solution-head"><span class="solution-pill solution-pill-static">解析</span></div>')
             elif name == "gsqsuppexample":
                 (number, attribution, value), pos = args(src, pos, 3)
                 attr_html = f'<span class="exam-tag">{self.render(attribution)}</span>' if attribution.strip() else ""
@@ -614,7 +633,7 @@ class Reader:
             elif name in ("%", "_", "&", "#", "$", "{", "}"):
                 out.append(escape(name))
             elif name not in (
-                "gsqclearwrap", "gsqsolutionmark", "gsqsongfont", "gsqunicodefont", "gsqtitle", "noindent",
+                "gsqclearwrap", "gsqsongfont", "gsqunicodefont", "gsqtitle", "noindent",
                 "centering", "smallskip", "medskip", "bigskip", "raggedright", "relax", "small", "normalsize",
                 "bfseries", "itshape", "hfill", "ignorespaces", "protect", "endgraf", "WFclear",
                 "begingroup", "endgroup",

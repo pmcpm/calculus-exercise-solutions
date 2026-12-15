@@ -22,15 +22,11 @@
 \gsqpara*{\gsqbblue{Case 1.}\ 积分因子只与$x$有关，即$\mu=\mu(x)$的充分必要条件是$\dm{\dfrac{\dfrac{\partial M}{\partial y}-\dfrac{\partial N}{\partial x}}{N}=\psi(x)}$，此时$\mu={\mathrm{e}}^{{\displaystyle \int}\,\psi(x)\mathrm{d}x}$\gsqstop{}}
 \gsqpara*{\gsqbblue{Case 2.}\ 积分因子只与$y$有关，即$\mu=\mu(y)$的充分必要条件是$\dm{\dfrac{\dfrac{\partial M}{\partial y}-\dfrac{\partial N}{\partial x}}{-M}=\varphi(y)}$，此时$\mu={\mathrm{e}}^{{\displaystyle \int}\,\varphi(y)\mathrm{d}y}$\gsqstop{}}
 \gsqpara*{\gsqbblue{Case 3.}\ 其他常见的形如$\mu=\mu(x,y)$的积分因子构造情形：}
-\begin{center}
-\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}p{243bp}@{}p{243bp}@{}}
-{\gsqunicodefont \gsqrefnumcircle{1}} $(x^2+y^2)^{\alpha-1}(x\mathrm{d}x+y\mathrm{d}y)=\mathrm{d}\left[\dfrac{(x^2+y^2)^\alpha}{\alpha}\right]$ & {\gsqunicodefont \gsqrefnumcircle{2}} $\dfrac{x\mathrm{d}x+y\mathrm{d}y}{x^2+y^2}=\mathrm{d}\left[\dfrac{\ln(x^2+y^2)}{2}\right]$\\
-{\gsqunicodefont \gsqrefnumcircle{3}} $k(xy)^{k-1}(y\mathrm{d}x+x\mathrm{d}y)=\mathrm{d}[(xy)^k]$ & {\gsqunicodefont \gsqrefnumcircle{4}} $x^{m-1}y^{n-1}(my\mathrm{d}x+nx\mathrm{d}y)=\mathrm{d}(x^my^n)$\\
-{\gsqunicodefont \gsqrefnumcircle{5}} $\dfrac{x\mathrm{d}y-y\mathrm{d}x}{x^2}=\mathrm{d}\left(\dfrac{y}{x}\right)$ & {\gsqunicodefont \gsqrefnumcircle{6}} $\dfrac{x\mathrm{d}y-y\mathrm{d}x}{y^2}=\mathrm{d}\left(-\dfrac{x}{y}\right)$\\
-{\gsqunicodefont \gsqrefnumcircle{7}} $\dfrac{x\mathrm{d}y-y\mathrm{d}x}{x^2-y^2}=\mathrm{d}\left(\dfrac{1}{2}\ln\left|\dfrac{x+y}{x-y}\right|\right)$ & {\gsqunicodefont \gsqrefnumcircle{8}} $\dfrac{x\mathrm{d}y-y\mathrm{d}x}{x^2+y^2}=\mathrm{d}\left(\arctan\dfrac{y}{x}\right)$\\
-{\gsqunicodefont \gsqrefnumcircle{9}} $\dfrac{x\mathrm{d}y-y\mathrm{d}x}{xy}=\mathrm{d}\left(\ln\left|\dfrac{y}{x}\right|\right)$ & {\gsqunicodefont \gsqrefnumcircle{10}} ${\mathrm{e}}^{mx}y^{n-1}(n\mathrm{d}y+my\mathrm{d}x)=\mathrm{d}({\mathrm{e}}^{mx}y^n)$\\
-\end{tabular}\end{adjustbox}
-\end{center}
+\gsqfactorrow{1}{$(x^2+y^2)^{\alpha-1}(x\mathrm{d}x+y\mathrm{d}y)=\mathrm{d}\left[\dfrac{(x^2+y^2)^\alpha}{\alpha}\right]$}{2}{$\dfrac{x\mathrm{d}x+y\mathrm{d}y}{x^2+y^2}=\mathrm{d}\left[\dfrac{\ln(x^2+y^2)}{2}\right]$}
+\gsqfactorrow{3}{$k(xy)^{k-1}(y\mathrm{d}x+x\mathrm{d}y)=\mathrm{d}[(xy)^k]$}{4}{$x^{m-1}y^{n-1}(my\mathrm{d}x+nx\mathrm{d}y)=\mathrm{d}(x^my^n)$}
+\gsqfactorrow{5}{$\dfrac{x\mathrm{d}y-y\mathrm{d}x}{x^2}=\mathrm{d}\left(\dfrac{y}{x}\right)$}{6}{$\dfrac{x\mathrm{d}y-y\mathrm{d}x}{y^2}=\mathrm{d}\left(-\dfrac{x}{y}\right)$}
+\gsqfactorrow{7}{$\dfrac{x\mathrm{d}y-y\mathrm{d}x}{x^2-y^2}=\mathrm{d}\left(\dfrac{1}{2}\ln\left|\dfrac{x+y}{x-y}\right|\right)$}{8}{$\dfrac{x\mathrm{d}y-y\mathrm{d}x}{x^2+y^2}=\mathrm{d}\left(\arctan\dfrac{y}{x}\right)$}
+\gsqfactorrow{9}{$\dfrac{x\mathrm{d}y-y\mathrm{d}x}{xy}=\mathrm{d}\left(\ln\left|\dfrac{y}{x}\right|\right)$}{10}{${\mathrm{e}}^{mx}y^{n-1}(n\mathrm{d}y+my\mathrm{d}x)=\mathrm{d}({\mathrm{e}}^{mx}y^n)$}
 \gsqpara{实际上，若$M\mathrm{d}x+N\mathrm{d}y=0$为齐次方程，则其有积分因子$\mu=\dfrac{1}{xM+yN}$\gsqstop{} $(xM+yN\neq0)$}
 \end{gsqconclusion}
 \gsqpart{A}

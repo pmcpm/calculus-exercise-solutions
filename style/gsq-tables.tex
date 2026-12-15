@@ -42,3 +42,12 @@
   \par\addvspace{5bp}\noindent
   \makebox[.488\linewidth][l]{\gsq@integralcell{#1}{#2}}\hfill
   \makebox[.488\linewidth][l]{\gsq@integralcell{#3}{#4}}\par}
+
+% 双列积分因子表（补充结论 91）：两列横向基线对齐、列内垂直左对齐。
+\newcommand{\gsq@factorcell}[2]{%
+  \makebox[1.65em][l]{{\gsqunicodefont\gsqrefnumcircle{#1}}}%
+  \adjustbox{max width=\dimexpr.495\linewidth-1.65em\relax}{#2}}
+\newcommand{\gsqfactorrow}[4]{%
+  \par\addvspace{6bp}\noindent
+  \makebox[.505\linewidth][l]{\gsq@factorcell{#1}{#2}}\hfill
+  \makebox[.475\linewidth][l]{\gsq@factorcell{#3}{#4}}\par}

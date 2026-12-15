@@ -133,7 +133,8 @@
 \gsqpara{求参数方程 $x=x(t)$，$y=y(t)$ 确定的函数的二阶导数时，记住“先对 $t$ 求导、再除以 $x'$”即可：设 $x=x(t)$，$y=y(t)$ 二阶可导，且 $x'(t)\neq0$，记 $y'=\dm{\frac{\mathrm{d}y}{\mathrm{d}t}}$，$x'=\dm{\frac{\mathrm{d}x}{\mathrm{d}t}}$，则}
 \gsqdisp{\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{y'}{x'}\,,\qquad \frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{1}{x'}\cdot\frac{\mathrm{d}}{\mathrm{d}t}\Bigl(\frac{y'}{x'}\Bigr)=\gsqblue{\frac{y''x'-y'x''}{(x')^3}}\gsqstop{}}
 \gsqpara{也就是说：二阶导数等于“$\dm{\frac{\mathrm{d}}{\mathrm{d}t}\Bigl(\frac{\mathrm{d}y}{\mathrm{d}x}\Bigr)}$ 再除以 $x'$”，展开后分子是 $y''x'-y'x''$、分母是 $(x')^3$\gsqstop{}}
-\gsqsuppexample{01}{总习题二 第 6(1) 题}{$x=a\cos^3\theta$，$y=a\sin^3\theta$\gsqstop{} 由 $x'=-3a\cos^2\theta\sin\theta$，$y'=3a\sin^2\theta\cos\theta$ 得 $\dm{\frac{\mathrm{d}y}{\mathrm{d}x}=-\tan\theta}$；再按“先对 $\theta$ 求导、再除以 $x'$”计算，得}
+\gsqsuppexample{01}{总习题二 第 6(1) 题}{}
+\gsqpara{$x=a\cos^3\theta$，$y=a\sin^3\theta$\gsqstop{} 由 $x'=-3a\cos^2\theta\sin\theta$，$y'=3a\sin^2\theta\cos\theta$ 得 $\dm{\frac{\mathrm{d}y}{\mathrm{d}x}=-\tan\theta}$；再按“先对 $\theta$ 求导、再除以 $x'$”计算，得}
 \gsqdisp{\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{-\sec^2\theta\,\mathrm{d}\theta}{-3a\cos^2\theta\sin\theta\,\mathrm{d}\theta}=\frac{\sec^4\theta\csc\theta}{3a}\gsqstop{}}
 \gsqnotice{分子中 $x''$、$y''$ 都是对 $t$（这里是 $\theta$）求导，不要与对 $x$ 求导混淆；$x'=0$ 的点处公式失效，需回到导数定义讨论\gsqstop{}}
 \end{gsqconclusion}
