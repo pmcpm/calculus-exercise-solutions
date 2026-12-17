@@ -146,16 +146,20 @@
 \par\gsqclearwrap
 \end{gsqsubflow}
 \begin{gsqconclusion}[34]{变限积分阶的估计}
-\gsqpara{只知道被积函数和上限函数的阶数时，可以先估计变限积分的大小\gsqstop{} 这里 $m>0$、$n>-1$，被积函数在相应区间内可积\gsqstop{}}
+\gsqpara{在比较变限积分的无穷小阶数或求其等价无穷小时，可以直接由被积函数和上限函数的等价无穷小快速得到结果，不必反复求导\gsqstop{}}
+\gsqpara{设 $x\to 0^+$ 时，$\varphi(x)\sim ax^m$（$a>0$，$m>0$），$t\to 0^+$ 时，$f(t)\sim bt^n$（$b\neq 0$，$n>-1$），且 $f$ 在零点右侧连续，则当 $x\to 0^+$ 时，}
 \begin{gsqbox}
-\gsqdisp{\text{若 }\varphi(x)=O(|x|^{m}),\quad f(t)=O(|t|^{n}),\quad\text{则 }\int_{0}^{\varphi(x)}f(t)\,\mathrm{d}t=O\!\left(|x|^{m(n+1)}\right).}
+\gsqdisp{\int_0^{\varphi(x)}f(t)\,\mathrm{d}t\sim\frac{ba^{n+1}}{n+1}x^{m(n+1)}\gsqstop{}}
 \end{gsqbox}
-\gsqpara{由大 $O$ 的定义，在零点附近可取常数 $C_1,C_2>0$，使 $|\varphi(x)|\leqslant C_1|x|^m$，$|f(t)|\leqslant C_2|t|^n$\gsqstop{} 于是}
-\gsqdisp{\left|\int_0^{\varphi(x)}f(t)\,\mathrm{d}t\right|\leqslant C_2\int_0^{|\varphi(x)|}u^n\,\mathrm{d}u
-=\frac{C_2}{n+1}|\varphi(x)|^{n+1}\leqslant\frac{C_2 C_1^{n+1}}{n+1}|x|^{m(n+1)}.}
-\gsqnotice{大 $O$ 只给出上界，不能直接断言商趋于非零常数\gsqstop{} 若要确定等价无穷小，还需找出首个非零项\gsqstop{}}
+\gsqpara{特别地，若只记无系数形式（$\varphi(x)\sim x^m$，$f(t)\sim t^n$），则有 $\dm{\int_0^{\varphi(x)}f(t)\,\mathrm{d}t\sim\frac{1}{n+1}x^{m(n+1)}}$，可见变限积分的阶数就是\textbf{（被积函数阶数 $+1$）$\times$ 上限阶数}\gsqstop{}}
+\gsqproof{先把上限记为 $u$\gsqstop{} 当 $u\to 0^+$ 时，由 $n>-1$ 可知分子 $\dm{\int_0^u f(t)\,\mathrm{d}t\to 0}$、分母 $\dm{\frac{b}{n+1}u^{n+1}\to 0}$，由洛必达法则得}
+\gsqdisp{\lim_{u\to 0^+}\frac{\displaystyle \int_0^u f(t)\,\mathrm{d}t}{\dfrac{b}{n+1}u^{n+1}}=\lim_{u\to 0^+}\frac{f(u)}{bu^n}=1,}
+\gsqpara{即 $u\to 0^+$ 时有 $\dm{\int_0^u f(t)\,\mathrm{d}t\sim\frac{b}{n+1}u^{n+1}}$\gsqstop{} 再令 $u=\varphi(x)$，由于 $x\to 0^+$ 时 $\varphi(x)\sim ax^m\to 0^+$，代入即得}
+\gsqdisp{\int_0^{\varphi(x)}f(t)\,\mathrm{d}t\sim\frac{b}{n+1}[\varphi(x)]^{n+1}\sim\frac{ba^{n+1}}{n+1}x^{m(n+1)}\gsqstop{}}
+\gsqnotice{实战时直接把被积函数和积分上限都换成各自的等价无穷小再积分即可（且当 $m,n$ 为整数时，对 $x\to 0$ 双侧同样成立）\gsqstop{} 但若积分上下限均含 $x$（形如 $\dm{\int_{\psi(x)}^{\varphi(x)}f(t)\,\mathrm{d}t}$），拆成 $\dm{\int_0^{\varphi(x)}-\int_0^{\psi(x)}}$ 后如果两项同阶且首项相消，则不能直接用等价无穷小相减，需改用泰勒展开或洛必达法则\gsqstop{}}
 \gsqpara{阶的运算规则可参考\gsqsuppref{21}\gsqstop{}}
-\gsqsuppexample{01}{习题 4-3 第 1(3) 题}{当 $x\to0$ 时，}
+\gsqsuppexample{01}{习题 4-3 第 1(3) 题}{}
+\gsqpara{当 $x\to0$ 时，}
 \gsqpara{对于 $\alpha$，$\cos t^2\sim1$，所以 $\alpha\sim x$，是 1 阶无穷小；}
 \gsqpara{对于 $\beta$，$\tan\sqrt{t}\sim t^{1/2}$，上限为 $x^2$，所以 $\beta\sim\dfrac23|x|^3$，是 3 阶无穷小；}
 \gsqpara{对于 $\gamma$，$\sin t^3\sim t^3$，上限为 $\sqrt{x}$，所以 $\gamma\sim\dfrac14x^2$，是 2 阶无穷小\gsqstop{}}
