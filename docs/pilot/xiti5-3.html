@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 5-3 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+<!-- local-study:begin --><link rel="stylesheet" href="study-dock.css"><!-- local-study:end --><link rel="stylesheet" href="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.js?v=e94d60a381"></script><meta name="robots" content="noindex, nofollow"></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        <a href="calculus-exercises-a4.pdf" target="_blank" rel="noopener">在线 PDF</a>
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter"><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter" open><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html" aria-current="page">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 5 章 无穷级数</p><h1>习题 5-3</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 5 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">本节主要介绍的部分可以分为两个板块：函数项级数、有关幂级数的性质和运算. 在函数项级数中，要厘清一些概念的定义，如发散点、发散域、收敛点、收敛域、和函数、余项.</div></div></section>
+<div class="indentpara"><span class="gsqred">幂级数是第五章无穷级数经常考察的部分</span>，需要熟悉本章内容，如：Abel 定理、收敛半径、比值审敛法、根值审敛法——这一部分是用来计算幂级数的收敛域和收敛半径的；幂级数的运算考察较少；和函数的性质——连续性、可微性、可积性，<span class="gsqred">可微性和可积性考察较多</span>，用于一些幂级数变种级数的和函数的求解.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 在求解收敛半径时，需要注意收敛域端点处是否收敛，一般来说，<span class="gsqred">端点处需要单独讨论.</span></div></div>
+<div class="indentpara">函数项级数的比值审敛法和根值审敛法与数项级数相同，可以联想记忆运用. 但是，针对函数项级数的比值审敛法和根值审敛法的判断，要求函数项级数各项系数不等于 0. 面对有函数项级数系数有 0 的这种情况时，我们可以<span class="gsqred">利用推导比值审敛法和根值审敛法的方式求解收敛半径.</span>下面的例题中会有体现.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 设幂级数的收敛中心是 <span class="math">\(x_0\)</span>.若它在 <span class="math">\(x_1\)</span> 处收敛，则当 <span class="math">\(|x-x_0|&lt;|x_1-x_0|\)</span> 时绝对收敛.端点仍要单独判断.</div></div>
+<br>
+<aside class="conclusion" id="supp-48"><div class="conclusion-head"><h3>补充结论 48：Cauchy 乘积求解级数的和</h3><a class="back-to-loc" href="conclusions.html#loc-48">返回目录</a></div><div class="conclusion-body">
+<div class="para">部分级数的和无法直接求解，有一类题型就是利用 Cauchy 乘积求解级数的和.</div>
+
+<div class="para"><span class="gsqred"><strong class="textbf">Cauchy 乘积：(绝对收敛级数的乘法)</strong></span></div>
+<div class="para">设级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}u_{n}}\)</span> 和 <span class="math">\(\dm{\sum_{n=1}^{\infty}v_{n}}\)</span> 都绝对收敛，其和分别为 <span class="math">\(s\)</span> 和 <span class="math">\(\sigma\)</span>，则它们的柯西乘积：</div>
+<div class="display-math">\[u_{1}v_{1}+(u_{1}v_{2}+u_{2}v_{1})+(u_{1}v_{3}+u_{2}v_{2}+u_{3}v_{1})+\cdots+(u_{1}v_{n}+u_{2}v_{n-1}+\ldots+u_{n}v_{1})+\cdots\]</div>
+<div class="para">也是绝对收敛的，且其和为 <span class="math">\(s\sigma\)</span>.</div>
+
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">Cauchy 乘积</span>求级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}\left(1+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{n}\right)x^{n}}\)</span> 的收敛半径及和函数.</div></div>
+<div class="para">设 <span class="math">\(\dm{a_{n}=1+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{n}}\)</span>，由于 <span class="math">\(\dm{1&lt;\sqrt[n]{a_{n}}&lt;\sqrt[n]{n}\to1\,,\ n\to\infty}\)</span>，故 <span class="math">\(\dm{\rho=\lim_{n\to\infty}\sqrt[n]{a_{n}}=1}\)</span>，<span class="math">\(\dm{r=\frac{1}{\rho}=1}\)</span>.</div>
+<div class="display-math">\[\frac{1}{1-x}=\sum_{n=0}^{\infty}x^{n}=1+x+x^{2}+x^{3}+\cdots\,,\ |x|&lt;1\qquad\ln\frac{1}{1-x}=x+\frac{1}{2}x^{2}+\frac{1}{3}x^{3}+\ldots=\sum_{n=1}^{\infty}\frac{1}{n}x^{n}\,,\ |x|&lt;1\]</div>
+<div class="para">而且 <span class="math">\(\dm{\sum_{n=0}^{\infty}x^{n}}\)</span>，<span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{1}{n}x^{n}}\)</span> 均为绝对收敛，故根据 Cauchy 乘积：</div>
+<div class="display-math">\[\begin{array}{ccccc}
+1\cdot x &amp; 1\cdot\frac{1}{2}x^{2} &amp; 1\cdot\frac{1}{3}x^{3} &amp; 1\cdot\frac{1}{4}x^{4} &amp; \cdots\\
+x\cdot x &amp; x\cdot\frac{1}{2}x^{2} &amp; x\cdot\frac{1}{3}x^{3} &amp; x\cdot\frac{1}{4}x^{4} &amp; \cdots\\
+x^{2}\cdot x &amp; x^{2}\cdot\frac{1}{2}x^{2} &amp; x^{2}\cdot\frac{1}{3}x^{3} &amp; x^{2}\cdot\frac{1}{4}x^{4} &amp; \cdots\\
+x^{3}\cdot x &amp; x^{3}\cdot\frac{1}{2}x^{2} &amp; x^{3}\cdot\frac{1}{3}x^{3} &amp; x^{3}\cdot\frac{1}{4}x^{4} &amp; \cdots\\
+\vdots &amp; \vdots &amp; \vdots &amp; \vdots &amp; \ddots
+\end{array}\]</div>
+<div class="para">根据观察发现，从右上至左下斜对角线上的 <span class="math">\(x\)</span> 次数相同，故按照对角线进行整合，可得：</div>
+<div class="display-math">\[\frac{1}{1-x}\ln\frac{1}{1-x}=\sum_{n=0}^{\infty}x^{n}\cdot\sum_{n=1}^{\infty}\frac{1}{n}x^{n}=\sum_{n=1}^{\infty}\left(1+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{n}\right)x^{n}\,,\ |x|&lt;1.\]</div>
+</div></aside>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">求下列幂级数的收敛域.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=1}^{\infty}(-1)^{n}\frac{x^{n}}{n^{2}+n}}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=1}^{\infty}\frac{x^{n}}{(2n)!!}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=1}^{\infty}2^{n}(x+1)^{2n}}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=2}^{\infty}\frac{n!}{a^{n^{2}}}x^{n}}\quad(a\neq 0)\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=1}^{\infty}\frac{(x+1)^{n}}{n^{p}}}\quad(p&gt;0)\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=1}^{\infty}\left[\frac{3+(-1)^{n}}{n}\right]^{n}x^{n}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=1}^{\infty}(-1)^{n}\frac{x^{3n}}{2^{n}\cdot n}}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">求解幂级数的收敛域的一般步骤：确定收敛域中心，求解收敛半径，判断端点敛散性</div>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">由于 <span class="math">\(a_{n}=(-1)^{n}\frac{1}{n^{2}+n}\)</span>，<span class="math">\(\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\left|-\frac{n^{2}+n}{(n+1)^{2}+n+1}\right|=1}\)</span>，故 <span class="math">\(r=\frac{1}{\rho}=1\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para">故幂级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}(-1)^{n}\frac{x^{n}}{n^{2}+n}}\)</span> 收敛半径为 1，下面判断端点处的敛散性.</div>
+<div class="para">i. 当 <span class="math">\(x=1\)</span> 时，级数为 <span class="math">\(\dm{\sum_{n=1}^{\infty}(-1)^{n}\frac{1}{n^{2}+n}}\)</span>；由莱布尼兹审敛法，该级数收敛；</div>
+<div class="para">ii. 当 <span class="math">\(x=-1\)</span> 时，级数为 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{1}{n^{2}+n}}\)</span>；由比较审敛法的极限形式，该级数收敛；</div>
+<div class="para">综上，幂级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}(-1)^{n}\frac{x^{n}}{n^{2}+n}}\)</span> 的收敛域为 <span class="math">\([-1,1]\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">由于 <span class="math">\(a_{n}=\frac{1}{(2n)!!}\)</span>，<span class="math">\(\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\left|\frac{(2n)!!}{(2n+2)!!}\right|=\lim_{n\to\infty}\left|\frac{1}{2n+2}\right|=0}\)</span>，</div></div>
+<div class="subflow">
+<div class="para">所以 <span class="math">\(r=\frac{1}{\rho}=+\infty\)</span>. 故幂级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{x^{n}}{(2n)!!}}\)</span> 的收敛域为 <span class="math">\((-\infty,+\infty)\)</span>.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 若 <span class="math">\(r=\infty\)</span>，这种情况下无需检验端点是否收敛，因为收敛域一定是开区间.</div></div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">这里含有 <span class="math">\(n\)</span> 次方，令 <span class="math">\(t=(x+1)^2\)</span>，用根值审敛法较为简单：<span class="math">\(\dm{\rho=\lim_{n\to\infty}\sqrt[n]{|2^{n}|}=2\Rightarrow R=\frac{1}{\rho}=\frac{1}{2}}\)</span>.</div></div>
+<div class="subflow">
+<div class="para">进而就有 <span class="math">\(\dm{|t|=|(x+1)^{2}|&lt;\frac{1}{2}\Rightarrow-1-\frac{\sqrt{2}}{2}&lt;x&lt;-1+\frac{\sqrt{2}}{2}}\)</span>.</div>
+<div class="para">下面判断端点值的敛散性. 当 <span class="math">\(x=-1\pm\frac{\sqrt{2}}{2}\)</span> 时，级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}2^{n}\left(\pm\frac{\sqrt{2}}{2}\right)^{2n}=\sum_{n=1}^{\infty}1}\)</span> 发散.</div>
+<div class="para">综上，收敛域为 <span class="math">\(\dm{\left(-1-\frac{\sqrt{2}}{2},-1+\frac{\sqrt{2}}{2}\right)}\)</span>.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 本题的级数只含有 <span class="math">\(x+1\)</span> 的偶数次幂，奇数次幂的系数都是 <span class="math">\(0\)</span>，不能直接套用定理 3.2 和定理 3.3 中的系数公式. 令 <span class="math">\(t=(x+1)^2\)</span>，这就化为了求幂级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}2^nt^n}\)</span> 的收敛域问题.</div></div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">由于 <span class="math">\(a_{n}=\frac{n!}{a^{n^{2}}}\)</span>，<span class="math">\(\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\left|\frac{(n+1)!}{a^{(n+1)^{2}}}\cdot\frac{a^{n^{2}}}{n!}\right|=\lim_{n\to\infty}\left|\frac{n+1}{a^{2n+1}}\right|}\)</span>，</div></div>
+<div class="subflow">
+<div class="para">i. 当 <span class="math">\(|a|&gt;1\)</span> 时，<span class="math">\(\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\frac{n+1}{|a|^{2n+1}}=0}\)</span>，<span class="math">\(r=\frac{1}{\rho}=+\infty\)</span>，收敛域为 <span class="math">\((-\infty,+\infty)\)</span>；</div>
+<div class="para">ii. 当 <span class="math">\(|a|\leqslant1\)</span> 时，<span class="math">\(\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\frac{n+1}{|a|^{2n+1}}=\infty}\)</span>，<span class="math">\(r=\frac{1}{\rho}=0\)</span>，收敛域为 <span class="math">\(\{0\}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(a_{n}=\frac{1}{n^{p}}\)</span>，<span class="math">\(\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\left|\frac{n^{p}}{(n+1)^{p}}\right|=\lim_{n\to\infty}\left|\left(\frac{n}{n+1}\right)^{p}\right|=1}\)</span>，<span class="math">\(r=\frac{1}{\rho}=1\)</span>.</div></div>
+<div class="subflow">
+<div class="para">由于幂级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{(x+1)^{n}}{n^{p}}(p&gt;0)}\)</span> 的收敛中心为 <span class="math">\(-1\)</span>，故收敛区间为 <span class="math">\((-2,0)\)</span>.</div>
+<div class="para">i. 当 <span class="math">\(x=0\)</span> 时，级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{1}{n^{p}}}\)</span>：当 <span class="math">\(p&gt;1\)</span> 时，级数收敛；当 <span class="math">\(0&lt;p\leqslant1\)</span> 时，级数发散.</div>
+<div class="para">ii. 当 <span class="math">\(x=-2\)</span> 时，级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n}}{n^{p}}}\)</span>：由莱布尼茨审敛法，级数收敛.</div>
+<div class="para">综上，当 <span class="math">\(p&gt;1\)</span> 时，收敛域为 <span class="math">\([-2,0]\)</span>；当 <span class="math">\(0&lt;p\leqslant1\)</span> 时，收敛域为 <span class="math">\([-2,0)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content">由于 <span class="math">\(a_{n}=\left[\frac{3+(-1)^{n}}{n}\right]^{n}\)</span>，<span class="math">\(\dm{\rho=\lim_{n\to\infty}\sqrt[n]{\left[\frac{3+(-1)^{n}}{n}\right]^{n}}=\lim_{n\to\infty}\frac{3+(-1)^{n}}{n}=0}\)</span>，<span class="math">\(r=\frac{1}{\rho}=+\infty\)</span></div></div>
+<div class="subflow">
+<div class="para">故级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}\left[\frac{3+(-1)^{n}}{n}\right]^{n}x^{n}}\)</span> 的收敛域为 <span class="math">\((-\infty,+\infty)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content">令 <span class="math">\(t=x^{3}\)</span>，则接下来相当于考察标准幂级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n}}{2^{n}\cdot n}t^{n}}\)</span> 的敛散性.</div></div>
+<div class="subflow">
+<div class="display-math">\[\rho=\lim_{n\to\infty}\left|\frac{\frac{(-1)^{n+1}}{2^{n+1}\cdot(n+1)}}{\frac{(-1)^{n}}{2^{n}\cdot n}}\right|=\frac{1}{2}\lim_{n\to\infty}\frac{n}{n+1}=\frac{1}{2}\Rightarrow R=\frac{1}{\rho}=2.\text{于是 }|x^{3}|&lt;2\Rightarrow-\sqrt[3]{2}&lt;x&lt;\sqrt[3]{2}.\]</div>
+<div class="para">接下来考察端点的敛散性.</div>
+<div class="para">i. 当 <span class="math">\(x=\sqrt[3]{2}\)</span> 时，由莱布尼兹审敛法，级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n}}{n}}\)</span> 收敛；</div>
+<div class="para">ii. 当 <span class="math">\(x=-\sqrt[3]{2}\)</span> 时，级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{1}{n}}\)</span> 为调和级数，发散.</div>
+<div class="para">综上所述，级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}(-1)^{n}\frac{x^{3n}}{2^{n}\cdot n}}\)</span> 的收敛域为 <span class="math">\(\bigl(-\sqrt[3]{2},\sqrt[3]{2}\bigr]\)</span>.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 本题的注意事项同 (3). 这里 <span class="math">\(x\)</span> 的幂次都是 <span class="math">\(3\)</span> 的倍数，故令 <span class="math">\(t=x^3\)</span>.</div></div>
+
+</div>
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">求下列级数的和函数.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=0}^{\infty}x^{2}\mathrm{e}^{-nx}}\quad(x&gt;0)\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=1}^{\infty}nx^{n+1}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=1}^{\infty}(-1)^{n+1}\frac{x^{2n-1}}{2n-1}}\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=1}^{\infty}\frac{x^{n-1}}{2^{n}\cdot n}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=1}^{\infty}\frac{x^{n+1}}{(n+1)n}}\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=0}^{\infty}(2^{n+1}-1)x^{n}}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">求解级数的和函数需要利用和函数的性质：连续性、可微性、可积性.</div>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\sum_{n=0}^{\infty}x^{2}{\mathrm{e}}^{-nx}=x^{2}\sum_{n=0}^{\infty}({\mathrm{e}}^{-x})^{n}=\begin{cases}x^{2}\cdot\dfrac{1}{1-{\mathrm{e}}^{-x}},&amp;x&gt;0\\0,&amp;x=0\end{cases}.}\)</span></div></div>
+
+<div class="subflow">
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 题干明明都给了 <span class="math">\(x&gt;0\)</span>，不太理解为啥书后答案还讨论 <span class="math">\(x=0\)</span>，不讨论应该也行.</div></div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">由于 <span class="math">\(\dm{\rho=\lim_{n\to\infty}\left|\frac{n+1}{n}\right|=1}\)</span>，<span class="math">\(r=\frac{1}{\rho}=1\)</span>，故收敛区间为 <span class="math">\((-1,1)\)</span>.</div></div>
+<div class="subflow">
+<div class="para">易知当 <span class="math">\(x=\pm1\)</span> 时，级数一般项不收敛到 <span class="math">\(0\)</span>，不满足收敛的必要条件.</div>
+<div class="display-math">\[\begin{aligned}\sum_{n=1}^{\infty}nx^{n+1}&amp;=\sum_{n=1}^{\infty}(n+2)x^{(n+1)}-2\sum_{n=1}^{\infty}x^{n+1}=\sum_{n=1}^{\infty}(x^{(n+2)})&#x27;-\frac{2x^{2}}{1-x}\\&amp;=\left(\sum_{n=1}^{\infty}x^{(n+2)}\right)&#x27;-\frac{2x^{2}}{1-x}=\left(\frac{x^{3}}{1-x}\right)&#x27;-\frac{2x^{2}}{1-x}=\frac{x^{2}}{(1-x)^{2}}.\end{aligned}\]</div>
+<div class="para">综上，<span class="math">\(\dm{\sum_{n=1}^{\infty}nx^{n+1}=\frac{x^{2}}{(1-x)^{2}}}\)</span>，<span class="math">\(x\in(-1,1)\)</span>.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 可以先求级数的和，再根据级数的和与求和的步骤，确认端点和间断点的取值.</div></div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">由于 <span class="math">\(\dm{\lim_{n\to\infty}\left|\frac{(-1)^{n+2}\frac{x^{2n+1}}{2n+1}}{(-1)^{n+1}\frac{x^{2n-1}}{2n-1}}\right|=x^{2}&lt;1}\)</span>，所以 <span class="math">\(-1&lt;x&lt;1\)</span>.</div></div>
+<div class="subflow">
+<div class="display-math">\[\sum_{n=1}^{\infty}(-1)^{n+1}\frac{x^{2n-1}}{2n-1}=\sum_{n=1}^{\infty}\int_{0}^{x}(-x^{2})^{n-1}\mathrm{d}x=\int_{0}^{x}\sum_{n=1}^{\infty}(-x^{2})^{n-1}\mathrm{d}x=\int_{0}^{x}\frac{1}{1+x^{2}}\mathrm{d}x=\arctan x\]</div>
+<div class="para">综上，<span class="math">\(\dm{\sum_{n=1}^{\infty}(-1)^{n+1}\frac{x^{2n-1}}{2n-1}=\int_{0}^{x}\frac{1}{1+x^{2}}\mathrm{d}x=\arctan x}\)</span>，<span class="math">\(x\in[-1,1]\)</span></div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">由于 <span class="math">\(\dm{\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_{n}}\right|=\lim_{n\to\infty}\left|\frac{2^{n}\cdot n}{2^{n+1}(n+1)}\right|=\frac{1}{2}}\)</span>，<span class="math">\(r=\frac{1}{\rho}=2\)</span>.</div></div>
+<div class="subflow">
+<div class="para">当 <span class="math">\(x\neq0\)</span> 时，<span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{x^{n-1}}{2^{n}\cdot n}=\frac{1}{x}\sum_{n=1}^{\infty}\left(\frac{x}{2}\right)^{n}\frac{1}{n}=\frac{1}{2x}\sum_{n=1}^{\infty}\int_{0}^{x}\left(\frac{t}{2}\right)^{n-1}\mathrm{d}t=\frac{1}{2x}\int_{0}^{x}\frac{1}{1-\frac{t}{2}}\mathrm{d}t=-\frac{1}{x}\cdot\ln\left(1-\frac{x}{2}\right)}\)</span></div>
+<div class="para">当 <span class="math">\(x=0\)</span> 时，<span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{x^{n-1}}{2^{n}\cdot n}=\sum_{n=1}^{\infty}\frac{0^{n-1}}{2^{n}\cdot n}=\frac{0^{0}}{2^{1}\cdot1}+\frac{0^{2-1}}{2^{2}\cdot2}+\cdots=\frac{1}{2}}\)</span></div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 计算幂级数在展开中心的值时，常数项中的零次幂按 <span class="math">\(1\)</span> 处理.</div></div>
+<div class="para">也可以这样计算 <span class="math">\(s(0)\)</span>：由幂级数和函数的连续性可知，<span class="math">\(\dm{s(0)=-\lim_{x\to0}\frac{\ln\left(1-\frac{x}{2}\right)}{x}=\frac{1}{2}}\)</span>.</div>
+<div class="para"><span class="math">\(x=-2\)</span> 时为交错级数，由莱布尼茨审敛法易知收敛；<span class="math">\(x=2\)</span> 时为调和级数，易知发散. 因此收敛域为 <span class="math">\([-2,2)\)</span>.</div>
+<div class="para">综上，<span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{x^{n-1}}{2^{n}\cdot n}=\begin{cases}-\frac{1}{x}\cdot\ln\left(1-\frac{x}{2}\right),&amp;x\in[-2,0)\cup(0,2)\\\frac{1}{2},&amp;x=0\end{cases}}\)</span></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 有的同学可能想用逐项求导，即下面的方法：</div></div>
+<div class="display-math">\[\sum_{n=1}^{\infty}\frac{x^{n-1}}{2^{n}\cdot n}=\frac{1}{x}\sum_{n=1}^{\infty}\frac{x^{n}}{2^{n}\cdot n}\,,\quad s_{1}(x)\coloneqq \sum_{n=1}^{\infty}\frac{x^{n}}{2^{n}\cdot n}\,,\quad\frac{\mathrm{d}s_{1}(x)}{\mathrm{d}x}=\sum_{n=1}^{\infty}\frac{x^{n-1}}{2^{n}}=\frac{1}{x}\sum_{n=1}^{\infty}\left(\frac{x}{2}\right)^{n}=\frac{1}{2-x}\]</div>
+<div class="para">那么就有 <span class="math">\(s_{1}(x)=-\ln(2-x)\)</span>，于是 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{x^{n-1}}{2^{n}\cdot n}=\frac{1}{x}s_{1}(x)=-\frac{\ln(2-x)}{x}}\)</span>.</div>
+<div class="para">结果发现和答案不太一样. 这是因为，由幂级数和函数的连续性，这里和函数在 <span class="math">\(x=0\)</span> 处的定义，即 <span class="math">\(\dm{s(0)=-\lim_{x\to0}\frac{\ln(2-x)}{x}}\)</span> 必须存在，但逐项求导得到的和函数的这个极限是不存在的，本质原因是因为解 <span class="math">\(\dm{\frac{\mathrm{d}s_{1}(x)}{\mathrm{d}x}=\frac{1}{2-x}}\)</span> 这个微分方程时，忽略了待定系数 <span class="math">\(C\)</span>. 实际上，这个微分方程的解应为 <span class="math">\(s_{1}(x)=-\ln(2-x)+C\)</span>. 这里的 <span class="math">\(C\)</span> 不同于不定积分的任意常数，微分方程的 <span class="math">\(C\)</span> 是一个待定系数.</div>
+<div class="para">由于我们知道 <span class="math">\(\dm{s(0)=\frac{0^{0}}{2^{1}\cdot1}+\frac{0^{2-1}}{2^{2}\cdot2}+\cdots=\frac{1}{2}}\)</span>，所以这里我们实际上可以求出待定系数 <span class="math">\(C\)</span>，即</div>
+<div class="display-math">\[\lim_{x\to0}\frac{-\ln(2-x)+C}{x}=\frac{1}{2}\Rightarrow C=\ln2.\]</div>
+<div class="para">因此，正确的和函数 <span class="math">\((x\neq0)\)</span> 应该为</div>
+<div class="display-math">\[s(x)=-\frac{\ln(2-x)-\ln2}{x}=-\frac{\ln\left(1-\frac{x}{2}\right)}{x}\]</div>
+<div class="para">这样就和答案一致了.</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content">由于 <span class="math">\(a_{n}=\frac{1}{n(n+1)}\)</span>，<span class="math">\(\dm{\rho=\lim_{n\to\infty}\frac{n+1}{n+2}=1}\)</span>，<span class="math">\(r=\frac{1}{\rho}=1\)</span>，故收敛区间 <span class="math">\((-1,1)\)</span>.</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}\sum_{n=1}^{\infty}\frac{x^{n+1}}{n(n+1)}&amp;=\sum_{n=1}^{\infty}\int_{0}^{x}\frac{t^{n}}{n}\mathrm{d}t=\int_{0}^{x}\sum_{n=1}^{\infty}\frac{t^{n}}{n}\mathrm{d}t=\int_{0}^{x}\sum_{n=1}^{\infty}\left(\int_{0}^{t}y^{n-1}\mathrm{d}y\right)\mathrm{d}t=\int_{0}^{x}\int_{0}^{t}\sum_{n=1}^{\infty}y^{n-1}\mathrm{d}y\mathrm{d}t\\&amp;=\int_{0}^{x}\int_{0}^{t}\frac{1}{1-y}\mathrm{d}y\mathrm{d}t=\int_{0}^{x}-\ln(1-t)\mathrm{d}t=x+(1-x)\ln(1-x).\end{aligned}\]</div>
+<div class="para">当 <span class="math">\(x=1\)</span> 时，<span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{x^{n+1}}{n(n+1)}=\sum_{n=1}^{\infty}\frac{1}{n(n+1)}=\sum_{n=1}^{\infty}\frac{1}{n}-\frac{1}{n+1}=1}\)</span>.</div>
+<div class="para">综上，<span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{x^{n+1}}{n(n+1)}=\begin{cases}x+(1-x)\ln(1-x),&amp;x\in[-1,1)\\1,&amp;x=1\end{cases}}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content">由于 <span class="math">\(a_{n}=2^{n+1}-1\)</span>，<span class="math">\(\dm{\rho=\lim_{n\to\infty}\frac{2^{n+2}-1}{2^{n+1}-1}=2}\)</span>，<span class="math">\(r=\frac{1}{\rho}=\frac{1}{2}\)</span>，收敛区间 <span class="math">\(\left(-\frac{1}{2},\frac{1}{2}\right)\)</span>.</div></div>
+<div class="subflow">
+<div class="display-math">\[\sum_{n=0}^{\infty}(2^{n+1}-1)x^{n}=2\sum_{n=0}^{\infty}(2x)^{n}-\sum_{n=0}^{\infty}x^{n}=\frac{2}{1-2x}-\frac{1}{1-x}\,,\ x\in\left(-\frac{1}{2},\frac{1}{2}\right)\]</div>
+<div class="para">当 <span class="math">\(x=-\frac{1}{2}\)</span> 时，<span class="math">\(\dm{\sum_{n=0}^{\infty}(2^{n+1}-1)x^{n}=2\sum_{n=0}^{\infty}(-1)^{n}-\sum_{n=0}^{\infty}\left(-\frac{1}{2}\right)^{n}=2\sum_{n=0}^{\infty}(-1)^{n}-\frac{2}{3}}\)</span>，发散；</div>
+<div class="para">当 <span class="math">\(x=\frac{1}{2}\)</span> 时，<span class="math">\(\dm{\sum_{n=0}^{\infty}(2^{n+1}-1)x^{n}=2\sum_{n=0}^{\infty}1-\sum_{n=0}^{\infty}\left(\frac{1}{2}\right)^{n}=2\sum_{n=0}^{\infty}1-2}\)</span>，发散.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 发散 - 收敛 = 发散</div></div>
+
+</div>
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+
+<article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">求下列级数的收敛域.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=1}^{\infty}\frac{x^{n}}{1+x^{2n}}}\)</span>；</div></div></li><li><div class="sub"><span id="q-3-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=1}^{\infty}\arctan\frac{2x}{x^{2}+n^{3}}}\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 根值审敛法和比值审敛法的特殊运用，需要重点学习.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">由于 <span class="math">\(\dm{\lim_{n\to\infty}\left|\frac{u_{n+1}}{u_{n}}\right|=\lim_{n\to\infty}\left|\frac{\frac{x^{n+1}}{1+x^{2n+2}}}{\frac{x^{n}}{1+x^{2n}}}\right|=\lim_{n\to\infty}\left|x\cdot\frac{1+x^{2n}}{1+x^{2n+2}}\right|}\)</span>，</div></div>
+
+<div class="subflow">
+<div class="para">故当 <span class="math">\(|x|&gt;1\)</span> 时，<span class="math">\(\dm{\lim_{n\to\infty}\left|x\cdot\frac{1+x^{2n}}{1+x^{2n+2}}\right|=\left|\frac{1}{x}\right|&lt;1}\)</span>；当 <span class="math">\(|x|&lt;1\)</span> 时，<span class="math">\(\dm{\lim_{n\to\infty}\left|x\cdot\frac{1+x^{2n}}{1+x^{2n+2}}\right|=|x|&lt;1}\)</span>.</div>
+<div class="para">即当 <span class="math">\(|x|\neq1\)</span> 时，<span class="math">\(\dm{\lim_{n\to\infty}\left|\frac{u_{n+1}}{u_{n}}\right|&lt;1}\)</span>，符合比值判别法要求，均为收敛区间.</div>
+<div class="para">当 <span class="math">\(|x|=1\)</span> 时，由于 <span class="math">\(\dm{\lim_{\substack{x=\pm1\\n\to\infty}}\frac{x^{n}}{1+x^{2n}}\neq0}\)</span>，故此时级数不收敛.</div>
+<div class="para">综上，级数 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{x^{n}}{1+x^{2n}}}\)</span> 的收敛域为 <span class="math">\((-\infty,-1)\cup(-1,1)\cup(1,+\infty)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">由于 <span class="math">\(n\to\infty\)</span>，<span class="math">\(\dm{\frac{2x}{x^{2}+n^{3}}\to0}\)</span>，<span class="math">\(\dm{\arctan\frac{2x}{x^{2}+n^{3}}\sim\frac{2x}{x^{2}+n^{3}}}\)</span>，因此 <span class="math">\(\dm{\sum_{n=1}^{\infty}\arctan\frac{2x}{x^{2}+n^{3}}}\)</span> 与 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{2x}{x^{2}+n^{3}}}\)</span> 同敛散，而</div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(\dm{\frac{2x}{x^{2}+n^{3}}=O\left(\frac{1}{n^{3}}\right)}\)</span>，这里 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{1}{n^{3}}}\)</span> 显然收敛，与 <span class="math">\(x\)</span> 无关，因此收敛域为 <span class="math">\((-\infty,+\infty)\)</span>.</div>
+</div>
+
+
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">已知 <span class="math">\(\dm{\sum\limits_{n=0}^{\infty}\frac{x^{n}}{n!}}=\mathrm{e}^{x}\ (-\infty&lt;x&lt;+\infty)\)</span>，试求幂级数 <span class="math">\(\dm{\sum\limits_{n=0}^{\infty}\frac{n^{2}+1}{2^{n}n!}x^{n}}\)</span> 的和函数.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">想办法往题目条件靠拢即可.</div>
+<div class="para">因为 <span class="math">\(\dm{\sum_{n=0}^{\infty}\frac{x^{n}}{n!}={\mathrm{e}}^{x}(-\infty&lt;x&lt;+\infty)}\)</span>，所以 <span class="math">\(\dm{\sum_{n=0}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{n!}={\mathrm{e}}^{\frac{x}{2}}(-\infty&lt;x&lt;+\infty)}\)</span>.</div>
+
+<div class="display-math">\[\begin{aligned}\sum_{n=0}^{\infty}\frac{n^{2}+1}{2^{n}n!}x^{n}&amp;=\sum_{n=0}^{\infty}\frac{n(n-1)+n+1}{2^{n}n!}x^{n}=\sum_{n=0}^{\infty}\frac{n(n-1)\left(\frac{x}{2}\right)^{n}}{n!}+\sum_{n=0}^{\infty}\frac{n\left(\frac{x}{2}\right)^{n}}{n!}+\sum_{n=0}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{n!}\\&amp;=\sum_{n=2}^{\infty}\frac{n(n-1)\left(\frac{x}{2}\right)^{n}}{n!}+\sum_{n=1}^{\infty}\frac{n\left(\frac{x}{2}\right)^{n}}{n!}+\sum_{n=0}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{n!}=\sum_{n=2}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{(n-2)!}+\sum_{n=1}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{(n-1)!}+\sum_{n=0}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{n!}\end{aligned}\]</div>
+<div class="para">故继续调整 <span class="math">\(n\)</span> 的取值，以满足条件，可得</div>
+<div class="display-math">\[\sum_{n=0}^{\infty}\frac{n^{2}+1}{2^{n}n!}x^{n}=\frac{x^{2}}{4}\sum_{n=0}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{n!}+\frac{x}{2}\sum_{n=0}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{n!}+\sum_{n=0}^{\infty}\frac{\left(\frac{x}{2}\right)^{n}}{n!}=\left(\frac{x^{2}}{4}+\frac{x}{2}+1\right){\mathrm{e}}^{\frac{x}{2}}(-\infty&lt;x&lt;+\infty)\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">求下列数项级数的和.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-5-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=1}^{\infty}\frac{(-1)^{n-1}}{n(2n-1)}\left(\frac{1}{3}\right)^{n}}\)</span>；</div></div></li><li><div class="sub"><span id="q-5-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\sum\limits_{n=1}^{\infty}\frac{(n+1)n}{2^{n}}}\)</span>；</div></div></li><li><div class="sub"><span id="q-5-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dfrac{1}{2}+\dfrac{3}{4}+\dfrac{5}{8}+\dfrac{7}{16}+\cdots\)</span>；</div></div></li><li><div class="sub"><span id="q-5-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dfrac{1}{1\cdot 3}+\dfrac{1}{2\cdot 3^{2}}+\dfrac{1}{3\cdot 3^{3}}+\dfrac{1}{4\cdot 3^{4}}+\cdots\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">数项级数和函数项级数的转换，是一种方法.</div>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n(2n-1)}\left(\frac{1}{3}\right)^{n}=2\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{2n(2n-1)}\left(\sqrt{\frac{1}{3}}\right)^{2n}}\)</span></div></div>
+
+<div class="subflow">
+<div class="para">令 <span class="math">\(x=\sqrt{\frac{1}{3}}\)</span>，则下面求解 <span class="math">\(\dm{\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^{2n}}{2n(2n-1)}}\)</span> 的和函数 <span class="math">\(S(x)\)</span>.</div>
+<div class="display-math">\[\begin{aligned}
+S(x)=\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^{2n}}{2n(2n-1)}
+&amp;=\sum_{n=1}^{\infty}\int_0^x(-1)^{n-1}\frac{t^{2n-1}}{2n-1}\,\mathrm{d}t
+=\int_0^x\sum_{n=1}^{\infty}(-1)^{n-1}\frac{t^{2n-1}}{2n-1}\,\mathrm{d}t\\
+&amp;=\int_0^x\left(\sum_{n=1}^{\infty}\int_0^t(-1)^{n-1}s^{2n-2}\,\mathrm{d}s\right)\mathrm{d}t
+=\int_0^x\left(\int_0^t\sum_{n=1}^{\infty}(-s^2)^{n-1}\,\mathrm{d}s\right)\mathrm{d}t
+\end{aligned}\]</div>
+<div class="display-math">\[\begin{aligned}
+S(x)&amp;=\int_0^x\left(\int_0^t\frac{1}{1+s^2}\,\mathrm{d}s\right)\mathrm{d}t
+=\int_0^x\arctan t\,\mathrm{d}t\\
+&amp;\xlongequal{\text{令 }u=\arctan t}\int_0^{\arctan x}u\,\mathrm{d}(\tan u)
+=u\tan u\Big|_0^{\arctan x}-\int_0^{\arctan x}\tan u\,\mathrm{d}u\\
+&amp;=\left(u\tan u-\ln\frac{1}{\cos u}\right)\Bigg|_0^{\arctan x}
+=x\arctan x-\ln\sqrt{1+x^2}.
+\end{aligned}\]</div>
+<div class="para">将 <span class="math">\(x=\sqrt{\frac{1}{3}}\)</span> 代入，得</div>
+<div class="display-math">\[\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n(2n-1)}\left(\frac{1}{3}\right)^{n}=2\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{2n(2n-1)}\left(\sqrt{\frac{1}{3}}\right)^{2n}=2\left(\frac{\sqrt{3}}{3}\cdot\frac{\pi}{6}-\frac{1}{2}\ln\frac{4}{3}\right)=\frac{\sqrt{3}\pi}{9}-\ln\frac{4}{3}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">令 <span class="math">\(x=\frac{1}{2}\)</span>，则 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{n(n+1)}{2^{n}}=\sum_{n=1}^{\infty}n(n+1)x^{n}}\)</span>，下面讨论函数项级数的和.</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}\sum_{n=1}^{\infty}n(n+1)x^{n}&amp;=x\sum_{n=1}^{\infty}n(n+1)x^{n-1}=x\sum_{n=1}^{\infty}(n+1)\left(x^{n}\right)&#x27;=x\sum_{n=1}^{\infty}\left(x^{n+1}\right)&#x27;&#x27;\\&amp;=x\left(\sum_{n=1}^{\infty}x^{n+1}\right)&#x27;&#x27;=x\left(\frac{x^{2}}{1-x}\right)&#x27;&#x27;=x\left(\frac{1}{1-x}-1-x\right)&#x27;&#x27;=\frac{2x}{(1-x)^{3}}\end{aligned}\]</div>
+<div class="para">令 <span class="math">\(x=\frac{1}{2}\)</span>，则 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{n(n+1)}{2^{n}}=\frac{2x}{(1-x)^{3}}=8}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\frac{1}{2}+\frac{3}{4}+\frac{5}{8}+\frac{7}{16}+\cdots=\sum_{n=1}^{\infty}\frac{2n-1}{2^{n}}=\sum_{n=1}^{\infty}\frac{n}{2^{n-1}}-\sum_{n=1}^{\infty}\left(\frac{1}{2}\right)^{n}=\left(\sum_{n=1}^{\infty}\frac{n}{2^{n-1}}\right)-1}\)</span></div></div>
+<div class="subflow">
+<div class="para">令 <span class="math">\(x=\frac{1}{2}\)</span>，则 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{n}{2^{n-1}}=\sum_{n=1}^{\infty}nx^{n-1}=\sum_{n=1}^{\infty}(x^{n})&#x27;=\left(\frac{x}{1-x}\right)&#x27;=\frac{1}{(1-x)^{2}}=4}\)</span>.</div>
+<div class="para">故 <span class="math">\(\dm{\frac{1}{2}+\frac{3}{4}+\frac{5}{8}+\frac{7}{16}+\cdots=\left(\sum_{n=1}^{\infty}\frac{n}{2^{n-1}}\right)-1=3}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{\frac{1}{1\times3}+\frac{1}{2\times3^{2}}+\frac{1}{3\times3^{3}}+\frac{1}{4\times3^{4}}+\cdots=\sum_{n=1}^{\infty}\frac{\left(\frac{1}{3}\right)^{n}}{n}}\)</span>.</div></div>
+<div class="subflow">
+<div class="para">令 <span class="math">\(x=\frac{1}{3}\)</span>，则 <span class="math">\(\dm{\sum_{n=1}^{\infty}\frac{x^{n}}{n}=\sum_{n=1}^{\infty}\int_{0}^{x}x^{n-1}\mathrm{d}x=\int_{0}^{x}\frac{1}{1-x}\mathrm{d}x=-\ln(1-x)\Rightarrow \mathrm{HS}=\ln\frac{3}{2}}\)</span>.</div>
+</div>
+
+</div></details></article><nav class="adjacent"><a href="xiti5-2.html">← 上一节</a><a href="xiti5-4.html">下一节 →</a></nav></div></main>
+  </div>
+<!-- local-study:begin --><script src="study-math.js" data-math-mode="reader" data-math-src="vendor/mathjax/es5/tex-chtml.js"></script><script src="study-dock.js" data-study-base="kg/local/stage2/" data-study-theme="reader"></script><!-- local-study:end --></body>
+</html>

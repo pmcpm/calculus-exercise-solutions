@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 3-5 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="../../../../reader.css">
+  <script defer src="reader.js"></script>
+<link rel="stylesheet" href="../reader-stage.css"><link rel="stylesheet" href="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.js?v=e94d60a381"></script><meta name="robots" content="noindex, nofollow"></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter" open><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html" aria-current="page">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 3 章 微分中值定理与导数的应用</p><h1>习题 3-5</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 10 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">拐点是函数凹凸性发生变化的点，但需要注意的是，<span class="gsqred">函数凹凸性的原始定义并不涉及函数的二阶导或一阶导</span>，这和极值的定义是一样的. 同极值点，如果函数二阶可导，那么二阶导的变号零点就是拐点；二阶不可导点也有可能是拐点. 因此，如果没有说函数是否二阶可导，就不要上来就求二阶导判断凹凸性了，此时需要回归定义.</div></div></section>
+<div class="indentpara"><span class="gsqred">有的教材对于凹凸性的说法不同，比如上凸、上凹、下凸、下凹等，有的甚至和我们教材完全是反过来的.</span>叫法其实不是很重要，重要的是弄清楚 <span class="math">\(\dfrac{f(a)+f(b)}{2}\)</span>，<span class="math">\(f\Bigl(\dfrac{a+b}{2}\Bigr)\)</span> 的关系.</div>
+<div class="indentpara">此外，实际上还有比定义更推广的<span class="gsqred">琴生不等式</span>，将两个点的均值推广到若干个点的加权平均. 举个例子，若定义在 <span class="math">\(I\)</span> 上的 <span class="math">\(f\)</span> 为凹函数，即 <span class="math">\(f\Bigl(\dfrac{a+b}{2}\Bigr)\leqslant\dfrac{f(a)+f(b)}{2}\)</span>，那么有</div>
+
+<div class="display-math">\[f\Bigl(\sum_{k=1}^n\lambda_kx_k\Bigr)\leqslant\sum_{k=1}^n\lambda_kf(x_k),\quad\text{where }\sum_{k=1}^n\lambda_k=1,\ x_k\in I.\]</div>
+
+
+<br>
+<aside class="conclusion" id="supp-24"><div class="conclusion-head"><h3>补充结论 24：凹凸性的推广形式</h3><a class="back-to-loc" href="conclusions.html#loc-24">返回目录</a></div><div class="conclusion-body">
+
+<div class="para">设 <span class="math">\(f(x)\)</span>在区间<span class="math">\(I\)</span>上连续. 若<span class="math">\(\forall x_1,x_2\in I\)</span>，<span class="math">\(t\in[0,1]\)</span>，恒有</div>
+<div class="display-math">\[f\bigl(tx_1+(1-t)x_2\bigr)\leqslant tf(x_1)+(1-t)f(x_2)\]</div>
+<div class="para">则 <span class="math">\(y=f(x)\)</span>在<span class="math">\(I\)</span>上是凹函数；</div>
+<div class="para">设 <span class="math">\(f(x)\)</span>在区间<span class="math">\(I\)</span>上连续. 若<span class="math">\(\forall x_1,x_2\in I\)</span>，<span class="math">\(t\in[0,1]\)</span>，恒有</div>
+<div class="display-math">\[f\bigl(tx_1+(1-t)x_2\bigr)\geqslant tf(x_1)+(1-t)f(x_2)\]</div>
+<div class="para">则 <span class="math">\(y=f(x)\)</span>在<span class="math">\(I\)</span>上是凸函数.</div>
+
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 这里如果不取等号则为严格凹(凸)函数，书上也没有提到这个问题，大家可以不做区分.</div></div>
+<div class="para">下面简证一下这个推广结论.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p105_00_ce031443a4.svg" alt="图3-5-1 补充结论 24"><figcaption>图3-5-1 补充结论 24</figcaption></figure>
+<div class="para">切入点就是线段 <span class="math">\(AB\)</span> 在曲线 <span class="math">\(ACB\)</span> 上方，描述为数学语言就是：</div>
+<div class="display-math">\[\dfrac{f(x_2)-f(x_1)}{x_2-x_1}(x-x_1)+f(x_1)\geqslant f(x),\ \forall x\in[x_1,x_2]\]</div>
+<div class="para">整理一下，</div>
+<div class="display-math">\[\dfrac{(x-x_1)f(x_2)+(x_2-x)f(x_1)+(x_1-x_2)f(x)}{x_2-x_1}\geqslant0\]</div>
+<div class="para">因为 <span class="math">\(x\in[x_1,x_2]\)</span>，所以可以表示为 <span class="math">\(x=tx_1+(1-t)x_2\)</span>，<span class="math">\(t\in[0,1]\)</span>. 所以</div>
+<div class="display-math">\[\dfrac{(x_2-x_1)\bigl[tf(x_1)+(1-t)f(x_2)-f(tx_1+(1-t)x_2)\bigr]}{x_2-x_1}\geqslant0\]</div>
+<div class="para">进而</div>
+<div class="display-math">\[f(tx_1+(1-t)x_2)\leqslant tf(x_1)+(1-t)f(x_2)\]</div>
+</div></aside>
+<br>
+<aside class="conclusion" id="supp-25"><div class="conclusion-head"><h3>补充结论 25：凹凸性与一阶导的单调性</h3><a class="back-to-loc" href="conclusions.html#loc-25">返回目录</a></div><div class="conclusion-body">
+
+<div class="para">若 <span class="math">\(f(x)\)</span>在<span class="math">\(I\)</span>上一阶可导，且 <span class="math">\(f(x)\)</span>为凹函数，则 <span class="math">\(f&#x27;(x)\)</span>在<span class="math">\(I\)</span>上是非递减的.</div>
+<div class="para">若 <span class="math">\(f(x)\)</span>在<span class="math">\(I\)</span>上一阶可导，且 <span class="math">\(f(x)\)</span>为凸函数，则 <span class="math">\(f&#x27;(x)\)</span>在<span class="math">\(I\)</span>上是非递增的.</div>
+
+<div class="para">这两条结论其实画一下图就会发现很显然，但需要注意，这个结论教材上没有，如果实在要用，建议先证明一下. 注意证明过程中不要用到二阶导，需要回归单调性的定义，因为这里只给到一阶可导.</div>
+<div class="para"><span class="math">\(\forall x\in(x_1,x_2)\subseteq I\)</span>，有 <span class="math">\(x=tx_1+(1-t)x_2\)</span>，这里 <span class="math">\(t=\dfrac{x_2-x}{x_2-x_1}\in(0,1)\)</span>.</div>
+<div class="para">由<a class="supp-ref" href="xiti3-5.html#supp-24">补充结论 24</a>，若 <span class="math">\(f\)</span> 是凹的，则 <span class="math">\(f(x)=f(tx_1+(1-t)x_2)\leqslant tf(x_1)+(1-t)f(x_2)\)</span>，</div>
+<div class="para">并且 <span class="math">\(f(x)=tf(x)+(1-t)f(x)\)</span>，进而有 <span class="math">\(tf(x)+(1-t)f(x)\leqslant tf(x_1)+(1-t)f(x_2)\)</span>，</div>
+<div class="para">于是就有 <span class="math">\(t(f(x)-f(x_1))\leqslant(1-t)(f(x_2)-f(x))\)</span>. 代入 <span class="math">\(t=\dfrac{x_2-x}{x_2-x_1}\)</span>，则有 <span class="math">\(\dfrac{f(x)-f(x_1)}{x-x_1}\leqslant\dfrac{f(x_2)-f(x)}{x_2-x}\)</span>.</div>
+<div class="para">又因为 <span class="math">\(x-x_1&gt;0\)</span>，<span class="math">\(x_2-x&gt;0\)</span>，所以 <span class="math">\(\dfrac{f(x)-f(x_1)}{x-x_1}\leqslant\dfrac{f(x_2)-f(x_1)}{x_2-x_1}\leqslant\dfrac{f(x_2)-f(x)}{x_2-x}\)</span>.</div>
+<div class="para">由于 <span class="math">\(f\)</span> 一阶可导，令 <span class="math">\(x\to x_1\)</span>，<span class="math">\(x\to x_2\)</span>，则有 <span class="math">\(f&#x27;(x_1)\leqslant\dfrac{f(x_2)-f(x_1)}{x_2-x_1}\leqslant f&#x27;(x_2)\)</span>.</div>
+<div class="para">这样就证明了 <span class="math">\(f&#x27;(x_2)\geqslant f&#x27;(x_1)\)</span>，即 <span class="math">\(f&#x27;(x)\)</span> 是非递减的.</div>
+<div class="para">对于凸函数的情形，证明过程类似，这里不再赘述.</div>
+</div></aside>
+<br>
+<aside class="conclusion" id="supp-26"><div class="conclusion-head"><h3>补充结论 26：凹凸性与切线的关系</h3><a class="back-to-loc" href="conclusions.html#loc-26">返回目录</a></div><div class="conclusion-body">
+<div class="para">从几何意义上理解为，凹函数的切线总在曲线下方；凸函数的切线总在曲线上方.</div>
+
+<div class="para">设 <span class="math">\(f(x)\)</span>在区间<span class="math">\(I\)</span>上可微. <span class="math">\(f(x)\)</span>在<span class="math">\(I\)</span>上是凹函数的充要条件是：<span class="math">\(\forall x_1,x_2\in I\)</span>，都有</div>
+<div class="display-math">\[f(x_2)\geqslant f(x_1)+f&#x27;(x_1)(x_2-x_1)\]</div>
+<div class="para">设 <span class="math">\(f(x)\)</span>在区间<span class="math">\(I\)</span>上可导. <span class="math">\(f(x)\)</span>在<span class="math">\(I\)</span>上是凸函数的充要条件是：<span class="math">\(\forall x_1,x_2\in I\)</span>，都有</div>
+<div class="display-math">\[f(x_2)\leqslant f(x_1)+f&#x27;(x_1)(x_2-x_1)\]</div>
+
+<div class="para">下面简证一下这个结论.</div>
+<div class="para"><span class="gsqred">对于必要性：</span></div>
+<div class="para">由<a class="supp-ref" href="xiti3-5.html#supp-24">补充结论 24</a>，对于凹函数，则有 <span class="math">\(f((1-t)x_1+tx_2)\leqslant(1-t)f(x_1)+tf(x_2)\)</span>，</div>
+<div class="para">设 <span class="math">\(t\to0\)</span>，<span class="math">\(x_2=x_1+h\)</span>，代入上式则有，<span class="math">\(f(x_1+th)\leqslant(1-t)f(x_1)+tf(x_1+h)\)</span></div>
+<div class="para">整理一下，得到 <span class="math">\(f(x_1+th)-f(x_1)\leqslant t\bigl[f(x_1+h)-f(x_1)\bigr]\)</span>.</div>
+<div class="para">两边同时除以 <span class="math">\(t(t&gt;0)\)</span>，于是有 <span class="math">\(\dfrac{f(x_1+th)-f(x_1)}{t}\leqslant f(x_1+h)-f(x_1)\)</span>.</div>
+<div class="para">令 <span class="math">\(t\to0\)</span>，由导数定义，<span class="math">\(f&#x27;(x_1)\cdot h={\displaystyle \lim\limits_{t\to0}}\,\dfrac{f(x_1+th)-f(x_1)}{t}\)</span>，进而 <span class="math">\(f&#x27;(x_1)\cdot h\leqslant f(x_1+h)-f(x_1)\)</span>.</div>
+<div class="para">如果 <span class="math">\(h=x_2-x_1&gt;0\)</span>，则 <span class="math">\(f&#x27;(x_1)\leqslant\dfrac{f(x_1+h)-f(x_1)}{h}=\dfrac{f(x_2)-f(x_1)}{x_2-x_1}\)</span>，</div>
+<div class="para">即 <span class="math">\(f(x_2)\geqslant f(x_1)+f&#x27;(x_1)(x_2-x_1)\)</span>；</div>
+<div class="para">如果 <span class="math">\(h=x_2-x_1&lt;0\)</span>，<span class="math">\(f&#x27;(x_1)\geqslant\dfrac{f(x_1+h)-f(x_1)}{h}=\dfrac{f(x_2)-f(x_1)}{x_2-x_1}\)</span>，</div>
+<div class="para">同样有 <span class="math">\(f(x_2)\geqslant f(x_1)+f&#x27;(x_1)(x_2-x_1)\)</span>.</div>
+<div class="para">刚才两边同时除以 <span class="math">\(t\)</span> 时我们假定了 <span class="math">\(t&gt;0\)</span>，而 <span class="math">\(t&lt;0\)</span> 的情形是类似的，可仿照证明，不等号方向最后都能拧成和上面一样的，这里就不再赘述了.</div>
+<div class="para"><span class="gsqred">对于充分性：</span></div>
+<div class="para">由 Lagrange 中值定理，<span class="math">\(\exists\xi\in(x_1,x_2)\)</span>，s.t. <span class="math">\(f&#x27;(\xi)=\dfrac{f(x_1)-f(x_2)}{x_1-x_2}\)</span>.</div>
+<div class="para">由<a class="supp-ref" href="xiti3-5.html#supp-24">补充结论 24</a>，如果 <span class="math">\(f\)</span> 是凹的，则有 <span class="math">\(f&#x27;(x_1)\leqslant f&#x27;(\xi)\leqslant f&#x27;(x_2)\)</span></div>
+<div class="para">于是就有 <span class="math">\(f&#x27;(x_1)\leqslant\dfrac{f(x_1)-f(x_2)}{x_1-x_2}\leqslant f&#x27;(x_2)\)</span>，移项即可得到 <span class="math">\(f(x_2)\geqslant f(x_1)+f&#x27;(x_1)(x_2-x_1)\)</span>.</div>
+</div></aside>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">单项选择题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">曲线 <span class="math">\(y=x^{3}-6x+5\)</span> 在区间 <span class="math">\([0,1]\)</span> 内的特性是（ ）；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content">单调上升，曲线是凹的</div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content">单调上升，曲线是凸的</div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content">单调下降，曲线是凹的</div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content">单调下降，曲线是凸的</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">曲线 <span class="math">\(y=3x^{5}-10x^{3}-360x\)</span> 的拐点有（ ）个；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content">1</div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content">2</div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content">3</div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content">0</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content">设 <span class="math">\(f(x)\)</span> 有连续的二阶导数，且 <span class="math">\(f&#x27;(0)=0\)</span>，<span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{f&#x27;&#x27;(x)}{|x|}=1\)</span>，则（ ）；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\(f(0)\)</span> 是 <span class="math">\(f(x)\)</span> 的极大值</div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\(f(0)\)</span> 是 <span class="math">\(f(x)\)</span> 的极小值</div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\((0,f(0))\)</span> 是曲线 <span class="math">\(y=f(x)\)</span> 的拐点</div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content">以上都不对</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content">设 <span class="math">\(f(x)\)</span> 的导数在 <span class="math">\(x=a\)</span> 处连续，又 <span class="math">\({\displaystyle \lim\limits_{x\to a}}\,\dfrac{f&#x27;(x)}{x-a}=-1\)</span>，则（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\(x=a\)</span> 是 <span class="math">\(f(x)\)</span> 的极小值点</div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\(x=a\)</span> 是 <span class="math">\(f(x)\)</span> 的极大值点</div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\((a,f(a))\)</span> 是曲线 <span class="math">\(y=f(x)\)</span> 的拐点</div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content"><span class="math">\(x=a\)</span> 不是曲线 <span class="math">\(y=f(x)\)</span> 的极值点，<span class="math">\((a,f(a))\)</span> 也不是曲线 <span class="math">\(y=f(x)\)</span> 的拐点</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) C；(2) C；(3) B；(4) B</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(y&#x27;=3x^2-6&lt;0\)</span>，<span class="math">\(y&#x27;&#x27;=6x\geqslant0\)</span>，因此曲线在区间内递减，切线斜率递增，为凹函数.</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(y&#x27;=15x^4-30x^2-360\)</span>，<span class="math">\(y&#x27;&#x27;=60x^3-60x=60x(x+1)(x-1)\)</span>，穿针可得二阶导变号零点有 3 个，即拐点有 3 个.</div></div>
+<div class="sub"><span class="sub-label"><span class="gsqred">(3)</span></span><div class="sub-content">由极限的局部保号性，<span class="math">\(\exists\delta&gt;0\)</span>，s.t. <span class="math">\(\dfrac{f&#x27;&#x27;(x)}{|x|}&gt;0\Rightarrow f&#x27;&#x27;(x)&gt;0\bigl(\text{when }x\in\mathring{U}(0,\delta)\bigr)\)</span></div></div>
+<div class="subflow">
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> <span class="gsqred">印象里这题去年高数上期中考试考的原题.</span></div></div>
+<div class="para">这说明 <span class="math">\(f\)</span> 在 <span class="math">\(x=0\)</span> 附近是凹的. 并且结合 <span class="math">\(f&#x27;(0)=0\)</span> 可以知道，<span class="math">\(x=0\)</span> 是极小值点.</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">这个极限存在且不为零，说明必须满足 <span class="math">\(\dfrac00\)</span>，因此可推得 <span class="math">\(f&#x27;(a)=0\)</span>. 接下来还是用局部保号性，考虑两侧极限：</div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(x\to a^+\)</span>，<span class="math">\(\exists\delta_1&gt;0\)</span>，s.t. <span class="math">\(\dfrac{f&#x27;(x)}{x-a}&lt;0\Rightarrow f&#x27;(x)&lt;0\bigl(\text{when }x\in(a,\delta_1)\bigr)\)</span>；</div>
+<div class="para"><span class="math">\(x\to a^-\)</span>，<span class="math">\(\exists\delta_2&gt;0\)</span>，s.t. <span class="math">\(\dfrac{f&#x27;(x)}{x-a}&lt;0\Rightarrow f&#x27;(x)&gt;0\bigl(\text{when }x\in(\delta_2,a)\bigr)\)</span></div>
+<div class="para">所以 <span class="math">\(f(x)\)</span>在<span class="math">\(x=a\)</span>左侧递增，右侧递减，<span class="math">\(x=a\)</span> 是极大值点.</div>
+
+</div>
+
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">求下列函数图形的凹凸区间及拐点.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(y=3x^{2}-x^{3}\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(y=\dfrac{a^{2}}{a^{2}+x^{2}}\)</span>（<span class="math">\(a&gt;0\)</span>）；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(y=x+x^{\frac{5}{3}}\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(y=x+\sin x\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(y=\ln(1+x^{2})\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(y=x\sin(\ln x)\)</span>（<span class="math">\(x&gt;0\)</span>）.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(y&#x27;=6x-3x^2\)</span>，<span class="math">\(y&#x27;&#x27;=6-6x\)</span>，易知 <span class="math">\(x&lt;1\)</span>，<span class="math">\(y&#x27;&#x27;&gt;0\)</span>，<span class="math">\(x&gt;1\)</span>，<span class="math">\(y&#x27;&#x27;&lt;0\)</span>，</div></div>
+
+<div class="subflow">
+<div class="para">故凹区间 <span class="math">\((-\infty,1)\)</span>，凸区间 <span class="math">\((1,+\infty)\)</span>，拐点 <span class="math">\((1,2)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(y&#x27;=-\dfrac{2a^2x}{(a^2+x^2)^2}\)</span>，<span class="math">\(y&#x27;&#x27;=\dfrac{2a^2(3x^2-a^2)}{(a^2+x^2)^3}\)</span>，<span class="math">\(y&#x27;&#x27;=0\Rightarrow x=\pm\dfrac{a}{\sqrt3}\)</span>.</div></div>
+<div class="subflow">
+<div class="para">易知 <span class="math">\(|x|&lt;\dfrac{a}{\sqrt3}\)</span>，<span class="math">\(y&#x27;&#x27;&lt;0\)</span>；<span class="math">\(|x|&gt;\dfrac{a}{\sqrt3}\)</span>，<span class="math">\(y&#x27;&#x27;&gt;0\)</span>，</div>
+<div class="para">所以凹区间 <span class="math">\(\Bigl(-\infty,-\dfrac{a}{\sqrt3}\Bigr)\cup\Bigl(\dfrac{a}{\sqrt3},+\infty\Bigr)\)</span>，凸区间 <span class="math">\(\Bigl(-\dfrac{a}{\sqrt3},\dfrac{a}{\sqrt3}\Bigr)\)</span>，拐点 <span class="math">\(\Bigl(\pm\dfrac{a}{\sqrt3},\dfrac34\Bigr)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(y&#x27;=1+\dfrac53x^{\frac23}\)</span>，<span class="math">\(y&#x27;&#x27;=\dfrac{10}{9}x^{-\frac13}\)</span>，易知 <span class="math">\(x&lt;0\)</span>，<span class="math">\(y&#x27;&#x27;&lt;0\)</span>；<span class="math">\(x&gt;0\)</span>，<span class="math">\(y&#x27;&#x27;&gt;0\)</span>，</div></div>
+<div class="subflow">
+<div class="para">所以凸区间 <span class="math">\((-\infty,0)\)</span>，凹区间 <span class="math">\((0,+\infty)\)</span>，拐点 <span class="math">\((0,0)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(y&#x27;=1+\cos x\)</span>，<span class="math">\(y&#x27;&#x27;=-\sin x\)</span>，易知 <span class="math">\(2k\pi&lt;x&lt;\pi+2k\pi\)</span>，<span class="math">\(y&#x27;&#x27;&lt;0\)</span>；<br><span class="math">\(\pi+2k\pi&lt;x&lt;2\pi+2k\pi\)</span>，<span class="math">\(y&#x27;&#x27;&gt;0\)</span>，</div></div>
+<div class="subflow">
+<div class="para">所以凸区间 <span class="math">\((2k\pi,\pi+2k\pi)\)</span>，凹区间 <span class="math">\((\pi+2k\pi,2\pi+2k\pi)\)</span>，<span class="math">\(k\in \mathbb{Z}\)</span>，拐点 <span class="math">\((k\pi,k\pi)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(y&#x27;=\dfrac{2x}{1+x^2}\)</span>，<span class="math">\(y&#x27;&#x27;=\dfrac{2(1+x)(1-x)}{(1+x^2)^2}\)</span>，易知 <span class="math">\(|x|&lt;1\)</span>，<span class="math">\(y&#x27;&#x27;&gt;0\)</span>；<span class="math">\(|x|&gt;1\)</span>，<span class="math">\(y&#x27;&#x27;&lt;0\)</span>，</div></div>
+<div class="subflow">
+<div class="para">所以凸区间 <span class="math">\((-\infty,-1)\cup(1,+\infty)\)</span>，凹区间 <span class="math">\((-1,1)\)</span>，拐点 <span class="math">\((\pm1,\ln2)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><span class="math">\(y&#x27;=\sin\ln x+\cos\ln x\)</span>，<span class="math">\(y&#x27;&#x27;=\dfrac{\cos\ln x-\sin\ln x}{x}=\dfrac{\sqrt2\cos\bigl(\ln x+\frac{\pi}{4}\bigr)}{x}\)</span></div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(y&#x27;&#x27;&gt;0\Rightarrow x\in\Bigl({\mathrm{e}}^{2k\pi-\frac34\pi},{\mathrm{e}}^{2k\pi+\frac{\pi}{4}}\Bigr)\)</span>，<span class="math">\(y&#x27;&#x27;&lt;0\Rightarrow x\in\Bigl({\mathrm{e}}^{2k\pi+\frac{\pi}{4}},{\mathrm{e}}^{2k\pi+\frac{5\pi}{4}}\Bigr)\)</span></div>
+<div class="para">凹区间 <span class="math">\(\Bigl({\mathrm{e}}^{2k\pi-\frac34\pi},{\mathrm{e}}^{2k\pi+\frac{\pi}{4}}\Bigr)\)</span>，凸区间 <span class="math">\(\Bigl({\mathrm{e}}^{2k\pi+\frac{\pi}{4}},{\mathrm{e}}^{2k\pi+\frac{5\pi}{4}}\Bigr)\)</span>，拐点 <span class="math">\(\Bigl({\mathrm{e}}^{k\pi+\frac{\pi}{4}},(-1)^k\dfrac{\sqrt2}{2}{\mathrm{e}}^{k\pi+\frac{\pi}{4}}\Bigr)\)</span>.</div>
+</div>
+
+
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">证明：曲线 <span class="math">\(y=\dfrac{x-1}{x^{2}+1}\)</span> 有三个拐点位于同一直线上.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(y&#x27;=\dfrac{-x^2+2x+1}{(x^2+1)^2}\)</span>，<span class="math">\(y&#x27;&#x27;=\dfrac{2(x+1)\bigl(x-2+\sqrt3\bigr)\bigl(x-2-\sqrt3\bigr)}{(x^2+1)^3}\)</span>. 令 <span class="math">\(y&#x27;&#x27;=0\Rightarrow x=-1\)</span>，<span class="math">\(x=2\pm\sqrt3\)</span>，</div>
+
+<div class="para">穿针法易观察到二阶导变号零点，即拐点为 <span class="math">\((-1,-1)\)</span>，<span class="math">\(\Bigl(2\pm\sqrt3,\dfrac{1\pm\sqrt3}{4(2\pm\sqrt3)}\Bigr)\)</span>.</div>
+<div class="para">计算任意两点的斜率，验证相等即可证明共线. <span class="math">\(k_1=\dfrac{\frac{1-\sqrt3}{4(2-\sqrt3)}+1}{2-\sqrt3+1}=\dfrac14\)</span>，<span class="math">\(k_2=\dfrac{\frac{1+\sqrt3}{4(2+\sqrt3)}+1}{2+\sqrt3+1}=\dfrac14\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">讨论摆线 <span class="math">\(x=a(t-\sin t)\)</span>，<span class="math">\(y=a(1-\cos t)\)</span>（<span class="math">\(a&gt;0\)</span>）的凹凸性.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\frac{\mathrm{d}y}{\mathrm{d}t}}{\frac{\mathrm{d}x}{\mathrm{d}t}}=\dfrac{\sin t}{1-\cos t}=\cot\dfrac t2\]</div>
+<div class="para"><span class="math">\(\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\mathrm{d}}{\mathrm{d}x}\Bigl(\dfrac{\mathrm{d}y}{\mathrm{d}x}\Bigr)=\dfrac{\mathrm{d}\bigl(\cot\frac t2\bigr)}{\mathrm{d}x}=-\dfrac{\csc^2\frac t2}{2a(1-\cos t)}&lt;0\)</span>.所以摆线的每一拱在两尖点之间是凸的.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">证明：曲线 <span class="math">\(y=x^{n}\)</span>（<span class="math">\(n&gt;1\)</span>），<span class="math">\(y=\mathrm{e}^{x}\)</span>，<span class="math">\(y=x\ln x\)</span> 在区间 <span class="math">\((0,+\infty)\)</span> 上是凹的；曲线 <span class="math">\(y=x^{n}\)</span>（<span class="math">\(0&lt;n&lt;1\)</span>），<span class="math">\(y=\ln x\)</span> 在区间 <span class="math">\((0,+\infty)\)</span> 上是凸的.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\((x^n)&#x27;&#x27;=n(n-1)x^{n-2}&gt;0\)</span>，<span class="math">\(({\mathrm{e}}^x)&#x27;&#x27;={\mathrm{e}}^x&gt;0\)</span>，<span class="math">\((x\ln x)&#x27;&#x27;=\dfrac1x&gt;0\)</span>，所以其在 <span class="math">\((0,+\infty)\)</span> 是凹的. </div>
+
+<div class="para"><span class="math">\((x^n)&#x27;&#x27;=n(n-1)x^{n-2}&lt;0\)</span>，<span class="math">\((\ln x)&#x27;&#x27;=-\dfrac{1}{x^2}&lt;0\)</span>，所以其在 <span class="math">\((0,+\infty)\)</span> 是凸的.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">试确定曲线 <span class="math">\(y=ax^{3}+bx^{2}+cx+d\)</span> 中的 <span class="math">\(a,b,c,d\)</span>，使得曲线在 <span class="math">\(x=-2\)</span> 处有水平切线，<span class="math">\((1,-10)\)</span> 为拐点，且点 <span class="math">\((-2,44)\)</span> 在曲线上.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(a=1\)</span>，<span class="math">\(b=-3\)</span>，<span class="math">\(c=-24\)</span>，<span class="math">\(d=16\)</span>.</div>
+<div class="para"><span class="math">\(y\)</span> 在 <span class="math">\(x=-2\)</span> 处有水平切线 <span class="math">\(\Rightarrow y&#x27;=3ax^2+2bx+c\)</span>，<span class="math">\(y&#x27;(-2)=12a-4b+c=0\)</span>， </div>
+
+<div class="para"><span class="math">\((1,-10)\)</span> 为拐点 <span class="math">\(\Rightarrow y&#x27;&#x27;=6ax+2b\)</span>，<span class="math">\(y&#x27;&#x27;(1)=6a+2b=0\)</span>，<span class="math">\(y(1)=a+b+c+d=-10\)</span>，</div>
+<div class="para">曲线过 <span class="math">\((-2,44)\Rightarrow y(-2)=-8a+4b-2c+d=44\)</span>，联立 4 个方程，解得 <span class="math">\(a=1\)</span>，<span class="math">\(b=-3\)</span>，<span class="math">\(c=-24\)</span>，<span class="math">\(d=16\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">利用曲线的凹凸性，证明下列不等式，并解释其几何意义.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dfrac{1}{2}(x^{n}+y^{n})&gt;\left(\dfrac{x+y}{2}\right)^{n}\)</span>（<span class="math">\(x&gt;0\)</span>，<span class="math">\(y&gt;0\)</span>，<span class="math">\(x\neq y\)</span>，<span class="math">\(n&gt;1\)</span>）；</div></div></li><li><div class="sub"><span id="q-7-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dfrac{\mathrm{e}^{x}+\mathrm{e}^{y}}{2}&gt;\mathrm{e}^{\frac{x+y}{2}}\)</span>（<span class="math">\(x\neq y\)</span>）；</div></div></li><li><div class="sub"><span id="q-7-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(x\ln x+y\ln y&gt;(x+y)\ln\dfrac{x+y}{2}\)</span>（<span class="math">\(x&gt;0\)</span>，<span class="math">\(y&gt;0\)</span>，<span class="math">\(x\neq y\)</span>）.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">置 <span class="math">\(f(x)=x^n(n&gt;1)\)</span>，第 5 题已经证明了 <span class="math">\(f\)</span> 在 <span class="math">\((0,+\infty)\)</span> 是凹的，于是有</div></div>
+
+<div class="subflow">
+<div class="display-math">\[f\Bigl(\dfrac{x+y}{2}\Bigr)&lt;\dfrac{f(x)+f(y)}{2}\Rightarrow\dfrac12(x^n+y^n)&gt;\Bigl(\dfrac{x+y}{2}\Bigr)^n.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">置 <span class="math">\(f(x)={\mathrm{e}}^x\)</span>，第 5 题已经证明了 <span class="math">\(f\)</span> 在 <span class="math">\((0,+\infty)\)</span> 是凹的，于是有</div></div>
+<div class="subflow">
+<div class="display-math">\[f\Bigl(\dfrac{x+y}{2}\Bigr)&lt;\dfrac{f(x)+f(y)}{2}\Rightarrow\dfrac12({\mathrm{e}}^x+{\mathrm{e}}^y)&gt;{\mathrm{e}}^{\frac{x+y}{2}}.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">置 <span class="math">\(f(x)=x\ln x\)</span>，第 5 题已经证明了 <span class="math">\(f\)</span> 在 <span class="math">\((0,+\infty)\)</span> 是凹的，于是有</div></div>
+<div class="subflow">
+<div class="display-math">\[f\Bigl(\dfrac{x+y}{2}\Bigr)&lt;\dfrac{f(x)+f(y)}{2}\Rightarrow x\ln x+y\ln y&gt;(x+y)\ln\dfrac{x+y}{2}.\]</div>
+<div class="para">本题的 3 个函数都是凹的，其几何意义就是在函数图像上任意两点之间的线段位于图像的上方.</div>
+</div>
+
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+<article class="exercise" id="q-8"><header class="question"><a class="question-number" href="#q-8" aria-label="链接到本题">08</a><div class="question-text">求函数 <span class="math">\(y=x^{4}(12\ln x-7)\)</span> 图形的凹凸区间及拐点.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(y&#x27;=4x^3(12\ln x-7)+12x^3\)</span>，<span class="math">\(y&#x27;&#x27;=144x^2\ln x\)</span> 显然 <span class="math">\((0,1)\)</span> 是凸的，<span class="math">\((1,+\infty)\)</span> 是凹的，拐点 <span class="math">\((1,-7)\)</span>. </div>
+
+
+</div></details></article><article class="exercise" id="q-9"><header class="question"><a class="question-number" href="#q-9" aria-label="链接到本题">09</a><div class="question-text">求函数 <span class="math">\(y=(x+1)^{4}+\mathrm{e}^{x}\)</span> 图形的凹凸区间及拐点.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(y&#x27;=4(x+1)^3+{\mathrm{e}}^x\)</span>，<span class="math">\(y&#x27;&#x27;=12(x+1)^2+{\mathrm{e}}^x&gt;0\)</span>，因此没有拐点，<span class="math">\(\mathbb{R}\)</span> 上为凹的. </div>
+
+
+
+</div></details></article><article class="exercise" id="q-10"><header class="question"><a class="question-number" href="#q-10" aria-label="链接到本题">10</a><div class="question-text">设 <span class="math">\(y=f(x)\)</span> 在 <span class="math">\(x=x_{0}\)</span> 的某邻域内具有三阶连续导数，如果 <span class="math">\(f&#x27;&#x27;(x_{0})=0\)</span>，而 <span class="math">\(f&#x27;&#x27;&#x27;(x_{0})\neq 0\)</span>，试问 <span class="math">\((x_{0},f(x_{0}))\)</span> 是否为拐点？为什么？</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(f&#x27;&#x27;&#x27;(x_0)={\displaystyle \lim\limits_{x\to x_0}}\,\dfrac{f&#x27;&#x27;(x)-f&#x27;&#x27;(x_0)}{x-x_0}={\displaystyle \lim\limits_{x\to x_0}}\,\dfrac{f&#x27;&#x27;(x)}{x-x_0}=k\)</span>. 假设 <span class="math">\(k&gt;0\)</span>，则由局部保号性，</div>
+
+<div class="para"><span class="math">\(\exists\delta_1&gt;0\)</span>，s.t. <span class="math">\(f&#x27;&#x27;(x)&gt;0(\text{when }x\in(x_0,x_0+\delta_1))\)</span>，<span class="math">\(\exists\delta_2&gt;0\)</span>，s.t. <span class="math">\(f&#x27;&#x27;(x)&lt;0(\text{when }x\in(x_0-\delta_2,x_0))\)</span></div>
+<div class="para">这说明 <span class="math">\(x=x_0\)</span> 是二阶导的变号零点，所以为拐点. 对于 <span class="math">\(k&lt;0\)</span> 的情形证明类似.</div>
+
+</div></details></article><nav class="adjacent"><a href="xiti3-4.html">← 上一节</a><a href="xiti3-6.html">下一节 →</a></nav></div></main>
+  </div>
+<script src="../math.js" data-math-mode="reader"></script><script src="../dock.js"></script></body>
+</html>

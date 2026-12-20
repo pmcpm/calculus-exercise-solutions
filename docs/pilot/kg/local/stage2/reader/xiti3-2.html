@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 3-2 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="../../../../reader.css">
+  <script defer src="reader.js"></script>
+<link rel="stylesheet" href="../reader-stage.css"><link rel="stylesheet" href="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.js?v=e94d60a381"></script><meta name="robots" content="noindex, nofollow"></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter" open><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html" aria-current="page">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 3 章 微分中值定理与导数的应用</p><h1>习题 3-2</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 9 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">前面的解析 diss 了好多次洛必达法则，就是不希望大家太依赖它. (GG-Bond，你太依赖洛必达法则了. jpg)因为洛必达法则应用的条件还是比较苛刻的，比较容易忽视的一点就是它要求 <span class="math">\(f\)</span>，<span class="math">\(g\)</span> 在 <span class="math">\(x_0\)</span> 的去心邻域内可导，但这一点有时候经常不满足，尤其是面对抽象函数的时候，经常给的是 <span class="math">\(f&#x27;(x_0)\)</span> 的存在性，这是一个点态导数，不涉及邻域内的可导性. 所以经常有同学做题时面对抽象函数没有说邻域可导就直接洛，必然是错的. 因此这里建议大家，<span class="gsqred">不到实在做不出来的时候，避免用洛必达法则</span>.</div></div></section>
+<div class="indentpara">如果实在要用洛必达法则，建议大家先确认是否满足洛必达法则的使用条件，然后<span class="gsqred">适当运用非零因子代入和等价无穷小</span>，把极限化为 <span class="math">\(\dfrac{0}{0}\)</span> 或 <span class="math">\(\dfrac{*}{\infty}\)</span>(这是洛必达法则的推广形式，不必非要满足 <span class="math">\(\dfrac{\infty}{\infty}\)</span>)后再洛.</div>
+
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">用洛必达法则求下列极限.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\tan x-x}{x-\sin x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0^{+}}}\,\dfrac{\ln\tan(ax)}{\ln\tan(bx)}\)</span>（<span class="math">\(a&gt;0\)</span>，<span class="math">\(b&gt;0\)</span>）；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to\frac{\pi}{2}}}\,\dfrac{\tan 3x}{\tan x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to a}}\,\dfrac{x^{m}-a^{m}}{x^{n}-a^{n}}\)</span>（<span class="math">\(a\neq 0\)</span>）；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{x-(1+x)\ln(1+x)}{x^{2}}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 1}}\,\dfrac{x^{x}-x}{\ln x-x+1}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{1-\cos x^{2}}{x^{2}-\tan^{2}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s8" data-study-anchor="" class="sub-label">(8)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{x-\arctan x}{\sin^{3}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s9" data-study-anchor="" class="sub-label">(9)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\ln(1+x^{2})}{\sec x-\cos x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s10" data-study-anchor="" class="sub-label">(10)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\left(\dfrac{1}{x^{2}}-\dfrac{1}{\tan^{2}x}\right)\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s11" data-study-anchor="" class="sub-label">(11)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 1}}\,\left(\dfrac{1}{\ln x}-\dfrac{1}{x-1}\right)\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s12" data-study-anchor="" class="sub-label">(12)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\left(\dfrac{\tan x}{x}\right)^{\frac{1}{x^{2}}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s13" data-study-anchor="" class="sub-label">(13)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 1}}\,(1-x)\tan\dfrac{\pi x}{2}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s14" data-study-anchor="" class="sub-label">(14)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0^{+}}}\,\left(\dfrac{1}{x}\right)^{\tan x}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{\sec^2x-1}{1-\cos x}=\lim_{x\to0}\dfrac{\tan^2x}{1-\cos x}=\lim_{x\to0}\dfrac{x^2}{\frac12x^2}=2}\)</span>.</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{\frac{a\sec^2ax}{\tan ax}}{\frac{b\sec^2bx}{\tan bx}}=\lim_{x\to0}\dfrac{a\sec^2ax}{b\sec^2bx}\cdot\dfrac{\tan bx}{\tan ax}=\dfrac ab\lim_{x\to0}\dfrac{bx}{ax}=1}\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to\frac{\pi}{2}}\dfrac{3\sec^23x}{\sec^2x}=\lim_{x\to\frac{\pi}{2}}\dfrac{3\cos^2x}{\cos^23x}=\lim_{x\to\frac{\pi}{2}}\dfrac{-6\cos x\sin x}{-6\cos3x\sin3x}=-\lim_{x\to\frac{\pi}{2}}\dfrac{\cos x}{\cos3x}=-\lim_{x\to\frac{\pi}{2}}\dfrac{-\sin x}{-3\sin3x}=\dfrac13}\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to a}\dfrac{x^m-a^m}{x^n-a^n}=\lim_{x\to a}\dfrac{mx^{m-1}}{nx^{n-1}}=\dfrac mn a^{m-n}}\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{1-\ln(1+x)-\frac{1+x}{1+x}}{2x}=\lim_{x\to0}\dfrac{1-\ln(1+x)-\frac{1+x}{1+x}}{2x}=\lim_{x\to0}\dfrac{-\ln(1+x)}{2x}=-\dfrac12}\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><strong class="gsqmethodinline">法一：洛必达(不建议，太麻烦)</strong></div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to1}\dfrac{{\mathrm{e}}^{x\ln x}-x}{\ln x-x+1}\xlongequal{{\color{#166970}\text{洛必达}}}\lim_{x\to1}\dfrac{{\mathrm{e}}^{x\ln x}(1+\ln x)-1}{\frac1x-1}\xlongequal{{\color{#166970}\text{洛必达}}}\lim_{x\to1}\dfrac{{\mathrm{e}}^{x\ln x}\bigl[(1+\ln x)^2+\frac1x\bigr]}{-\frac{1}{x^2}}=-2}\)</span>.</div>
+<div class="method">法二：Lagrange 中值定理、Taylor 展开(推荐)</div>
+<div class="para"><span class="math">\(\displaystyle \begin{aligned}[t]
+\mathrm{HS}&amp;=\lim_{x\to1}\dfrac{{\mathrm{e}}^{x\ln x}-{\mathrm{e}}^{\ln x}}{\ln x-x+1}=\lim_{x\to1}\dfrac{{\mathrm{e}}^{\xi}(x\ln x-\ln x)}{\ln[1-(1-x)]-x+1}=\lim_{x\to1}\dfrac{(x-1)\ln x}{-(1-x)-\frac{[-(1-x)]^2}{2}-x+1}\\[3pt]
+&amp;=-2\lim_{x\to1}\dfrac{(x-1)\ln x}{(1-x)^2}\xlongequal{{\color{#166970}\ln x\sim x-1(x\to1)}}-2\lim_{x\to1}\dfrac{(x-1)^2}{(x-1)^2}=-2.
+\end{aligned}\)</span></div>
+<div class="para">这里需要注意，第二步用到了 Lagrange 中值定理，这里 <span class="math">\(\xi\)</span> 位于 <span class="math">\(x\ln x\)</span>，<span class="math">\(\ln x\)</span> 之间，由于</div>
+<div class="para"><span class="math">\(x\to1\)</span>，<span class="math">\(x\ln x\to0\)</span>，<span class="math">\(\ln x\to0\)</span>，所以能夹出来 <span class="math">\(\xi\to0\)</span>，由于连续性可以推得 <span class="math">\({\mathrm{e}}^{\xi}\to1\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content"><strong class="gsqmethodinline">法一：拆分后再洛(比较难想到这么拆)</strong></div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}
+\mathrm{HS}&amp;=\dfrac12\lim_{x\to0}\dfrac{x^4}{(x+\tan x)(x-\tan x)}=\dfrac12\lim_{x\to0}\dfrac{x}{x+\tan x}\cdot\dfrac{x^3}{x-\tan x}\\
+&amp;\xlongequal{{\color{#166970}\text{第二项洛必达}}}\dfrac12\lim_{x\to0}\dfrac{1}{1+\frac{\tan x}{x}}\cdot\dfrac{3x^2}{1-\sec^2x}=\dfrac34\lim_{x\to0}\dfrac{x^2\cos^2x}{\cos^2x-1}\xlongequal{{\color{#166970}\cos^2x\to1}}\dfrac34\lim_{x\to0}\dfrac{x^2}{\cos^2x-1}\\
+&amp;=\dfrac34\lim_{x\to0}\dfrac{x^2}{(\cos x+1)(\cos x-1)}\xlongequal{{\color{#166970}\frac{1}{\cos x+1}\to\frac12}}\dfrac34\lim_{x\to0}\dfrac{x^2}{2\cdot\bigl(-\frac{x^2}{2}\bigr)}=-\dfrac34.
+\end{aligned}\]</div>
+<div class="method">法二：利用 <span class="math">\(x-\tan x\sim-\dfrac{x^3}{3}\)</span>.</div>
+<div class="para"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{1-\cos x^2}{(x+\tan x)(x-\tan x)}=\dfrac12\lim_{x\to0}\dfrac{x^4}{(x+\tan x)\cdot\bigl(-\frac{x^3}{3}\bigr)}=-\dfrac32\lim_{x\to0}\dfrac{x}{x+\tan x}=-\dfrac34}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(8)</span><div class="sub-content"><strong class="gsqmethodinline">法一：先等价再洛</strong></div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{x-\arctan x}{x^3}=\lim_{x\to0}\dfrac{1-\frac{1}{1+x^2}}{3x^2}=\lim_{x\to0}\dfrac{x^2}{3x^2(1+x^2)}=\dfrac13}\)</span>.</div>
+<div class="method">法二：利用 <span class="math">\(x-\arctan x\sim\dfrac{x^3}{3}\)</span>，秒了！</div>
+<div class="para"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{\frac{x^3}{3}}{x^3}=\dfrac13}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(9)</span><div class="sub-content"><strong class="gsqmethodinline">法一：洛</strong></div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{x^2}{\sec x-\cos x}\xlongequal{{\color{#166970}\text{洛必达}}}\lim_{x\to0}\dfrac{2x}{\sec x\tan x+\sin x}\xlongequal{{\color{#166970}\text{洛必达}}}\lim_{x\to0}\dfrac{2}{\sec x\tan^2x+\sec^3x+\cos x}=1}\)</span>.</div>
+<div class="method">法二：非零因子代入和等价无穷小</div>
+<div class="para"><span class="math">\(\displaystyle \begin{aligned}[t]
+\mathrm{HS}&amp;=\lim_{x\to0}\dfrac{x^2}{\sec x-\cos x}=\lim_{x\to0}\dfrac{x^2\cos x}{1-\cos^2x}=\lim_{x\to0}\dfrac{x^2\cos x}{(1+\cos x)(1-\cos x)}\\[3pt]
+&amp;\xlongequal{{\color{#166970}\text{非零因子代入}}}\lim_{x\to0}\dfrac{x^2}{2(1-\cos x)}=\lim_{x\to0}\dfrac{x^2}{2\cdot\frac{x^2}{2}}=1.
+\end{aligned}\)</span></div>
+</div>
+<div class="sub"><span class="sub-label">(10)</span><div class="sub-content"><strong class="gsqmethodinline">法一：恒等变形、洛必达</strong></div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}
+\mathrm{HS}&amp;=\lim_{x\to0}\dfrac{\tan^2x-x^2}{x^2\tan^2x}=\lim_{x\to0}\dfrac{(\tan x+x)(\tan x-x)}{x^4}=\lim_{x\to0}\dfrac{\tan x+x}{x}\cdot\dfrac{\tan x-x}{x^3}\\
+&amp;\xlongequal{{\color{#166970}\text{洛必达}}}2\lim_{x\to0}\dfrac{\sec^2x-1}{3x^2}=2\lim_{x\to0}\dfrac{\tan^2x}{3x^2}=\dfrac23.
+\end{aligned}\]</div>
+<div class="method">法二：直接等价</div>
+<div class="para"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{(\tan x+x)(\tan x-x)}{x^4}=\lim_{x\to0}\dfrac{(\tan x+x)\cdot\frac{x^3}{3}}{x^4}=\dfrac13\lim_{x\to0}\dfrac{\tan x+x}{x}=\dfrac23}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(11)</span><div class="sub-content"><strong class="gsqmethodinline">法一：等价无穷小和洛必达</strong></div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to1}\dfrac{x-1-\ln x}{(x-1)\ln x}=\lim_{x\to1}\dfrac{x-1-\ln x}{(x-1)^2}\xlongequal{{\color{#166970}\text{洛}}}\lim_{x\to1}\dfrac{1-\frac1x}{2(x-1)}=\lim_{x\to1}\dfrac{x-1}{2x(x-1)}=\dfrac12}\)</span>.</div>
+<div class="method">法二：等价无穷小和 Taylor</div>
+<div class="para"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to1}\dfrac{x-1-\ln[1-(1-x)]}{(x-1)\ln x}=\lim_{x\to1}\dfrac{x-1+(1-x)+\frac{(1-x)^2}{2}}{(x-1)^2}=\dfrac12}\)</span>.</div>
+</div>
+<div class="sub sub-disp"><span class="sub-label">(12)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
+\mathrm{HS}&amp;=\lim_{x\to0}\exp\Bigl\{\dfrac{\ln\tan x-\ln x}{x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\frac{\sec^2x}{\tan x}-\frac1x}{2x}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{x-\sin x\cos x}{2x^2\sin x\cos x}\Bigr\}\\[3pt]
+&amp;\xlongequal{{\color{#166970}\cos x\to1}}\lim_{x\to0}\exp\Bigl\{\dfrac{x-\frac12\sin2x}{2x^3}\Bigr\}\xlongequal{{\color{#166970}\text{洛必达}}}\lim_{x\to0}\exp\Bigl\{\dfrac{1-\cos2x}{6x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\frac12(2x)^2}{6x^2}\Bigr\}={\mathrm{e}}^{\frac13}.
+\end{aligned}\]</div></div></div>
+<div class="subflow">
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> <span class="gsqred">常见错解</span>是<span class="gsqred"> <span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\exp\Bigl\{\dfrac{\ln(\frac{\tan x}{x})}{x^2}\Bigr\}\xlongequal{\tan x\sim x}{\displaystyle \lim\limits_{x\to0}}\,\exp\Bigl\{\dfrac{\ln(\frac{x}{x})}{x^2}\Bigr\}={\displaystyle \lim\limits_{x\to0}}\,\exp\Bigl\{\dfrac{0}{x^2}\Bigr\}=1\)</span>.</span></div></div>
+<div class="para">这是因为在 <span class="math">\(\ln(\cdot)\)</span> 中直接等价会损失精度，即</div>
+<div class="display-math">\[\lim_{x\to0}\exp\Bigl\{\dfrac{\ln(\frac{\tan x}{x})}{x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\ln(\frac{x+o(x)}{x})}{x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\ln(1+\frac{o(x)}{x})}{x^2}\Bigr\}\xlongequal{{\color{#166970}\frac{o(x)}{x}\to0}}\lim_{x\to0}\exp\Bigl\{\dfrac{\frac{o(x)}{x}}{x^2}\Bigr\}=\exp\Bigl\{\lim_{x\to0}\frac{o(x)}{x^3}\Bigr\}\]</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 这里 <span class="math">\(o(x)\)</span> 是 <span class="math">\(x\)</span> 的高阶无穷小，却不一定是 <span class="math">\(x^3\)</span> 的高阶无穷小. 因此，建议大家后面在学 Taylor 展开计算极限时，初学先<span class="gsqred">把高阶无穷小写上，防止精度缺失</span>.</div></div>
+</div>
+<div class="sub"><span class="sub-label">(13)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to1}\dfrac{(1-x)\sin\frac{\pi x}{2}}{\cos\frac{\pi x}{2}}\xlongequal{{\color{#166970}\text{洛必达}}}\lim_{x\to1}\dfrac{-\sin\frac{\pi x}{2}+\frac{\pi}{2}(1-x)\cos\frac{\pi x}{2}}{-\frac{\pi}{2}\sin\frac{\pi x}{2}}=\dfrac{-1+0}{-\frac{\pi}{2}}=\dfrac{2}{\pi}}\)</span>.</div></div>
+<div class="sub sub-disp"><span class="sub-label">(14)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
+\mathrm{HS}&amp;=\lim_{x\to0^+}\exp\Bigl\{\tan x\ln\Bigl(\dfrac1x\Bigr)\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\sin x\ln(\frac1x)}{\cos x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\sin x\ln\Bigl(\dfrac1x\Bigr)\Bigr\}\\[3pt]
+&amp;=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\ln(\frac1x)}{\csc x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{x\cdot\bigl(-\frac{1}{x^2}\bigr)}{-\csc x\cot x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\sin x\tan x}{x}\Bigr\}={\mathrm{e}}^0=1.
+\end{aligned}\]</div></div></div>
+
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">验证下列极限存在，但不能由洛必达法则得出.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{x^{2}\sin\frac{1}{x}}{\sin x}\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{x-\sin x}{x+\sin x}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) <span class="math">\(0\)</span>；(2) <span class="math">\(1\)</span>.</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{x^2\sin\frac1x}{x}=\lim_{x\to0}x\sin\dfrac1x=0}\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para">如果要洛的话，则是 <span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}2x\sin\frac1x-\cos\frac1x}\)</span>，此时第二项震荡，极限不存在.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">抓大头易知极限为 1，但分子分母求导后是震荡的，导数之比的极限不存在，不能洛，这个我们前面说过.</div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">设函数 <span class="math">\(f(x)\)</span> 具有一阶连续导数，且 <span class="math">\(f(0)=0\)</span>，<span class="math">\(f&#x27;(0)=2\)</span>，试求 <span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{f(1-\cos x)}{\tan x^{2}}\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(1\)</span>.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 本题条件稍微改一下就有很多坑.</div></div>
+<div class="para"><strong class="gsqmethodinline">法一：洛必达</strong></div>
+<div class="para"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{f(1-\cos x)}{x^2}=\lim_{x\to0}\dfrac{f&#x27;(1-\cos x)\cdot\sin x}{2x}=\lim_{x\to0}\dfrac{f&#x27;(1-\cos x)}{2}=\dfrac{f&#x27;(0)}{2}=1}\)</span>.</div>
+
+</div></details></article><article class="exercise" id="exam-4"><header class="question"><a class="question-number" href="#exam-4" aria-label="链接到本题">推广 1</a><div class="question-text">题中条件改为：<span class="math">\(f(x)\)</span> 具有一阶导数，其他条件不变，还用法一，对吗？</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> 不对.</div>
+<div class="para">问题就出在 <span class="math">\(\dm{\lim_{x\to0}\dfrac{f&#x27;(1-\cos x)}{2}=\dfrac{f&#x27;(0)}{2}}\)</span> 这一步.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 要直接写出 <span class="math">\(\dm{\lim_{x\to0}f&#x27;(1-\cos x)=f&#x27;(0)}\)</span>，需要有相应的连续性保证. 条件只说明 <span class="math">\(f\)</span> 可导，没有说明 <span class="math">\(f&#x27;\)</span> 在 <span class="math">\(0\)</span> 处右连续，不能直接代入. 此时可以凑导数的定义.</div></div>
+<div class="method">法二：凑导数定义</div>
+<div class="para"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{f(1-\cos x)}{x^2}=\lim_{x\to0}\dfrac{f(1-\cos x)-f(0)}{(1-\cos x)-0}\cdot\dfrac{1-\cos x}{x^2}=f&#x27;(0)\lim_{x\to0}\dfrac{1-\cos x}{x^2}=\dfrac{f&#x27;(0)}{2}=1}\)</span>.</div>
+</div></details></article><article class="exercise" id="exam-5"><header class="question"><a class="question-number" href="#exam-5" aria-label="链接到本题">推广 2</a><div class="question-text">题中条件改为：<span class="math">\(f(x)\)</span> 连续，且在 <span class="math">\(x=0\)</span> 处可导，其他条件不变，还用法一，对吗？</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> 不对.</div>
+<div class="para">洛必达法则要求分子分母在 <span class="math">\(x=0\)</span> 的去心邻域内必须可导，但题中只告诉我们 <span class="math">\(x=0\)</span> 这一点处可导，所以这次连洛都洛不了. 当然，我们还是可以用法二的方法求的，这里再介绍一种用 Taylor 展开的做法.</div>
+<div class="method">法三：Taylor 展开</div>
+<div class="para"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\dfrac{f(1-\cos x)}{x^2}\xlongequal{{\color{#166970}1-\cos x=0\text{处展开}}}\lim_{x\to0}\dfrac{f(0)+f&#x27;(0)(1-\cos x)}{x^2}=f&#x27;(0)\lim_{x\to0}\dfrac{1-\cos x}{x^2}=1}\)</span>.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 总的来说，法二和法三是比较通用的做法，考试也推荐大家这样做，不推荐洛必达！！</div></div>
+
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">设 <span class="math">\(f&#x27;&#x27;(x)\)</span> 连续，试用洛必达法则证明</div></header>
+<div class="display-math">\[\lim_{h\to 0}\frac{f(x+h)-2f(x)+f(x-h)}{h^{2}}=f&#x27;&#x27;(x).\]</div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[\mathrm{HS}=\dm{\lim_{h\to0}\dfrac{f&#x27;(x+h)-f&#x27;(x-h)}{2h}\xlongequal{{\color{#166970}\text{洛必达}}}\lim_{h\to0}\dfrac{f&#x27;&#x27;(x+h)+f&#x27;&#x27;(x-h)}{2}=f&#x27;&#x27;(x)}\]</div>
+
+
+
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">讨论函数</div></header>
+<div class="display-math">\[f(x)=\begin{cases}\left[\dfrac{(1+x)^{\frac{1}{x}}}{\mathrm{e}}\right]^{\frac{1}{x}},&amp;x&gt;0,\\[2mm] \mathrm{e}^{-\frac{1}{2}},&amp;x\leqslant 0\end{cases}\]</div>
+<div class="para">在点 <span class="math">\(x=0\)</span> 处的连续性.</div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> 在 <span class="math">\(x=0\)</span> 处连续.</div>
+<div class="display-math">\[\begin{aligned}[t]
+f(0^+)&amp;=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\ln\frac{(1+x)^{\frac1x}}{{\mathrm{e}}}}{x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\frac1x\ln(1+x)-1}{x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{\ln(1+x)-x}{x^2}\Bigr\}\\[3pt]
+&amp;\xlongequal{{\color{#166970}\text{洛必达}}}\lim_{x\to0^+}\exp\Bigl\{\dfrac{\frac{1}{1+x}-1}{2x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{-1}{2(1+x)}\Bigr\}={\mathrm{e}}^{-\frac12}=f(0^-)
+\end{aligned}\]</div>
+
+<div class="para">故连续.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 洛的那步直接把分子展开更快. <span class="gsqred">这里也不能直接在 <span class="math">\(\ln(\cdot)\)</span> 里面等价，错误的原因和第 1 题(12)一样，就不赘述了.</span></div></div>
+
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+<article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">用洛必达法则求下列极限.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-6-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to\frac{1}{2}}}\,\dfrac{(2x-1)^{2}}{\mathrm{e}^{\sin\pi x}-\mathrm{e}^{-\sin 3\pi x}}\)</span>；</div></div></li><li><div class="sub"><span id="q-6-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\sqrt{1+\tan x}-\sqrt{1+\sin x}}{x\ln(1+x)-x^{2}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-6-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0^{+}}}\,\left(2-3^{\arctan^{2}\sqrt{x}}\right)^{\frac{2}{\sin x}}\)</span>；</div></div></li><li><div class="sub"><span id="q-6-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to+\infty}}\,\dfrac{\ln(a+b\mathrm{e}^{x})}{\sqrt{m+nx^{2}}}\)</span>（<span class="math">\(b&gt;0\)</span>，<span class="math">\(n&gt;0\)</span>）；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-6-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{n\to+\infty}}\,n^{2}\ln\left(n\sin\dfrac{1}{n}\right)\)</span>；</div></div></li><li><div class="sub"><span id="q-6-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\left(\dfrac{a^{x}-x\ln a}{b^{x}-x\ln b}\right)^{\frac{1}{x^{2}}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-6-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\left(\dfrac{\arcsin x}{x}\right)^{\frac{1}{1-\cos x}}\)</span>；</div></div></li><li><div class="sub"><span id="q-6-s8" data-study-anchor="" class="sub-label">(8)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to+\infty}}\,\left[\dfrac{\ln(1+x)}{x}\right]^{\frac{1}{x}}\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 考试不会限定大家做题方法的，只要做出来就行，没必要非得洛.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub sub-disp"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
+\mathrm{HS}&amp;\xlongequal{\text{Lagrange}}\lim_{x\to\frac12}\dfrac{(2x-1)^2}{{\mathrm{e}}^{\xi}(\sin\pi x+\sin3\pi x)}=\dfrac1{\mathrm{e}}\lim_{x\to\frac12}\dfrac{(2x-1)^2}{\sin\pi x+\sin3\pi x}\xlongequal{{\color{#166970}\text{洛必达}}}\dfrac{4}{{\mathrm{e}}\pi}\lim_{x\to\frac12}\dfrac{2x-1}{\cos\pi x+3\cos3\pi x}\\[3pt]
+&amp;\xlongequal{{\color{#166970}\text{洛必达}}}-\dfrac{4}{{\mathrm{e}}\pi^2}\lim_{x\to\frac12}\dfrac{2}{\sin\pi x+9\sin3\pi x}=\dfrac{1}{{\mathrm{e}}\pi^2}
+\end{aligned}\]</div></div></div>
+
+<div class="subflow">
+<div class="para">这里 <span class="math">\(\xi\)</span> 介于 <span class="math">\(\sin\pi x\)</span>，<span class="math">\(-\sin3\pi x\)</span> 之间，<span class="math">\(x\to\dfrac12\)</span> 时可以夹出来 <span class="math">\(\xi\to1\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">本题也是用 Lagrange 中值定理的典例，这里就不用洛必达法则做了，反正没留作业.</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}
+\mathrm{HS}&amp;\xlongequal{\text{Lagrange}}\lim_{x\to0}\dfrac{\frac{1}{2\sqrt{\xi}}\bigl[(1+\tan x)-(1+\sin x)\bigr]}{x\ln(1+x)-x^2}=\dfrac12\lim_{x\to0}\dfrac{\tan x-\sin x}{x\ln(1+x)-x^2}\\
+&amp;=\dfrac12\lim_{x\to0}\dfrac{\frac12x^3}{x\bigl(x-\frac{x^2}{2}+o(x^2)\bigr)-x^2}=\dfrac12\lim_{x\to0}\dfrac{\frac12x^3}{-\frac12x^3+o(x^3)}=-\dfrac12.
+\end{aligned}\]</div>
+<div class="para">这里 <span class="math">\(1+\sin x&lt;\xi&lt;1+\tan x\)</span>，<span class="math">\(x\to0\)</span>，容易夹逼出 <span class="math">\(\xi\to1\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><strong class="gsqmethodinline">法一：我的活祖宗，你就洛吧，好难算啊啊.</strong></div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}
+\mathrm{HS}&amp;=\lim_{x\to0^+}\exp\Bigl\{\dfrac{2\ln(2-3^{\arctan^2\sqrt x})}{\sin x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{2\ln(2-3^{\arctan^2\sqrt x})}{x}\Bigr\}\\
+&amp;\xlongequal{{\color{#166970}\text{洛必达}}}\lim_{x\to0^+}\exp\Bigl\{2\cdot\dfrac{-3^{\arctan^2\sqrt x}\cdot\ln3\cdot2\arctan\sqrt x\cdot\frac{1}{1+x}\cdot\frac{1}{2\sqrt x}}{2-3^{\arctan^2\sqrt x}}\Bigr\}\\
+&amp;\xlongequal{{\color{#166970}\text{非零因子代入}}}\lim_{x\to0^+}\exp\Bigl\{-2\ln3\cdot\dfrac{\arctan\sqrt x}{\sqrt x}\Bigr\}=\dfrac19.
+\end{aligned}\]</div>
+<div class="method">法二：能用等价无穷小还洛什么啊.</div>
+<div class="display-math">\[\begin{aligned}
+\mathrm{HS}&amp;=\lim_{x\to0^+}\exp\Bigl\{\dfrac{2\ln(2-3^{\arctan^2\sqrt x})}{\sin x}\Bigr\}=\lim_{x\to0^+}\exp\Bigl\{\dfrac{2\ln\bigl[1+(1-3^{\arctan^2\sqrt x})\bigr]}{x}\Bigr\}\\
+&amp;\xlongequal{{\color{#166970}1-3^{\arctan^2\sqrt x}\to0}}\lim_{x\to0^+}\exp\Bigl\{2\cdot\dfrac{(1-3^{\arctan^2\sqrt x})}{x}\Bigr\}\xlongequal{{\color{#166970}a^x-1\sim x\ln a}}\lim_{x\to0^+}\exp\Bigl\{2\ln3\cdot\dfrac{-\arctan^2\sqrt x}{x}\Bigr\}\\
+&amp;=\lim_{x\to0^+}\exp\Bigl\{2\ln3\cdot\dfrac{-x}{x}\Bigr\}=\dfrac19.
+\end{aligned}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">抓大头，分子增长速度相当于 <span class="math">\(\ln(b{\mathrm{e}}^x)\approx x+\ln b\)</span>，分母的增长速度相当于 <span class="math">\(\sqrt{m+nx^2}\approx\sqrt n|x|\)</span>，抓大头可以知道极限为 <span class="math">\(\dfrac{1}{\sqrt n}\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\dm{\lim_{n\to\infty}n^2\Bigl(n\sin\dfrac1n-1\Bigr)=\lim_{n\to\infty}\dfrac{n\sin\frac1n-1}{\frac{1}{n^2}}}\)</span></div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(f(x)\coloneqq \dfrac{x\sin\frac1x-1}{\frac{1}{x^2}}\)</span>，<span class="math">\(\dm{\lim_{x\to+\infty}\dfrac{x\sin\frac1x-1}{\frac1{x^2}}\xlongequal{\text{令 }t=\frac1x}\lim_{t\to0^+}\dfrac{\frac{\sin t}{t}-1}{t^2}=\lim_{t\to0^+}\dfrac{\sin t-t}{t^3}=\lim_{t\to0^+}\dfrac{-\frac{t^3}{6}}{t^3}=-\dfrac16}\)</span>.</div>
+<div class="para">由归并原则，<span class="math">\(\mathrm{HS}=-\dfrac16\)</span>.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> <span class="gsqred">本题不能直接洛，必须先用归并原则</span>，因为数列是不可导的.</div></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 本题直接用了等价无穷小的结论，如果大家实在想洛的话，倒数第二步不用等价无穷小，意思意思洛一下就行了，别上来就洛折磨自己.</div></div>
+</div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\exp\Bigl\{\dfrac{\ln(a^x-x\ln a)-\ln(b^x-x\ln b)}{x^2}\Bigr\}\xlongequal{\text{Lagrange}}\lim_{x\to0}\exp\Bigl\{\dfrac{\frac1\xi\bigl[(a^x-x\ln a)-(b^x-x\ln b)\bigr]}{x^2}\Bigr\}}\)</span></div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}
+&amp;=\lim_{x\to0}\exp\Bigl\{\dfrac{(a^x-x\ln a)-(b^x-x\ln b)}{x^2}\Bigr\}\xlongequal{{\color{#166970}\text{洛必达}}}\lim_{x\to0}\exp\Bigl\{\dfrac{(a^x\ln a-\ln a)-(b^x\ln b-\ln b)}{2x}\Bigr\}\\
+&amp;\xlongequal{{\color{#166970}\text{洛必达}}}\lim_{x\to0}\exp\Bigl\{\dfrac{a^x\ln^2a-b^x\ln^2b}{2}\Bigr\}=\exp\Bigl\{\dfrac{\ln^2a-\ln^2b}{2}\Bigr\}.
+\end{aligned}\]</div>
+<div class="para">这里 <span class="math">\(a^x-x\ln a&lt;\xi&lt;b^x-x\ln b\)</span>，<span class="math">\(x\to0\Rightarrow\xi\to1\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content"><strong class="gsqmethodinline">法一：适当恒等变形结合等价无穷小再洛</strong></div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}
+\mathrm{HS}&amp;=\lim_{x\to0}\exp\Bigl\{\dfrac{\ln\bigl(\frac{\arcsin x}{x}\bigr)}{1-\cos x}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\ln\arcsin x-\ln x}{\frac12x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\frac{\frac{1}{\sqrt{1-x^2}}}{\arcsin x}-\frac1x}{x}\Bigr\}\\
+&amp;=\lim_{x\to0}\exp\Bigl\{\dfrac{x-\sqrt{1-x^2}\arcsin x}{x^2\sqrt{1-x^2}\arcsin x}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{x-\sqrt{1-x^2}\arcsin x}{x^3}\Bigr\}\\
+&amp;=\lim_{x\to0}\exp\Bigl\{\dfrac{\frac{x}{\sqrt{1-x^2}}\arcsin x}{3x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{x\arcsin x}{3x^2\sqrt{1-x^2}}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{x^2}{3x^2}\Bigr\}={\mathrm{e}}^{\frac13}.
+\end{aligned}\]</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 常见错解是直接在 <span class="math">\(\ln(\cdot)\)</span> 里面进行等价无穷小替换，这个错误原因在第 1 题(12)和第 5 题已经说过了，这里不再赘述，本质上就是函数展开的精度问题.</div></div>
+<div class="method">法二：</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> <span class="gsqred">这题不能直接拉，硬要拉的话要注意一些变换技巧</span>.</div></div>
+<div class="para"><span class="math">\(\mathrm{HS}=\dm{\lim_{x\to0}\exp\Bigl\{\dfrac{\ln\bigl(\frac{\arcsin x}{x}\bigr)}{1-\cos x}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\ln\arcsin x-\ln x}{\frac12x^2}\Bigr\}=\lim_{x\to0}\exp\Bigl\{\dfrac{\frac{x}{\xi}\cdot(\arcsin x-x)}{\frac12x^3}\Bigr\}}\)</span></div>
+<div class="para">这里 <span class="math">\(\xi\)</span> 位于 <span class="math">\(\dfrac{x}{\arcsin x}\)</span> 和 <span class="math">\(\dfrac{x}{x}\)</span> 之间，能夹出 <span class="math">\(\dfrac{x}{\xi}\to1\)</span>，<span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,{\mathrm{e}}^{\frac{\arcsin x-x}{\frac12x^3}}={\displaystyle \lim\limits_{x\to0}}\,{\mathrm{e}}^{\frac{\frac16x^3}{\frac12x^3}}={\mathrm{e}}^{\frac13}\)</span>.</div>
+</div>
+<div class="sub sub-disp"><span class="sub-label">(8)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
+\mathrm{HS}&amp;=\lim_{x\to+\infty}\exp\Bigl\{\dfrac{\ln\ln(1+x)-\ln x}{x}\Bigr\}=\lim_{x\to+\infty}\exp\Bigl\{\frac{1}{1+x}\cdot\frac{1}{\ln(1+x)}-\frac1x\Bigr\}\\[3pt]
+&amp;=\lim_{x\to+\infty}\exp\Bigl\{\dfrac{x-(1+x)\ln(1+x)}{x(1+x)\ln(1+x)}\Bigr\}=1.
+\end{aligned}\]</div></div></div>
+<div class="subflow">
+<div class="para">最后一步可以抓大头，分子增长速度相当于 <span class="math">\(x\ln x\)</span>，分母增长速度相当于 <span class="math">\(x^2\ln x\)</span>，显然分母增长速度快过分子，指数上的极限是 0.</div>
+
+</div>
+
+</div></details></article><article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">设 <span class="math">\(f(x)=\dfrac{1}{\pi x}+\dfrac{1}{\sin\pi x}-\dfrac{1}{\pi(1-x)}\)</span>，<span class="math">\(x\in\left[\dfrac{1}{2},1\right)\)</span>，试补充定义 <span class="math">\(f(1)\)</span>，使得 <span class="math">\(f(x)\)</span> 在 <span class="math">\(\left[\dfrac{1}{2},1\right]\)</span> 上连续.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(f(1)=\dfrac1\pi\)</span>.</div>
+<div class="para">只需要该处极限存在即可.</div>
+<div class="display-math">\[\begin{aligned}
+\lim_{x\to1}f(x)&amp;=\dfrac1\pi+\lim_{x\to1}\dfrac{\pi(1-x)-\sin\pi x}{\pi(1-x)\sin\pi x}\xlongequal{{\color{#166970}\text{洛必达}}}\dfrac1\pi+\lim_{x\to1}\dfrac{1+\cos\pi x}{\sin\pi x-\pi(1-x)\cos\pi x}\\
+&amp;\xlongequal{{\color{#166970}\text{洛必达}}}\dfrac1\pi+\lim_{x\to1}\dfrac{-\sin\pi x}{2\cos\pi x+\pi(1-x)\sin\pi x}=\dfrac1\pi.\Rightarrow f(1)=\dfrac1\pi.
+\end{aligned}\]</div>
+
+</div></details></article><nav class="adjacent"><a href="xiti3-1.html">← 上一节</a><a href="xiti3-3.html">下一节 →</a></nav></div></main>
+  </div>
+<script src="../math.js" data-math-mode="reader"></script><script src="../dock.js"></script></body>
+</html>

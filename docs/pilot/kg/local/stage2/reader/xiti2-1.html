@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 2-1 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="../../../../reader.css">
+  <script defer src="reader.js"></script>
+<link rel="stylesheet" href="../reader-stage.css"><link rel="stylesheet" href="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.js?v=e94d60a381"></script><meta name="robots" content="noindex, nofollow"></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter" open><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html" aria-current="page">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter"><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 2 章 导数与微分</p><h1>习题 2-1</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 12 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">从本章开始我们学习导数.</div></div></section>
+<div class="indentpara">上海地区的同学高考应该不考导数，所以<span class="gsqred">建议提前背一背常见函数的导数表；此外一些大家高中用得比较少的函数</span>(有可能根本没用过……)，例如<span class="gsqred"><span class="math">\(\sec x\)</span>，<span class="math">\(\csc x\)</span>，<span class="math">\(\tan x\)</span>，<span class="math">\(\cot x\)</span>，<span class="math">\(\arcsin x\)</span>，<span class="math">\(\arccos x\)</span>，<span class="math">\(\arctan x\)</span></span>等的导函数建议大家熟记.</div>
+<div class="indentpara">本章是大家熟悉的一章，也是陌生的一章. 熟悉是因为大家高中学过很多导数的东西，例如单调性、凹凸性，甚至各种切线放缩、洛必达、泰勒公式；但高中很少提及函数的可导性和点态可导，这些内容需要借助极限来解决，希望大家在做本章习题前，<span class="gsqred">先问问自己：这个函数可导吗？如果不可导或者没告诉你是否可导，就不要上来就求导了，一般都是错的.</span>(虽然我也会给大家提供这类常见错误的补充定理，但大多数情况用不到，直接按部就班比用超纲定理更简单.)</div>
+<div class="indentpara">本节只需要记住两件事情：</div>
+<div class="indentpara">其一是导数的定义<span class="math">\(\dm{{\color{#166970}f&#x27;(x)={\displaystyle \lim_{\Delta x\to0}}\,\frac{f(x+\Delta x)-f(x)}{\Delta x}}}\)</span>，它经常会各种变形，大家作变量代换即可推导，例如<span class="math">\(f&#x27;(0)={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)-f(0)}{x-0}\)</span>，<span class="math">\(f&#x27;(1)={\displaystyle \lim\limits_{x\to1}}\,\dfrac{f(x)-f(1)}{x-1}\)</span>，<span class="gsqred">和连续一样，导数也分左导数和右导数，也是计算上式的左右极限</span>；</div>
+<div class="indentpara">其二是<span class="gsqred">可导必连续，连续未必可导</span>. (上册所学的一元函数可以这样说，下册学了多元函数这个说法就不太严谨了)</div>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">填空题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">设 <span class="math">\(f&#x27;(x_{0})\)</span> 存在，则 <span class="math">\({\displaystyle \lim\limits_{h\to 0}}\,\dfrac{f(x_{0}+2h)-f(x_{0})}{h}=\)</span> <u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">设 <span class="math">\(f&#x27;(x_{0})\)</span> 存在，则 <span class="math">\({\displaystyle \lim\limits_{h\to 0}}\,\dfrac{f(x_{0}+3h)-f(x_{0}-h)}{h}=\)</span> <u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content">设函数 <span class="math">\(f(x)\)</span> 可导，则 <span class="math">\({\displaystyle \lim\limits_{\Delta x\to 0}}\,\dfrac{f^{2}(x+\Delta x)-f^{2}(x)}{\Delta x}=\)</span> <u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{\Delta x\to 0}}\,\dfrac{f(x_{0}+k\Delta x)-f(x_{0})}{\Delta x}=\dfrac{1}{3}f&#x27;(x_{0})\neq 0\)</span>，则 <span class="math">\(k=\)</span> <u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content">设 <span class="math">\(f&#x27;(x_{0})\)</span> 存在，<span class="math">\(a\)</span> 为常数，则 <span class="math">\({\displaystyle \lim\limits_{\Delta x\to 0}}\,\dfrac{f(x_{0}+a\Delta x)-f(x_{0}-a\Delta x)}{\Delta x}=\)</span> <u class="underline"><span class="space"></span></u>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) <span class="math">\(2f&#x27;(x_0)\)</span>；(2) <span class="math">\(4f&#x27;(x_0)\)</span>；(3) <span class="math">\(2f(x)f&#x27;(x)\)</span>；(4) <span class="math">\(\tfrac13\)</span>；(5) <span class="math">\(2af&#x27;(x_0)\)</span></div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=2{\displaystyle \lim\limits_{h\to0}}\,\dfrac{f(x_0+2h)-f(x_0)}{2h}=2f&#x27;(x_0)\)</span></div></div>
+
+<div class="sub sub-disp"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
+\mathrm{HS}&amp;=\lim_{h\to0}\frac{f(x_0+3h)-f(x_0)-[f(x_0-h)-f(x_0)]}{h}\\[3pt]
+&amp;=3\lim_{h\to0}\frac{f(x_0+3h)-f(x_0)}{3h}+\lim_{h\to0}\frac{f(x_0-h)-f(x_0)}{-h}=4f&#x27;(x_0)
+\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\mathrm{HS}=\lim_{\Delta x\to0}\frac{[f(x+\Delta x)+f(x)][f(x+\Delta x)-f(x)]}{\Delta x}=f&#x27;(x)\lim_{\Delta x\to0}[f(x+\Delta x)+f(x)]=2f(x)f&#x27;(x)}\)</span></div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{\mathrm{LHS}=k\lim_{\Delta x\to0}\frac{f(x_0+k\Delta x)-f(x_0)}{k\Delta x}=kf&#x27;(x_0)=\frac{1}{3}f&#x27;(x_0)\Rightarrow k=\frac{1}{3}}\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\dm{\begin{aligned}[t]\mathrm{HS}&amp;=\lim_{\Delta x\to0}\frac{f(x_0+a\Delta x)-f(x_0)-[f(x_0-a\Delta x)-f(x_0)]}{\Delta x}\\&amp;=a\lim_{\Delta x\to0}\frac{f(x_0+a\Delta x)-f(x_0)}{a\Delta x}+a\lim_{\Delta x\to0}\frac{f(x_0-a\Delta x)-f(x_0)}{-a\Delta x}=2af&#x27;(x_0)\end{aligned}}\)</span></div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">用导数定义证明下列等式成立.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\((\cos x)&#x27;=-\sin x\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\((\sqrt{1+x^{2}})&#x27;=\dfrac{x}{\sqrt{1+x^{2}}}\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 不记得高中是怎么推导初等函数的导数了，应该是直接背的，因为当时不学极限.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{(\cos x)&#x27;=\lim_{\Delta x\to0}\frac{\cos(x+\Delta x)-\cos x}{\Delta x}=\lim_{\Delta x\to0}\frac{-2\sin\frac{2x+\Delta x}{2}\sin\frac{\Delta x}{2}}{\Delta x}=-2\sin x\lim_{\Delta x\to0}\frac{\frac{\Delta x}{2}}{\Delta x}=-\sin x}\)</span></div></div>
+
+<div class="sub sub-disp"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
+(\sqrt{1+x^2})&#x27;&amp;=\lim_{\Delta x\to0}\frac{\sqrt{1+(x+\Delta x)^2}-\sqrt{1+x^2}}{\Delta x}\\[3pt]
+&amp;\xlongequal{\text{有理化}}\lim_{\Delta x\to0}\frac{2x+\Delta x}{\sqrt{1+(x+\Delta x)^2}+\sqrt{1+x^2}}=\frac{x}{\sqrt{1+x^2}}
+\end{aligned}\]</div></div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">求下列函数的导数.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(y=x^{7}\)</span>；</div></div></li><li><div class="sub"><span id="q-3-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(y=\sqrt[4]{x^{7}}\)</span>；</div></div></li><li><div class="sub"><span id="q-3-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(y=\dfrac{x^{2}\sqrt[9]{x^{10}}}{\sqrt[4]{x^{3}}}\)</span>；</div></div></li><li><div class="sub"><span id="q-3-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(y=\sqrt{x^{8}\sqrt{x\sqrt{x}}}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{(x^7)&#x27;=\lim_{\Delta x\to0}\frac{(x+\Delta x)^7-x^7}{\Delta x}\xlongequal{\text{二项式定理}}\lim_{\Delta x\to0}\frac{\binom{7}{1}x^6\Delta x}{\Delta x}=7x^6}\)</span>. (高于<span class="math">\(\Delta x\)</span>的项就不用展了，极限都是零.)</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\begin{aligned}[t](\sqrt[4]{x^7})&#x27;&amp;=\lim_{\Delta x\to0}\frac{\sqrt[4]{(x+\Delta x)^7}-\sqrt[4]{x^7}}{\Delta x}=\lim_{\Delta x\to0}\frac{(x+\Delta x)^7-x^7}{\Delta x\Bigl(\sqrt[4]{(x+\Delta x)^7}+\sqrt[4]{x^7}\Bigr)\Bigl(\sqrt{(x+\Delta x)^7}+\sqrt{x^7}\Bigr)}\\&amp;=\lim_{\Delta x\to0}\frac{7x^6\Delta x}{4\Delta x\sqrt[4]{x^7}\sqrt{x^7}}=\frac{7}{4}x^{\frac{3}{4}}\end{aligned}}\)</span></div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\Bigl(x^{\frac{85}{36}}\Bigr)&#x27;=\lim_{\Delta x\to0}\frac{(x+\Delta x)^{\frac{85}{36}}-x^{\frac{85}{36}}}{\Delta x}=\frac{85}{36}x^{\frac{49}{36}}}\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{\Bigl(x^{\frac{35}{8}}\Bigr)&#x27;=\lim_{\Delta x\to0}\frac{(x+\Delta x)^{\frac{35}{8}}-x^{\frac{35}{8}}}{\Delta x}=\frac{35}{8}x^{\frac{27}{8}}}\)</span>.</div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">计算题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">求曲线 <span class="math">\(y=\mathrm{e}^{x}\)</span> 在点 <span class="math">\((0,1)\)</span> 处的切线方程和法线方程；</div></div></li><li><div class="sub"><span id="q-4-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\(x=1\)</span> 处连续，且 <span class="math">\({\displaystyle \lim\limits_{x\to 1}}\,\dfrac{f(x)}{x-1}=2\)</span>，求 <span class="math">\(f&#x27;(1)\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\(x=0\)</span> 处连续，且 <span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{f(x)}{\sqrt{1+x}-1}=2\)</span>，求 <span class="math">\(f&#x27;(0)\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content">设 <span class="math">\(f(x)=(x-a)\varphi(x)\)</span>，其中 <span class="math">\({\displaystyle \lim\limits_{x\to a}}\,\varphi(x)=0\)</span>，且 <span class="math">\(\varphi(a)=2\)</span>，求 <span class="math">\(f&#x27;(a)\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content">设函数对任意 <span class="math">\(x\)</span> 都满足 <span class="math">\(f(1+x)=af(x)\)</span>，且 <span class="math">\(f&#x27;(0)=b\)</span>，其中 <span class="math">\(a,b\)</span> 为取定常数，求 <span class="math">\(f&#x27;(1)\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(k=f&#x27;(0)={\mathrm{e}}^0=1\)</span>，切线<span class="math">\(y=1+x\)</span>；法线<span class="math">\(y=1-x\)</span>. 法线就是过切点垂直于切线的直线.</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">由于这个极限存在且为有限值，因此必须为<span class="math">\(\dfrac{0}{0}\)</span>，<span class="math">\(f(1)=0\)</span>. <span class="math">\(f&#x27;(1)={\displaystyle \lim\limits_{x\to1}}\,\dfrac{f(x)-f(1)}{x-1}=2\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">同上，分析出<span class="math">\(f(0)=0\)</span>，而<span class="math">\({\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)}{\sqrt{1+x}-1}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)}{\frac{1}{2}x}=2\Rightarrow f(x)\sim x(x\to0)\)</span></div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(f&#x27;(0)={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)-f(0)}{x-0}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)}{x}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{x}{x}=1\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(f&#x27;(a)={\displaystyle \lim\limits_{x\to a}}\,\dfrac{f(x)-f(a)}{x-a}={\displaystyle \lim\limits_{x\to a}}\,\dfrac{(x-a)\varphi(x)-0}{x-a}={\displaystyle \lim\limits_{x\to a}}\,\varphi(x)=0\)</span>.</div></div>
+<div class="subflow">
+<div class="para">这题给<span class="math">\(\varphi(a)=2\)</span>纯属是迷惑项，和极限没关系，因为可以是可去间断点.</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(f&#x27;(1)={\displaystyle \lim\limits_{x\to1}}\,\dfrac{f(x)-f(1)}{x-1}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x+1)-f(1)}{(x+1)-1}\)</span></div></div>
+<div class="subflow">
+<div class="para">接下来需要弄出<span class="math">\(f(1)\)</span>，有个条件还没用，那就用一下：<span class="math">\(f(1+0)=af(0)\Rightarrow f(1)=af(0)\)</span></div>
+<div class="para">进而<span class="math">\(f&#x27;(1)={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x+1)-f(1)}{(x+1)-1}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{af(x)-af(0)}{(x+1)-1}=a{\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)-f(0)}{x}=af&#x27;(0)=ab\)</span>.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 对等式两边取导数是错的，没有说<span class="math">\(f\)</span>可导. 另外这些题如果你用了洛必达那肯定是错的，因为洛必达要求去心邻域内可导.</div></div>
+</div>
+
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">讨论函数在 <span class="math">\(x=0\)</span> 处的连续性与可导性.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-5-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(y=|\sin x|\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-5-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(f(x)=\dm{\begin{cases}x^{2}\sin\dfrac{1}{x},&amp;x\neq 0,\\0,&amp;x=0;\end{cases}}\)</span></div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-5-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(f(x)=\dm{\begin{cases}-x,&amp;x&lt;0,\\x^{2},&amp;x\geqslant 0;\end{cases}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-5-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(f(x)=\dm{\begin{cases}\sin x,&amp;x\geqslant 0,\\x^{3},&amp;x&lt;0.\end{cases}}\)</span></div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> 四个函数在 <span class="math">\(x=0\)</span> 处都连续，只有 (2) 可导，且 <span class="math">\(f^\prime(0)=0\)</span>.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 考试有可能会考这种题型.</div></div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(y=\dm{\begin{cases}\sin x,&amp;x\in[2k\pi,(2k+1)\pi]\\-\sin x,&amp;\text{else}\end{cases}}\)</span>，<span class="math">\(k\in \mathbb{Z}\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para"><span class="math">\(f(0^-)={\displaystyle \lim\limits_{x\to0^-}}\,(-\sin x)=0\)</span>，<span class="math">\(f(0^+)={\displaystyle \lim\limits_{x\to0^+}}\,\sin x=0\)</span>，<span class="math">\(f(0)=0\)</span>.</div>
+<div class="para">左右极限相等且为函数值，从而该处连续.</div>
+<div class="para"><span class="math">\(f&#x27;_-(0)={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{-\sin x-\sin 0}{x-0}=-1\)</span>，<span class="math">\(f&#x27;_+(0)={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{\sin x-\sin 0}{x-0}=1\)</span></div>
+<div class="para">左右导数不相等，从而该处不可导.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 另外画出函数图像也能看出<span class="math">\(x=0\)</span>处较为扎手，一点都不光滑，所以肯定不可导.</div></div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 常见错解为<span class="math">\(y&#x27;=\dm{\begin{cases}\cos x,&amp;x\in[k\pi,(k+1)\pi]\\-\cos x,&amp;\text{else}\end{cases}}\)</span>，不能上来就求导，因为没说可导性.</div></div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(f(0)={\displaystyle \lim\limits_{x\to0}}\,x^2\sin\dfrac{1}{x}=0=f(0)\Rightarrow x=0\)</span>处连续；<br><span class="math">\(f&#x27;(0)={\displaystyle \lim\limits_{x\to0}}\,\dfrac{x^2\sin\frac{1}{x}-0}{x-0}={\displaystyle \lim\limits_{x\to0}}\,x\sin\dfrac{1}{x}=0\Rightarrow x=0\)</span>处可导.</div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(f(0^-)=f(0^+)=0\Rightarrow x=0\)</span>处连续</div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(f&#x27;_-(0)={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{-x-0}{x-0}=-1\)</span>，<span class="math">\(f&#x27;_+(0)={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{x^2-0}{x-0}=0\Rightarrow x=0\)</span>处不可导.</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(f(0^-)=f(0^+)=0\Rightarrow x=0\)</span>处连续</div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(f&#x27;_-(0)={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{x^3-0}{x-0}=0\)</span>，<span class="math">\(f&#x27;_+(0)={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{\sin x-0}{x-0}=1\Rightarrow x=0\)</span>处不可导.</div>
+<div class="para">下面介绍一个补充定理（见<a class="supp-ref" href="xiti2-1.html#supp-11">补充结论 11</a>），知道有这回事就行.</div>
+<br>
+</div>
+<aside class="conclusion" id="supp-11"><div class="conclusion-head"><h3>补充结论 11：导数极限定理</h3><a class="back-to-loc" href="conclusions.html#loc-11">返回目录</a></div><div class="conclusion-body">
+
+<div class="para">设<span class="math">\(f(x)\)</span>在<span class="math">\(x=x_0\)</span>处<span class="gsqbblue">连续</span>，<span class="math">\((x_0,x_0+\delta)\)</span>(或<span class="math">\((x_0-\delta,x_0)\)</span>)内可导，且<span class="math">\({\color{#166970}{\displaystyle \lim\limits_{x\to x_0^+}}\,f&#x27;(x)}\)</span>(或<span class="math">\({\color{#166970}{\displaystyle \lim\limits_{x\to x_0^-}}\,f&#x27;(x)}\)</span>)存在，则<span class="math">\(f(x)\)</span>在<span class="math">\(x=x_0\)</span>处的<span class="gsqbblue">右</span>(左)导数存在，并有</div>
+<div class="display-math">\[{\color{#166970}f&#x27;_+(x_0)={\displaystyle \lim_{x\to x_0^+}}\,f&#x27;(x)(\text{或 }f&#x27;_-(x_0)={\displaystyle \lim_{x\to x_0^-}}\,f&#x27;(x))}\]</div>
+
+<div class="para">由此可见想“上来就求分段函数的导”，要求的条件还是挺多的，大家老老实实用定义吧. 此外，本定理也阐明了“左右导数”与“导函数的极限”之间的关系.</div>
+</div></aside>
+
+
+</div></details></article><article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">证明题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-6-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">若 <span class="math">\(f(x)\)</span> 为偶函数且 <span class="math">\(f&#x27;(0)\)</span> 存在，则 <span class="math">\(f&#x27;(0)=0\)</span>.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-6-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">在导函数存在的前提下，用导数定义证明：奇函数的导函数是偶函数，偶函数的导函数是奇函数.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-6-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content">用导数定义证明：可导的周期函数的导数仍是周期函数，且周期不变.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这几个结论考研数学好像挺常用的.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(f&#x27;(0)={\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(x)-f(0)}{x-0}\xlongequal{\text{令 }t=-x}{\displaystyle \lim\limits_{t\to0}}\,\dfrac{f(-t)-f(0)}{-t-0}={\displaystyle \lim\limits_{t\to0}}\,\dfrac{f(t)-f(0)}{-t-0}=-f&#x27;(0)\)</span></div></div>
+
+<div class="subflow">
+<div class="para"><span class="math">\(f&#x27;(0)=-f&#x27;(0)\Rightarrow f&#x27;(0)=0\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">设<span class="math">\(f(-x)=-f(x)\)</span>，<span class="math">\(g(-x)=g(x)\)</span>，</div></div>
+<div class="subflow">
+<div class="display-math">\[f&#x27;(x)=\lim_{\Delta x\to0}\frac{f(x+\Delta x)-f(x)}{\Delta x}\,,\qquad g&#x27;(x)=\lim_{\Delta x\to0}\frac{g(x+\Delta x)-g(x)}{\Delta x}\]</div>
+<div class="display-math">\[\begin{aligned}f&#x27;(-x)&amp;=\lim_{\Delta x\to0}\frac{f(-x+\Delta x)-f(-x)}{\Delta x}=\lim_{\Delta x\to0}\frac{-f(x-\Delta x)+f(x)}{\Delta x}=\lim_{-\Delta x\to0}\frac{f(x-\Delta x)-f(x)}{-\Delta x}=f&#x27;(x).\\ g&#x27;(-x)&amp;=\lim_{\Delta x\to0}\frac{g(-x+\Delta x)-g(-x)}{\Delta x}=\lim_{\Delta x\to0}\frac{g(x-\Delta x)-g(x)}{\Delta x}=-\lim_{-\Delta x\to0}\frac{g(x-\Delta x)-g(x)}{-\Delta x}=-g&#x27;(x).\end{aligned}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(f(x+T)=f(x)\)</span>，<span class="math">\(f&#x27;(x)={\displaystyle \lim\limits_{\Delta x\to0}}\,\dfrac{f(x+\Delta x)-f(x)}{\Delta x}\)</span>，</div></div>
+<div class="subflow">
+<div class="display-math">\[f&#x27;(x+T)=\lim_{\Delta x\to0}\frac{f(x+T+\Delta x)-f(x+T)}{\Delta x}=\lim_{\Delta x\to0}\frac{f(x+\Delta x)-f(x)}{\Delta x}=f&#x27;(x).\]</div>
+</div>
+
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+
+<article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">设有一根细棒，取棒的一端作为原点，棒上任意点的坐标为 <span class="math">\(x\)</span>，于是分布在区间 <span class="math">\([0,1]\)</span> 上细棒的质量 <span class="math">\(m\)</span> 是 <span class="math">\(x\)</span> 的函数 <span class="math">\(m=m(x)\)</span>. 应怎样确定细棒在点 <span class="math">\(x_{0}\)</span> 处的线密度（对于均匀细棒来说，单位长度细棒的质量叫做这细棒的线密度）？</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(\rho(x_0)=m^\prime(x_0)\)</span>.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 物理应用考试考得比较少</div></div>
+<div class="para">取细棒的很小一段长度微元<span class="math">\(\mathrm{d}x\)</span>，设该段的质量微元为<span class="math">\(\mathrm{d}m\)</span>，则线密度为<span class="math">\(\rho=\dfrac{\mathrm{d}m}{\mathrm{d}x}=m&#x27;(x)\)</span>.</div>
+
+<div class="para">因此求某一点处的线密度即为<span class="math">\(m&#x27;(x_0)\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-8"><header class="question"><a class="question-number" href="#q-8" aria-label="链接到本题">08</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 为可导的周期为 4 的函数，且满足条件</div></header>
+<div class="display-math">\[\lim_{x\to 0}\dfrac{f(1)-f(1-x)}{2x}=-1,\]</div>
+<div class="sub"><span class="sub-label"></span><div class="sub-content">求曲线 <span class="math">\(y=f(x)\)</span> 在点 <span class="math">\((9,f(9))\)</span> 处的切线斜率和法线斜率.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> 切线斜率为 <span class="math">\(-2\)</span>，法线斜率为 <span class="math">\(\dfrac12\)</span>.</div>
+<div class="para">利用第 6 题(3)的结论.</div>
+<div class="para">由题意，<span class="math">\(f&#x27;(x)=f&#x27;(x+4)\Rightarrow f&#x27;(9)=f&#x27;(1+2\times4)=f&#x27;(1)\)</span></div>
+
+<div class="para">而<span class="math">\(f&#x27;(1)={\displaystyle \lim\limits_{x\to1}}\,\dfrac{f(x)-f(1)}{x-1}\xlongequal{\text{令 }t=x-1}{\displaystyle \lim\limits_{t\to0}}\,\dfrac{f(t+1)-f(1)}{t+1-1}={\displaystyle \lim\limits_{t\to0}}\,\dfrac{f(t+1)-f(1)}{t}\)</span></div>
+<div class="para">由于<span class="math">\({\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(1)-f(1-x)}{2x}=-\dfrac{1}{2}{\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(1-x)-f(1)}{x}\xlongequal{\text{令 }t=-x}-\dfrac{1}{2}{\displaystyle \lim\limits_{x\to0}}\,\dfrac{f(1+t)-f(1)}{-t}=-1\)</span></div>
+<div class="para">所以<span class="math">\(f&#x27;(1)={\displaystyle \lim\limits_{t\to0}}\,\dfrac{f(t+1)-f(1)}{t}=-2\)</span>.</div>
+<div class="para">因此切线斜率为<span class="math">\(-2\)</span>，法线斜率为<span class="math">\(\dfrac{1}{2}\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-9"><header class="question"><a class="question-number" href="#q-9" aria-label="链接到本题">09</a><div class="question-text">设 <span class="math">\(f(x)=x(x-1)(x-2)\cdots(x-1\,000)\)</span>，求 <span class="math">\(f&#x27;(0)\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(f&#x27;(0)=1000!\)</span>.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这题你直接求导就慢了，用定义做是最快的.</div></div>
+<div class="display-math">\[f&#x27;(0)=\lim_{x\to0}\frac{x(x-1)(x-2)\cdots(x-1000)-0}{x-0}=\lim_{x\to0}(x-1)(x-2)\cdots(x-1000)=1000!\,.\]</div>
+
+<br>
+<aside class="conclusion" id="supp-12"><div class="conclusion-head"><h3>补充结论 12：Leibniz 公式的运用</h3><a class="back-to-loc" href="conclusions.html#loc-12">返回目录</a></div><div class="conclusion-body">
+<div class="para">Leibniz 公式：若 <span class="math">\(u,v\)</span> 都有 <span class="math">\(n\)</span> 阶导数，则</div>
+<div class="display-math">\[(uv)^{(n)}=\sum_{k=0}^{n}\binom{n}{k}u^{(k)}v^{(n-k)}.\]</div>
+<div class="para">它把高阶乘积求导化成有限项之和；当其中一个因子是低次多项式时，只有少数项非零，特别适合求乘积型函数在零点处的某阶导数.</div>
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">习题 2-1 第 9 题</span><span class="math">\(f(x)=x(x-1)(x-2)\cdots(x-1000)\)</span>，求 <span class="math">\(f&#x27;(0)\)</span>.</div></div>
+<div class="para supp-solution"><span class="solution-pill solution-pill-static">解析</span> 不必展开；取 <span class="math">\(u=x\)</span>，<span class="math">\(v=(x-1)(x-2)\cdots(x-1000)\)</span>，则 <span class="math">\((uv)&#x27;=u&#x27;v+uv&#x27;\)</span>，而在 <span class="math">\(x=0\)</span> 处 <span class="math">\(u(0)=0\)</span>，故</div>
+<div class="display-math">\[f&#x27;(0)=v(0)=(-1)(-2)\cdots(-1000)=1000!.\]</div>
+<div class="para">这正是“提因子法”：它是 Leibniz 公式在零点处的特例，不必把 1000 个因子全部展开.</div>
+<div class="example"><span class="question-number example-pill">例 02</span><div class="example-body"><span class="math">\(f(x)=x^{2}\mathrm{e}^{x}\)</span>，求 <span class="math">\(f^{(n)}(0)\)</span>（<span class="math">\(n\geqslant2\)</span>）.</div></div>
+<div class="para supp-solution"><span class="solution-pill solution-pill-static">解析</span> 取 <span class="math">\(u=x^{2}\)</span>，<span class="math">\(v=\mathrm{e}^{x}\)</span>，则 <span class="math">\(u(0)=u&#x27;(0)=0\)</span>，<span class="math">\(u&#x27;&#x27;(0)=2\)</span>；Leibniz 公式中只有 <span class="math">\(k=2\)</span> 项留下非零值：</div>
+<div class="display-math">\[f^{(n)}(0)=\binom{n}{2}u&#x27;&#x27;(0)v^{(n-2)}(0)=n(n-1).\]</div>
+<div class="para">若要求一般的 <span class="math">\(f^{(n)}(x)\)</span>，则三项都要保留：</div>
+<div class="display-math">\[(x^{2}\mathrm{e}^{x})^{(n)}=\mathrm{e}^{x}\left[x^{2}+2nx+n(n-1)\right].\]</div>
+<div class="para">用法要点：先看哪个因子求几次导会变成零；零点处求导时，优先把 <span class="math">\((x-x_0)\)</span> 提出来，或用 Leibniz 公式只保留非零项.</div>
+</div></aside>
+
+
+
+</div></details></article><article class="exercise" id="q-10"><header class="question"><a class="question-number" href="#q-10" aria-label="链接到本题">10</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\(x=1\)</span> 处可导，且 <span class="math">\(f(1)=0\)</span>，<span class="math">\(f&#x27;(1)=2\)</span>，求 <span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{f(\sin^{2}x+\cos x)}{x\tan x\cos x}\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(1\)</span>.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 本题做法很多，个人推荐后面学了 Taylor 展开后用法二.</div></div>
+<div class="para"><strong class="gsqmethodinline">法一：凑导数定义</strong></div>
+<div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;\xlongequal{\frac{1}{\cos x}\text{非零因子代入}}\lim_{x\to0}\frac{f(\sin^2 x+\cos x)}{x^2}=\lim_{x\to0}\frac{f(\sin^2 x+\cos x)-f(1)}{\sin^2 x+\cos x-1}\cdot\frac{\sin^2 x+\cos x-1}{x^2}\\&amp;=f&#x27;(1)\lim_{x\to0}\frac{\sin^2 x+\cos x-1}{x^2}=f&#x27;(1)\left(\lim_{x\to0}\frac{\sin^2 x}{x^2}+\lim_{x\to0}\frac{\cos x-1}{x^2}\right)=f&#x27;(1)\left(1-\frac{1}{2}\right)=\frac{f&#x27;(1)}{2}=1.\end{aligned}\]</div>
+
+<div class="method">法二：Taylor 展开</div>
+<div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;\xlongequal{\frac{1}{\cos x}\text{非零因子代入}}\lim_{x\to0}\frac{f(\sin^2 x+\cos x)}{x^2}\xlongequal{\text{在}1\text{处展开}}\lim_{x\to0}\frac{f(1)+f&#x27;(1)(\sin^2 x+\cos x-1)+o(\sin^2 x+\cos x-1)}{x^2}\\&amp;=\lim_{x\to0}\frac{2(\sin^2 x+\cos x-1)+o(\sin^2 x+\cos x-1)}{x^2}=2\lim_{x\to0}\left(\frac{\sin^2 x}{x^2}+\lim_{x\to0}\frac{-\frac{1}{2}x^2}{x^2}\right)=1.\end{aligned}\]</div>
+<div class="para"><span class="gsqred">这题依然不能洛，因为没有说<span class="math">\(x=1\)</span>的去心邻域内可导.</span></div>
+
+
+</div></details></article><article class="exercise" id="q-11"><header class="question"><a class="question-number" href="#q-11" aria-label="链接到本题">11</a><div class="question-text">设 <span class="math">\(f(x)=\dm{\begin{cases}g(x)\sin\dfrac{1}{x},&amp;x\neq 0,\\0,&amp;x=0,\end{cases}}\)</span> 且 <span class="math">\(g(0)=g&#x27;(0)=0\)</span>，求 <span class="math">\(f&#x27;(0)\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(f&#x27;(0)=0\)</span>.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 切忌直接求导，老老实实按定义走.</div></div>
+<div class="display-math">\[g&#x27;(0)=\lim_{x\to0}\frac{g(x)-g(0)}{x-0}=\lim_{x\to0}\frac{g(x)}{x}=0\,,\quad f&#x27;(0)=\lim_{x\to0}\frac{g(x)\sin\frac{1}{x}-0}{x-0}=\lim_{x\to0}\frac{g(x)}{x}\cdot\sin\frac{1}{x}\xlongequal{\text{无穷小}\times\text{有界}}0.\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-12"><header class="question"><a class="question-number" href="#q-12" aria-label="链接到本题">12</a><div class="question-text">确定 <span class="math">\(a\)</span> 和 <span class="math">\(b\)</span> 的值，使</div></header>
+<div class="display-math">\[f(x)=\begin{cases}\mathrm{e}^{ax}-1,&amp;x&lt;0,\\b(1+\sin x)+a+2,&amp;x\geqslant 0\end{cases}\]</div>
+<div class="sub"><span class="sub-label"></span><div class="sub-content">在点 <span class="math">\(x=0\)</span> 处可导.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(a=b=-1\)</span>.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 像是考试很喜欢考的类型捏.</div></div>
+<div class="para">可导必连续，因此首先需要考察<span class="math">\(x=0\)</span>的连续性. <span class="math">\(f(0^-)=0=f(0^+)=b+a+2\)</span></div>
+
+<div class="para">接下来考虑<span class="math">\(x=0\)</span>的可导性. <span class="math">\(f&#x27;_-(0)={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{{\mathrm{e}}^{ax}-1}{x}=a=f&#x27;_+(0)={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{b(1+\sin x)+a+2}{x}={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{b\sin x}{x}=b\)</span>.</div>
+<div class="para">从而解得<span class="math">\(a=b=-1\)</span>.</div>
+
+</div></details></article><nav class="adjacent"><a href="zongxiti1.html">← 上一节</a><a href="xiti2-2.html">下一节 →</a></nav></div></main>
+  </div>
+<script src="../math.js" data-math-mode="reader"></script><script src="../dock.js"></script></body>
+</html>

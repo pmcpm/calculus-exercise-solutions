@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 10-7 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+<!-- local-study:begin --><link rel="stylesheet" href="study-dock.css"><!-- local-study:end --><link rel="stylesheet" href="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.js?v=e94d60a381"></script><meta name="robots" content="noindex, nofollow"></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        <a href="calculus-exercises-a4.pdf" target="_blank" rel="noopener">在线 PDF</a>
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter"><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter" open><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html" aria-current="page">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 10 章 常微分方程</p><h1>习题 10-7</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 7 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">本节学习<span class="gsqred">常系数线性微分方程，是考试考察较为频繁的重点内容.</span>知道大家学到这里时都差不多是期末了，也没啥心思学下去了，但这节无论如何也要掌握<a class="supp-ref" href="xiti10-7.html#supp-92">补充结论 92</a> 中的算子法(记不住书上的待定系数法特解结构，就记算子法吧，相对容易一些).</div></div></section>
+<div class="indentpara"><span class="gsqred">常系数线性微分方程解的结构为：齐次通解<span class="math">\((\tilde{y})\)</span> + 非齐次特解<span class="math">\((y^*)\)</span>.</span>我们逐一来解释一下这几个名词.</div>
+<div class="indentpara">首先，常系数非齐次线性微分方程，简称非齐次方程，是指形如<span class="math">\(y^{(n)}+a_1y^{(n-1)}+\cdots+a_{n-1}y&#x27;+a_ny=f(x)\)</span>的方程. 简单来说，就是微分方程的左边必须不含<span class="math">\(x\)</span>，并且导数<span class="math">\(y^{(k)}\)</span>都是线性的，不允许出现<span class="math">\(\sin y&#x27;&#x27;\)</span>，<span class="math">\({\mathrm{e}}^{y&#x27;}\)</span>，<span class="math">\((y&#x27;)^2\)</span>等非线性结构；此外，方程中有关<span class="math">\(y\)</span>前面的系数必须是常数，不可出现<span class="math">\(x,y\)</span>；最后，方程的右边必须是非零项. 非齐次方程的特解是指随便一个满足非齐次方程的解.</div>
+<div class="indentpara">接下来我们介绍常系数齐次线性微分方程，简称齐次方程. 形如<span class="math">\(y^{(n)}+a_1y^{(n-1)}+\cdots+a_{n-1}y&#x27;+a_ny=0\)</span>的方程称为齐次方程. 齐次方程就是把非齐次方程的右端换为零. </div>
+<div class="indentpara">我们下面介绍齐次通解和非齐次特解的求法.</div>
+<div class="para"><span class="gsqbblue">1. 齐次通解的求法</span></div>
+<div class="indentpara">对于齐次方程<span class="math">\(y^{(n)}+a_1y^{(n-1)}+\cdots+a_{n-1}y&#x27;+a_ny=0\)</span>，我们把<span class="math">\(r^n+a_1r^{n-1}+\cdots+a_{n-1}r+a_n=0\)</span>称为齐次方程的特征方程，特征方程的根<span class="math">\(r_k(k=1,2,\cdots,n)\)</span>称为齐次方程的特征根. 根据特征根的不同情况，我们有不同的齐次通解结构.</div>
+<div class="indentpara">大家可能会发现第三版教材 P<span class="math">\(_{330}\)</span> 下方有很长一段的齐次通解结构的总结表，但实际上<span class="gsqred">大家只需要记住一种情形就可以推导出其他任意情形.</span>首先我们回忆一下重根的相关内容. 举个简单的例子，对于四次方程<span class="math">\((x-1)^3(x+2)=0\)</span>，我们有根<span class="math">\(x_1=x_2=x_3=1\)</span>，<span class="math">\(x_4=-2\)</span>，这里的<span class="math">\(x=1\)</span>被称为<span class="gsqred">三重根</span>，<span class="math">\(x=-2\)</span>被称为<span class="gsqred">单重根</span>.</div>
+<div class="indentpara">如果齐次方程具有<span class="math">\(k\)</span>重根<span class="math">\(r\)</span>，即<span class="math">\(x_1=x_2=\cdots=x_k=r\)</span>，那么齐次通解的结构为</div>
+<div class="display-math">\[{\color{#166970}\tilde{y}=C_1{\mathrm{e}}^{rx}+C_2x{\mathrm{e}}^{rx}+C_3x^2{\mathrm{e}}^{rx}+\cdots+C_kx^{k-1}{\mathrm{e}}^{rx}}.\]</div>
+<div class="indentpara">举个例子，对于齐次方程<span class="math">\(y^{(4)}-5y^{(3)}+6y&#x27;&#x27;=0\)</span>，特征方程为<span class="math">\(r^4-5r^3+6r^2=r^2(r-2)(r-3)=0\)</span>，容易知道这个齐次方程有两重根<span class="math">\(r=0\)</span>，单重根<span class="math">\(r=2\)</span>和<span class="math">\(r=3\)</span>，那么这个齐次方程的通解就为</div>
+<div class="display-math">\[{\color{#166970}\tilde{y}=C_1{\mathrm{e}}^{0x}+C_2x{\mathrm{e}}^{0x}+C_3{\mathrm{e}}^{2x}+C_4{\mathrm{e}}^{3x}=C_1+C_2x+C_3{\mathrm{e}}^{2x}+C_4{\mathrm{e}}^{3x}}.\]</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 注意，上面说的是“根”，没说必须得是“实根”，言外之意，当然虚根也是可以的，此时需要用到欧拉公式<span class="math">\({\mathrm{e}}^{ix}=\cos x+i\sin x\)</span>来实现正余弦函数与指数函数的转化.</div></div>
+<div class="indentpara">再举个例子，对于齐次方程<span class="math">\(y^{(4)}-y=0\)</span>，特征方程为<span class="math">\(r^4-1=(r^2+1)(r-1)(r+1)=0\)</span>，容易知道这个齐次方程有一对虚根<span class="math">\(r=\pm i\)</span>(实际上也是2个单重根)和2个单重根<span class="math">\(r=\pm1\)</span>，那么该齐次方程的通解结构就类似于</div>
+<div class="display-math">\[{\color{#166970}a{\mathrm{e}}^{ix}+b{\mathrm{e}}^{-ix}+C_3{\mathrm{e}}^x+C_4{\mathrm{e}}^{-x}}.\]</div>
+<div class="indentpara">不过，由于我们的通解是不能够含有虚数单位<span class="math">\(i\)</span>的，因此使用欧拉公式，可以得到</div>
+<div class="display-math">\[{\color{#166970}\begin{aligned}a{\mathrm{e}}^{ix}+b{\mathrm{e}}^{-ix}+C_3{\mathrm{e}}^x+C_4{\mathrm{e}}^{-x}&amp;=a(\cos x+i\sin x)+b(\cos x-i\sin x)+C_3{\mathrm{e}}^x+C_4{\mathrm{e}}^{-x}\\&amp;=(a+b)\cos x+(a-b)i\sin x+C_3{\mathrm{e}}^x+C_4{\mathrm{e}}^{-x}\\&amp;=C_1\cos x+C_2\sin x+C_3{\mathrm{e}}^x+C_4{\mathrm{e}}^{-x}.\end{aligned}}\]</div>
+<div class="indentpara">因此，遇到特征根为一对复根<span class="math">\(r=\alpha\pm\beta i\)</span>时，齐次通解形式为</div>
+<div class="display-math">\[{\color{#166970}\tilde{y}=a{\mathrm{e}}^{(\alpha+\beta i)x}+b{\mathrm{e}}^{(\alpha-\beta i)x}={\mathrm{e}}^{\alpha x}(a{\mathrm{e}}^{\beta ix}+b{\mathrm{e}}^{-\beta ix})={\mathrm{e}}^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)},\]</div>
+<div class="indentpara">就不必再像上述一样合并常数项了，这样记忆更加方便. 至于为什么可以把复数也合并进去，其合理性在哪呢？有兴趣的同学可以用解的叠加原理来证明，这里不展开详细阐述.</div>
+<div class="indentpara">再举个复杂点的例子，假如特征根为3重的复根<span class="math">\(r=\alpha\pm\beta i\)</span>，2重实根<span class="math">\(r=3\)</span>，1重实根<span class="math">\(r=1\)</span>，那么齐次通解为</div>
+<div class="display-math">\[{\color{#166970}\begin{aligned}\tilde{y}&amp;={\mathrm{e}}^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)+x{\mathrm{e}}^{\alpha x}(C_3\cos\beta x+C_4\sin\beta x)+x^2{\mathrm{e}}^{\alpha x}(C_5\cos\beta x+C_6\sin\beta x)\\&amp;\quad+(C_7{\mathrm{e}}^{3x}+C_8x{\mathrm{e}}^{3x})+C_9{\mathrm{e}}^x.\end{aligned}}\]</div>
+<div class="para"><span class="gsqbblue">2. 非齐次特解的求法</span></div>
+<div class="indentpara">非齐次方程的特解，绝大多数教材给出的是记忆不同形式的特解形式，通过代入方程和待定系数法解决，但有时这个方法的计算量非常大，这里介绍常系数线性微分方程非齐次特解的算子法.</div>
+<br>
+<aside class="conclusion" id="supp-92"><div class="conclusion-head"><h3>补充结论 92：常系数线性微分方程的算子法</h3><a class="back-to-loc" href="conclusions.html#loc-92">返回目录</a></div><div class="conclusion-body">
+<div class="para">编者之前在公众号推文<a href="https://mp.weixin.qq.com/s/M8cXiRdrUG824y_-ohnZ1w" target="_blank" rel="noopener"><span class="gsqbblue">[通俗讲解微分方程的算子法]</span></a>中系统地总结过算子法的使用方法.</div>
+<div class="para">然而，对于文中提到的算子的基本性质这里并未给出证明，实际上大家也不需要掌握算子这几个运算规则的证明(网络上很容易就可以检索到)，会使用算子法处理文中的几种非齐次方程即可.</div>
+<div class="para">另外提醒一下大家，<span class="gsqred">近几年的期末考试可能不会考察大家去把非齐次方程的具体解算出来，而是会考察大家解的形式</span>. 如果能记住解的形式最好；实在记不住，直接用算子法算出非齐次特解，其实也慢不了哪去.</div>
+<div class="para">最后，可能会有同学担心这个方法的步骤分是否会给全，这实际上大可不必担心，因为<span class="gsqred">常系数线性微分方程很少以一个单独的解答题来考察大家，多数情况下是出现在选择/填空或者大题的某个步骤中，往往不需要大家给出详细过程，只要结果算对即可</span>.</div>
+</div></aside>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">求下列常系数齐次线性方程的通解.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{y^{(4)}-y=0}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{y^{(4)}-2y^{(3)}+5y&#x27;&#x27;=0}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{y^{(4)}-5y^{(3)}+6y&#x27;&#x27;+4y&#x27;-8y=0}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{y^{(5)}+2y^{(3)}+y&#x27;=0}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\dm{y^{(4)}-13y&#x27;&#x27;+36y=0}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(y^{(4)}+\alpha^{2}y=0\)</span>（<span class="math">\(\alpha&gt;0\)</span> 常数）.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">特征方程<span class="math">\(r^4-1=(r^2+1)(r+1)(r-1)=0\)</span>，特征根为<span class="math">\(r_{1,2}=\pm i\)</span>，<span class="math">\(r_3=1\)</span>，<span class="math">\(r_4=-1\)</span>，所以齐次通解为</div></div>
+
+<div class="subflow">
+<div class="display-math">\[y=C_1\cos x+C_2\sin x+C_3{\mathrm{e}}^x+C_4{\mathrm{e}}^{-x}.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">特征方程<span class="math">\(r^4-2r^3+5r^2=r^2(r^2-2r+5)=0\)</span>，特征根为<span class="math">\(r_{1,2}=0\)</span>，<span class="math">\(r_{3,4}=1\pm2i\)</span>，所以齐次通解为</div></div>
+<div class="subflow">
+<div class="display-math">\[y=C_1+C_2x+{\mathrm{e}}^x(C_3\cos2x+C_4\sin2x).\]</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">特征方程<span class="math">\(r^4-5r^3+6r^2+4r-8=(r+1)(r-2)^3=0\)</span>，特征根为<span class="math">\(r_{1,2,3}=2\)</span>，<span class="math">\(r_4=-1\)</span>，所以齐次通解为</div></div>
+<div class="subflow">
+<div class="display-math">\[y=C_1{\mathrm{e}}^{2x}+C_2x{\mathrm{e}}^{2x}+C_3x^2{\mathrm{e}}^{2x}+C_4{\mathrm{e}}^{-x}.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">特征方程<span class="math">\(r^5+2r^3+r=r(r^2+1)^2=0\)</span>，特征根为<span class="math">\(r_{1,2}=r_{3,4}=\pm i\)</span>，<span class="math">\(r_5=0\)</span>，所以齐次通解为</div></div>
+<div class="subflow">
+<div class="display-math">\[y=C_1\cos x+C_2\sin x+x(C_3\cos x+C_4\sin x)+C_5.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content">特征方程<span class="math">\(r^4-13r^2+36=(r^2-4)(r^2-9)=0\)</span>，特征根为<span class="math">\(r_{1,2}=\pm2\)</span>，<span class="math">\(r_{3,4}=\pm3\)</span>，所以齐次通解为</div></div>
+<div class="subflow">
+<div class="display-math">\[y=C_1{\mathrm{e}}^{2x}+C_2{\mathrm{e}}^{-2x}+C_3{\mathrm{e}}^{3x}+C_4{\mathrm{e}}^{-3x}.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content">特征方程<span class="math">\(r^4+\alpha^2=0\)</span>，特征根为<span class="math">\(r_{1,2}=\sqrt{\dfrac{\alpha}{2}}\pm\sqrt{\dfrac{\alpha}{2}}i\)</span>，<span class="math">\(r_{3,4}=-\sqrt{\dfrac{\alpha}{2}}\pm\sqrt{\dfrac{\alpha}{2}}i\)</span>，所以齐次通解为</div></div>
+<div class="subflow">
+<div class="display-math">\[y={\mathrm{e}}^{\sqrt{\frac{\alpha}{2}}x}\left(C_1\cos\sqrt{\dfrac{\alpha}{2}}x+C_2\sin\sqrt{\dfrac{\alpha}{2}}x\right)+{\mathrm{e}}^{-\sqrt{\frac{\alpha}{2}}x}\left(C_3\cos\sqrt{\dfrac{\alpha}{2}}x+C_4\sin\sqrt{\dfrac{\alpha}{2}}x\right).\]</div>
+</div>
+
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">求下列常系数非齐次线性微分方程的通解.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{y&#x27;&#x27;-2y&#x27;-3y=3x+1}\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{y^{(3)}+3y&#x27;&#x27;+3y&#x27;+y=\mathrm{e}^{-x}(x-5)}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{y&#x27;&#x27;+y=(x-2)\mathrm{e}^{3x}}\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{y&#x27;&#x27;-3y&#x27;+2y=\sin x+x^{3}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\dm{y&#x27;&#x27;-2y&#x27;+2y=x\mathrm{e}^{x}\cos x}\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\dm{y&#x27;&#x27;-2y&#x27;+3y=\mathrm{e}^{-x}\cos x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\dm{y&#x27;&#x27;&#x27;-y=\cos x}\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s8" data-study-anchor="" class="sub-label">(8)</span><div class="sub-content"><span class="math">\(\dm{y&#x27;&#x27;+2ay&#x27;+a^{2}y=\mathrm{e}^{x}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s9" data-study-anchor="" class="sub-label">(9)</span><div class="sub-content"><span class="math">\(\dm{y^{(3)}-4y&#x27;&#x27;+4y&#x27;=x^{2}-1+\mathrm{e}^{2x}}\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 孩子们，算子法要起飞了，待定系数法肘不过我.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">先由特征方程求齐次通解，再用算子法求非齐次特解.</div>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">特征方程<span class="math">\(r^2-2r-3=(r+1)(r-3)=0\Rightarrow r_1=-1,\ r_2=3\)</span>，齐次通解<span class="math">\(\tilde y=C_1{\mathrm{e}}^{-x}+C_2{\mathrm{e}}^{3x}\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para">非齐次特解</div>
+<div class="display-math">\[\begin{aligned}y^*&amp;=\dfrac{1}{D^2-2D-3}(3x+1)=\dfrac{1}{-3[1-(D^2-2D)]}(3x+1)\\&amp;=-\dfrac{1}{3}\left[1+\dfrac{1}{3}(D^2-2D)\right](3x+1)=-\dfrac{1}{3}(3x-1)=-x+\dfrac{1}{3}.\end{aligned}\]</div>
+<div class="para">非齐次通解为<span class="math">\(y=\tilde y+y^*=-x+\dfrac{1}{3}+C_1{\mathrm{e}}^{-x}+C_2{\mathrm{e}}^{3x}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">特征方程<span class="math">\(r^3+3r^2+3r+1=(r+1)^3=0\Rightarrow r_{1,2,3}=-1\)</span>，齐次通解<span class="math">\(\tilde y=(C_1+xC_2+x^2C_3){\mathrm{e}}^{-x}\)</span>.</div></div>
+<div class="subflow">
+<div class="para">非齐次特解</div>
+<div class="display-math">\[\begin{aligned}y^*&amp;=\dfrac{1}{(D+1)^3}\left[{\mathrm{e}}^{-x}(x-5)\right]={\mathrm{e}}^{-x}\dfrac{1}{[(D-1)+1]^3}(x-5)={\mathrm{e}}^{-x}\dfrac{1}{D^3}(x-5)\\&amp;={\mathrm{e}}^{-x}\int_0^x\int_0^x\int_0^x(x-5)\mathrm{d}x\mathrm{d}x\mathrm{d}x={\mathrm{e}}^{-x}\left(\dfrac{x^4}{24}-\dfrac{5}{6}x^3\right)=\dfrac{x^3}{24}{\mathrm{e}}^{-x}(x-20).\end{aligned}\]</div>
+<div class="para">非齐次通解为<span class="math">\(y=\tilde y+y^*=\dfrac{x^3}{24}{\mathrm{e}}^{-x}(x-20)+(C_1+xC_2+x^2C_3){\mathrm{e}}^{-x}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">特征方程<span class="math">\(r^2+1=0\Rightarrow r_{1,2}=\pm i\)</span>，齐次通解<span class="math">\(\tilde y=C_1\cos x+C_2\sin x\)</span>.</div></div>
+<div class="subflow">
+<div class="para">非齐次特解</div>
+<div class="display-math">\[\begin{aligned}y^*&amp;=\dfrac{1}{D^2+1}\left[{\mathrm{e}}^{3x}(x-2)\right]={\mathrm{e}}^{3x}\dfrac{1}{(D+3)^2+1}(x-2)={\mathrm{e}}^{3x}\dfrac{1}{D^2+6D+10}(x-2)\\&amp;=\dfrac{1}{10}{\mathrm{e}}^{3x}\dfrac{1}{1+\frac{1}{10}(D^2+6D)}(x-2)=\dfrac{1}{10}{\mathrm{e}}^{3x}\left[1-\dfrac{1}{10}(D^2+6D)\right](x-2)\\&amp;=\dfrac{1}{10}{\mathrm{e}}^{3x}\left(x-\dfrac{13}{5}\right)={\mathrm{e}}^{3x}\left(\dfrac{x}{10}-\dfrac{13}{50}\right).\end{aligned}\]</div>
+<div class="para">非齐次通解为<span class="math">\(y=\tilde y+y^*={\mathrm{e}}^{3x}\left(\dfrac{x}{10}-\dfrac{13}{50}\right)+C_1\cos x+C_2\sin x\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">特征方程<span class="math">\(r^2-3r+2=0\Rightarrow r_1=1,\ r_2=2\)</span>，齐次通解<span class="math">\(\tilde y=C_1{\mathrm{e}}^x+C_2{\mathrm{e}}^{2x}\)</span>.</div></div>
+<div class="subflow">
+<div class="para">计算非齐次特解时，处理<span class="math">\(P_n(x)\)</span>项需要找到所有的<span class="math">\(D^3\)</span>及其以下次数的项.</div>
+<div class="display-math">\[\begin{aligned}y^*&amp;=\dfrac{1}{D^2-3D+2}(\sin x+x^3)=\dfrac{1}{D^2-3D+2}(\sin x)+\dfrac{1}{D^2-3D+2}(x^3)\\&amp;=\dfrac{1}{-1^2-3D+2}(\sin x)+\dfrac{1}{2}\dfrac{1}{1+\frac{1}{2}(D^2-3D)}(x^3)\\&amp;=\dfrac{1+3D}{1-9D^2}(\sin x)+\dfrac{1}{2}\left[1-\dfrac{1}{2}(D^2-3D)+\dfrac{1}{4}(D^2-3D)^2-\dfrac{1}{8}(D^2-3D)^3\right](x^3)\\&amp;=\dfrac{1+3D}{1-9\cdot(-1^2)}(\sin x)+\dfrac{1}{2}\left(1+\dfrac{3}{2}D+\dfrac{7}{4}D^2+\dfrac{15}{8}D^3\right)(x^3)=\dfrac{1}{10}(\sin x+3\cos x)+\dfrac{x^3}{2}+\dfrac{9}{4}x^2+\dfrac{21}{4}x+\dfrac{45}{8}.\end{aligned}\]</div>
+<div class="para">非齐次通解为<span class="math">\(y=\tilde y+y^*=\dfrac{1}{10}(\sin x+3\cos x)+\dfrac{x^3}{2}+\dfrac{9}{4}x^2+\dfrac{21}{4}x+\dfrac{45}{8}+C_1{\mathrm{e}}^x+C_2{\mathrm{e}}^{2x}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content">特征方程<span class="math">\(r^2-2r+2=0\Rightarrow r_{1,2}=1\pm i\)</span>，齐次通解<span class="math">\(\tilde y={\mathrm{e}}^x(C_1\cos x+C_2\sin x)\)</span>. 非齐次特解为</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}y^*&amp;=\dfrac{1}{(D-1)^2+1}\left(x{\mathrm{e}}^x\cos x\right)={\mathrm{e}}^x\dfrac{1}{D^2+1}(x\cos x)={\mathrm{e}}^x\mathrm{Re}\left\{\dfrac{1}{D^2+1}(x{\mathrm{e}}^{ix})\right\}={\mathrm{e}}^x\mathrm{Re}\left\{{\mathrm{e}}^{ix}\dfrac{1}{(D+i)^2+1}(x)\right\}\\&amp;={\mathrm{e}}^x\mathrm{Re}\left\{{\mathrm{e}}^{ix}\dfrac{1}{D^2+2iD}(x)\right\}={\mathrm{e}}^x\mathrm{Re}\left\{{\mathrm{e}}^{ix}\dfrac{1}{D}\cdot\dfrac{1}{D+2i}(x)\right\}={\mathrm{e}}^x\mathrm{Re}\left\{{\mathrm{e}}^{ix}\dfrac{1}{D}\cdot\dfrac{1}{2i}\dfrac{1}{\left(1+\frac{1}{2i}D\right)}(x)\right\}\\&amp;={\mathrm{e}}^x\mathrm{Re}\left\{{\mathrm{e}}^{ix}\dfrac{1}{D}\cdot\dfrac{1}{2i}\left(1-\dfrac{D}{2i}\right)(x)\right\}={\mathrm{e}}^x\mathrm{Re}\left\{{\mathrm{e}}^{ix}\dfrac{1}{D}\cdot\dfrac{1}{2i}\left(x-\dfrac{1}{2i}\right)\right\}={\mathrm{e}}^x\mathrm{Re}\left\{{\mathrm{e}}^{ix}\dfrac{1}{D}\left(\dfrac{x}{2i}+\dfrac{1}{4}\right)\right\}\\&amp;={\mathrm{e}}^x\mathrm{Re}\left\{\dfrac{1}{4}{\mathrm{e}}^{ix}(-ix^2+x)\right\}={\mathrm{e}}^x\mathrm{Re}\left\{\dfrac{1}{4}(\cos x+i\sin x)(-ix^2+x)\right\}=\dfrac{{\mathrm{e}}^x}{4}(x\cos x+x^2\sin x).\end{aligned}\]</div>
+<div class="para">非齐次通解为<span class="math">\(y=\tilde y+y^*=\dfrac{{\mathrm{e}}^x}{4}(x\cos x+x^2\sin x)+{\mathrm{e}}^x(C_1\cos x+C_2\sin x)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content">特征方程<span class="math">\(r^2-2r+3=0\Rightarrow r_{1,2}=1\pm\sqrt2i\)</span>，齐次通解<span class="math">\(\tilde y={\mathrm{e}}^x(C_1\cos\sqrt2x+C_2\sin\sqrt2x)\)</span>.</div></div>
+<div class="subflow">
+<div class="para">非齐次特解</div>
+<div class="display-math">\[\begin{aligned}y^*&amp;=\dfrac{1}{D^2-2D+3}\left({\mathrm{e}}^{-x}\cos x\right)={\mathrm{e}}^{-x}\dfrac{1}{(D-1)^2-2(D-1)+3}\left(\cos x\right)={\mathrm{e}}^{-x}\dfrac{1}{D^2-4D+6}\left(\cos x\right)\\&amp;={\mathrm{e}}^{-x}\dfrac{1}{5-4D}\left(\cos x\right)={\mathrm{e}}^{-x}\dfrac{5+4D}{25-16D^2}\left(\cos x\right)=\dfrac{{\mathrm{e}}^{-x}}{41}(5+4D)\left(\cos x\right)=\dfrac{{\mathrm{e}}^{-x}}{41}(5\cos x-4\sin x).\end{aligned}\]</div>
+<div class="para">非齐次通解为<span class="math">\(y=\tilde y+y^*=\dfrac{{\mathrm{e}}^{-x}}{41}(5\cos x-4\sin x)+{\mathrm{e}}^x(C_1\cos\sqrt2x+C_2\sin\sqrt2x)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content">特征方程<span class="math">\(r^3-1=0\Rightarrow r_1=1\)</span>，<span class="math">\(r_{2,3}=\dfrac{-1\pm\sqrt3i}{2}\)</span>，齐次通解<span class="math">\(\tilde y={\mathrm{e}}^{-\frac{x}{2}}\left(C_1\cos\dfrac{\sqrt3}{2}x+C_2\sin\dfrac{\sqrt3}{2}x\right)+C_3{\mathrm{e}}^x\)</span>.</div></div>
+<div class="subflow">
+<div class="para">非齐次特解</div>
+<div class="display-math">\[\begin{aligned}y^*&amp;=\dfrac{1}{D^3-1}(\cos x)=\dfrac{1}{-D-1}(\cos x)=-\dfrac{D-1}{D^2-1}(\cos x)=-\dfrac{D-1}{-1-1}(\cos x)\\&amp;=\dfrac{1}{2}(D-1)(\cos x)=-\dfrac{1}{2}(\sin x+\cos x).\end{aligned}\]</div>
+<div class="para">非齐次通解为<span class="math">\(y=\tilde y+y^*=-\dfrac{1}{2}(\sin x+\cos x)+{\mathrm{e}}^{-\frac{x}{2}}\left(C_1\cos\dfrac{\sqrt3}{2}x+C_2\sin\dfrac{\sqrt3}{2}x\right)+C_3{\mathrm{e}}^x\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(8)</span><div class="sub-content">特征方程<span class="math">\(r^2+2ar+a^2=0\Rightarrow r_{1,2}=-a\)</span>，齐次通解<span class="math">\(\tilde y=(C_1+xC_2){\mathrm{e}}^{-ax}\)</span>.</div></div>
+<div class="subflow">
+<div class="para">非齐次特解<span class="math">\(y^*=\dfrac{1}{D^2+2aD+a^2}({\mathrm{e}}^x)=\dfrac{1}{1+2a+a^2}({\mathrm{e}}^x)=\dfrac{{\mathrm{e}}^x}{(a+1)^2}\ (a\neq-1)\)</span></div>
+<div class="para">此时非齐次通解为<span class="math">\(y=\tilde y+y^*=\dfrac{{\mathrm{e}}^x}{(a+1)^2}+(C_1+xC_2){\mathrm{e}}^{-ax}\)</span>；</div>
+<div class="para">当<span class="math">\(a=-1\)</span>时，非齐次特解为<span class="math">\(y^*=\dfrac{1}{D^2-2D+1}({\mathrm{e}}^x)=x\dfrac{1}{2D-2}({\mathrm{e}}^x)=\dfrac{x^2}{2}{\mathrm{e}}^x\)</span>，</div>
+<div class="para">此时非齐次通解为<span class="math">\(y=\tilde y+y^*=\dfrac{x^2}{2}{\mathrm{e}}^x+(C_1+xC_2){\mathrm{e}}^{-ax}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(9)</span><div class="sub-content">特征方程<span class="math">\(r^3-4r^2+4r=0\Rightarrow r_{1,2}=2\)</span>，<span class="math">\(r_3=0\)</span>，齐次通解<span class="math">\(\tilde y=C_1{\mathrm{e}}^{2x}+C_2x{\mathrm{e}}^{2x}+C_3\)</span>. 非齐次特解</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}y^*&amp;=\dfrac{1}{D^3-4D^2+4D}(x^2-1+{\mathrm{e}}^{2x})=\dfrac{1}{D^3-4D^2+4D}(x^2-1)+\dfrac{1}{D^3-4D^2+4D}({\mathrm{e}}^{2x})\\&amp;=\dfrac{1}{4D}\cdot\dfrac{1}{1+\frac{1}{4}(D^2-4D)}(x^2-1)+x\dfrac{1}{3D^2-8D+4}({\mathrm{e}}^{2x})\\&amp;=\dfrac{1}{4D}\cdot\left[1-\dfrac{1}{4}(D^2-4D)+\dfrac{1}{16}(D^2-4D)^2\right](x^2-1)+x^2\dfrac{1}{6D-8}({\mathrm{e}}^{2x})\\&amp;=\dfrac{1}{4D}\cdot\left(1+D+\dfrac{3}{4}D^2\right)(x^2-1)+x^2\dfrac{1}{6\times2-8}({\mathrm{e}}^{2x})=\dfrac{1}{4D}\left(x^2+2x+\dfrac{1}{2}\right)+\dfrac{x^2}{4}{\mathrm{e}}^{2x}\\&amp;=\dfrac{x}{8}+\dfrac{x^3}{12}+\dfrac{x^2}{4}({\mathrm{e}}^{2x}+1).\end{aligned}\]</div>
+<div class="para">非齐次通解为<span class="math">\(y=\tilde y+y^*=\dfrac{x}{8}+\dfrac{x^3}{12}+\dfrac{x^2}{4}({\mathrm{e}}^{2x}+1)+C_1{\mathrm{e}}^{2x}+C_2x{\mathrm{e}}^{2x}+C_3\)</span>.</div>
+</div>
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">求满足下列初值条件的解.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(y&#x27;&#x27;-4y&#x27;+13y=0\)</span>，<span class="math">\(y|_{x=0}=0\)</span>，<span class="math">\(y&#x27;|_{x=0}=3\)</span>；</div></div></li><li><div class="sub"><span id="q-3-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(4y&#x27;&#x27;+4y&#x27;+y=0\)</span>，<span class="math">\(y|_{x=0}=2\)</span>，<span class="math">\(y&#x27;|_{x=0}=0\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(y&#x27;&#x27;+y&#x27;-2y=\cos x-3\sin x\)</span>，<span class="math">\(y|_{x=0}=1\)</span>，<span class="math">\(y&#x27;|_{x=0}=2\)</span>；  <span class="math">\({}^{*}\)</span><span id="q-3-s4" data-study-anchor="" data-study-inline="">(4)</span><span class="math">\(y&#x27;&#x27;-y&#x27;=\mathrm{ch}2x\)</span>，<span class="math">\(y|_{x=0}=0\)</span>，<span class="math">\(y&#x27;|_{x=0}=0\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(y&#x27;&#x27;-4y&#x27;+3y=\mathrm{e}^{5x}\)</span>，<span class="math">\(y|_{x=0}=3\)</span>，<span class="math">\(y&#x27;|_{x=0}=9\)</span>；</div></div></li><li><div class="sub"><span id="q-3-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(y^{(4)}+2y&#x27;&#x27;+y=\sin x\)</span>，<span class="math">\(y|_{x=0}=1\)</span>，<span class="math">\(y&#x27;|_{x=0}=-2\)</span>，<span class="math">\(y&#x27;&#x27;|_{x=0}=3\)</span>，<span class="math">\(y^{(3)}|_{x=0}=0\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content"><span class="math">\(y&#x27;&#x27;-y=4x\mathrm{e}^{x}\)</span>，<span class="math">\(y|_{x=0}=0\)</span>，<span class="math">\(y&#x27;|_{x=0}=1\)</span>；</div></div></li><li><div class="sub"><span id="q-3-s8" data-study-anchor="" class="sub-label">(8)</span><div class="sub-content"><span class="math">\(y&#x27;&#x27;-10y&#x27;+9y=\mathrm{e}^{2x}\)</span>，<span class="math">\(y|_{x=0}=\frac{6}{7}\)</span>，<span class="math">\(y&#x27;|_{x=0}=\frac{33}{7}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s9" data-study-anchor="" class="sub-label">(9)</span><div class="sub-content"><span class="math">\(y&#x27;&#x27;+4y=\frac{1}{2}(x+\cos 2x)\)</span>，<span class="math">\(y|_{x=0}=y&#x27;|_{x=0}=0\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 编者对照自己以前交的作业码答案时发现自己漏写了这道题，但是助教当时也没发现.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">特征方程<span class="math">\(r^2-4r+13=0\Rightarrow r_{1,2}=2\pm3i\)</span>，齐次通解为<span class="math">\(y={\mathrm{e}}^{2x}(C_1\cos3x+C_2\sin3x)\)</span>. 代入初值可得<span class="math">\(\begin{cases}C_1=0\\C_2=1\end{cases}\)</span>，所以齐次特解为</div></div>
+
+<div class="subflow">
+<div class="display-math">\[y={\mathrm{e}}^{2x}\sin3x.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">特征方程<span class="math">\(4r^2+4r+1=0\Rightarrow r_{1,2}=-\dfrac{1}{2}\)</span>，齐次通解为<span class="math">\(y=C_1{\mathrm{e}}^{-\frac{x}{2}}+C_2x{\mathrm{e}}^{-\frac{x}{2}}\)</span>. 代入初值可得<span class="math">\(\begin{cases}C_1=2\\C_2=1\end{cases}\)</span>，所以齐次特解为</div></div>
+<div class="subflow">
+<div class="display-math">\[y={\mathrm{e}}^{-\frac{x}{2}}(2+x).\]</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">特征方程<span class="math">\(r^2+r-2=0\Rightarrow r_1=-2,\ r_2=1\)</span>，齐次通解为<span class="math">\(\tilde y=C_1{\mathrm{e}}^{-2x}+C_2{\mathrm{e}}^x\)</span>.</div></div>
+<div class="subflow">
+<div class="para">非齐次特解为</div>
+<div class="display-math">\[\begin{aligned}y^*&amp;=\dfrac{1}{D^2+D-2}(\cos x-3\sin x)=\dfrac{1}{-1^2+D-2}(\cos x-3\sin x)=\dfrac{1}{D-3}(\cos x-3\sin x)\\&amp;=\dfrac{D+3}{D^2-9}(\cos x-3\sin x)=\dfrac{D+3}{-1^2-9}(\cos x-3\sin x)=-\dfrac{D+3}{10}(\cos x-3\sin x)=\sin x.\end{aligned}\]</div>
+<div class="para">所以原方程的通解为<span class="math">\(y=\tilde y+y^*=C_1{\mathrm{e}}^{-2x}+C_2{\mathrm{e}}^x+\sin x\)</span>.</div>
+<div class="para">代入初值可得<span class="math">\(C_1=0\)</span>，<span class="math">\(C_2=1\)</span>，从而原方程的特解为<span class="math">\(y=\tilde y+y^*={\mathrm{e}}^x+\sin x\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">特征方程<span class="math">\(r^2-r=0\Rightarrow r_1=0,\ r_2=1\)</span>，齐次通解为<span class="math">\(\tilde y=C_1+C_2{\mathrm{e}}^x\)</span>. 非齐次特解为</div></div>
+<div class="subflow">
+<div class="display-math">\[y^*=\dfrac{1}{D^2-D}(\cosh2x)=\dfrac{1}{D^2-D}\left(\dfrac{{\mathrm{e}}^{2x}+{\mathrm{e}}^{-2x}}{2}\right)=\dfrac{1}{D^2-D}\left(\dfrac{{\mathrm{e}}^{2x}}{2}\right)+\dfrac{1}{D^2-D}\left(\dfrac{{\mathrm{e}}^{-2x}}{2}\right)=\dfrac{{\mathrm{e}}^{2x}}{4}+\dfrac{{\mathrm{e}}^{-2x}}{12}\]</div>
+<div class="para">所以原方程的通解为<span class="math">\(y=\tilde y+y^*=C_1+C_2{\mathrm{e}}^x+\dfrac{{\mathrm{e}}^{2x}}{4}+\dfrac{{\mathrm{e}}^{-2x}}{12}\)</span>.</div>
+<div class="para">代入初值可得<span class="math">\(C_1=0\)</span>，<span class="math">\(C_2=-\dfrac{1}{3}\)</span>，从而原方程的特解为<span class="math">\(y=-\dfrac{{\mathrm{e}}^x}{3}+\dfrac{{\mathrm{e}}^{2x}}{4}+\dfrac{{\mathrm{e}}^{-2x}}{12}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content">特征方程<span class="math">\(r^2-4r+3=0\Rightarrow r_1=1,\ r_2=3\)</span>，齐次通解为<span class="math">\(\tilde y=C_1{\mathrm{e}}^x+C_2{\mathrm{e}}^{3x}\)</span>.</div></div>
+<div class="subflow">
+<div class="para">非齐次特解为<span class="math">\(y^*=\dfrac{1}{D^2-4D+3}({\mathrm{e}}^{5x})=\dfrac{{\mathrm{e}}^{5x}}{8}\)</span>. 所以原方程的通解为<span class="math">\(y=\tilde y+y^*=C_1{\mathrm{e}}^x+C_2{\mathrm{e}}^{3x}+\dfrac{{\mathrm{e}}^{5x}}{8}\)</span>.</div>
+<div class="para">代入初值可得<span class="math">\(C_1=\dfrac{1}{8}\)</span>，<span class="math">\(C_2=\dfrac{11}{4}\)</span>，从而原方程的特解为<span class="math">\(y=\dfrac{{\mathrm{e}}^x}{8}+\dfrac{11}{4}{\mathrm{e}}^{3x}+\dfrac{{\mathrm{e}}^{5x}}{8}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content">特征方程<span class="math">\(r^4+2r^2+1=0\Rightarrow r_{1,2}=r_{3,4}=\pm i\)</span>，齐次通解为<span class="math">\(\tilde y=C_1\cos x+C_2\sin x+x(C_3\cos x+C_4\sin x)\)</span></div></div>
+<div class="subflow">
+<div class="para">非齐次特解为<span class="math">\(y^*=\dfrac{1}{D^4+2D^2+1}(\sin x)=x\dfrac{1}{4D^3+4D}(\sin x)=x^2\dfrac{1}{12D^2+4}(\sin x)=-\dfrac{x^2}{8}\sin x\)</span>.</div>
+<div class="para">所以原方程的通解为<span class="math">\(y=\tilde y+y^*=(C_1+xC_3)\cos x+(C_2+xC_4)\sin x-\dfrac{x^2}{8}\sin x\)</span>.</div>
+<div class="para">代入初值可得<span class="math">\(C_1=1\)</span>，<span class="math">\(C_2=-\dfrac{21}{8}\)</span>，<span class="math">\(C_3=\dfrac{5}{8}\)</span>，<span class="math">\(C_4=2\)</span>，从而原方程的特解为</div>
+<div class="display-math">\[y=\left(1+\dfrac{5}{8}x\right)\cos x-\left(\dfrac{21}{8}-2x+\dfrac{x^2}{8}\right)\sin x.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content">特征方程<span class="math">\(r^2-1=0\Rightarrow r_{1,2}=\pm1\)</span>，齐次通解为<span class="math">\(\tilde y=C_1{\mathrm{e}}^x+C_2{\mathrm{e}}^{-x}\)</span></div></div>
+<div class="subflow">
+<div class="para">非齐次特解为<span class="math">\(y^*=\dfrac{1}{D^2-1}(4x{\mathrm{e}}^x)=4{\mathrm{e}}^x\dfrac{1}{(D+1)^2-1}(x)=4{\mathrm{e}}^x\dfrac{1}{D^2+2D}(x)=4{\mathrm{e}}^x\dfrac{1}{D}\cdot\dfrac{1}{D+2}(x)\)</span></div>
+<div class="para"><span class="math">\(=4{\mathrm{e}}^x\dfrac{1}{D}\cdot\dfrac{1}{2}\dfrac{1}{1+\frac{1}{2}D}(x)=2{\mathrm{e}}^x\dfrac{1}{D}\left(1-\dfrac{D}{2}\right)(x)=2{\mathrm{e}}^x\dfrac{1}{D}\left(x-\dfrac{1}{2}\right)={\mathrm{e}}^x(x^2-x)\)</span>.</div>
+<div class="para">所以原方程的通解为<span class="math">\(y=\tilde y+y^*=C_1{\mathrm{e}}^x+C_2{\mathrm{e}}^{-x}+{\mathrm{e}}^x(x^2-x)\)</span>.</div>
+<div class="para">代入初值可得<span class="math">\(C_1=1\)</span>，<span class="math">\(C_2=-1\)</span>，从而原方程的特解为<span class="math">\(y={\mathrm{e}}^x-{\mathrm{e}}^{-x}+{\mathrm{e}}^x(x^2-x)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(8)</span><div class="sub-content">特征方程<span class="math">\(r^2-10r+9=0\Rightarrow r_1=1\)</span>，<span class="math">\(r_2=9\)</span>，齐次通解为<span class="math">\(\tilde y=C_1{\mathrm{e}}^x+C_2{\mathrm{e}}^{9x}\)</span>.</div></div>
+<div class="subflow">
+<div class="para">非齐次特解为<span class="math">\(y^*=\dfrac{1}{D^2-10D+9}({\mathrm{e}}^{2x})=-\dfrac{{\mathrm{e}}^{2x}}{7}\)</span>. 原方程的通解为<span class="math">\(y=\tilde y+y^*=C_1{\mathrm{e}}^x+C_2{\mathrm{e}}^{9x}-\dfrac{{\mathrm{e}}^{2x}}{7}\)</span>.</div>
+<div class="para">代入初值可得<span class="math">\(C_1=C_2=\dfrac{1}{2}\)</span>，从而原方程的特解为<span class="math">\(y=\dfrac{1}{2}({\mathrm{e}}^x+{\mathrm{e}}^{9x})-\dfrac{{\mathrm{e}}^{2x}}{7}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(9)</span><div class="sub-content">特征方程<span class="math">\(r^2+4=0\Rightarrow r_{1,2}=\pm2i\)</span>，齐次通解为<span class="math">\(\tilde y=C_1\cos2x+C_2\sin2x\)</span>.</div></div>
+<div class="subflow">
+<div class="para">非齐次特解为<span class="math">\(y^*=\dfrac{1}{D^2+4}\left[\dfrac{1}{2}(x+\cos2x)\right]=\dfrac{1}{D^2+4}\left(\dfrac{x}{2}\right)+\dfrac{1}{D^2+4}\left(\dfrac{\cos2x}{2}\right)\)</span></div>
+<div class="para"><span class="math">\(=\dfrac{1}{8}\dfrac{1}{1+\frac{D^2}{4}}(x)+\dfrac{x}{2}\cdot\dfrac{1}{2D}(\cos2x)=\dfrac{x}{8}+\dfrac{x}{8}\sin2x\)</span>.</div>
+<div class="para">原方程的通解为<span class="math">\(y=\tilde y+y^*=C_1\cos2x+C_2\sin2x+\dfrac{x}{8}+\dfrac{x}{8}\sin2x\)</span>.</div>
+<div class="para">代入初值可得<span class="math">\(C_1=0\)</span>，<span class="math">\(C_2=-\dfrac{1}{16}\)</span>，从而原方程的特解为<span class="math">\(y=-\dfrac{1}{16}\sin2x+\dfrac{x}{8}+\dfrac{x}{8}\sin2x\)</span>.</div>
+</div>
+
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">设函数 <span class="math">\(y(x)\)</span> 具有二阶导数，并且满足方程
+<div class="display-math">\[y&#x27;(x)+3\int_{0}^{x}y&#x27;(t)\mathrm{d}t+2x\int_{0}^{1}y(\alpha x)\mathrm{d}\alpha+\mathrm{e}^{-x}=0,\qquad y(0)=1,\]</div>
+求 <span class="math">\(y(x)\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">令<span class="math">\(t=\alpha x\)</span>，则原方程化为 </div>
+
+<div class="display-math">\[y&#x27;(x)+3\int_0^xy&#x27;(t)\mathrm{d}t+2x\int_0^xy(t)\mathrm{d}\dfrac{t}{x}+{\mathrm{e}}^{-x}=0.\]</div>
+<div class="para">两边对<span class="math">\(x\)</span>求导，得到</div>
+<div class="display-math">\[y&#x27;&#x27;+3y&#x27;+2y={\mathrm{e}}^{-x}.\]</div>
+<div class="para">易知特征方程为<span class="math">\(r^2+3r+2=0\Rightarrow r_1=-1\)</span>，<span class="math">\(r_2=-2\)</span>，从而齐次通解为<span class="math">\(\tilde y=C_1{\mathrm{e}}^{-2x}+C_2{\mathrm{e}}^{-x}\)</span>.</div>
+<div class="para">而非齐次特解为<span class="math">\(y^*=\dfrac{1}{D^2+3D+2}({\mathrm{e}}^{-x})=x\dfrac{1}{2D+3}({\mathrm{e}}^{-x})=x{\mathrm{e}}^{-x}\)</span>.</div>
+<div class="para">因此</div>
+<div class="display-math">\[y(x)=C_1{\mathrm{e}}^{-2x}+C_2{\mathrm{e}}^{-x}+x{\mathrm{e}}^{-x}.\]</div>
+<div class="para">对于原方程，令<span class="math">\(x=0\)</span>，则<span class="math">\(y&#x27;(0)=-1\)</span>；结合<span class="math">\(y(0)=1\)</span>，可解得<span class="math">\(C_1=1\)</span>，<span class="math">\(C_2=0\)</span>.</div>
+<div class="para">故</div>
+<div class="display-math">\[y={\mathrm{e}}^{-2x}+x{\mathrm{e}}^{-x}.\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">设 <span class="math">\(y(x)\)</span> 为连续函数，满足方程 <span class="math">\(\displaystyle y(x)=\mathrm{e}^{x}-\int_{0}^{x}(x-u)y(u)\mathrm{d}u\)</span>，求 <span class="math">\(y(x)\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">原方程两边对<span class="math">\(x\)</span>求导，得到 </div>
+
+<div class="display-math">\[y&#x27;(x)={\mathrm{e}}^x-\int_0^xy(u)\mathrm{d}u.\]</div>
+<div class="para">上式令<span class="math">\(x=0\)</span>，得到<span class="math">\(y&#x27;(0)=1\)</span>.</div>
+<div class="para">设<span class="math">\(\displaystyle F(x)=\int_0^xy(u)\mathrm{d}u\)</span>，则<span class="math">\(y(x)=F&#x27;(x)\)</span>，<span class="math">\(y&#x27;(x)=F&#x27;&#x27;(x)\)</span>，从而上式化为</div>
+<div class="display-math">\[F&#x27;&#x27;(x)={\mathrm{e}}^x-F(x)\Rightarrow F&#x27;&#x27;(x)+F(x)={\mathrm{e}}^x.\]</div>
+<div class="para">特征方程<span class="math">\(r^2+1=0\Rightarrow r_{1,2}=\pm i\)</span>，齐次通解<span class="math">\(\tilde F(x)=C_1\cos x+C_2\sin x\)</span>；非齐次特解<span class="math">\(F^*(x)=\dfrac{1}{D^2+1}({\mathrm{e}}^x)=\dfrac{{\mathrm{e}}^x}{2}\)</span>. 所以</div>
+<div class="display-math">\[F(x)=\int_0^xy(u)\mathrm{d}u=C_1\cos x+C_2\sin x+\dfrac{{\mathrm{e}}^x}{2}.\]</div>
+<div class="para">进而</div>
+<div class="display-math">\[y(x)=-C_1\sin x+C_2\cos x+\dfrac{{\mathrm{e}}^x}{2}.\]</div>
+<div class="para">对于原方程，令<span class="math">\(x=0\)</span>，得到<span class="math">\(y(0)=1\)</span>，再结合<span class="math">\(y&#x27;(0)=1\)</span>，可解得<span class="math">\(C_1=-\dfrac{1}{2}\)</span>，<span class="math">\(C_2=\dfrac{1}{2}\)</span>.</div>
+<div class="para">故</div>
+<div class="display-math">\[y(x)=\dfrac{1}{2}(\sin x+\cos x+{\mathrm{e}}^x).\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">火车沿水平道路运动，火车质量为 <span class="math">\(P\)</span>，机车牵引力为 <span class="math">\(F\)</span>，运动时阻力 <span class="math">\(W=a+bV\)</span>，其中 <span class="math">\(a,b\)</span> 为常数，<span class="math">\(V\)</span> 是火车的速度，<span class="math">\(S\)</span> 是走过的路程，试确定火车的运动规律，设 <span class="math">\(t=0\)</span> 时，<span class="math">\(S=0\)</span>，<span class="math">\(V=0\)</span>.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这类物理应用高数考试不会考的，大物也许会考.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">由牛顿第二定律，有 </div>
+
+<div class="display-math">\[F-W=P\dfrac{\mathrm{d}^2S}{\mathrm{d}t^2},\ \left.\dfrac{\mathrm{d}S}{\mathrm{d}t}\right|_{t=0}=0.\]</div>
+<div class="para">而<span class="math">\(V=\dfrac{\mathrm{d}S}{\mathrm{d}t}\)</span>，从而有</div>
+<div class="display-math">\[\dfrac{\mathrm{d}^2S}{\mathrm{d}t^2}+\dfrac{b}{P}\dfrac{\mathrm{d}S}{\mathrm{d}t}=\dfrac{F-a}{P}.\]</div>
+<div class="para">易知特征方程为<span class="math">\(r^2+\dfrac{b}{P}r=0\Rightarrow r_1=0\)</span>，<span class="math">\(r_2=-\dfrac{b}{P}\)</span>，则其次特解为<span class="math">\(\tilde S(t)=C_1{\mathrm{e}}^{-\frac{b}{P}t}+C_2\)</span>.</div>
+<div class="para">非齐次特解为</div>
+<div class="display-math">\[\begin{aligned}S^*(t)&amp;=\dfrac{1}{D^2+\frac{b}{P}D}\left(\dfrac{F-a}{P}\right)=\dfrac{1}{D}\cdot\dfrac{1}{D+\frac{b}{P}}\left(\dfrac{F-a}{P}\right)=\dfrac{1}{D}\cdot\dfrac{P}{b}\dfrac{1}{1+\frac{P}{b}D}\left(\dfrac{F-a}{P}\right)\\&amp;=\dfrac{P}{b}\cdot\dfrac{1}{D}\left(1-\dfrac{P}{b}D\right)\left(\dfrac{F-a}{P}\right)=\dfrac{P}{b}\cdot\dfrac{1}{D}\left(\dfrac{F-a}{P}\right)=\dfrac{F-a}{b}t.\end{aligned}\]</div>
+<div class="para">所以非齐次通解为</div>
+<div class="display-math">\[S(t)=\tilde S(t)+S^*(t)=C_1{\mathrm{e}}^{-\frac{b}{P}t}+C_2+\dfrac{F-a}{b}t.\]</div>
+<div class="para">由<span class="math">\(S(0)=0\)</span>，<span class="math">\(S&#x27;(0)=0\)</span>，可解得<span class="math">\(C_1=\dfrac{(F-a)P}{b^2}\)</span>，<span class="math">\(C_2=-\dfrac{(F-a)P}{b^2}\)</span>，故</div>
+<div class="display-math">\[S(t)=\dfrac{F-a}{b}t-\dfrac{(F-a)P}{b^2}\left(1-{\mathrm{e}}^{-\frac{b}{P}t}\right).\]</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong>  教材的答案有误. 若是按教材的参考答案，题干应该为“火车<span class="gsqred">重量</span>为<span class="math">\(P\)</span>”. 重量和质量是不同的物理量.</div></div>
+
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+
+<article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">设一链条悬挂在一钉子上，起动时一端离开钉子 <span class="math">\(8\,\mathrm{m}\)</span>，另一端离开钉子 <span class="math">\(12\,\mathrm{m}\)</span>. 分别在以下两种情况下求链条滑下来所需要的时间.</div></header>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(1)</span><div class="sub-content">若不计钉子对链条产生的摩擦力；</div></div></li><li><div class="sub"><span class="sub-label">(2)</span><div class="sub-content">若摩擦力为 <span class="math">\(1\,\mathrm{m}\)</span> 长链条所受重力.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 绝对不会考.</div></div>
+
+
+
+
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">设链条的线密度为<span class="math">\(\rho(\mathrm{kg/m})\)</span>，则链条的质量为<span class="math">\(20\rho\)</span>. 又设在<span class="math">\(t\)</span>时刻，链条的一端距离钉子<span class="math">\(x=x(t)\)</span>，则另一端距离钉子<span class="math">\(20-x\)</span>. 当<span class="math">\(t=0\)</span>时，<span class="math">\(x=12\)</span>. 该模型可抽象为一个滑轮，如图所示.</div>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">若不计摩擦力，则运动过程中链条所受力的大小为<span class="math">\([x-(20-x)]\rho g\)</span>，由牛顿第二定律，有</div></div>
+<div class="subflow">
+<div class="display-math">\[20\rho\ddot x=[x-(20-x)]\rho g\Rightarrow\ddot x-\dfrac{g}{10}x=-g.\]</div>
+<div class="para">容易解得</div>
+<div class="display-math">\[x(t)=C_1{\mathrm{e}}^{\sqrt{\frac{g}{10}}t}+C_2{\mathrm{e}}^{-\sqrt{\frac{g}{10}}t}+10.\]</div>
+<div class="para">由初值<span class="math">\(x(0)=12\)</span>，<span class="math">\(\dot x(0)=0\)</span>，可解得</div>
+<div class="display-math">\[x(t)=2\cosh\sqrt{\dfrac{g}{10}}t+10.\]</div>
+<div class="para">令<span class="math">\(x=20\)</span>，解得<span class="math">\(t=\sqrt{\dfrac{10}{g}}\operatorname{arccosh}5\,(\mathrm{s})\)</span>.</div>
+</div>
+
+
+<figure><img loading="lazy" decoding="async" src="figures/p491_00_a2661ad270.svg" alt="图10-7-1 第7题(1)(2)"><figcaption>图10-7-1 第7题(1)(2)</figcaption></figure>
+
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">摩擦力为<span class="math">\(1\,\mathrm{m}\)</span>长的链条所受重力大小，即<span class="math">\(\rho g\)</span>，则运动过程中链条受力大小为<span class="math">\([x-(20-x)]\rho g-\rho g\)</span>，由牛顿第二定律，有</div></div>
+<div class="subflow">
+<div class="display-math">\[20\rho\ddot x=[x-(20-x)]\rho g-\rho g\Rightarrow\ddot x-\dfrac{g}{10}x=-\dfrac{21}{20}g.\]</div>
+<div class="para">由初值<span class="math">\(x(0)=12\)</span>，<span class="math">\(\dot x(0)=0\)</span>，容易解得特解</div>
+<div class="display-math">\[x(t)=\dfrac{3}{2}\cosh\sqrt{\dfrac{g}{10}}t+\dfrac{21}{2}.\]</div>
+<div class="para">令<span class="math">\(x=20\)</span>，解得<span class="math">\(t=\sqrt{\dfrac{10}{g}}\operatorname{arccosh}\dfrac{19}{3}\,(\mathrm{s})\)</span>.</div>
+</div>
+</div></details></article><nav class="adjacent"><a href="xiti10-6.html">← 上一节</a><a href="xiti10-8.html">下一节 →</a></nav></div></main>
+  </div>
+<!-- local-study:begin --><script src="study-math.js" data-math-mode="reader" data-math-src="vendor/mathjax/es5/tex-chtml.js"></script><script src="study-dock.js" data-study-base="kg/local/stage2/" data-study-theme="reader"></script><!-- local-study:end --></body>
+</html>

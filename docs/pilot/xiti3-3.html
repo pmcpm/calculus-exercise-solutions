@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 3-3 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+<!-- local-study:begin --><link rel="stylesheet" href="study-dock.css"><!-- local-study:end --><link rel="stylesheet" href="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.js?v=e94d60a381"></script><meta name="robots" content="noindex, nofollow"></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        <a href="calculus-exercises-a4.pdf" target="_blank" rel="noopener">在线 PDF</a>
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter" open><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html" aria-current="page">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 3 章 微分中值定理与导数的应用</p><h1>习题 3-3</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 21 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">本节介绍 Taylor 展开，<span class="gsqred">很重要！非常重要！</span>不管是期中期末考试、考研、竞赛都会用到 <span class="gsqred">Taylor 公式，极其重要，务必掌握！</span></div></div></section>
+<div class="indentpara">Taylor 展开的用途主要是用于计算极限和证明题以及求点态高阶导.</div>
+<div class="indentpara">计算极限时，需要大家<span class="gsqred">熟练背诵 Taylor 公式并应用常见初等函数的 Maclaurin 展开</span>，以及<span class="gsqred">知晓高阶无穷小的运算规则</span>. 在初学 Taylor 公式计算极限时，<span class="gsqred">建议大家把高阶无穷小带上，避免精度缺失问题</span>，此时用的是 Peano 型余项. Peano 型余项有一个小细节，在书 160 页有阐述，即不需要 <span class="math">\(f\)</span> 在包含 <span class="math">\(x_0\)</span> 的某个开区间内 <span class="math">\(n\)</span> 阶可导，只需要 <span class="math">\(x_0\)</span> 处 <span class="math">\(n\)</span> 阶可导即可，这需要与 <span class="gsqred">Lagrange 型余项区分开来</span>. 一般地，使用 Taylor 公式计算极限时，<span class="gsqred">展开到分子分母阶数相同</span>，通常不会丢失精度.</div>
+<div class="indentpara">Taylor 展开用于证明题时，主要运用的是 <span class="gsqred">Lagrange 型余项</span>，并进行适当放缩. 这里有一个经验，那就是题中涉及到<span class="gsqred">二阶及以上的导数(我们称其为高阶导)，我们一般会先考虑尝试用 Taylor 展开解决</span>. 注意，<span class="gsqred">使用 Lagrange 型余项时要注意展开的阶数</span>. 此外，处理证明题时，主要矛盾就是<span class="gsqred">在哪展开以及展开到几阶</span>，一般会选择在 <span class="math">\(x=0\)</span> 处展开；或在任一点 <span class="math">\(t=x\)</span> 处展开；或题中给了 Rolle 定理的条件，可以在驻点处展开，这样就保证了 <span class="math">\(f&#x27;(x_0)=0\)</span>，方便后续消元和放缩；甚至还有可能在区间中点展开. 消元和放缩常见的操作有代入区间端点或中值后对两个等式进行四则运算，或使用绝对值不等式和三角放缩等，这个大家需要多做积累题感，我说的再多也涵盖不完.</div>
+<div class="indentpara">接下来的<span class="gsqred"><a class="supp-ref" href="xiti3-3.html#supp-21">补充结论 21</a> 和<a class="supp-ref" href="xiti3-3.html#supp-22">补充结论 22</a> 非常重要</span>，一定要记住，计算极限时几乎每次都要用. 虽然有点多，但也没办法，赶紧想办法记住，记不住就打印出来贴在床头每天睡前起床时膜拜一遍！！</div>
+
+<br>
+<aside class="conclusion" id="supp-21"><div class="conclusion-head"><h3>补充结论 21：高阶无穷小的运算规则</h3><a class="back-to-loc" href="conclusions.html#loc-21">返回目录</a></div><div class="conclusion-body">
+<div class="para">这里不加证明地给出下列规则，请读者牢记.</div>
+
+<div class="sub"><span class="sub-label">1.</span><div class="sub-content"><span class="math">\(\dm{\lim_{x\to0}\dfrac{o(x)}{x}}=0\)</span>；[推论] 若 <span class="math">\(x\to0\)</span>，<span class="math">\(\alpha\sim\beta\)</span>，则 <span class="math">\(o(\alpha)=o(\beta)\)</span>.</div></div>
+<div class="sub"><span class="sub-label">2.</span><div class="sub-content"><span class="math">\(o(x^m)\pm o(x^n)=o(x^{\min(m,n)})\)</span>，俗称“低阶吸收高阶”；</div></div>
+<div class="sub"><span class="sub-label">3.</span><div class="sub-content"><span class="math">\(x^m\cdot o(x^n)=o(x^{m+n})\)</span>；</div></div>
+<div class="sub"><span class="sub-label">4.</span><div class="sub-content"><span class="math">\(o(x^m)\cdot o(x^n)=o(x^{m+n})\)</span>；</div></div>
+<div class="sub"><span class="sub-label">5.</span><div class="sub-content"><span class="math">\([o(x^m)]^n=o(x^{mn})\)</span>；</div></div>
+<div class="sub"><span class="sub-label">6.</span><div class="sub-content"><span class="math">\(\dfrac{o(x^m)}{x^n}=o(x^{m-n})\)</span>，<span class="math">\(m\geqslant n\)</span>；</div></div>
+<div class="sub"><span class="sub-label">7.</span><div class="sub-content"><span class="math">\(\dfrac{o(x^m)}{o(x^n)}\neq o(x^{m-n})\)</span>.</div></div>
+<div class="para">一般地，使用 Taylor 展开计算极限最后都会化归到如下形式：</div>
+<div class="para">(1) <span class="math">\(\dm{\lim_{x\to0}\dfrac{f(x)}{x^p}=\lim_{x\to0}\dfrac{ax^p+o(x^p)}{x^p}=a}\)</span>；</div>
+<div class="para">(2) <span class="math">\(\dm{\lim_{x\to0}\dfrac{x^p}{f(x)}=\lim_{x\to0}\dfrac{x^p}{bx^p+o(x^p)}=\dfrac1b}\)</span>；</div>
+<div class="para">(3) <span class="math">\(\dm{\lim_{x\to0}\dfrac{f(x)}{g(x)}=\lim_{x\to0}\dfrac{ax^p+o(x^p)}{bx^p+o(x^p)}=\dfrac ab}\)</span>.</div>
+
+<div class="para"><span class="gsqred">等价无穷小只能应用于乘积，不能应用于加减！</span><span class="gsqgrayB">(加减有特殊情况可以替换，但可以恒等变形成我们熟悉的形式，不需要特别记忆)</span><span class="gsqred">分子分母增长速度不一致，指数上、对数里不要轻易替换！相信 Taylor 展开能解决 90% 的极限问题！</span></div>
+</div></aside>
+<br>
+<aside class="conclusion" id="supp-22"><div class="conclusion-head"><h3>补充结论 22：常见函数的 Maclaurin 级数</h3><a class="back-to-loc" href="conclusions.html#loc-22">返回目录</a></div><div class="conclusion-body">
+
+<div class="para"><span class="math">\(\dm{{\mathrm{e}}^x=\sum_{n=0}^{\infty}\dfrac{1}{n!}x^n=1+x+\dfrac{1}{2!}x^2+\cdots+\dfrac{1}{n!}x^n+\cdots,\quad x\in(-\infty,+\infty)}\)</span></div>
+<div class="para"><span class="math">\(\dm{\sin x=\sum_{n=0}^{\infty}\dfrac{(-1)^n}{(2n+1)!}x^{2n+1}=x-\dfrac{1}{3!}x^3+\dfrac{1}{5!}x^5-\cdots+\dfrac{(-1)^n}{(2n+1)!}x^{2n+1}+\cdots,\quad x\in(-\infty,+\infty)}\)</span></div>
+<div class="para"><span class="math">\(\dm{\cos x=\sum_{n=0}^{\infty}\dfrac{(-1)^n}{(2n)!}x^{2n}=1-\dfrac{1}{2!}x^2+\dfrac{1}{4!}x^4-\cdots+\dfrac{(-1)^n}{(2n)!}x^{2n}+\cdots,\quad x\in(-\infty,+\infty)}\)</span></div>
+
+
+<div class="para"><span class="math">\(\dm{\ln(1+x)=\sum_{n=0}^{\infty}\dfrac{(-1)^n}{n+1}x^{n+1}=x-\dfrac12x^2+\dfrac13x^3-\cdots+\dfrac{(-1)^n}{n+1}x^{n+1}+\cdots,\quad x\in(-\infty,+\infty)}\)</span></div>
+<div class="para"><span class="math">\(\dm{\dfrac{1}{1-x}=\sum_{n=0}^{\infty}x^n=1+x+x^2+\cdots+x^n+\cdots,\quad x\in(-\infty,+\infty)}\)</span></div>
+<div class="para"><span class="math">\(\dm{\dfrac{1}{1+x}=\sum_{n=0}^{\infty}(-1)^nx^n=1-x+x^2-\cdots+(-1)^nx^n+\cdots,\quad x\in(-\infty,+\infty)}\)</span></div>
+
+
+<div class="para"><span class="math">\(\dm{(1+x)^\alpha=1+\sum_{n=1}^{\infty}\dfrac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n=1+\alpha x+\dfrac{\alpha(\alpha-1)}{2}x^2+\cdots,\quad x\in(-\infty,+\infty)}\)</span></div>
+<div class="para"><span class="math">\(\dm{\arctan x=\sum_{n=0}^{\infty}\dfrac{(-1)^n}{2n+1}x^{2n+1}=x-\dfrac13x^3+\dfrac15x^5+\cdots+\dfrac{(-1)^n}{2n+1}x^{2n+1}+\cdots,\quad x\in[-1,1]}\)</span></div>
+<div class="para"><span class="math">\(\dm{\arcsin x=\sum_{n=0}^{\infty}\dfrac{(2n)!}{4^n(n!)^2(2n+1)}x^{2n+1}=x+\dfrac16x^3+\dfrac{3}{40}x^5+\cdots,\quad x\in(-1,1)}\)</span></div>
+<div class="para"><span class="math">\(\dm{\tan x=\sum_{n=0}^{\infty}\dfrac{B_{2n}(-4)^n(1-4^n)}{(2n)!}x^{2n-1}=x+\dfrac13x^3+\dfrac{2}{15}x^5+\cdots,\quad x\in(-1,1)}\)</span></div>
+
+
+<div class="para"><span class="math">\(B_k\)</span> 是伯努利数，<span class="gsqred"><span class="math">\(\arcsin x\)</span>，<span class="math">\(\tan x\)</span></span>只需要记忆前两项就可以了，一般考试的精度不会要求太高.</div>
+<div class="para">此外，需要注意的是，Maclaurin 展开都是在 <span class="math">\(x=0\)</span> 处的 Taylor 展开，因此如果要让你展开 <span class="math">\(\sqrt{3x+4}\)</span>，错误做法是 <span class="math">\(\sqrt{1+(3x+3)}\)</span>，这样 <span class="math">\(3x+3\)</span> 不是趋于零的，正确做法应该是</div>
+<div class="display-math">\[\sqrt{3x+4}=2\sqrt{1+\dfrac34x}=2\Bigl(1+\dfrac12\cdot\dfrac34x+\cdots\Bigr)\]</div>
+<div class="para"><span class="gsqred">这里补充一类近些年很喜欢考的题型：利用 Taylor 展开求点态高阶导.</span></div>
+<div class="para"><strong class="textbf">大致步骤：展抽象函数；展具体函数；对应系数相等.</strong></div>
+<div class="para">再次提醒，上述 Maclaurin 展开的结论都是在 <span class="math">\(x=0\)</span> 处展开，如果要展开具体函数，<span class="gsqred">一定要确保其形式与上述结论的形式相同，且自变量整体是趋于 0 的</span>.</div>
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">2021-2022 期中</span><span class="math">\(f(x)=\dfrac{x}{2x^2-3x+1}\)</span>，<span class="math">\(f^{(2021)}(0)=\)</span><u class="underline"><span class="space"></span></u>.</div></div>
+<div class="answer"><span class="answer-pill">答案</span> <span class="math">\(2021!\,(2^{2021}-1)\)</span></div>
+<div class="para supp-solution"><span class="solution-pill solution-pill-static">解析</span> Step 1. 展抽象函数</div>
+<div class="display-math">\[f(x)=f(0)+f&#x27;(0)x+\dfrac{f&#x27;&#x27;(0)}{2!}x^2+\cdots+\dfrac{f^{(n)}(0)}{n!}x^n+o(x^n)\]</div>
+<div class="para">Step 2. 展具体函数</div>
+<div class="para">本题大抵是该类题难度的天花板了，期中考试不会出比这种还难的，这题难点就在这里，需要把已知的具体函数进行恒等变换，变成我们熟知的 Maclaurin 展开的结论形式.</div>
+<div class="display-math">\[\begin{aligned}[t]
+f(x)&amp;=\dfrac{x}{2x^2-3x+1}=\dfrac{x}{(x-1)(2x-1)}=\dfrac{1}{x-1}-\dfrac{1}{2x-1}={\color{#166970}\dfrac{1}{1-2x}-\dfrac{1}{1-x}}\\[3pt]
+&amp;=[1+2x+(2x)^2+\cdots+(2x)^n]-(1+x+x^2+\cdots+x^n)+o(x^n)
+\end{aligned}\]</div>
+<div class="para">Step 3. 两边 <span class="math">\(x^n\)</span> 的对应系数相等(熟练了以后直接写这步即可)</div>
+<div class="display-math">\[\dfrac{f^{(n)}(0)}{n!}=2^n-1\Rightarrow f^{(n)}(0)=n!(2^n-1)\text{，}\ f^{(2021)}(0)=2021!(2^{2021}-1).\]</div>
+<div class="para">另外，<span class="gsqred">此方法并不是万能的</span>，因为有些题目的具体函数表达式无法借助上述常见的 Maclaurin 展开式进行展开(此类题目难度一般比较大)，此时除了用 Leibniz 公式求导函数的递推式以外，这里也给大家提供了另外一种<span class="gsqred">更为通用且较为容易理解</span>的方法：<a href="https://mp.weixin.qq.com/s/M44tn1qXrgX5-sJQ3Zz1QA" target="_blank" rel="noopener">[一类点态高阶导数的求解通法]</a>.</div>
+<div class="para">就目前而言，期中期末考试，甚至于考研数学题目的难度大概率是用不到上面这篇推送的方法的，在数学竞赛中或许会用到，这里需要大家了解一些简单的幂级数知识.<span class="gsqgrayA">(如果再过十几年这篇习题解析还在民间流传的话，说不定到时候的考试难度就已经卷成不得不用推送里面的方法了，希望我不是预言家)</span></div>
+</div></aside>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">将多项式 <span class="math">\(f(x)=1+3x+5x^{2}-2x^{3}\)</span> 表示成关于 <span class="math">\(x+1\)</span> 的多项式.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">考察基本公式.</div>
+<div class="para"><span class="math">\(f&#x27;(x)=3+10x-6x^2\)</span>，<span class="math">\(f&#x27;&#x27;(x)=10-12x\)</span>，<span class="math">\(f&#x27;&#x27;&#x27;(x)=-12\)</span>，<span class="math">\(f^{(4)}(x)=0\)</span>. 在 <span class="math">\(x=-1\)</span> 处展开，</div>
+
+<div class="para"><span class="math">\(\displaystyle \begin{aligned}[t]
+f(x)&amp;=f(-1)+f&#x27;(-1)(x+1)+\dfrac{f&#x27;&#x27;(-1)}{2}(x+1)^2+\dfrac{f&#x27;&#x27;&#x27;(-1)}{3!}(x+1)^3+0\\[3pt]
+&amp;=5-13(x+1)+11(x+1)^2-2(x+1)^3.
+\end{aligned}\)</span></div>
+
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">按照麦克劳林公式，将 <span class="math">\(\sqrt{1-2x+x^{3}}-\sqrt[3]{1-3x+x^{2}}\)</span> 展开到含 <span class="math">\(x^{3}\)</span> 的项.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 别做，理解公式就行，这题用麦克劳林展开太麻烦了，还不如直接算高阶导简单.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(f(x)\coloneqq \sqrt{1-2x+x^3}-\sqrt[3]{1-3x+x^2}\)</span>，<span class="math">\(f(0)=f&#x27;(0)=0\)</span>，<span class="math">\(f&#x27;&#x27;(0)=\dfrac13\)</span>，<span class="math">\(f&#x27;&#x27;&#x27;(0)=6\)</span>.</div>
+<div class="para"><span class="math">\(f(x)=\dfrac16x^2+x^3+o(x^3)\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">求函数 <span class="math">\(f(x)=\sqrt{x}\)</span> 按照 <span class="math">\(x-1\)</span> 的幂展开的展开式的前三项.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这种题考场不要现计算，直接用结论.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[\displaystyle (1+x)^\alpha=1+\sum\limits_{n=1}^{\infty}\dfrac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n=1+\alpha x+\dfrac{\alpha(\alpha-1)}{2}x^2+\cdots,\ |x|&lt;1\]</div>
+<div class="para">若 <span class="math">\(\alpha\)</span> 是非负整数，右边是有限多项式，此时等式对一切实数 <span class="math">\(x\)</span> 成立.</div>
+
+<div class="para"><span class="math">\(\displaystyle \begin{aligned}[t]
+\sqrt x&amp;=[1-(1-x)]^{\frac12}=1-\dfrac12(1-x)+\dfrac{\frac12(\frac12-1)}{2}(1-x)^2+o\bigl((1-x)^2\bigr)\\[3pt]
+&amp;=1+\dfrac{x-1}{2}-\dfrac{(x-1)^2}{8}+o\bigl((1-x)^2\bigr).
+\end{aligned}\)</span></div>
+
+
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">求 <span class="math">\(f(x)=\dfrac{1}{\sqrt{1-x}}\)</span> 在点 <span class="math">\(x_{0}=-3\)</span> 处的三阶泰勒展开式.</div></header>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> Maclaurin 展开是在 <span class="math">\(x=0\)</span> 处展开的，这里要求在 <span class="math">\(x=-3\)</span> 处展开.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[f&#x27;(x)=\dfrac12(1-x)^{-\frac32},\qquad f&#x27;&#x27;(x)=\dfrac34(1-x)^{-\frac52},\qquad f&#x27;&#x27;&#x27;(x)=\dfrac{15}{8}(1-x)^{-\frac72}\]</div>
+
+<div class="para"><span class="math">\(f(-3)=\dfrac12\)</span>，<span class="math">\(f&#x27;(-3)=\dfrac{1}{16}\)</span>，<span class="math">\(f&#x27;&#x27;(-3)=\dfrac{3}{128}\)</span>，<span class="math">\(f&#x27;&#x27;&#x27;(-3)=\dfrac{15}{1024}\)</span>.</div>
+<div class="para"><span class="math">\(\displaystyle \begin{aligned}[t]
+f(x)&amp;=f(-3)+f&#x27;(-3)(x+3)+\dfrac{f&#x27;&#x27;(-3)}{2}(x+3)^2+\dfrac{f&#x27;&#x27;&#x27;(-3)}{3!}(x+3)^3+o\bigl((x+3)^3\bigr)\\[3pt]
+&amp;=\dfrac12+\dfrac1{16}(x+3)+\dfrac{3}{256}(x+3)^2+\dfrac{5}{2048}(x+3)^3+o\bigl((x+3)^3\bigr).
+\end{aligned}\)</span></div>
+
+
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">求 <span class="math">\(f(x)=\arctan x\)</span> 的带有佩亚诺型余项的三阶麦克劳林展开式.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这个结论里面让大家背了，这里建议大家推一下.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[f&#x27;(x)=\dfrac{1}{1+x^2},\qquad f&#x27;&#x27;(x)=-\dfrac{2x}{(1+x^2)^2},\qquad f&#x27;&#x27;&#x27;(x)=\dfrac{6x^2-2}{(1+x^2)^3},\]</div>
+<div class="display-math">\[f(0)=0,\qquad f&#x27;(0)=1,\qquad f&#x27;&#x27;(0)=0,\qquad f&#x27;&#x27;&#x27;(0)=-2\]</div>
+
+<div class="para"><span class="math">\(\arctan x=f(0)+f&#x27;(0)x+\dfrac{f&#x27;&#x27;(0)}{2}x^2+\dfrac{f&#x27;&#x27;&#x27;(0)}{3!}x^3+o(x^3)=x-\dfrac{x^3}{3}+o(x^3)\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">求 <span class="math">\(f(x)=x\mathrm{e}^{x}\)</span> 的带有拉格朗日型余项的麦克劳林展开式.</div></header>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 直接用结论，但注意 Lagrange 型余项需要单独计算 <span class="math">\((n+1)\)</span> 阶导.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[f(x)=x{\mathrm{e}}^x=x\Bigl(1+x+\dfrac{x^2}{2}+\dfrac{x^3}{3!}+\cdots+\dfrac{x^{n-1}}{(n-1)!}\Bigr)+R_n(x)=x+x^2+\dfrac{x^3}{2}+\dfrac{x^4}{3!}+\cdots+\dfrac{x^n}{(n-1)!}+R_n(x)\]</div>
+
+<div class="para"><span class="math">\(R_n(x)=\dfrac{f^{(n+1)}(\xi)}{(n+1)!}x^{n+1}=\dfrac{(x{\mathrm{e}}^x)^{(n+1)}\big|_{x=\xi}}{(n+1)!}x^{n+1}=\dfrac{(x+n+1){\mathrm{e}}^x\big|_{x=\xi}}{(n+1)!}x^{n+1}=\dfrac{(\xi+n+1){\mathrm{e}}^{\xi}}{(n+1)!}x^{n+1}\)</span></div>
+<div class="para">所以 <span class="math">\(f(x)=x+x^2+\dfrac{x^3}{2}+\dfrac{x^4}{3!}+\cdots+\dfrac{x^n}{(n-1)!}+\dfrac{(\xi+n+1){\mathrm{e}}^{\xi}}{(n+1)!}x^{n+1}\)</span>. 这里 <span class="math">\(\xi\)</span> 在 0,<span class="math">\(x\)</span> 之间.</div>
+
+
+</div></details></article><article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">试写出 <span class="math">\(f(x)=\dfrac{1}{1-x}\)</span> 的带拉格朗日型余项的 <span class="math">\(n\)</span> 阶麦克劳林展开式.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这个是结论，我们也手搓一遍吧.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(f^{(n)}(x)=\dfrac{n!}{(1-x)^{n+1}}\)</span>. <span class="math">\(\displaystyle f(x)=\sum_{k=0}^n\dfrac{f^{(k)}(0)}{k!}x^k+\dfrac{f^{(n+1)}(\xi)}{(n+1)!}x^{n+1}=\sum_{k=0}^n x^k+\dfrac{1}{(1-\xi)^{n+2}}x^{n+1}\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-8"><header class="question"><a class="question-number" href="#q-8" aria-label="链接到本题">08</a><div class="question-text">把 <span class="math">\(f(x)=\ln\dfrac{1+x}{1-x}\)</span> 在 <span class="math">\(x=0\)</span> 处展开成带有佩亚诺型余项的泰勒公式.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">先恒等变形成我们熟悉的结论形式，然后再展开.</div>
+<div class="para">偶数次方项都消掉了，奇数次方项都变成 2 倍，当然余项写下面哪一个都可以.</div>
+
+<div class="display-math">\[\begin{aligned}
+f(x)&amp;=\ln(1+x)-\ln(1-x)=\Bigl(x-\dfrac{x^2}{2}+\dfrac{x^3}{3}+\cdots+\dfrac{x^{2n-1}}{2n-1}-\dfrac{x^{2n}}{2n}+o(x^{2n})\Bigr)\\
+&amp;\quad-\Bigl(-x-\dfrac{x^2}{2}-\dfrac{x^3}{3}-\cdots-\dfrac{x^{2n-1}}{2n-1}-\dfrac{x^{2n}}{2n}+o(x^{2n})\Bigr)\\
+&amp;=2\Bigl(x+\dfrac{x^3}{3}+\cdots+\dfrac{x^{2n-1}}{2n-1}\Bigr)+o(x^{2n})=2\Bigl(x+\dfrac{x^3}{3}+\cdots+\dfrac{x^{2n-1}}{2n-1}\Bigr)+o(x^{2n-1}).
+\end{aligned}\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-9"><header class="question"><a class="question-number" href="#q-9" aria-label="链接到本题">09</a><div class="question-text">估计下列近似公式的绝对误差.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-9-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\sin x\approx x-\dfrac{x^{3}}{6}\)</span>，当 <span class="math">\(|x|\leqslant\dfrac{1}{2}\)</span> 时；</div></div></li><li><div class="sub"><span id="q-9-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\sqrt{1+x}\approx 1+\dfrac{x}{2}-\dfrac{x^{2}}{8}\)</span>，当 <span class="math">\(0\leqslant x\leqslant 1\)</span> 时.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 误差估计考试不考，看看就行了.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(R_{2m}(x)=\Bigl|\dfrac{\sin\bigl[\theta x+(2m+1)\cdot\frac{\pi}{2}\bigr]}{(2m+1)!}\Bigr|x^{2m+1}=(-1)^m\dfrac{\cos\theta x}{(2m+1)!}x^{2m+1}(0&lt;\theta&lt;1)\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para">当 <span class="math">\(|x|\leqslant\dfrac12\)</span> 时，<span class="math">\(|R_4(x)|=\Bigl|\dfrac{\sin\bigl[\theta x+\frac{5\pi}{2}\bigr]}{5!}x^5\Bigr|\leqslant\dfrac{|x^5|}{5!}&lt;2.6\times10^{-4}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(R_n(x)=\dfrac{a(a-1)\cdots(a-n+1)(a-n)}{(n+1)!}(1+\theta x)^{a-n-1}x^{n+1}(0&lt;\theta&lt;1)\)</span>.</div></div>
+<div class="subflow">
+<div class="para">当 <span class="math">\(0\leqslant x\leqslant1\)</span> 时，<span class="math">\(R_2(x)=\dfrac12\cdot\dfrac34\cdot\dfrac{1}{3!}(1+\theta x)^{-\frac52}x^3&lt;6.25\times10^{-2}\)</span>.</div>
+</div>
+
+
+
+</div></details></article><article class="exercise" id="q-10"><header class="question"><a class="question-number" href="#q-10" aria-label="链接到本题">10</a><div class="question-text">近似公式 <span class="math">\(\cos x\approx 1-\dfrac{x^{2}}{2}\)</span> 对于怎样的 <span class="math">\(x\)</span> 能准确到 <span class="math">\(0.0001\)</span>.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 还是不考.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[R_{2m+1}(x)=\dfrac{\cos[\theta x+(m+1)\pi]}{(2m+2)!}x^{2m+2}=(-1)^{m+1}\cdot\dfrac{\cos(\theta x)}{(2m+2)!}x^{2m+2}(0&lt;\theta&lt;1)\]</div>
+
+<div class="para"><span class="math">\(R_3(x)=\dfrac{\cos(\theta x)}{4!}\cdot x^4\leqslant\dfrac{x^4}{4!}\leqslant0.0001\Rightarrow|x|&lt;0.22134\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-11"><header class="question"><a class="question-number" href="#q-11" aria-label="链接到本题">11</a><div class="question-text">利用三阶泰勒公式求下列各数的近似值并估计误差.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-11-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\sqrt{\mathrm{e}}\)</span>；</div></div></li><li><div class="sub"><span id="q-11-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\sqrt[5]{250}\)</span>；</div></div></li><li><div class="sub"><span id="q-11-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\ln 1.2\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 不考捏，这种估值交给计算机就可以了.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">用 <span class="math">\(\sqrt x\)</span> 来近似，在 <span class="math">\(x=1\)</span> 处展开.</div></div>
+
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}
+\sqrt x&amp;=1+\frac12(x-1)-\frac18(x-1)^2+\frac1{16}(x-1)^3+R_3(x),\\
+R_3(x)&amp;=\frac{f^{(4)}(\xi)}{4!}(x-1)^4=-\frac{5}{128}\xi^{-\frac72}(x-1)^4.
+\end{aligned}\]</div>
+<div class="para">其中 <span class="math">\(\xi\)</span> 在 <span class="math">\(1\)</span>，<span class="math">\(x\)</span> 之间. 于是取 <span class="math">\(x={\mathrm{e}}\)</span>，得</div>
+<div class="display-math">\[\sqrt {\mathrm{e}}=f({\mathrm{e}})\approx1+\frac{{\mathrm{e}}-1}{2}-\frac{({\mathrm{e}}-1)^2}{8}+\frac{({\mathrm{e}}-1)^3}{16}\]</div>
+<div class="para">这里 <span class="math">\(1&lt;\xi&lt;{\mathrm{e}}\)</span>，所以</div>
+<div class="display-math">\[|R_3({\mathrm{e}})|=\frac{5}{128}\xi^{-\frac72}({\mathrm{e}}-1)^4&lt;\frac{5}{128}({\mathrm{e}}-1)^4&lt;0.341\quad(\text{因 }\xi&gt;1).\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">用 <span class="math">\(x^{\frac15}\)</span> 来近似，由于 250 接近 <span class="math">\(3^5=243\)</span>，这里在 <span class="math">\(x=243\)</span> 处展开.</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}
+x^{\frac15}&amp;=3+\frac15\cdot243^{-\frac45}(x-243)-\frac{2}{25}\cdot243^{-\frac95}(x-243)^2\\
+&amp;\quad+\frac{6}{125}\cdot243^{-\frac{14}{5}}(x-243)^3+R_3(x),\\
+R_3(x)&amp;=\frac{f^{(4)}(\xi)}{4!}(x-243)^4=-\frac{21}{625}\xi^{-\frac{19}{5}}(x-243)^4.
+\end{aligned}\]</div>
+<div class="para">其中 <span class="math">\(\xi\)</span> 在 <span class="math">\(243\)</span>，<span class="math">\(x\)</span> 之间. 于是取 <span class="math">\(x=250\)</span>，得</div>
+<div class="display-math">\[\begin{aligned}
+\sqrt[5]{250}&amp;\approx3+\frac15\cdot243^{-\frac45}\cdot7-\frac{2}{25}\cdot243^{-\frac95}\cdot7^2\\
+&amp;\quad+\frac{6}{125}\cdot243^{-\frac{14}{5}}\cdot7^3.
+\end{aligned}\]</div>
+<div class="para">这里 <span class="math">\(243&lt;\xi&lt;250\)</span>，所以</div>
+<div class="display-math">\[|R_3(250)|=\frac{21}{625}\xi^{-\frac{19}{5}}(250-243)^4&lt;\frac{21}{625}\cdot243^{-\frac{19}{5}}\cdot7^4&lt;6.95\times10^{-8}.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">用 <span class="math">\(\ln x\)</span> 来近似，由于 1.2 接近 1，这里在 <span class="math">\(x=1\)</span> 处展开.</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}
+\ln x&amp;=(x-1)-\frac{(x-1)^2}{2}+\frac{(x-1)^3}{3}+R_3(x),\\
+R_3(x)&amp;=\frac{f^{(4)}(\xi)}{4!}(x-1)^4=-\frac{1}{4\xi^4}(x-1)^4.
+\end{aligned}\]</div>
+<div class="para">其中 <span class="math">\(\xi\)</span> 在 <span class="math">\(1\)</span>，<span class="math">\(x\)</span> 之间. 于是取 <span class="math">\(x=1.2\)</span>，得</div>
+<div class="display-math">\[\ln1.2\approx(1.2-1)-\frac{(1.2-1)^2}{2}+\frac{(1.2-1)^3}{3}\]</div>
+<div class="para">这里 <span class="math">\(1&lt;\xi&lt;1.2\)</span>，所以</div>
+<div class="display-math">\[|R_3(1.2)|=\frac{(0.2)^4}{4\xi^4}&lt;\frac{(0.2)^4}{4}=4\times10^{-4}\quad(\text{因 }\xi&gt;1).\]</div>
+
+</div>
+
+
+</div></details></article><article class="exercise" id="q-12"><header class="question"><a class="question-number" href="#q-12" aria-label="链接到本题">12</a><div class="question-text">利用泰勒公式求下列极限.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-12-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\cos x-\mathrm{e}^{-\frac{x^{2}}{2}}}{x^{4}}\)</span>；</div></div></li><li><div class="sub"><span id="q-12-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\mathrm{e}^{x}\sin x-x(1+x)}{x^{3}}\)</span>；</div></div></li><li><div class="sub"><span id="q-12-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\cos x-\mathrm{e}^{-\frac{x^{2}}{2}}}{x^{2}[x+\ln(1-x)]}\)</span>；</div></div></li><li><div class="sub"><span id="q-12-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\left(\dfrac{1}{x}-\dfrac{1}{\sin x}\right)\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这是考试和考研比较常考的类型，即用 Taylor 展开求极限. 需要大家熟记常见展开.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">本题分母是四次方，因此分子也应该展开到保留四次方的项.</div></div>
+
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}
+\mathrm{HS}&amp;=\lim_{x\to0}\dfrac{\Bigl(1-\dfrac{x^2}{2}+\dfrac{x^4}{4!}+o(x^4)\Bigr)-\Bigl(1-\dfrac{x^2}{2}+\dfrac12\cdot\Bigl(-\dfrac{x^2}{2}\Bigr)^2+o(x^4)\Bigr)}{x^4}\\
+&amp;=\lim_{x\to0}\dfrac{\dfrac{x^4}{24}-\dfrac{x^4}{8}+o(x^4)}{x^4}=\lim_{x\to0}\dfrac{-\dfrac{x^4}{12}+o(x^4)}{x^4}=-\dfrac{1}{12}.
+\end{aligned}\]</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 这里需要注意的是，<span class="math">\(o(x^a)-o(x^a)\)</span> 不一定等于零，因为 <span class="math">\(x^a\)</span> 的高阶无穷小的形式有很多，不一定都是相同的.</div></div>
+</div>
+<div class="sub sub-disp"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
+\mathrm{HS}&amp;=\lim_{x\to0}\dfrac{\Bigl(1+x+\dfrac{x^2}{2}+o(x^2)\Bigr)\Bigl(x-\dfrac{x^3}{6}+o(x^3)\Bigr)-x(1+x)}{x^3}\\[3pt]
+&amp;=\lim_{x\to0}\dfrac{\Bigl(x-\dfrac{x^3}{6}+x^2+\dfrac{x^3}{2}+o(x^3)\Bigr)-x(1+x)}{x^3}\\[3pt]
+&amp;=\lim_{x\to0}\dfrac{\dfrac{x^3}{3}+o(x^3)}{x^3}=\dfrac13.
+\end{aligned}\]</div></div></div>
+<div class="subflow">
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这里展开有一个技巧，<span class="gsqred">因为分母是三次方，所以分子也应该展开到三次方</span>，但注意到分子是两项展开式的乘积，第二项最低次数是 1 次，因此和第一项相乘完次数至少为 1，因此没必要展开到 <span class="math">\(\dfrac{x^3}{6}\)</span>，这样和第二项乘完就一定是四次方，根据“低阶吸收高阶”，会被并入到 <span class="math">\(o(x^3)\)</span> 中去；另外，这些多项式也不是所有项都要计算，所有高于 <span class="math">\(x^3\)</span> 的项都可以直接并入 <span class="math">\(o(x^3)\)</span>，因此只计算 <span class="math">\(x^3\)</span> 及其以下的项就可以了.</div></div>
+</div>
+<div class="sub sub-disp"><span class="sub-label">(3)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
+\mathrm{HS}&amp;={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\Bigl(1-\dfrac{x^2}{2}+\dfrac{x^4}{4!}+o(x^4)\Bigr)-\Bigl(1-\dfrac{x^2}{2}+\dfrac{1}{2!}\Bigl(-\dfrac{x^2}{2}\Bigr)^2+o(x^4)\Bigr)}{x^2\Bigl[x+\Bigl(-x-\dfrac{(-x)^2}{2}+o(x^2)\Bigr)\Bigr]}\\[3pt]
+&amp;={\displaystyle \lim\limits_{x\to0}}\,\dfrac{-\dfrac{x^4}{12}+o(x^4)}{-\dfrac{x^4}{2}+o(x^4)}=\dfrac16.
+\end{aligned}\]</div></div></div>
+<div class="subflow">
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 对于 Taylor 展开到底需要展开几项，这其实是个经验之谈，做题做多了自然就有感觉，但大家初学的话<span class="gsqred">如果不知道展开几项，就多展一些，肯定是没错的</span>，多余的项都能并入高阶无穷小当中. 对于本题，其实展开到几项我们也可以大约估算一下：分母有 <span class="math">\(\ln(1-x)\)</span>，展开到 <span class="math">\(-\dfrac{x^2}{2}\)</span> 和前面的 <span class="math">\(x^2\)</span> 乘就会有 <span class="math">\(x^4\)</span>，而分子中的 <span class="math">\(\cos x\)</span>，<span class="math">\({\mathrm{e}}^{-\frac{x^2}{2}}\)</span> 也可以展出 <span class="math">\(x^4\)</span>，因此初步确定展到四次方. 如果再展的话，分子就是 <span class="math">\(x^6\)</span>，而分母就只有 <span class="math">\(x^2\)</span>、<span class="math">\(\dfrac{(-x)^3}{3}\)</span> 了，差了一次方，分子分母此时并不是同阶，综上我们展到四次方就可以了. (如果我解析直接说我瞪眼瞅出来应该展到四次方你们大概率也不信..)</div></div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\sin x-x}{x\sin x}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{x-\dfrac{x^3}{6}+o(x^3)-x}{x^2}={\displaystyle \lim\limits_{x\to0}}\,\Bigl[-\dfrac{x}{6}+o(x)\Bigr]=0\)</span>.</div></div>
+<div class="subflow">
+<div class="para">分子这个等价无穷小我们之前推过.</div>
+</div>
+
+
+
+</div></details></article><article class="exercise" id="q-13"><header class="question"><a class="question-number" href="#q-13" aria-label="链接到本题">13</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\(x=0\)</span> 处二阶可导，且 <span class="math">\(f(0)=0\)</span>，<span class="math">\(f&#x27;(0)=1\)</span>，求 <span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{f(x)-x}{x^{2}}\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(\dfrac{f&#x27;&#x27;(0)}2\)</span>.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 本题只给出在一点二阶可导，不能直接连续两次使用洛必达法则，建议大家用 Taylor 展开.</div></div>
+<div class="para">由于分母是平方，所以为保证分子分母同阶，我们分子也展到平方项.</div>
+
+<div class="display-math">\[\mathrm{HS}=\lim_{x\to0}\dfrac{f(0)+f&#x27;(0)x+\dfrac{f&#x27;&#x27;(0)}{2}x^2+o(x^2)-x}{x^2}=\lim_{x\to0}\dfrac{\dfrac{f&#x27;&#x27;(0)}{2}x^2+o(x^2)}{x^2}=\dfrac{f&#x27;&#x27;(0)}{2}.\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-14"><header class="question"><a class="question-number" href="#q-14" aria-label="链接到本题">14</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\([0,1]\)</span> 上有二阶导数，且 <span class="math">\(f(0)=f(1)=0\)</span>，<span class="math">\(|f&#x27;&#x27;(x)|\leqslant M\)</span>. 求证：<span class="math">\(|f&#x27;(x)|\leqslant\dfrac{1}{2}M\)</span>，<span class="math">\(x\in[0,1]\)</span>.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 本题是运用 Taylor 展开做证明题的典例.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="gsqred">看到二阶及以上的高阶导，我们就要考虑用 Taylor 展开来做.</span>首先是展开几项的问题，由于这里只给到二阶可导，所以不能出现三阶导；其次是在哪展开的问题，待证结论是任一点的导数 <span class="math">\(f&#x27;(x)\)</span>，所以展开点选择 <span class="math">\(t=x\)</span>，即任意一点处展开. 进而就有</div>
+
+<div class="display-math">\[f(t)=f(x)+f&#x27;(x)(t-x)+\dfrac{f&#x27;&#x27;(\xi)}{2}(t-x)^2.\]</div>
+<div class="para">其中 <span class="math">\(\xi\)</span> 介于 <span class="math">\(t\)</span> 和 <span class="math">\(x\)</span> 之间.</div>
+<div class="para">接下来是代入区间端点 <span class="math">\(t=0\)</span>，<span class="math">\(t=1\)</span> 得到等式，再放缩，于是</div>
+<div class="display-math">\[\begin{cases}
+f(0)=f(x)-f&#x27;(x)x+\dfrac{f&#x27;&#x27;(\xi_1)}{2}x^2\\[6pt]
+f(1)=f(x)+f&#x27;(x)(1-x)+\dfrac{f&#x27;&#x27;(\xi_2)}{2}(1-x)^2
+\end{cases}\Rightarrow
+\begin{cases}
+f&#x27;(x)x=f(x)+\dfrac{f&#x27;&#x27;(\xi_1)}{2}x^2\\[6pt]
+f&#x27;(x)(1-x)=-f(x)-\dfrac{f&#x27;&#x27;(\xi_2)}{2}(1-x)^2
+\end{cases}\]</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 这里有一个易错点：<span class="gsqred">代入的值不同，余项中的 <span class="math">\(\xi_i\)</span> 也要分别标记</span>.</div></div>
+<div class="para">因为要证的是有关 <span class="math">\(f&#x27;(x)\)</span> 的结论，所以我们把带 <span class="math">\(f&#x27;(x)\)</span> 的挪到一边. 接下来，由于待证结论不含 <span class="math">\(f(x)\)</span>，所以接下来需要两式相加消掉 <span class="math">\(f(x)\)</span>，这样就有</div>
+<div class="display-math">\[f&#x27;(x)=\dfrac{f&#x27;&#x27;(\xi_1)}{2}x^2-\dfrac{f&#x27;&#x27;(\xi_2)}{2}(1-x)^2\]</div>
+<div class="para">接下来我们运用题中给的二阶导不等式条件，由于是带绝对值的，所以我们也加上绝对值，结合绝对值不等式放缩得到下式：(易知 <span class="math">\(M\geqslant0\)</span>)</div>
+<div class="display-math">\[|f&#x27;(x)|\leqslant\dfrac{|f&#x27;&#x27;(\xi_1)|}{2}x^2+\dfrac{|f&#x27;&#x27;(\xi_2)|}{2}(1-x)^2\leqslant\dfrac{M}{2}\Bigl[x^2+(1-x)^2\Bigr]\leqslant\dfrac{M}{2}\]</div>
+<div class="para">如果不确定两个方程到底是加还是减，那就都试试，敢尝试才有机会成功.</div>
+
+
+</div></details></article><article class="exercise" id="q-15"><header class="question"><a class="question-number" href="#q-15" aria-label="链接到本题">15</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\([0,1]\)</span> 上具有连续的二阶导数，且 <span class="math">\(f(0)=0\)</span>，<span class="math">\(f(1)=0.5\)</span>，<span class="math">\(f\left(\dfrac{1}{2}\right)=0\)</span>. 证明：在 <span class="math">\((0,1)\)</span> 内至少有一点 <span class="math">\(\xi\)</span>，使 <span class="math">\(f&#x27;&#x27;(\xi)\geqslant 2\)</span>.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 本题也是典例好题.</div><div class="callout-para">本题选择在区间中点展开，选驻点以及端点展开编者试过了，最后放缩不出来；这里只给到二阶可导，所以不能展出来三阶导.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">在区间中点作 Taylor 展开.</div>
+
+<div class="display-math">\[\begin{aligned}
+f(x)&amp;=f\Bigl(\dfrac12\Bigr)+f&#x27;\Bigl(\dfrac12\Bigr)\Bigl(x-\dfrac12\Bigr)+\dfrac{f&#x27;&#x27;(\xi)}{2}\Bigl(x-\dfrac12\Bigr)^2=f&#x27;\Bigl(\dfrac12\Bigr)\Bigl(x-\dfrac12\Bigr)+\dfrac{f&#x27;&#x27;(\xi)}{2}\Bigl(x-\dfrac12\Bigr)^2\\
+&amp;\quad\begin{cases}
+f(0)=-\dfrac12f&#x27;\Bigl(\dfrac12\Bigr)+\dfrac{f&#x27;&#x27;(\xi_1)}{8}=0\\[8pt]
+f(1)=\dfrac12f&#x27;\Bigl(\dfrac12\Bigr)+\dfrac{f&#x27;&#x27;(\xi_2)}{8}=\dfrac12
+\end{cases}
+\end{aligned}\]</div>
+<div class="para">两式相加，可以消去一阶导，于是</div>
+<div class="display-math">\[\dfrac{f&#x27;&#x27;(\xi_1)+f&#x27;&#x27;(\xi_2)}{8}=\dfrac12\Rightarrow f&#x27;&#x27;(\xi_1)+f&#x27;&#x27;(\xi_2)=4\]</div>
+<div class="para">我们设 <span class="math">\(f&#x27;&#x27;(\xi)=\max\{f&#x27;&#x27;(\xi_1),f&#x27;&#x27;(\xi_2)\}\)</span>，所以有</div>
+<div class="display-math">\[f&#x27;&#x27;(\xi_1)+f&#x27;&#x27;(\xi_2)=4\leqslant2f&#x27;&#x27;(\xi)\Rightarrow f&#x27;&#x27;(\xi)\geqslant2.\]</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 本题我首先尝试了驻点展开，因为由 Rolle 定理可以导出一阶导的零点，展开时就不会出现一阶导，但这样做最后 <span class="math">\(f&#x27;&#x27;(\xi)\)</span> 的结果和 <span class="math">\(f(x_0)\)</span> 有关，无法放缩，所以转而在区间中点展开，因为这样就正好会出现正负 <span class="math">\(\dfrac12\)</span>，通过相加可以消去待证结论中没有的一阶导.</div></div>
+</div></details></article><article class="exercise" id="exam-16"><header class="question"><a class="question-number" href="#exam-16" aria-label="链接到本题">推广</a><div class="question-text">实际上，本题待证结论可加强为 <span class="math">\(\exists\xi\in(0,1)\)</span>，<span class="kg-skip-math upright-label">s.t.</span> <span class="math">\(f&#x27;&#x27;(\xi)=2\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><strong class="gsqmethodinline">分析</strong><span class="space"></span>我们使用“辅助多项式”法来证明. 该法的思路是，寻找这样一个多项式函数 <span class="math">\(P(x)\)</span>，使得其在 <span class="math">\(x=0,\dfrac12,1\)</span> 处的函数值与原题设中的 <span class="math">\(f(x)\)</span> 相等. 于是我们可以待定 <span class="math">\(P(x)=ax^2+bx+c\)</span>，进而有</div>
+<div class="display-math">\[\begin{cases}
+P(0)=c=f(0)=0\\
+P\Bigl(\dfrac12\Bigr)=\dfrac a4+\dfrac b2+c=0\\
+P(1)=a+b+c=0.5
+\end{cases}\Rightarrow a=1,\ b=-\dfrac12,\ c=0\Rightarrow P(x)=x^2-\dfrac12x.\]</div>
+<div class="para">接着构造辅助函数 <span class="math">\(F(x)=f(x)-P(x)=f(x)-\Bigl(x^2-\dfrac12x\Bigr)\)</span>，这样就有</div>
+<div class="display-math">\[F(0)=F\Bigl(\dfrac12\Bigr)=F(1)=0.\]</div>
+<div class="para">这就是构造上述辅助函数的原因，我们找到了辅助函数 <span class="math">\(F(x)\)</span> 的 3 个零点，为我们后续仿照习题 <span class="gsqblue">3-1T<span class="math">\(_6\)</span></span> 的推广题的 Rolle 定理证明步骤奠定了基础. 在 3 个零点构成的 2 个区间上分别使用 Rolle 定理，有</div>
+<div class="display-math">\[\exists\varepsilon_1\in\Bigl(0,\dfrac12\Bigr),\ \varepsilon_2\in\Bigl(\dfrac12,1\Bigr),\ \text{s.t.}\ F&#x27;(\varepsilon_1)=0,\ F&#x27;(\varepsilon_2)=0.\]</div>
+<div class="para">同理，继续在 2 个驻点所构成的区间上使用 Rolle 定理，有</div>
+<div class="display-math">\[\exists\xi\in(\varepsilon_1,\varepsilon_2)\subseteq(0,1),\ \text{s.t.}\ F&#x27;&#x27;(\xi)=f&#x27;&#x27;(\xi)-2=0\Rightarrow f&#x27;&#x27;(\xi)=2.\]</div>
+<div class="para">于是得证.</div>
+<div class="proof"><strong>证明</strong> 记 <span class="math">\(F(x)=f(x)-\Bigl(x^2-\dfrac12x\Bigr)\)</span>，易知 <span class="math">\(F(0)=F\Bigl(\dfrac12\Bigr)=F(1)=0\)</span>. 由 Rolle 定理，</div>
+<div class="display-math">\[\exists\varepsilon_1\in\Bigl(0,\dfrac12\Bigr),\ \varepsilon_2\in\Bigl(\dfrac12,1\Bigr),\ \text{s.t.}\ F&#x27;(\varepsilon_1)=0,\ F&#x27;(\varepsilon_2)=0.\]</div>
+<div class="para">同理，由 Rolle 定理可得，</div>
+<div class="display-math">\[\exists\xi\in(\varepsilon_1,\varepsilon_2)\subseteq(0,1),\ \text{s.t.}\ F&#x27;&#x27;(\xi)=f&#x27;&#x27;(\xi)-2=0\Rightarrow f&#x27;&#x27;(\xi)=2.\]</div>
+<div class="para"><span class="gsqred">[思考]</span> 上述证明过程简洁且优雅，请你思考下面三个问题：</div>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">可以用推广题的证明方法证明原题吗？</div></div>
+<div class="subflow">
+<div class="para">答案是<span class="gsqred">可以</span>！因为等于关系逻辑蕴含了大于或等于关系，也就是说，若结论满足等于关系，则也一定满足大于或等于关系，因此说我们证明了加强的条件.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">为啥要待定一个 2 次函数？3 次函数不行吗？</div></div>
+<div class="subflow">
+<div class="para">我们知道，2 点确定一个一次函数；3 点确定一个二次函数，因此我们认为一次函数和二次函数的“自由度”分别为 2 和 3(从它们待定系数的个数也可以看出来). 所以，题设给了 3 个点表征的条件，也就意味着它们按死了这个函数只能是二次函数. (需要声明的是，这里的“点”我们事先并不知道它是不是特殊点，比如二次函数的顶点或三次函数的拐点等，不然以二次函数为例，我们只需要知道顶点和任意一个函数上的点就可以确定这个二次函数了.)此外还有一个经验之谈，即本题要证明的是有关<span class="gsqred">二阶导</span>的结论，那么我们待定的就是一个<span class="gsqred">二次函数</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">如果题目改为 <span class="math">\(f\in D^3_{(0,1)}\)</span>，<span class="math">\(f(0)=1\)</span>，<span class="math">\(f(1)=2\)</span>，<span class="math">\(f&#x27;\Bigl(\dfrac12\Bigr)=0\)</span>，证明 <span class="math">\(\exists\xi\in(0,1)\)</span>，<span class="kg-skip-math upright-label">s.t.</span> <span class="math">\(f&#x27;&#x27;&#x27;(\xi)=24\)</span>. 此时该如何构造辅助多项式？</div></div>
+<div class="subflow">
+<div class="para">通过上一个问题我们对自由度的探讨，相信你已经猜到了本题应该待定的是<span class="gsqred">三次函数</span>(因为待证结论是三阶导)，但三次函数有 4 个自由度，我们好像只有 3 个条件？注意，这里给了 1 个一阶导的条件 <span class="math">\(f&#x27;\Bigl(\dfrac12\Bigr)=0\)</span>，所以本题的辅助多项式 <span class="math">\(P(x)=ax^3+bx^2+cx+d\)</span>，除了构造在 <span class="math">\(x=0,\dfrac12,1\)</span> 处的函数值与 <span class="math">\(f(x)\)</span> 相等以外，还需要一个 <span class="math">\(P&#x27;\Bigl(\dfrac12\Bigr)=f&#x27;\Bigl(\dfrac12\Bigr)\)</span> 的约束，这样就可以求出 4 个待定系数了，之后的过程同理，不再赘述，读者自行完成.</div>
+</div>
+<div class="sub"><span class="sub-label"><span class="gsqred">(4)</span></span><div class="sub-content">如果题目改为 <span class="math">\(f\in D^2_{(0,1)}\)</span>，<span class="math">\(f(0)=f(1)=0\)</span>，<span class="math">\(\min\limits_{x\in[0,1]}f(x)=-1\)</span>，证明 <span class="math">\(\max\limits_{x\in[0,1]}f&#x27;&#x27;(x)\geqslant8\)</span> 呢？</div></div>
+<div class="subflow">
+<div class="para">本题关键在于最小值条件 <span class="math">\(\min\limits_{x\in[0,1]}f(x)=-1\)</span> 以及待证结论 <span class="math">\(\max\limits_{x\in[0,1]}f&#x27;&#x27;(x)\geqslant8\)</span> 的化归问题.</div>
+<div class="para">对于后者，实际上我们只需要证明出 <span class="math">\(\exists\xi\in(0,1)\)</span>，<span class="kg-skip-math upright-label">s.t.</span> <span class="math">\(f&#x27;&#x27;(\xi)=8\)</span> 即可，这是因为化归后的条件是逻辑蕴含 <span class="math">\(\max\limits_{x\in\{0,1\}}f&#x27;&#x27;(x)\geqslant8\)</span> 的，也相当于证明了一个更强的结论.</div>
+<div class="para">对于前者，容易知道本题构造的辅助多项式应为二次，而最小值条件可以转化为二次函数 <span class="math">\(P(x)\)</span> 的顶点，即 <span class="math">\(\min\limits_{x\in\{0,1\}}P(x)=-1\)</span>，再结合 <span class="math">\(P(0)=P(1)=0\)</span> 的条件我们可以得到该辅助多项式为 <span class="math">\(P(x)=4x^2-4x\)</span>，进而构造辅助函数 <span class="math">\(F(x)=f(x)-P(x)=f(x)-(4x^2-4x)\)</span>. 但此时我们会发现，这里只能得到 <span class="math">\(F(0)=F(1)=0\)</span>，如果想证明二阶导的结论，需要用 2 次 Rolle 定理，这就需要我们知道 3 个零点，那么剩下这个零点如何寻找呢？由于 <span class="math">\(f(x)\)</span>，<span class="math">\(P(x)\)</span> 有相同的最小值，那么接下来不妨设 <span class="math">\(f(x)\)</span>，<span class="math">\(P(x)\)</span> 的最小值分别在 <span class="math">\(x=c_1\)</span> 和 <span class="math">\(x=c_2\)</span> 处取得，那么必有 <span class="math">\(F(c_1)=f(c_1)-P(c_1)\leqslant0\)</span>，<span class="math">\(F(c_2)=f(c_2)-P(c_2)\geqslant0\)</span>，则由连续函数的<span class="gsqred">零点定理</span>，存在介于 <span class="math">\(c_1\)</span>，<span class="math">\(c_2\)</span> 之间的 <span class="math">\(c\)</span>，使得 <span class="math">\(F(c)=0\)</span>.</div>
+<div class="para">此时的 <span class="math">\(F(c)=0\)</span> 有两种情况：第一种情形是 <span class="math">\(c_1\neq c_2\)</span>，此时可以直接仿照上述过程用 2 次 Rolle 定理；第二种情形是 <span class="math">\(c_1=c_2\)</span>，即 <span class="math">\(f\)</span>，<span class="math">\(P\)</span> 的最小值在同一点处取得，那么直接就有 <span class="math">\(c=\dfrac12\)</span>，此时该条件化归为 <span class="math">\(F\Bigl(\dfrac12\Bigr)=0\)</span>，显然也成立. 实际上，也可以通过<span class="gsqred">画草图</span>的方式，即根据 2 个零点+1 个最值的约束绘制 <span class="math">\(f\)</span>，<span class="math">\(P\)</span> 的图像，也不难发现，不管怎么画都会有 <span class="math">\(\exists c\in(0,1)\)</span>，<span class="kg-skip-math upright-label">s.t.</span> <span class="math">\(f(c)=P(c)\)</span>.</div>
+
+</div>
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+<article class="exercise" id="q-16"><header class="question"><a class="question-number" href="#q-16" aria-label="链接到本题">16</a><div class="question-text">将 <span class="math">\(\mathrm{e}^{2x-x^{2}}\)</span> 展开到含 <span class="math">\(x^{5}\)</span> 的项.</div></header>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 不要漏掉任何一项五次方，高于五次方的项不必计算，直接并到 <span class="math">\(o(x^5)\)</span> 中.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[\begin{aligned}[t]
+{\mathrm{e}}^{2x-x^2}&amp;=1+(2x-x^2)+\dfrac{1}{2!}(2x-x^2)^2+\dfrac{1}{3!}(2x-x^2)^3+\dfrac{1}{4!}(2x-x^2)^4+\dfrac{1}{5!}(2x-x^2)^5+o\bigl((2x-x^2)^5\bigr)\\
+&amp;=1+2x+x^2-\dfrac23x^3-\dfrac56x^4-\dfrac{1}{15}x^5+o(x^5).
+\end{aligned}\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-17"><header class="question"><a class="question-number" href="#q-17" aria-label="链接到本题">17</a><div class="question-text">将 <span class="math">\(\ln\cos x\)</span> 展开到含 <span class="math">\(x^{6}\)</span> 的项.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">套娃.</div>
+<div class="display-math">\[\begin{aligned}
+\ln\cos x&amp;=\ln(1-(1-\cos x))=-(1-\cos x)-\dfrac{(1-\cos x)^2}{2}-\dfrac{(1-\cos x)^3}{3}-\dfrac{(1-\cos x)^4}{4}-\dfrac{(1-\cos x)^5}{5}\\
+&amp;\quad-\dfrac{(1-\cos x)^6}{6}+o\bigl((1-\cos x)^6\bigr).
+\end{aligned}\]</div>
+
+<div class="para">接下来需要把每个 <span class="math">\(\cos x\)</span> 都展到 <span class="math">\(x^6\)</span>，乘完高于 6 次方的项就可以直接不算，并到 <span class="math">\(o(x^6)\)</span> 中了</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 计算过程太繁琐，考试也不可能展这么多项，大家知道计算技巧和思路就可以：</div></div>
+<div class="display-math">\[\ln\cos x=-\dfrac12x^2-\dfrac{1}{12}x^4-\dfrac{1}{45}x^6+o(x^6).\]</div>
+
+
+</div></details></article><article class="exercise" id="q-18"><header class="question"><a class="question-number" href="#q-18" aria-label="链接到本题">18</a><div class="question-text">求 <span class="math">\(f(x)=\cosh x=\dfrac{\mathrm{e}^{x}+\mathrm{e}^{-x}}{2}\)</span> 的 <span class="math">\(2n+1\)</span> 阶带拉格朗日型余项的麦克劳林展开式.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">当成 <span class="math">\({\mathrm{e}}^x\)</span> 展即可.</div>
+<div class="para">易知 <span class="math">\(\cosh^{(n)}(x)=\dfrac12\bigl[({\mathrm{e}}^x)^{(n)}+({\mathrm{e}}^{-x})^{(n)}\bigr]=\dfrac12\bigl[{\mathrm{e}}^x+(-1)^n{\mathrm{e}}^{-x}\bigr]\)</span></div>
+
+<div class="para"><span class="math">\(\cosh^{(2n)}(x)=\dfrac12({\mathrm{e}}^x+{\mathrm{e}}^{-x})=\cosh x\)</span>，<span class="math">\(\cosh^{(2n+1)}(x)=\dfrac12({\mathrm{e}}^x-{\mathrm{e}}^{-x})=\sinh x\)</span></div>
+<div class="para">由于 <span class="math">\(\cosh\)</span> 是偶函数，所以把 <span class="math">\(x\)</span> 换成 <span class="math">\(-x\)</span> 求高阶导都是一样的.</div>
+<div class="para">把 <span class="math">\({\mathrm{e}}^x\)</span>、<span class="math">\({\mathrm{e}}^{-x}\)</span> 分别展开到 <span class="math">\(2n+1\)</span> 阶，两处 Lagrange 余项的中值点一般不相同，分别记作 <span class="math">\(\xi_1\)</span>、<span class="math">\(\xi_2\)</span>，则</div>
+<div class="display-math">\[\begin{aligned}
+f(x)&amp;=\dfrac12\Bigl(1+x+\dfrac{x^2}{2!}+\cdots+\dfrac{x^{2n}}{(2n)!}+\dfrac{x^{2n+1}}{(2n+1)!}+\dfrac{{\mathrm{e}}^{\xi_1}}{(2n+2)!}x^{2n+2}\Bigr)\\
+&amp;\quad+\dfrac12\Bigl(1-x+\dfrac{x^2}{2!}+\cdots+\dfrac{x^{2n}}{(2n)!}-\dfrac{x^{2n+1}}{(2n+1)!}+\dfrac{{\mathrm{e}}^{-\xi_2}}{(2n+2)!}x^{2n+2}\Bigr)\\
+&amp;\xlongequal{{\color{#166970}\text{奇数项正负相消}}}1+\dfrac{x^2}{2!}+\cdots+\dfrac{x^{2n}}{(2n)!}+\dfrac12\cdot\dfrac{{\mathrm{e}}^{\xi_1}+{\mathrm{e}}^{-\xi_2}}{(2n+2)!}x^{2n+2},
+\end{aligned}\]</div>
+<div class="para">其中 <span class="math">\(\xi_1\)</span>，<span class="math">\(\xi_2\)</span> 都介于 <span class="math">\(0\)</span>，<span class="math">\(x\)</span> 之间，一般 <span class="math">\(\xi_1\neq\xi_2\)</span>.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 两处余项的中值点可能不同，不能想当然地把余项直接写成同一个 <span class="math">\(\xi\)</span> 处的 <span class="math">\(\cosh\xi\)</span>.</div></div>
+<div class="para">不过，<span class="math">\(\cosh x\)</span> 的 <span class="math">\(2n+2\)</span> 阶导数仍是 <span class="math">\(\cosh x\)</span>，对 <span class="math">\(f(x)=\cosh x\)</span> 本身直接使用带 Lagrange 型余项的 Taylor 公式（展开到 <span class="math">\(2n+1\)</span> 阶），即知其余项恰可写成</div>
+<div class="display-math">\[\frac{\cosh\xi}{(2n+2)!}x^{2n+2}.\]</div>
+<div class="para">其中 <span class="math">\(\xi\)</span> 介于 <span class="math">\(0\)</span> 和 <span class="math">\(x\)</span> 之间.</div>
+<div class="para">这与上面拆开 <span class="math">\({\mathrm{e}}^x\)</span>、<span class="math">\({\mathrm{e}}^{-x}\)</span> 再让奇数项相消所得的多项式完全一致，只是把两个不同的中值点 <span class="math">\(\xi_1\)</span>，<span class="math">\(\xi_2\)</span> 统一写成了一个 <span class="math">\(\xi\)</span>. 于是最终结果可统一写成</div>
+<div class="display-math">\[f(x)=1+\dfrac{x^2}{2!}+\cdots+\dfrac{x^{2n}}{(2n)!}+\dfrac{\cosh\xi}{(2n+2)!}x^{2n+2}.\]</div>
+<div class="para">其中 <span class="math">\(\xi\)</span> 介于 <span class="math">\(0\)</span> 和 <span class="math">\(x\)</span> 之间.</div>
+<br>
+<aside class="conclusion" id="supp-23"><div class="conclusion-head"><h3>补充结论 23：利用奇偶性简化 Taylor 展开</h3><a class="back-to-loc" href="conclusions.html#loc-23">返回目录</a></div><div class="conclusion-body">
+<div class="para">求奇（偶）函数在 <span class="math">\(x=0\)</span> 处的 Maclaurin 展开时，可先用奇偶性判断哪些项系数为零，再只算非零项：若 <span class="math">\(f\)</span> 是奇函数（或偶函数），则其展开式中只含奇次项（或偶次项），可用来快速核对展开式、减少计算量.</div>
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">习题 3-3 第 8 题</span></div></div>
+<div class="para"><span class="math">\(\dm{f(x)=\ln\frac{1+x}{1-x}}\)</span>：它满足 <span class="math">\(f(-x)=-f(x)\)</span>，是奇函数，故展开式中 <span class="math">\(x^2,x^4,\cdots\)</span> 的系数必为 <span class="math">\(0\)</span>，只需把 <span class="math">\(\ln(1+x)\)</span> 与 <span class="math">\(-\ln(1-x)\)</span> 的奇次项相加：</div>
+<div class="display-math">\[\ln\frac{1+x}{1-x}={\color{#166970}2\Bigl(x+\frac{x^3}{3}+\frac{x^5}{5}+\cdots+\frac{x^{2n-1}}{2n-1}\Bigr)}+o(x^{2n}).\]</div>
+<div class="example"><span class="question-number example-pill">例 02</span><div class="example-body"><span class="exam-tag">习题 3-3 第 18 题</span></div></div>
+<div class="para"><span class="math">\(\dm{\cosh x=\frac{{\mathrm{e}}^x+{\mathrm{e}}^{-x}}{2}}\)</span> 是偶函数，展开式中只出现偶次项，奇次项自动为 <span class="math">\(0\)</span>，于是 <span class="math">\(2n+1\)</span> 阶展开实际只需写到 <span class="math">\(x^{2n}\)</span>：</div>
+<div class="display-math">\[\cosh x=1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots+\frac{x^{2n}}{(2n)!}+\frac{\cosh\xi}{(2n+2)!}x^{2n+2},\qquad \xi\text{ 介于 }0,x\text{ 之间}.\]</div>
+<div class="para">做题时先用奇偶性确定“哪些系数为 <span class="math">\(0\)</span>”，再只算非零项，可明显降低出错率.</div>
+</div></aside>
+
+
+</div></details></article><article class="exercise" id="q-19"><header class="question"><a class="question-number" href="#q-19" aria-label="链接到本题">19</a><div class="question-text">求 <span class="math">\(f(x)=\cos^{2}x\)</span> 的 <span class="math">\(2n+1\)</span> 阶带佩亚诺型余项的麦克劳林展开式.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">先降次，再展开.</div>
+<div class="display-math">\[\begin{aligned}
+f(x)&amp;=\dfrac12+\dfrac12\cos2x=\dfrac12+\dfrac12\Bigl(1-\dfrac{(2x)^2}{2!}+\dfrac{(2x)^4}{4!}-\cdots+(-1)^n\dfrac{(2x)^{2n}}{(2n)!}+0+o(x^{2n+1})\Bigr)\\
+&amp;=1-\dfrac{2}{2!}x^2+\dfrac{2^3}{4!}x^4-\cdots+\dfrac{(-1)^n2^{2n-1}}{(2n)!}x^{2n}+o(x^{2n+1}).
+\end{aligned}\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-20"><header class="question"><a class="question-number" href="#q-20" aria-label="链接到本题">20</a><div class="question-text">选择怎样的系数 <span class="math">\(a\)</span> 与 <span class="math">\(b\)</span> 时，<span class="math">\(x-(a+b\cos x)\sin x\)</span> 关于 <span class="math">\(x\)</span> 为 5 阶无穷小.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(a=\dfrac43\)</span>，<span class="math">\(b=-\dfrac13\)</span>.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 像是考试喜欢考的类型捏.</div></div>
+<div class="para">根据无穷小的定义，有 <span class="math">\({\displaystyle \lim\limits_{x\to0}}\,\dfrac{x-(a+b\cos x)\sin x}{x^5}=k\)</span>.</div>
+
+<div class="para">建议先降次再展开，减少计算量，于是</div>
+<div class="display-math">\[\begin{aligned}
+\lim_{x\to0}\dfrac{x-a\sin x-\dfrac b2\sin2x}{x^5}&amp;=\lim_{x\to0}\dfrac{x-a\Bigl(x-\dfrac{x^3}{6}+\dfrac{x^5}{120}+o(x^5)\Bigr)-\dfrac b2\Bigl(2x-\dfrac{(2x)^3}{6}+\dfrac{(2x)^5}{120}+o(x^5)\Bigr)}{x^5}\\
+&amp;=\lim_{x\to0}\dfrac{(1-a-b)x+\Bigl(\dfrac a6+\dfrac{2b}{3}\Bigr)x^3-\Bigl(\dfrac{a}{120}+\dfrac{2b}{15}\Bigr)x^5+o(x^5)}{x^5}=k.
+\end{aligned}\]</div>
+<div class="para">要使上述极限存在且不为零，则必须有
+<span class="math">\(\begin{cases}1-a-b=0\\ \dfrac a6+\dfrac{2b}{3}=0\end{cases}\Rightarrow a=\dfrac43,\ b=-\dfrac13\)</span>.</div>
+<div class="para">(此时可以验证五次方项系数不为零，符合同阶无穷小)</div>
+
+</div></details></article><nav class="adjacent"><a href="xiti3-2.html">← 上一节</a><a href="xiti3-4.html">下一节 →</a></nav></div></main>
+  </div>
+<!-- local-study:begin --><script src="study-math.js" data-math-mode="reader" data-math-src="vendor/mathjax/es5/tex-chtml.js"></script><script src="study-dock.js" data-study-base="kg/local/stage2/" data-study-theme="reader"></script><!-- local-study:end --></body>
+</html>

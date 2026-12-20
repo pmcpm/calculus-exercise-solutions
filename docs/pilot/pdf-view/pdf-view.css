@@ -1,0 +1,33 @@
+dialog.calc-pdf {
+  position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;
+  padding:0;margin:0;border:none;border-radius:0;background:#e4eeed;color:#124f53;
+  font:15px/1.35 system-ui,"Microsoft YaHei",sans-serif;overflow:hidden;
+}
+dialog.calc-pdf[open]{display:flex;flex-direction:column}
+dialog.calc-pdf::backdrop{background:#e4eeed}
+.calc-pdf header,.calc-pdf header div{display:flex;align-items:center;gap:7px}
+.calc-pdf header{position:static;flex:none;padding:9px 14px;background:white;border-bottom:1px solid #b9cfcc;gap:18px;justify-content:space-between}
+.calc-pdf header strong{font-size:16px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.calc-pdf :is(button,input){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+ height:34px;min-width:34px;padding:0 9px;border-radius:7px;border:1px solid #bfd6d4;
+ color:#124f53;background:#fff;font:inherit;cursor:pointer;white-space:nowrap}
+.calc-pdf button:hover{background:#eaf6f4}
+.calc-pdf button:disabled{opacity:.4;cursor:default}
+.calc-pdf [data-act=back]{background:#136568;color:white;border-color:#136568}
+.calc-pdf [data-act=back]:hover{background:#15555a}
+.calc-pdf [aria-label=上一页],.calc-pdf [aria-label=下一页]{font-size:23px}
+.calc-pdf input{text-align:center;width:50px;cursor:text;padding:0}
+.calc-pdf section{box-sizing:border-box;width:100%;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;margin:0;
+ padding:15px 6px 22px;outline:none;scrollbar-gutter:stable}
+.calc-pdf section canvas{display:block;height:auto;max-width:none;margin:0 auto;box-shadow:0 2px 14px #1f3c4126;background:white}
+.calc-pdf output{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);background:#124f53;color:white;
+ padding:12px 18px;border-radius:12px;text-align:center;box-shadow:0 2px 10px #0e38342b}
+.calc-pdf output[hidden]{display:none}
+@media(max-width:670px){
+ .calc-pdf header strong{display:none}
+ .calc-pdf header{padding:7px 6px;gap:4px;flex-wrap:wrap;font-size:14px}
+ .calc-pdf header div{gap:3px}
+ .calc-pdf :is(button,input){min-width:30px;padding:0 5px}
+ .calc-pdf input{width:38px}
+ .calc-pdf section{padding-top:6px;scrollbar-gutter:auto}
+}

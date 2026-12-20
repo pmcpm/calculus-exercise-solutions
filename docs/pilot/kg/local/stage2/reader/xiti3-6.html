@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 3-6 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="../../../../reader.css">
+  <script defer src="reader.js"></script>
+<link rel="stylesheet" href="../reader-stage.css"><link rel="stylesheet" href="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.js?v=e94d60a381"></script><meta name="robots" content="noindex, nofollow"></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter" open><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html" aria-current="page">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 3 章 微分中值定理与导数的应用</p><h1>习题 3-6</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 8 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">本节重点掌握渐近线的求法. 渐近线分为水平渐近线、垂直渐近线和斜渐近线. 水平渐近线需要找趋于无穷时的极限，即 <span class="math">\(y={\displaystyle \lim\limits_{x\to\infty}}\,y\)</span>；垂直渐近线需要找 <span class="math">\(y\to\infty\)</span> 的地方，一般是无穷间断点；斜渐近线需要找斜率和截距，即 <span class="math">\(k={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac yx\)</span>，<span class="math">\(b={\displaystyle \lim\limits_{x\to\infty}}\,[y-kx]\)</span>. 但有时斜渐近线的 <span class="math">\(b\)</span> 并不是很好求，下面介绍一种用 Taylor 近似求渐近线的技巧.</div></div></section>
+<div class="indentpara">另外，同一方向上，水平渐近线和斜渐近线一定不可能同时存在. 比如 <span class="math">\(x\to+\infty\)</span> 时有 <span class="math">\(y={\displaystyle \lim\limits_{x\to+\infty}}\,y\)</span>，则 <span class="math">\(x\to+\infty\)</span> 时一定不存在斜渐近线；但 <span class="math">\(x\to-\infty\)</span> 上是有可能存在斜渐近线的.</div>
+<div class="indentpara">至于函数图形的描绘，相信大家高中就会了，无非就是单调性、奇偶性、周期性、有界性、凹凸性，顺便再注意一下极值、拐点和无定义处的极限等就行，考试不会考画图的.</div>
+
+<br>
+<aside class="conclusion" id="supp-27"><div class="conclusion-head"><h3>补充结论 27：快速求渐近线的技巧</h3><a class="back-to-loc" href="conclusions.html#loc-27">返回目录</a></div><div class="conclusion-body">
+
+<div class="para">若 <span class="math">\(f(x)\)</span> 能够凑成(或在 <span class="math">\(x\to\infty\)</span> 展开成) <span class="math">\(f(x)=ax+b+o(1)\)</span>，其中 <span class="math">\(o(1)\)</span> 在 <span class="math">\(x\to\infty\)</span> 时是无穷小，那么 <span class="math">\(f(x)\)</span> 的渐近线为 <span class="math">\(y=ax+b\)</span>.</div>
+
+<div class="para">换句话说，若 <span class="math">\(f(x)\)</span> 能够写成线性函数与无穷小 <span class="math">\((x\to\infty)\)</span> 的和，那么该线性函数就是 <span class="math">\(f(x)\)</span> 的斜渐近线.</div>
+<div class="para">这里我们没有接触过在 <span class="math">\(x\to\infty\)</span> 处的 Taylor 展开，但我们可以转化为 <span class="math">\(\dfrac1x\to0\)</span> 处的展开，因此只需要凑 <span class="math">\(f(x)=x\Bigl(a+\dfrac bx+o\Bigl(\dfrac1x\Bigr)\Bigr)\)</span> 即可.</div>
+<div class="para"><span class="gsqred">一般的简单题直接用定义求渐近线即可，有时函数表达式比较复杂可以尝试使用<a class="supp-ref" href="xiti3-6.html#supp-27">补充结论 27</a> 的技巧. 下面举个例子.</span></div>
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">2020 考研数二</span>求 <span class="math">\(y=\dfrac{x^{1+x}}{(1+x)^x}(x&gt;0)\)</span> 的斜渐近线.</div></div>
+<div class="method">法一：使用定义(极限基本功不好就寄了)</div>
+<div class="display-math">\[k=\lim_{x\to\infty}\dfrac yx=\lim_{x\to\infty}\dfrac{x^x}{(1+x)^x}=\lim_{x\to\infty}\Bigl(\dfrac{x}{1+x}\Bigr)^x=\lim_{x\to\infty}\exp\Bigl\{x\ln\dfrac{x}{1+x}\Bigr\}=\lim_{x\to\infty}\exp\Bigl\{x\Bigl(\dfrac{x}{1+x}-1\Bigr)\Bigr\}=\lim_{x\to\infty}\exp\Bigl\{\dfrac{-x}{1+x}\Bigr\}=\dfrac1{\mathrm{e}}.\]</div>
+<div class="display-math">\[\begin{aligned}
+b&amp;=\lim_{x\to\infty}(y-kx)=\lim_{x\to\infty}\Bigl(\dfrac{x^{1+x}}{(1+x)^x}-\dfrac x{\mathrm{e}}\Bigr)=\lim_{x\to\infty}\dfrac{x\bigl[{\mathrm{e}}x^x-(1+x)^x\bigr]}{{\mathrm{e}}(1+x)^x}=\dfrac1{\mathrm{e}}\lim_{x\to\infty}x\Bigl[{\mathrm{e}}\Bigl(\dfrac{x}{1+x}\Bigr)^x-1\Bigr]\\
+&amp;\xlongequal{\text{令 }t=\frac1x}\dfrac1{\mathrm{e}}\lim_{t\to0}\dfrac{\exp\bigl\{-\frac{\ln(1+t)}{t}+1\bigr\}-1}{t}=\dfrac1{\mathrm{e}}\lim_{t\to0}\dfrac{-\frac{\ln(1+t)}{t}+1}{t}=\dfrac1{\mathrm{e}}\lim_{t\to0}\dfrac{t-\ln(1+t)}{t^2}=\dfrac1{\mathrm{e}}\lim_{t\to0}\dfrac{t-\bigl(t-\frac{t^2}{2}\bigr)}{t^2}=\dfrac{1}{2{\mathrm{e}}}.
+\end{aligned}\]</div>
+<div class="para">所以斜渐近线 <span class="math">\(y=\dfrac x{\mathrm{e}}+\dfrac{1}{2{\mathrm{e}}}\)</span>.</div>
+<div class="method">法二：使用 Taylor 展开(计算量比较小，但需要熟悉展开)</div>
+<div class="display-math">\[y=\dfrac{x^{1+x}}{(1+x)^x}=x\cdot\dfrac{x^x}{(1+x)^x}=x\cdot\dfrac{1}{\Bigl(1+\dfrac1x\Bigr)^x}=x\cdot {\mathrm{e}}^{-x\ln\bigl(1+\frac1x\bigr)}=\dfrac x{\mathrm{e}}\cdot {\mathrm{e}}^{1-x\ln\bigl(1+\frac1x\bigr)},\]</div>
+<div class="para">接下来我们展开 <span class="math">\({\mathrm{e}}^{1-x\ln\bigl(1+\frac1x\bigr)}\)</span>.</div>
+<div class="para">由于 <span class="math">\(1-x\ln\Bigl(1+\dfrac1x\Bigr)\to0(x\to\infty)\)</span>，这就是我们前面为什么要凑一个 <span class="math">\(\dfrac1{\mathrm{e}}\)</span> 出来，</div>
+<div class="para">接下来可以直接用之前的 Maclaurin 展开结论：</div>
+<div class="display-math">\[{\mathrm{e}}^{1-x\ln\bigl(1+\frac1x\bigr)}=1+1-x\ln\Bigl(1+\dfrac1x\Bigr)+o\Bigl(1-x\ln\bigl(1+\tfrac1x\bigr)\Bigr)=1+1-x\ln\Bigl(1+\dfrac1x\Bigr)+o\Bigl(\dfrac1x\Bigr),\]</div>
+<div class="display-math">\[o\Bigl(1-x\ln\Bigl(1+\dfrac1x\Bigr)\Bigr)=o\Bigl(1-x\Bigl(\dfrac1x-\dfrac{1}{2x^2}+o\Bigl(\dfrac{1}{x^2}\Bigr)\Bigr)\Bigr)=o\Bigl(\dfrac{1}{2x}+o\Bigl(\dfrac1x\Bigr)\Bigr)=o\Bigl(\dfrac1x\Bigr).\]</div>
+<div class="para">所以</div>
+<div class="display-math">\[{\mathrm{e}}^{1-x\ln\bigl(1+\frac1x\bigr)}=1+1-x\Bigl(\dfrac1x-\dfrac12\cdot\dfrac{1}{x^2}+o\Bigl(\dfrac{1}{x^2}\Bigr)\Bigr)=1+\dfrac{1}{2x}+o\Bigl(\dfrac1x\Bigr),\]</div>
+<div class="para">之所以要展到 <span class="math">\(\dfrac{1}{x^2}\)</span>，是因为最后要凑 <span class="math">\(o\Bigl(\dfrac1x\Bigr)\)</span>. 所以 <span class="math">\({\mathrm{e}}^{1-x\ln\bigl(1+\frac1x\bigr)}=1+\dfrac{1}{2x}+o\Bigl(\dfrac1x\Bigr)\)</span>，</div>
+<div class="para">故 <span class="math">\(y=\dfrac x{\mathrm{e}}\cdot {\mathrm{e}}^{1-x\ln\bigl(1+\frac1x\bigr)}=\dfrac x{\mathrm{e}}\Bigl(1+\dfrac{1}{2x}+o\Bigl(\dfrac1x\Bigr)\Bigr)=\dfrac x{\mathrm{e}}+\dfrac{1}{2{\mathrm{e}}}+o(1)\)</span>，斜渐近线 <span class="math">\(y=\dfrac x{\mathrm{e}}+\dfrac{1}{2{\mathrm{e}}}\)</span>.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 本题提醒大家，要学会幂指函数的低精度展开(高精度展开计算量很大，考试不会考)</div></div>
+<div class="para">仿照上面的展开，我们可以得到一个常用幂指函数的 Maclaurin 展开：</div>
+</div></aside>
+<br>
+<aside class="conclusion" id="supp-28"><div class="conclusion-head"><h3>补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</h3><a class="back-to-loc" href="conclusions.html#loc-28">返回目录</a></div><div class="conclusion-body">
+
+<div class="display-math">\[(1+x)^{\frac1x}={\mathrm{e}}\Bigl(1-\dfrac12x+\dfrac{11}{24}x^2-\dfrac{7}{16}x^3+\cdots\Bigr)\]</div>
+
+<div class="para">就编者的做题经验而言，背到 <span class="math">\(x^3\)</span> 就已经足够了.</div>
+</div></aside>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">求曲线 <span class="math">\(y=\dfrac{x^{3}}{(x-1)^{2}}\)</span> 的渐近线.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(x=1\)</span>，<span class="math">\(y=x+2\)</span>.</div>
+<div class="para">水平渐近线：<span class="math">\({\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{x^3}{(x-1)^2}\xlongequal{{\color{#166970}\text{抓大头}}}\infty\)</span>，故不存在水平渐近线. 垂直渐近线：<span class="math">\({\displaystyle \lim\limits_{x\to1}}\,y=\infty\)</span>，故垂直渐近线 <span class="math">\(x=1\)</span>.</div>
+
+<div class="para">斜渐近线：</div>
+<div class="para"><span class="math">\(k={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac yx={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{x^3}{x(x-1)^2}={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{x^2}{(x-1)^2}=1\)</span></div>
+<div class="para"><span class="math">\(b={\displaystyle \lim\limits_{x\to\infty}}\,(y-kx)={\displaystyle \lim\limits_{x\to\infty}}\,\Bigl(\dfrac{x^3}{(x-1)^2}-x\Bigr)={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{x^3-x(x-1)^2}{(x-1)^2}={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{2x^2-x}{(x-1)^2}=2\)</span>.</div>
+<div class="para">故斜渐近线 <span class="math">\(y=x+2\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">求曲线 <span class="math">\(y=\dfrac{x^{2}+x}{(x-2)(x+3)}\)</span> 的渐近线.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(x=2\)</span>，<span class="math">\(x=-3\)</span>，<span class="math">\(y=1\)</span>.</div>
+<div class="para">水平渐近线：<span class="math">\({\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{x^2+x}{(x-2)(x+3)}\xlongequal{{\color{#166970}\text{抓大头}}}1\)</span>，所以水平渐近线 <span class="math">\(y=1\)</span>. 垂直渐近线：易知无穷间断点为 <span class="math">\(x=2\)</span>，<span class="math">\(x=-3\)</span>.</div>
+
+<div class="para">斜渐近线：<span class="math">\(k={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac yx={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{x+1}{(x-2)(x+3)}=0\)</span>，<span class="math">\(b={\displaystyle \lim\limits_{x\to\infty}}\,y=1\)</span>. 所以没有斜渐近线.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 之前在编者注中说过了，同一方向上水平渐近线和斜渐近线不可能同时存在.</div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">求曲线 <span class="math">\(y=\dfrac{1+\mathrm{e}^{-x^{2}}}{1-\mathrm{e}^{-x^{2}}}\)</span> 的渐近线.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(x=0\)</span>，<span class="math">\(y=1\)</span>.</div>
+<div class="para">水平渐近线：<span class="math">\({\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{1+{\mathrm{e}}^{-x^2}}{1-{\mathrm{e}}^{-x^2}}=1\)</span>. 故水平渐近线 <span class="math">\(y=1\)</span>. 此时必没有斜渐近线.</div>
+
+<div class="para">垂直渐近线：分母无意义时，有 <span class="math">\(x=0\)</span>，此时 <span class="math">\(y\to\infty\)</span>，故垂直渐近线 <span class="math">\(x=0\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">描绘曲线 <span class="math">\(y=\dfrac{x^{2}}{x+1}\)</span> 的图形.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(y&#x27;=\dfrac{x^2+2x}{(x+1)^2}\)</span>，<span class="math">\(y&#x27;&#x27;=\dfrac{2}{(x+1)^3}\)</span> </div>
+
+<div class="para"><span class="math">\(k={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac yx={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{x}{x+1}=1\)</span>，<span class="math">\(b={\displaystyle \lim\limits_{x\to\infty}}\,(y-kx)={\displaystyle \lim\limits_{x\to\infty}}\,\Bigl(\dfrac{x^2}{x+1}-x\Bigr)={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{-x}{x+1}=-1\)</span>.</div>
+<div class="para">斜渐近线 <span class="math">\(y=x-1\)</span>.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 如果要写标准过程，建议列一个表格说清楚单调性和凹凸性，如下所示.</div></div>
+
+<div class="table-scroll"><div class="table-inner"><table><tbody><tr><td>
+
+<span class="math">\(x\)</span> </td><td> <span class="math">\((-\infty,-2)\)</span> </td><td> <span class="math">\(-2\)</span> </td><td> <span class="math">\((-2,-1)\)</span> </td><td> <span class="math">\(-1\)</span> </td><td> <span class="math">\((-1,0)\)</span> </td><td> <span class="math">\(0\)</span> </td><td> <span class="math">\((0,+\infty)\)</span></td></tr><tr><td>
+
+<span class="math">\(f&#x27;(x)\)</span> </td><td> <span class="math">\(+\)</span> </td><td> <span class="math">\(0\)</span> </td><td> <span class="math">\(-\)</span> </td><td> </td><td> <span class="math">\(-\)</span> </td><td> <span class="math">\(0\)</span> </td><td> <span class="math">\(+\)</span></td></tr><tr><td>
+
+<span class="math">\(f&#x27;&#x27;(x)\)</span> </td><td> <span class="math">\(-\)</span> </td><td> <span class="math">\(-\)</span> </td><td> <span class="math">\(-\)</span> </td><td> </td><td> <span class="math">\(+\)</span> </td><td> <span class="math">\(+\)</span> </td><td> <span class="math">\(+\)</span></td></tr><tr><td>
+
+<span class="math">\(y=f(x)\)</span> </td><td> 凸 </td><td> </td><td> 凸 </td><td> </td><td> 凹 </td><td> </td><td> 凹</td></tr></tbody></table></div></div>
+
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p113_00_e34d47a116.svg" alt="图3-6-1 第4题"><figcaption>图3-6-1 第4题</figcaption></figure>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 其实不用这么麻烦，稍微配凑一下就知道这是一个平移之后的对勾函数.</div></div>
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">描绘曲线 <span class="math">\(y=1+x^{2}-\dfrac{x^{4}}{2}\)</span> 的图形.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">图像如下：</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p113_02_3cc7875c33.svg" alt="图3-6-2 第5题"><figcaption>图3-6-2 第5题</figcaption></figure>
+
+
+</div></details></article><article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">描绘曲线 <span class="math">\(y=x^{3}-6x^{2}+9x+7\)</span> 的图形.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">图像如下：</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p113_01_23077e81ed.svg" alt="图3-6-3 第6题"><figcaption>图3-6-3 第6题</figcaption></figure>
+
+
+</div></details></article><article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">描绘曲线 <span class="math">\(y=x-2\arctan x\)</span> 的图形.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">容易目测出至少有一个斜渐近线，剩下的交给求导.</div>
+<div class="para"><span class="math">\(k={\displaystyle \lim\limits_{x\to\infty}}\,\dfrac yx={\displaystyle \lim\limits_{x\to\infty}}\,\Bigl(1-\dfrac{2\arctan x}{x}\Bigr)=1\)</span>，<span class="math">\(b={\displaystyle \lim\limits_{x\to\infty}}\,(y-x)=\pm\pi\)</span>，从而斜渐近线 <span class="math">\(y=x\pm\pi\)</span>.</div>
+
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p114_00_ed2ffc02da.svg" alt="图3-6-4 第7题"><figcaption>图3-6-4 第7题</figcaption></figure>
+
+
+</div></details></article><article class="exercise" id="q-8"><header class="question"><a class="question-number" href="#q-8" aria-label="链接到本题">08</a><div class="question-text">描绘曲线 <span class="math">\(y=\dfrac{\cos x}{\cos 2x}\)</span> 的图形.</div></header>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 注意定义域问题.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">定义域 <span class="math">\(x\neq\dfrac{\pi}{4}+\dfrac{n\pi}{2}\)</span>，<span class="math">\(n\in \mathbb{Z}\)</span>，周期 <span class="math">\(T=\mathrm{lcm}(2\pi,\pi)=2\pi\)</span>. 由此可以得出垂直渐近线 <span class="math">\(x=\dfrac{\pi}{4}+\dfrac{n\pi}{2}\)</span>，<span class="math">\(n\in \mathbb{Z}\)</span>.</div>
+
+<div class="para"><span class="math">\(f(-x)=f(x)\Rightarrow f(x)\)</span>为偶函数. 接下来只研究 <span class="math">\(x\in[0,2\pi]\)</span> 即可，其余可由偶函数的 <span class="math">\(y\)</span> 轴对称性和周期性绘制出来.</div>
+<div class="para">求导，得到 <span class="math">\(y&#x27;=\dfrac{\sin x(2\cos^2x+1)}{\cos^22x}\)</span>，<span class="math">\(y&#x27;=0\Rightarrow x=0,\pi,2\pi\)</span>. 易知所有的垂直渐近线都是一阶导不存在的点，</div>
+<div class="para">因此 <span class="math">\(0&lt;x&lt;\dfrac{\pi}{4}\)</span>，<span class="math">\(\dfrac{\pi}{4}&lt;x&lt;\dfrac{3\pi}{4}\)</span>，<span class="math">\(\dfrac{3\pi}{4}&lt;x&lt;\pi\)</span>，<span class="math">\(y&#x27;&gt;0\)</span>；<br><span class="math">\(\pi&lt;x&lt;\dfrac{5\pi}{4}\)</span>，<span class="math">\(\dfrac{5\pi}{4}&lt;x&lt;\dfrac{7\pi}{4}\)</span>，<span class="math">\(\dfrac{7\pi}{4}&lt;x&lt;2\pi\)</span>，<span class="math">\(y&#x27;&lt;0\)</span>.</div>
+<div class="para">所以 <span class="math">\(y\)</span> 在 <span class="math">\(\Bigl(0,\dfrac{\pi}{4}\Bigr)\)</span>，<span class="math">\(\Bigl(\dfrac{\pi}{4},\dfrac{3\pi}{4}\Bigr)\)</span>，<span class="math">\(\Bigl(\dfrac{3\pi}{4},\pi\Bigr)\)</span>递增，<span class="math">\(\Bigl(\pi,\dfrac{5\pi}{4}\Bigr)\)</span>，<span class="math">\(\Bigl(\dfrac{5\pi}{4},\dfrac{7\pi}{4}\Bigr)\)</span>，<span class="math">\(\Bigl(\dfrac{7\pi}{4},2\pi\Bigr)\)</span>递减.</div>
+
+
+<div class="para">从而可绘制出图像如下图所示.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p114_01_6e896d4b8b.svg" alt="图3-6-5 第8题"><figcaption>图3-6-5 第8题</figcaption></figure>
+
+</div></details></article><nav class="adjacent"><a href="xiti3-5.html">← 上一节</a><a href="xiti3-7.html">下一节 →</a></nav></div></main>
+  </div>
+<script src="../math.js" data-math-mode="reader"></script><script src="../dock.js"></script></body>
+</html>

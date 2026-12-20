@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>总习题 十 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="../../../../reader.css">
+  <script defer src="reader.js"></script>
+<link rel="stylesheet" href="../reader-stage.css"><link rel="stylesheet" href="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.js?v=e94d60a381"></script><meta name="robots" content="noindex, nofollow"></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter"><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter" open><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html" aria-current="page">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 10 章 常微分方程</p><h1>总习题 十</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 5 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">求下列方程的通解.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\frac{\mathrm{d}y}{\mathrm{d}x}=4\mathrm{e}^{-y}\sin x-1}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{(xy\mathrm{e}^{\frac{x}{y}}+y^{2})\mathrm{d}x-x^{2}\mathrm{e}^{\frac{x}{y}}\mathrm{d}y=0}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{y}{x}+\frac{y^{2}}{x^{2}}}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{yy&#x27;&#x27;-y&#x27;^{2}-1=0}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\dm{y&#x27;&#x27;+2y&#x27;+5y=\sin 2x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\dm{(y^{4}-3x^{2})\mathrm{d}y+xy\mathrm{d}x=0}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\dm{\left(2xy+x^{2}y+\frac{1}{3}y^{3}\right)\mathrm{d}x+(x^{2}+y^{2})\mathrm{d}y=0}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s8" data-study-anchor="" class="sub-label">(8)</span><div class="sub-content"><span class="math">\(\dm{x\frac{\mathrm{d}y}{\mathrm{d}x}-y=2x^{2}y(y^{2}-x^{2})}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s9" data-study-anchor="" class="sub-label">(9)</span><div class="sub-content"><span class="math">\(\dm{\frac{\mathrm{d}y}{\mathrm{d}x}+\frac{1+xy^{3}}{1+x^{3}y}=0}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s10" data-study-anchor="" class="sub-label">(10)</span><div class="sub-content"><span class="math">\(\dm{y&#x27;&#x27;&#x27;+y&#x27;&#x27;-2y&#x27;=x(\mathrm{e}^{x}+4)}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">原方程化为<span class="math">\({\mathrm{e}}^y\dfrac{\mathrm{d}y}{\mathrm{d}x}=4\sin x-{\mathrm{e}}^y\Rightarrow\dfrac{\mathrm{d}{\mathrm{e}}^y}{\mathrm{d}x}=4\sin x-{\mathrm{e}}^y\)</span>，从而令<span class="math">\(u={\mathrm{e}}^y\)</span>，于是<span class="math">\(\dfrac{\mathrm{d}u}{\mathrm{d}x}+u=4\sin x\)</span>，由公式可得，</div></div>
+
+<div class="subflow">
+<div class="display-math">\[u={\mathrm{e}}^{-{\displaystyle \int}\,\mathrm{d}x}\left(4\int\sin x{\mathrm{e}}^{{\displaystyle \int}\,\mathrm{d}x}\mathrm{d}x+C\right)=C{\mathrm{e}}^{-x}+2(\sin x-\cos x)\Rightarrow {\mathrm{e}}^y=C{\mathrm{e}}^{-x}+2(\sin x-\cos x).\]</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong>  本题也可以使用积分因子法化为恰当方程求解，但显然不如上述方便.</div></div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">令<span class="math">\(z=\dfrac{x}{y}\)</span>，则<span class="math">\(\dfrac{\mathrm{d}z}{\mathrm{d}x}=\dfrac{1}{y}-\dfrac{x}{y^2}\dfrac{\mathrm{d}y}{\mathrm{d}x}\)</span>，从而原方程化为<span class="math">\((z{\mathrm{e}}^z+1)\mathrm{d}x+{\mathrm{e}}^z(x\,\mathrm{d}z-z\,\mathrm{d}x)=0\)</span>，分离变量得<span class="math">\({\mathrm{e}}^z\mathrm{d}z=-\dfrac{\mathrm{d}x}{x}\)</span>，</div></div>
+<div class="subflow">
+<div class="para">两边积分得到<span class="math">\({\mathrm{e}}^z+\ln|x|=C\Rightarrow {\mathrm{e}}^{\frac{x}{y}}+\ln|x|=C\)</span>，并且此方程另有解<span class="math">\(x=0\)</span>，<span class="math">\(y=0\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">令<span class="math">\(u=\dfrac{y}{x}\)</span>，则<span class="math">\(\dfrac{\mathrm{d}y}{\mathrm{d}x}=x\dfrac{\mathrm{d}u}{\mathrm{d}x}+u\)</span>，从而原方程化为<span class="math">\(\dfrac{1}{u^2}\dfrac{\mathrm{d}u}{\mathrm{d}x}=\dfrac{1}{x}\ (y\neq0)\)</span>，即<span class="math">\(\dfrac{\mathrm{d}}{\mathrm{d}x}\left(-\dfrac{1}{u}\right)=\dfrac{1}{x}\)</span>，两边积分得到</div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(-\dfrac{1}{u}=\ln C|x|\Rightarrow y=-\dfrac{x}{\ln C|x|}\)</span>，并且方程另有解<span class="math">\(y=0\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">令<span class="math">\(z=y&#x27;\)</span>，<span class="math">\(y&#x27;&#x27;=zz&#x27;\)</span>，从而原方程化为<span class="math">\(yzz&#x27;-z^2-1=0\Rightarrow\dfrac{\mathrm{d}z^2}{\mathrm{d}y}-\dfrac{2}{y}{\color{#166970}z^2}=\dfrac{2}{y}\)</span>，由公式可得此方程通解为</div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(\displaystyle z^2={\mathrm{e}}^{{\displaystyle \int}\,\frac{2}{y}\mathrm{d}y}\left(\int\dfrac{2}{y}{\mathrm{e}}^{-{\displaystyle \int}\,\frac{2}{y}\mathrm{d}y}\mathrm{d}y+C\right)=Cy^2-1\Rightarrow\dfrac{\mathrm{d}y}{\mathrm{d}x}=\pm\sqrt{Cy^2-1}\)</span>，分离变量得<span class="math">\(\dfrac{\mathrm{d}y}{\sqrt{(C_1y)^2-1}}=\pm\mathrm{d}x\)</span>，</div>
+<div class="para">两边积分得到<span class="math">\(\dfrac{1}{C_1}\ln\left[C_1y+\sqrt{(C_1y)^2-1}\right]=\pm x+C_2&#x27;\Rightarrow y=\dfrac{1}{C_1}\cosh(\pm C_1x+C_2&#x27;)=\dfrac{1}{C_1}\cosh(C_1x+C_2)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content">特征方程<span class="math">\(r^2+2r+5=0\Rightarrow r_{1,2}=-1\pm2i\)</span>，齐次通解<span class="math">\(\tilde y={\mathrm{e}}^{-x}(C_1\cos2x+C_2\sin2x)\)</span>. 非齐次特解为</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}y^*&amp;=\dfrac{1}{D^2+2D+5}(\sin2x)=\dfrac{1}{-2^2+2D+5}(\sin2x)=\dfrac{1}{2D+1}(\sin2x)=\dfrac{2D-1}{4D^2-1}(\sin2x)\\&amp;=-\dfrac{2D-1}{4\times(-2^2)-1}(\sin2x)=-\dfrac{2D-1}{17}(\sin2x)=-\dfrac{1}{17}(4\cos2x-\sin2x).\end{aligned}\]</div>
+<div class="para">因此非齐次通解为<span class="math">\(y=\tilde y+y^*={\mathrm{e}}^{-x}(C_1\cos2x+C_2\sin2x)-\dfrac{1}{17}(4\cos2x-\sin2x)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}=7x\)</span>，非恰当方程；注意到<span class="math">\(\varphi(y)=-\dfrac{1}{P}\left(\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}\right)=-\dfrac{7x}{xy}=-\dfrac{7}{y}\)</span>，从而该方程有积分因子</div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(\mu={\mathrm{e}}^{{\displaystyle \int}\,\varphi(y)\mathrm{d}y}=\dfrac{1}{y^7}\)</span>，方程两边乘以积分因子，化为恰当方程<span class="math">\(\left(\dfrac{1}{y^3}-\dfrac{3x^2}{y^7}\right)\mathrm{d}y+\dfrac{x}{y^6}\mathrm{d}x=0\)</span>，从而有</div>
+<div class="para"><span class="math">\(\displaystyle u(x,y)=\int\dfrac{x}{y^6}\mathrm{d}x=\dfrac{x^2}{2y^6}+C(y)\Rightarrow\dfrac{\partial u}{\partial y}=-\dfrac{3x^2}{y^7}+C&#x27;(y)=\dfrac{1}{y^3}-\dfrac{3x^2}{y^7}\)</span>，即<span class="math">\(\dfrac{y^7C&#x27;(y)-3x^2}{y^7}=\dfrac{y^4-3x^2}{y^7}\)</span>，</div>
+<div class="para">对比可得<span class="math">\(C&#x27;(y)=\dfrac{1}{y^3}\Rightarrow C(y)=-\dfrac{1}{2y^2}+C_1\)</span>，所以<span class="math">\(u(x,y)=\dfrac{x^2}{2y^6}-\dfrac{1}{2y^2}+C_1\Rightarrow x^2=Cy^6+y^4\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}=x^2+y^2\neq0\)</span>，非恰当方程；注意到<span class="math">\(\psi(x)=\dfrac{1}{Q}\left(\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}\right)=\dfrac{x^2+y^2}{x^2+y^2}=1\)</span>，从而原方程有积分</div></div>
+<div class="subflow">
+<div class="para">因子<span class="math">\(\mu={\mathrm{e}}^{{\displaystyle \int}\,\mathrm{d}x}={\mathrm{e}}^x\)</span>，方程两边乘以积分因子，得到<span class="math">\({\mathrm{e}}^x\left(2xy+x^2y+\dfrac{y^3}{3}\right)\mathrm{d}x+{\mathrm{e}}^x(x^2+y^2)\mathrm{d}y=0\)</span>，所以</div>
+<div class="para"><span class="math">\(\displaystyle u(x,y)-u(0,0)=\int_0^x{\mathrm{e}}^x\cdot0\,\mathrm{d}x+\int_0^y{\mathrm{e}}^x(x^2+y^2)\mathrm{d}y=x^2y{\mathrm{e}}^x+\dfrac{{\mathrm{e}}^x}{3}y^3\Rightarrow(3x^2y+y^3){\mathrm{e}}^x=C\)</span>.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong>  化恰当方程后不难注意到<span class="math">\(2xy{\mathrm{e}}^x\mathrm{d}x+x^2y{\mathrm{e}}^x\mathrm{d}x+x^2{\mathrm{e}}^x\mathrm{d}y+\dfrac{y^3}{3}{\mathrm{e}}^x\mathrm{d}x+y^2{\mathrm{e}}^x\mathrm{d}y=\mathrm{d}(yx^2{\mathrm{e}}^x)+\mathrm{d}\left(\dfrac{y^3}{3}{\mathrm{e}}^x\right)=0\)</span>.</div></div>
+</div>
+<div class="sub"><span class="sub-label">(8)</span><div class="sub-content">令<span class="math">\(u=x^2y\)</span>，化为伯努利方程<span class="math">\(\dfrac{\mathrm{d}u}{\mathrm{d}x}=\left(\dfrac{3}{x}-2x^3\right)u+\dfrac{2u^3}{x^3}\)</span>，再作代换<span class="math">\(z=u^{-2}\)</span>，从而方程进一步化为线性方程</div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(\dfrac{\mathrm{d}z}{\mathrm{d}x}=\left(-\dfrac{6}{x}+4x^3\right)z-\dfrac{4}{x^3}\Rightarrow\dfrac{\mathrm{d}}{\mathrm{d}x}(zx^6{\mathrm{e}}^{-x^4})=-4x^3{\mathrm{e}}^{-x^4}\)</span>，两边积分后整理得到<span class="math">\(z=\dfrac{{\mathrm{e}}^{x^4}}{x^6}(C+{\mathrm{e}}^{-x^4})\)</span>，回代整理</div>
+<div class="para">得到<span class="math">\(x^2=y^2(C{\mathrm{e}}^{x^4}+1)\)</span>；此外方程还有解<span class="math">\(y=0\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(9)</span><div class="sub-content">原方程化为<span class="math">\((1+xy^3)\mathrm{d}x+(1+x^3y)\mathrm{d}y=0\)</span>，并注意到</div></div>
+<div class="subflow">
+<div class="display-math">\[(\mathrm{d}x+\mathrm{d}y)+xy^2(y\,\mathrm{d}x+x\,\mathrm{d}y-x\,\mathrm{d}y)+xy^2(x\,\mathrm{d}y+y\,\mathrm{d}x-y\,\mathrm{d}x)=\mathrm{d}(x+y)+xy(x+y)\mathrm{d}(xy)-x^2y^2\mathrm{d}(x+y)\]</div>
+<div class="para">令<span class="math">\(u=x+y\)</span>，<span class="math">\(v=xy\)</span>，则上式化为<span class="math">\(\mathrm{d}u+uv\,\mathrm{d}v-v^2\mathrm{d}u=0\)</span>，分离变量得<span class="math">\(\dfrac{\mathrm{d}u}{u}=\dfrac{v}{v^2-1}\mathrm{d}v\)</span>，</div>
+<div class="para">两边积分得到<span class="math">\(2\ln|u|=\ln C|v^2-1|\Rightarrow u^2=C(v^2-1)\)</span>，<span class="math">\(C\neq0\)</span>；此外<span class="math">\(C=0\)</span>经验证亦成立，回代得到原方程的</div>
+<div class="para">通解为<span class="math">\((x+y)^2=C(x^2y^2-1)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(10)</span><div class="sub-content">特征方程<span class="math">\(r^3+r^2-2r=0\Rightarrow r_1=1\)</span>，<span class="math">\(r_2=-2\)</span>，<span class="math">\(r_3=0\)</span>，从而齐次通解为<span class="math">\(\tilde y=C_1{\mathrm{e}}^x+C_2{\mathrm{e}}^{-2x}+C_3\)</span>.</div></div>
+<div class="subflow">
+<div class="para">非齐次特解</div>
+<div class="display-math">\[\begin{aligned}y^*&amp;=\dfrac{1}{D^3+D^2-2D}\left[x({\mathrm{e}}^x+4)\right]=\dfrac{1}{D^3+D^2-2D}(x{\mathrm{e}}^x)+4\dfrac{1}{D^3+D^2-2D}(x)\\&amp;=\dfrac{{\mathrm{e}}^x}{3}\dfrac{1}{D}\cdot\dfrac{1}{1+\frac{1}{3}(D^2+4D)}(x)-\dfrac{2}{D}\cdot\dfrac{1}{1-\frac{1}{2}(D^2+D)}(x)\\&amp;=\dfrac{{\mathrm{e}}^x}{3}\dfrac{1}{D}\left(1-\dfrac{4}{3}D\right)(x)-\dfrac{2}{D}\left(1+\dfrac{D}{2}\right)(x)=\dfrac{{\mathrm{e}}^x}{3}\dfrac{1}{D}\left(x-\dfrac{4}{3}\right)-\dfrac{2}{D}\left(x+\dfrac{1}{2}\right)\\&amp;={\mathrm{e}}^x\left(\dfrac{x^2}{6}-\dfrac{4}{9}x\right)-x^2-x.\end{aligned}\]</div>
+<div class="para">故非齐次通解为<span class="math">\(y=\tilde y+y^*=C_1{\mathrm{e}}^x+C_2{\mathrm{e}}^{-2x}+C_3+{\mathrm{e}}^x\left(\dfrac{x^2}{6}-\dfrac{4}{9}x\right)-x^2-x\)</span>.</div>
+</div>
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">求下列方程满足初值条件的特解.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(y&#x27;&#x27;+2y&#x27;+y=\cos x\)</span>，<span class="math">\(y|_{x=0}=0\)</span>，<span class="math">\(y&#x27;|_{x=0}=\frac{3}{2}\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(y&#x27;&#x27;+y=x+3\sin 2x+2\cos x\)</span>，<span class="math">\(y|_{x=0}=0\)</span>，<span class="math">\(y&#x27;|_{x=0}=0\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(y&#x27;&#x27;&#x27;+6y&#x27;&#x27;+11y&#x27;+6y=1-\mathrm{e}^{-4x}\)</span>，<span class="math">\(y|_{x=0}=5\)</span>，<span class="math">\(y&#x27;|_{x=0}=y&#x27;&#x27;|_{x=0}=0\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(y&#x27;&#x27;-\frac{y&#x27;}{x-1}=x(x-1)\)</span>，<span class="math">\(y(2)=1\)</span>，<span class="math">\(y&#x27;(2)=-1\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\((x-1)y&#x27;&#x27;&#x27;-y&#x27;&#x27;=0\)</span>，<span class="math">\(y|_{x=2}=2\)</span>，<span class="math">\(y&#x27;|_{x=2}=1\)</span>，<span class="math">\(y&#x27;&#x27;|_{x=2}=1\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">特征方程<span class="math">\(r^2+2r+1=0\Rightarrow r_{1,2}=-1\)</span>，从而齐次通解为<span class="math">\(\tilde y=(C_1+xC_2){\mathrm{e}}^{-x}\)</span>. 非齐次特解为</div></div>
+
+<div class="subflow">
+<div class="display-math">\[y^*=\dfrac{1}{D^2+2D+1}(\cos x)=\dfrac{1}{2D}(\cos x)=\dfrac{\sin x}{2},\]</div> 从而原方程通解为<span class="math">\(y=\tilde y+y^*=(C_1+xC_2){\mathrm{e}}^{-x}+\dfrac{\sin x}{2}\)</span>.
+<div class="para">代入初值可得<span class="math">\(C_1=0\)</span>，<span class="math">\(C_2=1\)</span>，故原方程的特解为<span class="math">\(y=x{\mathrm{e}}^{-x}+\dfrac{\sin x}{2}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">特征方程<span class="math">\(r^2+1=0\Rightarrow r_{1,2}=\pm i\)</span>，从而齐次通解为<span class="math">\(\tilde y=C_1\cos x+C_2\sin x\)</span>. 非齐次特解为</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}y^*&amp;=\dfrac{1}{D^2+1}(x+3\sin2x+2\cos x)=\dfrac{1}{D^2+1}(x)+\dfrac{1}{D^2+1}(3\sin2x)+\dfrac{1}{D^2+1}(2\cos x),\\&amp;=(1-D^2)(x)-\sin2x+x\dfrac{1}{2D}(2\cos x)=x-\sin2x+x\sin x.\end{aligned}\]</div>
+<div class="para">从而原方程通解为<span class="math">\(y=\tilde y+y^*=C_1\cos x+C_2\sin x+x-\sin2x+x\sin x\)</span>.</div>
+<div class="para">代入初值可得<span class="math">\(C_1=0\)</span>，<span class="math">\(C_2=1\)</span>，故原方程的特解为<span class="math">\(y=\sin x+x-\sin2x+x\sin x\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">特征方程<span class="math">\(r^3+6r^2+11r+6=0\Rightarrow r_1=-1\)</span>，<span class="math">\(r_2=-2\)</span>，<span class="math">\(r_3=-3\)</span>，从而齐次通解为<span class="math">\(C_1{\mathrm{e}}^{-x}+C_2{\mathrm{e}}^{-2x}+C_3{\mathrm{e}}^{-3x}\)</span>.</div></div>
+<div class="subflow">
+<div class="para">非齐次特解为</div>
+<div class="display-math">\[\begin{aligned}y^*&amp;=\dfrac{1}{D^3+6D^2+11D+6}(1-{\mathrm{e}}^{-4x})=\dfrac{1}{D^3+6D^2+11D+6}(1)+\dfrac{1}{D^3+6D^2+11D+6}(-{\mathrm{e}}^{-4x})\\&amp;=\dfrac{1}{6}\dfrac{1}{1+\frac{1}{6}(D^3+6D^2+11D)}(1)+\dfrac{1}{(-4)^3+6\times(-4)^2+11\times(-4)+6}(-{\mathrm{e}}^{-4x})\\&amp;=\dfrac{1}{6}\left[1-\dfrac{1}{6}(D^3+6D^2+11D)\right](1)+\dfrac{{\mathrm{e}}^{-4x}}{6}=\dfrac{1+{\mathrm{e}}^{-4x}}{6}.\end{aligned}\]</div>
+<div class="para">从而原方程通解为<span class="math">\(y=\tilde y+y^*=C_1{\mathrm{e}}^{-x}+C_2{\mathrm{e}}^{-2x}+C_3{\mathrm{e}}^{-3x}+\dfrac{1+{\mathrm{e}}^{-4x}}{6}\)</span></div>
+<div class="para">代入初值可得<span class="math">\(C_1=\dfrac{43}{3}\)</span>，<span class="math">\(C_2=-14\)</span>，<span class="math">\(C_3=\dfrac{13}{3}\)</span>，故原方程的特解为<span class="math">\(y=\dfrac{43}{3}{\mathrm{e}}^{-x}-14{\mathrm{e}}^{-2x}+\dfrac{13}{3}{\mathrm{e}}^{-3x}+\dfrac{1+{\mathrm{e}}^{-4x}}{6}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">令<span class="math">\(u=y&#x27;\)</span>，<span class="math">\(y&#x27;&#x27;=u&#x27;\)</span>，则<span class="math">\(\displaystyle u&#x27;-\dfrac{u}{x-1}=x(x-1)\Rightarrow u={\mathrm{e}}^{{\displaystyle \int}\,\frac{\mathrm{d}x}{x-1}}\left(\int x(x-1){\mathrm{e}}^{-{\displaystyle \int}\,\frac{\mathrm{d}x}{x-1}}\mathrm{d}x+C_1\right)=(x-1)\left(\dfrac{x^2}{2}+C_1\right)\)</span>.</div></div>
+<div class="subflow">
+<div class="para">进而<span class="math">\(\displaystyle y&#x27;=(x-1)\left(\dfrac{x^2}{2}+C_1\right)\Rightarrow y=\int(x-1)\left(\dfrac{x^2}{2}+C_1\right)\mathrm{d}x=\dfrac{x^4}{8}-\dfrac{x^3}{6}+\dfrac{C_1}{2}x^2-C_1x+C_2\)</span>.</div>
+<div class="para">代入初值解得<span class="math">\(C_1=-3\)</span>，<span class="math">\(C_2=\dfrac{1}{3}\)</span>，故特解为<span class="math">\(y=\dfrac{1}{24}(3x^4-4x^3-36x^2+72x+8)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content">令<span class="math">\(u=y&#x27;&#x27;\)</span>，<span class="math">\(y&#x27;&#x27;&#x27;=u&#x27;\)</span>，从而<span class="math">\((x-1)u&#x27;-u=0\Rightarrow u&#x27;-\dfrac{u}{x-1}=0\Rightarrow u=C_1{\mathrm{e}}^{{\displaystyle \int}\,\frac{\mathrm{d}x}{x-1}}=C_1(x-1)\)</span>，进而</div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(\displaystyle y&#x27;&#x27;=C_1(x-1)\Rightarrow y&#x27;=\int C_1(x-1)\mathrm{d}x=\dfrac{C_1}{2}x^2-C_1x+C_2\)</span>；同理可得<span class="math">\(y=\dfrac{C_1}{6}x^3-\dfrac{C_1}{2}x^2+C_2x+C_3\)</span>.</div>
+<div class="para">由初值可解得<span class="math">\(C_1=1\)</span>，<span class="math">\(C_2=1\)</span>，<span class="math">\(C_3=\dfrac{2}{3}\)</span>，故特解为<span class="math">\(y=\dfrac{1}{6}(x^3-3x^2+6x+4)\)</span>.</div>
+</div>
+
+</div></details></article><article class="exercise" id="exam-3"><header class="question"><a class="question-number" href="#exam-3" aria-label="链接到本题"><span class="math">\(^{*}\)</span>3</a><div class="question-text">设 <span class="math">\(\varphi(x)\)</span> 为方程 <span class="math">\(y&#x27;&#x27;+k^{2}y=f(x)\)</span> 的解，其中 <span class="math">\(k\)</span> 为常数，函数 <span class="math">\(f(x)\)</span> 在 <span class="math">\(0\le x&lt;+\infty\)</span> 连续，证明</div></header>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">当 <span class="math">\(k\ne 0\)</span> 时，能够选取常数 <span class="math">\(C_{1},C_{2}\)</span>，使得
+<div class="display-math">\[\varphi(x)=C_{1}\cos kx+\frac{C_{2}}{k}\sin kx+\frac{1}{k}\int_{0}^{x}\sin k(x-s)\cdot f(s)\mathrm{d}s,\qquad 0\le x&lt;+\infty\mbox{；}\]</div></div></div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">当 <span class="math">\(k=0\)</span> 时，方程的通解可以表示为
+<div class="display-math">\[y=C_{1}+C_{2}x+\int_{0}^{x}(x-s)f(s)\mathrm{d}s\quad(0\le x&lt;+\infty)\mbox{，}\]</div>
+其中 <span class="math">\(C_{1},C_{2}\)</span> 为任意常数.</div></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 抽象函数的 CLDE 并不适合用算子法，还是从更本质上的常数变易法考察较为合适.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">方程为二阶常系数线性微分方程. 特征方程<span class="math">\(r^2+k^2=0\)</span>.</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">当<span class="math">\(k\neq0\)</span>时，有特征根<span class="math">\(r_{1,2}=\pm ki\)</span>，利用常数变易法，此时齐次通解为<span class="math">\(y_p(x)=C_1(x)\cos kx+C_2(x)\sin kx\)</span>.</div></div>
+<div class="subflow">
+<div class="para">则该通解满足方程组</div>
+<div class="display-math">\[\begin{cases}C_1&#x27;(x)\cos kx+C_2&#x27;(x)\sin kx=0\\-kC_1&#x27;(x)\sin kx+kC_2&#x27;(x)\cos kx=f(x)\end{cases}\]</div>
+<div class="para">解得</div>
+<div class="display-math">\[C_1&#x27;(x)=-\dfrac{1}{k}f(x)\sin kx,\ C_2&#x27;(x)=\dfrac{1}{k}f(x)\cos kx.\]</div>
+<div class="para">分别积分，得到</div>
+<div class="display-math">\[C_1(x)=-\dfrac{1}{k}\int_0^xf(s)\sin ks\,\mathrm{d}s,\ C_2(x)=\dfrac{1}{k}\int_0^xf(s)\cos ks\,\mathrm{d}s.\]</div>
+<div class="para">上式代入非齐次方程，并进行和差化积，从而得到</div>
+<div class="display-math">\[\varphi(x)=C_1\cos kx+\dfrac{C_2}{k}\sin kx+\dfrac{1}{k}\int_0^xf(s)\sin k(x-s)\mathrm{d}s.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">当<span class="math">\(k=0\)</span>时，同理由常数变易法易知，齐次通解为<span class="math">\(y_h(x)=C_1(x)+xC_2(x)\)</span>，并满足方程组</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{cases}C_1&#x27;(x)+xC_2&#x27;(x)=0\\C_2&#x27;(x)=f(x)\end{cases}\]</div>
+<div class="para">积分之，得到</div>
+<div class="display-math">\[C_1(x)=-\int_0^xsf(s)\mathrm{d}s,\ C_2(x)=\int_0^xf(s)\mathrm{d}s.\]</div>
+<div class="para">上式代入非齐次方程，容易得到特解</div>
+<div class="display-math">\[y_p(x)=\int_0^x(x-s)f(s)\mathrm{d}s.\]</div>
+<div class="para">选取常数<span class="math">\(C_1\)</span>，<span class="math">\(C_2\)</span>，那么非齐次方程的通解为</div>
+<div class="display-math">\[y=C_1+C_2x+\int_0^x(x-s)f(s)\mathrm{d}s.\]</div>
+<br>
+</div>
+<aside class="conclusion" id="supp-93"><div class="conclusion-head"><h3>补充结论 93：矩阵与行列式的求导法则</h3><a class="back-to-loc" href="conclusions.html#loc-93">返回目录</a></div><div class="conclusion-body">
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 说实话，这个补充结论在高数课程、甚至是线性代数课程都不会涉及到，然而这个部分的内容在后续的运筹学和机器学习课程中常会见到，但是鲜有授课教师说明矩阵的求导法则，都默认大家会了，因此这里作一个补充.</div></div>
+<div class="para"><span class="gsqbblue">1. 对于向量变元的实值标量函数</span></div>
+<div class="display-math">\[f(\boldsymbol{x}),\ \boldsymbol{x}=[x_1,x_2,\cdots,x_n]^T\]</div>
+<div class="para">我们规定梯度向量为</div>
+<div class="display-math">\[\nabla_xf(\boldsymbol{x})=\dfrac{\partial f(\boldsymbol{x})}{\partial\boldsymbol{x}}=\left[\dfrac{\partial f}{\partial x_1},\dfrac{\partial f}{\partial x_2},\cdots,\dfrac{\partial f}{\partial x_n}\right]^T.\]</div>
+<div class="para">我们不加证明地给出下面的法则，实际上与多元函数的求导法则是完全类似的.</div>
+
+<div class="para">1.1. 常数求导：<span class="math">\(\dfrac{\partial c}{\partial x}=\boldsymbol{0}_{n\times1}\)</span>. 这里<span class="math">\(c\)</span>为常数.</div>
+<div class="para">1.2. 线性法则：<span class="math">\(\dfrac{\partial[c_1f(\boldsymbol{x})+c_2f(\boldsymbol{x})]}{\partial\boldsymbol{x}}=c_1\dfrac{\partial f(\boldsymbol{x})}{\partial\boldsymbol{x}}+c_2\dfrac{\partial f(\boldsymbol{x})}{\partial\boldsymbol{x}}\)</span>. 这里<span class="math">\(c_1,c_2\)</span>为常数.</div>
+<div class="para">1.3. 乘法法则：<span class="math">\(\dfrac{\partial[f(\boldsymbol{x})g(\boldsymbol{x})]}{\partial\boldsymbol{x}}=\dfrac{\partial[f(\boldsymbol{x})]}{\partial\boldsymbol{x}}g(\boldsymbol{x})+\dfrac{\partial[g(\boldsymbol{x})]}{\partial\boldsymbol{x}}f(\boldsymbol{x}).\)</span></div>
+<div class="para">1.4. 除法法则：<span class="math">\(\dfrac{\partial}{\partial x}\left[\dfrac{f(x)}{g(x)}\right]=\dfrac{\frac{\partial f(x)}{\partial x}g(x)-\frac{\partial g(x)}{\partial x}f(x)}{g^2(x)}\)</span>. 这里<span class="math">\(g(x)\neq0\)</span>.</div>
+<div class="para">1.5. <span class="math">\(\dfrac{\partial(\boldsymbol{x}^T\boldsymbol{a})}{\partial\boldsymbol{x}}=\dfrac{\partial(\boldsymbol{a}^T\boldsymbol{x})}{\partial\boldsymbol{x}}=\boldsymbol{a}.\)</span></div>
+<div class="para">1.6. <span class="math">\(\dfrac{\partial(\boldsymbol{x}^T\boldsymbol{x})}{\partial\boldsymbol{x}}=2\boldsymbol{x}.\)</span></div>
+<div class="para">1.7. <span class="math">\(\dfrac{\partial(\boldsymbol{x}^T\boldsymbol{A}\boldsymbol{x})}{\partial\boldsymbol{x}}=\boldsymbol{A}\boldsymbol{x}+\boldsymbol{A}^T\boldsymbol{x}.\)</span> 其中，<span class="math">\(\boldsymbol{A}_{n\times n}\)</span>是常数矩阵.</div>
+<div class="para">1.8. <span class="math">\(\dfrac{\partial(\boldsymbol{a}^T\boldsymbol{x}\boldsymbol{x}^T\boldsymbol{b})}{\partial\boldsymbol{x}}=\boldsymbol{a}\boldsymbol{b}^T\boldsymbol{x}+\boldsymbol{b}\boldsymbol{a}^T\boldsymbol{x}\)</span>. 其中，<span class="math">\(\boldsymbol{a},\boldsymbol{b}\)</span>为常数向量，即<span class="math">\(\boldsymbol{a}=(a_1,\cdots,a_n)^T\)</span>，<span class="math">\(\boldsymbol{b}=(b_1,\cdots,b_n)^T\)</span>.</div>
+
+<div class="para"><span class="gsqbblue">2. 对于矩阵变元的实值标量函数</span></div>
+<div class="display-math">\[f(\boldsymbol{X}),\ \boldsymbol{X}_{m\times n}=(x_{ij})_{i=1,j=1}^{m,n}.\]</div>
+<div class="display-math">\[\nabla_xf(\boldsymbol{X})=\dfrac{\partial f(\boldsymbol{X})}{\partial\boldsymbol{X}_{m\times n}}=\begin{bmatrix}\dfrac{\partial f}{\partial x_{11}}&amp;\dfrac{\partial f}{\partial x_{12}}&amp;\cdots&amp;\dfrac{\partial f}{\partial x_{1n}}\\\dfrac{\partial f}{\partial x_{21}}&amp;\dfrac{\partial f}{\partial x_{22}}&amp;\cdots&amp;\dfrac{\partial f}{\partial x_{2n}}\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\\dfrac{\partial f}{\partial x_{m1}}&amp;\dfrac{\partial f}{\partial x_{m2}}&amp;\cdots&amp;\dfrac{\partial f}{\partial x_{mn}}\end{bmatrix}_{m\times n}\]</div>
+<div class="para">我们有如下的运算法则，证明从略.</div>
+
+<div class="para">2.1. 常数求导：<span class="math">\(\dfrac{\partial c}{\partial\boldsymbol{X}}=\boldsymbol{0}_{m\times n}\)</span>. 这里<span class="math">\(c\)</span>为常数.</div>
+<div class="para">2.2. 线性法则：<span class="math">\(\dfrac{\partial[c_1f(\boldsymbol{X})+c_2f(\boldsymbol{X})]}{\partial\boldsymbol{X}}=c_1\dfrac{\partial f(\boldsymbol{X})}{\partial\boldsymbol{X}}+c_2\dfrac{\partial f(\boldsymbol{X})}{\partial\boldsymbol{X}}\)</span>. 这里<span class="math">\(c_1,c_2\)</span>为常数.</div>
+<div class="para">2.3. 乘法法则：<span class="math">\(\dfrac{\partial[f(\boldsymbol{X})g(\boldsymbol{X})]}{\partial\boldsymbol{X}}=\dfrac{\partial[f(\boldsymbol{X})]}{\partial\boldsymbol{X}}g(\boldsymbol{X})+\dfrac{\partial[g(\boldsymbol{X})]}{\partial\boldsymbol{X}}f(\boldsymbol{X}).\)</span></div>
+<div class="para">2.4. 除法法则：<span class="math">\(\dfrac{\partial}{\partial\boldsymbol{X}}\left[\dfrac{f(\boldsymbol{X})}{g(\boldsymbol{X})}\right]=\dfrac{\frac{\partial f(\boldsymbol{X})}{\partial\boldsymbol{X}}g(\boldsymbol{X})-\frac{\partial g(\boldsymbol{X})}{\partial\boldsymbol{X}}f(\boldsymbol{X})}{g^2(\boldsymbol{X})}\)</span>. 这里<span class="math">\(g(x)\neq0\)</span>.</div>
+<div class="para">2.5. <span class="math">\(\dfrac{\partial(\boldsymbol{a}^T\boldsymbol{X}\boldsymbol{b})}{\partial\boldsymbol{X}}=\boldsymbol{a}\boldsymbol{b}^T\)</span>. 其中，<span class="math">\(\boldsymbol{a}_{m\times1},\boldsymbol{b}_{n\times1}\)</span>为常数向量.</div>
+<div class="para">2.6. <span class="math">\(\dfrac{\partial(\boldsymbol{a}^T\boldsymbol{X}^T\boldsymbol{b})}{\partial\boldsymbol{X}}=\boldsymbol{b}\boldsymbol{a}^T\)</span>. 其中，<span class="math">\(\boldsymbol{a}_{m\times1},\boldsymbol{b}_{n\times1}\)</span>为常数向量.</div>
+<div class="para">2.7. <span class="math">\(\dfrac{\partial(\boldsymbol{a}^T\boldsymbol{X}\boldsymbol{X}^T\boldsymbol{b})}{\partial\boldsymbol{X}}=\boldsymbol{a}\boldsymbol{b}^T\boldsymbol{X}+\boldsymbol{b}\boldsymbol{a}^T\boldsymbol{X}\)</span>. 其中，<span class="math">\(\boldsymbol{a}_{m\times1},\boldsymbol{b}_{m\times1}\)</span>为常数向量.</div>
+<div class="para">2.8. <span class="math">\(\dfrac{\partial(\boldsymbol{a}^T\boldsymbol{X}^T\boldsymbol{X}\boldsymbol{b})}{\partial\boldsymbol{X}}=\boldsymbol{X}\boldsymbol{b}\boldsymbol{a}^T+\boldsymbol{X}\boldsymbol{a}\boldsymbol{b}^T\)</span>. 其中，<span class="math">\(\boldsymbol{a}_{n\times1}\)</span>，<span class="math">\(\boldsymbol{b}_{n\times1}\)</span>为常数向量.</div>
+
+<div class="para">实际上，上述求导法则记忆起来是比较容易的，在多元函数的基础上，注意矩阵与向量乘法的维度问题和乘法的顺序即可，而对于向量和矩阵的微分法则，这里注意顺序和维度，仿照上述法则书写即可，不再赘述.</div>
+<div class="para">此外，对于<span class="math">\(\boldsymbol{X}\)</span>的逆矩阵，我们有</div>
+<div class="display-math">\[\dfrac{\mathrm{d}\boldsymbol{X}^{-1}}{\mathrm{d}x}=-\boldsymbol{X}^{-1}\dfrac{\mathrm{d}\boldsymbol{X}}{\mathrm{d}x}\boldsymbol{X}^{-1}.\]</div>
+<div class="para"><span class="gsqbblue">3. 行列式的求导法则</span></div>
+<div class="para">设<span class="math">\(\boldsymbol{A}=[a(t)]_{i=1,j=1}^{n,n}\)</span>，则</div>
+<div class="display-math">\[\dfrac{\mathrm{d}}{\mathrm{d}t}(\det\boldsymbol{A})=\sum_{k=1}^n\begin{vmatrix}a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n}\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\\dfrac{\mathrm{d}a_{k1}}{\mathrm{d}t}&amp;\dfrac{\mathrm{d}a_{k2}}{\mathrm{d}t}&amp;\cdots&amp;\dfrac{\mathrm{d}a_{kn}}{\mathrm{d}t}\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}\end{vmatrix}=\det\boldsymbol{A}\operatorname{tr}\left(\boldsymbol{A}^{-1}\dfrac{\mathrm{d}\boldsymbol{A}}{\mathrm{d}t}\right).\]</div>
+<div class="para">这个性质在接下来的一题中会用到. 简单来说就是，求导时遍历行列式的每一行，每次只求导该行，再相加.</div>
+</div></aside>
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+
+<article class="exercise" id="exam-4"><header class="question"><a class="question-number" href="#exam-4" aria-label="链接到本题"><span class="math">\(^{*}\)</span>4</a><div class="question-text">设 <span class="math">\(y_{i}(x)(i=1,2,\cdots,n)\)</span> 是齐次线性方程
+<div class="display-math">\[\frac{\mathrm{d}^{n}y}{\mathrm{d}x^{n}}+a_{1}(x)\frac{\mathrm{d}^{n-1}y}{\mathrm{d}x^{n-1}}+\cdots+a_{n-1}(x)\frac{\mathrm{d}y}{\mathrm{d}x}+a_{n}(x)y=0\]</div>的任意 <span class="math">\(n\)</span> 个解，它们构成的朗斯基行列式为 <span class="math">\(W(x)\)</span>，试证明 <span class="math">\(W(x)\)</span> 满足一阶线性方程 <span class="math">\(\dm{W&#x27;(x)+a_{1}(x)W=0}\)</span>，因而有 <span class="math">\(W(x)=W(x_{0})\mathrm{e}^{-{\displaystyle \int_{x_{0}}^{x}}\,a_{1}(s)\mathrm{d}s}\)</span> <span class="math">\(x_{0},x\in(a,b)\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">这实际上是刘维尔公式. 由于<span class="math">\(y_i(x)\)</span>是齐次线性微分方程的任意<span class="math">\(n\)</span>个解，所以满足方程组</div>
+
+<div class="display-math">\[\begin{cases}y_1^{(n)}+a_1(x)y_1^{(n-1)}+\cdots+a_n(x)y_1=0\\\cdots\\y_n^{(n)}+a_1(x)y_n^{(n-1)}+\cdots+a_n(x)y_n=0\end{cases}.\]</div>
+<div class="para">由行列式求导法则可知，</div>
+<div class="display-math">\[W&#x27;(x)=\sum_{k=1}^n\begin{vmatrix}y_1&amp;y_2&amp;\cdots&amp;y_n\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\\dfrac{\mathrm{d}y_1^{(k)}}{\mathrm{d}x}&amp;\dfrac{\mathrm{d}y_2^{(k)}}{\mathrm{d}x}&amp;\cdots&amp;\dfrac{\mathrm{d}y_n^{(k)}}{\mathrm{d}x}\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\y_1^{(n)}&amp;y_2^{(n)}&amp;\cdots&amp;y_n^{(n)}\end{vmatrix}=\begin{vmatrix}y_1&amp;y_2&amp;\cdots&amp;y_n\\y_1&#x27;&amp;y_2&#x27;&amp;\cdots&amp;y_n&#x27;\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\y_1^{(n-2)}&amp;y_2^{(n-2)}&amp;\cdots&amp;y_n^{(n-2)}\\y_1^{(n)}&amp;y_2^{(n)}&amp;\cdots&amp;y_n^{(n)}\end{vmatrix}.\]</div>
+<div class="para">将<span class="math">\(W&#x27;(x)\)</span>中的第<span class="math">\(k\)</span>行都乘以<span class="math">\(a_{n-k+1}(x)\)</span>加到最后一行，则</div>
+<div class="display-math">\[W&#x27;(x)=\begin{vmatrix}y_1&amp;y_2&amp;\cdots&amp;y_n\\y_1&#x27;&amp;y_2&#x27;&amp;\cdots&amp;y_n&#x27;\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\y_1^{(n-2)}&amp;y_2^{(n-2)}&amp;\cdots&amp;y_n^{(n-2)}\\y_1^{(n-1)}&amp;y_2^{(n-1)}&amp;\cdots&amp;y_n^{(n-1)}\end{vmatrix}[-a_1(x)]=-a_1(x)W(x).\]</div>
+<div class="para">即<span class="math">\(W&#x27;(x)+a_1(x)W(x)=0\)</span>，则有<span class="math">\(\dfrac{\mathrm{d}W(x)}{W(x)}=-a_1(x)\mathrm{d}x\)</span>，积分得</div>
+<div class="display-math">\[\ln|W(x)|-\ln|W(x_0)|=-\int_{x_0}^xa_1(s)\mathrm{d}s\Rightarrow W(x)=W(x_0)\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\},\ x\in(a,b).\]</div>
+
+
+
+</div></details></article><article class="exercise" id="exam-5"><header class="question"><a class="question-number" href="#exam-5" aria-label="链接到本题"><span class="math">\(^{*}\)</span>5</a><div class="question-text">设 <span class="math">\(y_{1}(x)\ne 0\)</span> 是二阶齐次线性方程 <span class="math">\(y&#x27;&#x27;(x)+a_{1}(x)y&#x27;(x)+a_{2}(x)y=0\)</span> 的解，<span class="math">\(a_{1}(x),a_{2}(x)\)</span> 在区间 <span class="math">\([a,b]\)</span> 连续，试证</div></header>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(y_{2}(x)\)</span> 为方程解的充分必要条件是 <span class="math">\(\dm{W&#x27;[y_{1},y_{2}]+a_{1}W[y_{1},y_{2}]=0}\)</span>；</div></div></li></ol>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">方程的通解可以表示为
+<div class="display-math">\[y=y_{1}\left[C_{1}\int\frac{1}{y_{1}^{2}}\exp\left(-\int_{x_{0}}^{x}a_{1}(s)\mathrm{d}s\right)\mathrm{d}x+C_{2}\right]\mbox{，}\]</div>
+其中 <span class="math">\(C_{1},C_{2}\)</span> 为任意常数，<span class="math">\(x_{0},x\in[a,b]\)</span>.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub sub-disp"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]&amp;W&#x27;[y_1,y_2]+a_1W[y_1,y_2]=0\\&amp;\Leftrightarrow y_1y_2&#x27;&#x27;-y_1&#x27;&#x27;y_2+a_1y_1y_2&#x27;-a_1y_1&#x27;y_2=0\\&amp;\Leftrightarrow y_1y_2&#x27;&#x27;-y_1&#x27;&#x27;y_2+a_1y_1y_2&#x27;-a_1y_1&#x27;y_2+a_2y_1y_2-a_2y_1y_2=0\\&amp;\Leftrightarrow y_1(y_2&#x27;&#x27;+a_1y_2&#x27;+a_2y_2)=0\\&amp;\Leftrightarrow y_2&#x27;&#x27;+a_1y_2&#x27;+a_2y_2=0\ (y_1\neq0).\end{aligned}\]</div></div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">由本节<span class="math">\(T_4\)</span>的刘维尔公式可得，</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{vmatrix}y_1&amp;y_2\\y_1&#x27;&amp;y_2&#x27;\end{vmatrix}=W(x_0)\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}\Rightarrow y_1y_2&#x27;-y_1&#x27;y_2=W(x_0)\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}.\]</div>
+<div class="para">上式两边乘以<span class="math">\(\dfrac{1}{y_1^2}\)</span>，得到<span class="math">\(\displaystyle \dfrac{\mathrm{d}}{\mathrm{d}x}\left(\dfrac{y_2}{y_1}\right)=\dfrac{W(x_0)}{y_1^2}\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}\)</span>，于是</div>
+<div class="display-math">\[\dfrac{y_2}{y_1}=C_1\int\dfrac{1}{y_1^2}\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}\mathrm{d}x+C_2\Rightarrow y_2=\left[C_1\int\dfrac{1}{y_1^2}\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}\mathrm{d}x+C_2\right]y_1.\]</div>
+<div class="para">取<span class="math">\(C_1=1\)</span>，<span class="math">\(C_2=0\)</span>，得到<span class="math">\(\displaystyle y_2=y_1\int\dfrac{1}{y_1^2}\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}\mathrm{d}x\)</span>.</div>
+<div class="para">此时<span class="math">\(\displaystyle W(x)=\begin{vmatrix}y_1&amp;y_2\\y_1&#x27;&amp;y_2&#x27;\end{vmatrix}=\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}\neq0\)</span>，因此方程的通解为</div>
+<div class="display-math">\[y=y_1\left[C_1\int\dfrac{1}{y_1^2}\exp\left\{-\int_{x_0}^xa_1(s)\mathrm{d}s\right\}\mathrm{d}x+C_2\right].\]</div>
+</div>
+
+</div></details></article><nav class="adjacent"><a href="xiti10-8.html">← 上一节</a></nav></div></main>
+  </div>
+<script src="../math.js" data-math-mode="reader"></script><script src="../dock.js"></script></body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 8-4 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+<!-- local-study:begin --><link rel="stylesheet" href="study-dock.css"><!-- local-study:end --><link rel="stylesheet" href="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.js?v=e94d60a381"></script><meta name="robots" content="noindex, nofollow"></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        <a href="calculus-exercises-a4.pdf" target="_blank" rel="noopener">在线 PDF</a>
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter"><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter" open><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html" aria-current="page">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 8 章 重积分</p><h1>习题 8-4</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 7 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">本节介绍了重积分的应用. 实际上本节内容并不会考的很难，而且物理应用考试也像上册一样大概率不会考，把公式记住就可以了. 本节中介绍的曲面面积、曲线长度等内容在下一章有介绍，这里为了大家方便记忆并且形成直观体系，这里一并给出，后续不再赘述.</div></div></section>
+
+<br>
+<aside class="conclusion" id="supp-72"><div class="conclusion-head"><h3>补充结论 72：重积分与线面积分应用总结</h3><a class="back-to-loc" href="conclusions.html#loc-72">返回目录</a></div><div class="conclusion-body">
+<div class="para"><span class="gsqblue"><strong class="textbf">1. 几何特征与转动惯量</strong></span></div>
+<div class="para">下表中的<span class="math">\(\rho(x,y,z)\)</span>为密度函数. 特别地，当<span class="math">\(\rho=1\)</span>时，质心即为形心.</div>
+<div class="para">转动惯量的计算公式为：<span class="math">\(\mathrm{d}I=l^2\mathrm{d}m\)</span>. 其中，<span class="math">\(l\)</span>是质量微元<span class="math">\(\mathrm{d}m\)</span>到转轴的距离.</div>
+<div class="table-scroll"><div class="table-inner"><table><tbody><tr><td>
+ </td><td> <strong class="gsqtablelabel">平面</strong> </td><td> <strong class="gsqtablelabel">空间体</strong> </td><td> <strong class="gsqtablelabel">曲线</strong> </td><td> <strong class="gsqtablelabel">曲面</strong></td></tr><tr><td>
+度量 </td><td> 面积<span class="math">\(\displaystyle S=\iint_D\mathrm{d}\sigma\)</span> </td><td> 体积<span class="math">\(\displaystyle V=\iiint_\Omega\mathrm{d}v\)</span> </td><td> 弧长<span class="math">\(\displaystyle L=\int_C\mathrm{d}s\)</span> </td><td> 面积<span class="math">\(\displaystyle S=\iint_\Sigma\mathrm{d}S\)</span></td></tr><tr><td>
+质量 </td><td> <span class="math">\(\displaystyle m=\iint_D\rho(x,y)\mathrm{d}\sigma\)</span> </td><td> <span class="math">\(\displaystyle m=\iiint_\Omega\rho(x,y,z)\mathrm{d}v\)</span> </td><td> <span class="math">\(\displaystyle m=\int_C\rho(x,y,z)\mathrm{d}s\)</span> </td><td> <span class="math">\(\displaystyle m=\iint_\Sigma\rho(x,y,z)\mathrm{d}S\)</span></td></tr><tr><td>
+质心 </td><td> <div class="formulaentry"><span class="math">\(\bar{x}=\dfrac{{\displaystyle \iint_D}\,x\rho(x,y)\mathrm{d}\sigma}{m}\)</span><br><span class="math">\(\bar{y}=\dfrac{{\displaystyle \iint_D}\,y\rho(x,y)\mathrm{d}\sigma}{m}\)</span></div> </td><td> <div class="formulaentry"><span class="math">\(\bar{x}=\dfrac{{\displaystyle \iiint_\Omega}\, x\rho(x,y,z)\mathrm{d}v}{m}\)</span><br><span class="math">\(\bar{y}=\dfrac{{\displaystyle \iiint_\Omega}\, y\rho(x,y,z)\mathrm{d}v}{m}\)</span><br><span class="math">\(\bar{z}=\dfrac{{\displaystyle \iiint_\Omega}\, z\rho(x,y,z)\mathrm{d}v}{m}\)</span></div> </td><td> <div class="formulaentry"><span class="math">\(\bar{x}=\dfrac{{\displaystyle \int_C}\,x\rho(x,y,z)\mathrm{d}s}{m}\)</span><br><span class="math">\(\bar{y}=\dfrac{{\displaystyle \int_C}\,y\rho(x,y,z)\mathrm{d}s}{m}\)</span><br><span class="math">\(\bar{z}=\dfrac{{\displaystyle \int_C}\,z\rho(x,y,z)\mathrm{d}s}{m}\)</span></div> </td><td> <div class="formulaentry"><span class="math">\(\bar{x}=\dfrac{{\displaystyle \iint_\Sigma}\, x\rho(x,y,z)\mathrm{d}S}{m}\)</span><br><span class="math">\(\bar{y}=\dfrac{{\displaystyle \iint_\Sigma}\, y\rho(x,y,z)\mathrm{d}S}{m}\)</span><br><span class="math">\(\bar{z}=\dfrac{{\displaystyle \iint_\Sigma}\, z\rho(x,y,z)\mathrm{d}S}{m}\)</span></div></td></tr><tr><td>
+转动惯量 </td><td> <div class="formulaentry"><span class="math">\(\displaystyle I_x=\iint_Dy^2\rho(x,y)\mathrm{d}\sigma\)</span><br><span class="math">\(\displaystyle I_y=\iint_Dx^2\rho(x,y)\mathrm{d}\sigma\)</span></div> </td><td> <div class="formulaentry"><span class="math">\(\displaystyle I_x=\iiint_\Omega(y^2+z^2)\rho(x,y,z)\mathrm{d}v\)</span><br><span class="math">\(\displaystyle I_y=\iiint_\Omega(x^2+z^2)\rho(x,y,z)\mathrm{d}v\)</span><br><span class="math">\(\displaystyle I_z=\iiint_\Omega(x^2+y^2)\rho(x,y,z)\mathrm{d}v\)</span></div> </td><td> <div class="formulaentry"><span class="math">\(\displaystyle I_x=\int_C(y^2+z^2)\rho(x,y,z)\mathrm{d}s\)</span><br><span class="math">\(\displaystyle I_y=\int_C(x^2+z^2)\rho(x,y,z)\mathrm{d}s\)</span><br><span class="math">\(\displaystyle I_z=\int_C(x^2+y^2)\rho(x,y,z)\mathrm{d}s\)</span></div> </td><td> <div class="formulaentry"><span class="math">\(\displaystyle I_x=\iint_\Sigma(y^2+z^2)\rho(x,y,z)\mathrm{d}S\)</span><br><span class="math">\(\displaystyle I_y=\iint_\Sigma(x^2+z^2)\rho(x,y,z)\mathrm{d}S\)</span><br><span class="math">\(\displaystyle I_z=\iint_\Sigma(x^2+y^2)\rho(x,y,z)\mathrm{d}S\)</span></div></td></tr></tbody></table></div></div>
+<div class="para">这里需要大家掌握弧微分<span class="math">\(\mathrm{d}s\)</span>和曲面微元<span class="math">\(\mathrm{d}S\)</span>的具体求法，这个第九章还会用到，建议现在就掌握牢固.</div>
+<div class="para">弧微分我们在上册定积分应用计算弧长中就接触过.</div>
+<div class="display-math">\[\mathrm{d}s=\sqrt{1+y_x^2}\mathrm{d}x=\sqrt{1+x_y^2}\mathrm{d}y=\sqrt{x_t^2+y_t^2}\mathrm{d}t=\sqrt{\rho^2+\rho&#x27;^2}\mathrm{d}\theta\]</div>
+<div class="para">对于曲面微元，以显式方程<span class="math">\(z=z(x,y)\)</span>，<span class="math">\(y=y(x,z)\)</span>，<span class="math">\(x=x(y,z)\)</span>给出的曲面居多.</div>
+<div class="display-math">\[\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\sqrt{1+y_x^2+y_z^2}\mathrm{d}z\mathrm{d}x=\sqrt{1+x_y^2+x_z^2}\mathrm{d}y\mathrm{d}z\]</div>
+<div class="para">实际上，曲面也可以用含2个参数的参数方程表示，但不属于考试范畴，我们在第九章的<a class="supp-ref" href="xiti9-2.html#supp-80">补充结论 80</a> 中再补充这方面的结论.</div>
+<div class="para">其实不用把上面这个表全都背下来，很容易注意到这几个特征的计算不同之处就在于几何体的形状. 平面用二重积分、空间体用三重积分、曲线用第一型曲线积分、曲面用第一型曲面积分. 我们不妨把这四类积分都统一记作<span class="math">\(\dm{\int_X\mathrm{d}\varepsilon}\)</span>，其中<span class="math">\(X\)</span>为积分域，<span class="math">\(\mathrm{d}\varepsilon\)</span>为积分微元，并记密度函数为<span class="math">\(\rho\)</span>，那么上述公式可以“封装”为：</div>
+
+<div class="display-math">\[A=\int_X\mathrm{d}\varepsilon,\ m=\int_X\rho\mathrm{d}\varepsilon,\ \bar{u}=\frac{{\displaystyle \int_X}\,\rho\cdot u\mathrm{d}\varepsilon}{m},\ I_l=\int_Xl^2\cdot\rho\mathrm{d}\varepsilon.\]</div>
+
+<div class="para">这样就好记多了. 具体的题目中，<span class="math">\(X\)</span>属于何几何体，就用对应的积分计算即可，希望大家把注意力放在公式的原理而非具体的计算细节上. 至于上述的曲线积分何曲面积分如何计算，下一章就会学到，届时大家需要关注的主要矛盾是积分微元<span class="math">\(\mathrm{d}s\)</span>，<span class="math">\(\mathrm{d}S\)</span>的计算方法.</div>
+<div class="para"><span class="gsqblue"><strong class="textbf">2. 引力</strong></span></div>
+<div class="para"><span class="gsqred">引力问题考试大概率不会出现，若没空也不想研究那就不用看了.</span></div>
+<div class="para">我们记引力为<span class="math">\(\mathbf{F}\)</span>. 由万有引力定律，取几何体<span class="math">\(X\)</span>的质量微元<span class="math">\(\rho\mathrm{d}\varepsilon\)</span>，其对质量为<span class="math">\(m\)</span>的质点<span class="math">\(P_0\)</span>的万有引力微元为</div>
+
+<div class="display-math">\[\mathrm{d}\mathbf{F}=G\frac{m\rho\mathrm{d}\varepsilon}{r^2}\hat{\mathbf{r}}\]</div>
+
+<div class="para">在几何体<span class="math">\(X\)</span>上对引力微元积分，就得到了万有引力.</div>
+<div class="display-math">\[\mathbf{F}=\int_XG\frac{m\rho}{r^2}\mathrm{d}\varepsilon\hat{\mathbf{r}}\]</div>
+<div class="para">这里<span class="math">\(\hat{r}\)</span>为向径，也就是引力的方向.</div>
+<div class="para">若选取笛卡尔坐标系，不妨设<span class="math">\(P(x,y,z)\)</span>，<span class="math">\(P_0(x_0,y_0,z_0)\)</span>，则</div>
+<div class="display-math">\[\hat{\mathbf{r}}=\frac{\overrightarrow{P_0P}}{\left|\overrightarrow{P_0P}\right|}=\frac{1}{r}\left\{x-x_0,y-y_0,z-z_0\right\}\]</div>
+<div class="para">这里<span class="math">\(r=\sqrt{(x-x_0)^2+(y-y_0)^2+(z-z_0)^2}\)</span>.</div>
+<div class="para">那么引力在三个坐标轴上的对应分量为</div>
+<div class="display-math">\[F_x=\int_XG\frac{m(x-x_0)\rho}{r^3}\mathrm{d}\varepsilon,\ F_y=\int_XG\frac{m(y-y_0)\rho}{r^3}\mathrm{d}\varepsilon,\ F_z=\int_XG\frac{m(z-z_0)\rho}{r^3}\mathrm{d}\varepsilon.\]</div>
+</div></aside>
+<br>
+<aside class="conclusion" id="supp-73"><div class="conclusion-head"><h3>补充结论 73：一般旋转体体积与表面积的计算</h3><a class="back-to-loc" href="conclusions.html#loc-73">返回目录</a></div><div class="conclusion-body">
+<div class="para">在上册中，我们只接触到了绕<span class="math">\(x,y\)</span>轴的旋转体体积的计算方法，在学习二重积分与曲线积分后，我们可以利用重积分和线积分来解决<span class="gsqred">绕任意旋转轴</span>直线的旋转体体积的计算. 这里需要注意的是，下面的公式仅适用于<span class="gsqred">旋转轴不经过旋转体</span>的情形. (当然，不符合这个前提的题我目前见得也不多，总的来说这个还算通用)</div>
+<div class="para">设<span class="math">\(D\)</span>为旋转区域，<span class="math">\(C\)</span>为旋转母线，则旋转区域<span class="math">\(D\)</span>或旋转母线<span class="math">\(C\)</span>绕直线<span class="math">\(l\)</span>所生成的旋转体的体积和表面积为</div>
+
+<div class="display-math">\[V=2\pi\iint_Dr(x,y;l)\mathrm{d}\sigma,\quad S=2\pi\int_Cr(x,y;l)\mathrm{d}s\]</div>
+
+<div class="para">这里<span class="math">\(r(x,y;l)\)</span>表示旋转区域<span class="math">\(D\)</span>或旋转曲线<span class="math">\(C\)</span>上<span class="gsqred">任意一点</span><span class="math">\(P(x,y)\)</span>到旋转轴<span class="math">\(l\)</span>的距离.</div>
+</div></aside>
+<br>
+<aside class="conclusion" id="supp-74"><div class="conclusion-head"><h3>补充结论 74：古尔丁定理</h3><a class="back-to-loc" href="conclusions.html#loc-74">返回目录</a></div><div class="conclusion-body">
+<div class="para">如果旋转体的母线<span class="math">\(C\)</span>或者母线所围的区域<span class="math">\(D\)</span><span class="gsqred">容易计算出其周长和面积</span>，那么我们有更简单的旋转体体积和表面积的计算公式.</div>
+<div class="para">设<span class="math">\(r\)</span>为区域<span class="math">\(D\)</span>的<span class="gsqred">形心</span>到旋转轴的距离，我们有古尔丁定理：</div>
+
+<div class="display-math">\[V=2\pi rS,\quad S=2\pi rL\]</div>
+
+<div class="para">这里<span class="math">\(S\)</span>是旋转区域<span class="math">\(D\)</span>的面积，<span class="math">\(L\)</span>是旋转母线<span class="math">\(C\)</span>的周长.</div>
+<div class="para"><a class="supp-ref" href="xiti8-4.html#supp-73">补充结论 73</a>、<a class="supp-ref" href="xiti8-4.html#supp-74">补充结论 74</a>的内在联系和证明过程以及配套例题我在<a href="https://www.bilibili.com/video/BV1b341137xf" target="_blank" rel="noopener">BV1b341137xf</a>这个视频中有介绍过，感兴趣的同学可以自行观看，这里不再赘述.</div>
+</div></aside>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">求下列曲面的面积.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">锥面 <span class="math">\(z=\sqrt{x^{2}+y^{2}}\)</span> 被柱面 <span class="math">\(z^{2}=2x\)</span> 所割下的部分；</div></div></li><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">平面 <span class="math">\(3x+2y+z=1\)</span> 被椭圆柱面 <span class="math">\(2x^{2}+y^{2}=1\)</span> 截下的部分；</div></div></li><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content">半球面 <span class="math">\(z=\sqrt{a^{2}-x^{2}-y^{2}}\)</span> 含在圆柱面 <span class="math">\(x^{2}+y^{2}=ax\)</span> 内部的部分.</div></div></li></ol>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 注意分清楚求谁的面积和体积，“被”截曲面的方程才是面积微元中的函数.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\begin{cases}z=\sqrt{x^2+y^2}\\z^2=2x\end{cases}\Rightarrow D:x^2+y^2\leqslant2x\)</span>. 记所求曲面为<span class="math">\(\Sigma\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para">被割曲面的方程为<span class="math">\(z=\sqrt{x^2+y^2}\Rightarrow\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\sqrt{2}\mathrm{d}x\mathrm{d}y\)</span>，</div>
+</div>
+
+
+<div class="subflow">
+<div class="para">所以</div>
+<div class="display-math">\[S=\iint_\Sigma\mathrm{d}S=\iint_D\sqrt{2}\mathrm{d}x\mathrm{d}y=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{2\cos\theta}\rho\mathrm{d}\rho=\sqrt{2}\pi.\]</div>
+<figure><img loading="lazy" decoding="async" src="figures/p394_00_ac4e6e4ca0.svg" alt="图8-4-1 第1题(1)"><figcaption>图8-4-1 第1题(1)</figcaption></figure>
+</div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">由题意，<span class="math">\(D:2x^2+y^2\leqslant1\)</span>. 记所求曲面为<span class="math">\(\Sigma\)</span>.</div></div>
+<div class="subflow">
+<div class="para">被截曲面的方程为<span class="math">\(z=1-3x-2y\Rightarrow\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\sqrt{14}\mathrm{d}x\mathrm{d}y\)</span>，</div>
+<div class="para">所以</div>
+<div class="display-math">\[S=\iint_\Sigma\mathrm{d}S=\iint_D\sqrt{14}\mathrm{d}x\mathrm{d}y=\sqrt{14}\cdot\frac{1}{\sqrt{2}}\pi=\sqrt{7}\pi.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">由题意，<span class="math">\(D:x^2+y^2\leqslant ax\)</span>. 记所求曲面为<span class="math">\(\Sigma\)</span>.</div></div>
+<div class="subflow">
+<div class="para">被截曲面的方程为<span class="math">\(z=\sqrt{a^2-x^2-y^2}\)</span>，而<span class="math">\(z_x=\frac{-x}{\sqrt{a^2-x^2-y^2}}\)</span>，<span class="math">\(z_y=\frac{-y}{\sqrt{a^2-x^2-y^2}}\)</span>，</div>
+<div class="para">那么<span class="math">\(\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\mathrm{d}x\mathrm{d}y=\frac{|a|}{\sqrt{a^2-x^2-y^2}}\mathrm{d}x\mathrm{d}y\)</span>.</div>
+<div class="para">所以</div>
+<div class="display-math">\[\begin{aligned}S&amp;=\iint_\Sigma\mathrm{d}S=\iint_D\frac{|a|}{\sqrt{a^2-x^2-y^2}}\mathrm{d}x\mathrm{d}y=|a|\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{\rho}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho\\&amp;=2|a|\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{\rho}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho=|a|\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}\frac{1}{\sqrt{a^2-\rho^2}}\mathrm{d}\rho^2\\&amp;=|a|\int_0^{\frac{\pi}{2}}\left[-2\sqrt{a^2-\rho^2}\right]_0^{a\cos\theta}\mathrm{d}\theta=2a^2\int_0^{\frac{\pi}{2}}(1-\sin\theta)\mathrm{d}\theta=a^2(\pi-2).\end{aligned}\]</div>
+<figure><img loading="lazy" decoding="async" src="figures/p394_01_32dec656af-104-38-44-46.svg" alt="图8-4-2 第1题(3)"><figcaption>图8-4-2 第1题(3)</figcaption></figure>
+
+</div>
+
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">求下列平面图形或几何体的形心.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(D\)</span> 是半椭圆形闭区域 <span class="math">\(\left\{(x,y)\ |\ \frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}\le 1,\ y\ge 0\right\}\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\Omega\)</span> 由两球面 <span class="math">\(z=\sqrt{A^{2}-x^{2}-y^{2}}\)</span>，<span class="math">\(z=\sqrt{a^{2}-x^{2}-y^{2}}\ (A&gt;a&gt;0)\)</span> 和 <span class="math">\(z=0\)</span> 围成；</div></div></li><li><div class="sub"><span id="q-2-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\Omega\)</span> 由 <span class="math">\(z=x^{2}+y^{2}\)</span>，<span class="math">\(x+y=a\)</span>，<span class="math">\(x=0\)</span>，<span class="math">\(y=0\)</span>，<span class="math">\(z=0\)</span> 围成.</div></div></li></ol>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 注意对称性.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">令<span class="math">\(x=ar\cos\theta\)</span>，<span class="math">\(y=br\sin\theta\)</span>，<span class="math">\(|J|=abr\Rightarrow D&#x27;:r\leqslant1\)</span>，<span class="math">\(0\leqslant\theta\leqslant\pi\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para">那么<span class="math">\(\dm{\iint_D\mathrm{d}x\mathrm{d}y=\iint_{D&#x27;}abr\mathrm{d}r\mathrm{d}\theta=ab\int_0^{\pi}\mathrm{d}\theta\int_0^1r\mathrm{d}r=\frac{ab\pi}{2}}\)</span>.</div>
+<div class="para">由对称性可知，<span class="math">\(\bar{x}=0\)</span>，即形心在<span class="math">\(y\)</span>轴上，所以只计算<span class="math">\(\bar{y}\)</span>即可.</div>
+<div class="display-math">\[\bar{y}=\frac{{\displaystyle \iint_D}\,y\mathrm{d}x\mathrm{d}y}{{\displaystyle \iint_D}\,\mathrm{d}x\mathrm{d}y}=\frac{{\displaystyle \iint_{D&#x27;}}\,abr\cdot br\sin\theta\mathrm{d}r\mathrm{d}\theta}{\frac{ab\pi}{2}}=\frac{ab^2{\displaystyle \int_0^{\pi}}\,\sin\theta\mathrm{d}\theta{\displaystyle \int_0^1}\,r^2\mathrm{d}r}{\frac{ab\pi}{2}}=\frac{4b}{3\pi}.\]</div>
+<div class="para">故形心的坐标为<span class="math">\(\left(0,\frac{4b}{3\pi}\right)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">立体由两个同心的上半球面和<span class="math">\(xOy\)</span>面所围成，关于<span class="math">\(z\)</span>轴对称，而且是匀质的，</div></div>
+<div class="subflow">
+<div class="para">由对称性可知<span class="math">\(\bar{x}=\bar{y}=0\)</span>，即质心在<span class="math">\(z\)</span>轴上.</div>
+<div class="para">由球体积的计算公式可知，<span class="math">\(V=\frac{1}{2}\cdot\frac{4\pi}{3}(A^3-a^3)=\frac{2}{3}\pi(A^3-a^3)\)</span>.</div>
+<div class="para">那么<span class="math">\(\bar{z}=\dm{\frac{1}{V}\iiint_\Omega z\mathrm{d}v=\frac{1}{V}\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{2}}\sin\varphi\cos\varphi\mathrm{d}\varphi\int_a^Ar^3\mathrm{d}r=\frac{3(A^2+a^2)(A+a)}{8(A^2+Aa+a^2)}}\)</span>.</div>
+<div class="para">故形心的坐标为<span class="math">\(\left(0,0,\frac{3(A^2+a^2)(A+a)}{8(A^2+Aa+a^2)}\right)\)</span>.</div>
+</div>
+<div class="sub sub-disp"><span class="sub-label">(3)</span><div class="sub-content"><div class="display-math left-disp">\[\iiint_\Omega\mathrm{d}v=\int_0^a\mathrm{d}x\int_0^{a-x}\mathrm{d}y\int_0^{x^2+y^2}\mathrm{d}z=\frac{a^4}{6},\ \iiint_\Omega x\mathrm{d}v=\int_0^a\mathrm{d}x\int_0^{a-x}\mathrm{d}y\int_0^{x^2+y^2}x\mathrm{d}z=\frac{a^5}{15}.\]</div></div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(x,y\)</span>是对称轮换的，所以<span class="math">\(\displaystyle \iiint_\Omega x\mathrm{d}v=\iiint_\Omega y\mathrm{d}v=\frac{a^5}{15}\)</span>. 而<span class="math">\({\displaystyle \iiint_\Omega}\, z\mathrm{d}v=\dm{\int_0^a\mathrm{d}x\int_0^{a-x}\mathrm{d}y\int_0^{x^2+y^2}z\mathrm{d}z=\frac{7a^6}{180}}\)</span>，</div>
+<div class="para">所以<span class="math">\(\bar{x}=\bar{y}=\frac{{\displaystyle \iiint_\Omega}\, x\mathrm{d}v}{{\displaystyle \iiint_\Omega}\,\mathrm{d}v}=\frac{2}{5}a\)</span>，<span class="math">\(\bar{z}=\frac{{\displaystyle \iiint_\Omega}\, z\mathrm{d}v}{{\displaystyle \iiint_\Omega}\,\mathrm{d}v}=\frac{7}{30}a^2\)</span>.</div>
+<div class="para">故形心的坐标为<span class="math">\(\left(\frac{2}{5}a,\frac{2}{5}a,\frac{7}{30}a^2\right)\)</span>.</div>
+</div>
+
+
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">求下列密度非均匀物体的质心.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">设平面薄片所占的闭区域 <span class="math">\(D\)</span> 由抛物线 <span class="math">\(y=x^{2}\)</span> 及直线 <span class="math">\(y=x\)</span> 所围成，它在点 <span class="math">\((x,y)\)</span> 处的面密度 <span class="math">\(\rho(x,y)=x^{2}y\)</span>，求该薄片的质心；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">设球体占有闭区域 <span class="math">\(\Omega=\left\{(x,y,z)\ |\ x^{2}+y^{2}+z^{2}\le 2Rz\right\}\)</span>，它在内部各点处的密度等于该点到坐标原点的距离的平方，求该球体的质心.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 没什么技术含量，代公式 en 算就行了.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">由题意，<span class="math">\(D=\{(x,y)|y\geqslant x^2,\ y\leqslant x\}\)</span>.</div></div>
+
+<div class="subflow">
+<div class="display-math">\[m=\iint_D\rho(x,y)\mathrm{d}\sigma=\iint_Dx^2y\mathrm{d}x\mathrm{d}y=\int_0^1x^2\mathrm{d}x\int_{x^2}^xy\mathrm{d}y=\int_0^1\frac{1}{2}(x^4-x^6)\mathrm{d}x=\frac{1}{35}.\]</div>
+<div class="display-math">\[\iint_Dx\rho(x,y)\mathrm{d}\sigma=\iint_Dx^3y\mathrm{d}x\mathrm{d}y=\int_0^1x^3\mathrm{d}x\int_{x^2}^xy\mathrm{d}y=\int_0^1\frac{1}{2}(x^5-x^7)\mathrm{d}x=\frac{1}{48}\text{；}\]</div>
+<div class="display-math">\[\iint_Dy\rho(x,y)\mathrm{d}\sigma=\iint_Dx^2y^2\mathrm{d}x\mathrm{d}y=\int_0^1x^2\mathrm{d}x\int_{x^2}^xy^2\mathrm{d}y=\int_0^1\frac{1}{3}(x^5-x^8)\mathrm{d}x=\frac{1}{54}\text{；}\]</div>
+<div class="para">所以<span class="math">\(\bar{x}=\frac{{\displaystyle \iint_D}\,x\rho(x,y)\mathrm{d}\sigma}{m}=\frac{35}{48}\)</span>，<span class="math">\(\bar{y}=\frac{{\displaystyle \iint_D}\,y\rho(x,y)\mathrm{d}\sigma}{m}=\frac{35}{54}\)</span>.</div>
+<div class="para">故质心坐标为<span class="math">\(\left(\frac{35}{48},\frac{35}{54}\right)\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">由题意，<span class="math">\(\rho(x,y,z)=x^2+y^2+z^2\)</span>. 下面用球坐标计算较为方便.</div></div>
+<div class="subflow">
+<div class="display-math">\[m=\iiint_\Omega\rho(x,y,z)\mathrm{d}v=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{2}}\sin\varphi\mathrm{d}\varphi\int_0^{2R\cos\varphi}r^2\cdot r^2\mathrm{d}r=\frac{32}{15}\pi R^5.\]</div>
+<div class="display-math">\[\bar{z}=\frac{1}{M}\iiint_\Omega z\rho\mathrm{d}v=\frac{1}{M}\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\pi}{2}}\sin\varphi\cos\varphi\mathrm{d}\varphi\int_0^{2R\cos\varphi}r^5\mathrm{d}r=\frac{5}{4}R.\]</div>
+<div class="para">由对称性可知<span class="math">\(\bar{x}=\bar{y}=0\)</span>，故质心为<span class="math">\(\left(0,0,\frac{5}{4}R\right)\)</span>.</div>
+</div>
+
+
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">求转动惯量.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">设均匀薄片（面密度为常量 <span class="math">\(1\)</span>）所占闭区域 <span class="math">\(D=\left\{(x,y)\ |\ \frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}\le 1\right\}\)</span>，求 <span class="math">\(I_{y}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">轴长为 <span class="math">\(2a\)</span> 与 <span class="math">\(2b\)</span> 的椭圆形均匀薄片对两条轴的转动惯量；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content">质量为 <span class="math">\(M\)</span> 的均匀圆锥体 <span class="math">\(\Omega\)</span> 由 <span class="math">\(Rz=H\sqrt{x^{2}+y^{2}}\)</span> 和平面 <span class="math">\(z=H\)</span> 围成，求其关于中心轴的转动惯量.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">用广义极坐标代换计算会更简便.</div>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">令<span class="math">\(x=ar\cos\theta\)</span>，<span class="math">\(y=br\sin\theta\)</span>，<span class="math">\(|J|=abr\Rightarrow D&#x27;:r^2\leqslant1\)</span>.</div></div>
+
+<div class="subflow">
+<div class="display-math">\[I_y=\iint_Dx^2\mathrm{d}x\mathrm{d}y=\iint_{D&#x27;}abr\cdot(ar\cos\theta)^2\mathrm{d}r\mathrm{d}\theta=a^3b\int_0^{2\pi}\cos^2\theta\mathrm{d}\theta\int_0^1r^3\mathrm{d}r=\frac{\pi}{4}a^3b.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">令<span class="math">\(x=ar\cos\theta\)</span>，<span class="math">\(y=br\sin\theta\)</span>，<span class="math">\(|J|=abr\Rightarrow D&#x27;:r^2\leqslant1\)</span>.</div></div>
+<div class="subflow">
+<div class="display-math">\[I_x=\iint_Dy^2\mathrm{d}x\mathrm{d}y=\iint_{D&#x27;}abr\cdot(br\sin\theta)^2\mathrm{d}r\mathrm{d}\theta=ab^3\int_0^{2\pi}\sin^2\theta\mathrm{d}\theta\int_0^1r^3\mathrm{d}r=\frac{\pi}{4}ab^3.\]</div>
+<div class="display-math">\[I_y=\iint_Dx^2\mathrm{d}x\mathrm{d}y=\iint_{D&#x27;}abr\cdot(ar\cos\theta)^2\mathrm{d}r\mathrm{d}\theta=a^3b\int_0^{2\pi}\cos^2\theta\mathrm{d}\theta\int_0^1r^3\mathrm{d}r=\frac{\pi}{4}a^3b.\]</div>
+</div>
+<div class="sub sub-disp"><span class="sub-label">(3)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{cases}Rz=H\sqrt{x^2+y^2}\\z=H\end{cases}\Rightarrow D:x^2+y^2\leqslant R^2,\ V_\Omega=\frac{1}{3}\pi R^2H\Rightarrow\rho(x,y,z)=\frac{M}{V_\Omega}=\frac{3M}{\pi R^2H}.\]</div></div></div>
+<div class="subflow">
+<div class="display-math">\[I_z=\iiint_\Omega\rho(x,y,z)(x^2+y^2)\mathrm{d}v=\frac{3M}{\pi R^2H}\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho^3\mathrm{d}\rho\int_{\frac{H\rho}{R}}^H\mathrm{d}z=\frac{3MR^2}{10}.\]</div>
+</div>
+
+
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">求引力.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-5-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">求面密度为 <span class="math">\(\rho\)</span> 的均匀形薄片 <span class="math">\(0\le y\le \sqrt{a^{2}-x^{2}}\)</span>，<span class="math">\(z=0\)</span> 对位于点 <span class="math">\(M_{0}(0,0,b)\)</span> 处的单位质点的引力 <span class="math">\(\boldsymbol{F}(b&gt;0)\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-5-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">求均匀柱体 <span class="math">\(x^{2}+y^{2}\le R^{2}\)</span>，<span class="math">\(0\le z\le h\)</span> 对位于点 <span class="math">\(M_{0}(0,0,a)\)</span> 处的单位质点的引力 <span class="math">\(\boldsymbol{F}(a&gt;h)\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-5-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content">求质量为 <span class="math">\(M\)</span>、半顶角为 <span class="math">\(\alpha\)</span>、高为 <span class="math">\(h\)</span> 的均匀圆锥体对位于其顶点处质量为 <span class="math">\(m\)</span> 的质点的引力 <span class="math">\(\boldsymbol{F}\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 计算很复杂，不想算就直接抄答案吧，反正考试几乎不考引力问题.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">积分域关于<span class="math">\(y\)</span>轴对称且匀质，易知<span class="math">\(F_x=0\)</span>.</div></div>
+
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}F_y&amp;=\iint_{0\leqslant y\leqslant\sqrt{a^2-x^2}}\frac{G\rho y}{(x^2+y^2+b^2)^{\frac{3}{2}}}\mathrm{d}x\mathrm{d}y=G\rho\int_0^{\pi}\sin\theta\mathrm{d}\theta\int_0^a\frac{r}{(r^2+b^2)^{\frac{3}{2}}}r\mathrm{d}r\\&amp;=2G\rho\int_0^a\frac{r^2}{(r^2+b^2)^{\frac{3}{2}}}\mathrm{d}r=2G\rho\left(\ln\frac{a+\sqrt{a^2+b^2}}{b}-\frac{a}{\sqrt{a^2+b^2}}\right).\end{aligned}\]</div>
+<div class="display-math">\[F_z=\iint_{0\leqslant y\leqslant\sqrt{a^2-x^2}}\frac{G\rho(0-b)}{(x^2+y^2+b^2)^{\frac{3}{2}}}\mathrm{d}x\mathrm{d}y=-G\rho b\int_0^{\pi}\mathrm{d}\theta\int_0^a\frac{r}{(r^2+b^2)^{\frac{3}{2}}}\mathrm{d}r=b\pi G\rho\left(\frac{1}{\sqrt{a^2+b^2}}-\frac{1}{b}\right).\]</div>
+<div class="para">故引力为<span class="math">\(F=\left\{0,2G\rho\left(\ln\frac{a+\sqrt{a^2+b^2}}{b}-\frac{a}{\sqrt{a^2+b^2}}\right),b\pi G\rho\left(\frac{1}{\sqrt{a^2+b^2}}-\frac{1}{b}\right)\right\}\)</span></div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">匀质柱体关于<span class="math">\(yOz\)</span>，<span class="math">\(xOz\)</span>对称，易知<span class="math">\(F_x=F_y=0\)</span>. 不妨设密度<span class="math">\(\mu(x,y,z)=1\)</span></div></div>
+<div class="subflow">
+<div class="para">显然本题用柱坐标计算较为合适. 设<span class="math">\(\Omega:0\leqslant\theta\leqslant2\pi\)</span>，<span class="math">\(0\leqslant\rho\leqslant R\)</span>，<span class="math">\(0\leqslant z\leqslant h\)</span>.</div>
+<div class="display-math">\[\begin{aligned}F_z&amp;=\iiint_\Omega\frac{G(z-a)}{\left[x^2+y^2+(z-a)^2\right]^{\frac{3}{2}}}\mathrm{d}v=G\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho\mathrm{d}\rho\int_0^h\frac{z-a}{\left[\rho^2+(z-a)^2\right]^{\frac{3}{2}}}\mathrm{d}z\\&amp;=\frac{G}{2}\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho\mathrm{d}\rho\int_0^h\frac{\mathrm{d}(z-a)^2}{\left[\rho^2+(z-a)^2\right]^{\frac{3}{2}}}=G\int_0^{2\pi}\mathrm{d}\theta\int_0^R\rho\left[\frac{1}{\sqrt{\rho^2+a^2}}-\frac{1}{\sqrt{\rho^2+(h-a)^2}}\right]\mathrm{d}\rho\\&amp;=\frac{G}{2}\int_0^{2\pi}\mathrm{d}\theta\int_0^R\left[\frac{1}{\sqrt{\rho^2+a^2}}-\frac{1}{\sqrt{\rho^2+(h-a)^2}}\right]\mathrm{d}\rho^2\\&amp;=G\int_0^{2\pi}\left[\sqrt{R^2+a^2}-\sqrt{R^2+(h-a)^2}-h\right]\mathrm{d}\theta=2\pi G\left[\sqrt{R^2+a^2}-\sqrt{R^2+(h-a)^2}-h\right].\end{aligned}\]</div>
+<div class="para">故引力为<span class="math">\(F=2\pi G\left(0,0,\sqrt{R^2+a^2}-\sqrt{R^2+(h-a)^2}-h\right)\)</span></div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(V=\frac{1}{3}\pi(h\tan\alpha)^2h\)</span>，<span class="math">\(\rho(x,y,z)=\frac{M}{V}=\frac{3M}{\pi h^3\tan^2\alpha}\)</span>. 由于圆柱体关于<span class="math">\(yOz\)</span>，<span class="math">\(xOz\)</span>对称，易知<span class="math">\(F_x=F_y=0\)</span>.</div></div>
+<div class="subflow">
+<div class="para">因为引力表达式的被积函数中含有<span class="math">\(r^3\)</span>，考虑球坐标系计算较为合适.</div>
+<div class="display-math">\[\Omega:0\leqslant\theta\leqslant2\pi,\ 0\leqslant\varphi\leqslant\alpha,\ 0\leqslant r\leqslant h\sec\varphi.\]</div>
+<div class="display-math">\[F_z=\iiint_\Omega\frac{Gm\rho(x,y,z)z}{r^3}\mathrm{d}v=Gm\rho\int_0^{2\pi}\mathrm{d}\theta\int_0^{\alpha}\sin\varphi\cos\varphi\mathrm{d}\varphi\int_0^{h\sec\varphi}\mathrm{d}r=\frac{6GMm}{h^2\tan^2\alpha}(1-\cos\alpha).\]</div>
+<div class="para">故引力为<span class="math">\(F=\left\{0,0,\frac{6GMm}{h^2\tan^2\alpha}(1-\cos\alpha)\right\}\)</span></div>
+</div>
+
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+
+<article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">求平面薄板 <span class="math">\(D=\left\{(x,y)\ |\ x^{2}+y^{2}\le 1\right\}\)</span> 关于直线 <span class="math">\(x+y=1\)</span> 的转动惯量，设薄板的密度函数 <span class="math">\(\mu(x,y)=x^{2}+y^{2}\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(\dfrac{5\pi}{12}\)</span>.</div>
+<div class="para">被积函数若使用极坐标代换次数会很高，因此要想办法把积分区间化到<span class="math">\(\left[0,\frac{\pi}{2}\right]\)</span>.</div>
+<div class="display-math">\[I=\iint_D\mu(x,y)\cdot\left(\frac{|x+y-1|}{\sqrt{1^2+1^2}}\right)^2\mathrm{d}x\mathrm{d}y=\frac{1}{2}\iint_D(x^2+y^2)(x+y-1)^2\mathrm{d}x\mathrm{d}y=\frac{1}{2}\iint_D(x^4+2x^2y^2+y^4+x^2+y^2)\mathrm{d}x\mathrm{d}y\]</div>
+
+<div class="para">由于积分域关于<span class="math">\(y=x\)</span>对称，<span class="math">\(x,y\)</span>是对称轮换的，设<span class="math">\(D_1=\{(x,y)|x^2+y^2\leqslant1,x,y\geqslant0\}\)</span>，则</div>
+<div class="display-math">\[\begin{aligned}I&amp;=\iint_D(x^4+x^2y^2+x^2)\mathrm{d}x\mathrm{d}y=4\iint_{D_1}(x^4+x^2y^2+x^2)\mathrm{d}x\mathrm{d}y=4\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^1r(r^4\cos^4\theta+r^4\cos^2\theta\sin^2\theta+r^2\cos^2\theta)\mathrm{d}r\\&amp;=4\int_0^{\frac{\pi}{2}}\left(\frac{1}{6}\cos^4\theta+\frac{1}{4}\cos^2\theta+\frac{1}{6}\sin^2\theta-\frac{1}{6}\sin^4\theta\right)\mathrm{d}\theta\xlongequal{\text{点火}}\frac{5\pi}{12}.\end{aligned}\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">在 <span class="math">\(xOy\)</span> 平面上有一段曲线，其方程为 <span class="math">\(y=\frac{1}{4}(x^{2}-2\ln x)\)</span>，<span class="math">\(1\le x\le 4\)</span>，求此曲线绕 <span class="math">\(y\)</span> 轴旋转所得到的旋转曲面的面积.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(24\pi\)</span>.</div>
+<div class="para">用<a class="supp-ref" href="xiti8-4.html#supp-73">补充结论 73</a>.</div>
+<div class="para">设<span class="math">\(L:y=\frac{1}{4}(x^2-2\ln x)\)</span>，<span class="math">\(1\leqslant x\leqslant4\)</span>.</div>
+
+<div class="display-math">\[\begin{aligned}S&amp;=2\pi\int_Lr(x,y)\mathrm{d}s=2\pi\int_Lx\mathrm{d}s=2\pi\int_1^4x\sqrt{1+y&#x27;^2}\mathrm{d}x=2\pi\int_1^4x\sqrt{1+\frac{1}{4}\left(x-\frac{1}{x}\right)^2}\mathrm{d}x\\&amp;=2\pi\int_1^4x\sqrt{\frac{x^4+2x^2+1}{4x^2}}\mathrm{d}x=\pi\int_1^4(x^2+1)\mathrm{d}x=24\pi.\end{aligned}\]</div>
+
+</div></details></article><nav class="adjacent"><a href="xiti8-3.html">← 上一节</a><a href="xiti8-5.html">下一节 →</a></nav></div></main>
+  </div>
+<!-- local-study:begin --><script src="study-math.js" data-math-mode="reader" data-math-src="vendor/mathjax/es5/tex-chtml.js"></script><script src="study-dock.js" data-study-base="kg/local/stage2/" data-study-theme="reader"></script><!-- local-study:end --></body>
+</html>

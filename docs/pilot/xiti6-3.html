@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 6-3 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+<!-- local-study:begin --><link rel="stylesheet" href="study-dock.css"><!-- local-study:end --><link rel="stylesheet" href="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.js?v=e94d60a381"></script><meta name="robots" content="noindex, nofollow"></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        <a href="calculus-exercises-a4.pdf" target="_blank" rel="noopener">在线 PDF</a>
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter"><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter" open><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html" aria-current="page">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 6 章 向量代数与空间解析几何</p><h1>习题 6-3</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 20 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">本节介绍了向量的乘积，包括点积、叉积和混合积. 其中向量点积大家在中学阶段就已经学过了，相信对于大家来说必然不在话下；这里需要注意的是<span class="gsqred">叉积和混合积的运算</span>，由于涉及到二阶和三阶行列式的计算，因此下面简单介绍一下行列式的计算方法. (<span class="gsqred">另：微积分课程中最多只会计算三阶的行列式，因此如果目前没开线性代数，没有必要去系统学习线性代数中行列式的各种计算方法，掌握下面的三阶行列式按第一行展开即可！</span>)这里就不说行列式和矩阵之间的爱恨情仇和实际意义了，只说如何计算，你也不要问我为什么要这样规定了，大家感兴趣学线性代数的时候再去了解，让你的线代老师给你解释.</div></div></section>
+<div class="indentpara">首先，行列式必须是方的，即 <span class="math">\(n\times n\)</span> 的数阵形式，不会出现 <span class="math">\(m\times n\)</span> 的阵.<span class="gsqgrayA">(汤家凤：老师，一个三行四列的行列式怎么算？.jpg)</span></div>
+<div class="indentpara">元素全为常数的行列式的计算结果依然是一个常数. 我们规定二阶行列式的运算：</div>
+
+
+
+
+
+<div class="display-math">\[\begin{vmatrix}a_{11}&amp;a_{12}\\a_{21}&amp;a_{22}\end{vmatrix}=a_{11}a_{22}-a_{12}a_{21}.\]</div>
+<div class="indentpara">这里 <span class="math">\(a_{11},a_{22}\)</span> 叫做主对角线上的元素，<span class="math">\(a_{12},a_{21}\)</span> 叫做副对角线上的元素. 二阶行列式的结果就是主对角线元素乘积与副对角线元素乘积之差.</div>
+<div class="indentpara">三阶行列式的计算通常不同于二阶行列式，我们使用“按第一行展开”的方法计算：</div>
+<div class="display-math">\[\begin{vmatrix}
+\textcolor{#166970}{a_{11}} &amp; \textcolor{#cc3131}{a_{12}} &amp; \textcolor{#92278f}{a_{13}}\\
+a_{21}&amp;a_{22}&amp;a_{23}\\a_{31}&amp;a_{32}&amp;a_{33}
+\end{vmatrix}
+=\textcolor{#166970}{a_{11}}\begin{vmatrix}a_{22}&amp;a_{23}\\a_{32}&amp;a_{33}\end{vmatrix}
+\mathbin{\textcolor{#cc3131}{-}}\textcolor{#cc3131}{a_{12}\begin{vmatrix}a_{21}&amp;a_{23}\\a_{31}&amp;a_{33}\end{vmatrix}}
++\textcolor{#92278f}{a_{13}}\begin{vmatrix}a_{21}&amp;a_{22}\\a_{31}&amp;a_{32}\end{vmatrix}\]</div>
+<div class="indentpara">这样我们就把一个三阶行列式化为了三个二阶行列式求解. 注意，<span class="gsqred">第二项的符号是负的</span>，这点经常容易弄错，一定要注意. 那么你可能会问，这三个二阶行列式咋来的？其实这三个二阶行列式就分别叫做 <span class="math">\(a_{11},a_{12},a_{13}\)</span> 所对应的余子式.</div>
+<div class="indentpara">比如我要求 <span class="math">\(a_{11}\)</span> 对应的余子式，那就在原来的三阶行列式中，把 <span class="math">\(a_{11}\)</span> 所在的行和列都划掉，剩下的 <span class="math">\(4\)</span> 个元素构成的方阵就是对应的二阶余子式.</div>
+<div class="display-math">\[\begin{vmatrix}
+\textcolor{#166970}{a_{11}}&amp;\textcolor{#bdbdbd}{a_{12}}&amp;\textcolor{#bdbdbd}{a_{13}}\\
+\textcolor{#bdbdbd}{a_{21}}&amp;a_{22}&amp;a_{23}\\
+\textcolor{#bdbdbd}{a_{31}}&amp;a_{32}&amp;a_{33}
+\end{vmatrix}\Rightarrow M_{11}=\begin{vmatrix}a_{22}&amp;a_{23}\\a_{32}&amp;a_{33}\end{vmatrix}\]</div>
+<div class="indentpara"><span class="math">\(a_{12},a_{13}\)</span> 对应的余子式同理，这里不再赘述.</div>
+<div class="indentpara">然而，我们在微积分中计算叉积时经常会遇见以下的三阶行列式，同样是按照第一行展开，只不过第一行是坐标轴方向的单位向量而已.</div>
+<div class="indentpara">我们设 <span class="math">\(\vec a=\{x_1,y_1,z_1\}\)</span>, <span class="math">\(\vec b=\{x_2,y_2,z_2\}\)</span>，那么 <span class="math">\(\vec a\)</span>, <span class="math">\(\vec b\)</span> 的叉积为</div>
+<div class="display-math">\[\begin{aligned}
+\vec a\times\vec b
+&amp;=\begin{vmatrix}\mathbf{i}&amp;\mathbf{j}&amp;\mathbf{k}\\x_1&amp;y_1&amp;z_1\\x_2&amp;y_2&amp;z_2\end{vmatrix}
+=\begin{vmatrix}y_1&amp;z_1\\y_2&amp;z_2\end{vmatrix}\mathbf{i}
+-\begin{vmatrix}x_1&amp;z_1\\x_2&amp;z_2\end{vmatrix}\mathbf{j}
++\begin{vmatrix}x_1&amp;y_1\\x_2&amp;y_2\end{vmatrix}\mathbf{k}\\
+&amp;=\left\{y_1z_2-y_2z_1,-x_1z_2+x_2z_1,x_1y_2-x_2y_1\right\}.
+\end{aligned}\]</div>
+<div class="indentpara">你只需要记住叉积怎么用行列式表示就行，不需要记忆最后的坐标结果. 你可以这样记忆：第一行是坐标轴的单位向量，第二行和第三行依次是参与叉积运算的向量分量.</div>
+<div class="indentpara">由此可见，两个向量 <span class="math">\(\vec a\)</span>, <span class="math">\(\vec b\)</span> 进行叉积运算后依然是一个向量，这个向量垂直于 <span class="math">\(\vec a\)</span>, <span class="math">\(\vec b\)</span> 所张成的二维平面，换句话说，<span class="gsqred">叉积所生成的新向量同时垂直于 <span class="math">\(\vec a\)</span>, <span class="math">\(\vec b\)</span></span>，而这实际上就是我们高中立体几何中提到的<span class="gsqred">法向量</span>(记住这一点，我们后面解决空间曲面时还会用到)，<span class="gsqred">方向用右手螺旋定则判断</span>. <span class="gsqgrayA">(马老师：我打一套混元形意太极拳，三维的啊，都是三维的)</span></div>
+<div class="indentpara">另外，我们规定叉积得到的向量的模为 <span class="math">\(|\vec a\times\vec b|=|\vec a||\vec b|\sin\left(\gsqangle{\vec a,\vec b}\right)\)</span>，这个<span class="gsqred">模长的几何意义就是 <span class="math">\(\vec a\)</span>, <span class="math">\(\vec b\)</span> 所张成的平行四边形的面积</span>.</div>
+<div class="indentpara">叉积的大多运算律都符合我们的直觉，但请大家记住唯一一个反直觉的叉积交换律，即 <span class="math">\(\vec a\times\vec b=-\vec b\times\vec a\)</span>，这也称之为反交换律. (其实用右手螺旋定则看一下方向就不难理解)通过反交换律你也可以推导出 <span class="math">\(\vec a\times\vec a=\vec 0\)</span>，这实际上不难理解，因为自己和自己是张不出来二维平面的，最多张成一条直线.</div>
+<div class="indentpara">最后介绍一下混合积. <span class="gsqred">混合积是三个向量参与的运算，但混合积的结果是一个数.</span>混合积依然是使用三阶行列式计算，三阶行列式的各行依次是参与运算向量的坐标分量.</div>
+<div class="indentpara">设 <span class="math">\(\vec a=\{x_1,y_1,z_1\}\)</span>, <span class="math">\(\vec b=\{x_2,y_2,z_2\}\)</span>, <span class="math">\(\vec c=\{x_3,y_3,z_3\}\)</span>，我们规定 <span class="math">\(\vec a\)</span>, <span class="math">\(\vec b\)</span>, <span class="math">\(\vec c\)</span> 的混合积：</div>
+<div class="display-math">\[\left[\vec a,\vec b,\vec c\right]=\vec a\times\vec b\cdot\vec c=\begin{vmatrix}x_1&amp;y_1&amp;z_1\\x_2&amp;y_2&amp;z_2\\x_3&amp;y_3&amp;z_3\end{vmatrix}\]</div>
+<div class="indentpara"><span class="gsqred">混合积的几何意义是参与混合积运算的三个向量所张成的平行六面体的体积，</span>但由于三个向量的方向和排列顺序不同，该体积有“方向”，也就是会出现正负号. 因此你可以试想，如果三个向量共面，那么他们张成的体积的数量就是零，故<span class="gsqred">混合积等于零也可以作为三个向量共面的判据.</span>(此类题型我们之后会有总结)</div>
+<div class="indentpara"><span class="gsqred">混合积具有对称轮换性.</span>通俗来说，就是你把 <span class="math">\(\vec a\)</span>, <span class="math">\(\vec b\)</span>, <span class="math">\(\vec c\)</span> 排列成一个圈，不管从哪个向量开始，顺时针或逆时针相乘，混合积的结果都相同，即 <span class="math">\(\left[\vec a,\vec b,\vec c\right]=\left[\vec b,\vec c,\vec a\right]=\left[\vec c,\vec a,\vec b\right]\)</span>.</div>
+<div class="indentpara">当然，随着大家学习的深入，后面接触曲线积分的运算时，还会出现类似于下面的行列式：(Stokes 公式)</div>
+<div class="display-math">\[\begin{aligned}
+\oint_c P\,\mathrm{d}x+Q\,\mathrm{d}y+R\,\mathrm{d}z
+&amp;=\iint_\Sigma\begin{vmatrix}\mathrm{d}y\,\mathrm{d}z&amp;\mathrm{d}z\,\mathrm{d}x&amp;\mathrm{d}x\,\mathrm{d}y\\[2pt]
+\dfrac{\partial}{\partial x}&amp;\dfrac{\partial}{\partial y}&amp;\dfrac{\partial}{\partial z}\\[2pt]P&amp;Q&amp;R\end{vmatrix}\\
+&amp;=\iint_\Sigma\begin{vmatrix}\cos\alpha&amp;\cos\beta&amp;\cos\gamma\\[2pt]
+\dfrac{\partial}{\partial x}&amp;\dfrac{\partial}{\partial y}&amp;\dfrac{\partial}{\partial z}\\[2pt]P&amp;Q&amp;R\end{vmatrix}\mathrm{d}S.
+\end{aligned}\]</div>
+
+<div class="indentpara">如果你遇见了这样的行列式，同样也是像上面一样按第一行展开进行计算. 但至于行列式里面这些看着就吓人的符号都是什么意思，这里暂且按下不表，等我们到第九章再细嗦，大家留一个印象就可以. (之前让大家记过方向余弦了吧，这里就用上了)</div>
+
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">单项选择题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">设 <span class="math">\(\boldsymbol{a}=(2,-1,2)\)</span>，<span class="math">\(\boldsymbol{b}\)</span> 与 <span class="math">\(\boldsymbol{a}\)</span> 平行，且满足 <span class="math">\(\boldsymbol{a}\cdot\boldsymbol{b}=-18\)</span>，则 <span class="math">\(\boldsymbol{b}=\)</span>（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\((-4,2,-4)\)</span></div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\((4,-2,4)\)</span></div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\((-4,2,4)\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content"><span class="math">\((4,2,-4)\)</span></div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">设 <span class="math">\(|\boldsymbol{a}|=3\)</span>，<span class="math">\(|\boldsymbol{b}|=4\)</span>，且 <span class="math">\(\boldsymbol{a}\perp\boldsymbol{b}\)</span>，则 <span class="math">\(|(\boldsymbol{a}+\boldsymbol{b})\times(\boldsymbol{a}-\boldsymbol{b})|=\)</span>（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\(4\)</span></div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\(14\)</span></div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\(24\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content"><span class="math">\(25\)</span></div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) A；(2) C</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">设 <span class="math">\(\vec b=\{x,y,z\}\)</span>, <span class="math">\(\vec b\parallel\vec a\Rightarrow\dfrac{x}{2}=\dfrac{y}{-1}=\dfrac{z}{2}\)</span>; <span class="math">\(\vec a\cdot\vec b=2x-y+2z=18\)</span>，解得 <span class="math">\(\vec b=\{-4,2,-4\}\)</span>.</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\vec a\perp\vec b\Leftrightarrow\vec a\cdot\vec b=0\)</span>, <span class="math">\(\mathrm{HS}=\left|\vec a\times\vec a-\vec a\times\vec b+\vec b\times\vec a-\vec b\times\vec b\right|=2\left|\vec a\times\vec b\right|=2|\vec a||\vec b|\sin\dfrac{\pi}{2}=24\)</span>.</div></div>
+
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">一质点在力 <span class="math">\(\boldsymbol{F}=4\boldsymbol{i}+2\boldsymbol{j}+2\boldsymbol{k}\)</span> 作用下，从点 <span class="math">\(A(2,1,0)\)</span> 移动到点 <span class="math">\(B(5,-2,6)\)</span>，求力 <span class="math">\(\boldsymbol{F}\)</span> 所做的功及 <span class="math">\(\boldsymbol{F}\)</span> 与 <span class="math">\(\overrightarrow{AB}\)</span> 的夹角.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(W=18\)</span>，<span class="math">\(\theta=\dfrac\pi3\)</span></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 我物理很差.</div></div>
+<div class="display-math">\[\begin{aligned}[t]
+W&amp;=\mathbf{F}\cdot\overrightarrow{AB}=\langle4,2,2\rangle\cdot\langle3,-3,6\rangle=18,\\
+\theta&amp;=\arccos\frac{\mathbf{F}\cdot\overrightarrow{AB}}{|\mathbf{F}|\left|\overrightarrow{AB}\right|}=\frac{\pi}{3}.
+\end{aligned}\]</div>
+
+
+
+
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">设 <span class="math">\(\boldsymbol{a}=(1,-1,2)\)</span>，<span class="math">\(\boldsymbol{b}=(-1,2,1)\)</span>，<span class="math">\(\boldsymbol{c}=(-3,1,-2)\)</span>，计算</div></header>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\((2\boldsymbol{a})\cdot(3\boldsymbol{b})\)</span>；</div></div></li><li><div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\((2\boldsymbol{a})\times(3\boldsymbol{b})\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\((\boldsymbol{a}-\boldsymbol{b})\cdot(\boldsymbol{a}+2\boldsymbol{c})\)</span>；</div></div></li><li><div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\((\boldsymbol{a}-\boldsymbol{b})\times(\boldsymbol{a}+2\boldsymbol{b})\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\((\boldsymbol{a}\times(2\boldsymbol{b}))\cdot\boldsymbol{c}\)</span>.</div></div></li></ol>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 注意叉积的分配律一定要按顺序，不要忘记反交换律.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\((2\vec a)\cdot(3\vec b)=6\vec a\cdot\vec b=6[1\times(-1)+(-1)\times2+2\times1]=-6\)</span>;</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\((2\vec a)\times(3\vec b)=6\vec a\times\vec b=6\begin{vmatrix}\mathbf{i}&amp;\mathbf{j}&amp;\mathbf{k}\\1&amp;-1&amp;2\\-1&amp;2&amp;1\end{vmatrix}=\{-30,-18,6\}\)</span>;</div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\((\vec a-\vec b)\cdot(\vec a+2\vec c)=|\vec a|^2+2\vec a\cdot\vec c-\vec a\cdot\vec b-2\vec b\cdot\vec c=-15\)</span>;</div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\((\vec a-\vec b)\times(\vec a+2\vec b)=\vec a\times\vec a+2\vec a\times\vec b-\vec b\times\vec a-2\vec b\times\vec b=3\vec a\times\vec b=\{-15,-9,3\}\)</span></div></div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\vec a\times(2\vec b)\cdot\vec c=2\left[\vec a,\vec b,\vec c\right]=2\begin{vmatrix}1&amp;-1&amp;2\\-1&amp;2&amp;1\\-3&amp;1&amp;-2\end{vmatrix}=20\)</span>.</div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">设向量 <span class="math">\(\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}\)</span> 两两垂直，且 <span class="math">\(|\boldsymbol{a}|=2\)</span>，<span class="math">\(|\boldsymbol{b}|=3\)</span>，<span class="math">\(|\boldsymbol{c}|=4\)</span>，求 <span class="math">\(|\boldsymbol{a}+\boldsymbol{b}+\boldsymbol{c}|\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(\sqrt{29}\)</span></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 我的高中老师曾教我：见模就平方.</div></div>
+<div class="para">因为 <span class="math">\(\vec a\)</span>, <span class="math">\(\vec b\)</span>, <span class="math">\(\vec c\)</span> 两两垂直，从而 <span class="math">\(\vec a\cdot\vec b=\vec a\cdot\vec c=\vec b\cdot\vec c=0\)</span>，进而</div>
+
+
+<div class="para"><span class="math">\(|\vec a+\vec b+\vec c|^2=|\vec a|^2+|\vec b|^2+|\vec c|^2+2\vec a\cdot\vec b+2\vec a\cdot\vec c+2\vec b\cdot\vec c=29\)</span>，所以 <span class="math">\(|\vec a+\vec b+\vec c|=\sqrt{29}\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">已知 <span class="math">\(|\boldsymbol{a}|=2\)</span>，<span class="math">\(|\boldsymbol{b}|=1\)</span>，<span class="math">\(\dm{(\gsqangle{\boldsymbol{a},\boldsymbol{b}})=\frac{\pi}{3}}\)</span>，<span class="math">\(k\)</span> 为某实数，向量 <span class="math">\(\boldsymbol{u}=k\boldsymbol{a}+\boldsymbol{b}\)</span> 与 <span class="math">\(\boldsymbol{v}=-\boldsymbol{a}+3\boldsymbol{b}\)</span> 垂直，求 <span class="math">\(k\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(k=2\)</span></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 纯纯的高中题，相信被立体几何折磨了三年的你一定游刃有余.</div></div>
+<div class="para">两向量垂直，点积为零.</div>
+<div class="display-math">\[(k\vec a+\vec b)\cdot(-\vec a+3\vec b)=-4k+3+2(3k-1)\cos\frac{\pi}{3}=0\Rightarrow k=2.\]</div>
+
+
+
+
+</div></details></article><article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">设向量 <span class="math">\(\boldsymbol{a}=(3,-1,-2)\)</span>，<span class="math">\(\boldsymbol{b}=(1,2,-1)\)</span>，求</div></header>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\mathrm{Prj}_{\boldsymbol{a}}\,\boldsymbol{b}\)</span>；</div></div></li><li><div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\mathrm{Prj}_{\boldsymbol{b}}\,\boldsymbol{a}\)</span>；</div></div></li><li><div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\((\gsqangle{\boldsymbol{a},\boldsymbol{b}})\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 还是纯纯的高中题，熟记投影的计算方法即可.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\mathrm{Prj}_{\vec a}\vec b=\dfrac{\vec a\cdot\vec b}{|\vec a|}=\dfrac{3}{\sqrt{14}}\)</span>;</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\mathrm{Prj}_{\vec b}\vec a=\dfrac{\vec a\cdot\vec b}{|\vec b|}=\dfrac{3}{\sqrt{6}}\)</span>;</div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\left(\gsqangle{\vec a,\vec b}\right)=\arccos\dfrac{\vec a\cdot\vec b}{|\vec a||\vec b|}=\arccos\dfrac{3}{2\sqrt{21}}\)</span>.</div></div>
+
+
+</div></details></article><article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">已知三点 <span class="math">\(M(1,2,-1)\)</span>，<span class="math">\(A(-2,3,1)\)</span> 和 <span class="math">\(B(1,1,2)\)</span>，计算</div></header>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\triangle MAB\)</span> 的面积；</div></div></li><li><div class="sub"><span class="sub-label">(2)</span><div class="sub-content">以 <span class="math">\(\overrightarrow{MA}\)</span>，<span class="math">\(\overrightarrow{MB}\)</span> 为邻边的平行四边形的面积；</div></div></li><li><div class="sub"><span class="sub-label">(3)</span><div class="sub-content">同时垂直于 <span class="math">\(\overrightarrow{MA}\)</span>，<span class="math">\(\overrightarrow{MB}\)</span> 的单位向量 <span class="math">\(\boldsymbol{a}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">这是叉积的几何意义</div>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\overrightarrow{MA}=\{-3,1,2\}\)</span>, <span class="math">\(\overrightarrow{MB}=\{0,-1,3\}\)</span>, <span class="math">\(S_{\triangle MAB}=\dfrac{1}{2}\left|\overrightarrow{MA}\times\overrightarrow{MB}\right|=\dfrac{\sqrt{115}}{2}\)</span>;</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(S=\left|\overrightarrow{MA}\times\overrightarrow{MB}\right|=\sqrt{115}\)</span>;</div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\vec\alpha=\pm\dfrac{\overrightarrow{MA}\times\overrightarrow{MB}}{\left|\overrightarrow{MA}\times\overrightarrow{MB}\right|}=\pm\dfrac{1}{\sqrt{115}}\langle5,9,3\rangle\)</span>.</div></div>
+
+<br>
+<aside class="conclusion" id="supp-51"><div class="conclusion-head"><h3>补充结论 51：三角形面积的行列式表达</h3><a class="back-to-loc" href="conclusions.html#loc-51">返回目录</a></div><div class="conclusion-body">
+
+<div class="para">实际上，给出平面内不共线的三点 <span class="math">\(A(x_A,y_A)\)</span>, <span class="math">\(B(x_B,y_B)\)</span>, <span class="math">\(C(x_C,y_C)\)</span>，这三点围成的三角形面积为：</div>
+<div class="display-math">\[S_{\triangle ABC}=\frac{1}{2}\left|\begin{vmatrix}x_A&amp;y_A&amp;1\\x_B&amp;y_B&amp;1\\x_C&amp;y_C&amp;1\end{vmatrix}\right|=\frac{1}{2}\left|\begin{vmatrix}x_A&amp;x_B&amp;x_C\\y_A&amp;y_B&amp;y_C\\1&amp;1&amp;1\end{vmatrix}\right|\quad(\text{转置不改变行列式的值})\]</div>
+
+<div class="para">这实际上也很好证明，我们可以利用叉积的几何意义，但叉积运算至少得是个三维向量，因此我们不妨令同一平面内的三点为 <span class="math">\(A(x_A,y_A,0)\)</span>, <span class="math">\(B(x_B,y_B,0)\)</span>, <span class="math">\(C(x_C,y_C,0)\)</span>，从而</div>
+<div class="display-math">\[\overrightarrow{AB}=\{x_B-x_A,y_B-y_A,0\},\ \overrightarrow{AC}=\{x_C-x_A,y_C-y_A,0\}\text{，那么根据叉积的几何意义，有}\]</div>
+<div class="display-math">\[S_{\triangle ABC}=\frac{1}{2}\left\|\begin{matrix}\mathbf{i}&amp;\mathbf{j}&amp;\mathbf{k}\\x_B-x_A&amp;y_B-y_A&amp;0\\x_C-x_A&amp;y_C-y_A&amp;0\end{matrix}\right\|=\frac{1}{2}\left|\begin{vmatrix}x_B-x_A&amp;y_B-y_A\\x_C-x_A&amp;y_C-y_A\end{vmatrix}\mathbf{k}\right|=\frac{1}{2}\left\|\begin{matrix}x_B-x_A&amp;y_B-y_A\\x_C-x_A&amp;y_C-y_A\end{matrix}\right\|\]</div>
+<div class="para">但上面这个式子实在丑陋难以记忆，接下来我们稍微利用点线性代数的知识处理一下.</div>
+<div class="para">我们将按第一行展开的过程逆着推回去(<span class="gsqred">这实际上是线代里计算行列式的常用方法，称为补边或者升阶</span>)，然后进行初等变换：(<span class="gsqred">初等变换，即把行列式某一行或某一列的倍数加到另一行或者另一列，不改变行列式的值</span>)</div>
+<div class="display-math">\[\begin{vmatrix}x_B-x_A&amp;y_B-y_A\\x_C-x_A&amp;y_C-y_A\end{vmatrix}=\begin{vmatrix}0&amp;0&amp;1\\x_B-x_A&amp;y_B-y_A&amp;1\\x_C-x_A&amp;y_C-y_A&amp;1\end{vmatrix}\xrightarrow[c_2\to c_2+y_Ac_3]{c_1\to c_1+x_Ac_3}\begin{vmatrix}x_A&amp;y_A&amp;1\\x_B&amp;y_B&amp;1\\x_C&amp;y_C&amp;1\end{vmatrix}\]</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 初等变换 <span class="math">\(c_1\to c_1+x_Ac_3\)</span> 表示把第三列(Column)乘以 <span class="math">\(x_A\)</span> 加到第一列.</div></div>
+<div class="para">这样就得到了我们需要的优雅的三角形面积的行列式形式，这个公式在某些一元函数微分学的证明题中有妙用. (当然，那道题还涉及到含有一元自变量的行列式的求导，这里先按下不表，我印象里快班会提一嘴这个内容.)</div>
+</div></aside>
+
+
+</div></details></article><article class="exercise" id="q-8"><header class="question"><a class="question-number" href="#q-8" aria-label="链接到本题">08</a><div class="question-text">已知 <span class="math">\(\boldsymbol{a}=(1,0,2)\)</span>，<span class="math">\(\boldsymbol{b}=(1,1,3)\)</span>，<span class="math">\(\boldsymbol{d}=\boldsymbol{a}+k(\boldsymbol{a}\times\boldsymbol{b})\times\boldsymbol{a}\)</span>，若 <span class="math">\(\boldsymbol{b}\parallel\boldsymbol{d}\)</span>，求实数 <span class="math">\(k\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(k=\dfrac17\)</span></div>
+<div class="para">两向量平行，可考虑对应分量成比例，也可以考虑叉积等于零向量.</div>
+<div class="para"><span class="math">\(\vec a\times\vec b=\begin{vmatrix}\mathbf{i}&amp;\mathbf{j}&amp;\mathbf{k}\\1&amp;0&amp;2\\1&amp;1&amp;3\end{vmatrix}=\{-2,-1,1\}\)</span>, <span class="math">\(\vec d=\{1,0,2\}+k\{-2,-1,1\}\times\{1,0,2\}=\{1-2k,5k,2+k\}\)</span></div>
+
+<div class="para"><span class="math">\(\vec b\parallel\vec d\Rightarrow\vec b\times\vec d=\vec 0\Rightarrow\begin{vmatrix}\mathbf{i}&amp;\mathbf{j}&amp;\mathbf{k}\\1&amp;1&amp;3\\1-2k&amp;5k&amp;2+k\end{vmatrix}=\{2-14k,1-7k,7k-1\}=\vec 0\Rightarrow k=\dfrac{1}{7}\)</span>.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 向量的叉积不满足结合律.一般情况下，<span class="math">\((\vec a\times\vec b)\times\vec c\)</span> 与 <span class="math">\(\vec a\times(\vec b\times\vec c)\)</span> 并不相等.</div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-9"><header class="question"><a class="question-number" href="#q-9" aria-label="链接到本题">09</a><div class="question-text">用向量的方法证明三角形的正弦定理.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">思路是利用叉积的几何意义，三条边两两组合求面积.</div>
+<div class="para"><span class="math">\(S_{\triangle ABC}=\dfrac{1}{2}\left|\overrightarrow{AB}\times\overrightarrow{AC}\right|=\dfrac{1}{2}\left|\overrightarrow{AB}\times\overrightarrow{BC}\right|=\dfrac{1}{2}\left|\overrightarrow{CA}\times\overrightarrow{CB}\right|\Rightarrow ac\sin B=bc\sin A=ab\sin C\)</span>，</div>
+
+<div class="para">从而 <span class="math">\(\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-10"><header class="question"><a class="question-number" href="#q-10" aria-label="链接到本题">10</a><div class="question-text">已知三向量 <span class="math">\(\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}\)</span>，证明：向量 <span class="math">\((\boldsymbol{b}\cdot\boldsymbol{c})\boldsymbol{a}-(\boldsymbol{a}\cdot\boldsymbol{c})\boldsymbol{b}\)</span> 与向量 <span class="math">\(\boldsymbol{c}\)</span> 垂直.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">证明两个向量点积为零即可，没啥技术含量.</div>
+<div class="para"><span class="math">\(\left[\left(\vec b\cdot\vec c\right)\cdot\vec a-\left(\vec a\cdot\vec c\right)\cdot\vec b\right]\cdot\vec c=\left(\vec b\cdot\vec c\right)\left(\vec a\cdot\vec c\right)-\left(\vec a\cdot\vec c\right)\left(\vec b\cdot\vec c\right)=0\)</span>，从而得证.</div>
+
+
+
+
+</div></details></article><article class="exercise" id="q-11"><header class="question"><a class="question-number" href="#q-11" aria-label="链接到本题">11</a><div class="question-text">试证明：四点 <span class="math">\(A(-1,4,1)\)</span>，<span class="math">\(B(0,1,-1)\)</span>，<span class="math">\(C(-3,13,5)\)</span>，<span class="math">\(D(2,-2,-5)\)</span> 在同一个平面上.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">证明四点中任意构成的三个向量混合积为零即可证明四点共面.</div>
+<div class="para"><span class="math">\(\overrightarrow{AB}=\{1,-3,-2\}\)</span>, <span class="math">\(\overrightarrow{AD}=\{3,-6,-6\}\)</span>, <span class="math">\(\overrightarrow{AC}=\{-2,9,4\}\)</span>，</div>
+
+<div class="para"><span class="math">\(\left[\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AC}\right]=\begin{vmatrix}1&amp;-3&amp;-2\\3&amp;-6&amp;-6\\-2&amp;9&amp;4\end{vmatrix}=0\)</span>，从而 <span class="math">\(ABCD\)</span> 四点共面.</div>
+<div class="para">当然用高中的共面向量的线性表示方法也可以，但显然不如混合积无脑.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-12"><header class="question"><a class="question-number" href="#q-12" aria-label="链接到本题">12</a><div class="question-text">用向量的方法证明圆的直径所对的圆周角是直角.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 学数分的几个阶段：这还用证？→这怎么证？→这也能证？</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">不妨设直径两端点分别为 <span class="math">\((r,0)\)</span>, <span class="math">\((-r,0)\)</span>，圆上的一点为 <span class="math">\((r\cos\theta,r\sin\theta)\)</span>, <span class="math">\(r&gt;0\)</span>, <span class="math">\(0&lt;\theta&lt;2\pi\)</span>，</div>
+
+
+<div class="para">则直径端点上与圆上一点所成弦的向量坐标为 <span class="math">\(\{r(\cos\theta+1),r\sin\theta\}\)</span>, <span class="math">\(\{r(\cos\theta-1),r\sin\theta\}\)</span></div>
+<div class="para">不难验证 <span class="math">\(\{r(\cos\theta+1),r\sin\theta\}\cdot\{r(\cos\theta-1),r\sin\theta\}=0\)</span>，于是得证.</div>
+
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+
+<article class="exercise" id="q-13"><header class="question"><a class="question-number" href="#q-13" aria-label="链接到本题">13</a><div class="question-text">化简下列各式.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-13-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\((\boldsymbol{a}\times\boldsymbol{b})\cdot(\boldsymbol{a}\times\boldsymbol{b})+(\boldsymbol{a}\cdot\boldsymbol{b})(\boldsymbol{a}\cdot\boldsymbol{b})\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-13-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\((2\boldsymbol{a}+\boldsymbol{b})\times(\boldsymbol{c}-\boldsymbol{a})+(\boldsymbol{b}+\boldsymbol{c})\times(\boldsymbol{a}+\boldsymbol{b})\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 考验计算基本功，没什么意思.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\left|\vec a\times\vec b\right|^2+\left(|\vec a||\vec b|\cos\theta\right)^2=\left(|\vec a||\vec b|\sin\theta\right)^2+\left(|\vec a||\vec b|\cos\theta\right)^2=|\vec a|^2|\vec b|^2\)</span>;</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=2\vec a\times\vec c-2\vec a\times\vec a+\vec b\times\vec c-\vec b\times\vec a+\vec b\times\vec a+\vec b\times\vec b+\vec c\times\vec a+\vec c\times\vec b=\vec a\times\vec c\)</span></div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-14"><header class="question"><a class="question-number" href="#q-14" aria-label="链接到本题">14</a><div class="question-text">设向量 <span class="math">\(\boldsymbol{a}+3\boldsymbol{b}\)</span> 与 <span class="math">\(7\boldsymbol{a}-5\boldsymbol{b}\)</span> 垂直，向量 <span class="math">\(\boldsymbol{a}-4\boldsymbol{b}\)</span> 与 <span class="math">\(7\boldsymbol{a}-2\boldsymbol{b}\)</span> 垂直，求向量 <span class="math">\(\boldsymbol{a}\)</span> 与 <span class="math">\(\boldsymbol{b}\)</span> 的夹角.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(\dfrac\pi3\)</span></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 我甚至觉得这题应该放在 A 组里.</div></div>
+<div class="display-math">\[\begin{cases}\left(\vec a+3\vec b\right)\cdot\left(7\vec a-5\vec b\right)=7|\vec a|^2+16\vec a\cdot\vec b-15|\vec b|^2=0 &amp; ①\\\left(\vec a-4\vec b\right)\cdot\left(7\vec a-2\vec b\right)=7|\vec a|^2-30\vec a\cdot\vec b+8|\vec b|^2=0 &amp; ②\end{cases}\]</div>
+
+
+<div class="para"><span class="circled">1</span><span class="math">\(-\)</span><span class="circled">2</span><span class="math">\(\Rightarrow\vec a\cdot\vec b=\dfrac{1}{2}|\vec b|^2\)</span>. 代入<span class="circled">1</span>，则有 <span class="math">\(|\vec a|=|\vec b|\)</span>，所以 <span class="math">\(\cos\left(\gsqangle{\vec a,\vec b}\right)=\dfrac{\vec a\cdot\vec b}{|\vec a||\vec b|}=\dfrac{\frac{1}{2}|\vec b|^2}{|\vec a||\vec b|}=\dfrac{1}{2}\Rightarrow\left(\gsqangle{\vec a,\vec b}\right)=\dfrac{\pi}{3}\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-15"><header class="question"><a class="question-number" href="#q-15" aria-label="链接到本题">15</a><div class="question-text">用向量的方法证明三角形的三条高交于一点.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">和习题 6-1 的最后一题里证明了重心的唯一性思路是一样的，只需要证明 <span class="math">\(AH\perp BC\)</span>.</div>
+
+
+<div class="para">设 <span class="math">\(\vec a=\overrightarrow{HA}\)</span>, <span class="math">\(\vec b=\overrightarrow{HB}\)</span>, <span class="math">\(\vec c=\overrightarrow{HC}\)</span>，则 <span class="math">\(\overrightarrow{AB}=\vec b-\vec a\)</span>, <span class="math">\(\overrightarrow{AC}=\vec c-\vec a\)</span>, <span class="math">\(\overrightarrow{CB}=\vec b-\vec c\)</span>.</div>
+<div class="para"><span class="math">\(BH\perp AC\)</span>, <span class="math">\(CH\perp AB\Rightarrow\vec b\cdot(\vec c-\vec a)=0\)</span>, <span class="math">\(\vec c\cdot(\vec b-\vec a)=0\)</span>，</div>
+<div class="para">进而 <span class="math">\(\vec a\cdot\vec b=\vec a\cdot\vec c\Rightarrow\vec a\cdot(\vec b-\vec c)=0\Rightarrow AH\perp BC\)</span>. 即 <span class="math">\(AD\)</span>, <span class="math">\(CF\)</span>, <span class="math">\(BE\)</span> 交于一点 <span class="math">\(H\)</span>.</div>
+<figure><img loading="lazy" decoding="async" src="figures/p267_00_f05f3d0f66.svg" alt="图6-3-1 第15题"><figcaption>图6-3-1 第15题</figcaption></figure>
+
+
+
+</div></details></article><article class="exercise" id="q-16"><header class="question"><a class="question-number" href="#q-16" aria-label="链接到本题">16</a><div class="question-text">设 <span class="math">\(a_{i},b_{i}(i=1,2,3)\)</span> 为任意给定的实数，利用向量证明不等式<span class="math">\((a_{1}b_{1}+a_{2}b_{2}+a_{3}b_{3})^{2}\le (a_{1}^{2}+a_{2}^{2}+a_{3}^{2})(b_{1}^{2}+b_{2}^{2}+b_{3}^{2})\)</span>，并指出等号成立的条件.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">这实际上是三维的 Cauchy 不等式.</div>
+<div class="para"><span class="math">\(\vec a:=\{a_1,a_2,a_3\}\)</span>, <span class="math">\(\vec b:=\{b_1,b_2,b_3\}\)</span>, <span class="math">\(\theta:=\left(\gsqangle{\vec a,\vec b}\right)\)</span>，于是</div>
+
+<div class="display-math">\[\vec a\cdot\vec b=a_1b_1+a_2b_2+a_3b_3=|\vec a||\vec b|\cos\theta=\sqrt{a_1^2+a_2^2+a_3^2}\cdot\sqrt{b_1^2+b_2^2+b_3^2}\cos\theta\]</div>
+<div class="para">所以</div>
+<div class="display-math">\[a_1b_1+a_2b_2+a_3b_3\leqslant\sqrt{a_1^2+a_2^2+a_3^2}\sqrt{b_1^2+b_2^2+b_3^2}\]</div>
+<div class="para">两边平方，得到</div>
+<div class="display-math">\[\left(a_1b_1+a_2b_2+a_3b_3\right)^2\leqslant\left(a_1^2+a_2^2+a_3^2\right)\left(b_1^2+b_2^2+b_3^2\right)\]</div>
+<div class="para">当且仅当 <span class="math">\(\vec a\parallel\vec b\)</span>，即 <span class="math">\(\dfrac{a_1}{b_1}=\dfrac{a_2}{b_2}=\dfrac{a_3}{b_3}\)</span> 时取等.</div>
+
+<br>
+<aside class="conclusion" id="supp-52"><div class="conclusion-head"><h3>补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</h3><a class="back-to-loc" href="conclusions.html#loc-52">返回目录</a></div><div class="conclusion-body">
+<div class="para">上述的三维向量我们可以推广至 <span class="math">\(n\)</span> 维，<span class="math">\(n\)</span> 维向量同样具有类似的模长和点积规则.</div>
+<div class="para"><span class="math">\(\vec\alpha=\{a_1,a_2,\cdots,a_n\}\)</span>, <span class="math">\(\vec\beta=\{b_1,b_2,\cdots,b_n\}\)</span>，根据<span class="gsqred">向量在另一向量上的投影的绝对值不超过向量的模</span>，则有</div>
+<div class="display-math">\[\left|\vec\alpha\cdot\vec\beta\right|\leqslant|\vec\alpha||\vec\beta|\]</div>
+<div class="para">两边平方，并代入向量的分量，这就得到了：</div>
+
+<div class="display-math">\[\left(\sum_k a_kb_k\right)^2\leqslant\sum_k a_k^2\cdot\sum_k b_k^2\]</div>
+<div class="para">当且仅当 <span class="math">\(\vec\alpha\parallel\vec\beta\)</span>，即 <span class="math">\(\dfrac{a_i}{b_i}=\dfrac{a_j}{b_j}\)</span>(<span class="math">\(i\neq j\)</span>)时取等.</div>
+
+<div class="para">上述就是一般的离散型 Cauchy 不等式.</div>
+<div class="para">在上册，我们还在课后习题中证明过积分形式的 Cauchy 不等式：</div>
+
+<div class="display-math">\[\left(\int_a^b f(x)g(x)\mathrm{d}x\right)^2\leqslant\int_a^b f^2(x)\mathrm{d}x\cdot\int_a^b g^2(x)\mathrm{d}x\]</div>
+
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 每届总有同学问你是怎么想到用二次函数的判别式这种方法证明积分形式的 Cauchy 不等式的，我只能说这不是我想到的，是柯西本人想到的. 你想知道为什么的话你就穿越回 <span class="math">\(18\)</span> 世纪打个滴滴去法国问问柯西啊，问我干啥，我哪知道天才是怎么想的？？你要是想不到，那就学天才的思路就行了. 有的时候必须承认普通人和天才的差距真的是很难想象的. 总之我也不知道为什么想到这么构造的，但你就说这么证明对不对吧.</div><div class="callout-para">不过你可以先把这个方法学会，之后类似的题就难不倒你了：<a href="https://mp.weixin.qq.com/s/_J_eyS7WWPSWeohQPvef9A" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/_J_eyS7WWPSWeohQPvef9A</a>.</div></div>
+</div></aside>
+
+
+</div></details></article><article class="exercise" id="q-17"><header class="question"><a class="question-number" href="#q-17" aria-label="链接到本题">17</a><div class="question-text">设 <span class="math">\(\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}\)</span> 均为单位向量，且满足 <span class="math">\(\boldsymbol{a}+\boldsymbol{b}+\boldsymbol{c}=\boldsymbol{0}\)</span>，求 <span class="math">\(\boldsymbol{a}\cdot\boldsymbol{b}+\boldsymbol{b}\cdot\boldsymbol{c}+\boldsymbol{c}\cdot\boldsymbol{a}\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(-\dfrac32\)</span></div>
+<div class="para">要想把向量加法与点积联系在一起，可考虑平方</div>
+<div class="para"><span class="math">\(\vec a+\vec b+\vec c=\vec 0\Rightarrow\left|\vec a+\vec b+\vec c\right|^2=|\vec a|^2+|\vec b|^2+|\vec c|^2+2\vec a\cdot\vec b+2\vec a\cdot\vec c+2\vec b\cdot\vec c\)</span></div>
+
+<div class="para"><span class="math">\(\Rightarrow2\vec a\cdot\vec b+2\vec a\cdot\vec c+2\vec b\cdot\vec c+3=0\Rightarrow\vec a\cdot\vec b+\vec a\cdot\vec c+\vec b\cdot\vec c=-\dfrac{3}{2}\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-18"><header class="question"><a class="question-number" href="#q-18" aria-label="链接到本题">18</a><div class="question-text">设 <span class="math">\(\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}\)</span> 为不共面的三个非零向量，若向量 <span class="math">\(\boldsymbol{p}\)</span> 同时垂直于 <span class="math">\(\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}\)</span>，则 <span class="math">\(\boldsymbol{p}=\boldsymbol{0}\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">这道题想说的是，你找不到与三个不平行(或重合)的平面同时垂直的直线.</div>
+<div class="para">反证法. 假设 <span class="math">\(\vec p\neq\vec 0\)</span>，由空间向量基本定理，若非零向量 <span class="math">\(\vec a\)</span>, <span class="math">\(\vec b\)</span>, <span class="math">\(\vec c\)</span> 不共面，则空间内任意向量可由 <span class="math">\(\vec a\)</span>, <span class="math">\(\vec b\)</span>, <span class="math">\(\vec c\)</span> 线性表示，即 <span class="math">\(\vec p=m\vec a+n\vec b+l\vec c\)</span>. 考察 <span class="math">\(\vec p\)</span> 与自己的点积，有</div>
+
+<div class="display-math">\[\vec p\cdot\vec p=\vec p\cdot(m\vec a+n\vec b+l\vec c)=m\vec a\cdot\vec p+n\vec b\cdot\vec p+l\vec c\cdot\vec p\]</div>
+<div class="para">又由于 <span class="math">\(\vec p\perp\vec a\)</span>, <span class="math">\(\vec p\perp\vec b\)</span>, <span class="math">\(\vec p\perp\vec c\)</span>，所以 <span class="math">\(\vec a\cdot\vec p=\vec b\cdot\vec p=\vec c\cdot\vec p=0\)</span>.</div>
+<div class="para">进而</div>
+<div class="display-math">\[\vec p\cdot\vec p=m\vec a\cdot\vec p+n\vec b\cdot\vec p+l\vec c\cdot\vec p=0\]</div>
+<div class="para">这与 <span class="math">\(\vec p\neq\vec 0\)</span> 矛盾，因此 <span class="math">\(\vec p=\vec 0\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-19"><header class="question"><a class="question-number" href="#q-19" aria-label="链接到本题">19</a><div class="question-text">已知向量 <span class="math">\(\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}\)</span> 满足 <span class="math">\(\boldsymbol{a}\times\boldsymbol{b}+\boldsymbol{b}\times\boldsymbol{c}+\boldsymbol{c}\times\boldsymbol{a}=\boldsymbol{0}\)</span>，证明：向量 <span class="math">\(\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}\)</span> 共面.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">证明三向量共面，等价于证明它们的混合积为零.</div>
+<div class="para">等式两边同时点乘 <span class="math">\(\vec a\)</span>，得到 <span class="math">\(\left(\vec a\times\vec b+\vec b\times\vec c+\vec c\times\vec a\right)\cdot\vec a=\vec 0\cdot\vec a\Rightarrow\vec b\times\vec c\cdot\vec a=\left[\vec b,\vec c,\vec a\right]=0\)</span>.</div>
+
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 两向量叉积得到的向量与这两个向量都垂直.</div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-20"><header class="question"><a class="question-number" href="#q-20" aria-label="链接到本题">20</a><div class="question-text">已知向量 <span class="math">\(\boldsymbol{a},\boldsymbol{b},\boldsymbol{c},\boldsymbol{d}\)</span> 满足 <span class="math">\(\boldsymbol{a}\times\boldsymbol{b}=\boldsymbol{c}\times\boldsymbol{d}\)</span>，<span class="math">\(\boldsymbol{a}\times\boldsymbol{c}=\boldsymbol{b}\times\boldsymbol{d}\)</span>，证明：向量 <span class="math">\(\boldsymbol{a}-\boldsymbol{d}\)</span> 与 <span class="math">\(\boldsymbol{b}-\boldsymbol{c}\)</span> 共线.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">证明向量共线，考虑对应分量成比例或叉积为零，而题中并非坐标形式，而且给了叉积条件，故考虑后者.</div>
+<div class="para"><span class="math">\((\vec a-\vec d)\times(\vec b-\vec c)=\vec a\times\vec b-\vec a\times\vec c-\vec d\times\vec b+\vec d\times\vec c\)</span>，而 <span class="math">\(\vec a\times\vec b=\vec c\times\vec d\)</span>, <span class="math">\(\vec a\times\vec c=\vec b\times\vec d\)</span>，</div>
+
+<div class="para">所以 <span class="math">\((\vec a-\vec d)\times(\vec b-\vec c)=\vec 0\)</span>. 得证.</div>
+
+</div></details></article><nav class="adjacent"><a href="xiti6-2.html">← 上一节</a><a href="xiti6-4.html">下一节 →</a></nav></div></main>
+  </div>
+<!-- local-study:begin --><script src="study-math.js" data-math-mode="reader" data-math-src="vendor/mathjax/es5/tex-chtml.js"></script><script src="study-dock.js" data-study-base="kg/local/stage2/" data-study-theme="reader"></script><!-- local-study:end --></body>
+</html>

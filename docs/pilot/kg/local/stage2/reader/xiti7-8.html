@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 7-8 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="../../../../reader.css">
+  <script defer src="reader.js"></script>
+<link rel="stylesheet" href="../reader-stage.css"><link rel="stylesheet" href="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.js?v=e94d60a381"></script><meta name="robots" content="noindex, nofollow"></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter"><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter" open><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html" aria-current="page">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 7 章 多元函数微分学及其应用</p><h1>习题 7-8</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 13 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">本节学习了多元函数极值的求法，具有非常高的实际应用价值. 主要掌握极值存在的充分和必要条件，以及利用 Lagrange 乘数法来求约束条件下的极值. 注意，只有偏导数存在时，函数的极值点才是驻点，换句话说，<span class="gsqred">驻点不一定是极值点</span>. 无约束条件下的极值求解方法思路大致为：<span class="gsqred">求偏导，得驻点，判断<span class="math">\(A\)</span>的正负以及<span class="math">\(AC-B^2\)</span>的情况，得到极值.</span></div></div></section>
+<div class="indentpara">值得注意的是，<span class="gsqred">Lagrange</span>乘数法的约束条件通常是等式，至于<span class="gsqred">不等式作为约束条件的情形</span>，书上也有给出处理方法，即“多元函数在某一区域上的最值”这一段内容. 简单来说，就是<span class="gsqred">先用无条件极值算出极值，再用 Lagrange 乘数法在条件不等式约束条件边缘上求出极值，再比较这些极值.</span>此类题相信大家很快就会在模考题或真题中见到.</div>
+<div class="indentpara">在课后习题中，部分习题用初等方法即可解决，用<span class="gsqred">Lagrange</span>乘数法反而较为繁琐. 比如基本不等式就能算出来极值，就没有必要用<span class="gsqred">Lagrange</span>乘数法，所以我就直接用初等方法了. 在做题过程中，如果能用初等方法，尽量用初等方法，因为通常解 Lagrange 乘数法的方程组计算量都不小，如果没有消元的好思路，很难解出来或者只能 en 算. 对于解拉氏方程的一些技巧，大家可以参考 B 站这个视频：<a href="https://www.bilibili.com/video/BV1aE411b7ak" target="_blank" rel="noopener">BV1aE411b7ak</a>.</div>
+<div class="indentpara">另外，本节的最小二乘法问题快班与普通班都不要求，但在其他课程中可能会涉及到，如果感兴趣就看看. 对于三元及以上情形的无条件极值的 Hessian 矩阵正定判断，几乎不会考察，二元情形的 Hessian 矩阵正定判别方法也无需掌握，知道如何通过<span class="math">\(A\)</span>和<span class="math">\(AC-B^2\)</span>的情况判断是否取极值以及取极大值还是极小值即可. 正定矩阵相关内容在线性代数课程中会有介绍，这里不作要求.</div>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">求下列函数的极值.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(z=x^{2}+xy+y^{2}-2x-y\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(z=x^{3}y^{2}(6-x-y)\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{z=1-(x^{2}+y^{2})^{\frac{2}{3}}}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{z=\frac{8}{x}+\frac{x}{y}+y(x&gt;0,y&gt;0)}\)</span>.</div></div></li></ol>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 当驻点处的 Hessian 矩阵判别法不能确定极值时，要学会回归极值定义来判断极值点.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\begin{cases}z_x=2x+y-2=0\\z_y=x+2y-1=0\end{cases}\Rightarrow\begin{cases}x=1\\y=0\end{cases}\)</span>，</div></div>
+
+<div class="subflow">
+<div class="para">且<span class="math">\(A=z_{xx}(1,0)=2\)</span>，<span class="math">\(B=z_{xy}(1,0)=1\)</span>，<span class="math">\(C=z_{yy}(1,0)=2\)</span>，<span class="math">\(A&gt;0\)</span>，<span class="math">\(AC-B^2&gt;0\)</span>，</div>
+<div class="para">所以<span class="math">\(z_{\text{极小}}=z(1,0)=-1\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\begin{cases}z_x=3x^2y^2(6-x-y)-x^3y^2=0\\z_y=2x^3y(6-x-y)-x^3y^2=0\end{cases}\Rightarrow\begin{cases}x=3\\y=2\end{cases}\vee\begin{cases}x=0\\y=0\end{cases}\vee\begin{cases}x=6\\y=0\end{cases}\vee\begin{cases}x=0\\y=6\end{cases}\)</span>，</div></div>
+<div class="subflow">
+<div class="para">i. 当<span class="math">\(x=3\)</span>，<span class="math">\(y=2\)</span>时，</div>
+<div class="display-math">\[A=z_{xx}(3,2)=\left[6xy^2(6-x-y)-6x^2y^2\right]_{(3,2)}=-144,\]</div>
+<div class="display-math">\[B=z_{xy}(3,2)=\left[6x^2y(6-x-y)-3x^2y^2-2x^3y\right]_{(3,2)}=-108,\]</div>
+<div class="display-math">\[C=z_{yy}(3,2)=\left[2x^3(6-x-y)-4x^3y\right]_{(3,2)}=-162,\]</div>
+<div class="para">此时<span class="math">\(A&lt;0\)</span>，<span class="math">\(AC-B^2&gt;0\)</span>，所以<span class="math">\(z_{\text{极大}}=z(3,2)=108\)</span>.</div>
+<div class="para">ii. 当<span class="math">\(x=y=0\)</span>，<span class="math">\(x=6\)</span>，<span class="math">\(y=0\)</span>或<span class="math">\(x=0\)</span>，<span class="math">\(y=6\)</span>时，<span class="math">\(AC-B^2=0\)</span>，Hessian 矩阵不定，不能用该方法求极值.</div>
+<div class="para">而<span class="math">\(z(0,0)=z(6,0)=z(0,6)=0\)</span>，通过画图观察不同区域<span class="math">\(z\)</span>的符号可知，在<span class="math">\(\mathring{U}(O)\)</span>内<span class="math">\(z\)</span>变号，并不总是恒为正或恒为负，因此由极值定义可知<span class="math">\((0,0)\)</span>不是极值点；对于驻点<span class="math">\((6,0)\)</span>和<span class="math">\((0,6)\)</span>也同理可得并非极值点.</div>
+<div class="para">综上，<span class="math">\(z_{\text{极大}}=z(3,2)=108\)</span>.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p345_00_405416f744.svg" alt="图7-8-1 第1题(2)"><figcaption>图7-8-1 第1题(2)</figcaption></figure>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">注意利用对称轮换性，<span class="math">\(\begin{cases}z_x=-\dfrac23(x^2+y^2)^{-\frac13}\cdot2x\\z_y=-\dfrac23(x^2+y^2)^{-\frac13}\cdot2y\end{cases}\)</span>，而由定义可得<span class="math">\(z_x(0,0)=z_y(0,0)=0\)</span>，故<span class="math">\((0,0)\)</span>也是驻点.</div></div>
+<div class="subflow">
+<div class="para">但<span class="math">\(z_{xx}(0,0)\)</span>与<span class="math">\(z_{yy}(0,0)\)</span>均不存在，无法用<span class="math">\(AC-B^2\)</span>判断.</div>
+<div class="para">但注意到<span class="math">\(z=1-(x^2+y^2)^{\frac23}\leqslant1\)</span>，所以<span class="math">\(z_{\max}=z(0,0)=1\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">注意到三项乘积为定值，考虑使用均值不等式，<span class="math">\(z=\dfrac8x+\dfrac{x}{y}+y\geqslant3\sqrt[3]{\dfrac8x\cdot\dfrac{x}{y}\cdot y}=6\)</span>，</div></div>
+<div class="subflow">
+<div class="para">当且仅当<span class="math">\(\dfrac8x=\dfrac{x}{y}=y\)</span>，即<span class="math">\(x=4\)</span>，<span class="math">\(y=2\)</span>时取等，所以<span class="math">\(z_{\min}=z(4,2)=6\)</span>.</div>
+</div>
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">若函数 <span class="math">\(f(x,y)=2x^{2}+ax+xy^{2}+2y\)</span> 在点 <span class="math">\((1,-1)\)</span> 处取得极值，试确定常数 <span class="math">\(a\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(a=-5\)</span>.</div>
+<div class="display-math">\[{\color{#166970}f_x(1,-1)=4+a+1=0\Rightarrow a=-5.}\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">求由方程 <span class="math">\(x^{2}+y^{2}+z^{2}-2x+2y-4z-10=0\)</span> 确定的函数 <span class="math">\(z=z(x,y)\)</span> 的极值.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">这是一个球，根据几何意义求解即可，不必求偏导.</div>
+<div class="para">配方得<span class="math">\((x-1)^2+(y+1)^2+(z-2)^2=16\)</span>，显然这是一个球心为<span class="math">\((1,-1,2)\)</span>，<span class="math">\(r=4\)</span>的球，</div>
+
+<div class="para">所以<span class="math">\(z_{\min}=z(1,-1)=-2\)</span>，<span class="math">\(z_{\max}=z(1,-1)=6\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">求二元函数 <span class="math">\(z=f(x,y)=x^{2}y(4-x-y)\)</span> 在直线 <span class="math">\(x+y=6\)</span>，<span class="math">\(x\)</span> 轴，<span class="math">\(y\)</span> 轴所围成的闭区域 <span class="math">\(D\)</span> 上的最大值和最小值.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">不等式约束极值问题，先求无条件极值，再求边界条件约束极值，最后比较大小即可.</div>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">先求函数在全区域<span class="math">\(\mathbb{R}^2\)</span>上的驻点：</div></div>
+
+<div class="subflow">
+<div class="display-math">\[\begin{cases}f_x=2xy(4-x-y)-x^2y=0\\f_y=x^2(4-x-y)-x^2y=0\end{cases}\Rightarrow\begin{cases}x=0\\y\in\mathbb{R}\end{cases}\vee\begin{cases}x=4\\y=0\end{cases}\vee\begin{cases}x=2\\y=1\end{cases}\]</div>
+<div class="para">且<span class="math">\((2,1)\in D\)</span>，<span class="math">\(f(2,1)=4\)</span>，<span class="math">\((4,0)\notin D\)</span>舍去不考虑.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">再求边界上的条件约束极值：</div></div>
+<div class="subflow">
+<div class="para">在边界<span class="math">\(x=0\)</span>，<span class="math">\(0\leqslant y\leqslant6\)</span>和<span class="math">\(0\leqslant x\leqslant6\)</span>，<span class="math">\(y=0\)</span>上，<span class="math">\(f(x,y)=0\)</span>；</div>
+<div class="para">在边界<span class="math">\(x+y=6\)</span>上，对于该条件极值使用 Lagrange 乘数法求解，则有</div>
+<div class="display-math">\[L(x,y,\lambda):=x^2y(4-x-y)+\lambda(x+y-6),\quad\begin{cases}L_x=2xy(4-x-y)-x^2y+\lambda=0\\L_y=x^2(4-x-y)-x^2y+\lambda=0\\x+y=6\end{cases},\]</div>
+<div class="para">解得<span class="math">\(\begin{cases}x=0\\y=6\end{cases}\vee\begin{cases}x=4\\y=2\end{cases}\)</span>，此时<span class="math">\(f(0,6)=0,\quad f(4,2)=-64\)</span>.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 由于本题边界等式较为简单，可以直接把<span class="math">\(y=6-x\)</span>代入化为一元函数极值求解，但<span class="gsqred">当边界等式较为复杂时，使用 Lagrange 乘数法还是较为不错的选择.</span></div></div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">将所有求得的函数值比较大小：<span class="math">\(f_{\max}=f(2,1)=4,\quad f_{\min}=f(4,2)=-64\)</span>.</div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">求函数 <span class="math">\(f(x,y)=4(x-y)-x^{2}-y^{2}\)</span> 的极值.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[\begin{cases}f_x=4-2x=0\\f_y=-4-2y=0\end{cases}\Rightarrow\begin{cases}x=2\\y=-2\end{cases},\quad A=f_{xx}=-2,\quad B=f_{xy}=0,\quad C=f_{yy}=-2,\]</div>
+
+<div class="para"><span class="math">\(A&lt;0\)</span>，<span class="math">\(AC-B^2&gt;0\)</span>，所以<span class="math">\(f_{\text{极大}}=f(2,-2)=8\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">求函数 <span class="math">\(z=xy\)</span> 在适合附加条件 <span class="math">\(x+y=1\)</span> 下的极大值.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">边界约束较为简单，可以直接代入消元.</div>
+<div class="para"><span class="math">\(z=xy=x(1-x)=x-x^2\Rightarrow z_{\text{极大}}=z\left(\dfrac12,\dfrac12\right)=\dfrac14\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">周长为 <span class="math">\(2p\)</span> 的矩形绕它的一边旋转构成一个圆柱体，问矩形的边长各为多少时，可使圆柱体的体积为最大.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 有简单的初等方法求极值就尽量避免用 Lagrange 乘数法.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">设矩形边长为<span class="math">\(x\)</span>，<span class="math">\(y\)</span>，则<span class="math">\(x+y=p\)</span>.</div>
+
+<div class="para">那么<span class="math">\(V=\pi x^2y=\pi x^2(p-x)=\dfrac{\pi}{2}\cdot x\cdot x\cdot(2p-2x)\leqslant\dfrac{\pi}{2}\left[\dfrac{x+x+(2p-2x)}{3}\right]^3=\dfrac{4}{27}p^3\)</span>.</div>
+<div class="para">当且仅当<span class="math">\(x=2p-2x\)</span>，即<span class="math">\(x=\dfrac23p\)</span>，<span class="math">\(y=\dfrac p3\)</span>时取等.</div>
+
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+
+<article class="exercise" id="q-8"><header class="question"><a class="question-number" href="#q-8" aria-label="链接到本题">08</a><div class="question-text">求函数 <span class="math">\(f(x,y)=x^{2}+y^{2}+2xy-2x\)</span> 在区域 <span class="math">\(D:x^{2}+y^{2}\le 1\)</span> 上的最大值和最小值.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">思路同 T<span class="math">\(_4\)</span>.</div>
+<div class="para">先考察<span class="math">\(D:x^2+y^2&lt;1\)</span>内的无条件极值，易得<span class="math">\(\begin{cases}f_x=2x+2y-2=0\\f_y=2y+2x=0\end{cases}\)</span>无解，从而没有极值点.</div>
+
+<div class="para">接下来只需考察在考察边界<span class="math">\(x^2+y^2=1\)</span>上的条件约束极值，由 Lagrange 乘数法，有</div>
+<div class="para"><span class="math">\(L(x,y,\lambda):=x^2+y^2+2xy-2x+\lambda(x^2+y^2-1)\)</span>，进而</div>
+<div class="display-math">\[\begin{cases}L_x=2x+2y-2+2\lambda x=0\\L_y=2y+2x+2\lambda y=0\\x^2+y^2=1\end{cases}\Rightarrow\begin{cases}x=\pm\dfrac{\sqrt3}{2}\\[2pt]y=-\dfrac12\end{cases}\vee\begin{cases}x=0\\y=1\end{cases},\]</div>
+<div class="para">此时<span class="math">\(f\left(\pm\dfrac{\sqrt3}{2},-\dfrac12\right)=1\mp\dfrac{3\sqrt3}{2}\)</span>，<span class="math">\(f(0,1)=1\)</span>，比较可得<span class="math">\(f_{\max}=1+\dfrac{3\sqrt3}{2}\)</span>，<span class="math">\(f_{\min}=1-\dfrac{3\sqrt3}{2}\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-9"><header class="question"><a class="question-number" href="#q-9" aria-label="链接到本题">09</a><div class="question-text">在椭球面 <span class="math">\(\dm{x^{2}+y^{2}+\frac{z^{2}}{4}=1}\)</span> 的第一卦限部分求一点，使椭球面在该点处的切平面在三个坐标轴上的截距平方和为最小.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 用仿射变换应该会比用 Lagrange 乘数法 en 求快捷一些.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">设<span class="math">\(F(x,y,z)=x^2+y^2+\dfrac{z^2}{4}-1\)</span>，则<span class="math">\((x_0,y_0,z_0)\)</span>处有</div>
+
+<div class="display-math">\[F_x(x_0,y_0,z_0)=2x_0,\ F_y(x_0,y_0,z_0)=2y_0,\ F_z(x_0,y_0,z_0)=\frac{z_0}{2}\Rightarrow\vec{n}=\left\{2x_0,2y_0,\frac{z_0}{2}\right\},\]</div>
+<div class="para">则切平面方程为<span class="math">\(2x_0(x-x_0)+2y_0(y-y_0)+\dfrac{z_0}{2}(z-z_0)=0\)</span>.</div>
+<div class="para">求截距，令<span class="math">\(x=y=0\)</span>，<span class="math">\(z=\dfrac{4}{z_0}\)</span>；令<span class="math">\(x=z=0\)</span>，<span class="math">\(y=\dfrac{1}{y_0}\)</span>；由对称轮换性可得横截距<span class="math">\(x=\dfrac{1}{x_0}\)</span>，</div>
+<div class="para">则截距的平方和为<span class="math">\(\dfrac{1}{x_0^2}+\dfrac{1}{y_0^2}+\dfrac{16}{z_0^2}\)</span>.</div>
+<div class="para">令<span class="math">\(L(x_0,y_0,z_0,\lambda)=\dfrac{1}{x_0^2}+\dfrac{1}{y_0^2}+\dfrac{16}{z_0^2}+\lambda\left(x_0^2+y_0^2+\dfrac{z_0^2}{4}-1\right)\)</span>，</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 注意利用<span class="math">\(x_0\)</span>，<span class="math">\(y_0\)</span>的对称轮换性简化计算，下面的方程组可以先作比约去<span class="math">\(\lambda\)</span>，过程不再赘述.</div></div>
+<div class="display-math">\[\begin{cases}L_{x_0}=-\dfrac{2}{x_0^3}+2\lambda x_0=0\\[2pt]L_{y_0}=-\dfrac{2}{y_0^3}+2\lambda y_0=0\\[2pt]L_{z_0}=-\dfrac{32}{z_0^3}+\dfrac12\lambda z_0=0\\[2pt]x^2+y^2+\dfrac{z^2}{4}=1\end{cases}\Rightarrow\begin{cases}x_0=y_0=\dfrac12\\[2pt]z_0=\sqrt2\\\lambda=16\end{cases}.\]</div>
+<div class="para">故该点为<span class="math">\(\left(\dfrac12,\dfrac12,\sqrt2\right)\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-10"><header class="question"><a class="question-number" href="#q-10" aria-label="链接到本题">10</a><div class="question-text">在曲面 <span class="math">\(z=\sqrt{x^{2}+y^{2}}\)</span> 上找一点，使其与点 <span class="math">\((1,\sqrt{2},3\sqrt{3})\)</span> 的距离最短，并求最短距离.</div></header>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 与距离有关的问题(如椭圆的长短轴、点到平面的距离等)，表示距离时建议使用平方的形式减少求导的计算量，因为<span class="math">\(\sqrt t\)</span>，<span class="math">\(t\)</span>的单调性是相同的.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">首先抽象为一个条件约束极值问题，则问题等价于求解：</div>
+
+<div class="display-math">\[\begin{aligned}\phantom{=}&amp;\min\ (x-1)^2+\left(y-\sqrt2\right)^2+\left(z-3\sqrt3\right)^2\\&amp;\ \mathrm{s.t.}\quad\begin{cases}z^2=x^2+y^2\\z\geqslant0\end{cases}\end{aligned}\]</div>
+<div class="para">由 Lagrange 乘数法，则有</div>
+<div class="display-math">\[L(x,y,z,\lambda):=(x-1)^2+\left(y-\sqrt2\right)^2+\left(z-3\sqrt3\right)^2+\lambda(x^2+y^2-z^2)\]</div>
+<div class="para">于是</div>
+<div class="display-math">\[\begin{cases}L_x=2(x-1)+2\lambda x=0\\L_y=2\left(y-\sqrt2\right)+2\lambda y=0\\L_z=2\left(z-3\sqrt3\right)-2\lambda z=0\\z^2=x^2+y^2\end{cases}\Rightarrow\begin{cases}x=-1\\y=-\sqrt2\\z=\sqrt3\end{cases}\vee\begin{cases}x=2\\y=2\sqrt2\\z=2\sqrt3\end{cases}\text{($z&lt;0$的解舍去)}\]</div>
+<div class="para">从而<span class="math">\(f(-1,-\sqrt2,\sqrt3)=24\)</span>，<span class="math">\(f(2,2\sqrt2,2\sqrt3)=6\)</span>，</div>
+<div class="para">比较可得距离最小的点为<span class="math">\((2,2\sqrt2,2\sqrt3)\)</span>，最短距离为<span class="math">\(\sqrt6\)</span>.</div>
+
+</div></details></article><article class="exercise" id="q-11"><header class="question"><a class="question-number" href="#q-11" aria-label="链接到本题">11</a><div class="question-text">在圆锥面 <span class="math">\(Rz=h\sqrt{x^{2}+y^{2}}\)</span> 与平面 <span class="math">\(z=h(R&gt;0,h&gt;0)\)</span> 所围的圆锥体内作一个底面平行于 <span class="math">\(xOy\)</span> 平面的最大长方体，求此最大长方体的体积.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 本题与 2023-2024 的期末考试题几乎一致.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">由对称性，只需考察第一卦限内的部分.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p348_00_ff24b51886.svg" alt="图7-8-2 第11题"><figcaption>图7-8-2 第11题</figcaption></figure>
+
+<div class="para">本题意在寻找体积最大的圆锥内接长方体，则问题等价于求解：</div>
+<div class="display-math">\[\begin{aligned}\phantom{=}&amp;\max\ V_0:=xy(h-z)\\&amp;\ \mathrm{s.t.}\quad Rz=h\sqrt{x^2+y^2}\end{aligned}\]</div>
+<div class="para">其中<span class="math">\((x,y,z)\)</span>在圆锥面<span class="math">\(Rz=h\sqrt{x^2+y^2}\)</span>上.</div>
+<div class="para">由 Lagrange 乘数法，有</div>
+<div class="display-math">\[L(x,y,z,\lambda):=xy(h-z)+\lambda\left(h\sqrt{x^2+y^2}-Rz\right)\]</div>
+<div class="para">进而</div>
+<div class="display-math">\[\begin{cases}L_x=y(h-z)+\lambda\dfrac{hx}{\sqrt{x^2+y^2}}=0\\[2pt]L_y=x(h-z)+\lambda\dfrac{hy}{\sqrt{x^2+y^2}}=0\\[2pt]L_z=-xy-R\lambda=0\\Rz=h\sqrt{x^2+y^2}\end{cases}\]</div>
+<div class="para">由对称轮换性可猜测应有<span class="math">\(x=y\)</span>，再由后两个方程和第二个方程解得<span class="math">\(x=y=\dfrac{\sqrt2}{3}R\)</span>，<span class="math">\(z=\dfrac23h\)</span>.</div>
+<div class="para">这里的<span class="math">\(V_0\)</span>只是第一卦限部分的体积，所以<span class="math">\(V_{\max}=4V_0=\dfrac{8R^2h}{27}\)</span>.</div>
+
+</div></details></article><article class="exercise" id="q-12"><header class="question"><a class="question-number" href="#q-12" aria-label="链接到本题">12</a><div class="question-text">求椭球面 <span class="math">\(\dm{\frac{x^{2}}{3}+\frac{y^{2}}{2}+z^{2}=1}\)</span> 被平面 <span class="math">\(x+y+z=0\)</span> 截得的椭圆的长半轴与短半轴之长.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 用纯几何方法做应该会更简单点.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">该椭球中心在原点，且被过原点的平面所截，易知所得的空间闭椭圆曲线的中心也必定在原点，因此求这个椭圆的长短半轴，实际上相当于求空间曲线上任意一点到原点距离的最值，也即问题等价于求解：</div>
+
+<div class="display-math">\[\begin{aligned}\phantom{=}&amp;\min,\max\ d^2:=x^2+y^2+z^2\\&amp;\ \mathrm{s.t.}\quad\begin{cases}\dfrac{x^2}{3}+\dfrac{y^2}{2}+z^2=1\\x+y+z=0\end{cases}\end{aligned}\]</div>
+<div class="para">由 Lagrange 乘数法，有</div>
+<div class="display-math">\[L(x,y,z,\lambda,\mu)=x^2+y^2+z^2+6\lambda\left(\frac{x^2}{3}+\frac{y^2}{2}+z^2-1\right)+\mu(x+y+z)\]</div>
+<div class="para">进而</div>
+<div class="display-math">\[\begin{cases}L_x=2x+4\lambda x+\mu=0\quad①\\L_y=2y+6\lambda y+\mu=0\quad②\\L_z=2z+12\lambda z+\mu=0\quad③\\\dfrac{x^2}{3}+\dfrac{y^2}{2}+z^2=1\quad④\\x+y+z=0\quad⑤\end{cases}\]</div>
+<div class="para"><span class="math">\(x\cdot①+y\cdot②+z\cdot③\Rightarrow x^2+y^2+z^2+6\lambda=0\Rightarrow z=\dfrac{1+2\lambda}{1+6\lambda}x,\ y=\dfrac{1+2\lambda}{1+3\lambda}x\)</span>，</div>
+<div class="para">上式代入 <span class="circled">5</span>，得到<span class="math">\(1+\dfrac{1+2\lambda}{1+3\lambda}+\dfrac{1+2\lambda}{1+6\lambda}=0\Rightarrow36\lambda^2+22\lambda+3=0\Rightarrow\lambda_{1,2}=\dfrac{-11\pm\sqrt{13}}{36}\)</span>.</div>
+<div class="para">从而<span class="math">\(f_{\max}=f(\lambda=\lambda_2)=-6\lambda_2=\dfrac{11+\sqrt{13}}{6}\)</span>，<span class="math">\(f_{\min}=f(\lambda=\lambda_1)=-6\lambda_1=\dfrac{11-\sqrt{13}}{6}\)</span>.</div>
+<div class="para">故长半轴长为<span class="math">\(\sqrt{\dfrac{11+\sqrt{13}}{6}}\)</span>，短半轴长为<span class="math">\(\sqrt{\dfrac{11-\sqrt{13}}{6}}\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-13"><header class="question"><a class="question-number" href="#q-13" aria-label="链接到本题">13</a><div class="question-text">在第一卦限内作椭球面 <span class="math">\(\dm{\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}+\frac{z^{2}}{c^{2}}=1}\)</span> 的切平面，使切平面与三坐标面所围成的四面体体积最小，求切点的坐标.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 我没用 Lagrange 乘数法算，我怕解完方程组后我就累得暴毙了.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">设<span class="math">\(F(x,y,z)=\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}-1\)</span>，切点<span class="math">\((x,y,z)\)</span>，则<span class="math">\(\vec{n}=\{F_x,F_y,F_z\}=\left\{\dfrac{2x}{a^2},\dfrac{2y}{b^2},\dfrac{2z}{c^2}\right\}\)</span>，</div>
+
+<div class="para">那么切平面方程为<span class="math">\(\dfrac{2x}{a^2}(X-x)+\dfrac{2y}{b^2}(Y-y)+\dfrac{2z}{c^2}(Z-z)=0\)</span>.</div>
+<div class="para">分别令<span class="math">\(y=z=0\)</span>，<span class="math">\(x=z=0\)</span>，<span class="math">\(x=y=0\)</span>，得到坐标轴的截距为<span class="math">\(X=\dfrac{a^2}{x}\)</span>，<span class="math">\(Y=\dfrac{b^2}{y}\)</span>，<span class="math">\(Z=\dfrac{c^2}{z}\)</span>.</div>
+<div class="para">注意到<span class="math">\(1=\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}\geqslant3\sqrt[3]{\dfrac{x^2y^2z^2}{a^2b^2c^2}}\Rightarrow xyz\leqslant\dfrac{abc}{3\sqrt3}\)</span>，所以<span class="math">\(V=\dfrac16\cdot\dfrac{(abc)^2}{xyz}\geqslant\dfrac16\cdot\dfrac{(abc)^2}{\frac{abc}{3\sqrt3}}=\dfrac{\sqrt3}{2}abc\)</span>.</div>
+<div class="para">当且仅当<span class="math">\(\begin{cases}\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1\\\dfrac{x^2}{a^2}=\dfrac{y^2}{b^2}=\dfrac{z^2}{c^2}\end{cases}\)</span>，即<span class="math">\(x=\dfrac{a}{\sqrt3}\)</span>，<span class="math">\(y=\dfrac{b}{\sqrt3}\)</span>，<span class="math">\(z=\dfrac{c}{\sqrt3}\)</span>时取等，故切点为<span class="math">\(\left(\dfrac{a}{\sqrt3},\dfrac{b}{\sqrt3},\dfrac{c}{\sqrt3}\right)\)</span>.</div>
+
+</div></details></article><nav class="adjacent"><a href="xiti7-7.html">← 上一节</a><a href="xiti7-9.html">下一节 →</a></nav></div></main>
+  </div>
+<script src="../math.js" data-math-mode="reader"></script><script src="../dock.js"></script></body>
+</html>

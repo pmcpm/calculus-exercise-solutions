@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>总习题 六 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+<!-- local-study:begin --><link rel="stylesheet" href="study-dock.css"><!-- local-study:end --><link rel="stylesheet" href="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.js?v=e94d60a381"></script><meta name="robots" content="noindex, nofollow"></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        <a href="calculus-exercises-a4.pdf" target="_blank" rel="noopener">在线 PDF</a>
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter"><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter" open><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html" aria-current="page">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 6 章 向量代数与空间解析几何</p><h1>总习题 六</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 19 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">单项选择题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">非零向量 <span class="math">\(\boldsymbol{a},\boldsymbol{b}\)</span> 满足 <span class="math">\(\boldsymbol{a}\cdot\boldsymbol{b}=0\)</span>，则有（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\(\boldsymbol{a}\parallel\boldsymbol{b}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\(\boldsymbol{a}=\lambda\boldsymbol{b}\)</span>（<span class="math">\(\lambda\)</span> 为非零常数）</div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\(\boldsymbol{a}+\boldsymbol{b}=\boldsymbol{0}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content"><span class="math">\(\boldsymbol{a}\perp\boldsymbol{b}\)</span></div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">设 <span class="math">\(|\boldsymbol{a}|=3\)</span>，<span class="math">\(|\boldsymbol{b}|=26\)</span>，<span class="math">\(|\boldsymbol{a}\times\boldsymbol{b}|=72\)</span>，则 <span class="math">\(\boldsymbol{a}\cdot\boldsymbol{b}=\)</span>（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\(\pm 30\)</span></div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\(30\)</span></div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\(-30\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content"><span class="math">\(\pm 20\)</span></div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content">设有直线<div class="display-math">\[L_{1}:\frac{x-1}{1}=\frac{y-5}{-2}=\frac{z+8}{1},\qquad L_{2}:\begin{cases}x-y=6,\\2y+z=3,\end{cases}\]</div>则 <span class="math">\(L_{1}\)</span> 与 <span class="math">\(L_{2}\)</span> 的夹角为（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\(\dm{\frac{\pi}{6}}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\(\dm{\frac{\pi}{4}}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\(\dm{\frac{\pi}{3}}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content"><span class="math">\(\dm{\frac{\pi}{2}}\)</span></div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content">已知直线 <span class="math">\(\dm{L:\begin{cases}3x-y+2z-6=0,\\x+4y-z+d=0\end{cases}}\)</span> 与 <span class="math">\(z\)</span> 轴相交，则 <span class="math">\(d=\)</span>（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\(6\)</span></div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\(3\)</span></div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\(2\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content"><span class="math">\(1\)</span></div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) D；(2) A；(3) C；(4) B</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">点积为零，向量垂直.</div></div>
+
+<div class="sub sub-disp"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
+\left|\vec a\times\vec b\right|&amp;=|\vec a|\,|\vec b|\sin\left(\gsqangle{\vec a,\vec b}\right)=72,\\
+\sin\left(\gsqangle{\vec a,\vec b}\right)&amp;=\frac{12}{13}
+\ \Rightarrow\ \cos\left(\gsqangle{\vec a,\vec b}\right)=\pm\frac{5}{13}
+\ \Rightarrow\ \vec a\cdot\vec b=\pm30.
+\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\overrightarrow{s_1}=\{1,-2,1\}\)</span>, <span class="math">\(\overrightarrow{s_2}=\{1,-1,0\}\times\{0,2,1\}=\{-1,-1,2\}\)</span>, <span class="math">\(\cos\theta=\dfrac{\left|\overrightarrow{s_1}\cdot\overrightarrow{s_2}\right|}{\left|\overrightarrow{s_1}\right|\left|\overrightarrow{s_2}\right|}=\dfrac{1}{2}\Rightarrow\theta=\dfrac{\pi}{3}\)</span></div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">直线与 <span class="math">\(z\)</span> 轴相交，交点既在直线上又在 <span class="math">\(z\)</span> 轴上，设交点为 <span class="math">\((0,0,z)\)</span>，则有</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{cases}2z-6=0\\-z+d=0\end{cases}\Rightarrow d=z=3.\]</div>
+</div>
+
+
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">填空题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">设一平面经过原点与点 <span class="math">\((6,-3,2)\)</span>，且与平面 <span class="math">\(4x-y+2z=8\)</span> 垂直，则此平面的方程为<u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">设向量 <span class="math">\(\boldsymbol{a}=(1,-1,1)\)</span>，<span class="math">\(\boldsymbol{b}=(3,-4,5)\)</span>，<span class="math">\(\boldsymbol{c}=\boldsymbol{a}+k\boldsymbol{b}\)</span>，<span class="math">\(k\)</span> 为实数，则 <span class="math">\(k=\)</span><u class="underline"><span class="space"></span></u> 使 <span class="math">\(|\boldsymbol{c}|\)</span> 最小；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content">设 <span class="math">\(\boldsymbol{a}=(2,1,2)\)</span>，<span class="math">\(\boldsymbol{b}=(4,-1,10)\)</span>，<span class="math">\(\boldsymbol{c}=\boldsymbol{b}-\lambda\boldsymbol{a}\)</span>，且 <span class="math">\(\boldsymbol{a}\perp\boldsymbol{c}\)</span>，则 <span class="math">\(\lambda=\)</span><u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content">设数 <span class="math">\(k_{1},k_{2},k_{3}\)</span> 不全为零，且 <span class="math">\(k_{1}\boldsymbol{a}+k_{2}\boldsymbol{b}+k_{3}\boldsymbol{c}=\boldsymbol{0}\)</span>，则三向量 <span class="math">\(\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}\)</span> 是<u class="underline"><span class="space"></span></u>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) <span class="math">\(2x+2y-3z=0\)</span>；(2) <span class="math">\(-\tfrac6{25}\)</span>；(3) <span class="math">\(3\)</span>；(4) 共面（线性相关）</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">易知该平面过原点与点 <span class="math">\((6,-3,2)\)</span>，故平面内有一向量 <span class="math">\(\vec s=\{6,-3,2\}\)</span>，平面的法向量同时垂直于 <span class="math">\(\vec s\)</span> 和平面 <span class="math">\(4x-y+2z=8\)</span> 的法向量 <span class="math">\(\vec m=\{4,-1,2\}\)</span>，故平面的法向量为</div></div>
+
+<div class="subflow">
+<div class="display-math">\[\vec n=\vec m\times\vec s=2\{2,2,-3\}\]</div>
+<div class="para">而该平面过原点，所以一定不含常数，所以可直接写出平面方程为</div>
+<div class="display-math">\[2x+2y-3z=0\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\vec c=\vec a+k\vec b=\{1+3k,-1-4k,1+5k\}\)</span>, <span class="math">\(|\vec c|^2=3+24k+50k^2\)</span>.</div></div>
+<div class="subflow">
+<div class="para">这是一个二次函数最值问题，显然 <span class="math">\(k=-\dfrac{24}{2\times50}=-\dfrac{6}{25}\)</span> 时，<span class="math">\(|\vec c|^2\)</span> 最小，也即 <span class="math">\(|\vec c|\)</span> 最小，</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\vec c=\vec b-\lambda\vec a=\{4-2\lambda,-1-\lambda,10-2\lambda\}\)</span>, <span class="math">\(\vec a\perp\vec c\Rightarrow\vec a\cdot\vec c=0\)</span></div></div>
+<div class="subflow">
+<div class="display-math">\[\Rightarrow2(4-2\lambda)+(-1-\lambda)+2(10-2\lambda)=0\Rightarrow\lambda=3.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">这实际上是向量线性相关的定义，也即三向量共面. 证明详见习题 6-1T<span class="math">\(_{12}\)</span>.</div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">设 <span class="math">\(|\boldsymbol{a}|=\sqrt{3}\)</span>，<span class="math">\(|\boldsymbol{b}|=1\)</span>，<span class="math">\(\boldsymbol{a}\)</span> 与 <span class="math">\(\boldsymbol{b}\)</span> 的夹角为 <span class="math">\(\dm{\frac{\pi}{6}}\)</span>，求 <span class="math">\(\boldsymbol{a}-\boldsymbol{b}\)</span> 与 <span class="math">\(\boldsymbol{a}+\boldsymbol{b}\)</span> 的夹角.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(\arccos\dfrac{2}{\sqrt7}\)</span></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 纯计算.</div></div>
+<div class="display-math">\[\begin{aligned}[t]
+\cos\frac{\pi}{6}&amp;=\frac{\vec a\cdot\vec b}{|\vec a||\vec b|}\Rightarrow\vec a\cdot\vec b=\frac{3}{2},\\
+|\vec a-\vec b|^2&amp;=|\vec a|^2-2\vec a\cdot\vec b+|\vec b|^2=1\Rightarrow|\vec a-\vec b|=1.
+\end{aligned}\]</div>
+
+
+<div class="para">同理，有</div>
+<div class="display-math">\[|\vec a+\vec b|^2=|\vec a|^2+2\vec a\cdot\vec b+|\vec b|^2=7\Rightarrow|\vec a+\vec b|=\sqrt{7}\]</div>
+<div class="para">从而</div>
+<div class="display-math">\[\begin{aligned}
+\cos\left(\gsqangle{\vec a-\vec b,\vec a+\vec b}\right)&amp;=\frac{(\vec a-\vec b)\cdot(\vec a+\vec b)}{|\vec a-\vec b||\vec a+\vec b|}=\frac{2}{\sqrt{7}},\\
+\left(\gsqangle{\vec a-\vec b,\vec a+\vec b}\right)&amp;=\arccos\frac{2}{\sqrt{7}}.
+\end{aligned}\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">设 <span class="math">\(\boldsymbol{a}=(-1,3,2)\)</span>，<span class="math">\(\boldsymbol{b}=(2,-3,-4)\)</span>，<span class="math">\(\boldsymbol{c}=(-3,12,6)\)</span>，证明：三向量 <span class="math">\(\boldsymbol{a},\boldsymbol{b},\boldsymbol{c}\)</span> 共面，并用 <span class="math">\(\boldsymbol{a}\)</span> 和 <span class="math">\(\boldsymbol{b}\)</span> 表示 <span class="math">\(\boldsymbol{c}\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">证明向量共面，用混合积为零.</div>
+<div class="display-math">\[\left[\vec a,\vec b,\vec c\right]=\begin{vmatrix}-1&amp;3&amp;2\\2&amp;-3&amp;-4\\-3&amp;12&amp;6\end{vmatrix}=0\quad(r_3=5r_1+r_2\text{，三行线性相关，行列式为零})\]</div>
+
+<div class="para">设 <span class="math">\(\vec c=\lambda\vec a+\mu\vec b\)</span>，所以</div>
+<div class="display-math">\[\begin{cases}-\lambda+2\mu=-3\\3\lambda-3\mu=12\\2\lambda-4\mu=6\end{cases}\Rightarrow\lambda=5,\ \mu=1.\]</div>
+<div class="para">从而 <span class="math">\(\vec c=5\vec a+\vec b\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">设两条异面直线为 <span class="math">\(L_{1}\)</span> 与 <span class="math">\(L_{2}\)</span>，其方向向量依次为 <span class="math">\(\boldsymbol{s}_{1}\)</span>，<span class="math">\(\boldsymbol{s}_{2}\)</span>，<span class="math">\(M_{1}\)</span> 为 <span class="math">\(L_{1}\)</span> 上的点，<span class="math">\(M_{2}\)</span> 为 <span class="math">\(L_{2}\)</span> 上的点，证明：<span class="math">\(L_{1}\)</span> 与 <span class="math">\(L_{2}\)</span> 的距离为<div class="display-math">\[d=\frac{|\overrightarrow{M_{1}M_{2}}\cdot(\boldsymbol{s}_{1}\times\boldsymbol{s}_{2})|}{|\boldsymbol{s}_{1}\times\boldsymbol{s}_{2}|}.\]</div></div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 本题结论考试经常用到，建议熟记</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">把连接两条直线上任意两点的向量投影到公垂线方向.</div>
+
+<br>
+<aside class="conclusion" id="supp-59"><div class="conclusion-head"><h3>补充结论 59：异面直线的距离公式</h3><a class="back-to-loc" href="conclusions.html#loc-59">返回目录</a></div><div class="conclusion-body">
+<div class="para">设两条异面直线为 <span class="math">\(L_1\)</span>, <span class="math">\(L_2\)</span>，其方向向量分别为 <span class="math">\(\overrightarrow{s_1}\)</span>, <span class="math">\(\overrightarrow{s_2}\)</span>，且 <span class="math">\(M_1\in L_1\)</span>, <span class="math">\(M_2\in L_2\)</span>. 则 <span class="math">\(L_1\)</span> 到 <span class="math">\(L_2\)</span> 的距离为</div>
+<div class="display-math">\[d(L_1,L_2)=\frac{\left|\overrightarrow{M_1M_2}\cdot\left(\overrightarrow{s_1}\times\overrightarrow{s_2}\right)\right|}{\left|\overrightarrow{s_1}\times\overrightarrow{s_2}\right|}\]</div>
+<div class="para">此结论画图，并且利用少许立体几何的知识即可很容易地理解.</div>
+<figure><img loading="lazy" decoding="async" src="figures/p294_00_aa9adb00cb-64-50-72-44.svg" alt="图6-0-1 补充结论 59"><figcaption>图6-0-1 补充结论 59</figcaption></figure>
+<div class="para">设平面 <span class="math">\(\alpha\parallel\beta\)</span>，且 <span class="math">\(s_1\in\alpha\)</span>，<span class="math">\(s_2\)</span>, <span class="math">\(s_3\in\beta\)</span>，并有 <span class="math">\(M_1H\perp M_2H\)</span>，<span class="math">\(\overrightarrow{s_3}\parallel\overrightarrow{s_1}\)</span>，<span class="math">\(\theta=\angle M_1M_2H\)</span>.</div>
+<div class="para">这里 <span class="math">\(\overrightarrow{s_2}\times\overrightarrow{s_3}\)</span> 所生成的向量与不共线的 <span class="math">\(\overrightarrow{s_2},\overrightarrow{s_3}\)</span> 都垂直，而 <span class="math">\(\overrightarrow{s_2},\overrightarrow{s_3}\in\alpha\)</span>，进而其也与平面 <span class="math">\(\beta\)</span> 垂直，</div>
+<div class="para">因此 <span class="math">\(\theta\)</span> 也可视为向量 <span class="math">\(\overrightarrow{s_2}\times\overrightarrow{s_3}\)</span> 与 <span class="math">\(\overrightarrow{M_1M_2}\)</span> 的夹角.</div>
+<div class="para">从而异面直线的距离就化为了平行平面的距离，即 <span class="math">\(d(L_1,L_2)=|M_2H|\)</span>. 而</div>
+<div class="display-math">\[|M_2H|=|M_1M_2||\cos\theta|,\ \cos\theta=\frac{\overrightarrow{M_1M_2}\cdot\left(\overrightarrow{s_1}\times\overrightarrow{s_2}\right)}{\left|\overrightarrow{M_1M_2}\right|\left|\overrightarrow{s_1}\times\overrightarrow{s_2}\right|}\]</div>
+<div class="para">所以</div>
+<div class="display-math">\[|M_2H|=\left|M_1M_2\right|\left|\frac{\overrightarrow{M_1M_2}\cdot\left(\overrightarrow{s_1}\times\overrightarrow{s_2}\right)}{\left|\overrightarrow{M_1M_2}\right|\left|\overrightarrow{s_1}\times\overrightarrow{s_2}\right|}\right|=\frac{\left|\overrightarrow{M_1M_2}\cdot\left(\overrightarrow{s_1}\times\overrightarrow{s_2}\right)\right|}{\left|\overrightarrow{s_1}\times\overrightarrow{s_2}\right|}\]</div>
+<div class="para">即</div>
+<div class="display-math">\[d(L_1,L_2)=\frac{\left|\overrightarrow{M_1M_2}\cdot\left(\overrightarrow{s_1}\times\overrightarrow{s_2}\right)\right|}{\left|\overrightarrow{s_1}\times\overrightarrow{s_2}\right|}\]</div>
+</div></aside>
+<br>
+<aside class="conclusion" id="supp-60"><div class="conclusion-head"><h3>补充结论 60：空间中的点到直线的距离公式</h3><a class="back-to-loc" href="conclusions.html#loc-60">返回目录</a></div><div class="conclusion-body">
+<div class="para">这个结论也经常会用到，这里一并介绍了吧. 主要还是用到了叉积的性质和几何意义.</div>
+<div class="para">设空间直线 <span class="math">\(L\)</span> 的方向向量为 <span class="math">\(\vec s\)</span>，<span class="math">\(P_0\in L\)</span>，则空间内直线外一点 <span class="math">\(P\)</span> 到直线 <span class="math">\(L\)</span> 的距离为</div>
+<div class="display-math">\[d(P,L)=\frac{\left|\vec s\times\overrightarrow{P_0P}\right|}{|\vec s|}\]</div>
+<div class="para">此结论画图也可简单地理解.</div>
+<figure><img loading="lazy" decoding="async" src="figures/p295_00_4c39bac673-42-16-26-60.svg" alt="图6-0-2 补充结论 60"><figcaption>图6-0-2 补充结论 60</figcaption></figure>
+<div class="display-math">\[S_{\mathcal{C}DPP_0C}=\left|\vec s\times\overrightarrow{P_0P}\right|=|\vec s|\cdot d(P,L)\Rightarrow d(P,L)=\frac{\left|\vec s\times\overrightarrow{P_0P}\right|}{|\vec s|}.\]</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 二维情形可以给各点补上 <span class="math">\(z=0\)</span>，再用这个距离公式.推广到更高维时，可以直接从点到直线上一点的向量中减去沿直线方向的投影，再取模.</div></div>
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">点到直线的距离</span>圆柱面的轴线 <span class="math">\(L:x=\dfrac{y-1}{2}=\dfrac{z+2}{-2}\)</span>，<span class="math">\(P_0(1,-1,0)\)</span> 为圆柱面上一点，求圆柱面的方程.</div></div>
+<div class="para">本题的关键在于利用<span class="gsqred">圆柱面上任意一点到轴线的距离相等</span>(这个距离实际上就是底面半径).</div>
+<div class="para">设圆柱面上任意一点 <span class="math">\(P(x,y,z)\)</span>，从而有</div>
+<div class="display-math">\[d(P,L)=d(P_0,L)\]</div>
+<div class="para">由轴线的点向式方程，易知轴线过 <span class="math">\(A(0,1,-2)\)</span>，且方向向量 <span class="math">\(\vec s=\{1,2,-2\}\)</span>. 进而</div>
+<div class="display-math">\[\frac{\left|\vec s\times\overrightarrow{AP_0}\right|}{|\vec s|}=\frac{\left|\vec s\times\overrightarrow{PP_0}\right|}{|\vec s|}\Rightarrow\left|\vec s\times\overrightarrow{AP_0}\right|=\left|\vec s\times\overrightarrow{PP_0}\right|\]</div>
+<div class="para">计算上述等式两边的叉积，可以解得圆柱面的方程为</div>
+<div class="display-math">\[(2y+2z+2)^2+(2x+z+2)^2+(2x-y+1)^2=32.\]</div>
+</div></aside>
+
+
+</div></details></article><article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">已知点 <span class="math">\(A(1,0,0)\)</span>，<span class="math">\(B(0,2,1)\)</span>，试在 <span class="math">\(z\)</span> 轴上求一点 <span class="math">\(C\)</span>，使 <span class="math">\(\Delta ABC\)</span> 的面积最小.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">设 <span class="math">\(C(0,0,z)\)</span>，则 <span class="math">\(\overrightarrow{CA}=\{1,0,-z\}\)</span>, <span class="math">\(\overrightarrow{CB}=\{0,2,1-z\}\)</span>，三角形的面积 </div>
+
+<div class="display-math">\[S=\frac{1}{2}\left|\overrightarrow{CA}\times\overrightarrow{CB}\right|=\frac{1}{2}\sqrt{5\left(z-\frac{1}{5}\right)^2+\frac{24}{5}}\]</div>
+<div class="para">所以当 <span class="math">\(C\left(0,0,\dfrac{1}{5}\right)\)</span> 时，三角形面积最小.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">求过直线 <span class="math">\(\dm{\begin{cases}x=5,\\z=0\end{cases}}\)</span> 且切于球面 <span class="math">\(x^{2}+y^{2}+z^{2}=9\)</span> 的平面方程.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">相切则有球心到平面的距离等于球的半径</div>
+<div class="para">设平面方程为 <span class="math">\(A(x-5)+Bz=0\)</span>，由相切关系有</div>
+
+<div class="display-math">\[\frac{|-5A|}{\sqrt{A^2+B^2}}=3\Rightarrow\frac{A}{B}=\pm\frac{3}{4}\]</div>
+<div class="para">所以平面方程为</div>
+<div class="display-math">\[3x+4z-15=0\ \text{或}\ 3x-4z-15=0\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-8"><header class="question"><a class="question-number" href="#q-8" aria-label="链接到本题">08</a><div class="question-text">确定 <span class="math">\(\lambda\)</span>，使直线 <span class="math">\(\dm{\frac{x-1}{1}=\frac{y+1}{2}=\frac{z-1}{\lambda}}\)</span> 与直线 <span class="math">\(\dm{\frac{x+1}{1}=\frac{y-1}{1}=\frac{z}{1}}\)</span> 相交.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(\lambda=\dfrac54\)</span></div>
+<div class="para">参考<a class="supp-ref" href="xiti6-4.html#supp-53">补充结论 53</a>.</div>
+<div class="para">易知两条直线 <span class="math">\(L_1\)</span>, <span class="math">\(L_2\)</span> 的方向向量分别为 <span class="math">\(\overrightarrow{s_1}=\{1,2,\lambda\}\)</span>, <span class="math">\(\overrightarrow{s_2}=\{1,1,1\}\)</span></div>
+
+<div class="para">取 <span class="math">\(L_1\)</span> 上一点 <span class="math">\(A(1,-1,1)\)</span>，<span class="math">\(L_2\)</span> 上一点 <span class="math">\(B(-1,1,0)\)</span>，则 <span class="math">\(\overrightarrow{AB}=\{-2,2,-1\}\)</span></div>
+<div class="para">因为直线相交，所以有</div>
+<div class="display-math">\[\left[\overrightarrow{s_1},\overrightarrow{s_2},\overrightarrow{AB}\right]=0\Rightarrow\begin{vmatrix}1&amp;2&amp;\lambda\\1&amp;1&amp;1\\-2&amp;2&amp;-1\end{vmatrix}=0\Rightarrow\lambda=\frac{5}{4}.\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-9"><header class="question"><a class="question-number" href="#q-9" aria-label="链接到本题">09</a><div class="question-text">已知空间三个点 <span class="math">\(M_{1},M_{2},M_{3}\)</span>，而 <span class="math">\(M\)</span> 为空间中任意点，记 <span class="math">\(\overrightarrow{MM_{1}}=\boldsymbol{a}\)</span>，<span class="math">\(\overrightarrow{MM_{2}}=\boldsymbol{b}\)</span>，<span class="math">\(\overrightarrow{MM_{3}}=\boldsymbol{c}\)</span>，证明：以 <span class="math">\(M_{1},M_{2},M_{3}\)</span> 为顶点的三角形的面积为 <span class="math">\(\dm{\frac{1}{2}|\boldsymbol{a}\times\boldsymbol{b}+\boldsymbol{b}\times\boldsymbol{c}+\boldsymbol{c}\times\boldsymbol{a}|}\)</span>.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 感兴趣的话你也可以试试从<a class="supp-ref" href="xiti6-3.html#supp-51">补充结论 51</a>的角度推导.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[\overrightarrow{M_1M_2}=\overrightarrow{MM_2}-\overrightarrow{MM_1}=\vec b-\vec a,\ \overrightarrow{M_1M_3}=\overrightarrow{MM_3}-\overrightarrow{MM_1}=\vec c-\vec a\]</div>
+
+
+<div class="para">所以三角形的面积为</div>
+<div class="display-math">\[\frac{1}{2}\left|(\vec b-\vec a)\times(\vec c-\vec a)\right|=\frac{1}{2}\left|\vec a\times\vec b+\vec b\times\vec c+\vec c\times\vec a\right|.\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-10"><header class="question"><a class="question-number" href="#q-10" aria-label="链接到本题">10</a><div class="question-text">判断下列两直线<div class="display-math">\[L_{1}:\frac{x+1}{1}=\frac{y}{1}=\frac{z-1}{2},\qquad L_{2}:\frac{x}{1}=\frac{y+1}{3}=\frac{z-2}{4}\]</div>是否在同一平面上，若不在同一平面上，则求其两直线间的距离.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> 不共面，距离为 <span class="math">\(\dfrac{1}{\sqrt3}\)</span>.</div>
+<div class="para">参考<a class="supp-ref" href="xiti6-4.html#supp-53">补充结论 53</a>.</div>
+<div class="para">易知 <span class="math">\(L_1\)</span> 过点 <span class="math">\(A(-1,0,1)\)</span>，方向向量为 <span class="math">\(\overrightarrow{s_1}=\{1,1,2\}\)</span>；<span class="math">\(L_2\)</span> 过点 <span class="math">\(B(0,-1,2)\)</span>，方向向量为 <span class="math">\(\overrightarrow{s_2}=\{1,3,4\}\)</span>.</div>
+
+<div class="para">考察</div>
+<div class="display-math">\[\left[\overrightarrow{s_1},\overrightarrow{s_2},\overrightarrow{AB}\right]=\begin{vmatrix}1&amp;1&amp;2\\1&amp;3&amp;4\\1&amp;-1&amp;1\end{vmatrix}=2\neq0\]</div>
+<div class="para">从而 <span class="math">\(L_1,L_2\)</span> 不共面，进而由<a class="supp-ref" href="zongxiti6.html#supp-59">补充结论 59</a> 得</div>
+<div class="display-math">\[d(L_1,L_2)=\frac{\left|\overrightarrow{AB}\cdot\left(\overrightarrow{s_1}\times\overrightarrow{s_2}\right)\right|}{\left|\overrightarrow{s_1}\times\overrightarrow{s_2}\right|}=\frac{1}{\sqrt{3}}.\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-11"><header class="question"><a class="question-number" href="#q-11" aria-label="链接到本题">11</a><div class="question-text">已知四面体的顶点 <span class="math">\(A(2,3,1)\)</span>，<span class="math">\(B(4,1,-2)\)</span>，<span class="math">\(C(6,3,7)\)</span>，<span class="math">\(D(-5,-4,8)\)</span>，求从 <span class="math">\(D\)</span> 点所引高线的长度.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(11\)</span></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 鉴定为高中题.</div></div>
+<div class="para">设平面上一点 <span class="math">\(B\)</span>，平面外一点 <span class="math">\(A\)</span>，平面法向量为 <span class="math">\(\vec n\)</span>，则点到平面的距离为 <span class="math">\(\mathrm{d}=\dfrac{|\overrightarrow{AB}\cdot\vec n|}{|\vec n|}\)</span>.</div>
+
+
+<div class="para">易知 <span class="math">\(\overrightarrow{AB}=\{2,-2,-3\}\)</span>, <span class="math">\(\overrightarrow{AC}=\{4,0,6\}\)</span>，所以法向量为 <span class="math">\(\vec n=\overrightarrow{AB}\times\overrightarrow{AC}=-4\{3,6,-2\}\)</span></div>
+<div class="para">又 <span class="math">\(\overrightarrow{AD}=\{-7,-7,7\}\)</span>，因此 <span class="math">\(\mathrm{d}=\dfrac{\left|\{-7,-7,7\}\cdot\{3,6,-2\}\right|}{\left|\{3,6,-2\}\right|}=11.\)</span></div>
+
+
+
+</div></details></article><article class="exercise" id="q-12"><header class="question"><a class="question-number" href="#q-12" aria-label="链接到本题">12</a><div class="question-text">设 <span class="math">\(\boldsymbol{a},\boldsymbol{b}\)</span> 是两个非零向量，且 <span class="math">\(|\boldsymbol{b}|=1\)</span>，<span class="math">\(\dm{(\gsqangle{\boldsymbol{a},\boldsymbol{b}})=\frac{\pi}{3}}\)</span>，<span class="math">\(x\)</span> 为实数，求极限 <span class="math">\(\dm{\lim_{x\to 0}\frac{|\boldsymbol{a}+x\boldsymbol{b}|-|\boldsymbol{a}|}{x}}\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">别害怕，见模就平方</div>
+<div class="display-math">\[\begin{aligned}\cos\frac{\pi}{3}&amp;=\frac{\vec a\cdot\vec b}{|\vec a||\vec b|}\Rightarrow\vec a\cdot\vec b=\frac{1}{2}|\vec a|,\ |\vec a+x\vec b|^2=|\vec a|^2+2x\vec a\cdot\vec b+x^2|\vec b|^2=|\vec a|^2+x|\vec a|+x^2\\&amp;\Rightarrow|\vec a+x\vec b|=\sqrt{|\vec a|^2+x|\vec a|+x^2}\end{aligned}\]</div>
+
+<div class="para">所以</div>
+<div class="display-math">\[\mathrm{HS}=\lim_{x\to0}\frac{\sqrt{|\vec a|^2+x|\vec a|+x^2}-|\vec a|}{x}=|\vec a|\lim_{x\to0}\frac{\sqrt{1+\frac{x}{|\vec a|}+\left(\frac{x}{|\vec a|}\right)^2}-1}{x}\]</div>
+<div class="para">而 <span class="math">\((1+x)^{\alpha}-1\sim\alpha x\quad(x\to0)\)</span>，进而</div>
+<div class="display-math">\[\mathrm{HS}=\frac{|\vec a|}{2}\lim_{x\to0}\frac{\frac{x}{|\vec a|}+\left(\frac{x}{|\vec a|}\right)^2}{x}=\frac{1}{2}\lim_{x\to0}\left(1+\frac{x}{|\vec a|}\right)=\frac{1}{2}.\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-13"><header class="question"><a class="question-number" href="#q-13" aria-label="链接到本题">13</a><div class="question-text">证明：抛物面 <span class="math">\(\dm{\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=\frac{z}{c}}\)</span> 被平面 <span class="math">\(z=h\)</span> 所围成的立体体积等于其底面积和高的乘积的一半，其中 <span class="math">\(a,b,c,h\)</span> 为正常数.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这道题实在太疑惑了，因为不管是哪种方法或多或少都会有点超纲</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><strong class="gsqmethodinline">法一：平均原理</strong></div>
+
+<div class="para">当 <span class="math">\(z=h\)</span> 时，抛物面的截面为 <span class="math">\(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=\dfrac{h}{c}\)</span>，此截面为椭圆，从而底面积 <span class="math">\(A=\pi\cdot a\sqrt{\dfrac{h}{c}}\cdot b\sqrt{\dfrac{h}{c}}=\pi ab\dfrac{h}{c}\)</span>. 对于任意高度 <span class="math">\(z\)</span>(<span class="math">\(0\leqslant z\leqslant h\)</span>)，抛物面的截面都是椭圆，其面积表达式为 <span class="math">\(A(z)=\pi ab\dfrac{z}{c}\propto z\)</span>. 这说明与 <span class="math">\(z\)</span> 成正比的截面面积 <span class="math">\(A(z)\)</span> 是随 <span class="math">\(z\)</span> 线性增加的，从而其平均值 <span class="math">\(\overline{A}=\dfrac{0+A}{2}=\dfrac{A}{2}\)</span>，故 <span class="math">\(V=\dfrac{1}{2}Ah\)</span>.</div>
+
+<div class="method">法二：利用切片法计算三重积分</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 实际上法一的平均原理就是切片法的一个特殊情形：由于 <span class="math">\(A(z)\propto z\)</span>，所以该一重积分可以直接利用中值与区间长度之积来计算. (想想高中是怎么求匀变速直线运动的位移你就理解了)</div></div>
+<div class="display-math">\[V=\iiint_{\Omega}\mathrm{d}x\mathrm{d}y\mathrm{d}z=\int_0^h\mathrm{d}z\iint_{D_z}\mathrm{d}x\mathrm{d}y=\int_0^hA(z)\mathrm{d}z=\frac{\pi ab}{c}\int_0^hz\,\mathrm{d}z=\frac{1}{2}\pi abh=\frac{1}{2}Ah.\]</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 顺便提一句，本题若用先一后二法积分会十分复杂.<span class="gsqred">对于单变量的积分，用切片法较为合适</span>.</div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-14"><header class="question"><a class="question-number" href="#q-14" aria-label="链接到本题">14</a><div class="question-text">求两直线 <span class="math">\(\dm{L_{1}:\begin{cases}x=3z-1,\\y=2z-3\end{cases}}\)</span> 与 <span class="math">\(\dm{L_{2}:\begin{cases}y=2x-5,\\z=7x+2\end{cases}}\)</span> 的公垂线方程.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">参考习题 6-4T<span class="math">\(_{13}\)</span>.</div>
+<div class="para">先求已知两直线的方向向量.</div>
+
+<div class="display-math">\[\vec l_1=\{1,0,-3\}\times\{0,1,-2\}=\{3,2,1\},\ \vec l_2=\{2,-1,0\}\times\{7,0,-1\}=\{1,2,7\}\]</div>
+<div class="para">因为公垂线 <span class="math">\(L\)</span> 与 <span class="math">\(L_1,L_2\)</span> 都垂直，所以其方向向量为 <span class="math">\(\vec v=\vec l_1\times\vec l_2=4\{3,-5,1\}\)</span>.</div>
+<div class="para">令 <span class="math">\(z=1\)</span>，易知 <span class="math">\(L_1\)</span> 过点 <span class="math">\((2,-1,1)\)</span>；令 <span class="math">\(x=1\)</span>，易知 <span class="math">\(L_2\)</span> 过点 <span class="math">\((1,-3,9)\)</span>.</div>
+<div class="para">因此公垂线方程为</div>
+<div class="display-math">\[\begin{cases}\begin{vmatrix}x-2&amp;y+1&amp;z-1\\3&amp;2&amp;1\\3&amp;-5&amp;1\end{vmatrix}=0\\\begin{vmatrix}x-1&amp;y+3&amp;z-9\\1&amp;2&amp;7\\3&amp;-5&amp;1\end{vmatrix}=0\end{cases}\Rightarrow\begin{cases}x-3z+1=0\\37x+20y-11z+122=0\end{cases}.\]</div>
+<div class="para">化为点向式也行：<span class="math">\(\dfrac{x+\frac{1}{4}}{3}=\dfrac{y+\frac{11}{2}}{-5}=z-\dfrac{1}{4}\)</span></div>
+
+
+</div></details></article><article class="exercise" id="q-15"><header class="question"><a class="question-number" href="#q-15" aria-label="链接到本题">15</a><div class="question-text">求直线 <span class="math">\(\dm{L:\frac{x-1}{1}=\frac{y}{1}=\frac{z-1}{-1}}\)</span> 在平面 <span class="math">\(\pi:x-y+2z-1=0\)</span> 上的投影直线 <span class="math">\(l\)</span> 的方程，并求 <span class="math">\(l\)</span> 绕 <span class="math">\(y\)</span> 轴旋转一周所成曲面的方程.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">参考<a class="supp-ref" href="xiti6-4.html#supp-54">补充结论 54</a>、<a class="supp-ref" href="xiti6-5.html#supp-56">补充结论 56</a>.</div>
+<div class="para">将直线 <span class="math">\(L\)</span> 改写为一般式方程 <span class="math">\(\begin{cases}x-y-1=0\\y+z-1=0\end{cases}\)</span>，于是有平面束</div>
+
+<div class="display-math">\[x-y-1+\lambda(y+z-1)=0\Rightarrow x+(\lambda-1)y+\lambda z-(1+\lambda)=0\]</div>
+<div class="para">只需平面束与平面 <span class="math">\(\pi\)</span> 垂直即可，所以</div>
+<div class="display-math">\[1-(\lambda-1)+2\lambda=0\Rightarrow\lambda=-2\]</div>
+<div class="para">从而得到过直线 <span class="math">\(L\)</span> 且垂直平面 <span class="math">\(\pi\)</span> 的平面方程为 <span class="math">\(x-3y-2z+1=0\)</span>.</div>
+<div class="para">与平面 <span class="math">\(\pi\)</span> 联立得到投影直线的方程</div>
+<div class="display-math">\[l:\begin{cases}x-y+2z-1=0\\x-3y-2z+1=0\end{cases}.\]</div>
+<div class="para">接下来求旋转曲面的方程.</div>
+<div class="para">设 <span class="math">\(L\)</span> 上一点 <span class="math">\(A(x_0,y_0,z_0)\)</span>，该点绕旋转轴旋转任意角度后得到 <span class="math">\(B(x,y,z)\)</span></div>
+<div class="para">由于本题的旋转轴为 <span class="math">\(y\)</span> 轴，所以旋转前后点的 <span class="math">\(y\)</span> 坐标不变，即 <span class="math">\(y=y_0\)</span>，故不需要进行参数化，从而很容易根据旋转前后的点到旋转轴的距离相等，得到</div>
+<div class="display-math">\[x^2+z^2=x_0^2+z_0^2\]</div>
+<div class="para">又因为 <span class="math">\(A\in L\)</span>，满足方程</div>
+<div class="display-math">\[\begin{cases}x_0-y+2z_0-1=0\\x_0-3y-2z_0+1=0\end{cases}\]</div>
+<div class="para">于是</div>
+<div class="display-math">\[x_0=2y,\ z_0=\frac{1-y}{2}\]</div>
+<div class="para">所以</div>
+<div class="display-math">\[x^2+z^2=(2y)^2+\left(\frac{1-y}{2}\right)^2\Rightarrow4x^2-17y^2+4z^2+2y-1=0.\]</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 本题是注意到了旋转轴是较为特殊的 <span class="math">\(y\)</span> 轴，因此不必完全依照<a class="supp-ref" href="xiti6-5.html#supp-56">补充结论 56</a>的一般情形进行计算. 当然，如果你没有注意到 <span class="math">\(y=y_0\)</span> 这个条件，直接用<a class="supp-ref" href="xiti6-5.html#supp-56">补充结论 56</a>也是可以的.</div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-16"><header class="question"><a class="question-number" href="#q-16" aria-label="链接到本题">16</a><div class="question-text">在过直线 <span class="math">\(\dm{L:\begin{cases}x+y+z+1=0,\\2x+y+z=0\end{cases}}\)</span> 的平面中求一平面，使得它与坐标原点的距离最长.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(x-y-z=3\)</span></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 在你第七章学完 Lagrange 乘子法后，其实也可以当成一个 2 重约束的条件极值去做.</div></div>
+<div class="para">设平面束 <span class="math">\(x+y+z+1+\lambda(2x+y+z)=0\)</span>，即 <span class="math">\((1+2\lambda)x+(1+\lambda)y+(1+\lambda)z+1=0\)</span>.</div>
+
+
+<div class="para">易知原点到平面 <span class="math">\(2x+y+z=0\)</span> 的距离为 <span class="math">\(0\)</span>，所以一定不符合题意.</div>
+<div class="para">于是，<span class="math">\(\mathrm{d}=\dfrac{1}{\sqrt{(1+2\lambda)^2+(1+\lambda)^2+(1+\lambda)^2}}=\dfrac{1}{\sqrt{6\lambda^2+8\lambda+3}}\)</span></div>
+<div class="para">所以当 <span class="math">\(\lambda=-\dfrac{2}{3}\)</span> 时，<span class="math">\(\mathrm{d}\)</span> 最大，此时平面方程为 <span class="math">\(x-y-z=3\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-17"><header class="question"><a class="question-number" href="#q-17" aria-label="链接到本题">17</a><div class="question-text">求曲面 <span class="math">\(z=2-x^{2}-y^{2}\)</span> 与 <span class="math">\(z=(x-1)^{2}+(y-1)^{2}\)</span> 的交线在三个坐标面上的投影曲线的方程.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">求交线就联立，投谁消谁</div>
+<div class="para">交线方程为 <span class="math">\(\begin{cases}z=2-x^2-y^2\\z=(x-1)^2+(y-1)^2\end{cases}\)</span>，投影到 <span class="math">\(xOy\)</span>，消去 <span class="math">\(z\)</span>，得到 <span class="math">\(\begin{cases}x^2+y^2-x-y=0\\z=0\end{cases}\)</span>；</div>
+
+<div class="para">投影到 <span class="math">\(yOz\)</span>，消去 <span class="math">\(x\)</span>，得到 <span class="math">\(\begin{cases}2y^2+z^2+2yz-4y-3z+2=0\\x=0\end{cases}\)</span>；</div>
+<div class="para">注意到交线方程中 <span class="math">\(x\)</span>, <span class="math">\(y\)</span> 是对称轮换的，所以投影到 <span class="math">\(xOz\)</span> 直接将上式的 <span class="math">\(x\)</span>, <span class="math">\(y\)</span> 对换，得到</div>
+<div class="display-math">\[\begin{cases}2x^2+z^2+2xz-4x-3z+2=0\\y=0\end{cases}\]</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 注意观察式子的<span class="gsqred">对称轮换性</span>，可以简化很多计算.</div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-18"><header class="question"><a class="question-number" href="#q-18" aria-label="链接到本题">18</a><div class="question-text">试求顶点在原点，且含有三个正半轴的半圆锥面方程.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">题型属于已知母线与准线求锥面方程，思路参考<a class="supp-ref" href="xiti6-5.html#supp-57">补充结论 57</a>.</div>
+<div class="para">如果题目所求改为全部的两支圆锥面，而不限制半圆锥面，实际上本题有 <span class="math">\(4\)</span> 个符合题意的圆锥面：</div>
+
+<div class="display-math">\[xy+yz+zx=0,\ -xy+yz+zx=0,\ xy-yz+zx=0,\ xy+yz-zx=0.\]</div>
+<div class="para">它们都是包含坐标轴正半轴的倾斜圆锥，只不过可能并不是同一支圆锥面包含了全部正半轴. 接下来我们只以满足题意的系数全为正的 <span class="math">\(xy+yz+zx=0\)</span> 为例，其余情形是类似的，你可以自行求解.</div>
+<div class="para">由于 <span class="math">\(Ox\)</span>, <span class="math">\(Oy\)</span>, <span class="math">\(Oz\)</span> 的正半轴在圆锥面上，所以三条坐标轴的正半轴就是圆锥面的三条母线，取坐标轴上的三点 <span class="math">\((1,0,0)\)</span>, <span class="math">\((0,1,0)\)</span>, <span class="math">\((0,0,1)\)</span>，则圆锥面的准线 <span class="math">\(\Gamma\)</span> 在这三点构成的平面上.</div>
+<div class="para"><span class="gsqred">本题的难点就在于准线方程的选取</span>，实际上不难知道圆锥的准线应为圆，且对于本题而言，这个圆应该过 <span class="math">\((1,0,0)\)</span>, <span class="math">\((0,1,0)\)</span>, <span class="math">\((0,0,1)\)</span> 三点.</div>
+<div class="para">那么什么样的空间曲线方程能表达上述这个信息呢？我们可以使用下面的球小圆方程来表示该圆锥的准线：(当然，这个准线的取法不是唯一的，以简单为主)</div>
+<div class="display-math">\[\Gamma:\begin{cases}x+y+z=1\\x^2+y^2+z^2=1\end{cases}\]</div>
+<div class="para">设准线上一点 <span class="math">\(A(x_0,y_0,z_0)\)</span>，则点 <span class="math">\(A\)</span> 满足准线方程</div>
+<div class="display-math">\[\begin{cases}x_0+y_0+z_0=1\\x_0^2+y_0^2+z_0^2=1\end{cases}\]</div>
+<div class="para">已知此锥面过原点，因此母线为 <span class="math">\(OA\)</span>，用点向式可写出其方程为</div>
+<div class="display-math">\[\frac{x-0}{x_0}=\frac{y-0}{y_0}=\frac{z-0}{z_0}:=t\Rightarrow\begin{cases}x_0=\frac{x}{t}\\y_0=\frac{y}{t}\\z_0=\frac{z}{t}\end{cases}\]</div>
+<div class="para">由 <span class="math">\(x_0+y_0+z_0=1\)</span>，可解出参数 <span class="math">\(t=x+y+z\)</span>；而 <span class="math">\(x_0^2+y_0^2+z_0^2=1\)</span>，于是</div>
+<div class="display-math">\[\left(\frac{x}{t}\right)^2+\left(\frac{y}{t}\right)^2+\left(\frac{z}{t}\right)^2=\frac{x^2+y^2+z^2}{(x+y+z)^2}=1\Rightarrow xy+yz+xz=0\]</div>
+
+</div></details></article><article class="exercise" id="q-19"><header class="question"><a class="question-number" href="#q-19" aria-label="链接到本题">19</a><div class="question-text">画出下列各曲面所围立体的图形.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-19-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">抛物柱面 <span class="math">\(2y^{2}=x\)</span>，平面 <span class="math">\(z=0\)</span> 及 <span class="math">\(\dm{\frac{x}{4}+\frac{y}{2}+\frac{z}{2}=1}\)</span>；</div></div></li><li><div class="sub"><span id="q-19-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">旋转抛物面 <span class="math">\(x^{2}+y^{2}=z\)</span>，柱面 <span class="math">\(y^{2}=x\)</span>，平面 <span class="math">\(z=0\)</span> 及 <span class="math">\(x=1\)</span>.</div></div></li></ol>
+
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">两题所围立体分别如图 6-0-3、图 6-0-4 所示. </div>
+<br>
+
+<figure><img loading="lazy" decoding="async" src="figures/p301_00_abaa192672.svg" alt="图6-0-3 第19题(1)"><figcaption>图6-0-3 第19题(1)</figcaption></figure>
+
+
+<figure><img loading="lazy" decoding="async" src="figures/p301_01_c029515eec.svg" alt="图6-0-4 第19题(2)"><figcaption>图6-0-4 第19题(2)</figcaption></figure>
+<br>
+
+</div></details></article><nav class="adjacent"><a href="xiti6-5.html">← 上一节</a><a href="xiti7-1.html">下一节 →</a></nav></div></main>
+  </div>
+<!-- local-study:begin --><script src="study-math.js" data-math-mode="reader" data-math-src="vendor/mathjax/es5/tex-chtml.js"></script><script src="study-dock.js" data-study-base="kg/local/stage2/" data-study-theme="reader"></script><!-- local-study:end --></body>
+</html>

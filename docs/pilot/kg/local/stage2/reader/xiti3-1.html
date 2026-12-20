@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 3-1 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="../../../../reader.css">
+  <script defer src="reader.js"></script>
+<link rel="stylesheet" href="../reader-stage.css"><link rel="stylesheet" href="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pilot/pdf-view/pdf-view.js?v=e94d60a381"></script><meta name="robots" content="noindex, nofollow"></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter" open><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html" aria-current="page">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 3 章 微分中值定理与导数的应用</p><h1>习题 3-1</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 22 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">本节主要介绍了<span class="gsqred">微分中值定理(Rolle 中值定理、Lagrange 中值定理、Cauchy 中值定理)，很重要！！</span>考试证明题很喜欢出微分中值定理，务必掌握.</div></div></section>
+<div class="indentpara">其中，在计算极限时，有时也<span class="gsqred">可以用 Lagrange 中值定理或 Cauchy 中值定理来简化计算</span>，常见的套路就是分子或分母出现了 <span class="math">\(f(a(x))-f(b(x))\)</span> 的形式，或者我们可以通过恒等变形凑出该种形式，接下来就可以把 <span class="math">\(f(a(x))-f(b(x))\)</span> 用 <span class="math">\(f&#x27;(\xi)\bigl(a(x)-b(x)\bigr)\)</span> 换掉，这样就脱掉了 <span class="math">\(f\)</span>，方便计算. 值得注意的是，这里 <span class="math">\(a(x)&lt;\xi&lt;b(x)\)</span>，这里 <span class="math">\(\xi\)</span> 必须能通过夹逼准则夹出来极限，否则 <span class="math">\(f&#x27;(\xi)\)</span> 就是不确定的. 例如<span class="gsqred">习题 3-2 第 1 题(6)和习题 3-2 第 6 题(1)(2)</span>.</div>
+<div class="indentpara">这里需要注意的是，使用 Rolle 定理涉及到辅助函数的构造，下面会给出一些比较常用的构造技巧. 先别问这些模板是怎么来的了，等大家学完微分方程就懂了，现在先记住吧. (其实还有推广的 Rolle 定理，但用得不多)</div>
+
+<br>
+<aside class="conclusion" id="supp-16"><div class="conclusion-head"><h3>补充结论 16：Rolle 定理的辅助函数构造技巧</h3><a class="back-to-loc" href="conclusions.html#loc-16">返回目录</a></div><div class="conclusion-body">
+<div class="para">Rolle 定理的应用难点就在于<span class="gsqred">找函数值相等的点</span>，往往需要通过构造函数实现.</div>
+
+<div class="sub"><span class="sub-label">1.</span><div class="sub-content">若要证明 <span class="math">\(f&#x27;(\xi)+g(\xi)f(\xi)=0\)</span>，构造辅助函数 <span class="math">\(\dm{F(x)={\mathrm{e}}^{{\displaystyle \int}\, g(x)\mathrm{d}x}f(x)}\)</span>；</div></div>
+<div class="sub"><span class="sub-label">2.</span><div class="sub-content">若要证明 <span class="math">\(f&#x27;(\xi)+pf(\xi)=g(\xi),\)</span>，构造辅助函数 <span class="math">\(F(x)=\mathrm{e}^{px}[f(x)-y^*(x)]\)</span>，<br>
+此处<span class="math">\(y^*(x)\)</span>是微分方程<span class="math">\(f&#x27;(x)+pf(x)=g(x),\)</span>的一个特解；</div></div>
+<div class="sub"><span class="sub-label">3.</span><div class="sub-content">若要证明 <span class="math">\(f&#x27;&#x27;(\xi)+af&#x27;(\xi)+bf(\xi)=0\)</span>，构造辅助函数 <span class="math">\(F(x)={\mathrm{e}}^{\alpha x}\bigl[f&#x27;(x)+\beta f(x)\bigr]\)</span>，<br>
+其中，<span class="math">\(\alpha+\beta=a\)</span>，<span class="math">\(\alpha\beta=b\)</span>.</div></div>
+
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 前2个技巧涉及到一些后面才会讲的内容.</div><div class="callout-para">第1个技巧涉及到不定积分 <span class="math">\(\dm{\int g(x)\mathrm{d}x}\)</span> 的计算，我们后面在第四章会学到. 简单来说就是找一个 <span class="math">\(G(x)\)</span>，使得 <span class="math">\(G&#x27;(x)=g(x)\)</span>. 这里的原函数不需要 <span class="math">\(+C\)</span>.</div><div class="callout-para">第2个技巧涉及到微分方程的求解，我们后面在第十章会学到. 特解就是某个满足微分方程的函数. 特解的快速求解方法可参考<a class="supp-ref" href="xiti10-7.html#supp-92">补充结论 92</a>的算子法.</div></div>
+
+<div class="para">有时证明的结论也会出现两个中值，例如 <span class="math">\(\xi\)</span>，<span class="math">\(\eta\)</span> 同时存在的情况，则考虑分割区间分别使用中值定理. 上述的技巧不是绝对的，出现不符合模板的需要大家做题积累感觉. 具体怎么去用我们用课后习题举例说明.</div>
+</div></aside>
+<br>
+<aside class="conclusion" id="supp-17"><div class="conclusion-head"><h3>补充结论 17：数列极限的压缩映射原理</h3><a class="back-to-loc" href="conclusions.html#loc-17">返回目录</a></div><div class="conclusion-body">
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 本节已经学习了 Lagrange 中值定理，我们现在可以介绍数列的压缩映射原理来简化极限存在的证明了. 不过这里需要注意的是，教材没有这个定理的介绍，如果实在需要用这个定理，记得证明一下. (实际上这也是推广后的结论，原始表述其实是 <span class="math">\(f:[a,b]\to[a,b]\)</span>)</div></div>
+
+<div class="para">设函数 <span class="math">\(f(x)\)</span> 可微. 若存在 <span class="math">\(k\in(0,1)\)</span>，使得 <span class="math">\(|f&#x27;(x)|\leqslant k\)</span>，则由 <span class="math">\(x_{n+1}=f(x_n)\)</span> 产生的数列 <span class="math">\(\{x_n\}\)</span> 一定收敛于 <span class="math">\(f(x)\)</span> 的不动点 <span class="math">\(\xi\)</span>(注：满足 <span class="math">\(f(\xi)=\xi\)</span> 的点叫不动点，可以证明该条件下的不动点唯一，证明过程参考 2023-2024 第一次管院月考 24 题)</div>
+
+<div class="para">下面我们证明一下. 这里用到了<a class="supp-ref" href="xiti1-2.html#supp-3">补充结论 3</a>.</div>
+<div class="display-math">\[0\leqslant|x_n-\xi|=|f(x_{n-1})-f(\xi)|\xlongequal{{\color{#166970}\text{Lagrange}}}|f&#x27;(\varepsilon_1)(x_{n-1}-\xi)|\leqslant k|x_{n-1}-\xi|\]</div>
+<div class="para">这是前面证数列极限存在的经典递推放缩，即我们有 <span class="math">\(|x_n-\xi|\leqslant k|x_{n-1}-\xi|\)</span>，于是</div>
+<div class="display-math">\[0\leqslant|x_n-\xi|\leqslant k|x_{n-1}-\xi|\leqslant\cdots\leqslant k^n|x_0-\xi|\to0\,(\text{when }n\to\infty,\ 0&lt;k&lt;1)\]</div>
+<div class="para">由夹逼准则和<a class="supp-ref" href="xiti1-2.html#supp-3">补充结论 3</a> 可知，<span class="math">\(\dm{\lim_{n\to\infty}x_n=\xi}\)</span>.</div>
+<div class="para">这就是为什么不能直接两边取极限，如果想这样做，必须满足压缩映射原理的条件.</div>
+<div class="para"><span class="gsqred">压缩映射原理适合解决大多数的数列极限问题，尤其是不单调的数列.</span></div>
+<div class="para">那么在正式考试中该怎么写步骤呢？我们以 2023-2024 学年高数上期中考试的第 23 题举例，实际上本题并不是难题，用单调有界准则的话，稍微有点困难的地方就是找上界，而我们如果用压缩映射原理的话，只需要找出下界就可以放缩了.</div>
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">2023-2024 期中 第 23 题</span>设 <span class="math">\(x_1=1\)</span>，<span class="math">\(x_n=1+\dfrac{x_{n-1}}{1+x_{n-1}}\)</span>. 证明数列 <span class="math">\(\{x_n\}\)</span> 收敛并求其极限.</div></div>
+
+<div class="para">使用压缩映射原理证明数列极限存在，关键在于找到迭代放缩用的不等式：</div>
+<div class="display-math">\[{\color{#166970}|x_{n+1}-A|\leqslant k|x_n-A|,\quad\text{where }k\in(0,1)}\]</div>
+
+<div class="para">令 <span class="math">\(\phi=\dm{\dfrac{\sqrt5+1}{2}}\)</span>，<span class="math">\(f(x)=1+\dm{\dfrac{x}{1+x}}\)</span>，<span class="math">\(|f&#x27;(x)|=\dm{\dfrac{1}{(1+x)^2}}\)</span></div>
+<div class="para">这里我们没法直接放缩出 <span class="math">\(|f&#x27;(x)|\leqslant k\)</span>，但我们可以限制一下导函数的定义域.</div>
+<div class="para">注意到 <span class="math">\(x_1=1\)</span>，<span class="math">\(x_2=\dm{\dfrac32}\)</span>，<span class="math">\(x_3=\dm{\dfrac85}\)</span>，猜测 <span class="math">\(\{x_n\}\)</span> 可能是递增的，而且从第二项开始 <span class="math">\(x_n\geqslant\dm{\dfrac32}\)</span>.</div>
+<div class="para">接下来我们用归纳法证明. 已知 <span class="math">\(x_2=\dm{\dfrac32}\)</span>，假设 <span class="math">\(x_n\geqslant\dm{\dfrac32}\,(n\geqslant2)\)</span>，考察</div>
+<div class="para"><span class="math">\(\dm{x_{n+1}-\dfrac32=1+\dfrac{x_n}{1+x_n}-\dfrac32=\dfrac12\cdot\dfrac{x_n-1}{1+x_n}}\)</span>，要证明这个式子 <span class="math">\(\geqslant0\)</span>，只需要证明 <span class="math">\(x_n\geqslant1\)</span>.</div>
+<div class="para">同样用归纳法. 已知 <span class="math">\(x_1=1\)</span>，假设 <span class="math">\(x_n\geqslant1\)</span>，考察</div>
+<div class="para"><span class="math">\(\dm{x_{n+1}-1=\dfrac{x_n}{1+x_n}&gt;0}\)</span>(显然能递推得到 <span class="math">\(x_n&gt;0\)</span>)，这样就证明了 <span class="math">\(x_n\geqslant\dm{\dfrac32}\)</span>.</div>
+<div class="para">所以对所有 <span class="math">\(x\geqslant1\)</span>，都有 <span class="math">\(|f&#x27;(x)|=\dfrac{1}{(1+x)^2}\leqslant\dfrac14&lt;\dfrac9{25}\)</span>.</div>
+<div class="para">由<span class="gsqred">Lagrange 中值定理</span>，存在介于 <span class="math">\(x_n\)</span> 和 <span class="math">\(\phi\)</span> 之间的 <span class="math">\(\xi\)</span>，使得</div>
+<div class="display-math">\[{\color{#166970}|x_{n+1}-\phi|=|f(x_n)-f(\phi)|=|f&#x27;(\xi)||x_n-\phi|\leqslant\dfrac{9}{25}|x_n-\phi|\quad(\forall n\geqslant1)}\]</div>
+<div class="para">这样我们就得到了最重要的递推不等式. 接下来迭代放缩：</div>
+<div class="display-math">\[0&lt;|x_{n+1}-\phi|\leqslant\Bigl(\dfrac{9}{25}\Bigr)^1|x_n-\phi|\leqslant\Bigl(\dfrac{9}{25}\Bigr)^2|x_{n-1}-\phi|\leqslant\cdots\leqslant\Bigl(\dfrac{9}{25}\Bigr)^{n-1}|x_2-\phi|\to0\,(n\to\infty)\]</div>
+<div class="para">由夹逼准则和<a class="supp-ref" href="xiti1-2.html#supp-3">补充结论 3</a> 可知，<span class="math">\(\dm{\lim_{n\to\infty}x_n=\dfrac{\sqrt5+1}{2}}\)</span>.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 这里不要写假设极限存在，这里直接写令 <span class="math">\(\phi=\dm{\dfrac{\sqrt5+1}{2}}\)</span>，这个 <span class="math">\(\phi\)</span> 是我们在草纸上先两边取极限偷偷算出来的，相当于先斩后奏，不要在试卷上体现出来，问就是瞪出来的.</div></div>
+</div></aside>
+<br>
+<aside class="conclusion" id="supp-18"><div class="conclusion-head"><h3>补充结论 18：递推数列的单调性与数列初态的关系</h3><a class="back-to-loc" href="conclusions.html#loc-18">返回目录</a></div><div class="conclusion-body">
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 对于<a class="supp-ref" href="xiti3-1.html#supp-17">补充结论 17</a>的例题 <span class="math">\(x_1=1\)</span>，<span class="math">\(x_n=1+\dfrac{x_{n-1}}{1+x_{n-1}}\)</span>，我们不难知道数列 <span class="math">\(\{x_n\}\)</span> 是单调递增的，但有的同学是这样判断的：<div class="display-math">\[f(t):=1+\dfrac{t}{1+t},\quad t\geqslant1\Rightarrow f&#x27;(t)=\dfrac{1}{(1+t)^2}&gt;0\]</div>
+由此推得数列是单调递增的. 这实际上是<span class="gsqred">错误的做法</span>，直接把 <span class="math">\(x_n\)</span> 视为因变量 <span class="math">\(f(t)\)</span>，<span class="math">\(x_{n-1}\)</span> 视为自变量 <span class="math">\(t\)</span>，再考察导函数 <span class="math">\(f&#x27;\)</span> 的符号(或者说 <span class="math">\(f\)</span> 的单调性)是欠妥的. 为此我们有一个非常简单的反例：<div class="display-math">\[a_{n+1}=-a_n, \quad a_1=1.\]</div>
+此时 <span class="math">\(g(t)=-t\)</span>，显然 <span class="math">\(g&#x27;(t)&lt;0\)</span>，但数列 <span class="math">\(\{a_n\}\)</span> 却是震荡而非递减的.<br>
+实际上，<span class="gsqred">递推数列的单调性由递推函数的单调性和数列初态共同决定</span>.</div></div>
+
+<div class="para">假设 <span class="math">\(f\)</span> 是分析性质良好的，则对于递推数列</div>
+<div class="display-math">\[a_{n+1}=f(a_n),\quad n=1,2,\cdots,\quad a_n\in I,\]</div>
+<div class="para">若 <span class="math">\(f(x)\)</span> 在区间 <span class="math">\(I\)</span> 上单调递增，且 <span class="math">\(a_2&gt;a_1\,(a_2&lt;a_1)\)</span>，则数列 <span class="math">\(\{a_n\}\)</span> 单调递增<span class="gsqgrayD">(单调递减)</span>；</div>
+<div class="para">若 <span class="math">\(f(x)\)</span> 在区间 <span class="math">\(I\)</span> 上单调递减，则数列 <span class="math">\(\{a_n\}\)</span> 不具有单调性.</div>
+
+<div class="para">这个结论我们在 2025-2026 高数上的第一次月考中有提及. 简证如下：</div>
+<div class="display-math">\[\begin{aligned}
+a_{n+1}-a_n&amp;=f(a_n)-f(a_{n-1})\xlongequal{\text{Lagrange}}f&#x27;(\xi_1)(a_n-a_{n-1})=f&#x27;(\xi_2)\bigl[f(a_{n-1})-f(a_{n-2})\bigr]\\
+&amp;=f&#x27;(\xi_1)f&#x27;(\xi_2)(a_{n-1}-a_{n-2})\\
+&amp;=\cdots=\prod_{i=1}^{n-1}f&#x27;(\xi_i)(a_2-a_1)
+\end{aligned}\]</div>
+<div class="para">若 <span class="math">\(f\)</span> 单调递增，则 <span class="math">\(f&#x27;(\xi)&gt;0\)</span>，此时若 <span class="math">\(a_2&gt;a_1\)</span>，则 <span class="math">\(a_{n+1}-a_n&gt;0\)</span>，即数列单调递增；反之若 <span class="math">\(a_2&lt;a_1\)</span>，<span class="math">\(a_{n+1}-a_n&lt;0\)</span>，数列单调递减；若 <span class="math">\(f\)</span> 单调递减，则 <span class="math">\(f&#x27;(\xi)&lt;0\)</span>，此时连乘和 <span class="math">\(a_2-a_1\)</span> 的符号不固定，数列不具有单调性.</div>
+<div class="para">因此，对于数列的单调性，大家需要区分两种情形：</div>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">给出数列的<span class="gsqred">直接</span>表达式 <span class="math">\(a_n=f(n)\)</span>，可以使用考察 <span class="math">\(f(x)\)</span> 的单调性推得数列的单调性；</div></div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">给出数列的<span class="gsqred">递推</span>表达式 <span class="math">\(a_{n+1}=f(a_n)\)</span>，此时若只考察 <span class="math">\(f\)</span> 的单调性，则会忽略每次迭代前输入的 <span class="math">\(a_k\)</span> 的位置，进而会引起初值问题导致的整个数列的单调性，此时则应使用<a class="supp-ref" href="xiti3-1.html#supp-18">补充结论 18</a> 进行判断.</div></div>
+</div></aside>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">验证罗尔定理对函数 <span class="math">\(f(x)=x^{3}-6x^{2}+11x-6\)</span> 在区间 <span class="math">\([2,3]\)</span> 上的正确性.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(f(x)\in C[2,3]\)</span>，<span class="math">\(f(x)\in D(2,3)\)</span>，<span class="math">\(f(2)=f(3)=0\)</span>，由 Rolle 定理，<span class="math">\(\exists\xi\in(2,3)\)</span>，s.t. <span class="math">\(f&#x27;(\xi)=0\)</span>. </div>
+
+<div class="para">接下来验证. <span class="math">\(f&#x27;(x)=3x^2-12x+11\)</span>，令 <span class="math">\(f&#x27;(x)=0\Rightarrow x=\dfrac{6+\sqrt3}{3}\in(2,3)\)</span>. 验证正确.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">验证拉格朗日中值定理对函数 <span class="math">\(f(x)=\cos x\)</span> 在区间 <span class="math">\(\left[0,\dfrac{\pi}{2}\right]\)</span> 上的正确性.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(f(x)\in C\Bigl[0,\dfrac{\pi}{2}\Bigr]\)</span>，<span class="math">\(f(x)\in D\Bigl(0,\dfrac{\pi}{2}\Bigr)\)</span>，由 Lagrange 中值定理， </div>
+
+<div class="para"><span class="math">\(\exists\xi\in\Bigl(0,\dfrac{\pi}{2}\Bigr)\)</span>，s.t. <span class="math">\(f&#x27;(\xi)=\dfrac{\cos\frac{\pi}{2}-\cos0}{\frac{\pi}{2}-0}\Rightarrow\sin\xi=\dfrac{2}{\pi}\Rightarrow\xi=\arcsin\dfrac{2}{\pi}\)</span>. 验证正确.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">对函数 <span class="math">\(f(x)=\ln(1+x)\)</span> 和 <span class="math">\(g(x)=x+1\)</span>，在区间 <span class="math">\([0,1]\)</span> 上验证柯西中值定理的正确性.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(f,g\in C[0,1]\)</span>，<span class="math">\(f,g\in D(0,1)\)</span>，<span class="math">\(g&#x27;(x)=1\neq0\)</span>（<span class="math">\(x\in(0,1)\)</span>），由 Cauchy 中值定理 </div>
+
+<div class="para"><span class="math">\(\dm{\dfrac{f&#x27;(\xi)}{g&#x27;(\xi)}=\dfrac{\ln2-\ln1}{2-1}}\Rightarrow\dfrac{1}{1+\xi}=\ln2\Rightarrow\xi=\dfrac{1}{\ln2}-1\in(0,1)\)</span>. 验证正确.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">证明：对于任意 <span class="math">\(x\in(-\infty,+\infty)\)</span>，有 <span class="math">\(\arctan x=\arcsin\dfrac{x}{\sqrt{1+x^{2}}}\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">先证构造的函数恒为常数，然后随便代值确认该常数的值.</div>
+<div class="display-math">\[F(x)\coloneqq \arctan x-\arcsin\dfrac{x}{\sqrt{1+x^2}},\quad F&#x27;(x)=\dfrac{1}{1+x^2}-\dfrac{\dfrac{\sqrt{1+x^2}-x\cdot\frac{x}{\sqrt{1+x^2}}}{1+x^2}}{\sqrt{1-\dfrac{x^2}{1+x^2}}}=0.\]</div>
+
+<div class="para">所以 <span class="math">\(F(x)=C\)</span>. 而 <span class="math">\(F(0)=\arctan0-\arcsin\dfrac{0}{\sqrt{1+0}}=0\)</span>，所以 <span class="math">\(F(x)\equiv0\)</span>. 即 <span class="math">\(\arctan x=\arcsin\dfrac{x}{\sqrt{1+x^2}}\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">证明：恒等式 <span class="math">\(2\arctan(\sec x+\tan x)-x=\dfrac{\pi}{2}\)</span> 当 <span class="math">\(-\dfrac{\pi}{2}&lt;x&lt;\dfrac{\pi}{2}\)</span> 时成立.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">同上.</div>
+<div class="display-math">\[f(x)=2\arctan(\sec x+\tan x)-x-\dfrac{\pi}{2},\quad x\in\Bigl(-\dfrac{\pi}{2},\dfrac{\pi}{2}\Bigr)\]</div>
+
+<div class="display-math">\[f&#x27;(x)=\dfrac{2(\sec x\tan x+\sec^2 x)}{1+(\sec x+\tan x)^2}-1=\dfrac{2(\sec x\tan x+\tan^2 x+1)-(2+2\sec x\tan x+2\tan^2 x)}{2+2\sec x\tan x+2\tan^2 x}=0.\]</div>
+<div class="para">所以 <span class="math">\(f(x)=C\)</span>. 而 <span class="math">\(f(0)=2\arctan(1+0)-0-\dfrac{\pi}{2}=0\)</span>，所以 <span class="math">\(f(x)\equiv0\)</span></div>
+<div class="para">即 <span class="math">\(2\arctan(\sec x+\tan x)-x=\dfrac{\pi}{2}\)</span>，<span class="math">\(x\in\Bigl(-\dfrac{\pi}{2},\dfrac{\pi}{2}\Bigr)\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">不必求出函数 <span class="math">\(f(x)=x(x-1)(x-2)(x-3)(x-4)\)</span> 的导数，说明方程 <span class="math">\(f&#x27;(x)=0\)</span> 有几个实根，并指出它们所在的区间.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> 共有 <span class="math">\(4\)</span> 个实根，分别位于 <span class="math">\((0,1)\)</span>、<span class="math">\((1,2)\)</span>、<span class="math">\((2,3)\)</span> 和 <span class="math">\((3,4)\)</span>.</div>
+<div class="para">本题考查 Rolle 定理.</div>
+<div class="para">易知 <span class="math">\(f(0)=f(1)=f(2)=f(3)=f(4)\)</span>，且满足 <span class="math">\(f(x)\)</span> 在 <span class="math">\(\mathbb{R}\)</span> 上连续可导，所以由 Rolle 定理，</div>
+
+<div class="para"><span class="math">\(\exists x_1\in(0,1)\)</span>，<span class="math">\(x_2\in(1,2)\)</span>，<span class="math">\(x_3\in(2,3)\)</span>，<span class="math">\(x_4\in(3,4)\)</span>，s.t. <span class="math">\(f&#x27;(x_i)=0,\ i=1,2,3,4\)</span>.</div>
+<div class="para">而一阶导是四次方程，由代数基本定理可知，四次方程至多有 4 个实根.</div>
+<div class="para">因此在上述范围内有且只有 4 个实根.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这里再拓展一道我们之前出过的题，进一步结合了极值与拐点的内容. (大家高中就学过<span class="gsqred">一阶导的变号零点就是极值点</span>，这里提前说明，类似地，<span class="gsqred">二阶导的变号零点就是拐点</span>. 但拐点不一定只是二阶导的变号零点，也有可能是二阶导不存在的点，需要单独验证；同理，一阶导不存在的点也可能是极值点.)</div></div>
+</div></details></article><article class="exercise" id="exam-7"><header class="question"><a class="question-number" href="#exam-7" aria-label="链接到本题">推广</a><div class="question-text"><span class="math">\(f(x)=(x-1)^2(x-2)^3\)</span> 有<u class="underline"><span class="space"></span></u>个极值点，<u class="underline"><span class="space"></span></u>个拐点.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> 极值点 <span class="math">\(2\)</span> 个，拐点 <span class="math">\(3\)</span> 个.</div>
+<div class="para">由代数基本定理，<span class="math">\(n\)</span> 次方程 <span class="math">\(f(x)=0\)</span> 最多有 <span class="math">\(n\)</span> 个实根；</div>
+<div class="para">若 <span class="math">\(f\)</span> 有 <span class="math">\(n\)</span> 个互异实根，则由 Rolle 定理，<span class="math">\(f&#x27;\)</span> 有 <span class="math">\(n-1\)</span> 个互异实根. 对于重根，先看求导后重数如何变化.</div>
+<div class="para">不难看出 <span class="math">\(f(x)=0\)</span> 的根有 <span class="math">\(x_1=1\)</span>，<span class="math">\(x_2=1\)</span>，<span class="math">\(x_3=2\)</span>，<span class="math">\(x_4=2\)</span>，<span class="math">\(x_5=2\)</span>，且 <span class="math">\(f(x)\)</span> 连续可导.</div>
+<div class="para">重根每求导一次，重数降低一阶；由 Rolle 定理，在 <span class="math">\(1\)</span> 和 <span class="math">\(2\)</span> 之间另有一个根 <span class="math">\(\xi_1\)</span>. 因此 <span class="math">\(f&#x27;\)</span> 在 <span class="math">\(1\)</span>、<span class="math">\(\xi_1\)</span> 处各有一个单根，在 <span class="math">\(2\)</span> 处有一个二重根，</div>
+<div class="para">则 <span class="math">\(f&#x27;(x)=k(x-1)(x-\xi_1)(x-2)^2\)</span>，<span class="math">\(k\)</span> 为待定系数.</div>
+<div class="para">利用穿根法，奇穿偶回(不一定需要系数 <span class="math">\(k\)</span> 化为正，但由于这里我们只要找出变号零点即可，至于到底哪边为正那边为负都无所谓)，得到变号驻点有 <span class="math">\(x_1&#x27;=1\)</span>，<span class="math">\(x_2&#x27;=\xi_1\)</span>，因此极值点有 2 个.</div>
+<div class="para">同样地，再次在驻点组成的区间内分别使用 Rolle 定理，</div>
+<div class="para">得到 <span class="math">\(f&#x27;&#x27;(\varepsilon_1)=0\)</span>，<span class="math">\(f&#x27;&#x27;(\varepsilon_2)=0\)</span>，<span class="math">\(f&#x27;&#x27;(2)=0\)</span>，其中 <span class="math">\(\varepsilon_1\in(1,\xi_1)\)</span>，<span class="math">\(\varepsilon_2\in(\xi_1,2)\)</span>.</div>
+<div class="para">再次使用穿根法，得到变号零点为 <span class="math">\(x_1&#x27;&#x27;=\varepsilon_1\)</span>，<span class="math">\(x_2&#x27;&#x27;=\varepsilon_2\)</span>，<span class="math">\(x_3&#x27;&#x27;=2\)</span>，因此拐点有 3 个.</div>
+
+
+<div class="para">可配合下图理解：</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p073_00_3f1d8b4342.svg" alt="图3-1-1 第6题"><figcaption>图3-1-1 第6题</figcaption></figure>
+
+
+
+</div></details></article><article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">证明下列不等式.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(|\sin x-\sin y|\leqslant|x-y|\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(|\arctan a-\arctan b|\leqslant|a-b|\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dfrac{a-b}{a}&lt;\ln\dfrac{a}{b}&lt;\dfrac{a-b}{b}\)</span>，设 <span class="math">\(0&lt;b&lt;a\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 好怀念啊，证不等式仿佛回到了高中……</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">由于 <span class="math">\(\sin u\)</span> 连续可导，不妨假设 <span class="math">\(x\leqslant y\)</span>，不失一般性. 由 Lagrange 中值定理，</div></div>
+
+<div class="subflow">
+<div class="para"><span class="math">\(\exists\xi\in(x,y)\)</span>，s.t. <span class="math">\(\sin x-\sin y=\cos\xi(x-y)\)</span>. 所以 <span class="math">\(|\sin x-\sin y|=|\cos\xi||x-y|\leqslant|x-y|\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><strong class="gsqmethodinline">法一：Lagrange 中值定理</strong></div></div>
+<div class="subflow">
+<div class="para">由于 <span class="math">\(\arctan x\)</span> 连续可导，不妨假设 <span class="math">\(a\leqslant b\)</span>，不失一般性. 由 Lagrange 中值定理，</div>
+<div class="para"><span class="math">\(\exists\xi\in(a,b)\)</span>，s.t. <span class="math">\(\arctan a-\arctan b=\dfrac{1}{1+\xi^2}(a-b)\)</span>. 所以 <span class="math">\(|\arctan a-\arctan b|=\dfrac{1}{1+\xi^2}|a-b|\leqslant|a-b|\)</span>.</div>
+
+<br>
+</div>
+<aside class="conclusion" id="supp-19"><div class="conclusion-head"><h3>补充结论 19：arctan 的和差角公式</h3><a class="back-to-loc" href="conclusions.html#loc-19">返回目录</a></div><div class="conclusion-body">
+
+<div class="display-math">\[\arctan x+\arctan y=\begin{cases}
+\arctan\dfrac{x+y}{1-xy},&amp;xy&lt;1\\
+\arctan\dfrac{x+y}{1-xy}+\pi,&amp;xy&gt;1,\ x&gt;0,\ y&gt;0\\
+\arctan\dfrac{x+y}{1-xy}-\pi,&amp;xy&gt;1,\ x&lt;0,\ y&lt;0
+\end{cases}\]</div>
+
+</div></aside>
+<div class="subflow">
+<div class="method">法二：所以本题还有一个高中证法</div>
+<div class="para">(下面只讨论 <span class="math">\(ab\geqslant0\)</span> 的情形，其余情形类似)</div>
+<div class="para"><span class="math">\(|\arctan a-\arctan b|=\Bigl|\arctan\dfrac{a-b}{1+ab}\Bigr|\)</span>，下面我们证一下 <span class="math">\(|\arctan x|\leqslant|x|\)</span>.</div>
+<div class="para">当 <span class="math">\(x\geqslant0\)</span> 时，等价于证明 <span class="math">\(\arctan x-x\leqslant0\)</span>. <span class="math">\(f(x)\coloneqq \arctan x-x\)</span>，<span class="math">\(f&#x27;(x)=\dfrac{-x^2}{1+x^2}&lt;0\Rightarrow f(x)\leqslant f(0)=0\)</span>.</div>
+<div class="para">当 <span class="math">\(x\leqslant0\)</span> 时，等价于证明 <span class="math">\(\arctan x-x\geqslant0\)</span>. <span class="math">\(f(x)\coloneqq \arctan x-x\)</span>，<span class="math">\(f&#x27;(x)=\dfrac{-x^2}{1+x^2}&lt;0\Rightarrow f(x)\geqslant f(0)=0\)</span>.</div>
+<div class="para">所以 <span class="math">\(|\arctan a-\arctan b|=\Bigl|\arctan\dfrac{a-b}{1+ab}\Bigr|\leqslant\Bigl|\dfrac{a-b}{1+ab}\Bigr|\leqslant|a-b|\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">由于 <span class="math">\(\ln x\)</span> 在定义域内连续可导，由 Lagrange 中值定理</div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(\exists\xi\in(b,a)\)</span>，s.t. <span class="math">\(\ln a-\ln b=\ln\dfrac{a}{b}=\dfrac{1}{\xi}(a-b)\)</span></div>
+<div class="para">由于 <span class="math">\(0&lt;b&lt;\xi&lt;a\)</span>，所以 <span class="math">\(\dfrac{1}{a}&lt;\dfrac{1}{\xi}&lt;\dfrac{1}{b}\)</span>，<span class="math">\(\dfrac{a-b}{a}&lt;\dfrac{a-b}{\xi}&lt;\dfrac{a-b}{b}\)</span>，进而 <span class="math">\(\dfrac{a-b}{a}&lt;\ln\dfrac{a}{b}&lt;\dfrac{a-b}{b}\)</span>.</div>
+
+</div>
+
+
+</div></details></article><article class="exercise" id="q-8"><header class="question"><a class="question-number" href="#q-8" aria-label="链接到本题">08</a><div class="question-text">若 <span class="math">\(0&lt;x_{1}&lt;x_{2}&lt;\dfrac{\pi}{2}\)</span>，证明：<span class="math">\(\mathrm{e}^{x_{2}}-\mathrm{e}^{x_{1}}&gt;(\cos x_{1}-\cos x_{2})\mathrm{e}^{x_{1}}\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">你可能感觉到了需要用 Cauchy 中值定理，不过我们先试着分析一下.</div>
+<div class="analysis"><strong>分析</strong> 先凑一下 Cauchy 中值定理的形式，相当于要证：</div>
+
+<div class="display-math">\[{\mathrm{e}}^{x_2}-{\mathrm{e}}^{x_1}&gt;(\cos x_1-\cos x_2){\mathrm{e}}^{x_1}\Rightarrow\dfrac{{\mathrm{e}}^{x_2}-{\mathrm{e}}^{x_1}}{-(\cos x_2-\cos x_1)}&gt;{\mathrm{e}}^{x_1}\Rightarrow\dfrac{{\mathrm{e}}^{\xi}}{\sin\xi}&gt;{\mathrm{e}}^{x_1}\]</div>
+<div class="para">这里 <span class="math">\(\xi\in(x_1,x_2)\subseteq\Bigl(0,\dfrac{\pi}{2}\Bigr)\)</span>，而且 <span class="math">\(\dfrac{1}{\sin\xi}&gt;1\)</span>，<span class="math">\({\mathrm{e}}^{\xi}&gt;{\mathrm{e}}^{x_1}\)</span>，所以 <span class="math">\(\dfrac{{\mathrm{e}}^{\xi}}{\sin\xi}&gt;{\mathrm{e}}^{x_1}\)</span>. 这样最右侧的不等式就成立了.</div>
+<div class="proof"><strong>证明</strong> 设 <span class="math">\(f(x)={\mathrm{e}}^x\)</span>，<span class="math">\(g(x)=\cos x\)</span>，<span class="math">\(x\in(x_1,x_2)\subseteq\Bigl(0,\dfrac{\pi}{2}\Bigr)\)</span>，易知 <span class="math">\(f,g\)</span> 在定义域内连续可导，由 Cauchy 中值定理，</div>
+<div class="display-math">\[\exists\xi\in(x_1,x_2),\ \text{s.t.}\ \dfrac{f&#x27;(\xi)}{g&#x27;(\xi)}=\dfrac{{\mathrm{e}}^{x_2}-{\mathrm{e}}^{x_1}}{-(\cos x_2-\cos x_1)}=\dfrac{{\mathrm{e}}^{\xi}}{\sin\xi}.\]</div>
+<div class="para">由于 <span class="math">\(x\in(x_1,x_2)\subseteq\Bigl(0,\dfrac{\pi}{2}\Bigr)\)</span>，所以 <span class="math">\(\dfrac{1}{\sin\xi}&gt;1\)</span>，<span class="math">\(\dfrac{{\mathrm{e}}^{\xi}}{\sin\xi}&gt;{\mathrm{e}}^{x_1}\)</span>，于是</div>
+<div class="display-math">\[\dfrac{{\mathrm{e}}^{x_2}-{\mathrm{e}}^{x_1}}{-(\cos x_2-\cos x_1)}=\dfrac{{\mathrm{e}}^{\xi}}{\sin\xi}&gt;{\mathrm{e}}^{x_1}\Rightarrow {\mathrm{e}}^{x_2}-{\mathrm{e}}^{x_1}&gt;(\cos x_1-\cos x_2){\mathrm{e}}^{x_1}.\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-9"><header class="question"><a class="question-number" href="#q-9" aria-label="链接到本题">09</a><div class="question-text">若 <span class="math">\(0&lt;y&lt;x\)</span> 及 <span class="math">\(p&gt;1\)</span>，证明：</div></header>
+<div class="display-math">\[p y^{p-1}(x-y)&lt;x^{p}-y^{p}&lt;p x^{p-1}(x-y).\]</div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">还是用 Lagrange 中值定理.</div>
+<div class="para">设 <span class="math">\(f(x)=u^p\)</span>，<span class="math">\(p&gt;1\)</span>，易知 <span class="math">\(f\)</span> 满足 Lagrange 中值定理的条件，</div>
+
+<div class="para">于是 <span class="math">\(\exists\xi\in(y,x)\)</span>，s.t. <span class="math">\(f&#x27;(\xi)=p\xi^{p-1}=\dfrac{x^p-y^p}{x-y}\Rightarrow x^p-y^p=(x-y)p\xi^{p-1}\)</span>.</div>
+<div class="para">由于 <span class="math">\(y&lt;\xi&lt;x\)</span>，<span class="math">\(py^{p-1}&lt;p\xi^{p-1}&lt;px^{p-1}\)</span>，所以 <span class="math">\(py^{p-1}(x-y)&lt;(x-y)p\xi^{p-1}&lt;px^{p-1}(x-y)\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-10"><header class="question"><a class="question-number" href="#q-10" aria-label="链接到本题">10</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\([a,b]\)</span> 上连续，在 <span class="math">\((a,b)\)</span> 内可导，且当 <span class="math">\(x\in(a,b)\)</span> 时，<span class="math">\(f(x)\neq 0\)</span>. 若 <span class="math">\(f(a)=f(b)=0\)</span>，证明：对任意实数 <span class="math">\(k\)</span>，存在点 <span class="math">\(\xi\ (a&lt;\xi&lt;b)\)</span>，使得 <span class="math">\(\dfrac{f&#x27;(\xi)}{f(\xi)}=k\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><strong class="gsqmethodinline">分析</strong><span class="space"></span><a class="supp-ref" href="xiti3-1.html#supp-16">补充结论 16</a>，启动！</div>
+
+
+<div class="para">若要证明 <span class="math">\(f^\prime(\xi)+g(\xi)f(\xi)=0\)</span>，构造辅助函数 <span class="math">\(F(x)=\mathrm{e}^{{\displaystyle \int}\, g(x)\,\mathrm{d}x}f(x)\)</span>.</div>
+
+<div class="para">要证结论化为 <span class="math">\(f&#x27;(\xi)-kf(\xi)=0\Rightarrow\)</span>构造辅助函数 <span class="math">\(F(x)={\mathrm{e}}^{{\displaystyle \int}\,(-k)\mathrm{d}x}f(x)={\mathrm{e}}^{-kx}f(x)\)</span>.</div>
+<div class="para">所以必有 <span class="math">\(F(a)={\mathrm{e}}^{-ka}f(a)=0\)</span>，<span class="math">\(F(b)={\mathrm{e}}^{-kb}f(b)=0\)</span>.</div>
+<div class="proof"><strong>证明</strong> <span class="math">\(F(x)\coloneqq {\mathrm{e}}^{-kx}f(x)\)</span>，<span class="math">\(a\leqslant x\leqslant b\)</span>. 而 <span class="math">\(F(x)\in C[a,b]\)</span>，<span class="math">\(F(x)\in D(a,b)\)</span>，<span class="math">\(F(a)=F(b)=0\)</span>，</div>
+<div class="para">由 Rolle 定理 <span class="math">\(\exists\xi\in(a,b)\)</span>，s.t. <span class="math">\(F&#x27;(\xi)={\mathrm{e}}^{-k\xi}\bigl[f&#x27;(\xi)-kf(\xi)\bigr]=0\Rightarrow f&#x27;(\xi)-kf(\xi)=0\)</span>，所以 <span class="math">\(\dfrac{f&#x27;(\xi)}{f(\xi)}=k\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-11"><header class="question"><a class="question-number" href="#q-11" aria-label="链接到本题">11</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\([0,1]\)</span> 上连续，在 <span class="math">\((0,1)\)</span> 内可导，且 <span class="math">\(f(1)=0\)</span>. 证明：在 <span class="math">\((0,1)\)</span> 内存在一点 <span class="math">\(\xi\)</span>，使得 <span class="math">\(f(\xi)+(1-\mathrm{e}^{-\xi})f&#x27;(\xi)=0\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><a class="supp-ref" href="xiti3-1.html#supp-16">补充结论 16</a>，再启动！</div>
+<div class="analysis"><strong>分析</strong> 要证结论化为 <span class="math">\(f&#x27;(\xi)+\dfrac{1}{1-{\mathrm{e}}^{-\xi}}f(\xi)=f&#x27;(\xi)+\dfrac{{\mathrm{e}}^{\xi}}{{\mathrm{e}}^{\xi}-1}f(\xi)=0\)</span>. 因此构造辅助函数 <span class="math">\(F(x)={\mathrm{e}}^{{\displaystyle \int}\,\frac{{\mathrm{e}}^x}{{\mathrm{e}}^x-1}\mathrm{d}x}f(x)\)</span>.</div>
+
+<div class="para">这里简单说明一下这个不定积分的计算，用到了换元：</div>
+<div class="display-math">\[\int\dfrac{{\mathrm{e}}^x}{{\mathrm{e}}^x-1}\mathrm{d}x=\int\dfrac{1}{{\mathrm{e}}^x-1}\mathrm{d}{\mathrm{e}}^x\xlongequal{\text{令 }t={\mathrm{e}}^x}\int\dfrac{1}{t-1}\mathrm{d}t=\ln|t-1|+C=\ln({\mathrm{e}}^x-1)+C\]</div>
+<div class="para">由于我们构造的辅助函数以简单为主，所以不加 <span class="math">\(C\)</span> 也行，于是</div>
+<div class="display-math">\[F(x)={\mathrm{e}}^{{\displaystyle \int}\,\frac{{\mathrm{e}}^x}{{\mathrm{e}}^x-1}\mathrm{d}x}f(x)=\exp\{\ln({\mathrm{e}}^x-1)\}f(x)=({\mathrm{e}}^x-1)f(x).\]</div>
+<div class="para">这样就必有 <span class="math">\(F(0)=F(1)=0\)</span>.</div>
+<div class="proof"><strong>证明</strong> <span class="math">\(F(x)\coloneqq ({\mathrm{e}}^x-1)f(x)\)</span>，<span class="math">\(F(x)\in C[0,1]\)</span>，<span class="math">\(F(x)\in D(0,1)\)</span>，<span class="math">\(F(0)=F(1)=0\)</span>.</div>
+<div class="para">由 Rolle 定理，<span class="math">\(\exists\xi\in(0,1)\)</span>，s.t. <span class="math">\(F&#x27;(\xi)={\mathrm{e}}^{\xi}\bigl[f&#x27;(\xi)+f(\xi)\bigr]-f&#x27;(\xi)=0\)</span>. 所以 <span class="math">\(f&#x27;(\xi)+\dfrac{1}{1-{\mathrm{e}}^{-\xi}}f(\xi)=0\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-12"><header class="question"><a class="question-number" href="#q-12" aria-label="链接到本题">12</a><div class="question-text">设 <span class="math">\(a,b,c\)</span> 是任意给定实数，求证方程 <span class="math">\(\mathrm{e}^{x}=ax^{2}+bx+c\)</span> 至多有三个根.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 其实画画图也能看出来.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">用反证法. <span class="math">\(f(x)\coloneqq {\mathrm{e}}^x-(ax^2+bx+c)\)</span>. 假设该方程有 4 个根，分别在这 4 个根构成的 3 个区间内应用 Rolle 定理，则 <span class="math">\(f&#x27;(x)=0\)</span> 有 3 个根；继续在 3 个根构成的 2 个区间内用 Rolle 定理，可得 <span class="math">\(f&#x27;&#x27;(x)=0\)</span> 有 2 个根；继续在这 2 个根构成的区间内用 Rolle 定理，则有 <span class="math">\(f&#x27;&#x27;&#x27;(\xi)=0\)</span>. 但 <span class="math">\(f&#x27;&#x27;&#x27;(x)={\mathrm{e}}^x\neq0\)</span>，矛盾. 故得证.</div>
+
+
+
+
+</div></details></article><article class="exercise" id="q-13"><header class="question"><a class="question-number" href="#q-13" aria-label="链接到本题">13</a><div class="question-text">设函数 <span class="math">\(f(x)\)</span> 在 <span class="math">\(\left[0,\dfrac{\pi}{4}\right]\)</span> 上连续，在 <span class="math">\(\left(0,\dfrac{\pi}{4}\right)\)</span> 内可导，且 <span class="math">\(f\left(\dfrac{\pi}{4}\right)=0\)</span>，证明：存在一点 <span class="math">\(c\in\left(0,\dfrac{\pi}{4}\right)\)</span>，使得 <span class="math">\(2f(c)+\sin 2c\cdot f&#x27;(c)=0\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><strong class="gsqmethodinline">分析</strong><span class="space"></span><span class="math">\(2f(c)+\sin2c\cdot f&#x27;(c)=0\Rightarrow f&#x27;(c)+2\csc2cf(c)=0\)</span></div>
+
+<div class="para">构造辅助函数 <span class="math">\(F(x)={\mathrm{e}}^{{\displaystyle \int}\,2\csc2x\mathrm{d}x}f(x)\)</span>. </div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 本题辅助函数中的积分对于现在的大家来说有点难算，不过总比拍脑袋想出来易理解.</div><div class="callout-para">这里需要大家知道谁的导数是 <span class="math">\(\csc x\)</span>. 反正后面大家都要背积分表，也包括这个函数，那不妨大家现在就记一下吧：<span class="math">\(\dm{\int\csc x\mathrm{d}x=\ln\Bigl|\tan\dfrac{x}{2}\Bigr|+C}\)</span>.</div></div>
+<div class="para">进而 <span class="math">\(\dm{\int\csc2x\mathrm{d}x=\dfrac12\int\csc2x\mathrm{d}(2x)=\dfrac12\ln|\tan x|+C}\)</span>.</div>
+<div class="para">所以 <span class="math">\(F(x)={\mathrm{e}}^{{\displaystyle \int}\,2\csc2x\mathrm{d}x}f(x)=\exp\{\ln\tan x\}f(x)=\tan x\cdot f(x)\)</span>.</div>
+<div class="para">你可以验证一下，反正肯定有 <span class="math">\(F(0)=F\Bigl(\dfrac{\pi}{4}\Bigr)=0\)</span>.</div>
+<div class="proof"><strong>证明</strong> <span class="math">\(F(x)\coloneqq \tan x\cdot f(x)\)</span>，<span class="math">\(F(x)\in C\Bigl[0,\dfrac{\pi}{4}\Bigr]\)</span>，<span class="math">\(F(x)\in D\Bigl(0,\dfrac{\pi}{4}\Bigr)\)</span>，<span class="math">\(F(0)=F\Bigl(\dfrac{\pi}{4}\Bigr)=0\)</span>.</div>
+<div class="para">由 Rolle 定理，<span class="math">\(\exists c\in\Bigl(0,\dfrac{\pi}{4}\Bigr)\)</span>，s.t. <span class="math">\(F&#x27;(c)=\sec^2c\cdot f(c)+\tan c\cdot f&#x27;(c)=0\)</span></div>
+<div class="para">所以 <span class="math">\(f(c)+\sin c\cos c\cdot f&#x27;(c)=0\Rightarrow2f(c)+\sin2c\cdot f&#x27;(c)=0\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-14"><header class="question"><a class="question-number" href="#q-14" aria-label="链接到本题">14</a><div class="question-text">设函数 <span class="math">\(f(x)\)</span> 在 <span class="math">\([0,1]\)</span> 上连续，在 <span class="math">\((0,1)\)</span> 内可导，且 <span class="math">\(f(0)=f(1)=0\)</span>，<span class="math">\(f\left(\dfrac{1}{2}\right)=1\)</span>，试证：至少存在一点 <span class="math">\(\xi\in(0,1)\)</span>，使 <span class="math">\(f&#x27;(\xi)=1\)</span>.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这种题一般建议大家画个草图给自己提供分析思路.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><strong class="gsqmethodinline">法一：利用 Lagrange 中值定理的几何意义，一种比较通用的思路，证明其他有些难度的题也可以借鉴此思路.</strong></div>
+
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p076_00_f1b96dca8f.svg" alt="图3-1-2 第14题"><figcaption>图3-1-2 第14题</figcaption></figure>
+<div class="analysis"><strong>分析</strong> 先随便画一个满足题意的 <span class="math">\(f(x)\)</span> 图像草图，我们现在证明的目标就是找到这个橙色的 <span class="math">\(\xi\)</span>. 我们注意到这条橙色切线的斜率为 1，由<span class="gsqred">Lagrange 中值定理的几何意义，我们一定可以找到一条和这个橙色切线平行的割线</span>，这里图上的就是蓝线. 因此，现在的问题就转化为：我们需要在 <span class="math">\(f(x)\)</span> 上找到一点 <span class="math">\((\varepsilon,f(\varepsilon))\)</span>，使得它和 <span class="math">\((0,0)\)</span> 构成的割线斜率也为 1，即 <span class="math">\(\dm{\dfrac{f(\varepsilon)-f(0)}{\varepsilon-0}=1}\Rightarrow f(\varepsilon)=\varepsilon.(\varepsilon\neq0)\)</span> 所以现在的主要矛盾就是，说明 <span class="math">\(\varepsilon\)</span> 的存在性. 这类问题实际上就是之前习题 1-6 里面屡见不鲜的方程根的存在问题. 因此只需要构造 <span class="math">\(F(x)=f(x)-x\)</span>，找到一个零点即可.</div>
+
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 顺便提一句，这里割线过的其中一点只能是 <span class="math">\((0,0)\)</span> 或者 <span class="math">\((1,0)\)</span>，用 <span class="math">\(\Bigl(\dfrac12,1\Bigr)\)</span> 是不行的，至于原因大家自己推导一遍就知道了. 接下来就是找点. 不难发现 <span class="math">\(F\Bigl(\dfrac12\Bigr)=f\Bigl(\dfrac12\Bigr)-\dfrac12=1-\dfrac12&gt;0\)</span>，<span class="math">\(F(1)=f(1)-1&lt;0\)</span>. 这样就用零点定理找到了 <span class="math">\(\varepsilon\)</span>，所以证明就迎刃而解了.</div></div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 这种<span class="gsqred">数形结合</span>的思想在<span class="gsqred">2020 年考研数一、数三 19 题</span>中也有应用，可以帮助大家确认分类讨论的区间. (当年那道题需要分极值点左偏、右偏和不偏三种图像的情形来讨论)</div></div>
+<div class="proof"><strong>证明</strong> <span class="math">\(F(x)\coloneqq f(x)-x\)</span>，<span class="math">\(F\Bigl(\dfrac12\Bigr)=f\Bigl(\dfrac12\Bigr)-\dfrac12=\dfrac12&gt;0\)</span>，<span class="math">\(F(1)=f(1)-1=-1&lt;0\)</span>，</div>
+<div class="para">而 <span class="math">\(F(x)\in C[0,1]\)</span>，由零点定理，<span class="math">\(\exists\varepsilon\in\Bigl[\dfrac12,1\Bigr]\)</span>，s.t. <span class="math">\(F(\varepsilon)=0\Rightarrow f(\varepsilon)=\varepsilon\)</span>.</div>
+<div class="para">又由于 <span class="math">\(f(x)\in D(0,1)\)</span>，由 Lagrange 中值定理，<span class="math">\(\exists\xi\in(0,\varepsilon)\)</span>，s.t. <span class="math">\(f&#x27;(\xi)=\dfrac{f(\varepsilon)-f(0)}{\varepsilon-0}=\dfrac{\varepsilon-0}{\varepsilon-0}=1\)</span>.</div>
+<div class="method">法二：Rolle 定理还原法，与法一构造的函数殊途同归</div>
+<div class="analysis"><strong>分析</strong> <span class="math">\(f&#x27;(\xi)=1\Rightarrow f&#x27;(\xi)-1=0\Rightarrow\bigl[f(x)-x\bigr]&#x27;_{x=\xi}=0\)</span>，因此构造 <span class="math">\(F(x)=f(x)-x\)</span>.</div>
+<div class="para">因此接下来我们需要用 Rolle 定理，让 <span class="math">\(F&#x27;(\xi)=0\)</span>，所以我们需要找函数值相等的点.</div>
+<div class="para">注意到 <span class="math">\(F(0)=f(0)-0=0\)</span>，<span class="math">\(F(1)=f(1)-1=-1&lt;0\)</span>，我们需要再找一个零点. 此时注意到 <span class="math">\(F(\frac12)F(1)&lt;0\)</span>，可以用零点定理找到 <span class="math">\(F(\varepsilon)=0\)</span>，这样就可以用 Rolle 定理了.</div>
+<div class="proof"><strong>证明</strong> <span class="math">\(F(x)\coloneqq f(x)-x\)</span>，<span class="math">\(F\Bigl(\dfrac12\Bigr)=f\Bigl(\dfrac12\Bigr)-\dfrac12=\dfrac12&gt;0\)</span>，<span class="math">\(F(1)=f(1)-1=-1&lt;0\)</span></div>
+<div class="para">而 <span class="math">\(F(x)\in C[0,1]\)</span>，由零点定理，<span class="math">\(\exists\varepsilon\in\Bigl[\dfrac12,1\Bigr]\)</span>，s.t. <span class="math">\(F(\varepsilon)=0\)</span>. 又由于 <span class="math">\(f(x)\in D(0,1)\)</span>，由 Rolle 中值定理，</div>
+<div class="display-math">\[\exists\xi\in(0,\varepsilon),\ \text{s.t.}\ F&#x27;(\xi)=f&#x27;(\xi)-1=0\Rightarrow f&#x27;(\xi)=1.\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-15"><header class="question"><a class="question-number" href="#q-15" aria-label="链接到本题">15</a><div class="question-text">证明：<span class="math">\(f(x)=x^{3}-3x+a\)</span> 在 <span class="math">\([0,1]\)</span> 上不可能有两个零点.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">和 12 题一样，用反证法即可.</div>
+<div class="para">假设 <span class="math">\(f(x)\)</span> 在 <span class="math">\([0,1]\)</span> 上有 2 个零点 <span class="math">\(x_1\)</span>，<span class="math">\(x_2\)</span>，不妨令 <span class="math">\(x_1&lt;x_2\)</span>. 由于 <span class="math">\(f(x)\in C[0,1]\)</span>，<span class="math">\(f(x)\in D(0,1)\)</span>，</div>
+
+<div class="para">由 Rolle 定理，<span class="math">\(\exists\xi\in(x_1,x_2)\)</span>，s.t. <span class="math">\(f&#x27;(\xi)=0\)</span>.</div>
+<div class="para">而 <span class="math">\(f&#x27;(x)=3x^2-3=0\Rightarrow x=\pm1\)</span>，但 <span class="math">\(\xi\in(x_1,x_2)\subseteq(0,1)\)</span> 是取不到 <span class="math">\(x=\pm1\)</span> 的，矛盾. 因此得证.</div>
+
+
+</div></details></article><article class="exercise" id="q-16"><header class="question"><a class="question-number" href="#q-16" aria-label="链接到本题">16</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\([a,b]\)</span> 上连续，在 <span class="math">\((a,b)\)</span> 内可导，且 <span class="math">\(0&lt;a&lt;b\)</span>. 试证：在 <span class="math">\((a,b)\)</span> 内至少存在一点 <span class="math">\(\xi\)</span>，使得</div></header>
+<div class="display-math">\[f(b)-f(a)=\mathrm{e}^{-\xi}f&#x27;(\xi)(\mathrm{e}^{b}-\mathrm{e}^{a}).\]</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 好题！建议两种方法都学一下.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><strong class="gsqmethodinline">法一：Cauchy 中值定理</strong></div>
+<div class="para">这应该是大家看到本题的第一反应. 由 Cauchy 中值定理，</div>
+
+<div class="display-math">\[\exists\xi\in(a,b),\ \text{s.t.}\ \dfrac{f(b)-f(a)}{{\mathrm{e}}^b-{\mathrm{e}}^a}=\dfrac{f&#x27;(\xi)}{{\mathrm{e}}^{\xi}}\Rightarrow f(b)-f(a)={\mathrm{e}}^{-\xi}f&#x27;(\xi)({\mathrm{e}}^b-{\mathrm{e}}^a).\]</div>
+<div class="method">法二：常数 K 值法</div>
+<div class="para">实际上 Cauchy 中值定理就可以用常数 K 值法来证明，这属于降维打击了.</div>
+
+<br>
+<aside class="conclusion" id="supp-20"><div class="conclusion-head"><h3>补充结论 20：常数 K 值法</h3><a class="back-to-loc" href="conclusions.html#loc-20">返回目录</a></div><div class="conclusion-body">
+
+<div class="para"><strong class="textbf">使用条件：</strong></div>
+<div class="sub"><span class="sub-label">1.</span><div class="sub-content">等式一端仅是与区间端点 <span class="math">\(a,b\)</span> 及其<span class="gsqred">函数值、导数值</span>有关的<span class="gsqred">常数</span>；另一端是只含<span class="gsqred">导数函数和函数在区间内某点<span class="gsqred">(中值点)</span>的值</span>，即 <span class="math">\(\xi\)</span> 与 <span class="math">\(a,b\)</span> 是分离的.</div></div>
+<div class="sub"><span class="sub-label">2.</span><div class="sub-content">如果把式中的 <span class="math">\(b\)</span> 换成 <span class="math">\(a\)</span>，原式呈 <span class="gsqred"><span class="math">\(0=0\)</span></span> 形式，则称它为对称式.</div></div>
+<div class="para"><strong class="textbf">证明步骤：</strong></div>
+<div class="sub"><span class="sub-label">1.</span><div class="sub-content">把原式化成分离形式，<span class="math">\(a,b\)</span> 放等号一边，令等式一端常数等于 <span class="math">\(K\)</span>；</div></div>
+<div class="sub"><span class="sub-label">2.</span><div class="sub-content">把等于 <span class="math">\(K\)</span> 的式子化成乘法与加减法关系，避免 <span class="math">\(a,b\)</span> 作分母.</div></div>
+<div class="sub"><span class="sub-label">3.</span><div class="sub-content">将要证结论中带有 <span class="math">\(\xi\)</span> 的部分用 <span class="math">\(K\)</span> 换掉，把 <span class="math">\(b\)</span> 换成 <span class="math">\(x\)</span>，再将右端移至左端，把所得式子记作 <span class="math">\(F(x)\)</span>，这就是作出的辅助函数；</div></div>
+<div class="sub"><span class="sub-label">4.</span><div class="sub-content">由 <span class="math">\(F(a)=F(b)\)</span>，根据 Rolle 定理，得到 <span class="math">\(\exists\xi\in(a,b)\)</span>，s.t. <span class="math">\(F&#x27;(\xi)=0\)</span>；</div></div>
+<div class="sub"><span class="sub-label">5.</span><div class="sub-content">若代证结论含有二阶导数，则需要多次使用中值定理.</div></div>
+
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">习题 3-1 第 16 题</span>用常数 K 值法证明本题.</div></div>
+<div class="analysis"><strong>分析</strong> 先分离 <span class="math">\(a,b,\xi\)</span>，于是 <span class="math">\(\dm{\dfrac{f(b)-f(a)}{{\mathrm{e}}^b-{\mathrm{e}}^a}={\mathrm{e}}^{-\xi}f&#x27;(\xi)=K}\)</span>. 此时待证结论变为 <span class="math">\(f(b)-f(a)=K({\mathrm{e}}^b-{\mathrm{e}}^a)\)</span>，</div>
+<div class="para">于是构造辅助函数 <span class="math">\(F(x)=f(x)-f(a)-K({\mathrm{e}}^x-{\mathrm{e}}^a)\)</span>.</div>
+<div class="proof"><strong>证明</strong> <span class="math">\(F(x)\coloneqq f(x)-f(a)-K({\mathrm{e}}^x-{\mathrm{e}}^a)\)</span>，<span class="math">\(F(x)\in C[a,b]\)</span>，<span class="math">\(F(x)\in D(a,b)\)</span>.</div>
+<div class="para">而 <span class="math">\(F(b)=F(a)=0\)</span>，由 Rolle 定理，</div>
+<div class="display-math">\[\begin{aligned}
+&amp;\exists\xi\in(a,b),\ \text{s.t.}\ F&#x27;(\xi)=f&#x27;(\xi)-K{\mathrm{e}}^{\xi}=0\Rightarrow f&#x27;(\xi)-\dfrac{f(b)-f(a)}{{\mathrm{e}}^b-{\mathrm{e}}^a}{\mathrm{e}}^{\xi}=0\\
+&amp;\Rightarrow f(b)-f(a)={\mathrm{e}}^{-\xi}f&#x27;(\xi)({\mathrm{e}}^b-{\mathrm{e}}^a).
+\end{aligned}\]</div>
+<div class="para">本题太简单了，感受不到常数 K 值法的威力.</div>
+</div></aside>
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+
+<article class="exercise" id="q-17"><header class="question"><a class="question-number" href="#q-17" aria-label="链接到本题">17</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\([0,3]\)</span> 上连续，在 <span class="math">\((0,3)\)</span> 内可导. 且 <span class="math">\(f(0)+f(1)+f(2)=3\)</span>，<span class="math">\(f(3)=1\)</span>，试证明：必存在 <span class="math">\(\xi\in(0,3)\)</span>，使 <span class="math">\(f&#x27;(\xi)=0\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">需要用到总习题一第 9 题的结论.</div>
+<div class="para">由于 <span class="math">\(f(0)+f(1)+f(2)=3\)</span>，所以 <span class="math">\(\exists x_0\in(0,3)\)</span>，s.t. <span class="math">\(f(x_0)=\dfrac{f(0)+f(1)+f(2)}{3}=1\)</span>.</div>
+
+<div class="para">而 <span class="math">\(f(x)\in C[0,3]\)</span>，<span class="math">\(f(x)\in D(0,3)\)</span>，由 Rolle 定理，<span class="math">\(\exists\xi\in(0,3)\)</span>，s.t. <span class="math">\(f&#x27;(\xi)=0\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-18"><header class="question"><a class="question-number" href="#q-18" aria-label="链接到本题">18</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\([0,a]\)</span> 上存在三阶导数，且 <span class="math">\(f(0)=f(a)=0\)</span>. 设 <span class="math">\(F(x)=x^{3}f(x)\)</span>，证明：存在 <span class="math">\(\xi\in(0,a)\)</span>，使 <span class="math">\(F&#x27;&#x27;&#x27;(\xi)=0\)</span>.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 简单写思路了，就不写规范过程了，细节大家自己补充.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[F&#x27;(x)=3x^2f(x)+x^3f&#x27;(x),\qquad F&#x27;&#x27;(x)=6xf(x)+6x^2f&#x27;(x)+x^3f&#x27;&#x27;(x)\]</div>
+
+<div class="para"><span class="math">\(F&#x27;(0)=0\)</span>，<span class="math">\(F&#x27;&#x27;(0)=0\)</span>. <span class="math">\(F(0)=F(a)=0\Rightarrow F&#x27;(\xi_1)=0\)</span>；<span class="math">\(F&#x27;(0)=F&#x27;(\xi_1)=0\Rightarrow F&#x27;&#x27;(\xi_2)=0\)</span>；</div>
+<div class="para"><span class="math">\(F&#x27;&#x27;(0)=F&#x27;&#x27;(\xi_2)=0\Rightarrow F&#x27;&#x27;&#x27;(\xi)=0\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-19"><header class="question"><a class="question-number" href="#q-19" aria-label="链接到本题">19</a><div class="question-text">设函数 <span class="math">\(y=f(x)\)</span> 在 <span class="math">\(x=0\)</span> 的某邻域内具有直到 <span class="math">\(n\)</span> 阶导数，且 <span class="math">\(f(0)=f&#x27;(0)=\cdots=f^{(n-1)}(0)=0\)</span>，试用柯西中值定理证明：</div></header>
+<div class="display-math">\[\frac{f(x)}{x^{n}}=\frac{f^{(n)}(\theta x)}{n!}\quad(0&lt;\theta&lt;1).\]</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 纸老虎，顺着思路写着写着就证出来了</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(\dfrac{f(x)}{x^n}=\dfrac{f(x)-f(0)}{x^n-0^n}=\dfrac{f&#x27;(\xi_1)}{n\xi_1^{n-1}}\)</span>，<span class="math">\(0&lt;\xi_1&lt;x\)</span>；接下来把 <span class="math">\(\xi_i\)</span> 看成变量. </div>
+
+<div class="para"><span class="math">\(\dfrac{f&#x27;(\xi_1)}{n\xi^{n-1}}=\dfrac{f&#x27;(\xi_1)-f&#x27;(0)}{n\xi^{n-1}-0}=\dfrac{f&#x27;&#x27;(\xi_2)}{n(n-1)\xi_2^{n-2}}\)</span>，<span class="math">\(0&lt;\xi_2&lt;\xi_1&lt;x\)</span>；</div>
+<div class="para">以此类推，于是有</div>
+<div class="para"><span class="math">\(\dfrac{f^{(n-1)}(\xi_{n-1})}{n(n-1)\cdots2\xi_{n-1}}=\dfrac{f^{(n-1)}(\xi_{n-1})-f^{(n-1)}(0)}{n(n-1)\cdots2\xi_{n-1}-0}=\dfrac{f^{(n)}(\xi_n)}{n!}\)</span>，<span class="math">\(0&lt;\xi_n&lt;\xi_{n-1}&lt;\cdots&lt;\xi_2&lt;\xi_1&lt;x\)</span>.</div>
+<div class="para">这里令 <span class="math">\(\xi_n=\theta x\)</span>，<span class="math">\(\theta\in(0,1)\)</span>，所以 <span class="math">\(\dfrac{f(x)}{x^n}=\dfrac{f^{(n)}(\theta x)}{n!}\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-20"><header class="question"><a class="question-number" href="#q-20" aria-label="链接到本题">20</a><div class="question-text">设函数 <span class="math">\(f(x)\)</span>，<span class="math">\(g(x)\)</span> 在 <span class="math">\((a,b)\)</span> 内可微，<span class="math">\(g(x)\neq 0\)</span>，且</div></header>
+<div class="display-math">\[f(x)g&#x27;(x)-f&#x27;(x)g(x)\equiv 0,\quad x\in(a,b),\]</div>
+<div class="para">证明：存在常数 <span class="math">\(C\)</span>，使得 <span class="math">\(f(x)=Cg(x)\)</span>，<span class="math">\(\forall x\in(a,b)\)</span>.</div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">导数除法的形式.</div>
+<div class="para"><span class="math">\(F(x)\coloneqq \dfrac{f(x)}{g(x)}\)</span>，<span class="math">\(F&#x27;(x)=\dfrac{f&#x27;(x)g(x)-f(x)g&#x27;(x)}{g^2(x)}\equiv0\Rightarrow F(x)=\dfrac{f(x)}{g(x)}=C\Rightarrow f(x)=Cg(x)\)</span>.</div>
+
+
+
+
+</div></details></article><article class="exercise" id="q-21"><header class="question"><a class="question-number" href="#q-21" aria-label="链接到本题">21</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\([a,b]\)</span> 上连续，在 <span class="math">\((a,b)\)</span> 内可导，<span class="math">\(0&lt;a&lt;b\)</span>. 试证：存在 <span class="math">\(\xi,\eta\in(a,b)\)</span>，使得 <span class="math">\(f&#x27;(\xi)=\dfrac{a+b}{2\eta}f&#x27;(\eta)\)</span> 成立.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">用了 Cauchy 和 Lagrange.</div>
+<div class="analysis"><strong>分析</strong> 首先凭感觉先把变量分离到一侧：<span class="math">\(\dfrac{f&#x27;(\eta)}{2\eta}=\dfrac{f&#x27;(\xi)}{a+b}\)</span>，接下来需要一些注意力，注意到 <span class="math">\(\dfrac{f&#x27;(\eta)}{2\eta}=\dfrac{f&#x27;(x)}{(x^2)&#x27;_{x=\eta}}\)</span>，而 <span class="math">\(f&#x27;(\xi)\)</span> 没有配对，可以用 Lagrange 中值定理，于是 <span class="math">\(f&#x27;(\xi)=\dfrac{f(a)-f(b)}{a-b}\)</span>，进而 <span class="math">\(\dfrac{f&#x27;(\xi)}{a+b}=\dfrac{f(a)-f(b)}{a^2-b^2}=\dfrac{f(x)\big|_b^a}{x^2\big|_b^a}\)</span>，所以接下来的证明，我们令 <span class="math">\(g(x)=x^2\)</span>.</div>
+
+<div class="proof"><strong>证明</strong> <span class="math">\(g(x)\coloneqq x^2\)</span>，<span class="math">\(\dfrac{f(a)-f(b)}{g(a)-g(b)}=\dfrac{f(a)-f(b)}{a^2-b^2}\)</span>. 易知 <span class="math">\(f,g\)</span> 都满足 Cauchy 中值定理的条件，</div>
+<div class="para">因此 <span class="math">\(\exists\eta\in(a,b)\)</span>，s.t. <span class="math">\(\dfrac{f(a)-f(b)}{a^2-b^2}=\dfrac{f&#x27;(\eta)}{g&#x27;(\eta)}=\dfrac{f&#x27;(\eta)}{2\eta}\)</span>.</div>
+<div class="para">由 Lagrange 中值定理，<span class="math">\(\exists\xi\in(a,b)\)</span>，s.t. <span class="math">\(f&#x27;(\xi)=\dfrac{f(a)-f(b)}{a-b}\)</span>，</div>
+<div class="para">那么 <span class="math">\(\dfrac{f(a)-f(b)}{a^2-b^2}=\dfrac{f&#x27;(\xi)(a-b)}{a^2-b^2}=\dfrac{f&#x27;(\xi)}{a+b}\)</span>，故 <span class="math">\(\dfrac{f&#x27;(\eta)}{2\eta}=\dfrac{f&#x27;(\xi)}{a+b}\)</span>，即 <span class="math">\(f&#x27;(\xi)=\dfrac{a+b}{2\eta}f&#x27;(\eta)\)</span>.</div>
+
+</div></details></article><nav class="adjacent"><a href="zongxiti2.html">← 上一节</a><a href="xiti3-2.html">下一节 →</a></nav></div></main>
+  </div>
+<script src="../math.js" data-math-mode="reader"></script><script src="../dock.js"></script></body>
+</html>
