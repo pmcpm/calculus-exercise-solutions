@@ -23,7 +23,8 @@ function currentID(){const k=dec(location.hash.slice(1));if(reader){if(!k)return
 if(reader){const content=$('#content .book-paper');if(content)window.KGMath?.scanText(content);
  for(const m of document.querySelectorAll('.math,.display-math')){const t=m.textContent.trim();if(t&&!m.querySelector('mjx-container'))m.dataset.kgTex=t}
 }
-const toggle=btn('问答',()=>open(),{id:'kg-dock-toggle','aria-expanded':'false','aria-controls':'kg-dock'}),panel=el('section',{id:'kg-dock',role:'dialog','aria-label':'教材问答'});panel.hidden=true;
+let bubbleSelection=null;
+const toggle=btn('问AI',()=>{const pick=bubbleSelection||(document.getSelection()?.isCollapsed?null:selected);bubbleSelection=null;open(pick);before=toggle},{id:'kg-dock-toggle','aria-haspopup':'dialog','title':'打开教材问答','aria-expanded':'false','aria-controls':'kg-dock'}),panel=el('section',{id:'kg-dock',role:'dialog','aria-label':'教材问答'});panel.hidden=true;
 const shade=el('div',{id:'kg-dock-shade',hidden:'','aria-hidden':'true'});shade.addEventListener('click',close);
 const head=el('div',{class:'kg-dock-head'}),book=el('span',{class:'kg-dock-mark','aria-hidden':'true'},'∫'), heading=el('div',{class:'kg-dock-heading'}),full=a('独立打开 ↗',url('chat.html')),closeBtn=btn('收起',close,{'aria-label':'收起学习助手',class:'kg-dock-close'});
 heading.append(el('strong',{},'教材问答'));full.target='_blank';full.rel='noopener';head.append(book,heading,full,closeBtn);
@@ -33,8 +34,6 @@ const here=btn('引用链接中的题目',()=>{const id=currentID();if(id)open({
 const grab=el('div',{id:'kg-dock-resizer',role:'separator',tabindex:'0','aria-orientation':'vertical','aria-label':'调整问答侧栏宽度','aria-controls':'kg-dock','aria-valuemin':330});
 const selBtn=btn('加入问答',()=>{const pick=selected;if(pick){open(pick);selected=null;selBtn.hidden=true}},{id:'kg-quote-selection','aria-label':'把选中文字加入问答'});selBtn.hidden=true;
 panel.append(grab,head,quick);document.body.append(toggle,selBtn,shade,panel);
-let titleButton=null;const mast=reader?$('.masthead nav'):null;
-if(mast){titleButton=btn('问答',()=>panel.hidden?open():close(),{class:'kg-title-ask','aria-expanded':'false','aria-controls':'kg-dock','aria-label':'打开教材问答'});mast.prepend(titleButton);if(original)toggle.classList.add('kg-reader-toggle')}
 let frame=null,ready=false,pending=[],before=null,selected=null,frameWait=null,dragWidth=null,savedWidth=0;
 try{savedWidth=Math.round(Number(localStorage.getItem('pilot.gsq-panel-width')))||0}catch{}
 const wideMax=()=>Math.max(330,Math.min(950,Math.floor(innerWidth*(split.matches?.62:.86))));
@@ -48,11 +47,11 @@ grab.addEventListener('keydown',e=>{const step=e.shiftKey?40:16,start=panel.getB
 const fail=el('div',{class:'kg-dock-message',hidden:'',role:'status'});fail.append(el('p',{},'问答暂未打开。请从完整目录浏览，或使用“独立打开”。'));panel.append(fail);
 function showHere(){here.hidden=!currentID()}
 function open(ctx){if(ctx?.id||ctx?.text||ctx?.selection_spans?.length)pending.push(ctx);showHere();
- if(panel.hidden){before=document.activeElement;panel.hidden=false;shade.hidden=false;setWidth(savedWidth);document.body.classList.add('kg-study-open');toggle.hidden=true;toggle.setAttribute('aria-expanded','true');titleButton?.setAttribute('aria-expanded','true');closeBtn.focus({preventScroll:true})}
+ if(panel.hidden){before=document.activeElement;panel.hidden=false;shade.hidden=false;setWidth(savedWidth);document.body.classList.add('kg-study-open');toggle.hidden=true;toggle.setAttribute('aria-expanded','true');closeBtn.focus({preventScroll:true})}
  if(!frame){frame=el('iframe',{title:'教材问答',class:'kg-chat-frame',src:url('chat.html?embed=1'+(original?'&reader=1':''))});panel.append(frame);frameWait=setTimeout(()=>{if(!ready)fail.hidden=false},14000)}
  full.href=url('chat.html'+(original?'?reader=1':''))+(ctx?.id?'#'+en(ctx.id):'');if(ready)flush()
 }
-function close(){if(panel.hidden)return;panel.hidden=true;shade.hidden=true;document.body.classList.remove('kg-study-open');toggle.hidden=false;toggle.setAttribute('aria-expanded','false');titleButton?.setAttribute('aria-expanded','false');(before?.isConnected?before:toggle).focus({preventScroll:true})}
+function close(){if(panel.hidden)return;panel.hidden=true;shade.hidden=true;document.body.classList.remove('kg-study-open');toggle.hidden=false;toggle.setAttribute('aria-expanded','false');(before?.isConnected?before:toggle).focus({preventScroll:true})}
 function flush(){while(ready&&pending.length){const ctx=pending.shift();try{frame.contentWindow.postMessage({type:'kg-context-add',...ctx},location.protocol==='file:'?'*':location.origin)}catch{pending.unshift(ctx);break}}}
 window.addEventListener('message',ev=>{if(ev.source!==frame?.contentWindow||!(location.protocol==='file:'?['null','file://'].includes(ev.origin):ev.origin===location.origin))return;if(ev.data?.type==='kg-chat-ready'){ready=true;fail.hidden=true;clearTimeout(frameWait);flush()}if(ev.data?.type==='kg-chat-close')close()});
 window.addEventListener('hashchange',showHere);
@@ -68,6 +67,7 @@ if(reader){
   const rects=Array.from(range.getClientRects()),rect=rects.reverse().find(r=>r.height&&r.bottom>=54&&r.top<innerHeight)||range.getBoundingClientRect();
   return {...pick,rect}
  }
+ toggle.addEventListener('pointerdown',()=>{bubbleSelection=capture()?.entry||null});
  function place(){const data=capture();if(!data){if(document.activeElement!==selBtn){selBtn.hidden=true;selected=null}return}
   const r=data.rect;if(r.bottom<54||r.top>innerHeight){selBtn.hidden=true;return}selected=data.entry||null;selBtn.hidden=false;selBtn.textContent=data.error||'加入问答';selBtn.title=data.error||'把选中文字加入问答';selBtn.setAttribute('aria-label',selBtn.title);selBtn.setAttribute('aria-disabled',String(!!data.error));
   selBtn.style.left=Math.max(8,Math.min(innerWidth-selBtn.offsetWidth-8,r.right-selBtn.offsetWidth))+'px';selBtn.style.top=Math.max(58,Math.min(innerHeight-selBtn.offsetHeight-8,r.bottom+8))+'px'

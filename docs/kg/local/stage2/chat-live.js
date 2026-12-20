@@ -7,64 +7,60 @@ if(!/^[a-f0-9]{32}$/.test(browserId||'')){
  browserId=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
  try{localStorage.setItem('calc-v2-client',browserId)}catch{}
 }
-/* Pages client. Only expiring course-link codes are accepted here, never a course or platform password. */
-const pagesService="https://pmcpm233-calculus-exercise-solutions.ms.show", pagesPortal="https://www.modelscope.cn/studios/pmcpm233/calculus-exercise-solutions", pagesMode="root";
-const pagesGrantKey='gsq.pages.grant.v1:'+pagesMode;
-const pagesCodeRE=/^PG-[A-Za-z0-9_-]{27}$/, pagesGrantRE=/^[A-Za-z0-9_-]{43}$/;
-let pagesGrant='', pagesUntil=0, pagesPending=null;
+/* GitHub Pages course connection: course-wide passphrase accepted only in the local modal. */
+const pagesService="https://pmcpm233-calculus-exercise-solutions.ms.show",pagesMode="root";
+const pagesGrantKey='gsq.pages.grant.v1:'+pagesMode, pagesGrantRE=/^[A-Za-z0-9_-]{43}$/;
+let pagesGrant='',pagesUntil=0,pagesPending=null;
 function pagesReady(){return pagesGrantRE.test(pagesGrant)&&Date.now()<pagesUntil}
 function pagesPaint(){
- const button=document.getElementById('pages-connection');
- if(button){button.textContent=pagesReady()?'断开问答':'连接问答';button.title=pagesReady()?'结束这一次教材问答连接':'从魔搭课堂获取一次性连接码'}
+ const button=document.getElementById('pages-connection');if(!button)return;
+ button.textContent=pagesReady()?'断开问答':'连接问答';button.title=pagesReady()?'断开此标签页的课堂连接':'在这里输入课程口令';
 }
-function pagesForget(){pagesGrant=''; pagesUntil=0; try{sessionStorage.removeItem(pagesGrantKey)}catch{} pagesPaint()}
+function pagesForget(){pagesGrant='';pagesUntil=0;try{sessionStorage.removeItem(pagesGrantKey)}catch{}pagesPaint()}
 function pagesRemember(grant,ttl){
- if(!pagesGrantRE.test(grant)||!Number.isInteger(ttl)||ttl<10||ttl>7200)return false;
+ if(typeof grant!=='string'||!pagesGrantRE.test(grant)||!Number.isInteger(ttl)||ttl<10||ttl>7200)return false;
  pagesGrant=grant;pagesUntil=Date.now()+ttl*1000-3000;
  try{sessionStorage.setItem(pagesGrantKey,JSON.stringify({browser:browserId,until:pagesUntil,value:grant}))}catch{}
- pagesPaint();return true;
+ pagesPaint();return true
 }
-try {
- const entry=JSON.parse(sessionStorage.getItem(pagesGrantKey)||'null');
- if(entry&&entry.browser===browserId&&typeof entry.value==='string'&&pagesGrantRE.test(entry.value)&&Number.isFinite(entry.until)&&entry.until>Date.now()&&entry.until<Date.now()+7200*1000){pagesGrant=entry.value;pagesUntil=entry.until}
- else if(entry)pagesForget()
+try{
+ const x=JSON.parse(sessionStorage.getItem(pagesGrantKey)||'null');
+ if(x&&x.browser===browserId&&typeof x.value==='string'&&pagesGrantRE.test(x.value)&&Number.isFinite(x.until)&&x.until>Date.now()&&x.until<Date.now()+7200*1000){pagesGrant=x.value;pagesUntil=x.until}
+ else if(x)pagesForget()
 }catch{pagesForget()}
 const pagesReply=(status,code)=>new Response(JSON.stringify({detail:{code}}),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
-const pagesPost=(route,body,signal)=>fetch(pagesService+'/api/pages/'+route,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal,headers:{'Content-Type':'application/json','Accept':route==='stream'?'application/x-ndjson':'application/json'},body:JSON.stringify(body)});
+const pagesPost=(route,body,signal)=>fetch(pagesService+'/api/pages/'+route,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
 function pagesConnect(signal){
  if(pagesReady())return Promise.resolve(true);
  if(pagesPending)return pagesPending;
  if(signal?.aborted)return Promise.reject(new DOMException('Aborted','AbortError'));
- const d=document.createElement('dialog');
- d.id='pages-connect-dialog';d.className='pages-connect';d.setAttribute('aria-labelledby','pages-connect-title');
- d.innerHTML='<form><span class="pc-kicker">教材问答</span><h2 id="pages-connect-title">连接你的课堂</h2><p>先到魔搭课堂点「连接 GitHub 教材」，领取一次性连接码，再回到这里。连接码在 4 分钟内有效。</p><a class="pc-portal" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">打开魔搭课堂 ↗</a><label for="pc-code">一次性连接码</label><input id="pc-code" type="text" placeholder="PG-…" minlength="30" maxlength="30" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="pc-note"><small id="pc-note">这里不需要课程口令，也不需要 GitHub 或魔搭账号密码。</small><div class="pc-msg" role="status" aria-live="polite"></div><div class="pc-actions"><button type="button" data-cancel>稍后</button><button type="submit" class="pc-submit">连接</button></div></form>';
- d.querySelector('a').href=pagesPortal;
- const form=d.querySelector('form'), input=d.querySelector('input'), msg=d.querySelector('.pc-msg'), submit=d.querySelector('.pc-submit');
- const requestCtrl=new AbortController();let pendingSubmit=false,finished=false;
+ const d=document.createElement('dialog');d.className='pages-connect';d.id='pages-connect-dialog';d.setAttribute('aria-labelledby','pages-connect-title');
+ // No link or form action. Never give the password field a name or let it reach a default submission.
+ d.innerHTML='<form autocomplete="off" novalidate><span class="pc-kicker">教材问答</span><h2 id="pages-connect-title">连接课堂问答</h2><p>输入老师发给本班的课程口令，就能在这里继续问。</p><label for="pc-code">课程口令</label><input id="pc-code" type="password" maxlength="128" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="pc-note" required><small id="pc-note">请勿输入个人账号、GitHub 或魔搭账号的密码。本页不会保存课程口令。</small><div class="pc-msg" role="status" aria-live="polite"></div><div class="pc-actions"><button type="button" data-cancel>取消</button><button type="submit" class="pc-submit">连接</button></div></form>';
+ const form=d.querySelector('form'),input=d.querySelector('input'),msg=d.querySelector('.pc-msg'),submit=d.querySelector('.pc-submit');
+ const ctrl=new AbortController();let sending=false,done=false;
  const job=new Promise((resolve,reject)=>{
-  const settle=(success,aborted=false)=>{
-   if(finished)return;finished=true;requestCtrl.abort();signal?.removeEventListener('abort',abort);
-   input.value='';if(d.open)d.close();d.remove();
-   if(aborted)reject(new DOMException('Aborted','AbortError'));else resolve(success)
+  const finish=(ok,killed=false)=>{
+   if(done)return;done=true;input.value='';ctrl.abort();signal?.removeEventListener('abort',abort);window.removeEventListener('pagehide',hide);
+   if(d.open)d.close();d.remove();if(killed)reject(new DOMException('Aborted','AbortError'));else resolve(ok)
   };
-  const abort=()=>settle(false,true);
-  signal?.addEventListener('abort',abort,{once:true});
-  d.addEventListener('cancel',e=>{e.preventDefault();settle(false)});
-  d.querySelector('[data-cancel]').addEventListener('click',()=>settle(false));
-  form.noValidate=true;
+  const abort=()=>finish(false,true),hide=()=>finish(false);
+  signal?.addEventListener('abort',abort,{once:true});window.addEventListener('pagehide',hide,{once:true});
+  d.addEventListener('cancel',e=>{e.preventDefault();finish(false)});d.querySelector('[data-cancel]').addEventListener('click',()=>finish(false));
   form.addEventListener('submit',async e=>{
-   e.preventDefault();if(pendingSubmit||finished)return;
-   const code=input.value.trim();
-   if(!pagesCodeRE.test(code)){msg.textContent='请粘贴魔搭课堂生成的完整 PG- 连接码。';input.focus();return}
-   input.value='';pendingSubmit=true;submit.disabled=true;msg.textContent='正在连接…';
+   e.preventDefault();e.stopPropagation();if(done||sending)return;
+   if(!input.value.length||input.value.length>128){input.value='';msg.textContent='请输入本班的课程口令。';input.focus();return}
+   sending=true;submit.disabled=true;msg.textContent='正在连接课堂…';
    try{
-    const r=await pagesPost('exchange',{browser:browserId,code},requestCtrl.signal);
-    if(!r.ok){msg.textContent=r.status===401||r.status===403?'这枚连接码无效、已使用或已过期。请重新领取。':r.status===429?'试得有些频繁，请稍后再试。':'课堂暂未能连接。可以先继续阅读教材。';return}
-    const x=await r.json();
-    if(!finished&&typeof x.grant==='string'&&pagesRemember(x.grant,x.ttl)){settle(true);return}
-    if(!finished)msg.textContent='课堂未返回有效连接，请重新领取连接码。'
-   }catch(err){if(!finished&&err.name!=='AbortError')msg.textContent='没有连上课堂，请检查网络后重试。'}
-   finally{pendingSubmit=false;if(!finished){submit.disabled=false;input.focus()}}
+    // JSON is made synchronously for this one request only. No retained code variable, logging, storage or retry.
+    let pending;try{pending=pagesPost('connect',{browser:browserId,code:input.value},ctrl.signal)}finally{input.value=''}
+    const r=await pending;if(done)return;
+    if(!r.ok){msg.textContent=r.status===401?'课程口令不正确，请重新输入。':r.status===403?'当前页面不能连接课堂，请从教材正式入口打开。':r.status===429?'尝试次数较多，请稍后再试。':'暂时连不上课堂，请稍后重试。';return}
+    const x=await r.json();if(done)return;
+    if(pagesRemember(x?.grant,x?.ttl)){finish(true);return}
+    msg.textContent='这次连接没有成功，请稍后再试。'
+   }catch(err){if(!done&&err.name!=='AbortError')msg.textContent='没有连上课堂，请检查网络后重试。'}
+   finally{sending=false;if(!done){submit.disabled=false;input.focus()}}
   });
   document.body.append(d);d.showModal();input.focus()
  });
@@ -74,15 +70,13 @@ const pagesButton=document.getElementById('pages-connection');
 if(pagesButton){pagesPaint();pagesButton.addEventListener('click',async()=>{
  if(pagesReady()){
   if(!confirm('断开本次问答连接？已保存的对话会保留。'))return;
-  const prior=pagesGrant;pagesForget();
-  try{await pagesPost('signout',{browser:browserId,grant:prior},AbortSignal.timeout(8000))}catch{}
+  const prior=pagesGrant;pagesForget();try{await pagesPost('signout',{browser:browserId,grant:prior},AbortSignal.timeout(8000))}catch{}
  }else{await pagesConnect().catch(()=>{})}
 })}
 window.addEventListener('pageshow',pagesPaint);
 async function cloudFetch(url,opts={}){
  const hit=/^\/api\/chat\/(status|stream|answer|verify)(?:\?verify=true)?$/.exec(url);
- if(!hit)return pagesReply(404,'request_schema');
- const route=hit[1];
+ if(!hit)return pagesReply(404,'request_schema');const route=hit[1];
  if(route==='status')return fetch(pagesService+'/api/chat/status',{mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:opts.signal});
  if(opts.method!=='POST')return pagesReply(405,'request_schema');
  if(!pagesReady()&&!await pagesConnect(opts.signal))return pagesReply(401,'access_cancel');
@@ -94,7 +88,6 @@ async function cloudFetch(url,opts={}){
  if(r.status===401){pagesForget();return pagesReply(401,'pages_session_expired')}
  return r
 }
-
 const rawModel=r=>String(r?.served_model||r?.model||'').slice(0,90);
 const family=r=>/^qwen/i.test(rawModel(r))?'Qwen':/^(?:deepseek|ds)[- ]?v4[- ]?flash$/i.test(rawModel(r))?'DeepSeek':rawModel(r)==='gpt-6.2-sol'?'GPT':'';
 const modelName=r=>family(r)==='DeepSeek'?'DeepSeek V4 Flash':rawModel(r);
@@ -109,7 +102,7 @@ function focusReceipt(x){
  try{const s=JSON.stringify(x);return s.length>2&&s.length<=65536?x:null}catch{return null}
 }
 const messages={
- access_denied:'未获得课堂授权，请重新领取连接码。',access_cancel:'已取消连接，问题仍在对话中。',pages_session_expired:'课堂连接到期了，请重新连接，再点重试。',
+ access_denied:'请重新输入课程口令。',access_cancel:'已取消连接，问题仍在对话中。',pages_session_expired:'课堂连接到期了，请重新连接，再点重试。',
  disabled:'在线答疑尚未开启，仍可浏览教材。',missing_key:'在线答疑尚未配置。',
  provider_rate_limited:'在线答疑暂时繁忙，稍后可重试。',provider_route_missing:'在线答疑暂未连通，可继续浏览教材。',
  local_busy:'正在处理其他问题，请稍后再试。',thinking_not_observed:'这次答复没有通过核对，可重试或查看教材。',
