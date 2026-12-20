@@ -1,0 +1,25 @@
+.reference-panel{border:1px solid var(--border,var(--line,#bed2d1));border-radius:11px;margin:.8em 0 .15em;padding:.35em .67em;background:color-mix(in srgb,Canvas 97%,#43857b)}
+.reference-panel>summary{cursor:pointer;font-weight:630;padding:.24em .06em;overflow-wrap:anywhere}
+.reference-panel[open]>summary{margin-bottom:.35em}
+.reference-groups{display:grid;gap:.55em}
+.reference-group{padding:.48em 0 .35em;border-top:1px solid var(--border,var(--line,#bed2d1));min-width:0}
+.reference-group h4{margin:0 0 .28em;font-size:.93em;font-weight:650}
+.reference-group ul{padding-inline-start:1.08em;margin:.2em 0}
+.reference-item{margin:.28em 0;overflow-wrap:anywhere}
+.reference-item-title{display:flex;align-items:baseline;gap:.35em .55em;flex-wrap:wrap}
+.reference-role{font-size:.77em;color:var(--muted,#526569);white-space:nowrap}
+.reference-item[data-role=cited] .reference-role{color:var(--accent,#17675e)}
+.reference-note,.reference-excerpt{font-size:.91em;color:var(--muted,#526569);margin:.24em 0;overflow-wrap:anywhere}
+.question-quotes .quote-selection{align-self:flex-end;max-width:100%;margin:0;background:var(--user,#e6f5f2);color:var(--ink,CanvasText);overflow:hidden}
+.quote-selection>summary{cursor:pointer;font-weight:600}
+.quote-selection .quote-full{font-weight:400;display:block;max-width:min(75vw,52ch);margin:.38em 0 .18em;overflow-wrap:anywhere}
+.quote-full>p{margin:.2em 0 .44em;white-space:pre-wrap}
+.quote-full .quote-location{font-size:.85em;font-weight:600}
+.chips .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reply-content .answer-points{margin:.4em 0 .7em;padding-inline-start:1.55em}
+.reply-content .answer-points p{margin:.18em 0}
+.reply-content .answer-points li+li{margin-top:.32em}
+@media(max-width:480px){.reference-panel{padding:.30em .53em}.quote-selection .quote-full{max-width:100%}}
+@media(prefers-color-scheme:dark){.question-quotes .quote-selection{background:var(--user,color-mix(in srgb,Canvas 88%,#43857b))}.reference-role,.reference-note,.reference-excerpt{color:var(--muted,#a1c1c0)}}
+
+.exam-facts.answer-facts{background:none;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}

@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 4-4 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="../../../../reader.css">
+  <script defer src="reader.js"></script>
+<link rel="stylesheet" href="../reader-stage.css"><link rel="stylesheet" href="/calculus-exercise-solutions/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pdf-view/pdf-view.js?v=e94d60a381"></script></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter"><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter" open><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html" aria-current="page">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 4 章 一元函数积分学及其应用</p><h1>习题 4-4</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 10 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">本节介绍不定积分的积分方法，<span class="gsqred">很重要</span>！虽然不定积分有些题比较难积，但考试不会出很偏很怪的题来为难大家，毕竟还是以基础题为主. 不定积分的基本积分方法包括<span class="gsqred">换元法和分部积分.</span>在做不定积分的时候，请大家把 <span class="math">\(\sec^{2}x=1+\tan^{2}x\)</span>，<span class="math">\(\csc^{2}x=1+\cot^{2}x\)</span> 这两个公式刻入 DNA，<span class="gsqred">看见这几项出现，这么去恒等变形一般都没错.</span></div></div></section>
+<div class="indentpara"><span class="gsqred">换元法包括倒代换、三角换元、凑微分法等；分部积分要按照“反对幂指三”的顺序，靠后的凑进微分号中.</span>这几种方法教材上已经给大家总结得很详细了，但往届总是有很多同学不看教材，<span class="gsqred">提醒大家先把教材的基础打牢再去看各类辅导书和竞赛题，不然会适得其反.</span>如果做不出来题就反思一下自己教材是不是没啃烂，因为大部分的不定积分题型都能在教材的归纳总结中找到.</div>
+<div class="indentpara">不定积分的题型很多，没法在这里全都穷尽，除了书上提到的换元法、分部积分、有理函数积分以外，还有很多颇有难度的题型，比如经验观察、组合积分法等，但这些稍微上难度的题型考试基本不会考，学有余力的同学自己看看就行了.</div>
+<div class="indentpara">最后，教材也给出了<span class="gsqred">常用函数的积分表</span>，这个<span class="gsqred">必须记牢</span>，不要考场上现推.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 不定积分的结果形式不唯一，可以把常数并入 <span class="math">\(C\)</span> 中，只要导回去是正确的就可以.</div></div>
+
+<br>
+<aside class="conclusion" id="supp-35"><div class="conclusion-head"><h3>补充结论 35：常见函数的积分表</h3><a class="back-to-loc" href="conclusions.html#loc-35">返回目录</a></div><div class="conclusion-body">
+<div class="para">这其实不能算补充结论，因为第三版教材已经归纳得很清楚了，但奈何总有同学不看教材还来问积分表里面的东西怎么积，真是气煞我也. 考场上积分表内的东西要做到直接口算写答案，不要现场积分.</div>
+<div class="integral-row"><div class="integral-cell"><span class="integral-num">(1)</span><div class="integral-expr"><span class="math">\(\dm{\int k\,\mathrm{d}x=kx+C}\)</span>，<span class="math">\(k\)</span> 为常数；</div></div><div class="integral-cell"><span class="integral-num">(2)</span><div class="integral-expr"><span class="math">\(\dm{\int x^{\alpha}\mathrm{d}x=\frac{x^{\alpha+1}}{\alpha+1}+C\ (\alpha\neq-1)}\)</span></div></div></div>
+<div class="integral-row"><div class="integral-cell"><span class="integral-num">(3)</span><div class="integral-expr"><span class="math">\(\dm{\int\frac{1}{x}\mathrm{d}x=\ln|x|+C}\)</span>；</div></div><div class="integral-cell"><span class="integral-num">(4)</span><div class="integral-expr"><span class="math">\(\dm{\int\frac{1}{1+x^{2}}\mathrm{d}x=\arctan x+C}\)</span>；</div></div></div>
+<div class="integral-row"><div class="integral-cell"><span class="integral-num">(5)</span><div class="integral-expr"><span class="math">\(\dm{\int\frac{1}{\sqrt{1-x^{2}}}\mathrm{d}x=\arcsin x+C}\)</span>；</div></div><div class="integral-cell"><span class="integral-num">(6)</span><div class="integral-expr"><span class="math">\(\dm{\int\cos x\,\mathrm{d}x=\sin x+C}\)</span>；</div></div></div>
+<div class="integral-row"><div class="integral-cell"><span class="integral-num">(7)</span><div class="integral-expr"><span class="math">\(\dm{\int\sin x\,\mathrm{d}x=-\cos x+C}\)</span>；</div></div><div class="integral-cell"><span class="integral-num">(8)</span><div class="integral-expr"><span class="math">\(\dm{\int\sec^{2}x\,\mathrm{d}x=\tan x+C}\)</span>；</div></div></div>
+<div class="integral-row"><div class="integral-cell"><span class="integral-num">(9)</span><div class="integral-expr"><span class="math">\(\dm{\int\csc^{2}x\,\mathrm{d}x=-\cot x+C}\)</span>；</div></div><div class="integral-cell"><span class="integral-num">(10)</span><div class="integral-expr"><span class="math">\(\dm{\int\sec x\tan x\,\mathrm{d}x=\sec x+C}\)</span>；</div></div></div>
+<div class="integral-row"><div class="integral-cell"><span class="integral-num">(11)</span><div class="integral-expr"><span class="math">\(\dm{\int\csc x\cot x\,\mathrm{d}x=-\csc x+C}\)</span>；</div></div><div class="integral-cell"><span class="integral-num">(12)</span><div class="integral-expr"><span class="math">\(\dm{\int {\mathrm{e}}^{x}\mathrm{d}x={\mathrm{e}}^{x}+C}\)</span>；</div></div></div>
+<div class="integral-row"><div class="integral-cell"><span class="integral-num">(13)</span><div class="integral-expr"><span class="math">\(\dm{\int a^{x}\mathrm{d}x=\frac{a^{x}}{\ln a}+C\ (a&gt;0,\ a\ne 1)}\)</span>；</div></div><div class="integral-cell"><span class="integral-num">(14)</span><div class="integral-expr"><span class="math">\(\dm{\int\sinh x\,\mathrm{d}x=\cosh x+C}\)</span>；</div></div></div>
+<div class="integral-row"><div class="integral-cell"><span class="integral-num">(15)</span><div class="integral-expr"><span class="math">\(\dm{\int\cosh x\,\mathrm{d}x=\sinh x+C}\)</span>；</div></div><div class="integral-cell"><span class="integral-num">(16)</span><div class="integral-expr"><span class="math">\(\dm{\int\tan x\,\mathrm{d}x=-\ln|\cos x|+C}\)</span>；</div></div></div>
+<div class="integral-row"><div class="integral-cell"><span class="integral-num">(17)</span><div class="integral-expr"><span class="math">\(\dm{\int\cot x\,\mathrm{d}x=\ln|\sin x|+C}\)</span>；</div></div><div class="integral-cell"><span class="integral-num">(18)</span><div class="integral-expr"><span class="math">\(\displaystyle\begin{aligned}[t]\int\sec x\,\mathrm{d}x&amp;=\ln|\sec x+\tan x|+C_1\\&amp;=\ln\left|\frac{\tan\frac{x}{2}+1}{\tan\frac{x}{2}-1}\right|+C_1\\&amp;=\frac12\ln\left|\frac{1+\sin x}{1-\sin x}\right|+C_2\end{aligned}\)</span>；</div></div></div>
+<div class="integral-row"><div class="integral-cell"><span class="integral-num">(19)</span><div class="integral-expr"><span class="math">\(\displaystyle\begin{aligned}[t]\int\csc x\,\mathrm{d}x&amp;=\ln|\csc x-\cot x|+C\\&amp;=\ln\left|\tan\frac{x}{2}\right|+C\end{aligned}\)</span>；</div></div><div class="integral-cell"><span class="integral-num">(20)</span><div class="integral-expr"><span class="math">\(\dm{\int\frac{1}{x^{2}+a^{2}}\mathrm{d}x=\frac{1}{a}\arctan\frac{x}{a}+C}\)</span>；</div></div></div>
+<div class="integral-row"><div class="integral-cell"><span class="integral-num">(21)</span><div class="integral-expr"><span class="math">\(\dm{\int\frac{1}{x^{2}-a^{2}}\mathrm{d}x=\frac{1}{2a}\ln\left|\frac{x-a}{x+a}\right|+C}\)</span>；</div></div><div class="integral-cell"><span class="integral-num">(22)</span><div class="integral-expr"><span class="math">\(\dm{\int\frac{1}{\sqrt{a^{2}-x^{2}}}\mathrm{d}x=\arcsin\frac{x}{a}+C}\)</span>；</div></div></div>
+<div class="integral-row"><div class="integral-cell"><span class="integral-num">(23)</span><div class="integral-expr"><span class="math">\(\dm{\int\frac{1}{\sqrt{x^{2}\pm a^{2}}}\mathrm{d}x=\ln\left|x+\sqrt{x^{2}\pm a^{2}}\right|+C}\)</span>；</div></div><div class="integral-cell"><span class="integral-num">(24)</span><div class="integral-expr"><span class="math">\(\displaystyle\begin{aligned}[t]&amp;\int\mathrm{e}^{ax}\cos bx\,\mathrm{d}x\\&amp;\quad=\frac{\mathrm{e}^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}+C;\\[2pt]&amp;\int\mathrm{e}^{ax}\sin bx\,\mathrm{d}x\\&amp;\quad=\frac{\mathrm{e}^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C.\end{aligned}\)</span></div></div></div>
+</div></aside>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">单项选择题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">设函数 <span class="math">\(f(x)\)</span> 连续，<span class="math">\(F(x)\)</span> 是 <span class="math">\(f(x)\)</span> 的原函数，则下列结论正确的是（ ）；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content">当 <span class="math">\(f(x)\)</span> 是奇函数时，<span class="math">\(F(x)\)</span> 必是偶函数</div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content">当 <span class="math">\(f(x)\)</span> 是偶函数时，<span class="math">\(F(x)\)</span> 必是奇函数</div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content">当 <span class="math">\(f(x)\)</span> 是周期函数时，<span class="math">\(F(x)\)</span> 必是周期函数</div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content">当 <span class="math">\(f(x)\)</span> 是单调增函数时，<span class="math">\(F(x)\)</span> 必是单调增函数</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">若 <span class="math">\(f(x)\)</span> 的导数是 <span class="math">\(\sin x\)</span>，则 <span class="math">\(f(x)\)</span> 有一个原函数为（ ）；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\(1+\sin x\)</span></div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\(1-\sin x\)</span></div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\(1+\cos x\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content"><span class="math">\(1-\cos x\)</span></div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\int\mathrm{e}^{-|x|}\,\mathrm{d}x=(\quad)}\)</span>.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\(\begin{cases}-\mathrm{e}^{-x}+C_{1},&amp;x\geqslant0,\\\mathrm{e}^{x}+C_{2},&amp;x&lt;0\end{cases}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\(\begin{cases}-\mathrm{e}^{-x}+C,&amp;x\geqslant0,\\\mathrm{e}^{x}+C,&amp;x&lt;0\end{cases}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\(\begin{cases}-\mathrm{e}^{-x}+C,&amp;x\geqslant0,\\\mathrm{e}^{x}-2+C,&amp;x&lt;0\end{cases}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content"><span class="math">\(\begin{cases}\mathrm{e}^{x}+C,&amp;x\geqslant0,\\-\mathrm{e}^{-x}+C,&amp;x&lt;0\end{cases}\)</span></div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) A；(2) B；(3) C</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">对于 A：由不定积分的定义，有 <span class="math">\(\dfrac{\mathrm{d}F(x)}{\mathrm{d}x}=f(x)\)</span>. 因为 <span class="math">\(f(x)\)</span> 是奇函数，所以 <span class="math">\(f(x)=-f(-x)\)</span>，</div></div>
+
+<div class="subflow">
+<div class="para">而 <span class="math">\(\dfrac{\mathrm{d}}{\mathrm{d}x}F(-x)=-f(-x)=f(x)=\dfrac{\mathrm{d}F(x)}{\mathrm{d}x}\)</span>，故 <span class="math">\(F(-x)-F(x)\)</span> 为常数；</div>
+<div class="para">令 <span class="math">\(x=0\)</span> 得该常数为 <span class="math">\(0\)</span>，所以 <span class="math">\(F(x)=F(-x)\)</span>，即 <span class="math">\(F(x)\)</span> 是偶函数.</div>
+<div class="para">对于 B：举反例，<span class="math">\(f(x)=\cos x\)</span>，<span class="math">\(F(x)=\sin x+1\)</span>.</div>
+<div class="para">对于 C：举反例，<span class="math">\(f(x)=\cos x+1\)</span>，<span class="math">\(F(x)=\sin x+x\)</span>.</div>
+<div class="para">对于 D：举反例，<span class="math">\(f(x)=x\)</span>，<span class="math">\(F(x)=\dfrac{1}{2}x^{2}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">由 <span class="math">\(f&#x27;(x)=\sin x\)</span> 得 <span class="math">\(f(x)=-\cos x+C_1\)</span>，所以它的原函数为 <span class="math">\(-\sin x+C_1x+C_2\)</span>.</div></div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 题干未给出确定 <span class="math">\(C_1\)</span> 的条件.选项 B 对应 <span class="math">\(C_1=0\)</span>、<span class="math">\(C_2=1\)</span>，是给定选项中唯一可能的原函数.</div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">先按 <span class="math">\(x\)</span> 的符号分段求原函数.</div></div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 两段的积分常数不能独立选取，原函数在 <span class="math">\(x=0\)</span> 处必须连续.</div></div>
+<div class="subflow">
+<div class="display-math">\[{\mathrm{e}}^{-|x|}=\begin{cases}{\mathrm{e}}^{-x},&amp;x\geqslant0\\ {\mathrm{e}}^{x},&amp;x&lt;0\end{cases},\ \int {\mathrm{e}}^{-|x|}\mathrm{d}x=\begin{cases}-{\mathrm{e}}^{-x}+C_{1},&amp;x\geqslant0\\ {\mathrm{e}}^{x}+C_{2},&amp;x&lt;0\end{cases}\]</div>
+<div class="para">不定积分是求导的逆运算，如果积分结果存在，那么则说明原函数是可导的，进而也是连续的，因此这里要求 <span class="math">\(\displaystyle \int {\mathrm{e}}^{-|x|}\mathrm{d}x\)</span> 在 <span class="math">\(x=0\)</span> 处连续，所以 <span class="math">\(-1+C_{1}=1+C_{2}\Rightarrow C_{1}=C_{2}+2\)</span>，</div>
+<div class="para">这里不妨令 <span class="math">\(C_{1}=C\)</span>，<span class="math">\(C_{2}=C-2\)</span>，综上，<span class="math">\(\displaystyle \int {\mathrm{e}}^{-|x|}\mathrm{d}x=\begin{cases}-{\mathrm{e}}^{-x}+C,&amp;x\geqslant0\\ {\mathrm{e}}^{x}+C-2,&amp;x&lt;0\end{cases}\)</span>.</div>
+
+</div>
+
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">填空题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\tan x}{\sqrt{\cos x}}\,\mathrm{d}x=}\)</span> <u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">设 <span class="math">\(f(x)\)</span> 具有二阶连续导数，则 <span class="math">\(\dm{\int xf&#x27;&#x27;(x)\,\mathrm{d}x=}\)</span> <u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\int|x|\,\mathrm{d}x=}\)</span> <u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content">设 <span class="math">\(\sin x^{2}\)</span> 为 <span class="math">\(f(x)\)</span> 的一个原函数，则 <span class="math">\(\dm{\int x^{2}f(x)\,\mathrm{d}x=}\)</span> <u class="underline"><span class="space"></span></u>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) <span class="math">\(\dfrac{2}{\sqrt{\cos x}}+C\)</span>；(2) <span class="math">\(xf&#x27;(x)-f(x)+C\)</span>；(3) <span class="math">\(\dfrac{x|x|}{2}+C\)</span>；(4) <span class="math">\(x^2\sin(x^2)+\cos(x^2)+C\)</span></div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\dfrac{\sin x}{\cos^{\frac{3}{2}}x}\mathrm{d}x=-\int\cos^{-\frac{3}{2}}x\,\mathrm{d}\cos x=2\cos^{-\frac{1}{2}}x+C\)</span>.</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int x\,\mathrm{d}f&#x27;(x)=xf&#x27;(x)-\int f&#x27;(x)\mathrm{d}x=xf&#x27;(x)-f(x)+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\begin{cases}\dfrac{x^{2}}{2}+C_{1},&amp;x\geqslant0\\ -\dfrac{x^{2}}{2}+C_{2},&amp;x&lt;0\end{cases}\)</span>，1(3)我们分析过了，原函数必须连续，因此 <span class="math">\(C_{1}=C_{2}\coloneqq C\)</span>，</div></div>
+<div class="subflow">
+<div class="para">所以 <span class="math">\(\displaystyle \int|x|\mathrm{d}x=\dfrac{x|x|}{2}+C=\begin{cases}\dfrac{x^{2}}{2}+C,&amp;x\geqslant0\\ -\dfrac{x^{2}}{2}+C,&amp;x&lt;0\end{cases}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">用分部积分，把 <span class="math">\(f(x)\)</span> 的原函数直接代入.</div></div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 考试会出积不出来的函数，所以这种题不要上来就开积.</div></div>
+<div class="subflow">
+<div class="para">由题意，<span class="math">\(F(x)\coloneqq \sin x^{2}\)</span>，<span class="math">\(f(x)=F&#x27;(x)=2x\cos x^{2}\)</span>，所以</div>
+<div class="display-math">\[\begin{aligned}\int x^{2}f(x)\mathrm{d}x&amp;=\int x^{2}\mathrm{d}F(x)=x^{2}F(x)-2\int xF(x)\mathrm{d}x=x^{2}\sin x^{2}-2\int x\sin x^{2}\mathrm{d}x\\&amp;=x^{2}\sin x^{2}-\int\sin x^{2}\mathrm{d}x^{2}=x^{2}\sin x^{2}+\cos x^{2}+C.\end{aligned}\]</div>
+</div>
+
+
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">设函数 <span class="math">\(f\)</span> 在有限区间 <span class="math">\(I\)</span> 上连续，<span class="math">\(F\)</span> 为 <span class="math">\(f\)</span> 在 <span class="math">\(I\)</span> 上的一个原函数，试问下列哪些式子正确？哪些式子不正确？为什么？</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\int_{a}^{x}f(t)\,\mathrm{d}t=F(x)+C}\)</span>，其中 <span class="math">\(a\)</span> 为 <span class="math">\(I\)</span> 中一点，<span class="math">\(C\)</span> 为某个常数；</div></div></li><li><div class="sub"><span id="q-3-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\frac{\mathrm{d}}{\mathrm{d}x}\int f(t)\,\mathrm{d}t=F&#x27;(x)}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\int f(x)\,\mathrm{d}x=\int_{a}^{x}f(t)\,\mathrm{d}t+C}\)</span>，<span class="math">\(C\)</span> 为任意常数；</div></div></li><li><div class="sub"><span id="q-3-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{\frac{\mathrm{d}}{\mathrm{d}x}\int f(t)\,\mathrm{d}t=\frac{\mathrm{d}}{\mathrm{d}x}\int f(x)\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\dm{\int_{a}^{x}F&#x27;(x)\,\mathrm{d}x=\int F&#x27;(x)\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-3-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\dm{\int_{a}^{x}F&#x27;(x)\,\mathrm{d}x=F(x)}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1)、(3) 正确；(2)、(4)、(5)、(6) 错误</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">正确. <span class="math">\(\displaystyle \int_{a}^{x}f(x)\mathrm{d}x=F(x)-F(a)\)</span>，注意这里说的是 <span class="math">\(C\)</span> 为某个常数(即只要求存在性)，而不是任意常数，可以有 <span class="math">\(C=-F(a)\)</span>.</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">错误. <span class="math">\(\displaystyle \int f(t)\mathrm{d}t\)</span> 的结果是一个关于 <span class="math">\(t\)</span> 的函数，再对 <span class="math">\(x\)</span> 求导结果是零.</div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">正确. 和(1)差不多.</div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">错误. 同(2).</div></div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content">错误. LHS 的结果是一个函数，而 RHS 的结果是一个函数族.</div></div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content">错误. 应为 <span class="math">\(F(x)-F(a)\)</span>.</div></div>
+
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">求下列不定积分.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{x^{2}}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\int x\sqrt{x}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{\sqrt{x}}}\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{x^{2}\sqrt{x}}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\dm{\int\left(1-x+x^{3}-\frac{1}{\sqrt[3]{x^{2}}}\right)\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\dm{\int\left(x-\frac{1}{\sqrt{x}}\right)^{2}\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\dm{\int(2^{x}+3^{x})^{2}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s8" data-study-anchor="" class="sub-label">(8)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{3}{\sqrt{4-4x^{2}}}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s9" data-study-anchor="" class="sub-label">(9)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x^{2}}{3(1+x^{2})}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s10" data-study-anchor="" class="sub-label">(10)</span><div class="sub-content"><span class="math">\(\dm{\int(\sqrt{x}+1)(\sqrt{x^{3}}-1)\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s11" data-study-anchor="" class="sub-label">(11)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{(1-x)^{2}}{\sqrt{x}}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s12" data-study-anchor="" class="sub-label">(12)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{3x^{4}+3x^{2}+1}{1+x^{2}}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s13" data-study-anchor="" class="sub-label">(13)</span><div class="sub-content"><span class="math">\(\dm{\int\tan^{2}x\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s14" data-study-anchor="" class="sub-label">(14)</span><div class="sub-content"><span class="math">\(\dm{\int\sin^{2}x\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s15" data-study-anchor="" class="sub-label">(15)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\cos2x}{\cos x-\sin x}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s16" data-study-anchor="" class="sub-label">(16)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\cos2x}{\cos^{2}x\cdot\sin^{2}x}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s17" data-study-anchor="" class="sub-label">(17)</span><div class="sub-content"><span class="math">\(\dm{\int10^{x}\cdot3^{2x}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s18" data-study-anchor="" class="sub-label">(18)</span><div class="sub-content"><span class="math">\(\dm{\int\sqrt{x\sqrt{x\sqrt{x}}}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s19" data-study-anchor="" class="sub-label">(19)</span><div class="sub-content"><span class="math">\(\dm{\int\left(\sqrt{\frac{1+x}{1-x}}+\sqrt{\frac{1-x}{1+x}}\right)\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s20" data-study-anchor="" class="sub-label">(20)</span><div class="sub-content"><span class="math">\(\dm{\int(\cos x+\sin x)^{2}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s21" data-study-anchor="" class="sub-label">(21)</span><div class="sub-content"><span class="math">\(\dm{\int\cos x\cdot\cos2x\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s22" data-study-anchor="" class="sub-label">(22)</span><div class="sub-content"><span class="math">\(\dm{\int(\mathrm{e}^{x}-\mathrm{e}^{-x})^{3}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s23" data-study-anchor="" class="sub-label">(23)</span><div class="sub-content"><span class="math">\(\dm{\int\sec x(\sec x-\tan x)\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s24" data-study-anchor="" class="sub-label">(24)</span><div class="sub-content"><span class="math">\(\dm{\int\cos^{2}\frac{x}{2}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s25" data-study-anchor="" class="sub-label">(25)</span><div class="sub-content"><span class="math">\(\dm{\int\left(1-\frac{1}{x^{2}}\right)\sqrt{x\sqrt{x}}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s26" data-study-anchor="" class="sub-label">(26)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{1+\cos2x}\,\mathrm{d}x}\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 多做题，你迟早会成为积分领域大神</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int x^{-2}\mathrm{d}x=-x^{-1}+C\)</span>.</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int x^{\frac{3}{2}}\mathrm{d}x=\dfrac{2}{5}x^{\frac{5}{2}}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int x^{-\frac{1}{2}}\mathrm{d}x=2x^{\frac{1}{2}}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int x^{-\frac{5}{2}}\mathrm{d}x=-\dfrac{2}{3}x^{-\frac{3}{2}}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\left(1-x+x^{3}-x^{-\frac{2}{3}}\right)\mathrm{d}x=x-\dfrac{x^{2}}{2}+\dfrac{x^{4}}{4}-3x^{\frac{1}{3}}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\left(x^{2}+\dfrac{1}{x}-2\sqrt{x}\right)\mathrm{d}x=\dfrac{x^{3}}{3}+\ln x-\dfrac{4}{3}x^{\frac{3}{2}}+C\)</span>.</div></div>
+<div class="subflow">
+<div class="para">被积函数的根式限制了 <span class="math">\(x&gt;0\)</span>，所以不必写 <span class="math">\(\ln|x|\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\left(2^{2x}+3^{2x}+2\cdot6^{x}\right)\mathrm{d}x=\dfrac{1}{2}\int\left(2^{2x}+3^{2x}\right)\mathrm{d}(2x)+2\int6^{x}\mathrm{d}x=\dfrac{1}{2}\left(\dfrac{2^{2x}}{\ln2}+\dfrac{3^{2x}}{\ln3}\right)+\dfrac{2\cdot6^{x}}{\ln6}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(8)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\dfrac{3}{2}\int\dfrac{1}{\sqrt{1-x^{2}}}\mathrm{d}x=\dfrac{3}{2}\arcsin x+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(9)</span><div class="sub-content">本题是经典的增减项配凑方法.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\frac{1}{3}\int\frac{1+x^{2}-1}{1+x^{2}}\mathrm{d}x=\frac{1}{3}\left(\int\mathrm{d}x-\int\frac{\mathrm{d}x}{1+x^{2}}\right)=\frac{1}{3}\left(x-\arctan x\right)+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(10)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\left(x^{2}-x^{\frac{1}{2}}+x^{\frac{3}{2}}-1\right)\mathrm{d}x=\dfrac{x^{3}}{3}-\dfrac{2}{3}x^{\frac{3}{2}}+\dfrac{2}{5}x^{\frac{5}{2}}-x+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(11)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int(1-2x+x^{2})x^{-\frac{1}{2}}\mathrm{d}x=\int\left(x^{-\frac{1}{2}}-2x^{\frac{1}{2}}+x^{\frac{3}{2}}\right)\mathrm{d}x=2x^{\frac{1}{2}}-\dfrac{4}{3}x^{\frac{3}{2}}+\dfrac{2}{5}x^{\frac{5}{2}}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(12)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\left(3x^{2}+\dfrac{1}{1+x^{2}}\right)\mathrm{d}x=x^{3}+\arctan x+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(13)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\left(\sec^{2}x-1\right)\mathrm{d}x=\tan x-x+C\)</span>.</div></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> <span class="math">\(\sec^{2}x=1+\tan^{2}x\)</span>，给我刻入 DNA 啊啊啊啊!!!</div></div>
+<div class="sub"><span class="sub-label">(14)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\dfrac{1}{2}\int(1-\cos2x)\mathrm{d}x=\dfrac{1}{2}x-\dfrac{1}{4}\sin2x+C\)</span>.</div></div>
+<div class="subflow">
+<div class="para">遇到纯高次三角函数，先降幂，再积分. 常见的降幂方法有倍角公式、积化和差、欧拉公式等.</div>
+</div>
+<div class="sub"><span class="sub-label">(15)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\dfrac{\cos^{2}x-\sin^{2}x}{\cos x-\sin x}\mathrm{d}x=\int(\cos x+\sin x)\mathrm{d}x=\sin x-\cos x+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(16)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=4\int\frac{\cos2x}{(1+\cos2x)(1-\cos2x)}\mathrm{d}x=4\int\frac{\cos2x}{1-\cos^{2}2x}\mathrm{d}x=4\int\frac{\cos2x}{\sin^{2}2x}\mathrm{d}x\\&amp;=2\int\frac{\mathrm{d}\sin2x}{\sin^{2}2x}=-\frac{2}{\sin2x}+C=-\tan x-\cot x+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(17)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int10^{x}\cdot9^{x}\mathrm{d}x=\int90^{x}\mathrm{d}x=\dfrac{90^{x}}{\ln90}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(18)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int x^{\frac{7}{8}}\mathrm{d}x=\dfrac{8}{15}x^{\frac{15}{8}}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(19)</span><div class="sub-content"><strong class="gsqmethodinline">法一：有理化</strong></div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\mathrm{HS}=\int\left(\frac{\sqrt{1-x^{2}}}{1-x}+\frac{\sqrt{1-x^{2}}}{1+x}\right)\mathrm{d}x=2\int\frac{\mathrm{d}x}{\sqrt{1-x^{2}}}=2\arcsin x+C.\]</div>
+<div class="method">法二：换元</div>
+<div class="display-math left-disp">\[\text{令 }t=\sqrt{\frac{1+x}{1-x}},\ x=\frac{t^{2}-1}{t^{2}+1},\ \mathrm{d}x=\frac{4t}{(t^{2}+1)^{2}}\mathrm{d}t.\]</div>
+<div class="display-math left-disp">\[\mathrm{HS}=\int\frac{t^{2}+1}{t}\cdot\frac{4t}{(t^{2}+1)^{2}}\mathrm{d}t=\int\frac{4}{t^{2}+1}\mathrm{d}t=4\arctan t+C=4\arctan\sqrt{\frac{1+x}{1-x}}+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(20)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int(1+\sin2x)\mathrm{d}x=x-\dfrac{1}{2}\cos2x+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(21)</span><div class="sub-content"><strong class="gsqmethodinline">法一：升幂后凑微分</strong></div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\mathrm{HS}=\int\cos x(1-2\sin^{2}x)\mathrm{d}x=\int(1-2\sin^{2}x)\mathrm{d}\sin x=\sin x-\frac{2}{3}\sin^{3}x+C.\]</div>
+<div class="method">法二：积化和差降幂</div>
+<div class="display-math left-disp">\[\mathrm{HS}=\frac{1}{2}\int(\cos x+\cos3x)\mathrm{d}x=\frac{1}{2}\sin x+\frac{1}{6}\sin3x+C.\]</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 法一和法二可以用三倍角公式统一形式.</div></div>
+</div>
+<div class="sub"><span class="sub-label">(22)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\left({\mathrm{e}}^{3x}-3{\mathrm{e}}^{x}+3{\mathrm{e}}^{-x}-{\mathrm{e}}^{-3x}\right)\mathrm{d}x=\dfrac{{\mathrm{e}}^{3x}}{3}-3{\mathrm{e}}^{x}-3{\mathrm{e}}^{-x}+\dfrac{{\mathrm{e}}^{-3x}}{3}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(23)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\sec^{2}x-\sec x\tan x\,\mathrm{d}x=\tan x-\sec x+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(24)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\dfrac{1}{2}\int(1+\cos x)\mathrm{d}x=\dfrac{x}{2}+\dfrac{\sin x}{2}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(25)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\left(x^{\frac{3}{4}}-x^{-\frac{5}{4}}\right)\mathrm{d}x=\dfrac{4}{7}x^{\frac{7}{4}}+4x^{-\frac{1}{4}}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(26)</span><div class="sub-content"><strong class="gsqmethodinline">法一：恒等变形</strong></div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\mathrm{HS}=\int\frac{1}{2\cos^{2}x}\mathrm{d}x=\frac{1}{2}\int\sec^{2}x\,\mathrm{d}x=\frac{1}{2}\tan x+C.\]</div>
+<div class="method">法二：万能公式</div>
+<div class="display-math left-disp">\[\text{令 }t=\tan x,\ \cos2x=\frac{1-t^{2}}{1+t^{2}},\ x=\arctan t,\ \mathrm{d}x=\frac{\mathrm{d}t}{1+t^{2}}.\]</div>
+<div class="display-math left-disp">\[\mathrm{HS}=\int\frac{1}{1+\frac{1-t^{2}}{1+t^{2}}}\cdot\frac{1}{1+t^{2}}\mathrm{d}t=\frac{1}{2}\int\mathrm{d}t=\frac{t}{2}+C=\frac{\tan x}{2}+C.\]</div>
+</div>
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">一曲线通过点 <span class="math">\((\mathrm{e}^{2},3)\)</span>，且在任一点处的切线的斜率等于该点横坐标的倒数，求该曲线的方程.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(f(x)=\ln x+1\)</span></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这不是微分方程吗</div></div>
+<div class="para"><span class="math">\(f&#x27;(x)=\dfrac{1}{x}\)</span>，故 <span class="math">\(f(x)=\ln x+C\)</span>.</div>
+<div class="para">由 <span class="math">\(f({\mathrm{e}}^{2})=3\)</span>，可解得 <span class="math">\(C=1\)</span>. 故 <span class="math">\(f(x)=\ln x+1\)</span>.</div>
+
+
+
+
+</div></details></article><article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">一物体由静止开始运动，经 <span class="math">\(t\)</span> s 后的速度为 <span class="math">\(3t^{2}\)</span>(m/s)，问：</div></header>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(1)</span><div class="sub-content">在 4 s 后物体离出发点的距离是多少？</div></div></li><li><div class="sub"><span class="sub-label">(2)</span><div class="sub-content">物体走完 512 m 需要多长时间？</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 大物题</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">设位移方程 <span class="math">\(x=x(t)\)</span>，<span class="math">\(v(t)=\dfrac{\mathrm{d}x}{\mathrm{d}t}=x&#x27;(t)=3t^{2}\Rightarrow x(t)=t^{3}+x_{0}\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para">物体是由静止开始运动的，所以 <span class="math">\(x(0)=x_{0}=0\)</span>，<span class="math">\(x(t)=t^{3}\)</span>. 所以 <span class="math">\(x(4)=64(\mathrm{m})\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(x(t)=t^{3}=512\Rightarrow t=8(\mathrm{s})\)</span>.</div></div>
+
+
+</div></details></article><article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">利用换元积分法求下列不定积分.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\int\cos(3x+5)\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\int x\mathrm{e}^{2x^{2}}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{2x+3}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{\int(1+x)^{n}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\dm{\int\left(\frac{1}{\sqrt{3-x^{2}}}+\frac{1}{\sqrt{1-3x^{2}}}\right)\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\dm{\int2^{3x+5}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\dm{\int\sqrt{8-3x}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s8" data-study-anchor="" class="sub-label">(8)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{\sqrt[3]{9-5x}}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s9" data-study-anchor="" class="sub-label">(9)</span><div class="sub-content"><span class="math">\(\dm{\int x\cos x^{2}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s10" data-study-anchor="" class="sub-label">(10)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{\sin^{2}\left(2x+\frac{\pi}{4}\right)}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s11" data-study-anchor="" class="sub-label">(11)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{1+\cos x}}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s12" data-study-anchor="" class="sub-label">(12)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{1+\sin x}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s13" data-study-anchor="" class="sub-label">(13)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x}{4+x^{4}}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s14" data-study-anchor="" class="sub-label">(14)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x}{\sqrt{1-x^{2}}}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s15" data-study-anchor="" class="sub-label">(15)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{x\ln x}}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s16" data-study-anchor="" class="sub-label">(16)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\ln\ln x}{x\ln x}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s17" data-study-anchor="" class="sub-label">(17)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\cos^{3}x}{\sin^{2}x}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s18" data-study-anchor="" class="sub-label">(18)</span><div class="sub-content"><span class="math">\(\dm{\int\cos^{4}x\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s19" data-study-anchor="" class="sub-label">(19)</span><div class="sub-content"><span class="math">\(\dm{\int\sin^{2}x\cos^{2}x\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s20" data-study-anchor="" class="sub-label">(20)</span><div class="sub-content"><span class="math">\(\dm{\int\sec^{4}x\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s21" data-study-anchor="" class="sub-label">(21)</span><div class="sub-content"><span class="math">\(\dm{\int\csc^{3}x\cot x\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s22" data-study-anchor="" class="sub-label">(22)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{1+\mathrm{e}^{2x}}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s23" data-study-anchor="" class="sub-label">(23)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{1+\sin^{2}x}}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s24" data-study-anchor="" class="sub-label">(24)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x}{\sqrt{1+x^{2}}}\,\mathrm{e}^{-\sqrt{1+x^{2}}}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s25" data-study-anchor="" class="sub-label">(25)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{\mathrm{e}^{x}+\mathrm{e}^{-x}}}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s26" data-study-anchor="" class="sub-label">(26)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{1+\sqrt{1+x}}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s27" data-study-anchor="" class="sub-label">(27)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{(1-x^{2})^{\frac{3}{2}}}}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s28" data-study-anchor="" class="sub-label">(28)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x^{2}\,\mathrm{d}x}{\sqrt{a^{2}-x^{2}}}}\)</span> <span class="math">\((a&gt;0)\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s29" data-study-anchor="" class="sub-label">(29)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{x^{2}\sqrt{x^{2}-9}}}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s30" data-study-anchor="" class="sub-label">(30)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x^{3}\,\mathrm{d}x}{(1+x^{2})^{\frac{3}{2}}}}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\dfrac{1}{3}\int\cos(3x+5)\mathrm{d}(3x+5)=\dfrac{\sin(3x+5)}{3}+C\)</span>.</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\dfrac{1}{4}\int {\mathrm{e}}^{2x^{2}}\mathrm{d}(2x^{2})=\dfrac{{\mathrm{e}}^{2x^{2}}}{4}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\dfrac{1}{2}\int\dfrac{1}{2x+3}\mathrm{d}(2x+3)=\dfrac{1}{2}\ln|2x+3|+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int(1+x)^{n}\mathrm{d}(1+x)=\dfrac{(1+x)^{n+1}}{n+1}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\dfrac{\mathrm{d}x}{\sqrt{\left(\sqrt{3}\right)^{2}-x^{2}}}+\dfrac{1}{\sqrt{3}}\int\dfrac{\mathrm{d}\left(\sqrt{3}x\right)}{\sqrt{1-\left(\sqrt{3}x\right)^{2}}}=\arcsin\dfrac{x}{\sqrt{3}}+\dfrac{1}{\sqrt{3}}\arcsin\sqrt{3}x+C\)</span>.</div></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 积分表要记牢.</div></div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\dfrac{1}{3}\int2^{3x+5}\mathrm{d}(3x+5)=\dfrac{2^{3x+5}}{3\ln2}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=-\dfrac{1}{3}\int\sqrt{8-3x}\,\mathrm{d}(8-3x)=-\dfrac{2}{9}(8-3x)^{\frac{3}{2}}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(8)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=-\dfrac{1}{5}\int(9-5x)^{-\frac{1}{3}}\mathrm{d}(9-5x)=-\dfrac{3}{10}(9-5x)^{\frac{2}{3}}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(9)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\dfrac{1}{2}\int\cos x^{2}\mathrm{d}x^{2}=\dfrac{\sin x^{2}}{2}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(10)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\dfrac{1}{2}\int\dfrac{\mathrm{d}\left(2x+\frac{\pi}{4}\right)}{\sin^{2}\left(2x+\frac{\pi}{4}\right)}=\dfrac{1}{2}\int\csc^{2}\left(2x+\dfrac{\pi}{4}\right)\mathrm{d}\left(2x+\dfrac{\pi}{4}\right)=-\dfrac{1}{2}\cot\left(2x+\dfrac{\pi}{4}\right)+C\)</span>.</div></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 积分表要记牢(再放送).</div></div>
+<div class="sub sub-disp"><span class="sub-label">(11)</span><div class="sub-content"><div class="display-math left-disp">\[\displaystyle \mathrm{HS}=\int\dfrac{1}{2\cos^{2}\frac{x}{2}}\mathrm{d}x=\int\sec^{2}\dfrac{x}{2}\,\mathrm{d}\left(\dfrac{x}{2}\right)=\tan\dfrac{x}{2}+C.\]</div></div></div>
+<div class="subflow"><div class="para">思路同 4(26)，也可以用万能公式.</div></div>
+<div class="sub"><span class="sub-label">(12)</span><div class="sub-content">这道题方法太多了.</div></div>
+<div class="subflow">
+<div class="method">法一：升幂</div>
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;=\int\frac{\mathrm{d}x}{\sin^{2}\frac{x}{2}+\cos^{2}\frac{x}{2}+2\sin\frac{x}{2}\cos\frac{x}{2}}=\int\frac{\mathrm{d}x}{\left(\sin\frac{x}{2}+\cos\frac{x}{2}\right)^{2}}=\int\frac{\mathrm{d}x}{2\sin\left(\frac{x}{2}+\frac{\pi}{4}\right)^{2}}\\&amp;=\int\csc\left(\frac{x}{2}+\frac{\pi}{4}\right)^{2}\mathrm{d}\left(\frac{x}{2}+\frac{\pi}{4}\right)=-\cot\left(\frac{x}{2}+\frac{\pi}{4}\right)+C.\end{aligned}\]</div>
+<div class="method">法二：“有理化”</div>
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;=\int\frac{1-\sin x}{(1+\sin x)(1-\sin x)}\mathrm{d}x=\int\frac{1-\sin x}{\cos^{2}x}\mathrm{d}x\\&amp;=\int\sec^{2}x\,\mathrm{d}x-\int\tan x\sec x\,\mathrm{d}x=\tan x-\sec x+C.\end{aligned}\]</div>
+<div class="method">法三：万能公式</div>
+<div class="display-math left-disp">\[\text{令 }t=\tan\frac{x}{2},\ \sin x=\frac{2t}{1+t^{2}},\ x=2\arctan t,\ \mathrm{d}x=\frac{2}{1+t^{2}}\mathrm{d}t.\]</div>
+<div class="display-math left-disp">\[\mathrm{HS}=\int\frac{1}{1+\frac{2t}{1+t^{2}}}\cdot\frac{2}{1+t^{2}}\mathrm{d}t=2\int\frac{1}{(1+t)^{2}}\mathrm{d}t=-\frac{2}{1+t}+C=-\frac{2}{1+\tan\frac{x}{2}}+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(13)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\dfrac{1}{2}\int\dfrac{\mathrm{d}x^{2}}{2^{2}+\left(x^{2}\right)^{2}}=\dfrac{1}{4}\arctan\dfrac{x^{2}}{2}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(14)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=-\dfrac{1}{2}\int\dfrac{\mathrm{d}\left(-x^{2}\right)}{\sqrt{1-x^{2}}}=-\left(1-x^{2}\right)^{\frac{1}{2}}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(15)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\dfrac{1}{\ln x}\mathrm{d}\ln x=\ln|\ln x|+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(16)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\dfrac{\ln(\ln x)}{\ln x}\mathrm{d}\ln x\xlongequal{\text{令 }t=\ln x}\int\dfrac{\ln t}{t}\mathrm{d}t=\int\ln t\,\mathrm{d}\ln t=\dfrac{1}{2}\ln^{2}t+C=\dfrac{1}{2}\ln^{2}(\ln x)+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(17)</span><div class="sub-content"><strong class="gsqmethodinline">法一：<span class="math">\(\csc^{2}x=\cot^{2}x+1\)</span></strong></div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\mathrm{HS}=\int\cos x\cot^{2}x\,\mathrm{d}x=\int\cos x(\csc^{2}x-1)\mathrm{d}x=\int\cot x\csc x\,\mathrm{d}x-\sin x=-\csc x-\sin x+C.\]</div>
+<div class="method">法二：配凑</div>
+<div class="display-math left-disp">\[\mathrm{HS}=\int\frac{\cos x(1-\sin^{2}x)}{\sin^{2}x}\mathrm{d}x=\int\frac{1-\sin^{2}x}{\sin^{2}x}\mathrm{d}\sin x=-\frac{1}{\sin x}-\sin x+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(18)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=\int\cos^{2}x\cdot\cos^{2}x\,\mathrm{d}x=\frac{1}{4}\int(1+\cos2x)^{2}\mathrm{d}x=\frac{1}{4}\int(1+2\cos2x+\cos^{2}2x)\mathrm{d}x\\&amp;=\frac{1}{4}x+\frac{1}{4}\sin2x+\frac{1}{8}\int(1+\cos4x)\mathrm{d}x=\frac{3}{8}x+\frac{1}{4}\sin2x+\frac{1}{32}\sin4x+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(19)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\dfrac{1}{4}\int(2\sin x\cos x)^{2}\mathrm{d}x=\dfrac{1}{4}\int\sin^{2}2x\,\mathrm{d}x=\dfrac{1}{8}\int(1-\cos4x)\mathrm{d}x=\dfrac{1}{8}x-\dfrac{1}{32}\sin4x+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(20)</span><div class="sub-content"><strong class="gsqmethodinline">法一：分部积分</strong></div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;=\int\sec^{2}x\cdot\sec^{2}x\,\mathrm{d}x=\int\sec^{2}x\,\mathrm{d}\tan x=\sec^{2}x\tan x-2\int\tan^{2}x\sec^{2}x\,\mathrm{d}x\\&amp;=\sec^{2}x\tan x-2\int\tan^{2}x\,\mathrm{d}\tan x=\sec^{2}x\tan x-\frac{2}{3}\tan^{3}x+C.\end{aligned}\]</div>
+<div class="method">法二：<span class="math">\(\sec^{2}x=\tan^{2}x+1\)</span></div>
+<div class="display-math left-disp">\[\mathrm{HS}=\int(1+\tan^{2}x)\sec^{2}x\,\mathrm{d}x=\int(1+\tan^{2}x)\mathrm{d}\tan x=\tan x+\frac{1}{3}\tan^{3}x+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(21)</span><div class="sub-content"><strong class="gsqmethodinline">法一：<span class="math">\((\csc x)&#x27;=-\csc x\cot x\)</span></strong></div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\mathrm{HS}=\int\csc^{2}x\cdot\csc x\cot x\,\mathrm{d}x=-\int\csc^{2}x\,\mathrm{d}\csc x=-\frac{1}{3}\csc^{3}x+C.\]</div>
+<div class="method">法二：化为 <span class="math">\(\sin\)</span> 与 <span class="math">\(\cos\)</span></div>
+<div class="display-math left-disp">\[\mathrm{HS}=\int\frac{\cos x}{\sin^{4}x}\mathrm{d}x=\int\frac{\mathrm{d}\sin x}{\sin^{4}x}=-\frac{1}{3}(\sin x)^{-3}+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(22)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;\xlongequal{\text{令 }t={\mathrm{e}}^{2x}}\int\dfrac{\mathrm{d}\left(\frac{1}{2}\ln t\right)}{1+t}=\dfrac{1}{2}\int\dfrac{\mathrm{d}t}{t(1+t)}\\&amp;=\dfrac{1}{2}\int\left(\dfrac{1}{t}-\dfrac{1}{1+t}\right)\mathrm{d}t=\dfrac{1}{2}\left[\ln t-\ln(1+t)\right]+C=x-\dfrac{1}{2}\ln(1+{\mathrm{e}}^{2x})+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(23)</span><div class="sub-content"><strong class="gsqmethodinline">法一：三角恒等变形</strong></div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;=\int\frac{\mathrm{d}x}{2\sin^{2}x+\cos^{2}x}=\int\frac{\sec^{2}x}{2\tan^{2}x+1}\mathrm{d}x\\&amp;=\frac{1}{\sqrt{2}}\int\frac{\mathrm{d}\sqrt{2}\tan x}{\left(\sqrt{2}\tan x\right)^{2}+1}=\frac{1}{\sqrt{2}}\arctan\left(\sqrt{2}\tan x\right)+C.\end{aligned}\]</div>
+<div class="method">法二：万能公式</div>
+<div class="display-math left-disp">\[\mathrm{HS}=\int\frac{\mathrm{d}x}{1+\frac{1}{2}(1-\cos2x)}=\int\frac{\mathrm{d}x}{\frac{3}{2}-\frac{1}{2}\cos2x}.\]</div>
+<div class="display-math left-disp">\[\text{令 }t=\tan x,\ \cos2x=\frac{1-t^{2}}{1+t^{2}},\ x=\arctan t,\ \mathrm{d}x=\frac{\mathrm{d}t}{1+t^{2}}.\]</div>
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;=\int\frac{\mathrm{d}x}{\frac{3}{2}-\frac{1}{2}\cos2x}=2\int\frac{1}{3-\frac{1-t^{2}}{1+t^{2}}}\cdot\frac{1}{1+t^{2}}\mathrm{d}t\\&amp;=\int\frac{\mathrm{d}t}{1+2t^{2}}=\frac{1}{\sqrt{2}}\arctan\sqrt{2}t+C=\frac{1}{\sqrt{2}}\arctan\left(\sqrt{2}\tan x\right)+C.\end{aligned}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(24)</span><div class="sub-content">注意到 <span class="math">\(\left(\sqrt{1+x^{2}}\right)&#x27;=\dfrac{x}{\sqrt{1+x^{2}}}\)</span>，所以 <span class="math">\(\displaystyle \mathrm{HS}=\int {\mathrm{e}}^{-\sqrt{1+x^{2}}}\mathrm{d}\sqrt{1+x^{2}}=-{\mathrm{e}}^{-\sqrt{1+x^{2}}}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(25)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\dfrac{{\mathrm{e}}^{x}}{{\mathrm{e}}^{2x}+1}\mathrm{d}x=\int\dfrac{\mathrm{d}{\mathrm{e}}^{x}}{{\mathrm{e}}^{2x}+1}\xlongequal{\text{令 }t={\mathrm{e}}^{x}}\int\dfrac{\mathrm{d}t}{t^{2}+1}=\arctan t+C=\arctan {\mathrm{e}}^{x}+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(26)</span><div class="sub-content">令 <span class="math">\(t=\sqrt{1+x}\)</span>，<span class="math">\(x=t^{2}-1\)</span>，<span class="math">\(\mathrm{d}x=2t\,\mathrm{d}t\)</span>.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\int\frac{2t}{1+t}\mathrm{d}t=2\int\frac{1+t-1}{1+t}\mathrm{d}t=2t-2\ln|1+t|+C=2\sqrt{1+x}-2\ln\left(1+\sqrt{1+x}\right)+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(27)</span><div class="sub-content">见到 <span class="math">\(a^{2}-x^{2}\)</span>，就令 <span class="math">\(x=a\sin t\)</span>.</div></div>
+
+<div class="subflow">
+<br>
+
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;\xlongequal{\text{令 }x=\sin t}\int\frac{\mathrm{d}\sin t}{\left(1-\sin^{2}t\right)^{\frac{3}{2}}}=\int\frac{\cos t}{\cos^{3}t}\mathrm{d}t\\&amp;=\int\sec^{2}t\,\mathrm{d}t=\tan t+C=\frac{x}{\sqrt{1-x^{2}}}+C.\end{aligned}\]</div>
+
+
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p150_00_69e6a9513d.svg" alt="图4-4-1 第7题(27)"><figcaption>图4-4-1 第7题(27)</figcaption></figure>
+<br>
+</div>
+
+<div class="sub"><span class="sub-label">(28)</span><div class="sub-content">见到 <span class="math">\(a^{2}-x^{2}\)</span>，就令 <span class="math">\(x=a\sin t\)</span>.</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;=\int\frac{(a\sin t)^{2}\mathrm{d}(a\sin t)}{a\cos t}=a^{2}\int\sin^{2}t\,\mathrm{d}t=\frac{a^{2}}{2}\int(1-\cos2t)\mathrm{d}t=\frac{a^{2}}{2}\left(t-\frac{1}{2}\sin2t\right)+C\\&amp;=\frac{a^{2}}{2}\left(t-\sin t\cos t\right)+C=\frac{a^{2}}{2}\arcsin\frac{x}{a}-\frac{1}{2}x\sqrt{a^{2}-x^{2}}+C.\end{aligned}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(29)</span><div class="sub-content">见到 <span class="math">\(x^{2}-a^{2}\)</span>，就令 <span class="math">\(x=a\sec t\)</span>.</div></div>
+
+<div class="subflow">
+<br>
+
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;\xlongequal{\text{令 }x=3\sec t}\int\frac{\mathrm{d}(3\sec t)}{9\sec^{2}t\cdot3\tan t}=\frac{1}{9}\int\cos t\,\mathrm{d}t\\&amp;=\frac{1}{9}\sin t+C=\frac{\sqrt{x^{2}-9}}{9x}+C.\end{aligned}\]</div>
+
+
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p150_01_7efa2c82c0.svg" alt="图4-4-2 第7题(29)"><figcaption>图4-4-2 第7题(29)</figcaption></figure>
+<br>
+</div>
+
+<div class="sub"><span class="sub-label">(30)</span><div class="sub-content">见到 <span class="math">\(a^{2}+x^{2}\)</span>，就令 <span class="math">\(x=a\tan t\)</span>.</div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;\xlongequal{\text{令 }x=\tan t}\int\frac{\tan^{3}t\,\mathrm{d}\tan t}{\sec^{3}t}=\int\frac{\tan^{3}t\,\mathrm{d}t}{\sec t}=\int\frac{(\sec^{2}t-1)\tan t}{\sec t}\mathrm{d}t\\&amp;=\int(\sec t\tan t-\sin t)\mathrm{d}t=\sec t+\cos t+C\\&amp;=\sqrt{1+x^{2}}+\frac{1}{\sqrt{1+x^{2}}}+C.\end{aligned}\]</div>
+
+</div>
+
+</div></details></article><article class="exercise" id="q-8"><header class="question"><a class="question-number" href="#q-8" aria-label="链接到本题">08</a><div class="question-text">利用分部积分法求下列不定积分.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-8-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\int\arccos x\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-8-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\int\ln x\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-8-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\int x^{2}\cos x\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-8-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{\int x\operatorname{arccot}x\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-8-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\dm{\int(\ln x)^{2}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-8-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\dm{\int x^{2}\arctan x\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-8-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\dm{\int x\tan^{2}x\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-8-s8" data-study-anchor="" class="sub-label">(8)</span><div class="sub-content"><span class="math">\(\dm{\int x\sin x\cos x\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-8-s9" data-study-anchor="" class="sub-label">(9)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x}{\cos^{2}x}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-8-s10" data-study-anchor="" class="sub-label">(10)</span><div class="sub-content"><span class="math">\(\dm{\int\sqrt{x}\sin\sqrt{x}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-8-s11" data-study-anchor="" class="sub-label">(11)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x\mathrm{e}^{x}}{(1+\mathrm{e}^{x})^{2}}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-8-s12" data-study-anchor="" class="sub-label">(12)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\arcsin x}{\sqrt{1-x}}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-8-s13" data-study-anchor="" class="sub-label">(13)</span><div class="sub-content"><span class="math">\(\dm{\int\arctan\sqrt{x}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-8-s14" data-study-anchor="" class="sub-label">(14)</span><div class="sub-content"><span class="math">\(\dm{\int\mathrm{e}^{\sqrt{x}}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-8-s15" data-study-anchor="" class="sub-label">(15)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x^{2}\arctan x}{1+x^{2}}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-8-s16" data-study-anchor="" class="sub-label">(16)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\ln(\tan x)}{\sin x\cos x}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-8-s17" data-study-anchor="" class="sub-label">(17)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{e}^{\arctan x}}{(1+x^{2})^{\frac{3}{2}}}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-8-s18" data-study-anchor="" class="sub-label">(18)</span><div class="sub-content"><span class="math">\(\dm{\int\mathrm{e}^{x}\sin^{2}x\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-8-s19" data-study-anchor="" class="sub-label">(19)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\ln x}{(1+x^{2})^{\frac{3}{2}}}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-8-s20" data-study-anchor="" class="sub-label">(20)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x\mathrm{e}^{x}}{(1+x)^{2}}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-8-s21" data-study-anchor="" class="sub-label">(21)</span><div class="sub-content"><span class="math">\(\dm{\int\left(1+x-\frac{1}{x}\right)\mathrm{e}^{x+\frac{1}{x}}\,\mathrm{d}x}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">用分部积分要对导数表敏感.</div>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=x\arccos x-\int x\,\mathrm{d}\arccos x=x\arccos x+\int\frac{x}{\sqrt{1-x^{2}}}\mathrm{d}x=x\arccos x-\frac{1}{2}\int\frac{\mathrm{d}(-x^{2})}{\sqrt{1-x^{2}}}\\&amp;=x\arccos x-\sqrt{1-x^{2}}+C.\end{aligned}\]</div></div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=x\ln x-\int x\,\mathrm{d}\ln x=x\ln x-\int\mathrm{d}x=x(\ln x-1)+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><strong class="gsqmethodinline">法一：分部积分</strong></div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;=\int x^{2}\mathrm{d}\sin x=x^{2}\sin x-2\int x\sin x\,\mathrm{d}x\\&amp;=x^{2}\sin x+2\int x\,\mathrm{d}\cos x=x^{2}\sin x+2x\cos x-2\int\cos x\,\mathrm{d}x\\&amp;=(x^{2}-2)\sin x+2x\cos x+C.\end{aligned}\]</div>
+<div class="method">法二：表格法</div>
+<br>
+</div>
+<aside class="conclusion" id="supp-36"><div class="conclusion-head"><h3>补充结论 36：表格法计算不定积分</h3><a class="back-to-loc" href="conclusions.html#loc-36">返回目录</a></div><div class="conclusion-body">
+<div class="para">使用分部积分法时，需要按照“反对幂指三”的顺序，将靠后的项凑进微分号. 然而，部分不定积分只进行一次分部积分是不够的，有时候需要多次，甚至分部积分几次后就开始循环(此时可以解方程). 下面介绍的表格法可以避免多次分部积分.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 表格法的本质还是分部积分，因此分部积分凑微分的技巧在这里仍适用.</div></div>
+<div class="para">表格法和分部积分适用的对象都是两个性质不同的函数的乘积的不定积分. 使用表格法时，<span class="gsqred">如果有能够一直求导变成 0 的函数，则放在第一行(实际应用时其实只能是幂函数)；如果不存在幂函数，就按照“反对幂指三”的顺序，将靠后的放在第一行，剩余的那个函数放在第二行.</span>第一行的函数一直求导，第二行的函数一直积分.</div>
+<div class="para">完成表格后，对角线元素相乘，<span class="gsqred">橙色代表乘积符号为正，绿色代表乘积符号为负</span>，最后把它们都<span class="gsqred">相加</span>即可得到原函数. 以不定积分 <span class="math">\(\displaystyle \int uv\,\mathrm{d}x\)</span> 为例，<span class="math">\(\displaystyle \int^{(i)}v\,\mathrm{d}x\)</span> 代表对 <span class="math">\(v\)</span> 积分 <span class="math">\(i\)</span> 次.</div>
+<div class="table-scroll"><div class="table-inner"><table><tbody><tr><td>
+<span class="math">\(u\)</span> </td><td> <span class="math">\(u&#x27;\)</span> </td><td> <span class="math">\(u&#x27;&#x27;\)</span> </td><td> <span class="math">\(\cdots\)</span> </td><td> <span class="math">\(u^{(n-1)}\)</span> </td><td> <span class="math">\(0\)</span>
+</td></tr><tr><td>
+<span class="math">\(v\)</span> </td><td> <span class="math">\(\displaystyle \int v\,\mathrm{d}x\)</span> </td><td> <span class="math">\(\displaystyle \int^{(2)}v\,\mathrm{d}x\)</span> </td><td> <span class="math">\(\cdots\)</span> </td><td> <span class="math">\(\displaystyle \int^{(n-1)}v\,\mathrm{d}x\)</span> </td><td> <span class="math">\(\displaystyle \int^{(n)}v\,\mathrm{d}x\)</span>
+</td></tr></tbody></table><i aria-hidden="true" class="diag gsqorange" style="--at:16.667%"></i><i aria-hidden="true" class="diag gsqgreen2" style="--at:33.333%"></i><i aria-hidden="true" class="diag gsqorange" style="--at:50.000%"></i><i aria-hidden="true" class="diag gsqgreen2" style="--at:66.667%"></i><i aria-hidden="true" class="diag gsqorange" style="--at:83.333%"></i></div></div>
+<div class="para">当然，并不是所有的不定积分都含有一定能导成零的项，此时表格法推广为如下形式，表格的<span class="gsqred">最后一列元素需要进行相乘并求积分</span>，符号与上一次相乘的符号相反. 此时第一行只需要导到出现与<span class="gsqred"><span class="math">\(u\)</span> 形式类似</span>的程度即可.</div>
+<div class="table-scroll"><div class="table-inner"><table><tbody><tr><td>
+<span class="math">\(u\)</span> </td><td> <span class="math">\(u&#x27;\)</span> </td><td> <span class="math">\(u&#x27;&#x27;\)</span> </td><td> <span class="math">\(\cdots\)</span> </td><td> <span class="math">\(u^{(n-1)}\)</span> </td><td> <span class="math">\(u^{(n)}\)</span>
+</td></tr><tr><td>
+<span class="math">\(v\)</span> </td><td> <span class="math">\(\displaystyle \int v\,\mathrm{d}x\)</span> </td><td> <span class="math">\(\displaystyle \int^{(2)}v\,\mathrm{d}x\)</span> </td><td> <span class="math">\(\cdots\)</span> </td><td> <span class="math">\(\displaystyle \int^{(n-1)}v\,\mathrm{d}x\)</span> </td><td> <span class="math">\(\displaystyle \int^{(n)}v\,\mathrm{d}x\)</span>
+</td></tr></tbody></table><i aria-hidden="true" class="diag gsqorange" style="--at:16.667%"></i><i aria-hidden="true" class="diag gsqgreen2" style="--at:33.333%"></i><i aria-hidden="true" class="diag gsqorange" style="--at:50.000%"></i><i aria-hidden="true" class="diag gsqgreen2" style="--at:66.667%"></i><i aria-hidden="true" class="diag gsqorange" style="--at:83.333%"></i><i aria-hidden="true" class="vline gsqpurple" style="--at:97.900%"></i></div></div>
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">习题 4-4 第 8(3) 题</span>显然 <span class="math">\(x^{2}\)</span> 能一直导成零，而 <span class="math">\(\cos x\)</span> 单独很好积分，于是运用表格法：</div></div>
+<div class="table-scroll"><div class="table-inner"><table><tbody><tr><td>
+<span class="math">\(x^{2}\)</span> </td><td> <span class="math">\(2x\)</span> </td><td> <span class="math">\(2\)</span> </td><td> <span class="math">\(0\)</span>
+</td></tr><tr><td>
+<span class="math">\(\cos x\)</span> </td><td> <span class="math">\(\sin x\)</span> </td><td> <span class="math">\(-\cos x\)</span> </td><td> <span class="math">\(-\sin x\)</span>
+</td></tr></tbody></table><i aria-hidden="true" class="diag gsqorange" style="--at:25.000%"></i><i aria-hidden="true" class="diag gsqgreen2" style="--at:50.000%"></i><i aria-hidden="true" class="diag gsqorange" style="--at:75.000%"></i></div></div>
+<div class="para">这样就可以更快速地得到答案：<span class="math">\(\displaystyle \int x^{2}\cos x\,\mathrm{d}x=x^{2}\sin x+2x\cos x-2\sin x+C\)</span>.</div>
+<div class="example"><span class="question-number example-pill">例 02</span><div class="example-body"><span class="exam-tag">表格法推广</span><span class="math">\(\dm{\int {\mathrm{e}}^{ax}\cos bx\,\mathrm{d}x}\)</span>.</div></div>
+<div class="para">按照“反对幂指三”的顺序，靠后的在第一行. 之前说过，这种情况求导到出现与 <span class="math">\(\cos bx\)</span> 类似的形式就可以停止了，而 <span class="math">\(\cos x\)</span> 的导数是有周期性的，因此导着导着出现 <span class="math">\(-\cos bx\)</span> 就可以停了.</div>
+<div class="table-scroll"><div class="table-inner"><table><tbody><tr><td>
+<span class="math">\(\cos bx\)</span> </td><td> <span class="math">\(-b\sin bx\)</span> </td><td> <span class="math">\(-b^{2}\cos bx\)</span>
+</td></tr><tr><td>
+<span class="math">\({\mathrm{e}}^{ax}\)</span> </td><td> <span class="math">\(\dfrac{1}{a}{\mathrm{e}}^{ax}\)</span> </td><td> <span class="math">\(\dfrac{1}{a^{2}}{\mathrm{e}}^{ax}\)</span>
+</td></tr></tbody></table><i aria-hidden="true" class="diag gsqorange" style="--at:33.333%"></i><i aria-hidden="true" class="diag gsqgreen2" style="--at:66.667%"></i><i aria-hidden="true" class="vline gsqorange" style="--at:92.700%"></i></div></div>
+<div class="para">于是 <span class="math">\(\displaystyle \int {\mathrm{e}}^{ax}\cos bx\,\mathrm{d}x=\dfrac{1}{a}{\mathrm{e}}^{ax}\cos bx+\dfrac{b}{a^{2}}{\mathrm{e}}^{ax}\sin bx-\dfrac{b^{2}}{a^{2}}\int {\mathrm{e}}^{ax}\cos bx\,\mathrm{d}x\)</span>.</div>
+<div class="para">进而 <span class="math">\(\displaystyle \dfrac{a^{2}+b^{2}}{a^{2}}\int {\mathrm{e}}^{ax}\cos bx\,\mathrm{d}x=\dfrac{1}{a}{\mathrm{e}}^{ax}\left(\cos bx+\dfrac{b}{a}\sin bx\right)\)</span>. 故 <span class="math">\(\displaystyle \int {\mathrm{e}}^{ax}\cos bx\,\mathrm{d}x=\dfrac{1}{a^{2}+b^{2}}{\mathrm{e}}^{ax}(a\cos bx+b\sin bx)+C\)</span>.</div>
+</div></aside>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=\frac{1}{2}\int\operatorname{arccot}x\,\mathrm{d}x^{2}=\frac{1}{2}\left(x^{2}\operatorname{arccot}x+\int\frac{x^{2}}{1+x^{2}}\mathrm{d}x\right)=\frac{1}{2}\left(x^{2}\operatorname{arccot}x+\int\frac{1+x^{2}-1}{1+x^{2}}\mathrm{d}x\right)\\&amp;=\frac{1}{2}\left(x^{2}\operatorname{arccot}x+x-\arctan x\right)+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=x\ln^{2}x-\int x\,\mathrm{d}\ln^{2}x=x\ln^{2}x-2\int\ln x\,\mathrm{d}x=x\ln^{2}x-2x(\ln x-1)+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=\frac{1}{3}\int\arctan x\,\mathrm{d}x^{3}=\frac{1}{3}\left(x^{3}\arctan x-\int\frac{x^{3}}{1+x^{2}}\mathrm{d}x\right)=\frac{1}{3}\left[x^{3}\arctan x-\int\left(x-\frac{x}{1+x^{2}}\right)\mathrm{d}x\right]\\&amp;=\frac{1}{3}\left(x^{3}\arctan x-\frac{1}{2}x^{2}+\frac{1}{2}\int\frac{\mathrm{d}(x^{2})}{1+x^{2}}\right)=\frac{1}{3}\left[x^{3}\arctan x-\frac{1}{2}x^{2}+\frac{1}{2}\ln(1+x^{2})\right]+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=\int x(\sec^{2}x-1)\mathrm{d}x=\int x\,\mathrm{d}\tan x-\dfrac{x^{2}}{2}\\&amp;=x\tan x-\int\tan x\,\mathrm{d}x-\dfrac{x^{2}}{2}=x\tan x+\ln|\cos x|-\dfrac{x^{2}}{2}+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(8)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\dfrac{1}{2}\int x\sin2x\,\mathrm{d}x=-\dfrac{1}{4}x\cos2x+\dfrac{1}{8}\sin2x+C\)</span>.</div></div>
+<div class="subflow">
+<div class="table-scroll"><div class="table-inner"><table><tbody><tr><td>
+<span class="math">\(x\)</span> </td><td> <span class="math">\(1\)</span> </td><td> <span class="math">\(0\)</span>
+</td></tr><tr><td>
+<span class="math">\(\sin2x\)</span> </td><td> <span class="math">\(-\dfrac{1}{2}\cos2x\)</span> </td><td> <span class="math">\(-\dfrac{1}{4}\sin2x\)</span>
+</td></tr></tbody></table><i aria-hidden="true" class="diag gsqorange" style="--at:33.333%"></i><i aria-hidden="true" class="diag gsqgreen2" style="--at:66.667%"></i></div></div>
+</div>
+<div class="sub"><span class="sub-label">(9)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int x\sec^{2}x\,\mathrm{d}x=\int x\,\mathrm{d}\tan x=x\tan x-\int\tan x\,\mathrm{d}x=x\tan x+\ln|\cos x|+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(10)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;\xlongequal{\text{令 }t=\sqrt{x}}\int t\sin t\,\mathrm{d}t^{2}=2\int t^{2}\sin t\,\mathrm{d}t=-2t^{2}\cos t+4t\sin t+4\cos t+C\\&amp;=-2x\cos\sqrt{x}+4\sqrt{x}\sin\sqrt{x}+4\cos\sqrt{x}+C.\end{aligned}\]</div></div></div>
+<div class="subflow">
+<div class="table-scroll"><div class="table-inner"><table><tbody><tr><td>
+<span class="math">\(t^{2}\)</span> </td><td> <span class="math">\(2t\)</span> </td><td> <span class="math">\(2\)</span> </td><td> <span class="math">\(0\)</span>
+</td></tr><tr><td>
+<span class="math">\(\sin t\)</span> </td><td> <span class="math">\(-\cos t\)</span> </td><td> <span class="math">\(-\sin t\)</span> </td><td> <span class="math">\(\cos t\)</span>
+</td></tr></tbody></table><i aria-hidden="true" class="diag gsqorange" style="--at:25.000%"></i><i aria-hidden="true" class="diag gsqgreen2" style="--at:50.000%"></i><i aria-hidden="true" class="diag gsqorange" style="--at:75.000%"></i></div></div>
+</div>
+<div class="sub"><span class="sub-label">(11)</span><div class="sub-content">注意到 <span class="math">\(\left(\dfrac{1}{1+{\mathrm{e}}^{x}}\right)&#x27;=-\dfrac{{\mathrm{e}}^{x}}{(1+{\mathrm{e}}^{x})^{2}}\)</span>，所以 <span class="math">\(\displaystyle \mathrm{HS}=-\int x\,\mathrm{d}\left(\dfrac{1}{1+{\mathrm{e}}^{x}}\right)=-\dfrac{x}{1+{\mathrm{e}}^{x}}+\int\dfrac{1}{1+{\mathrm{e}}^{x}}\mathrm{d}x\)</span>.</div></div>
+<div class="subflow">
+<div class="display-math">\[\int\frac{1}{1+{\mathrm{e}}^{x}}\mathrm{d}x\xlongequal{\text{令 }t={\mathrm{e}}^{x}}\int\frac{1}{1+t}\mathrm{d}\ln t=\int\frac{1}{t(1+t)}\mathrm{d}t=\int\left(\frac{1}{t}-\frac{1}{1+t}\right)\mathrm{d}t=\ln t-\ln(1+t)+C\]</div>
+<div class="display-math">\[\mathrm{HS}=-\frac{x}{1+{\mathrm{e}}^{x}}+\int\frac{1}{1+{\mathrm{e}}^{x}}\mathrm{d}x=-\frac{x}{1+{\mathrm{e}}^{x}}+x-\ln(1+{\mathrm{e}}^{x})+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(12)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=-2\int\arcsin x\,\mathrm{d}\left(\sqrt{1-x}\right)=-2\left(\sqrt{1-x}\arcsin x-\int\frac{\sqrt{1-x}}{\sqrt{1-x^{2}}}\mathrm{d}x\right)=-2\left(\sqrt{1-x}\arcsin x-\int\frac{1}{\sqrt{1+x}}\mathrm{d}x\right)\\&amp;=-2\sqrt{1-x}\arcsin x+4\sqrt{1+x}+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(13)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=x\arctan\sqrt{x}-\int x\,\mathrm{d}\arctan\sqrt{x}=x\arctan\sqrt{x}-\dfrac{1}{2}\int\dfrac{\sqrt{x}}{1+x}\mathrm{d}x\)</span>，</div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\begin{aligned}\int\frac{\sqrt{x}}{1+x}\mathrm{d}x&amp;\xlongequal{\text{令 }t=\sqrt{x}}\int\frac{t}{1+t^{2}}\mathrm{d}t^{2}=2\int\frac{t^{2}}{1+t^{2}}\mathrm{d}t\\&amp;=2\int\frac{1+t^{2}-1}{1+t^{2}}\mathrm{d}t=2(t-\arctan t)+C=2\left(\sqrt{x}-\arctan\sqrt{x}\right)+C.\end{aligned}\]</div>
+<div class="para">故</div>
+<div class="display-math">\[\mathrm{HS}=(x+1)\arctan\sqrt{x}-\sqrt{x}+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(14)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}\xlongequal{\text{令 }t=\sqrt{x}}\int {\mathrm{e}}^{t}\mathrm{d}t^{2}=2\int t{\mathrm{e}}^{t}\mathrm{d}t=2(t-1){\mathrm{e}}^{t}+C=2\left(\sqrt{x}-1\right){\mathrm{e}}^{\sqrt{x}}+C\)</span>.</div></div>
+<div class="subflow">
+<div class="table-scroll"><div class="table-inner"><table><tbody><tr><td>
+<span class="math">\(t\)</span> </td><td> <span class="math">\(1\)</span> </td><td> <span class="math">\(0\)</span>
+</td></tr><tr><td>
+<span class="math">\({\mathrm{e}}^{t}\)</span> </td><td> <span class="math">\({\mathrm{e}}^{t}\)</span> </td><td> <span class="math">\({\mathrm{e}}^{t}\)</span>
+</td></tr></tbody></table><i aria-hidden="true" class="diag gsqorange" style="--at:33.333%"></i><i aria-hidden="true" class="diag gsqgreen2" style="--at:66.667%"></i></div></div>
+</div>
+<div class="sub"><span class="sub-label">(15)</span><div class="sub-content"><strong class="gsqmethodinline">法一：配凑</strong></div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;=\int\frac{x^{2}+1-1}{1+x^{2}}\cdot\arctan x\,\mathrm{d}x=\int\arctan x\,\mathrm{d}x-\int\frac{\arctan x}{1+x^{2}}\mathrm{d}x\\&amp;=x\arctan x-\int\frac{x}{1+x^{2}}\mathrm{d}x-\int\arctan x\,\mathrm{d}\arctan x=x\arctan x-\frac{1}{2}\int\frac{1}{1+x^{2}}\mathrm{d}x^{2}-\frac{1}{2}\arctan^{2}x\\&amp;=x\arctan x-\frac{1}{2}\ln(1+x^{2})-\frac{1}{2}\arctan^{2}x+C.\end{aligned}\]</div>
+<div class="method">法二：见到 <span class="math">\(a^{2}+x^{2}\)</span>，就令 <span class="math">\(x=a\tan t\)</span>.</div>
+<br>
+
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;\xlongequal{\text{令 }x=\tan t}\int\frac{\tan^{2}t\arctan(\tan t)}{1+\tan^{2}t}\mathrm{d}\tan t=\int t\tan^{2}t\,\mathrm{d}t\\&amp;=\int t(\sec^{2}t-1)\mathrm{d}t=\int t\sec^{2}t\,\mathrm{d}t-\frac{1}{2}t^{2}\\&amp;=\int t\,\mathrm{d}\tan t-\frac{1}{2}t^{2}\\&amp;=t\tan t-\int\tan t\,\mathrm{d}t-\frac{1}{2}t^{2}=t\tan t+\ln|\cos t|-\frac{1}{2}t^{2}+C\\&amp;=x\arctan x-\ln\sqrt{x^{2}+1}-\frac{1}{2}\arctan^{2}x+C.\end{aligned}\]</div>
+
+
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p153_00_adf14c049c.svg" alt="图4-4-3 第8题(15)"><figcaption>图4-4-3 第8题(15)</figcaption></figure>
+<br>
+</div>
+<div class="sub"><span class="sub-label">(16)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\dfrac{\ln\tan x\cdot\sec^{2}x}{\tan x}\mathrm{d}x=\int\dfrac{\ln\tan x}{\tan x}\mathrm{d}\tan x=\int\ln\tan x\,\mathrm{d}\ln\tan x=\dfrac{1}{2}\ln^{2}\tan x+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(17)</span><div class="sub-content">见到 <span class="math">\(a^{2}+x^{2}\)</span>，就令 <span class="math">\(x=a\tan t\)</span>.</div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\mathrm{HS}\xlongequal{\text{令 }x=\tan t}\int\frac{{\mathrm{e}}^{t}}{\sec^{3}t}\mathrm{d}\tan t=\int {\mathrm{e}}^{t}\cos t\,\mathrm{d}t=\frac{{\mathrm{e}}^{t}}{2}(\cos t+\sin t)+C=\frac{1}{2}{\mathrm{e}}^{\arctan x}\left(\frac{x+1}{\sqrt{x^{2}+1}}\right)+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(18)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\dfrac{1}{2}\int {\mathrm{e}}^{x}(1-\cos2x)\mathrm{d}x=\dfrac{1}{2}\left({\mathrm{e}}^{x}-\int {\mathrm{e}}^{x}\cos2x\,\mathrm{d}x\right)=\dfrac{{\mathrm{e}}^{x}}{2}-\dfrac{1}{10}{\mathrm{e}}^{x}(\cos2x+2\sin2x)+C\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(19)</span><div class="sub-content">这种积分方法称为“<span class="gsqbblue">en</span>凑法”</div></div>
+<div class="subflow">
+<div class="para">注意到</div>
+<div class="display-math">\[\int\frac{\mathrm{d}x}{\left(1+x^{2}\right)^{\frac{3}{2}}}\xlongequal{\text{令 }x=\tan t}\int\frac{\mathrm{d}\tan t}{\sec^{3}t}=\int\cos t\,\mathrm{d}t=\sin t+C=\frac{x}{\sqrt{1+x^{2}}}+C\]</div>
+<div class="para">所以就有</div>
+<div class="display-math">\[\left(\frac{x}{\sqrt{1+x^{2}}}\right)&#x27;=\frac{1}{\left(1+x^{2}\right)^{\frac{3}{2}}}.\]</div>
+<div class="para">进而</div>
+<div class="display-math">\[\mathrm{HS}=\int\ln x\,\mathrm{d}\left(\frac{x}{\sqrt{1+x^{2}}}\right)=\frac{x\ln x}{\sqrt{1+x^{2}}}-\int\frac{\mathrm{d}x}{\sqrt{1+x^{2}}}=\frac{x\ln x}{\sqrt{1+x^{2}}}-\ln\left(x+\sqrt{x^{2}+1}\right)+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(20)</span><div class="sub-content">需要大家有一些数感.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=-\int x{\mathrm{e}}^{x}\mathrm{d}\left(\frac{1}{1+x}\right)=\int\frac{{\mathrm{e}}^{x}(1+x)}{1+x}\mathrm{d}x-\frac{x{\mathrm{e}}^{x}}{1+x}=\frac{{\mathrm{e}}^{x}}{1+x}+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(21)</span><div class="sub-content">这题是扮猪吃老虎，我记得是第三届决赛题，想不出来也正常.</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;=\int {\mathrm{e}}^{x+\frac{1}{x}}\mathrm{d}x+\int\left(x-\frac{1}{x}\right){\mathrm{e}}^{x+\frac{1}{x}}\mathrm{d}x=x{\mathrm{e}}^{x+\frac{1}{x}}-\int x\,\mathrm{d}{\mathrm{e}}^{x+\frac{1}{x}}+\int\left(x-\frac{1}{x}\right){\mathrm{e}}^{x+\frac{1}{x}}\mathrm{d}x\\&amp;=x{\mathrm{e}}^{x+\frac{1}{x}}-\int x\left(1-\frac{1}{x^{2}}\right){\mathrm{e}}^{x+\frac{1}{x}}\mathrm{d}x+\int\left(x-\frac{1}{x}\right){\mathrm{e}}^{x+\frac{1}{x}}\mathrm{d}x\\&amp;=x{\mathrm{e}}^{x+\frac{1}{x}}-\int\left(x-\frac{1}{x}\right){\mathrm{e}}^{x+\frac{1}{x}}\mathrm{d}x+\int\left(x-\frac{1}{x}\right){\mathrm{e}}^{x+\frac{1}{x}}\mathrm{d}x=x{\mathrm{e}}^{x+\frac{1}{x}}+C.\end{aligned}\]</div>
+<div class="para">同同之前讲积分时的 PPT 里面也提到了怎么用 en 凑法解这个题，不过没点经验还是凑不出来. 学习就好比喂 GPT 语料的训练过程，做多了就有感觉了，自然也知道该往哪处猜了.</div>
+</div>
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+
+<article class="exercise" id="q-9"><header class="question"><a class="question-number" href="#q-9" aria-label="链接到本题">09</a><div class="question-text">证明下列递推公式 <span class="math">\((n=2,3,\cdots)\)</span>.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-9-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">设 <span class="math">\(\dm{I_{n}=\int\frac{\mathrm{d}x}{\sin^{n}x}}\)</span>，则 <span class="math">\(\dm{I_{n}=\frac{1}{1-n}\cdot\frac{\cos x}{\sin^{n-1}x}+\frac{n-2}{n-1}I_{n-2}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-9-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">设 <span class="math">\(\dm{I_{n}=\int\cos^{n}x\,\mathrm{d}x}\)</span>，则 <span class="math">\(\dm{I_{n}=\frac{1}{n}\sin x\cdot\cos^{n-1}x+\frac{n-1}{n}I_{n-2}}\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这个讲定积分计算法的时候还会说.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">待证结论中出现了 <span class="math">\(\cos\)</span>，所以我们接下来的切入点就是拆出 <span class="math">\(\cos\)</span> 来凑微分.</div></div>
+
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}I_{n}&amp;=\int\left(\frac{1}{\sin^{n-2}}+\frac{\cos^{2}x}{\sin^{n}x}\right)\mathrm{d}x=I_{n-2}+\int\frac{\cos x}{\sin^{n}x}\mathrm{d}\sin x=I_{n-2}+\frac{\cos x}{\sin^{n-1}x}+\int\frac{\sin^{2}x+n\cos^{2}x}{\sin^{n}x}\mathrm{d}x\\&amp;=I_{n-2}+\frac{\cos x}{\sin^{n-1}x}+I_{n-2}+n\int\frac{\cos^{2}x}{\sin^{n}x}\mathrm{d}x=2I_{n-2}+\frac{\cos x}{\sin^{n-1}x}+n\int\frac{1-\sin^{2}x}{\sin^{n}x}\mathrm{d}x\\&amp;=2I_{n-2}+\frac{\cos x}{\sin^{n-1}x}+nI_{n}-nI_{n-2}\end{aligned}\]</div>
+<div class="para">整理一下，<span class="math">\((1-n)I_{n}=\dfrac{\cos x}{\sin^{n-1}x}+(2-n)I_{n-2}\Rightarrow I_{n}=\dfrac{1}{1-n}\cdot\dfrac{\cos x}{\sin^{n-1}x}+\dfrac{n-2}{n-1}I_{n-2}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">思路同上，点火公式的证明跟这个也差不多.</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}I_{n}&amp;=\int\cos^{n-1}x\cos x\,\mathrm{d}x=\int\cos^{n-1}x\,\mathrm{d}\sin x=\sin x\cos^{n-1}x+(n-1)\int\sin^{2}x\cos^{n-2}x\,\mathrm{d}x\\&amp;=\sin x\cos^{n-1}x+(n-1)\int(1-\cos^{2}x)\cos^{n-2}x\,\mathrm{d}x=\sin x\cos^{n-1}x+(n-1)I_{n-2}-(n-1)I_{n}\end{aligned}\]</div>
+<div class="para">整理一下，<span class="math">\(nI_{n}=\sin x\cos^{n-1}x+(n-1)I_{n-2}\Rightarrow I_{n}=\dfrac{1}{n}\sin x\cos^{n-1}x+\dfrac{n-1}{n}I_{n-2}\)</span>.</div>
+</div>
+
+
+
+</div></details></article><article class="exercise" id="q-10"><header class="question"><a class="question-number" href="#q-10" aria-label="链接到本题">10</a><div class="question-text">求不定积分 <span class="math">\(\dm{\int\max\{1,x^{2}\}\,\mathrm{d}x}\)</span>.</div></header>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 需要注意的问题和这节习题的 1(3) 一样.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[\max\left\{1,x^{2}\right\}=\begin{cases}1,&amp;|x|\leqslant1\\ x^{2},&amp;|x|&gt;1\end{cases}\]</div>
+<div class="para">所以，分段求原函数得</div><div class="display-math">\[f(x)\coloneqq \int\max\left\{1,x^{2}\right\}\mathrm{d}x=\begin{cases}\frac{x^{3}}{3}+C_{1},&amp;x&gt;1\\ x+C_{2},&amp;-1\leqslant x\leqslant1\\ \frac{x^{3}}{3}+C_{3},&amp;x&lt;-1\end{cases}.\]</div>
+
+
+<div class="para">由于该不定积分结果存在，而不定积分是求导的逆运算，故 <span class="math">\(f(x)\)</span> 必定可导，进而 <span class="math">\(f(x)\)</span> 必定连续，</div>
+<div class="para">所以 <span class="math">\(f(1^{-})=f(1^{+})\)</span>，<span class="math">\(f(-1^{-})=f(-1^{+})\)</span>，进而有</div>
+<div class="display-math">\[\begin{cases}\frac{1}{3}+C_{1}=1+C_{2}\\ -1+C_{2}=-\frac{1}{3}+C_{3}\end{cases}\Rightarrow\begin{cases}C_{1}=C_{2}+\frac{2}{3}\\ C_{3}=C_{2}-\frac{2}{3}\end{cases}\]</div>
+<div class="para">令 <span class="math">\(C=C_{2}\)</span>，则最后可以统一成以下形式：</div>
+<div class="display-math">\[\int\max\left\{1,x^{2}\right\}\mathrm{d}x=\begin{cases}x+C,&amp;|x|\leqslant1\\ \frac{x^{3}}{3}+\frac{2}{3}\operatorname{sgn}x+C,&amp;|x|&gt;1\end{cases}.\]</div>
+
+</div></details></article><nav class="adjacent"><a href="xiti4-3.html">← 上一节</a><a href="xiti4-5.html">下一节 →</a></nav></div></main>
+  </div>
+<script src="../math.js" data-math-mode="reader"></script><script src="../dock.js"></script></body>
+</html>

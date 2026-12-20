@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 1-6 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="../../../../reader.css">
+  <script defer src="reader.js"></script>
+<link rel="stylesheet" href="../reader-stage.css"><link rel="stylesheet" href="/calculus-exercise-solutions/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pdf-view/pdf-view.js?v=e94d60a381"></script></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter" open><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html" aria-current="page">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter"><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 1 章 函数与极限</p><h1>习题 1-6</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 22 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">本章主要介绍了连续和间断的概念，以及闭区间上连续函数的诸多性质，算是考试中比较爱考的点. 要学会找第一类间断点(可去间断点与跳跃间断点，本质上都要考察左右极限，可以从字面意义上理解)与第二类间断点(如无穷间断点)；看到点态连续，要能翻译出该点有定义、函数值等于极限值、左右极限存在且相等. 另外，闭区间上连续函数的最值定理、有界性、零点定理、介值定理在后面的证明中也有应用. 此外，需要注意的是复合函数的连续性，尤其是要清楚为什么定理 6.2 中<span class="math">\(\varphi(x)\neq a\)</span>这个条件不是必要的，往年期中考试有考察.</div></div></section>
+<div class="indentpara">一致连续微积分不讲，工科数学分析考察得也比较少，没有精力可以不看这部分.</div>
+
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">单项选择题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">设函数 <span class="math">\(f(x)=\dm{\begin{cases}\dfrac{\ln(1+x)}{x},&amp;x&gt;0,\\0,&amp;x=0,\\\dfrac{\sqrt{1+x}-\sqrt{1-x}}{x},&amp;-1\leqslant x&lt;0,\end{cases}}\)</span> 则 <span class="math">\(x=0\)</span> 是 <span class="math">\(f(x)\)</span> 的（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content">连续点</div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content">第一类间断点</div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content">第二类间断点</div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content">连续点或间断点不能确定</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">设 <span class="math">\(f(x)={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{x+x^{2}\mathrm{e}^{nx}}{1+\mathrm{e}^{nx}}\)</span>，则（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\(f(x)=x^{2}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\(f(x)=x\)</span></div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\(f(x)=\begin{cases}x,&amp;x\leqslant 0,\\x^{2},&amp;x&gt;0\end{cases}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content">以上都不对</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content">设 <span class="math">\(f(x)=(1-x)^{\cot x}\)</span>，则定义 <span class="math">\(f(0)=\)</span>（ ）时，<span class="math">\(f(x)\)</span> 在 <span class="math">\(x=0\)</span> 点连续.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\(\dfrac{1}{\mathrm{e}}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\(\mathrm{e}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\(-\mathrm{e}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content">无论怎样定义 <span class="math">\(f(0)\)</span>，<span class="math">\(f(x)\)</span> 在 <span class="math">\(x=0\)</span> 点都不连续</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0^{+}}}\,(\cos\sqrt{x})^{\frac{1}{x}}=(\quad)\)</span>.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content">1</div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content">0</div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\(\sqrt{\mathrm{e}}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content"><span class="math">\(\dfrac{1}{\sqrt{\mathrm{e}}}\)</span></div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) B；(2) C；(3) A；(4) D</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(f(0)=0\)</span>，</div></div>
+
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}
+f(0^-)&amp;=\lim_{x\to0^-}\frac{\sqrt{1+x}-\sqrt{1-x}}{x}=\lim_{x\to0^-}\frac{2x}{x\left(\sqrt{1+x}+\sqrt{1-x}\right)}=\lim_{x\to0^-}\frac{2}{\sqrt{1+x}+\sqrt{1-x}}=1,\\
+f(0^+)&amp;=\lim_{x\to0^+}\frac{\ln(1+x)}{x}=1.
+\end{aligned}\]</div>
+<div class="para"><span class="math">\(f(0^-)=f(0^+)=1\neq f(0)=0\Rightarrow\)</span>第一类间断点(可去间断点)</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">这是一个极限变量为<span class="math">\(n\)</span>的极限！</div></div>
+<div class="subflow">
+<div class="para">主要是使用抓大头的方法，因此需要根据<span class="math">\(x\)</span>的取值范围确定<span class="math">\({\mathrm{e}}^{nx}\)</span>的增长速度.</div>
+<div class="para">显然<span class="math">\(x&gt;0\)</span>，<span class="math">\({\mathrm{e}}^{x}&gt;1\)</span>，<span class="math">\({\mathrm{e}}^{nx}=({\mathrm{e}}^{x})^{n}\)</span>增长速度比<span class="math">\(x\)</span>和常值函数快，故此时<span class="math">\(f(x)=x^{2}\)</span>；</div>
+<div class="para">而<span class="math">\(x&lt;0\)</span>时，<span class="math">\({\mathrm{e}}^{x}&lt;1\)</span>，<span class="math">\({\mathrm{e}}^{nx}=({\mathrm{e}}^{x})^{n}\)</span>的增长速度不如<span class="math">\(x\)</span>和常值函数.</div>
+<div class="para">因此<span class="math">\(n\to\infty\)</span>时指数项可忽略，此时<span class="math">\(f(x)=x\)</span>. 最后单独计算<span class="math">\(x=0\)</span>，<span class="math">\(f(x)=x\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to0}}\,f(x)={\displaystyle \lim\limits_{x\to0}}\,\exp\{\cot x\ln(1-x)\}=\exp\left\{{\displaystyle \lim\limits_{x\to0}}\,\dfrac{\ln(1-x)}{\tan x}\right\}={\mathrm{e}}^{-1}=f(0)\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{x\to0^{+}}}\,\exp\left\{\dfrac{\ln\cos\sqrt{x}}{x}\right\}=\exp\left\{{\displaystyle \lim\limits_{x\to0^{+}}}\,\dfrac{\cos\sqrt{x}-1}{x}\right\}=\exp\left\{{\displaystyle \lim\limits_{x\to0^{+}}}\,\dfrac{-\frac{1}{2}x}{x}\right\}={\mathrm{e}}^{-\frac{1}{2}}\)</span>.</div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">填空题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">设 <span class="math">\(f(x)={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{1-x^{2n}}{1+x^{2n}}\)</span>，则 <span class="math">\(f(x)\)</span> 的间断点为 <u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">函数 <span class="math">\(f(x)={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{n\sin x}{n\sin x+a}\)</span>（<span class="math">\(a\neq 0\)</span>）的间断点是 <u class="underline"><span class="space"></span></u>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) <span class="math">\(x=\pm1\)</span>; (2) <span class="math">\(x=n\pi(n\in \mathbb{Z})\)</span>.</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(f(x)={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{1-(x^{2})^{n}}{1+(x^{2})^{n}}\)</span>，还是抓大头.</div></div>
+
+<div class="subflow">
+<div class="para">这里需要根据<span class="math">\(x^{2}\)</span>的范围来确定指数函数<span class="math">\((x^{2})^{n}\)</span>的增长速度(这里是把极限变量<span class="math">\(n\)</span>视为函数自变量).</div>
+<div class="para">因此到这里，分段讨论点就很显然了.</div>
+<div class="para">即<span class="math">\(x^{2}&lt;1\Rightarrow-1&lt;x&lt;1\)</span>时，指数函数的增长率不如常值函数，此时<span class="math">\(f(x)=1\)</span>.</div>
+<div class="para"><span class="math">\(x&gt;1\lor x&lt;-1\)</span>时，指数函数增长最快，此时<span class="math">\(f(x)=-1\)</span>. <span class="math">\(x=\pm1\)</span>，<span class="math">\(f(\pm1)=\dfrac{1-1}{1+1}=0\)</span>.</div>
+<div class="para">所以<span class="math">\(f(x)=\begin{cases}1,&amp;|x|&lt;1\\ -1,&amp;|x|&gt;1,\\ 0,&amp;x=\pm1.\end{cases}\)</span>，故<span class="math">\(x=\pm1\)</span>是跳跃间断点.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(f(x)=\begin{cases}0,&amp;x=n\pi\\ 1,&amp;x\neq n\pi\end{cases},\ n\in \mathbb{Z}\)</span></div></div>
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">计算下列极限.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to\frac{\pi}{4}}}\,(\sin 2x)^{2}\)</span></div></div></li><li><div class="sub"><span id="q-3-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"> <span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\ln(1+kx)}{x}\)</span>（<span class="math">\(k&gt;0\)</span>）</div></div></li><li><div class="sub"><span id="q-3-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\ln\dfrac{\sin x}{x}\)</span></div></div></li><li><div class="sub"><span id="q-3-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to\infty}}\,\left(1+\dfrac{2}{x}\right)^{\frac{x}{4}}\)</span></div></div></li></ol><ol class="part-grid"><li><div class="sub"><span id="q-3-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to +\infty}}\,\left(1-\dfrac{3}{x^{2}}\right)^{x}\)</span></div></div></li><li><div class="sub"><span id="q-3-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{n\to\infty}}\,n[\ln(n+2)-\ln n]\)</span></div></div></li><li><div class="sub"><span id="q-3-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to\infty}}\,\left(\dfrac{2+x}{3+x}\right)^{\frac{x}{2}}\)</span></div></div></li><li><div class="sub"><span id="q-3-s8" data-study-anchor="" class="sub-label">(8)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{(1+x^{2})^{\frac{1}{3}}-1}{\cos x-1}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) 1; (2) <span class="math">\(k\)</span>; (3) 0; (4) <span class="math">\(\sqrt{{\mathrm{e}}}\)</span>; (5) 1; (6) 2; (7) <span class="math">\(\frac{1}{\sqrt{{\mathrm{e}}}}\)</span>; (8) <span class="math">\(-\frac{2}{3}\)</span>.</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\left(\sin\dfrac{\pi}{2}\right)^{2}=1\)</span>；</div></div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{kx}{x}=k\)</span>；</div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\ln{\displaystyle \lim\limits_{x\to0}}\,\dfrac{\sin x}{x}=\ln1=0\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\exp\left\{{\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{x}{4}\ln\left(1+\dfrac{2}{x}\right)\right\}=\exp\left\{{\displaystyle \lim\limits_{x\to\infty}}\,\dfrac{x}{4}\cdot\dfrac{2}{x}\right\}={\mathrm{e}}^{\frac{1}{2}}\)</span>；</div></div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\mathrm{HS}=\exp\left\{{\displaystyle \lim\limits_{x\to+\infty}}\,x\ln\left(1-\dfrac{3}{x^{2}}\right)\right\}=\exp\left\{-{\displaystyle \lim\limits_{x\to+\infty}}\,x\cdot\dfrac{3}{x^{2}}\right\}=1\)</span>；</div></div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{n\to\infty}}\,\ln\left(\dfrac{n+2}{n}\right)^{n}=\ln{\displaystyle \lim\limits_{n\to\infty}}\,\left(1+\dfrac{2}{n}\right)^{\frac{n}{2}\cdot\frac{2}{n}\cdot n}=\ln {\mathrm{e}}^{2}=2\)</span>；</div></div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{x\to\infty}}\,\left(1+\dfrac{-1}{3+x}\right)^{\frac{3+x}{-1}\cdot\frac{-1}{3+x}\cdot\frac{x}{2}}={\displaystyle \lim\limits_{x\to\infty}}\,{\mathrm{e}}^{\frac{-x}{6+2x}}={\mathrm{e}}^{-\frac{1}{2}}\)</span>；</div></div>
+<div class="sub"><span class="sub-label">(8)</span><div class="sub-content"><span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\frac{1}{3}x^{2}}{-\frac{1}{2}x^{2}}=-\dfrac{2}{3}\)</span>.</div></div>
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">指出下列函数的间断点及其类型.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(f(x)=\dfrac{x^{2}-1}{x^{2}-3x+2}\)</span></div></div></li><li><div class="sub"><span id="q-4-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(f(x)={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{x^{2n}-1}{x^{2n}+1}x\)</span></div></div></li><li><div class="sub"><span id="q-4-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(f(x)=\dm{\begin{cases}0,&amp;x&lt;1,\\2x+1,&amp;1\leqslant x&lt;2,\\1+x^{2},&amp;x\geqslant 2;\end{cases}}\)</span></div></div></li></ol><ol class="part-grid"><li><div class="sub"><span id="q-4-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(f(x)=\dfrac{1}{1-\mathrm{e}^{\frac{x}{1+x}}}\)</span></div></div></li><li><div class="sub"><span id="q-4-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(f(x)=\dm{\begin{cases}\dfrac{\sin x}{|x|},&amp;x\neq 0,\\1,&amp;x=0;\end{cases}}\)</span></div></div></li><li><div class="sub"><span id="q-4-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(f(x)={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{1}{1+x^{n}}\)</span></div></div></li></ol>
+
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) <span class="math">\(1\)</span> 可去，<span class="math">\(2\)</span> 无穷；(2) <span class="math">\(\pm1\)</span> 跳跃；(3) <span class="math">\(1\)</span> 跳跃；(4) <span class="math">\(0\)</span> 无穷，<span class="math">\(-1\)</span> 跳跃；(5) <span class="math">\(0\)</span> 跳跃；(6) <span class="math">\(\pm1\)</span> 跳跃.</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(f(x)=\dfrac{(x+1)(x-1)}{(x-1)(x-2)}=\dfrac{x+1}{x-2}\)</span>，约去的<span class="math">\(x=1\)</span>为可去间断点，分母无意义的<span class="math">\(x=2\)</span>为无穷间断点；</div></div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">这个抓大头前面说过了，本质上是讨论<span class="math">\((x^{2})^{n}\)</span>的增长速度，主要矛盾是<span class="math">\(x^{2}\)</span>与<span class="math">\(1\)</span>的大小.</div></div>
+<div class="subflow">
+<div class="display-math">\[f(x)=\begin{cases}x,&amp;|x|&gt;1\\ 0,&amp;x=\pm1\\ -x,&amp;|x|&lt;1\end{cases}\]</div>
+<div class="para">所以 <span class="math">\(x=\pm1\)</span> 是跳跃间断点.</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(f(1^-)=0\neq f(1^+)=2\times1+1=3\Rightarrow x=1\)</span>为跳跃间断点；</div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(f(2^-)=2\times2+1=5=f(2^+)=1+2^{2}=5=f(2)\Rightarrow x=2\)</span>处连续</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">首先易知当<span class="math">\(x=0\)</span>时大分式的分母无意义，此时为无穷间断点.</div></div>
+<div class="subflow">
+<div class="para">再考虑指数的次数的分母，当<span class="math">\(x\to-1^{+}\)</span>时，<span class="math">\(\frac{x}{1+x}\to-\infty\)</span>，<span class="math">\({\mathrm{e}}^{\frac{x}{1+x}}\to0\)</span>，<span class="math">\(f(-1^+)\to1\)</span>；当<span class="math">\(x\to-1^{-}\)</span>时，<span class="math">\(\frac{x}{1+x}\to+\infty\)</span>，<span class="math">\({\mathrm{e}}^{\frac{x}{1+x}}\to+\infty\)</span>，<span class="math">\(f(-1^-)\to0\)</span>，因此<span class="math">\(x=-1\)</span>为跳跃间断点.</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(f(0^-)={\displaystyle \lim\limits_{x\to0^-}}\,\dfrac{\sin x}{-x}=-1\)</span>，<span class="math">\(f(0^+)={\displaystyle \lim\limits_{x\to0^+}}\,\dfrac{\sin x}{x}=1\Rightarrow x=0\)</span>为跳跃间断点.</div></div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><span class="math">\(f(x)=\begin{cases}0,&amp;x&gt;1\\ \dfrac{1}{2},&amp;x=1\\ 1,&amp;-1&lt;x&lt;1\\ 0,&amp;x&lt;-1\\ \text{不存在},&amp;x=-1\end{cases}\)</span>，<span class="math">\(x=1\)</span>为跳跃间断点.</div></div>
+<div class="subflow">
+<div class="para">这里需要指出，<span class="math">\(x&lt;-1\)</span>时<span class="math">\(x^{n}\to+\infty\)</span>或<span class="math">\(-\infty\)</span>，但无论哪种情形都有<span class="math">\(\dfrac{1}{1+x^{n}}\to0\)</span>，故<span class="math">\(f(x)\equiv0\)</span>，于是<span class="math">\(f(-1^-)=0\neq f(-1^+)=1\)</span>，所以<span class="math">\(x=-1\)</span>也是跳跃间断点.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 另外，大家掌握这个分析的思路就可以，至于间断点的概念纯属应试要求，不必过分钻牛角尖.</div></div>
+
+</div>
+
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">设函数 <span class="math">\(f(x)=\dm{\begin{cases}3x+b,&amp;0\leqslant x&lt;1,\\a,&amp;x=1,\\x-b,&amp;1&lt;x\leqslant 2,\end{cases}}\)</span> 且 <span class="math">\(f(x)\)</span> 在 <span class="math">\(x=1\)</span> 处连续，求 <span class="math">\(a,b\)</span> 的值.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(a=2,\ b=-1\)</span>.</div>
+<div class="para"><span class="math">\(f(1^-)=3+b\)</span>，<span class="math">\(f(1^+)=1-b\)</span>，<span class="math">\(f(1)=a\)</span>，若满足<span class="math">\(x=1\)</span>处连续，则需要<span class="math">\(3+b=1-b=a\)</span>， </div>
+
+<div class="para">这个连等式相当于一个二元一次方程组，解之得<span class="math">\(a=2\)</span>，<span class="math">\(b=-1\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">证明：方程 <span class="math">\(\mathrm{e}^{x}-2=x\)</span> 在 <span class="math">\((0,2)\)</span> 内至少有一个实根.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 纯纯的高中题，找点大家应该最擅长.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(f(x)\coloneqq {\mathrm{e}}^{x}-x-2\)</span>，<span class="math">\(x\in(0,2)\)</span>，<span class="math">\(f(0)=-1&lt;0\)</span>，<span class="math">\(f(2)={\mathrm{e}}^{2}-4&gt;0\)</span>，<span class="math">\(f(0)f(2)&lt;0\)</span>.</div>
+
+<div class="para">由于 <span class="math">\(f(x)\in C[0,2]\)</span>，由零点定理即可得证.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">证明：方程 <span class="math">\(x=2+\sin x\)</span> 至少有一个小于 3 的正根.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 还是高中题</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(f(x)\coloneqq \sin x-x+2\)</span>，<span class="math">\(f(0)=2&gt;0\)</span>，<span class="math">\(f(3)=\sin3-1&lt;0\)</span>.</div>
+
+<div class="para">由 <span class="math">\(f\)</span> 在 <span class="math">\([0,3]\)</span> 上连续及零点定理，方程在 <span class="math">\((0,3)\)</span> 内至少有一根.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-8"><header class="question"><a class="question-number" href="#q-8" aria-label="链接到本题">08</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在区间 <span class="math">\([0,2a]\)</span> 上连续，且 <span class="math">\(f(0)=f(2a)\)</span>，证明：至少存在一点 <span class="math">\(\xi\in[0,a]\)</span>，使得</div></header>
+<div class="display-math">\[f(\xi)=f(a+\xi).\]</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 如果考试考了零点定理，除了找点，也要记得写连续性条件，大家高中不学连续性，容易忽略零点定理的这个使用前提.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(F(x)\coloneqq f(x)-f(a+x)\)</span>，易知<span class="math">\(F(x)\in C[0,a]\)</span>. 又因为<span class="math">\(f(0)=f(2a)\)</span>，</div>
+
+<div class="para">进而<span class="math">\(F(0)=f(0)-f(a)\)</span>，<span class="math">\(F(a)=f(a)-f(2a)=f(a)-f(0)=-F(0)\)</span></div>
+<div class="para">于是<span class="math">\(F(0)F(a)=-F^{2}(0)\leqslant0\)</span>，</div>
+<div class="para">由零点定理，<span class="math">\(\exists\xi\in[0,a]\)</span>, s.t. <span class="math">\(F(\xi)=0\Rightarrow f(\xi)=f(a+\xi)\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-9"><header class="question"><a class="question-number" href="#q-9" aria-label="链接到本题">09</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\([a,b]\)</span> 上连续，且 <span class="math">\(a&lt;c&lt;d&lt;b\)</span>，证明：对任何正数 <span class="math">\(p,q\)</span>，至少存在一点 <span class="math">\(\xi\in(a,b)\)</span>，使得</div></header>
+<div class="display-math">\[pf(c)+qf(d)=(p+q)f(\xi).\]</div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">套路和上几个题一样，都是构造函数方程，转化为根的存在性问题.</div>
+<div class="display-math">\[F(x)\coloneqq pf(c)+qf(d)-(p+q)f(x)\in C[a,b]\]</div>
+
+<div class="display-math">\[F(c)=q[f(d)-f(c)],\ F(d)=p[f(c)-f(d)]\]</div>
+<div class="display-math">\[F(c)F(d)=-pq[f(c)-f(d)]^{2}\leqslant0.\]</div>
+<div class="para">由零点定理即可得证.</div>
+
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+
+<article class="exercise" id="q-10"><header class="question"><a class="question-number" href="#q-10" aria-label="链接到本题">10</a><div class="question-text">计算下列极限.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-10-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\ln(x+a)-\ln a}{x}\)</span>（<span class="math">\(a&gt;0\)</span>）；</div></div></li><li><div class="sub"><span id="q-10-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to +\infty}}\,\dfrac{2\mathrm{e}^{x}-3\mathrm{e}^{-x}}{5\mathrm{e}^{x}+\mathrm{e}^{-x}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-10-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{4\sin x-3x^{3}\cos\dfrac{2}{x}}{\tan 2x}\)</span>；</div></div></li><li><div class="sub"><span id="q-10-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\left(\dfrac{1}{x}\ln\sqrt{\dfrac{1+x}{1-x}}\right)\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-10-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{n\to\infty}}\,\left(1+\dfrac{1}{n}+\dfrac{1}{n^{2}}\right)^{n}\)</span>；</div></div></li><li><div class="sub"><span id="q-10-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{1-\cos x}{(\mathrm{e}^{2x}-1)\ln(1+3x)}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-10-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to 0}}\,\dfrac{\sqrt{1+x\sin x}-1}{\mathrm{e}^{x^{2}}-1}\)</span>；</div></div></li><li><div class="sub"><span id="q-10-s8" data-study-anchor="" class="sub-label">(8)</span><div class="sub-content"><span class="math">\({\displaystyle \lim\limits_{x\to +\infty}}\,(x-1)(\mathrm{e}^{\frac{1}{x}}-1)\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) <span class="math">\(\frac{1}{a}\)</span>; (2) <span class="math">\(\frac{2}{5}\)</span>; (3) 2; (4) 1; (5) <span class="math">\({\mathrm{e}}\)</span>; (6) <span class="math">\(\frac{1}{12}\)</span>; (7) <span class="math">\(\frac{1}{2}\)</span>; (8) 1.</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\ln\left(\dfrac{x+a}{a}\right)^{\frac{1}{x}}=\ln{\displaystyle \lim\limits_{x\to0}}\,\left(1+\dfrac{x}{a}\right)^{\frac{1}{x}}=\ln{\displaystyle \lim\limits_{x\to0}}\,\left(1+\dfrac{x}{a}\right)^{\frac{a}{x}\cdot\frac{x}{a}\cdot\frac{1}{x}}=\ln {\mathrm{e}}^{\frac{1}{a}}=\dfrac{1}{a}\)</span>；</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\mathrm{HS}\xlongequal{\text{抓大头}}\dfrac{2}{5}\)</span>；</div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{4\sin x}{\tan2x}-{\displaystyle \lim\limits_{x\to0}}\,\dfrac{3x^{3}\cos\frac{2}{x}}{\tan2x}=2-{\displaystyle \lim\limits_{x\to0}}\,\dfrac{3x^{2}\cos\frac{2}{x}}{2}=2-0=2\)</span>；</div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\left[\dfrac{\frac{1}{2}\ln(1+x)}{x}-\dfrac{\frac{1}{2}\ln(1-x)}{x}\right]=\dfrac{1}{2}+\dfrac{1}{2}=1\)</span>；</div></div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{n\to\infty}}\,\exp\left\{n\ln\left(1+{\color{#166970}\dfrac{1}{n}}+{\color{#166970}\dfrac{1}{n^{2}}}\right)\right\}={\displaystyle \lim\limits_{n\to\infty}}\,\exp\left\{n\left({\color{#166970}\dfrac{1}{n}}+{\color{#166970}\dfrac{1}{n^{2}}}\right)\right\}={\displaystyle \lim\limits_{n\to\infty}}\,\exp\left\{1+\dfrac{1}{n}\right\}={\mathrm{e}}\)</span>；</div></div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\frac{1}{2}x^{2}}{2x\cdot3x}=\dfrac{1}{12}\)</span>；</div></div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{x\to0}}\,\dfrac{\frac{1}{2}x\sin x}{x^{2}}=\dfrac{1}{2}\)</span>；</div></div>
+<div class="sub"><span class="sub-label">(8)</span><div class="sub-content"><span class="math">\(\mathrm{HS}={\displaystyle \lim\limits_{x\to+\infty}}\,(x-1)\cdot\dfrac{1}{x}\xlongequal{\text{抓大头}}1\)</span>.</div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-11"><header class="question"><a class="question-number" href="#q-11" aria-label="链接到本题">11</a><div class="question-text">指出下列函数的间断点及其类型.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-11-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(f(x)=\dfrac{x}{\tan x}\)</span>；</div></div></li><li><div class="sub"><span id="q-11-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(f(x)=\dfrac{\ln|x|}{x^{2}-3x+2}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) <span class="math">\(0\)</span> 和 <span class="math">\(\dfrac\pi2+k\pi\)</span> 可去，<span class="math">\(k\pi\)</span>（<span class="math">\(k\ne0\)</span>）无穷，其中 <span class="math">\(k\in\mathbb{Z}\)</span>；(2) <span class="math">\(1\)</span> 可去，<span class="math">\(0\)</span> 和 <span class="math">\(2\)</span> 无穷.</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">考察取何值时会出现未定式即可.</div></div>
+
+<div class="subflow">
+<div class="para">注意到分母取零的情形是<span class="math">\(x=k\pi\)</span>，由于<span class="math">\(\tan x\sim x(x\to0)\)</span>，所以<span class="math">\(x=0\)</span>是可去间断点，其余的<span class="math">\(x=k\pi(k\neq0)\)</span>为无穷间断点；再考察分母无意义的情形，<span class="math">\(x=\dfrac{\pi}{2}+k\pi\)</span>，此时<span class="math">\(f(x)\to0\)</span>，为可去间断点.</div>
+<div class="para">综上，<span class="math">\(x=0\)</span>、<span class="math">\(x=\dfrac{\pi}{2}+k\pi\)</span>为可去间断点；<span class="math">\(x=k\pi(k\neq0)\)</span>为无穷间断点.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(f(x)=\dfrac{\ln|x|}{(x-1)(x-2)}\)</span></div></div>
+<div class="subflow">
+<div class="para">首先考察分母无意义的情形，注意到<span class="math">\(\ln x\sim x-1(x\to1)\)</span>，所以我们先看<span class="math">\(x\to1\)</span>的情况.</div>
+<div class="para">由于在<span class="math">\(1\)</span>的某个邻域内<span class="math">\(|x|&gt;0\)</span>，所以直接去绝对值：</div>
+<div class="display-math">\[\lim_{x\to1}\frac{\ln x}{(x-1)(x-2)}=\lim_{x\to1}\frac{x-1}{(x-1)(x-2)}=\lim_{x\to1}\frac{1}{x-2}=-1.\]</div>
+<div class="para">因此<span class="math">\(x=1\)</span>为可去间断点.</div>
+<div class="para">分母无意义还有<span class="math">\(x=2\)</span>，此时<span class="math">\(f(x)\to\infty\)</span>，为无穷间断点.</div>
+<div class="para">此外，<span class="math">\(\ln|x|\)</span>也对定义域作了要求，<span class="math">\(\ln|x|\to-\infty(x\to0)\)</span>，因此<span class="math">\(x=0\)</span>也是无穷间断点.</div>
+</div>
+
+
+
+</div></details></article><article class="exercise" id="q-12"><header class="question"><a class="question-number" href="#q-12" aria-label="链接到本题">12</a><div class="question-text">试确定 <span class="math">\(a,b\)</span> 的值，使 <span class="math">\(f(x)=\dfrac{\mathrm{e}^{x}-b}{(x-a)(x-1)}\)</span> 有无穷间断点 <span class="math">\(x=0\)</span> 和可去间断点 <span class="math">\(x=1\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(a=0\)</span>，<span class="math">\(b=\mathrm{e}\)</span>.</div>
+<div class="para">若要<span class="math">\(x=0\)</span>是无穷间断点，则<span class="math">\(x=0\)</span>时分母需要无意义，因此需要<span class="math">\(a=0\)</span>. </div>
+
+<div class="para">同时也要保证分母的<span class="math">\(x\)</span>在取极限的过程中不会被约掉，这就要求分子不能构成等价于<span class="math">\(x\)</span>的无穷小，因此<span class="math">\(b\neq1\)</span>.</div>
+<div class="para">若要<span class="math">\(x=1\)</span>是可去间断点，就必须约掉<span class="math">\(x-1\)</span>这一项，因此分子需要含有可约去的因子 <span class="math">\(x-1\)</span>，</div>
+<div class="para">所以则需要<span class="math">\({\mathrm{e}}^{x}-{\mathrm{e}}={\mathrm{e}}({\mathrm{e}}^{x-1}-1)\sim\mathrm{e}(x-1)\ (x\to1)\)</span>，因此<span class="math">\(b={\mathrm{e}}\)</span>. 同时要保证<span class="math">\(a\neq1\)</span>，否则就会变成无穷间断点.</div>
+<div class="para">综上，<span class="math">\(a=0\)</span>，<span class="math">\(b={\mathrm{e}}\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-13"><header class="question"><a class="question-number" href="#q-13" aria-label="链接到本题">13</a><div class="question-text">设 <span class="math">\(f(x)=\dm{\begin{cases}x,&amp;x&lt;1,\\a,&amp;x\geqslant 1,\end{cases}}\)</span> <span class="math">\(g(x)=\dm{\begin{cases}b,&amp;x\leqslant 0,\\x+1,&amp;x&gt;0,\end{cases}}\)</span> 求 <span class="math">\(a,b\)</span>，使得 <span class="math">\(f(x)+g(x)\)</span> 在 <span class="math">\((-\infty,+\infty)\)</span> 上连续.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(a=b=1\)</span>.</div>
+<div class="display-math">\[f(x)+g(x)=\begin{cases}2x+1,&amp;0&lt;x&lt;1\\ x+a+1,&amp;x\geqslant1\\ x+b,&amp;x\leqslant0\end{cases}\]</div>
+
+<div class="para">考虑分段点<span class="math">\(x=0\)</span>，<span class="math">\(x=1\)</span>.</div>
+<div class="para">记 <span class="math">\(F=f+g\)</span>. 由 <span class="math">\(F(0^-)=b=F(0^+)=1\)</span> 得 <span class="math">\(b=1\)</span>，由 <span class="math">\(F(1^-)=3=F(1^+)=2+a\)</span> 得 <span class="math">\(a=1\)</span>. 这两个值也使极限等于对应的函数值.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-14"><header class="question"><a class="question-number" href="#q-14" aria-label="链接到本题">14</a><div class="question-text">设 <span class="math">\(f(x)={\displaystyle \lim\limits_{n\to\infty}}\,\dfrac{x^{2n+1}+ax^{2}+bx}{x^{2n}+1}\)</span>，当 <span class="math">\(a,b\)</span> 取何值时，<span class="math">\(f(x)\)</span> 在 <span class="math">\((-\infty,+\infty)\)</span> 上连续？</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(a=0\)</span>，<span class="math">\(b=1\)</span>.</div>
+<div class="para">经典的抓大头讨论</div>
+<div class="display-math">\[f(x)=\lim_{n\to\infty}\frac{x\cdot(x^{2})^{n}+ax^{2}+bx}{(x^{2})^{n}+1}\]</div>
+
+<div class="para">现在需要确定<span class="math">\(x\)</span>的范围，来判断<span class="math">\((x^{2})^{n}\)</span>的增长速度.</div>
+<div class="para">显然当<span class="math">\(x^{2}&lt;1\Rightarrow-1&lt;x&lt;1\)</span>时，<span class="math">\((x^{2})^{n}\to0(n\to\infty)\)</span>，此时<span class="math">\(f(x)=ax^{2}+bx\)</span>；</div>
+<div class="para">而反之，<span class="math">\(|x|&gt;1\)</span>，<span class="math">\((x^{2})^{n}\)</span>很快，抓大头可以知道此时<span class="math">\(f(x)=x\)</span>.</div>
+<div class="para">再分别考察取等时的情形.</div>
+<div class="display-math">\[f(1)=\frac{1\cdot1^{2n}+a+b}{1^{2n}+1}=\frac{a+b+1}{2},f(-1)=\frac{-1\cdot1^{2n}+a-b}{1^{2n}+1}=\frac{a-b-1}{2}\]</div>
+<div class="para">综上，</div>
+<div class="display-math">\[f(x)=\begin{cases}x,&amp;|x|&gt;1\\ ax^{2}+bx,&amp;-1&lt;x&lt;1\\ \frac{a-b-1}{2},&amp;x=-1\\ \frac{a+b+1}{2},&amp;x=1\end{cases}.\]</div>
+<div class="para">考察分段点<span class="math">\(x=\pm1\)</span>，根据连续的定义，需要左右极限相等并等于函数值，那么</div>
+<div class="display-math">\[\begin{cases}f(-1^-)=-1=f(-1^+)=a-b=f(-1)=\frac{a-b-1}{2}\\ f(1^-)=a+b=f(1^+)=1=f(1)=\frac{a+b+1}{2}\end{cases}\Rightarrow a=0,\ b=1.\]</div>
+
+
+</div></details></article><article class="exercise" id="q-15"><header class="question"><a class="question-number" href="#q-15" aria-label="链接到本题">15</a><div class="question-text">证明：方程 <span class="math">\(x^{3}-3x^{2}-9x+1=0\)</span> 在区间 <span class="math">\((0,1)\)</span> 内至少有一实根.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 高中题.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(f(x)\coloneqq x^{3}-3x^{2}-9x+1\)</span>，<span class="math">\(x\in(0,1)\)</span>，<span class="math">\(f(0)f(1)&lt;0\)</span>. 根据连续性，由零点定理即可得证.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-16"><header class="question"><a class="question-number" href="#q-16" aria-label="链接到本题">16</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\([a,b]\)</span> 上连续，且 <span class="math">\(f(a)&gt;a\)</span>，<span class="math">\(f(b)&lt;b\)</span>，证明：在 <span class="math">\((a,b)\)</span> 内至少存在一点 <span class="math">\(\xi\)</span>，使得 <span class="math">\(f(\xi)=\xi\)</span>.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 有点像不动点问题，不过还是高中题.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><span class="math">\(F(x)\coloneqq f(x)-x\)</span>，<span class="math">\(x\in[a,b]\)</span>. <span class="math">\(F(a)F(b)&lt;0\)</span>. 根据连续性，由零点定理即可得证.</div>
+
+
+
+
+</div></details></article><article class="exercise" id="q-17"><header class="question"><a class="question-number" href="#q-17" aria-label="链接到本题">17</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\([0,1]\)</span> 上连续，且 <span class="math">\(f(0)=f(1)\)</span>，证明：存在 <span class="math">\(x_{0}\in[0,\dfrac{3}{4}]\)</span>，使得</div></header>
+<div class="display-math">\[f(x_{0})=f\left(x_{0}+\dfrac{1}{4}\right).\]</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 我记得这个是工科数学分析选讲课上的例题，原来是出自这里啊.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[F(x)\coloneqq f(x)-f\left(x+\frac{1}{4}\right),\ \begin{cases}F(0)=f(0)-f\left(\frac{1}{4}\right)\\ F\left(\frac{1}{4}\right)=f\left(\frac{1}{4}\right)-f\left(\frac{1}{2}\right)\\ F\left(\frac{1}{2}\right)=f\left(\frac{1}{2}\right)-f\left(\frac{3}{4}\right)\\ F\left(\frac{3}{4}\right)=f\left(\frac{3}{4}\right)-f(1)\end{cases}\]</div>
+
+<div class="method">法一：直接证明</div>
+<div class="para">注意到<span class="math">\(F(0)+F\left(\dfrac{1}{4}\right)+F\left(\dfrac{1}{2}\right)+F\left(\dfrac{3}{4}\right)=0\)</span>，这说明这四项要么全为零，要么必有一负一正.</div>
+<div class="para">若其中某项为零，其对应点就是所求. 否则取任意两项异号的对应点，由 <span class="math">\(F\)</span> 的连续性和零点定理，两个点之间存在 <span class="math">\(x_0\)</span> 使 <span class="math">\(F(x_0)=0\)</span>.</div>
+<div class="method">法二：反证法</div>
+<div class="para"><span class="math">\(F(x)\coloneqq f(x)-f\left(x+\dfrac{1}{4}\right)\)</span>. 假设<span class="math">\(\forall x\in\left[0,\dfrac{3}{4}\right]\)</span>，有<span class="math">\(F(x)=f(x)-f\left(x+\dfrac{1}{4}\right)\neq0\)</span>，</div>
+<div class="para">则<span class="math">\(F(x)\)</span>在定义域内不变号.</div>
+<div class="para">不妨假设<span class="math">\(F(x)&gt;0\)</span>，不失一般性，</div>
+<div class="para">于是<span class="math">\(F(0)+F\left(\dfrac{1}{4}\right)+F\left(\dfrac{1}{2}\right)+F\left(\dfrac{3}{4}\right)=f(0)-f(1)&gt;0\)</span>，这与题设<span class="math">\(f(0)=f(1)\)</span>矛盾，得证.</div>
+
+
+</div></details></article><article class="exercise" id="q-18"><header class="question"><a class="question-number" href="#q-18" aria-label="链接到本题">18</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 在 <span class="math">\([a,b]\)</span> 上连续，且恒为正，证明：对任意的 <span class="math">\(x_{1},x_{2}\in(a,b)\)</span>，<span class="math">\(x_{1}&lt;x_{2}\)</span>，至少存在一点 <span class="math">\(\xi\in[x_{1},x_{2}]\)</span>，使得</div></header>
+<div class="display-math">\[f(\xi)=\sqrt{f(x_{1})f(x_{2})}.\]</div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">令<span class="math">\(F(x)=f(x)-\sqrt{f(x_1)f(x_2)}\)</span>，则 </div>
+
+<div class="display-math">\[\begin{aligned}
+F(x_1)F(x_2)&amp;=\left[f(x_1)-\sqrt{f(x_1)f(x_2)}\right]\left[f(x_2)-\sqrt{f(x_1)f(x_2)}\right]\\
+&amp;=2f(x_1)f(x_2)-[f(x_1)+f(x_2)]\sqrt{f(x_1)f(x_2)}\\
+&amp;=-\sqrt{f(x_1)f(x_2)}\left[\sqrt{f(x_1)}-\sqrt{f(x_2)}\right]^{2}\leqslant0
+\end{aligned}\]</div>
+<div class="para">由零点定理即可得证.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-19"><header class="question"><a class="question-number" href="#q-19" aria-label="链接到本题">19</a><div class="question-text">设函数 <span class="math">\(f(x)\)</span> 在 <span class="math">\(x=0\)</span> 处连续，<span class="math">\(f(0)=0\)</span>，且对于任意的 <span class="math">\(x,y\in(-\infty,+\infty)\)</span>，都有 <span class="math">\(f(x+y)=f(x)+f(y)\)</span>，试证明：<span class="math">\(f(x)\)</span> 为 <span class="math">\((-\infty,+\infty)\)</span> 上的连续函数.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[\lim_{\Delta x\to0}\Delta y=\lim_{\Delta x\to0}[f(x+\Delta x)-f(x)]=\lim_{\Delta x\to0}[f(x)+f(\Delta x)-f(x)]=\lim_{\Delta x\to0}f(\Delta x)=f(0)=0.\]</div>
+
+<div class="para">得证.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-20"><header class="question"><a class="question-number" href="#q-20" aria-label="链接到本题">20</a><div class="question-text">证明：<span class="math">\(f(x)=x^{2}\)</span> 在 <span class="math">\([a,b]\)</span> 上一致连续，但在 <span class="math">\((-\infty,+\infty)\)</span> 上不一致连续.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">由于<span class="math">\(f(x)=x^{2}\in C[a,b]\)</span>，所以必有<span class="math">\(f(x)=x^{2}\)</span>在<span class="math">\([a,b]\)</span>一致连续. </div>
+
+<div class="display-math">\[\left|f\left(x+\frac{\delta}{2}\right)-f(x)\right|=\left(x+\frac{\delta}{2}\right)^{2}-x^{2}=\delta x+\frac{\delta^{2}}{4}&gt;\delta x\quad(\forall\delta&gt;0)\]</div>
+<div class="para">取<span class="math">\(\varepsilon_0=1\)</span>，<span class="math">\(\delta x&gt;\varepsilon_0\Rightarrow x&gt;\dfrac{\varepsilon_0}{\delta}=\dfrac{1}{\delta}\)</span>，因此无论<span class="math">\(\delta\)</span>多么小，总存在<span class="math">\(x_1=\dfrac{1}{\delta}+1\)</span>，<span class="math">\(x_2=\dfrac{1}{\delta}+1+\dfrac{\delta}{2}\)</span>, s.t. <span class="math">\(|x_1-x_2|&lt;\delta\)</span>但<span class="math">\(|f(x_1)-f(x_2)|&gt;1\)</span>. 得证.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-21"><header class="question"><a class="question-number" href="#q-21" aria-label="链接到本题">21</a><div class="question-text">证明：<span class="math">\(\sin\dfrac{1}{x}\)</span> 在区间 <span class="math">\((0,1]\)</span> 上不一致连续.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">令 <span class="math">\(x_n=\dfrac{1}{2n\pi+\frac{\pi}{2}}\)</span>，<span class="math">\(y_n=\dfrac{1}{n\pi}\)</span>. 两列都趋于零，所以 <span class="math">\(|x_n-y_n|\to0\)</span>.</div>
+
+<div class="display-math">\[|f(x_n)-f(y_n)|=\left|\sin(2n\pi+\frac{\pi}{2})-\sin(n\pi)\right|=1.\]</div>
+<div class="para">因此取 <span class="math">\(\varepsilon=\dfrac12\)</span> 时，无论 <span class="math">\(\delta&gt;0\)</span> 多小，都能找到 <span class="math">\(|x_n-y_n|&lt;\delta\)</span> 而 <span class="math">\(|f(x_n)-f(y_n)|&gt;\varepsilon\)</span>，故 <span class="math">\(f\)</span> 不一致连续.</div>
+
+
+</div></details></article><article class="exercise" id="q-22"><header class="question"><a class="question-number" href="#q-22" aria-label="链接到本题">22</a><div class="question-text">证明：<span class="math">\(\sin x\)</span> 在 <span class="math">\((-\infty,+\infty)\)</span> 上一致连续.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[|\sin x_1-\sin x_2|=\left|2\cos\frac{x_1+x_2}{2}\sin\frac{x_1-x_2}{2}\right|\leqslant\left|2\sin\frac{x_1-x_2}{2}\right|\leqslant|x_1-x_2|&lt;\varepsilon.\]</div>
+<div class="para">取 <span class="math">\(\delta=\varepsilon\)</span> 即可得证.</div>
+
+<br>
+<aside class="conclusion" id="supp-10"><div class="conclusion-head"><h3>补充结论 10：导数有界与一致连续</h3><a class="back-to-loc" href="conclusions.html#loc-10">返回目录</a></div><div class="conclusion-body">
+<div class="para">判断函数在区间上是否一致连续时，若导数有界，可由拉格朗日中值定理直接验证（Lipschitz 判别法）. 先回顾定义：<span class="math">\(f\)</span> 在区间 <span class="math">\(I\)</span> 上一致连续，是指对任意 <span class="math">\(\varepsilon&gt;0\)</span>，存在 <span class="math">\(\delta&gt;0\)</span>，使对任意 <span class="math">\(x_1,x_2\in I\)</span>，只要 <span class="math">\(\vert x_1-x_2\vert&lt;\delta\)</span>，就有 <span class="math">\(\vert f(x_1)-f(x_2)\vert&lt;\varepsilon\)</span>. 设 <span class="math">\(f\)</span> 在区间 <span class="math">\(I\)</span> 上可导，且存在 <span class="math">\(M&gt;0\)</span> 使 <span class="math">\(\vert f&#x27;(x)\vert\leqslant M\)</span>（<span class="math">\(x\in I\)</span>），则对任意 <span class="math">\(x_1,x_2\in I\)</span> 有</div>
+<div class="display-math">\[\vert f(x_1)-f(x_2)\vert=\vert f&#x27;(\xi)\vert\,\vert x_1-x_2\vert\leqslant{\color{#166970}M\vert x_1-x_2\vert},\]</div>
+<div class="para">取 <span class="math">\(\dm{\delta=\frac{\varepsilon}{M}}\)</span>，即得 <span class="math">\(f\)</span> 在 <span class="math">\(I\)</span> 上一致连续.</div>
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">习题 1-6 第 22 题</span><span class="math">\(\vert(\sin x)&#x27;\vert=\vert\cos x\vert\leqslant1\)</span>，故 <span class="math">\(\sin x\)</span> 在 <span class="math">\((-\infty,+\infty)\)</span> 上一致连续.</div></div>
+<div class="example"><span class="question-number example-pill">例 02</span><div class="example-body"><span class="exam-tag">习题 1-6 第 20 题</span>在 <span class="math">\([a,b]\)</span> 上 <span class="math">\(\vert(x^{2})&#x27;\vert=\vert2x\vert\leqslant2\max\{\vert a\vert,\vert b\vert\}\)</span>，故 <span class="math">\(x^{2}\)</span> 在 <span class="math">\([a,b]\)</span> 上一致连续；但在 <span class="math">\((-\infty,+\infty)\)</span> 上 <span class="math">\(\vert2x\vert\)</span> 无界，且 <span class="math">\(x^{2}\)</span> 确实不一致连续，可见定理的条件只是充分条件.</div></div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 本法要用到第三章的拉格朗日中值定理与导数，属于本章之后的拓展工具；对判断“不一致连续”仍需像第20、21题那样直接构造反例（取 <span class="math">\(x_n,y_n\)</span> 使 <span class="math">\(\vert x_n-y_n\vert\to0\)</span> 而函数值之差不为 <span class="math">\(0\)</span>）.</div></div>
+</div></aside>
+
+</div></details></article><nav class="adjacent"><a href="xiti1-5.html">← 上一节</a><a href="zongxiti1.html">下一节 →</a></nav></div></main>
+  </div>
+<script src="../math.js" data-math-mode="reader"></script><script src="../dock.js"></script></body>
+</html>

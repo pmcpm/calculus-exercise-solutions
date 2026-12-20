@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 7-3 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="../../../../reader.css">
+  <script defer src="reader.js"></script>
+<link rel="stylesheet" href="../reader-stage.css"><link rel="stylesheet" href="/calculus-exercise-solutions/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pdf-view/pdf-view.js?v=e94d60a381"></script></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter"><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter" open><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html" aria-current="page">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 7 章 多元函数微分学及其应用</p><h1>习题 7-3</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 17 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">本节介绍了全微分与偏导数的概念.</div></div></section>
+<div class="indentpara">这节的概念很多，而且有很多易混淆的点需要辨析，在考试中也会出<span class="gsqred">选择题</span>考察，比如<span class="gsqred">偏导数存在、可微、连续、方向导数存在之间的关系</span>等.</div>
+<div class="indentpara">其次是偏导数的求法，这个其实我相信对大家来说并不是难点，对谁求偏导，将另外的变量视为常数即可，熟练之后不需要作变量代换或利用链式法则，直接就应该写出结果，需要注意的是复合函数的求导. <span class="gsqred">全微分在近似计算中的应用几乎不考察</span>，了解即可.</div>
+<div class="indentpara">最后，偏导数 <span class="math">\(\dfrac{\partial f}{\partial x}\)</span> 不能视为 <span class="math">\(\partial f\)</span>，<span class="math">\(\partial x\)</span> 的商，并且 <span class="gsqred"><span class="math">\(\dfrac{\partial f}{\partial x}\)</span> 应视为一个整体来对待</span>，这与一元函数的微分有所区别.</div>
+<br>
+<aside class="conclusion" id="supp-62"><div class="conclusion-head"><h3>补充结论 62：多元函数微分学概念辨析</h3><a class="back-to-loc" href="conclusions.html#loc-62">返回目录</a></div><div class="conclusion-body">
+
+<div class="para">下图中，越往上代表函数的分析性质越强，能够推导出的性质越多；越往下代表函数的分析性质越弱，能够推导出的性质越少. <span class="gsqred">对于一些推不出的反例，希望大家多多积累.</span></div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p309_00_393f0ee1c2.svg" alt="图7-3-1 补充结论 62"><figcaption>图7-3-1 补充结论 62</figcaption></figure>
+
+<div class="para">如果一个二元函数在某点<span class="gsqgreen">具有某个方框中的性质</span>，则可以推导出该方框以下所有方框的性质，但<span class="gsqred">不能推导出两侧和上方的性质</span>. 例如：“偏导数存在”可以推导出“<span class="math">\(x,y\)</span> 方向连续”和“有定义”，但不能推出“连续”、“方向导数存在”、“可微”、“偏导数连续”.</div>
+<div class="para">其中：</div>
+<div class="para"><span class="space"></span>·“偏导数连续”指的是 <span class="math">\(x\)</span> 方向的偏导数，<span class="math">\(y\)</span> 方向的偏导数<span class="gsqred">都</span>连续</div>
+<div class="para"><span class="space"></span>·“偏导数存在”指的是 <span class="math">\(x\)</span> 方向的偏导数，<span class="math">\(y\)</span> 方向的偏导数<span class="gsqred">都</span>存在</div>
+<div class="para"><span class="space"></span>·“方向导数存在”是指该点任何方向的方向导数都存在</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 方向导数在后面的小节有介绍，是指
+<div class="display-math">\[\frac{\partial f}{\partial l}\Big|_{(x_0,y_0,z_0)}=\lim_{\rho\to0^+}\frac{f(x_0+\rho\cos\alpha,y_0+\rho\cos\beta,z_0+\rho\cos\gamma)-f(x_0,y_0,z_0)}{\rho}\ \text{存在}.\]</div></div><div class="callout-para">上述表示的是 <span class="math">\(f\)</span> 在 <span class="math">\((x_0,y_0,z_0)\)</span> 处沿直线 <span class="math">\(l\)</span> 的方向余弦 <span class="math">\(\vec{e}_l=(\cos\alpha,\cos\beta,\cos\gamma)\)</span> 方向的导数.</div></div>
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">偏导数连续·易错题</span><span class="math">\(f(x,y)\)</span> 在点 <span class="math">\((0,0)\)</span> 的某邻域内有定义，则 <span class="math">\(\dm{\lim_{x\to0}f_x(x,0)=f_x(0,0)}\)</span>，<span class="math">\(\dm{\lim_{y\to0}f_y(0,y)=f_y(0,0)}\)</span> 是 <span class="math">\(f(x,y)\)</span> 在 <span class="math">\((0,0)\)</span> 处可微的<u class="underline"><span class="space"></span></u>条件.</div></div>
+<div class="answer"><span class="answer-pill">答案</span> 无关</div>
+<div class="para supp-solution"><span class="solution-pill solution-pill-static">解析</span> 注意，偏导连续用的是<span class="gsqred">二元函数的二重极限，而不是二元函数的单重极限</span>，即</div>
+
+<div class="display-math">\[f_x(x,y)\text{在}(0,0)\text{连续}\Leftrightarrow\lim_{(x,y)\to(0,0)}f_x(x,y)=f_x(0,0),\ \text{而不是}\lim_{x\to0}f_x(x,y)=f_x(0,y).\]</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p309_01_ca52613603.svg" alt="图7-3-2 补充结论 62"><figcaption>图7-3-2 补充结论 62</figcaption></figure>
+
+<div class="para">若上述的单重极限存在只能说明 <span class="math">\(f\)</span> 沿 <span class="math">\(x\)</span> 或 <span class="math">\(y\)</span> 轴方向在 <span class="math">\((0,0)\)</span> 是连续的，并不能说明关于某个变量的偏导在<span class="gsqred">任意方向连续</span>(这才是偏导连续的定义，可类比判断二元函数原函数的连续性用的是二重极限，因为二元函数是立体图像).</div>
+<div class="para">反例为经典的<span class="gsqred">“十字架”函数</span>：</div>
+<div class="display-math">\[f(x,y)=\begin{cases}1,&amp;xy=0\\0,&amp;xy\neq 0\end{cases}.\]</div>
+<div class="para">这个函数从几何意义上理解就是，<span class="math">\(x,y\)</span> 轴上，<span class="math">\(z=1\)</span>；其他区域 <span class="math">\(z=0\)</span>. 而我们说<span class="gsqred">可微</span>(一元函数中对应的是可导)的几何意义是该点处函数图像是<span class="gsqred">光滑没有“尖”</span>的；换个角度，“十字架函数”甚至<span class="gsqred">在原点处不连续</span>，因此“十字架”函数显然在原点处不满足可微条件.</div>
+<div class="para">反之，若已知原点处可微，也是推不出这两个极限存在的. 我们可以通过构造接近零处震荡的函数来实现：</div>
+<div class="display-math">\[f(x,y)=\begin{cases}(x^2+y^2)\sin\dfrac1{x^2+y^2},&amp;(x,y)\neq(0,0)\\0,&amp;(x,y)=(0,0)\end{cases}\]</div>
+<div class="para">显然 <span class="math">\(\dm{f_x(0,0)=\lim_{x\to0}\frac{f(x,0)-f(0,0)}{x}=\lim_{x\to0}\frac{x^2\sin\frac1{x^2}}{x}=0}\)</span>，同理有 <span class="math">\(f_y(0,0)=0\)</span>，根据可微的定义，那么</div>
+<div class="display-math">\[\lim_{(x,y)\to(0,0)}\frac{f(x,y)-f_x(0,0)x-f_y(0,0)y}{\sqrt{x^2+y^2}}=\lim_{(x,y)\to(0,0)}\sqrt{x^2+y^2}\sin\frac1{x^2+y^2}=0,\]</div>
+<div class="para">从而 <span class="math">\(f\)</span> 在原点处可微.</div>
+<div class="para">实际上也可以通过<a class="supp-ref" href="xiti7-3.html#supp-62">补充结论 62</a>，注意到 <span class="math">\(f(x,y)-f(0,0)=\rho^2\sin\dfrac1{\rho^2}=o(\rho)\)</span> 来判断可微. 但</div>
+<div class="display-math">\[f(x,0)=x^2\sin\frac1{x^2},\ f_x(x,0)=2x\sin\frac1{x^2}-\frac2x\cos\frac1{x^2},\ \lim_{x\to0}f_x(x,0)\text{不存在}\text{；}\]</div>
+<div class="para">同理可知 <span class="math">\({\displaystyle \lim\limits_{y\to0}}\,f_y(0,y)\)</span> 不存在，因此也不满足题意. 这实际上就是一个可微但偏导不连续(甚至偏导数的 <span class="math">\(x,y\)</span> 方向都不连续)的例子.</div>
+<div class="para">综上所述，本题的答案应为无关条件.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p310_00_055d3d30f8.svg" alt="图7-3-3 补充结论 62"><figcaption>图7-3-3 补充结论 62</figcaption></figure>
+<div class="para">上述反例的函数我个人称之为“荷叶函数”，它在 <span class="math">\(yOz\)</span> 上切片的曲线如右图所示. 可以观察到偏导函数的极限是震荡不存在的，但是点态偏导数存在.</div>
+</div></aside>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">填空题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">设函数 <span class="math">\(z=x^{2}y+\mathrm{e}^{xy}-\sin(x^{2}-y^{2})\)</span>，则 <span class="math">\(\dm{\left.\frac{\partial z}{\partial x}\right|_{(1,1)}=}\)</span><u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">设函数 <span class="math">\(\dm{f(x,y)=xy+(x-1)\sin\sqrt[3]{\frac{y}{x}}}\)</span>，则 <span class="math">\(f_{x}(1,0)=\)</span><u class="underline"><span class="space"></span></u>，<span class="math">\(f_{y}(1,0)=\)</span><u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content">设函数 <span class="math">\(z=\tan(x^{2}-y^{2})\)</span>，则 <span class="math">\(\dm{\frac{\partial z}{\partial x}=}\)</span><u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content">设函数 <span class="math">\(\dm{z=f\left(\ln x+\frac{1}{y}\right)}\)</span>，则 <span class="math">\(\dm{x\frac{\partial z}{\partial x}+y^{2}\frac{\partial z}{\partial y}=}\)</span><u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content">设函数 <span class="math">\(\dm{z=\mathrm{e}^{\sin\frac{x}{y}}}\)</span>，则 <span class="math">\(\mathrm{d}z=\)</span><u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content">设三元函数 <span class="math">\(\dm{f(x,y,z)=\sqrt[z]{xy}}\)</span>，则 <span class="math">\(\mathrm{d}f(1,1,1)=\)</span><u class="underline"><span class="space"></span></u>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content">设二元函数 <span class="math">\(z=x\mathrm{e}^{x+y}+(x+1)\ln(1+y)\)</span>，则 <span class="math">\(\left.\mathrm{d}z\right|_{(1,0)}=\)</span><u class="underline"><span class="space"></span></u>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) <span class="math">\({\mathrm{e}}\)</span>；(2) <span class="math">\(0\)</span>、<span class="math">\(1\)</span>；(3) <span class="math">\(2x\sec^2(x^2-y^2)\)</span>；(4) <span class="math">\(0\)</span>；(5) <span class="math">\({\mathrm{e}}^{\sin(\frac{x}{y})}\cos(\frac{x}{y})\dfrac{y\,\mathrm{d}x-x\,\mathrm{d}y}{y^2}\)</span>；(6) <span class="math">\(\mathrm{d}x+\mathrm{d}y\)</span>；(7) <span class="math">\(2{\mathrm{e}}\,\mathrm{d}x+(2+{\mathrm{e}})\,\mathrm{d}y\)</span></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 由于我的这个阅读速度过于快，当我意识到我读到了什么东西后已经来不及了.</div></div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\frac{\partial z}{\partial x}=2xy+y{\mathrm{e}}^{xy}-2x\cos(x^2-y^2)}\)</span>，<span class="math">\(\dm{\left.\frac{\partial z}{\partial x}\right|_{(1,1)}=2+\mathrm{e}-2=\mathrm{e}}\)</span>.</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">求 <span class="math">\((1,0)\)</span> 处的偏导时，直接用导数的定义更方便. 固定 <span class="math">\(y=0\)</span>，有 <span class="math">\(f(x,0)=0\)</span>；固定 <span class="math">\(x=1\)</span>，有 <span class="math">\(f(1,y)=y\)</span>，所以</div></div>
+<div class="subflow">
+<div class="display-math">\[f_x(1,0)=\lim_{h\to0}\frac{0-0}{h}=0,\qquad f_y(1,0)=\lim_{h\to0}\frac{h-0}{h}=1.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\frac{\partial z}{\partial x}=\sec^2(x^2-y^2)\cdot2x}\)</span>.</div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">记 <span class="math">\(t=\ln x+\dfrac1y\)</span>，则 <span class="math">\(\dfrac{\partial z}{\partial x}=\dfrac{f&#x27;(t)}{x}\)</span>，<span class="math">\(\dfrac{\partial z}{\partial y}=-\dfrac{f&#x27;(t)}{y^2}\)</span>，所以</div></div>
+<div class="subflow">
+<div class="display-math">\[x\frac{\partial z}{\partial x}+y^2\frac{\partial z}{\partial y}=f&#x27;(t)-f&#x27;(t)=0.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\dm{\mathrm{d}z=\frac{\partial z}{\partial x}\mathrm{d}x+\frac{\partial z}{\partial y}\mathrm{d}y={\mathrm{e}}^{\sin\frac xy}\cos\frac xy\cdot\frac{y\,\mathrm{d}x-x\,\mathrm{d}y}{y^2}}\)</span>.</div></div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 注意这是<span class="gsqred">全微分</span>，需要带上<span class="gsqred"><span class="math">\(\mathrm{d}x\)</span></span>，<span class="gsqred"><span class="math">\(\mathrm{d}y\)</span></span>.</div></div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content">这里 <span class="math">\(x,y\)</span> 是<span class="gsqred">对称轮换</span>的，在求 <span class="math">\(\dfrac{\partial z}{\partial x}\)</span>，<span class="math">\(\dfrac{\partial z}{\partial y}\)</span> 时只需求出其中一个，再互换 <span class="math">\(x,y\)</span> 即可.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{d}f=\frac yz(xy)^{\frac1z-1}\mathrm{d}x+\frac xz(xy)^{\frac1z-1}\mathrm{d}y+(xy)^{\frac1z}\Bigl(-\frac1{z^2}\Bigr)\ln(xy)\mathrm{d}z,\ \mathrm{d}f(1,1,1)=\mathrm{d}x+\mathrm{d}y.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\dm{\mathrm{d}z=[{\mathrm{e}}^{x+y}(1+x)+\ln(1+y)]\mathrm{d}x+\Bigl(x{\mathrm{e}}^{x+y}+\frac{x+1}{1+y}\Bigr)\mathrm{d}y,\ \left.\mathrm{d}z\right|_{(1,0)}=2{\mathrm{e}}\,\mathrm{d}x+(2+{\mathrm{e}})\mathrm{d}y}\)</span>.</div></div>
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">单项选择题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">已知 <span class="math">\(\dm{\frac{\partial f}{\partial x}&gt;0}\)</span>，则（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\(f(x,y)\)</span> 关于变量 <span class="math">\(x\)</span> 单调增加</div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\(f(x,y)&gt;0\)</span></div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\(\dm{\frac{\partial^{2}f}{\partial x^{2}}&gt;0}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content"><span class="math">\(f(x,y)=x(y^{2}+1)\)</span></div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">二元函数 <span class="math">\(\dm{f(x,y)=\begin{cases}\frac{xy}{2x^{2}+y^{2}}, &amp; 2x^{2}+y^{2}\ne 0\\ 0, &amp; 2x^{2}+y^{2}=0\end{cases}}\)</span> 在点 <span class="math">\((0,0)\)</span> 处（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content">连续，偏导数存在</div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content">连续，偏导数不存在</div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content">不连续，偏导数存在</div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content">不连续，偏导数不存在</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content">二元函数 <span class="math">\(f(x,y)\)</span> 在点 <span class="math">\((x_{0},y_{0})\)</span> 处两个偏导数 <span class="math">\(f_{x}(x,y)\)</span>，<span class="math">\(f_{y}(x,y)\)</span> 存在是 <span class="math">\(f(x,y)\)</span> 在该点连续的（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content">充分条件但非必要条件</div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content">必要条件但非充分条件</div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content">充分必要条件</div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content">既非充分条件，也非必要条件</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content">设函数 <span class="math">\(\dm{u(x,y)=\varphi(x+y)+\varphi(x-y)+\int_{x-y}^{x+y}\psi(t)\mathrm{d}t}\)</span>，其中函数 <span class="math">\(\varphi\)</span> 具有二阶导数，<span class="math">\(\psi\)</span> 具有一阶导数，则必有（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\(\dm{\frac{\partial^{2}u}{\partial x^{2}}=-\frac{\partial^{2}u}{\partial y^{2}}}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\(\dm{\frac{\partial^{2}u}{\partial x^{2}}=\frac{\partial^{2}u}{\partial y^{2}}}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\(\dm{\frac{\partial^{2}u}{\partial x\partial y}=\frac{\partial^{2}u}{\partial y^{2}}}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content"><span class="math">\(\dm{\frac{\partial^{2}u}{\partial x\partial y}=\frac{\partial^{2}u}{\partial x^{2}}}\)</span></div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content">设 <span class="math">\(\rho=\sqrt{(\Delta x)^{2}+(\Delta y)^{2}}\)</span>，则函数 <span class="math">\(z=f(x,y)\)</span> 在点 <span class="math">\(P(x_{0},y_{0})\)</span> 可微分的充分必要条件是 <span class="math">\(f(x,y)\)</span> 在点 <span class="math">\(P(x_{0},y_{0})\)</span> 处（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content">连续且偏导数存在</div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content">偏导数存在</div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\(\dm{\lim_{\rho\to 0}(\Delta z-f_{x}(x_{0},y_{0})\Delta x-f_{y}(x_{0},y_{0})\Delta y)=0}\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content"><span class="math">\(\dm{\lim_{\rho\to 0}\frac{\Delta z-f_{x}(x_{0},y_{0})\Delta x-f_{y}(x_{0},y_{0})\Delta y}{\rho}=0}\)</span></div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content">下列函数中，肯定不能成为二元函数 <span class="math">\(f(x,y)\)</span> 的全微分的为（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content"><span class="math">\(y\mathrm{d}x+x\mathrm{d}y\)</span></div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content"><span class="math">\(y\mathrm{d}x-x\mathrm{d}y\)</span></div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content"><span class="math">\(x\mathrm{d}x+y\mathrm{d}y\)</span></div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content"><span class="math">\(x\mathrm{d}x-y\mathrm{d}y\)</span></div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content">二元函数 <span class="math">\(f(x,y)\)</span> 的两个偏导数 <span class="math">\(f_{x}(x,y)\)</span>，<span class="math">\(f_{y}(x,y)\)</span> 在点 <span class="math">\((x_{0},y_{0})\)</span> 连续是 <span class="math">\(f(x,y)\)</span> 在该点可微分的（ ）.</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(A)</span><div class="sub-content">必要条件</div></div></li><li><div class="sub"><span class="sub-label">(B)</span><div class="sub-content">充分条件</div></div></li><li><div class="sub"><span class="sub-label">(C)</span><div class="sub-content">充分必要条件</div></div></li><li><div class="sub"><span class="sub-label">(D)</span><div class="sub-content">既非充分条件，也非必要条件</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> (1) A；(2) C；(3) D；(4) B；(5) D；(6) B；(7) B</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\frac{\partial f}{\partial x}&gt;0}\)</span> 只能说明 <span class="math">\(f\)</span> 沿着 <span class="math">\(x\)</span> 轴正向的切片是递增的，不能够知道原函数和二阶偏导的符号，更不能推出原函数的表达式.</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">见<a class="supp-ref" href="xiti7-3.html#supp-62">补充结论 62</a>，偏导数是否存在与函数是否连续无关.</div></div>
+<div class="subflow">
+<div class="display-math">\[f_x(0,0)=\lim_{x\to0}\frac{f(x,0)-f(0,0)}{x-0}=0,\ f_y(0,0)=\lim_{x\to0}\frac{f(0,y)-f(0,0)}{y-0}=0.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">同上，见<a class="supp-ref" href="xiti7-3.html#supp-62">补充结论 62</a>.</div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">题中没说 <span class="math">\(y=y(x)\)</span>，所以对变限积分求导时，把 <span class="math">\(x,y\)</span> 两者视为独立无关的变量，不要当成隐函数. 另外也不要忘记变限积分求导的基本公式：</div></div>
+<div class="subflow">
+<div class="display-math">\[\textcolor{#166970}{\frac{\mathrm{d}}{\mathrm{d}x}{\displaystyle \int_{\alpha(x)}^{\beta(x)}}\,f(t)\mathrm{d}t=\beta&#x27;(x)f(\beta(x))-\alpha&#x27;(x)f(\alpha(x)).}\]</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 注意，<span class="gsqred">复合函数的导数依然保留着复合关系</span>，因此不要忘记内部也要求导.</div></div>
+<div class="display-math">\[\frac{\partial u}{\partial x}=\varphi&#x27;(x+y)+\varphi&#x27;(x-y)+\psi(x+y)-\psi(x-y),\quad\frac{\partial u}{\partial y}=\varphi&#x27;(x+y)-\varphi&#x27;(x-y)+\psi(x+y)+\psi(x-y)\]</div>
+<div class="display-math">\[\frac{\partial^2 u}{\partial x^2}=\frac{\partial}{\partial x}\Bigl(\frac{\partial u}{\partial x}\Bigr)=\varphi&#x27;&#x27;(x+y)+\varphi&#x27;&#x27;(x-y)+\psi&#x27;(x+y)-\psi&#x27;(x-y)\]</div>
+<div class="display-math">\[\frac{\partial^2 u}{\partial x\partial y}=\frac{\partial}{\partial y}\Bigl(\frac{\partial u}{\partial x}\Bigr)=\varphi&#x27;&#x27;(x+y)-\varphi&#x27;&#x27;(x-y)+\psi&#x27;(x+y)+\psi&#x27;(x-y)\]</div>
+<div class="display-math">\[\frac{\partial^2 u}{\partial y^2}=\frac{\partial}{\partial y}\Bigl(\frac{\partial u}{\partial y}\Bigr)=\varphi&#x27;&#x27;(x+y)+\varphi&#x27;&#x27;(x-y)+\psi&#x27;(x+y)-\psi&#x27;(x-y)\]</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content">这是书上的定义，我们再补充一道类似的易错题.</div></div>
+<br>
+<aside class="conclusion" id="supp-63"><div class="conclusion-head"><h3>补充结论 63：全微分与线性主部</h3><a class="back-to-loc" href="conclusions.html#loc-63">返回目录</a></div><div class="conclusion-body">
+
+<div class="para"><span class="math">\(f\)</span> 在 <span class="math">\((x_0,y_0)\)</span> 处可微的充分必要条件是：</div>
+<div class="display-math">\[\textcolor{#166970}{{\displaystyle \lim_{(\Delta x,\Delta y)\to(0,0)}}\,\frac{[f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0)]-[f_x(x_0,y_0)\Delta x+f_y(x_0,y_0)\Delta y]}{\sqrt{(\Delta x)^2+(\Delta y)^2}}=0}\]</div>
+<div class="para">这个充分必要条件也可以改写为类似于一元函数微分学的线性主部的形式，即</div>
+<div class="display-math">\[\textcolor{#166970}{f(x,y)-f(x_0,y_0)=A(x-x_0)+B(y-y_0)+o(\rho),\ \text{其中 }\rho=\sqrt{(x-x_0)^2+(y-y_0)^2}}\]</div>
+<div class="para">相比这个极限式而言，第二种写法比较容易记忆.</div>
+<div class="para">这里的 <span class="math">\(A,B\)</span> 均为常数，实际上对应的就是 <span class="math">\(f_x(x_0,y_0)\)</span>，<span class="math">\(f_y(x_0,y_0)\)</span>.</div>
+
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">全微分</span><span class="math">\(\dm{\lim_{(x,y)\to(0,0)}\frac{f(x,y)-f(0,0)}{\sqrt{x^2+y^2}}=0}\)</span> 是函数 <span class="math">\(f(x,y)\)</span> 在 <span class="math">\((0,0)\)</span> 可微的<u class="underline"><span class="space"></span></u>条件.</div></div>
+<div class="answer"><span class="answer-pill">答案</span> 充分不必要</div>
+<div class="para supp-solution"><span class="solution-pill solution-pill-static">解析</span> 由已知极限，我们可以知道 <span class="math">\(f(x,y)-f(0,0)=o(\rho)\)</span>，此时 <span class="math">\(A=B=0\)</span>，因此若满足这个极限，<span class="math">\(f\)</span> 在原点处必然可微；但反过来，若 <span class="math">\(f\)</span> 在原点处可微，不一定必有 <span class="math">\(A=B=0\)</span>.</div>
+<div class="para">反之，若 <span class="math">\(\dm{\lim\limits_{(x,y)\to(0,0)}\frac{f(x,y)-f(0,0)}{\sqrt{x^2+y^2}}=a\neq0}\)</span>，即 <span class="math">\(f(x,y)-f(0,0)=a\rho+o(\rho)\)</span>，此时若满足这个极限，我们也只能推出 <span class="math">\(f\)</span> 在原点处必然不可微，因为这个式子中不含 <span class="math">\(Ax+By\)</span>；但反过来不一定. 比如 <span class="math">\(f(x,y)=|x|\)</span> 在原点不可微，可 <span class="math">\(\dfrac{|x|}{\sqrt{x^2+y^2}}\)</span> 沿两个坐标轴的极限不同.</div>
+<div class="para">因此，<span class="math">\(\dm{\lim\limits_{(x,y)\to(0,0)}\frac{f(x,y)-f(0,0)}{\sqrt{x^2+y^2}}=a\neq0}\)</span> 是 <span class="math">\(f\)</span> 在原点处不可微的<span class="gsqred">充分不必要</span>条件.</div>
+<div class="example"><span class="question-number example-pill">例 02</span><div class="example-body"><span class="exam-tag">偏导数连续·证明题</span>设 <span class="math">\(f_x(x_0,y_0)\)</span> 存在，<span class="math">\(f_y(x,y)\)</span> 在点 <span class="math">\((x_0,y_0)\)</span> 处连续，证明：<span class="math">\(f(x,y)\)</span> 在 <span class="math">\((x_0,y_0)\)</span> 处可微.</div></div>
+<div class="para">这个结论实际上告诉了大家，不一定关于 <span class="math">\(x,y\)</span> 的偏导数都连续才能推可微，实际上条件可以<span class="gsqred">放宽</span>为：其中一个偏导数存在，另一个偏导数连续就可以推可微.</div>
+<div class="para">要证明这个结论，根据<a class="supp-ref" href="xiti7-3.html#supp-63">补充结论 63</a> 中的可微判据，实际上就需要证</div>
+<div class="display-math">\[\textcolor{#166970}{\Delta z=f_x(x_0,y_0)\Delta x+f_y(x_0,y_0)\Delta y+o(\rho)}\]</div>
+<div class="para">上式的 <span class="math">\(\mathrm{LHS}\)</span> 称为全增量，即 <span class="math">\(\Delta z=f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0)\)</span>；而 <span class="math">\(f_x\Delta x\)</span> 之属称为偏增量. 现在我们的目标是找到一个办法沟通二元的全增量和一元的偏增量的桥梁，这样才方便与偏导数联系，于是我们可以这样进行配凑：</div>
+<div class="display-math">\[\Delta z=\textcolor{#166970}{f(x_0+\Delta x,y_0+\Delta y)-f(x_0+\Delta x,y_0)+}\textcolor{#166970}{f(x_0+\Delta x,y_0)-f(x_0,y_0)}\]</div>
+<div class="para">由 Lagrange 中值定理，<span class="math">\(\exists\theta\in(0,1)\)</span>，s.t.</div>
+<div class="display-math">\[\textcolor{#166970}{f(x_0+\Delta x,y_0+\Delta y)-f(x_0+\Delta x,y_0)=f_y(x_0+\Delta x,y_0+\theta\Delta y)\Delta y}\]</div>
+<div class="para">又 <span class="math">\(f_x(x_0,y_0)\)</span> 存在，由偏导数定义，有</div>
+<div class="display-math">\[f_x(x_0,y_0)=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x,y_0)-f(x_0,y_0)}{\Delta x}\Rightarrow\textcolor{#166970}{f(x_0+\Delta x,y_0)-f(x_0,y_0)=f_x(x_0,y_0)\Delta x+\Delta x\alpha_1}\]</div>
+<div class="para">于是</div>
+<div class="display-math">\[\Delta z=f_x(x_0,y_0)\Delta x+f_y(x_0+\Delta x,y_0+\theta\Delta y)\Delta y+\Delta x\alpha_1\]</div>
+<div class="para">对比 <span class="math">\(\textcolor{#166970}{\Delta z=f_x(x_0,y_0)\Delta x+f_y(x_0,y_0)\Delta y+o(\rho)}\)</span>，其实已经很接近了，接下来我们需要说明的是 <span class="math">\(f_y(x_0+\Delta x,y_0+\theta\Delta y)\stackrel{?}{=}f_y(x_0,y_0)\)</span>，这就需要用到 <span class="math">\(f_y(x,y)\)</span> 连续的条件，即</div>
+<div class="display-math">\[\textcolor{#166970}{f_y(x_0,y_0)={\displaystyle \lim_{(\Delta x,\Delta y)\to(0,0)}}\,f_y(x_0+\Delta x,y_0+\Delta y)}\]</div>
+<div class="para">而 <span class="math">\(\Delta x,\theta\Delta y\to0\)</span>，从而 <span class="math">\(\textcolor{#166970}{f_y(x_0+\Delta x,y_0+\theta\Delta y)=f_y(x_0,y_0)+\alpha_2,\quad\alpha_2\to0}\)</span>. 进而</div>
+<div class="display-math">\[\Delta z=f_x(x_0,y_0)\Delta x+f_y(x_0,y_0)\Delta y+\Delta x\alpha_1+\Delta y\alpha_2\]</div>
+<div class="para">注意到</div>
+<div class="display-math">\[\left|\frac{\Delta x\alpha_1+\Delta y\alpha_2}{\sqrt{(\Delta x)^2+(\Delta y)^2}}\right|\leqslant\frac{|\Delta x||\alpha_1|+|\Delta y||\alpha_2|}{\sqrt{(\Delta x)^2+(\Delta y)^2}}\leqslant|\alpha_1|+|\alpha_2|\to0\]</div>
+<div class="para">因此</div>
+<div class="display-math">\[\textcolor{#166970}{\Delta z=f_x(x_0,y_0)\Delta x+f_y(x_0,y_0)\Delta y+o\Bigl(\sqrt{(\Delta x)^2+(\Delta y)^2}\Bigr)}\]</div>
+<div class="para">Q.E.D.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong>  本证明有一定难度，实际上考试很少考察多元函数微分学的证明，<span class="gsqred">考试</span>形式多以考察偏导数的计算为主，主要会在偏导的对称轮换、消元上作 trick，<span class="gsqred">几乎不会考察这么硬核的证明</span>. 但此题的结论大家可以留一个印象，如果考试的选择出了类似的概念题，你要会判断.</div></div>
+</div></aside>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content">逐项判断能否写成某个函数的全微分.</div></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 建议多培养注意力，因为后续学全微分方程需要你能够瞪出来此类形式，不然你就得用积分因子去算.</div></div>
+<div class="subflow">
+<div class="para">对于 A，看到交叉乘积要想到乘法的导数，所以 <span class="math">\(f(x,y)=xy\)</span>；</div>
+<div class="para">对于 C，相同变量都在一起，想加法的导数，所以 <span class="math">\(f(x,y)=\dfrac12(x^2+y^2)\)</span>；</div>
+<div class="para">对于 D，同上，想减法的导数，所以 <span class="math">\(f(x,y)=\dfrac12(x^2-y^2)\)</span>；</div>
+<div class="para">对于 B，其实后面看到这种形式一般要想除法的导数，但除法的导数还有分母.</div>
+</div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content">偏导数连续是比可微分析性更强的条件，所以前可推后，后不可推前.</div></div>
+
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">求下列函数的一阶偏导数.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(z=\ln(x+\sqrt{x^{2}+y^{2}})\)</span>；</div></div></li><li><div class="sub"><span id="q-3-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(z=(1+xy)^{y}\)</span>；</div></div></li><li><div class="sub"><span id="q-3-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{z=\ln\left(\sin\frac{x+a}{\sqrt{y}}\right)}\)</span>；</div></div></li><li><div class="sub"><span id="q-3-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(u=x^{yz}(x&gt;0,\,x\ne 1)\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\frac{\partial z}{\partial x}=\frac{1+\frac{x}{\sqrt{x^2+y^2}}}{x+\sqrt{x^2+y^2}}=\frac1{\sqrt{x^2+y^2}},\ \frac{\partial z}{\partial y}=\frac{\frac{y}{\sqrt{x^2+y^2}}}{x+\sqrt{x^2+y^2}}=\frac{y}{(x+\sqrt{x^2+y^2})\sqrt{x^2+y^2}}}\)</span>.</div></div>
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\frac{\partial z}{\partial x}=y^2(1+xy)^{y-1},\ \frac{\partial z}{\partial y}=\frac{\partial}{\partial y}[{\mathrm{e}}^{y\ln(1+xy)}]=(1+xy)^y\Bigl[\ln(1+xy)+\frac{xy}{1+xy}\Bigr]}\)</span>.</div></div>
+<div class="sub sub-disp"><span class="sub-label">(3)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
+\frac{\partial z}{\partial x}&amp;=\frac{1}{\sin\frac{x+a}{\sqrt y}}\cos\frac{x+a}{\sqrt y}\cdot\frac1{\sqrt y}=\frac{\cot\frac{x+a}{\sqrt y}}{\sqrt y},\\
+\frac{\partial z}{\partial y}&amp;=\frac{1}{\sin\frac{x+a}{\sqrt y}}\cos\frac{x+a}{\sqrt y}\cdot\Bigl(-\frac{x+a}{2}\Bigr)y^{-\frac32}=-\frac{x+a}{2y^{\frac32}}\cot\frac{x+a}{\sqrt y}.
+\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{\frac{\partial u}{\partial x}=yzx^{yz-1},\ \frac{\partial u}{\partial y}=\frac{\partial}{\partial y}({\mathrm{e}}^{yz\ln x})=x^{yz}z\ln x,\ \frac{\partial u}{\partial z}=\frac{\partial}{\partial z}({\mathrm{e}}^{yz\ln x})=x^{yz}y\ln x}\)</span>.</div></div>
+
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">设 <span class="math">\(\dm{u=x^{2}+(y^{2}-1)\tan\sqrt{\frac{x}{y}}}\)</span>，求 <span class="math">\(u_{x}(x,1)\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(u_x(x,1)=2x\)</span>（在定义域内，<span class="math">\(x=0\)</span> 处取右偏导数）.</div>
+<div class="para">在定义域内且 <span class="math">\(\frac{x}{y}&gt;0\)</span> 时，<span class="math">\(\dm{\frac{\partial u}{\partial x}=2x+(y^2-1)\sec^2\sqrt{\frac xy}\cdot\frac{1}{2y\sqrt{\frac{x}{y}}}}\)</span>. 令 <span class="math">\(y=1\)</span>，得 <span class="math">\({\color{#166970}u_x(x,1)=2x}\)</span>；<span class="math">\(x=0\)</span> 处的右偏导数也为 <span class="math">\(0\)</span>.</div>
+
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">设 <span class="math">\(u=(x-y)(y-z)(z-x)\)</span>，求 <span class="math">\(\dm{\frac{\partial u}{\partial x}+\frac{\partial u}{\partial y}+\frac{\partial u}{\partial z}}\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(0\)</span>.</div>
+<div class="display-math">\[\begin{aligned}[t]\frac{\partial u}{\partial x}+\frac{\partial u}{\partial y}+\frac{\partial u}{\partial z}&amp;=(y-z)(z-x)-(x-y)(y-z)-(y-z)(z-x)+(x-y)(z-x)\\&amp;\quad-(x-y)(z-x)+(x-y)(y-z)=0.\end{aligned}\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">求下列函数的全微分 <span class="math">\(\mathrm{d}u\)</span>.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-6-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(u=x^{y^{2}}\)</span>；</div></div></li><li><div class="sub"><span id="q-6-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(u=x^{yz}\)</span>；</div></div></li><li><div class="sub"><span id="q-6-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{u=\left(\frac{x}{y}\right)^{\frac{y}{z}}}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\mathrm{d}u=\frac{\partial u}{\partial x}\mathrm{d}x+\frac{\partial u}{\partial y}\mathrm{d}y=y^2x^{y^2-1}\mathrm{d}x+x^{y^2}2y\ln x\,\mathrm{d}y}\)</span>；</div></div>
+
+<div class="sub sub-disp"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
+\mathrm{d}u&amp;=\frac{\partial u}{\partial x}\mathrm{d}x+\frac{\partial u}{\partial y}\mathrm{d}y+\frac{\partial u}{\partial z}\mathrm{d}z\\
+&amp;=yzx^{yz-1}\mathrm{d}x+x^{yz}z\ln x\,\mathrm{d}y+x^{yz}y\ln x\,\mathrm{d}z\\
+&amp;=x^{yz}\Bigl(\frac{yz}{x}\mathrm{d}x+z\ln x\,\mathrm{d}y+y\ln x\,\mathrm{d}z\Bigr).
+\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\begin{aligned}[t]\mathrm{d}u&amp;=\frac{\partial u}{\partial x}\mathrm{d}x+\frac{\partial u}{\partial y}\mathrm{d}y+\frac{\partial u}{\partial z}\mathrm{d}z\\&amp;=\frac1z\Bigl(\frac xy\Bigr)^{\frac yz-1}\mathrm{d}x+{\mathrm{e}}^{\frac yz\ln\frac xy}\Bigl[\frac{\ln\frac xy}{z}+\frac yz\cdot\frac yx\cdot\Bigl(-\frac{x}{y^2}\Bigr)\Bigr]\mathrm{d}y+\Bigl(\frac xy\Bigr)^{\frac yz}\Bigl(-\frac y{z^2}\ln\frac xy\Bigr)\mathrm{d}z\\&amp;=\Bigl(\frac xy\Bigr)^{\frac yz}\Bigl[\frac{y}{xz}\mathrm{d}x+\frac1z\Bigl(\ln\frac xy-1\Bigr)\mathrm{d}y-\frac y{z^2}\ln\frac xy\,\mathrm{d}z\Bigr].\end{aligned}}\)</span></div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">求函数 <span class="math">\(\dm{f(x,y)=\frac{xy}{x^{2}-y^{2}}}\)</span> 在点 <span class="math">\((2,1)\)</span> 处的全增量和全微分，并求出当点 <span class="math">\((x,y)=(2,1)\)</span>，<span class="math">\(\Delta x=0.01\)</span>，<span class="math">\(\Delta y=0.03\)</span> 时的全微分的值.</div></header>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 要区分全微分、全增量之间的关系.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[\Delta z(2,1)=f(2+\Delta x,1+\Delta y)-f(2,1)=\frac{\Delta x+2\Delta y+\Delta x\Delta y+2}{(\Delta x)^2-(\Delta y)^2+4\Delta x-2\Delta y+3}-\frac23\text{；}\]</div>
+
+<div class="para"><span class="math">\(\dm{\mathrm{d}z(2,1)=\Bigl[\frac{-(y^3+x^2y)}{(x^2-y^2)^2}\mathrm{d}x+\frac{x^3+xy^2}{(x^2-y^2)^2}\mathrm{d}y\Bigr]_{(2,1)}=-\frac59\mathrm{d}x+\frac{10}9\mathrm{d}y}\)</span>. 当 <span class="math">\(\Delta x=0.01\)</span>，<span class="math">\(\Delta y=0.03\)</span> 时，<span class="math">\(\dm{\mathrm{d}z=\frac1{36}}\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-8"><header class="question"><a class="question-number" href="#q-8" aria-label="链接到本题">08</a><div class="question-text">计算 <span class="math">\(1.04^{2.02}\)</span> 的近似值.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(1.08\)</span>（一阶近似）.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 不考.</div></div>
+<div class="para">设 <span class="math">\(f(x,y)=x^y\)</span>，则 <span class="math">\(1.04^{2.02}=f(1.04,2.02)\)</span>，取 <span class="math">\(x=1\)</span>，<span class="math">\(y=2\)</span>，<span class="math">\(\Delta x=0.04\)</span>，<span class="math">\(\Delta y=0.02\)</span>， </div>
+
+<div class="para">所以 <span class="math">\(f(1.04,2.02)\approx f(1,2)+f_x(1,2)\Delta x+f_y(1,2)\Delta y=1.08\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-9"><header class="question"><a class="question-number" href="#q-9" aria-label="链接到本题">09</a><div class="question-text">设 <span class="math">\(z=\ln(x^{2}+y)\)</span>，求 <span class="math">\(\dm{\frac{\partial^{2}z}{\partial x^{2}}}\)</span>，<span class="math">\(\dm{\frac{\partial^{2}z}{\partial x\partial y}}\)</span> 和 <span class="math">\(\dm{\frac{\partial^{2}z}{\partial y^{2}}}\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(\displaystyle z_{xx}=\frac{2y-2x^2}{(x^2+y)^2}\)</span>，<span class="math">\(\displaystyle z_{xy}=-\frac{2x}{(x^2+y)^2}\)</span>，<span class="math">\(\displaystyle z_{yy}=-\frac1{(x^2+y)^2}\)</span>.</div>
+<div class="display-math">\[\frac{\partial z}{\partial x}=\frac{2x}{x^2+y},\ \frac{\partial z}{\partial y}=\frac{1}{x^2+y}.\ \frac{\partial^2 z}{\partial x^2}=\frac{\partial}{\partial x}\Bigl(\frac{\partial z}{\partial x}\Bigr)=\frac{2(x^2+y)-2x\cdot2x}{(x^2+y)^2}=\frac{2y-2x^2}{(x^2+y)^2}\text{；}\]</div>
+
+<div class="para"><span class="math">\(\dm{\frac{\partial^2 z}{\partial x\partial y}=\frac{\partial}{\partial y}\Bigl(\frac{\partial z}{\partial x}\Bigr)=-\frac{2x}{(x^2+y)^2};\quad\frac{\partial^2 z}{\partial y^2}=\frac{\partial}{\partial y}\Bigl(\frac{\partial z}{\partial y}\Bigr)=-\frac{1}{(x^2+y)^2}}\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-10"><header class="question"><a class="question-number" href="#q-10" aria-label="链接到本题">10</a><div class="question-text">设 <span class="math">\(\dm{z=\arctan\frac{x+y}{1-xy}}\)</span>，求 <span class="math">\(\dm{\frac{\partial^{2}z}{\partial x\partial y}}\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(0\)</span>.</div>
+<div class="display-math">\[\frac{\partial z}{\partial x}=\frac{1}{1+\bigl(\frac{x+y}{1-xy}\bigr)^2}\cdot\frac{(1-xy)-(x+y)(-y)}{(1-xy)^2}=\frac{1+y^2}{(1-xy)^2+(x+y)^2}=\frac{1}{1+x^2}.\]</div>
+
+<div class="para">从而 <span class="math">\(\dfrac{\partial^2 z}{\partial x\partial y}=0\)</span>. 注意到 <span class="math">\(x,y\)</span> 是对称轮换的，所以实际上也有 <span class="math">\(\dfrac{\partial z}{\partial y}=\dfrac{1}{1+y^2}\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-11"><header class="question"><a class="question-number" href="#q-11" aria-label="链接到本题">11</a><div class="question-text">设 <span class="math">\(\dm{u=z\arctan\frac{x}{y}}\)</span>，验证 <span class="math">\(\dm{\frac{\partial^{2}u}{\partial x^{2}}+\frac{\partial^{2}u}{\partial y^{2}}+\frac{\partial^{2}u}{\partial z^{2}}=0}\)</span>.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这实际上是 Laplace 方程.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[\frac{\partial^2 u}{\partial x^2}=\frac{\partial}{\partial x}\Bigl(z\cdot\frac{\frac1y}{1+\bigl(\frac xy\bigr)^2}\Bigr)=\frac{\partial}{\partial x}\Bigl(\frac{yz}{x^2+y^2}\Bigr)=-\frac{2xyz}{(x^2+y^2)^2}\text{；}\]</div>
+
+<div class="para"><span class="math">\(\dm{\frac{\partial^2 u}{\partial y^2}=\frac{\partial}{\partial y}\Bigl(z\cdot\frac{-\frac x{y^2}}{1+\bigl(\frac xy\bigr)^2}\Bigr)=\frac{\partial}{\partial y}\Bigl(-\frac{xz}{x^2+y^2}\Bigr)=\frac{2xyz}{(x^2+y^2)^2}}\)</span>；</div>
+<div class="para"><span class="math">\(\dm{\frac{\partial^2 u}{\partial z^2}=\frac{\partial}{\partial z}\Bigl(\arctan\frac xy\Bigr)=0}\)</span>. 所以 <span class="math">\(\dm{\frac{\partial^2 u}{\partial x^2}+\frac{\partial^2 u}{\partial y^2}+\frac{\partial^2 u}{\partial z^2}=0}\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-12"><header class="question"><a class="question-number" href="#q-12" aria-label="链接到本题">12</a><div class="question-text">设 <span class="math">\(r=\sqrt{x^{2}+y^{2}+z^{2}}\)</span>，验证 <span class="math">\(\dm{\frac{\partial^{2}r}{\partial x^{2}}+\frac{\partial^{2}r}{\partial y^{2}}+\frac{\partial^{2}r}{\partial z^{2}}=\frac{2}{r}}\)</span>.</div></header>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 要充分利用变量的对称轮换性减少不必要的计算.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[\frac{\partial r}{\partial x}=\frac{x}{\sqrt{x^2+y^2+z^2}}=\frac xr,\ \frac{\partial^2 r}{\partial x^2}=\frac{r-x\frac{\partial r}{\partial x}}{r^2}=\frac{r^2-x^2}{r^3}\text{；}\]</div>
+
+<div class="para">由于 <span class="math">\(r(x,y,z)\)</span> 中，<span class="math">\(x,y,z\)</span> 是对称轮换的，因此有</div>
+<div class="display-math">\[\frac{\partial^2 r}{\partial y^2}=\frac{r^2-y^2}{r^3},\quad\frac{\partial^2 r}{\partial z^2}=\frac{r^2-z^2}{r^3}.\]</div>
+<div class="para">所以</div>
+<div class="display-math">\[\frac{\partial^2 r}{\partial x^2}+\frac{\partial^2 r}{\partial y^2}+\frac{\partial^2 r}{\partial z^2}=\frac{2r^2}{r^3}=\frac2r.\]</div>
+
+
+</div></details></article><article class="exercise" id="q-13"><header class="question"><a class="question-number" href="#q-13" aria-label="链接到本题">13</a><div class="question-text">曲线 <span class="math">\(\dm{\begin{cases}z=\sqrt{1+x^{2}+y^{2}},\\ x=1\end{cases}}\)</span> 在点 <span class="math">\((1,1,\sqrt{3})\)</span> 处的切线与 <span class="math">\(y\)</span> 轴的正向所成的角度.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(\dfrac{\pi}{6}\)</span>.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 偏导数的几何意义和导数意义是一样的，都是切线与该轴正向夹角的正切值.</div></div>
+<div class="display-math">\[\left.\frac{\partial z}{\partial y}\right|_{(1,1)}=\frac{y}{\sqrt{1+x^2+y^2}}\Big|_{(1,1)}=\tan\theta=\frac1{\sqrt3}\Rightarrow\theta=\frac\pi6.\]</div>
+
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+
+<article class="exercise" id="q-14"><header class="question"><a class="question-number" href="#q-14" aria-label="链接到本题">14</a><div class="question-text">设函数 <span class="math">\(z=|x|+\sin xy\)</span>，试研究该函数在原点 <span class="math">\((0,0)\)</span> 处的可微性.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> 在原点不可微.</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 注意逆否命题的逻辑表达就行了.</div></div>
+<div class="display-math">\[f_x^+(0,0)=\lim_{x\to0^+}\frac{f(x,0)-f(0,0)}{x-0}=\lim_{x\to0^+}\frac xx=1;\ f_x^-(0,0)=\lim_{x\to0^-}\frac{f(x,0)-f(0,0)}{x-0}=\lim_{x\to0^-}\frac{-x}{x}=-1.\]</div>
+
+<div class="para">从而 <span class="math">\(f_x(0,0)\)</span> 不存在.</div>
+<div class="para">由于 <span class="math">\(f\)</span> 在 <span class="math">\((0,0)\)</span> 可微能够推出 <span class="math">\(x\)</span> 方向<span class="gsqred">和</span> <span class="math">\(y\)</span> 方向上的偏导数在 <span class="math">\((0,0)\)</span> 处<span class="gsqred">存在</span>，那么由其<span class="gsqred">逆否命题</span>可知，若 <span class="math">\(x\)</span> 方向<span class="gsqred">或</span> <span class="math">\(y\)</span> 方向上的偏导数在 <span class="math">\((0,0)\)</span> 处<span class="gsqred">不存在</span>，则 <span class="math">\(f\)</span> 在 <span class="math">\((0,0)\)</span> 不可微.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-15"><header class="question"><a class="question-number" href="#q-15" aria-label="链接到本题">15</a><div class="question-text">设函数 <span class="math">\(f(x,y)=|x-y|\varphi(x,y)\)</span>，其中 <span class="math">\(\varphi(x,y)\)</span> 连续，试研究 <span class="math">\(f(x,y)\)</span> 在原点 <span class="math">\((0,0)\)</span> 的可微性.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> 在原点可微当且仅当 <span class="math">\(\varphi(0,0)=0\)</span>.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 需要用到可微的定义，挺不错的一道题.</div></div>
+<div class="display-math">\[f_x^+(0,0)=\lim_{x\to0^+}\frac{f(x,0)-f(0,0)}{x}=\lim_{x\to0^+}\frac{x\varphi(x,0)}{x}=\lim_{x\to0^+}\varphi(x,0)=\varphi(0,0)\text{；}\]</div>
+
+<div class="para"><span class="math">\(\dm{f_x^-(0,0)=\lim_{x\to0^-}\frac{f(x,0)-f(0,0)}{x}=\lim_{x\to0^-}\frac{-x\varphi(x,0)}{x}=-\lim_{x\to0^-}\varphi(x,0)=-\varphi(0,0)}\)</span>.</div>
+<div class="para">同理，<span class="math">\(\dm{f_y^+(0,0)=\lim_{y\to0^+}\varphi(0,y)=\varphi(0,0)}\)</span>，<span class="math">\(\dm{f_y^-(0,0)=-\lim_{x\to0^-}\varphi(0,y)=-\varphi(0,0)}\)</span>.</div>
+<div class="para">若 <span class="math">\(f_x^+(0,0)\neq f_x^-(0,0)\)</span>，即 <span class="math">\(\varphi(0,0)\neq0\)</span>，则一定不可微；</div>
+<div class="para">若 <span class="math">\(\varphi(0,0)=0\)</span>，则 <span class="math">\(f_x(0,0)=f_y(0,0)=0\)</span>. 由可微的定义，</div>
+<div class="display-math">\[\begin{aligned}\lim_{(x,y)\to(0,0)}\frac{f(x,y)-f(0,0)-f_x(0,0)x-f_y(0,0)y}{\sqrt{x^2+y^2}}&amp;=\lim_{(x,y)\to(0,0)}\frac{|x-y|\varphi(x,y)}{\sqrt{x^2+y^2}}\\&amp;\xlongequal{\text{极坐标}}\lim_{r\to0^+}|\cos\theta-\sin\theta|\varphi(r\cos\theta,r\sin\theta)\\&amp;=0.\end{aligned}\]</div>
+<div class="para">所以此时 <span class="math">\(f\)</span> 在原点处可微.</div>
+<div class="para">综上，当 <span class="math">\(\varphi(0,0)=0\)</span> 时，<span class="math">\(f\)</span> 在原点处可微；当 <span class="math">\(\varphi(0,0)\neq0\)</span> 时，<span class="math">\(f\)</span> 在原点处不可微.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-16"><header class="question"><a class="question-number" href="#q-16" aria-label="链接到本题">16</a><div class="question-text">证明题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-16-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(z=\ln\sqrt{(x-a)^{2}+(y-b)^{2}}\)</span>（<span class="math">\(a,b\)</span> 均为常数），求证：<span class="math">\(\dm{\frac{\partial^{2}z}{\partial x^{2}}+\frac{\partial^{2}z}{\partial y^{2}}=0}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-16-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(z=f(x^{2}+y^{2})\)</span>，<span class="math">\(f\)</span> 是可微函数，求证：<span class="math">\(\dm{y\frac{\partial z}{\partial x}-x\frac{\partial z}{\partial y}=0}\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 本题通过一些小 trick 可以简化计算.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(z=\dfrac12\ln[(x-a)^2+(y-b)^2]\)</span>. <span class="math">\(\dm{\frac{\partial z}{\partial x}=\frac12\cdot\frac{2(x-a)}{(x-a)^2+(y-b)^2}=\frac{x-a}{(x-a)^2+(y-b)^2}}\)</span>，</div></div>
+
+<div class="subflow">
+<div class="para">注意到 <span class="math">\((x-a)^2+(y-b)^2={\mathrm{e}}^{2z}\)</span>，从而 <span class="math">\(\dfrac{\partial z}{\partial x}=\dfrac{x-a}{{\mathrm{e}}^{2z}}\)</span>，进而</div>
+<div class="display-math">\[\frac{\partial^2 z}{\partial x^2}=\frac{{\mathrm{e}}^{2z}-2(x-a){\mathrm{e}}^{2z}\cdot\frac{\partial z}{\partial x}}{{\mathrm{e}}^{4z}}=\frac{1-2(x-a)\cdot\frac{\partial z}{\partial x}}{{\mathrm{e}}^{2z}}.\]</div>
+<div class="para">同理可得，<span class="math">\(\dm{\frac{\partial z}{\partial y}=\frac12\cdot\frac{2(y-b)}{(x-a)^2+(y-b)^2}=\frac{y-b}{(x-a)^2+(y-b)^2}=\frac{y-b}{{\mathrm{e}}^{2z}}}\)</span>，从而</div>
+<div class="display-math">\[\frac{\partial^2 z}{\partial y^2}=\frac{1-2(y-b)\cdot\frac{\partial z}{\partial y}}{{\mathrm{e}}^{2z}}.\]</div>
+<div class="para">所以</div>
+<div class="display-math">\[\begin{aligned}\frac{\partial^2 z}{\partial x^2}+\frac{\partial^2 z}{\partial y^2}&amp;=\frac{1-2(x-a)\cdot\frac{\partial z}{\partial x}}{{\mathrm{e}}^{2z}}+\frac{1-2(y-b)\cdot\frac{\partial z}{\partial y}}{{\mathrm{e}}^{2z}}\\&amp;=\frac{2}{{\mathrm{e}}^{2z}}\Bigl[1-(x-a)\frac{\partial z}{\partial x}-(y-b)\frac{\partial z}{\partial y}\Bigr]\end{aligned}\]</div>
+<div class="para">而</div>
+<div class="display-math">\[1-(x-a)\frac{\partial z}{\partial x}-(y-b)\frac{\partial z}{\partial y}=1-\frac{(x-a)^2+(y-b)^2}{{\mathrm{e}}^{2z}}=1-\frac{{\mathrm{e}}^{2z}}{{\mathrm{e}}^{2z}}=0,\]</div>
+<div class="para">故</div>
+<div class="display-math">\[\frac{\partial^2 z}{\partial x^2}+\frac{\partial^2 z}{\partial y^2}=0.\]</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 当然，你不作这个小 trick，硬算也是可以的，就是计算量会大一些.</div></div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\frac{\partial z}{\partial x}=2xf&#x27;,\quad\frac{\partial z}{\partial y}=2yf&#x27;,\quad y\frac{\partial z}{\partial x}-x\frac{\partial z}{\partial y}=0}\)</span>.</div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-17"><header class="question"><a class="question-number" href="#q-17" aria-label="链接到本题">17</a><div class="question-text">设 <span class="math">\(\dm{f(x,y)=\begin{cases}\frac{2xy}{x^{2}+y^{2}}, &amp; x^{2}+y^{2}\ne 0,\\ 0, &amp; x^{2}+y^{2}=0.\end{cases}}\)</span></div></header>
+<ol class="part-grid"><li><div class="sub"><span class="sub-label">(1)</span><div class="sub-content">证明：<span class="math">\(f(x,y)\)</span> 在点 <span class="math">\((0,0)\)</span> 处可偏导，但不连续；</div></div></li><li><div class="sub"><span class="sub-label">(2)</span><div class="sub-content">问 <span class="math">\(f(x,y)\)</span> 在点 <span class="math">\((0,0)\)</span> 处是否可微.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{f_x(0,0)=\lim_{x\to0}\frac{f(x,0)-f(0,0)}{x}=\lim_{x\to0}\frac{\frac{2x\cdot0}{x^2+0^2}}{x}=0;\ f_y(0,0)=\lim_{y\to0}\frac{f(0,y)-f(0,0)}{y}=\lim_{x\to0}\frac{\frac{2\cdot0\cdot y}{0^2+y^2}}{y}=0}\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para">从而 <span class="math">\(f\)</span> 在 <span class="math">\((0,0)\)</span> 处偏导数存在.</div>
+<div class="para"><span class="math">\(\dm{\lim_{(x,y)\to(0,0)}f(x,y)=\lim_{r\to0^+}\frac{2r^2\cos\theta\sin\theta}{r^2}=2\cos\theta\sin\theta}\)</span> 不存在，所以 <span class="math">\(f\)</span> 在 <span class="math">\((0,0)\)</span> 处不连续.</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\begin{aligned}[t]\lim_{(x,y)\to(0,0)}\frac{f(x,y)-f(0,0)-f_x(0,0)x-f_y(0,0)y}{\sqrt{x^2+y^2}}&amp;=\lim_{(x,y)\to(0,0)}\frac{2xy}{(x^2+y^2)^{\frac32}}\\&amp;=\lim_{r\to0^+}\frac{2r^2\cos\theta\sin\theta}{r^3}=2\lim_{r\to0^+}\frac{\cos\theta\sin\theta}{r}.\end{aligned}}\)</span></div></div>
+<div class="subflow">
+<div class="para">上述极限不存在，因此 <span class="math">\(f\)</span> 在 <span class="math">\((0,0)\)</span> 处不可微.</div>
+</div>
+
+</div></details></article><nav class="adjacent"><a href="xiti7-2.html">← 上一节</a><a href="xiti7-4.html">下一节 →</a></nav></div></main>
+  </div>
+<script src="../math.js" data-math-mode="reader"></script><script src="../dock.js"></script></body>
+</html>

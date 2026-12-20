@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 4-5 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="../../../../reader.css">
+  <script defer src="reader.js"></script>
+<link rel="stylesheet" href="../reader-stage.css"><link rel="stylesheet" href="/calculus-exercise-solutions/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pdf-view/pdf-view.js?v=e94d60a381"></script></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter"><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter" open><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html" aria-current="page">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 4 章 一元函数积分学及其应用</p><h1>习题 4-5</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 4 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">本节进一步介绍了几种类型的不定积分的积法，主要讲述了有理函数的积分以及如何将满足条件的积分化为有理函数的积分. <span class="gsqred">对于这些积分类型教材已经归纳总结得十分完善，建议大家好好熟读课本.</span></div></div></section>
+<div class="indentpara">有理函数积分这里稍微麻烦一些的地方就是分式的裂项，教材介绍了分式裂项的形式，以及如何用待定系数法、极限法、赋值法(包括赋复数)求系数. 教材对于裂项形式的阐述有些太严谨了，大家啃起来可能稍费力，这里直接给大家说省流版：</div>
+<div class="indentpara">首先介绍有理函数、真分式和假分式的概念. 有理函数是一个分式，分子分母都是多项式函数. 类比我们小学就学过的真分数和假分数的概念，<span class="gsqred">真分式就是分子最高次数低于分母的有理函数；假分式就是分子最高次数等于或高于分母的有理函数.</span>对于有理函数的拆解，<span class="gsqred">如果是假分式，我们需要先用长除法拆成多项式和真分式，然后再对真分式裂项.</span></div>
+<div class="indentpara">需要裂项的真分式一般形如</div>
+<div class="display-math">\[\frac{r(x)}{(x-A)^p(x^2+Mx+N)^q}\]</div>
+<div class="indentpara">这里<span class="gsqred">分母必须因式分解完全</span>，即在实数范围内不能再因式分解.</div>
+<div class="indentpara">对于上述的真分式，需要拆解成</div>
+<div class="display-math">\[\frac{a_1}{x-A}+\frac{a_2}{(x-A)^2}+\cdots+\frac{a_p}{(x-A)^p}+\frac{b_1x+c_1}{x^2+Mx+N}+\frac{b_2x+c_2}{(x^2+Mx+N)^2}+\cdots+\frac{b_qx+c_q}{(x^2+Mx+N)^q}\]</div>
+<div class="indentpara">这里的 <span class="math">\(a_k,b_k,c_k\)</span> 是我们要求的待定系数，可以通过前面提到的方法求出.</div>
+<div class="indentpara">不过，待定系数法还是太麻烦了，希望大家不到万不得已不要用，<span class="gsqred">建议大家把下面要介绍的留数法、极限法、赋值法结合起来用.</span></div>
+<br>
+<aside class="conclusion" id="supp-37"><div class="conclusion-head"><h3>补充结论 37：留数法求有理函数的待定系数</h3><a class="back-to-loc" href="conclusions.html#loc-37">返回目录</a></div><div class="conclusion-body">
+<div class="para">我们直接以具体例子讲解怎么使用留数法快速确定待定系数.</div>
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">教材例 5.4</span><span class="math">\(\dm{R(x)=\dfrac{x^4+x^3+3x^2-1}{(x^2+1)^2(x-1)}}\)</span></div></div>
+<div class="para">注意到分子最高为 4 次，分母最高为 5 次，是真分式，所以它可以拆成如下形式：</div>
+<div class="display-math">\[\frac{x^4+x^3+3x^2-1}{(x^2+1)^2(x-1)}=\frac{a_1}{x-1}+\frac{b_1x+c_1}{x^2+1}+\frac{b_2x+c_2}{(x^2+1)^2}\]</div>
+<div class="para">接下来我们先求 <span class="math">\(a_1\)</span>. 等式两边同乘 <span class="math">\((x-1)\)</span>，得到</div>
+<div class="display-math">\[\frac{x^4+x^3+3x^2-1}{(x^2+1)^2}=a_1+\frac{b_1x+c_1}{x^2+1}(x-1)+\frac{b_2x+c_2}{(x^2+1)^2}(x-1)\]</div>
+<div class="para">此时如果我们令 <span class="math">\(x=1\)</span>，右边就只剩 <span class="math">\(a_1\)</span> 了，左边直接就是 <span class="math">\(a_1\)</span> 的值，所以很快就可以得到</div>
+<div class="display-math">\[a_1=\frac{1^4+1^3+3\cdot1^2-1}{(1^2+1)^2}=1.\]</div>
+<div class="para">熟练了以后，<span class="gsqred">可以直接把 <span class="math">\(\mathrm{LHS}\)</span> 的 <span class="math">\(x-1\)</span> 挡上，再令 <span class="math">\(x=1\)</span></span>即可直接算出 <span class="math">\(a_1\)</span> 的值.</div>
+<div class="para">同理，如果要求 <span class="math">\(b_2,c_2\)</span>，等式两边同乘 <span class="math">\((x^2+1)^2\)</span>，得到</div>
+<div class="display-math">\[\frac{x^4+x^3+3x^2-1}{x-1}=\frac{a_1}{x-1}(x^2+1)^2+(b_1x+c_1)(x^2+1)+b_2x+c_2\]</div>
+<div class="para">此时令 <span class="math">\(x=i\)</span>，<span class="math">\(\mathrm{RHS}=b_2i+c_2\)</span>，<span class="math">\(\mathrm{LHS}=\dfrac{i^4+i^3+3i^2-1}{i-1}=\dfrac{-i-3}{i-1}\xlongequal{\text{有理化}}1+2i\)</span>.</div>
+<div class="para">此时两侧复数相等，则实部虚部对应相等，进而就有 <span class="math">\(b_2=2\)</span>，<span class="math">\(c_2=1\)</span>.</div>
+<div class="para">有的同学要问了，为啥刚才不乘以 <span class="math">\((x^2+1)\)</span> 求 <span class="math">\(b_1,c_1\)</span>？这是因为如果这样就会出现</div>
+<div class="display-math">\[\frac{x^4+x^3+3x^2-1}{(x^2+1)(x-1)}=\frac{1}{x-1}(x^2+1)+b_1x+c_1+\frac{2x+1}{x^2+1}\]</div>
+<div class="para">直接令 <span class="math">\(x=i\)</span> 分母会无意义，那么此时就可以用<span class="gsqred">赋值法</span>求 <span class="math">\(c_1\)</span>，令 <span class="math">\(x=0\)</span>，则可以得到 <span class="math">\(1=-1+c_1+1\Rightarrow c_1=1\)</span>.</div>
+<div class="para">最后求 <span class="math">\(b_1\)</span>，可以用<span class="gsqred">极限法</span>，在上述等式两边除以 <span class="math">\(x\)</span>，得到</div>
+<div class="display-math">\[\frac{x^4+x^3+3x^2-1}{x(x^2+1)(x-1)}=\frac{1}{x(x-1)}(x^2+1)+b_1+\frac{c_1}{x}+\frac{2x+1}{x(x^2+1)}\]</div>
+<div class="para">令 <span class="math">\(x\to\infty\)</span>，抓大头就可以得到 <span class="math">\(1=b_1+1\Rightarrow b_1=0\)</span>.</div>
+<div class="para">综上，<span class="math">\(\dm{\dfrac{x^4+x^3+3x^2-1}{(x^2+1)^2(x-1)}=\dfrac{1}{x-1}+\dfrac{1}{x^2+1}+\dfrac{2x+1}{(x^2+1)^2}}\)</span>.</div>
+<div class="para">总的来说，<span class="gsqred">结合使用留数法、赋值法和极限法</span>会比单纯用待定系数法快很多，但前提是大家要掌握方法的思路以及基本的抓大头方法.</div>
+<div class="para">接下来的习题中我不会详细写明这些有理函数是怎么裂项的，只给出裂项的结果，相信大家已经学会怎么裂项了.<span class="gsqgrayA">(再说了考试真出有理函数积分你不写裂项过程他又不会扣你分，你就说你是当代拉马努金注意力惊人式子都是我一眼瞪出来的不就好了)</span></div>
+</div></aside>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">求下列不定积分.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x^{3}}{x-1}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x^{5}+x^{4}-8}{x^{3}-x}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{2x+3}{x^{2}+3x-10}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{x^{3}+1}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x}{(x+1)(x+2)(x+3)}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x^{2}+1}{(x+1)^{2}(x-1)}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{x(x^{2}+1)}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s8" data-study-anchor="" class="sub-label">(8)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{x^{4}+1}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s9" data-study-anchor="" class="sub-label">(9)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x-2}{(2x^{2}+2x+1)^{2}}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s10" data-study-anchor="" class="sub-label">(10)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{x}{x^{3}-3x+2}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s11" data-study-anchor="" class="sub-label">(11)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{5-3\cos x}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s12" data-study-anchor="" class="sub-label">(12)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{2+\sin^{2}x}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s13" data-study-anchor="" class="sub-label">(13)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{1+\tan x}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s14" data-study-anchor="" class="sub-label">(14)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{2+\sin x}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s15" data-study-anchor="" class="sub-label">(15)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{1+\sin x+\cos x}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s16" data-study-anchor="" class="sub-label">(16)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{2\sin x-\cos x+5}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s17" data-study-anchor="" class="sub-label">(17)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{\cos^{4}x}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s18" data-study-anchor="" class="sub-label">(18)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{\sin^{3}x\cos^{5}x}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s19" data-study-anchor="" class="sub-label">(19)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{\sqrt{x}+\sqrt[3]{x}}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s20" data-study-anchor="" class="sub-label">(20)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{1}{\sqrt{x}\,(1+\sqrt[4]{x})^{3}}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s21" data-study-anchor="" class="sub-label">(21)</span><div class="sub-content"><span class="math">\(\dm{\int\sqrt{\frac{1-x}{1+x}}\cdot\frac{1}{x}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s22" data-study-anchor="" class="sub-label">(22)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\mathrm{d}x}{\sqrt[3]{(x+1)^{2}(x-1)^{4}}}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s23" data-study-anchor="" class="sub-label">(23)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\cos x-\sin x}{\cos x+2\sin x}\,\mathrm{d}x}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">这是假分式，先用长除法拆解成多项式和真分式后再裂项.</div></div>
+
+<div class="subflow">
+<div class="display-math left-disp">\[\mathrm{HS}=\int\Bigl(x^2+x+1+\frac{1}{x-1}\Bigr)\mathrm{d}x=\frac{x^3}{3}+\frac{x^2}{2}+x+\ln|x-1|+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=\int\Bigl(x^2+x+1+\frac{8}{x}-\frac{3}{x-1}-\frac{4}{x+1}\Bigr)\mathrm{d}x\\&amp;=\frac{x^3}{3}+\frac{x^2}{2}+x+8\ln|x|-3\ln|x-1|-4\ln|x+1|+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\frac{\mathrm{d}(x^2+3x-10)}{x^2+3x-10}=\ln|x^2+3x-10|+C.\)</span></div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">注意到 <span class="math">\(x=-1\)</span> 是 <span class="math">\(1+x^3=0\)</span> 的一根，所以 <span class="math">\(1+x^3=(x+1)(Ax^2+Bx+C)\)</span>，剩下的那个因式可以通过长除法、立方和公式或待定系数来解决.</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;=\int\frac{1}{(x+1)(x^2-x+1)}\mathrm{d}x=\int\Bigl[\frac{1}{3(x+1)}-\frac{x-2}{3(x^2-x+1)}\Bigr]\mathrm{d}x=\frac{1}{3}\ln|x+1|-\frac{1}{3}\int\frac{x-2}{x^2-x+1}\mathrm{d}x\\&amp;=\frac{1}{3}\ln|x+1|-\frac{1}{6}\int\frac{\mathrm{d}(x^2-x+1)}{x^2-x+1}\mathrm{d}x+\frac{1}{2}\int\frac{\mathrm{d}x}{\bigl(x-\frac{1}{2}\bigr)^2+\bigl(\frac{\sqrt{3}}{2}\bigr)^2}\\&amp;=\frac{1}{3}\ln|x+1|-\frac{1}{6}\ln(x^2-x+1)+\frac{\sqrt{3}}{3}\arctan\frac{2x-1}{\sqrt{3}}+C.\end{aligned}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\Bigl[-\frac{1}{2(x+1)}+\frac{2}{x+2}-\frac{3}{2(x+3)}\Bigr]\mathrm{d}x=-\frac{1}{2}\ln|x+1|+2\ln|x+2|-\frac{3}{2}\ln|x+3|+C.\)</span></div></div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\Bigl[-\frac{1}{(x+1)^2}+\frac{1}{2(x+1)}+\frac{1}{2(x-1)}\Bigr]\mathrm{d}x=\frac{1}{x+1}+\frac{1}{2}\ln|x+1|+\frac{1}{2}\ln|x-1|+C.\)</span></div></div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\Bigl(\frac{1}{x}-\frac{x}{x^2+1}\Bigr)\mathrm{d}x=\ln|x|-\frac{1}{2}\int\frac{\mathrm{d}x^2}{x^2+1}=\ln|x|-\frac{1}{2}\ln|x^2+1|+C.\)</span></div></div>
+<div class="sub"><span class="sub-label">(8)</span><div class="sub-content">下面用组合积分法和其他方法计算.</div></div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这题是老钓鱼题了，绝对是积分小白杀手，看着挺简单的被积函数其实积起来很难，不过放心，考试不会考这种题. 没记错的话这应该是课上组合积分法的例题.</div></div>
+<div class="subflow">
+<div class="method">法一：组合积分法</div>
+<div class="para">组合积分法的思想是通过两个与原积分结构相似的、且容易计算的积分的加减运算，避免了直接计算原积分. 对于组合积分的构造经验和技巧性比较强，需要大家自己悟，一般而言是构造共轭式、对偶式等.</div>
+<div class="display-math">\[I_1\coloneqq \int\frac{1+x^2}{1+x^4}\mathrm{d}x\,,\ I_2\coloneqq \int\frac{x^2-1}{1+x^4}\mathrm{d}x\,,\ I_1-I_2=2\int\frac{1}{1+x^4}\mathrm{d}x.\]</div>
+<div class="display-math">\[\begin{gathered}
+I_1=\int\frac{1+x^2}{1+x^4}\mathrm{d}x=\int\frac{1+\frac{1}{x^2}}{x^2+\frac{1}{x^2}}\mathrm{d}x=\int\frac{\mathrm{d}\bigl(x-\frac{1}{x}\bigr)}{\bigl(x-\frac{1}{x}\bigr)^2+2}=\frac{1}{\sqrt{2}}\arctan\frac{x-\frac{1}{x}}{\sqrt{2}}+C_1;\\
+I_2=\int\frac{x^2-1}{1+x^4}\mathrm{d}x=\int\frac{1-\frac{1}{x^2}}{x^2+\frac{1}{x^2}}\mathrm{d}x=\int\frac{\mathrm{d}\bigl(x+\frac{1}{x}\bigr)}{\bigl(x+\frac{1}{x}\bigr)^2-2}=\frac{1}{\sqrt{2}}\ln\Bigl|\frac{x+\frac{1}{x}-\sqrt{2}}{x+\frac{1}{x}+\sqrt{2}}\Bigr|+C_2;\\
+\text{所以}\int\frac{\mathrm{d}x}{1+x^4}=\frac{I_1-I_2}{2}=\frac{\sqrt{2}}{4}\arctan\frac{x-\frac{1}{x}}{\sqrt{2}}-\frac{\sqrt{2}}{8}\ln\Bigl|\frac{x+\frac{1}{x}-\sqrt{2}}{x+\frac{1}{x}+\sqrt{2}}\Bigr|+C.
+\end{gathered}\]</div>
+<div class="method">法二：有理函数积分</div>
+<div class="para">正常来说 <span class="math">\(1+x^4\)</span> 已经无法继续因式分解下去了，不过为了裂项也可以 en 分解出来.</div>
+<div class="para">利用欧拉公式，不难注意到 <span class="math">\(1+x^{2n}=0\)</span> 的 <span class="math">\(2n\)</span> 个根为</div>
+<div class="display-math">\[x_k={\mathrm{e}}^{i\frac{2k-1}{2n}\pi}=\cos\frac{2k-1}{2n}\pi+i\sin\frac{2k-1}{2n}\pi,\ k=1,2,\cdots,2n.\]</div>
+<div class="para">显然有 <span class="math">\(|x_k|=1\)</span>，<span class="math">\(x_k^{2n}={\mathrm{e}}^{i(2k-1)\pi}=\cos(2k-1)\pi=-1\)</span>.</div>
+<div class="display-math">\[x_k=x_{2n-k+1},\ x_k\cdot\overline{x}_k=1,\ x_k+\overline{x}_k=2\cos\frac{2k-1}{2n}\pi.\]</div>
+<div class="para">经过上述推导，我们实际上可以求出更一般的 <span class="math">\(\dm{\int\frac{1}{1+x^n}\mathrm{d}x}\)</span>.</div>
+<div class="para">回到本题，这属于上述积分的一个简单情形.</div>
+<div class="para">由此我们可以得到 <span class="math">\(1+x^4=0\)</span> 的两对共轭复根：</div>
+<div class="display-math">\[x_1+x_4=-\sqrt{2},\ x_1x_4=1;\ x_2+x_3=\sqrt{2},\ x_2x_3=1.\]</div>
+<div class="para">所以 <span class="math">\(1+x^4=\bigl(x^2-\sqrt{2}x+1\bigr)\bigl(x^2+\sqrt{2}x+1\bigr)\)</span>.</div>
+<div class="para">这样就可以用有理函数裂项的方法来积分了，于是</div>
+<div class="display-math">\[\frac{1}{1+x^4}=\frac{ax+b}{x^2+\sqrt{2}x+1}+\frac{mx+n}{x^2-\sqrt{2}x+1}\]</div>
+<div class="para">前面讲过怎么确定待定系数了，这里直接给出裂项结果</div>
+<div class="display-math">\[\frac{1}{1+x^4}=\frac{\frac{1}{2\sqrt{2}}x+\frac{1}{2}}{x^2+\sqrt{2}x+1}+\frac{-\frac{1}{2\sqrt{2}}x+\frac{1}{2}}{x^2-\sqrt{2}x+1}.\]</div>
+<div class="para">进而</div>
+<div class="display-math left-disp">\[\begin{aligned}\int\frac{\mathrm{d}x}{1+x^4}&amp;=\frac{1}{2\sqrt{2}}\int\frac{x+\sqrt{2}}{x^2+\sqrt{2}x+1}\mathrm{d}x-\frac{1}{2\sqrt{2}}\int\frac{x-\sqrt{2}}{x^2-\sqrt{2}x+1}\mathrm{d}x\\&amp;=\frac{1}{4\sqrt{2}}\int\frac{2x+\sqrt{2}+\sqrt{2}}{x^2+\sqrt{2}x+1}\mathrm{d}x-\frac{1}{4\sqrt{2}}\int\frac{2x-\sqrt{2}-\sqrt{2}}{x^2-\sqrt{2}x+1}\mathrm{d}x\\&amp;=\frac{1}{4\sqrt{2}}\int\frac{\mathrm{d}(x^2+\sqrt{2}x+1)}{x^2+\sqrt{2}x+1}+\frac{1}{4}\int\frac{\mathrm{d}x}{\bigl(x+\frac{1}{\sqrt{2}}\bigr)^2+\bigl(\frac{1}{\sqrt{2}}\bigr)^2}\\&amp;-\frac{1}{4\sqrt{2}}\int\frac{\mathrm{d}(x^2-\sqrt{2}x+1)}{x^2-\sqrt{2}x+1}+\frac{1}{4}\int\frac{\mathrm{d}x}{\bigl(x-\frac{1}{\sqrt{2}}\bigr)^2+\bigl(\frac{1}{\sqrt{2}}\bigr)^2}\\&amp;=\frac{1}{4\sqrt{2}}\ln\frac{x^2+\sqrt{2}x+1}{x^2-\sqrt{2}x+1}+\frac{1}{2\sqrt{2}}\arctan(\sqrt{2}x+1)+\frac{1}{2\sqrt{2}}\arctan(\sqrt{2}x-1)+C.\end{aligned}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(9)</span><div class="sub-content"><span class="math">\(\dm{\begin{aligned}[t]\mathrm{HS}&amp;=\int\frac{\frac{1}{4}(4x+2)-\frac{5}{2}}{(2x^2+2x+1)^2}\mathrm{d}x=\frac{1}{4}\int\frac{\mathrm{d}(2x^2+2x+1)}{(2x^2+2x+1)^2}-\frac{5}{2}\int\frac{\mathrm{d}x}{(2x^2+2x+1)^2}\\&amp;=-\frac{1}{4(2x^2+2x+1)}-\frac{5}{2}\int\frac{\mathrm{d}x}{(2x^2+2x+1)^2}\end{aligned}}\)</span></div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\begin{aligned}\int\frac{\mathrm{d}x}{(2x^2+2x+1)^2}&amp;=\frac{1}{4}\int\frac{\mathrm{d}x}{\bigl(x^2+x+\frac{1}{2}\bigr)^2}=\frac{1}{4}\int\frac{\mathrm{d}\bigl(x+\frac{1}{2}\bigr)}{\Bigl[\bigl(x+\frac{1}{2}\bigr)^2+\frac{1}{4}\Bigr]^2}\\&amp;\xlongequal{\text{令 }u=x+\frac{1}{2}}\frac{1}{4}\int\frac{\mathrm{d}u}{\bigl(u^2+\frac{1}{4}\bigr)^2}\\&amp;\xlongequal{\text{令 }u=\frac{1}{2}\tan t}\frac{1}{4}\int\frac{\mathrm{d}\bigl(\frac{1}{2}\tan t\bigr)}{\Bigl[\frac{1}{4}(\tan^2t+1)\Bigr]^2}=2\int\cos^2t\mathrm{d}t=\int(1+\cos2t)\mathrm{d}t\\&amp;=t+\sin t\cos t+C_1=\arctan2u+\frac{2u}{4u^2+1}+C_1=\arctan(2x+1)+\frac{2x+1}{4\bigl(x+\frac{1}{2}\bigr)^2+1}+C_1.\end{aligned}\]</div>
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;=-\frac{1}{4(2x^2+2x+1)}-\frac{5}{2}\int\frac{\mathrm{d}x}{(2x^2+2x+1)^2}\\&amp;=-\frac{1}{4(2x^2+2x+1)}-\frac{5}{2}\Bigl[\arctan(2x+1)+\frac{2x+1}{4\bigl(x+\frac{1}{2}\bigr)^2+1}+C_1\Bigr]\\&amp;=-\frac{5x+3}{2(2x^2+2x+1)}-\frac{5}{2}\arctan(2x+1)+C.\end{aligned}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(10)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=\int\Bigl[\frac{-\frac{2}{9}}{(x+2)}+\frac{\frac{2}{9}x+\frac{1}{9}}{(x-1)^2}\Bigr]\mathrm{d}x=-\frac{2}{9}\ln|x+2|+\frac{1}{9}\int\frac{2x+1}{x^2-2x+1}\mathrm{d}x\\&amp;=-\frac{2}{9}\ln|x+2|+\frac{1}{9}\int\frac{\mathrm{d}(x^2-2x+1)}{x^2-2x+1}+\frac{1}{3}\int\frac{1}{(x-1)^2}\mathrm{d}x\\&amp;=-\frac{2}{9}\ln|x+2|+\frac{2}{9}\ln|x-1|-\frac{1}{3(x-1)}+C=\frac{2}{9}\ln\Bigl|\frac{x-1}{x+2}\Bigr|-\frac{1}{3(x-1)}+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(11)</span><div class="sub-content">令 <span class="math">\(t=\tan\dfrac{x}{2}\)</span>，<span class="math">\(\cos x=\dfrac{1-t^2}{1+t^2}\)</span>，<span class="math">\(x=2\arctan t\)</span>，<span class="math">\(\mathrm{d}x=\dfrac{2}{1+t^2}\mathrm{d}t\)</span>.</div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;=\int\frac{1}{5-3\cdot\frac{1-t^2}{1+t^2}}\cdot\frac{2}{1+t^2}\mathrm{d}t=\int\frac{\mathrm{d}t}{1+4t^2}\\&amp;=\frac{1}{2}\int\frac{\mathrm{d}(2t)}{1+(2t)^2}=\frac{1}{2}\arctan2t+C=\frac{1}{2}\arctan\Bigl(2\tan\frac{x}{2}\Bigr)+C.\end{aligned}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(12)</span><div class="sub-content"><strong class="gsqmethodinline">法一：三角恒等变形</strong></div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;=\int\frac{\sec^2x}{2\sec^2x+\tan^2x}\mathrm{d}x=\int\frac{\mathrm{d}\tan x}{3\tan^2x+2}\\&amp;=\frac{1}{\sqrt{3}}\int\frac{\mathrm{d}\bigl(\sqrt{3}\tan x\bigr)}{\bigl(\sqrt{3}\tan x\bigr)^2+\bigl(\sqrt{2}\bigr)^2}=\frac{1}{\sqrt{6}}\arctan\frac{\sqrt{3}\tan x}{\sqrt{2}}+C.\end{aligned}\]</div>
+<div class="method">法二：<span class="math">\(R(-\cos x,-\sin x)=R(\cos x,\sin x)\)</span>，<span class="math">\(t=\tan x\)</span>.</div>
+<div class="para">令 <span class="math">\(t=\tan x\)</span>，<span class="math">\(\sin x=\dfrac{t}{\sqrt{1+t^2}}\)</span>，<span class="math">\(\mathrm{d}x=\dfrac{1}{1+t^2}\mathrm{d}t\)</span>.</div>
+<div class="display-math left-disp">\[\mathrm{HS}=\int\frac{1}{2+\frac{t^2}{1+t^2}}\cdot\frac{1}{1+t^2}\mathrm{d}t=\int\frac{1}{2+3t^2}\mathrm{d}t=\frac{1}{\sqrt{6}}\arctan\frac{\sqrt{3}t}{\sqrt{2}}+C=\frac{1}{\sqrt{6}}\arctan\frac{\sqrt{3}\tan x}{\sqrt{2}}+C.\]</div>
+<div class="method">法三：先降幂，再令 <span class="math">\(t=\tan x\)</span>，和法二是一样的；如果上来直接万能公式替换则会麻烦一些.</div>
+</div>
+<div class="sub sub-disp"><span class="sub-label">(13)</span><div class="sub-content"><div class="display-math left-disp">\[\displaystyle \mathrm{HS}=\int\frac{\cos x}{\cos x+\sin x}\mathrm{d}x.\]</div></div></div>
+<div class="subflow"><div class="para">这就化为了教材例 5.8 下面归纳的题型.</div></div>
+<div class="subflow">
+<div class="para">设</div>
+<div class="display-math">\[\cos x=A(\cos x+\sin x)+B(\cos x+\sin x)&#x27;=(A+B)\cos x+(A-B)\sin x\]</div>
+<div class="para">解得 <span class="math">\(A=B=\dfrac{1}{2}\)</span>，所以</div>
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;=\int\frac{\cos x}{\cos x+\sin x}\mathrm{d}x=\frac{1}{2}\int\frac{\cos x+\sin x}{\cos x+\sin x}\mathrm{d}x+\frac{1}{2}\int\frac{\mathrm{d}(\cos x+\sin x)}{\cos x+\sin x}\mathrm{d}x\\&amp;=\frac{x}{2}+\frac{1}{2}\ln|\cos x+\sin x|+C.\end{aligned}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(14)</span><div class="sub-content"><strong class="gsqmethodinline">法一：三角恒等变形</strong></div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;=\int\frac{\mathrm{d}x}{2+2\sin\frac{x}{2}\cos\frac{x}{2}}=\int\frac{\mathrm{d}\bigl(\frac{x}{2}\bigr)}{\sin^2\frac{x}{2}\bigl(\csc^2\frac{x}{2}+\cot\frac{x}{2}\bigr)}=-\int\frac{\mathrm{d}\cot\frac{x}{2}}{\cot^2\frac{x}{2}+\cot\frac{x}{2}+1}\\&amp;=-\int\frac{\mathrm{d}\bigl(\cot\frac{x}{2}+1\bigr)}{\bigl(\cot\frac{x}{2}+\frac{1}{2}\bigr)^2+\bigl(\frac{\sqrt{3}}{2}\bigr)^2}=-\frac{2}{\sqrt{3}}\arctan\frac{2\cot\frac{x}{2}+1}{\sqrt{3}}+C.\end{aligned}\]</div>
+<div class="method">法二：万能公式</div>
+<div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;\xlongequal{\text{令 }t=\tan\frac{x}{2}}\int\frac{1}{2+\frac{2t}{1+t^2}}\cdot\frac{2}{1+t^2}\mathrm{d}t=\int\frac{\mathrm{d}t}{t^2+t+1}=\int\frac{\mathrm{d}t}{\bigl(t+\frac{1}{2}\bigr)^2+\bigl(\frac{\sqrt{3}}{2}\bigr)^2}\\&amp;\quad=\frac{2}{\sqrt{3}}\arctan\frac{2t+1}{\sqrt{3}}+C=\frac{2}{\sqrt{3}}\arctan\frac{2\tan\frac{x}{2}+1}{\sqrt{3}}+C.\end{aligned}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(15)</span><div class="sub-content"><strong class="gsqmethodinline">法一：三角恒等变形</strong></div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;=\int\frac{\mathrm{d}x}{\cos^2\frac{x}{2}+\sin^2\frac{x}{2}+2\sin\frac{x}{2}\cos\frac{x}{2}+\cos^2\frac{x}{2}-\sin^2\frac{x}{2}}=\frac{1}{2}\int\frac{\mathrm{d}x}{\cos\frac{x}{2}\bigl(\sin\frac{x}{2}+\cos\frac{x}{2}\bigr)}\\&amp;=\frac{1}{2}\int\frac{\sec^2\frac{x}{2}}{\tan\frac{x}{2}+1}\mathrm{d}x=\int\frac{\mathrm{d}\tan\frac{x}{2}}{\tan\frac{x}{2}+1}=\ln\Bigl|\tan\frac{x}{2}+1\Bigr|+C.\end{aligned}\]</div>
+<div class="method">法二：万能公式</div>
+<div class="para">令 <span class="math">\(t=\tan\dfrac{x}{2}\)</span>，<span class="math">\(\sin x=\dfrac{2t}{1+t^2}\)</span>，<span class="math">\(\cos x=\dfrac{1-t^2}{1+t^2}\)</span>，<span class="math">\(x=2\arctan t\)</span>，<span class="math">\(\mathrm{d}x=\dfrac{2}{1+t^2}\mathrm{d}t\)</span>.</div>
+<div class="display-math left-disp">\[\mathrm{HS}=\int\frac{1}{1+\frac{2t}{1+t^2}+\frac{1-t^2}{1+t^2}}\cdot\frac{2}{1+t^2}\mathrm{d}t=\int\frac{\mathrm{d}t}{t+1}=\ln|t+1|+C=\ln\Bigl|\tan\frac{x}{2}+1\Bigr|+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(16)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=\int\frac{\mathrm{d}x}{4\sin\frac{x}{2}\cos\frac{x}{2}+2\sin^2\frac{x}{2}+4}=\int\frac{\sec^2\frac{x}{2}}{4\tan\frac{x}{2}+2\tan^2\frac{x}{2}+4\sec^2\frac{x}{2}}\mathrm{d}x\\&amp;=\int\frac{\mathrm{d}\tan\frac{x}{2}}{2\tan\frac{x}{2}+3\tan^2\frac{x}{2}+2}=\frac{1}{3}\int\frac{\mathrm{d}\tan\frac{x}{2}}{\bigl(\tan\frac{x}{2}+\frac{1}{3}\bigr)^2+\frac{5}{9}}\\&amp;=\frac{1}{\sqrt{5}}\arctan\frac{\tan\frac{x}{2}+\frac{1}{3}}{\frac{\sqrt{5}}{3}}+C=\frac{1}{\sqrt{5}}\arctan\frac{3\tan\frac{x}{2}+1}{\sqrt{5}}+C.\end{aligned}\]</div></div></div>
+<div class="para">用万能公式也行，本质上与上述方法的二倍角一致.</div>
+<div class="sub"><span class="sub-label">(17)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\int\sec^4x\mathrm{d}x=\int\sec^2x\cdot\sec^2x\mathrm{d}x=\int(\tan^2x+1)\mathrm{d}\tan x=\frac{\tan^3x}{3}+\tan x+C\)</span></div></div>
+<div class="subflow">
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 用万能公式或者 <span class="math">\(R(-\cos x,-\sin x)=R(\cos x,\sin x)\)</span>，<span class="math">\(t=\tan x\)</span> 也可以做(可以试先降次再代换)，但还是希望大家熟练运用 <span class="math">\(\sec^2=1+\tan^2\)</span>.</div></div>
+</div>
+<div class="sub"><span class="sub-label">(18)</span><div class="sub-content"><strong class="gsqmethodinline">法一：</strong></div></div>
+<div class="subflow">
+<div class="display-math left-disp">\[\begin{aligned}\mathrm{HS}&amp;=\int\frac{(\sin^2x+\cos^2x)^3}{\sin^3x\cos^3x}\cdot\frac{1}{\cos^2x}\mathrm{d}x=\int\frac{(\sin^2x+\cos^2x)^3}{\sin^3x\cos^3x}\mathrm{d}\tan x\xlongequal{\text{令 }t=\tan x}\int\frac{(t^2+1)^3}{t^3}\mathrm{d}t\\&amp;=\int\Bigl(t^3+3t+\frac{3}{t}+\frac{1}{t^3}\Bigr)\mathrm{d}t=\frac{t^4}{4}+\frac{3}{2}t^2+3\ln|t|-\frac{1}{2t^2}+C\\&amp;=\frac{1}{4}\tan^4x+\frac{3}{2}\tan^2x+3\ln|\tan x|-\frac12\cot^2x+C.\end{aligned}\]</div>
+<div class="method">法二：</div>
+<div class="para">本题属于 <span class="math">\(\dm{\int\frac{\mathrm{d}x}{\sin^mx\cos^nx}}\)</span> 问题，直接用万能公式很麻烦，也可参考教材例 5.9 的做法.</div>
+<div class="display-math left-disp">\[\mathrm{HS}=\int\frac{\sin^2x+\cos^2x}{\sin^3x\cos^5x}\mathrm{d}x=\int\frac{\mathrm{d}x}{\sin x\cos^5x}+\int\frac{\mathrm{d}x}{\sin^3x\cos^3x}=\int\frac{\sin^2x+\cos^2x}{\sin x\cos^5x}\mathrm{d}x+8\int\csc^32x\mathrm{d}x\]</div>
+<div class="display-math">\[\begin{gathered}
+\begin{aligned}\int\frac{\sin^2x+\cos^2x}{\sin x\cos^5x}\mathrm{d}x&amp;=\int\frac{\sin x}{\cos^5x}\mathrm{d}x+\int\frac{\mathrm{d}x}{\sin x\cos^3x}=-\int\frac{\mathrm{d}\cos x}{\cos^5x}+\int\frac{\sin^2x+\cos^2x}{\sin x\cos^3x}\mathrm{d}x\\&amp;=\frac{1}{4}\sec^4x+\int\frac{\sin x}{\cos^3x}\mathrm{d}x+\int\frac{\mathrm{d}x}{\sin x\cos x}=\frac{1}{4}\sec^4x-\int\frac{\mathrm{d}\cos x}{\cos^3x}+2\int\csc2x\mathrm{d}x\\&amp;=\frac{1}{4}\sec^4x+\frac{1}{2}\sec^2x+\ln|\tan x|+C_1.\end{aligned}\\
+\begin{aligned}\mathrm{HS}&amp;=\int\csc^22x\cdot\csc2x\mathrm{d}x=\int(1+\cot^22x)\cdot\csc2x\mathrm{d}x=\int\csc2x\mathrm{d}x+\int\cot^22x\cdot\csc2x\mathrm{d}x\\&amp;=\frac{1}{2}\ln|\tan x|-\frac{1}{2}\int\cot2x\mathrm{d}\csc2x=\frac{1}{2}\ln|\tan x|-\frac{1}{2}\cot2x\csc2x-\int\csc^32x\mathrm{d}x.\end{aligned}\\
+\Rightarrow2\int\csc^32x\mathrm{d}x=\frac{1}{2}\ln|\tan x|-\frac{1}{2}\cot2x\csc2x\Rightarrow\int\csc^32x\mathrm{d}x=\frac{1}{4}\ln|\tan x|-\frac{1}{4}\cot2x\csc2x+C_2.\\
+\text{综上，}\ \mathrm{HS}=\int\frac{\sin^2x+\cos^2x}{\sin x\cos^5x}\mathrm{d}x+8\int\csc^32x\mathrm{d}x=\frac{1}{4}\sec^4x+\frac{1}{2}\sec^2x+3\ln|\tan x|-2\cot2x\csc2x+C.
+\end{gathered}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(19)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;\xlongequal{\text{令 }t=\sqrt[6]{x}}\int\frac{\mathrm{d}t^6}{t^3+t^2}=6\int\frac{t^5}{t^3+t^2}\mathrm{d}t=6\int\frac{t^3}{t+1}\mathrm{d}t=6\int\Bigl(t^2-t+\frac{t}{t+1}\Bigr)\mathrm{d}t\\&amp;=6\Bigl(\frac{t^3}{3}-\frac{t^2}{2}+\int\frac{t+1-1}{t+1}\mathrm{d}t\Bigr)=2t^3-3t^2+6t-6\ln|t+1|+C\\&amp;=2\sqrt{x}-3\sqrt[3]{x}+6\sqrt[6]{x}-6\ln\bigl(\sqrt[6]{x}+1\bigr)+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(20)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;\xlongequal{\text{令 }t=\sqrt[4]{x}}\int\frac{4t^3}{t^2(1+t)^3}\mathrm{d}t=4\int\frac{t}{(1+t)^3}\mathrm{d}t=4\Bigl[\int\frac{\mathrm{d}t}{(1+t)^2}-\int\frac{\mathrm{d}t}{(1+t)^3}\Bigr]\\&amp;=4\Bigl[\frac{1}{2(1+t)^2}-\frac{1}{1+t}\Bigr]+C=-\frac{2\bigl(1+2\sqrt[4]{x}\bigr)}{\bigl(1+\sqrt[4]{x}\bigr)^2}+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(21)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;\xlongequal{\text{令 }t=\sqrt{\frac{1-x}{1+x}}}\int t\cdot\frac{1+t^2}{1-t^2}\mathrm{d}\Bigl(\frac{1-t^2}{1+t^2}\Bigr)=-\int\frac{4t^2}{(1-t^2)(1+t^2)}\mathrm{d}t=\int\Bigl(\frac{2}{1+t^2}-\frac{2}{1-t^2}\Bigr)\mathrm{d}t\\&amp;=2\arctan t-\ln\Bigl|\frac{1+t}{1-t}\Bigr|+C=2\arctan\sqrt{\frac{1-x}{1+x}}-\ln\Bigl|\frac{\sqrt{1-x}+\sqrt{1+x}}{\sqrt{1-x}-\sqrt{1+x}}\Bigr|+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(22)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=\int\frac{1}{x^2-1}\sqrt[3]{\frac{x+1}{x-1}}\mathrm{d}x\xlongequal{\text{令 }t=\sqrt[3]{\frac{x+1}{x-1}}}\int\frac{t}{\bigl(\frac{t^3+1}{t^3-1}\bigr)^2-1}\cdot\frac{-6t^2}{(t^3-1)^2}\mathrm{d}t\\&amp;=-\frac{3}{2}\int\mathrm{d}t=-\frac{3}{2}t+C=-\frac{3}{2}\sqrt[3]{\frac{x+1}{x-1}}+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(23)</span><div class="sub-content">本题属于教材例 5.8 归纳的题型.</div></div>
+<div class="subflow">
+<div class="display-math">\[\cos x-\sin x=A(\cos x+2\sin x)+B(\cos x+2\sin x)&#x27;=(A+2B)\cos x+(2A-B)\sin x\]</div>
+<div class="display-math">\[\Rightarrow\begin{cases}A+2B=1\\2A-B=-1\end{cases}\Rightarrow\begin{cases}A=-\frac{1}{5}\\B=\frac{3}{5}\end{cases}\Rightarrow\cos x-\sin x=-\frac{1}{5}(\cos x+2\sin x)+\frac{3}{5}(\cos x+2\sin x)&#x27;\]</div>
+<div class="display-math left-disp">\[\mathrm{HS}=-\frac{1}{5}\int\frac{\cos x+2\sin x}{\cos x+2\sin x}\mathrm{d}x+\frac{3}{5}\int\frac{\mathrm{d}(\cos x+2\sin x)}{\cos x+2\sin x}=-\frac{1}{5}x+\frac{3}{5}\ln|\cos x+2\sin x|+C.\]</div>
+</div>
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+
+<article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">求下列不定积分.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{2\cos x+3\sin x}{\cos x-2\sin x}\,\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-2-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\sqrt{x}}{1-\sqrt[3]{x}}\,\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\int\frac{\sqrt{1+\ln x}}{x\ln x}\,\mathrm{d}x}\)</span>；  <span class="math">\({}^{*}\)</span><span id="q-2-s4" data-study-anchor="" data-study-inline="">(4)</span><span class="math">\(\dm{\int\frac{x^{11}}{x^{8}+4x^{4}+5}\,\mathrm{d}x}\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这几个题也太水了，为啥要放在 B 组里？</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">和 1(23)重复了，思路完全一样.</div></div>
+
+<div class="subflow">
+<div class="display-math left-disp">\[\mathrm{HS}=-\frac{4}{5}\int\mathrm{d}x-\frac{7}{5}\int\frac{\mathrm{d}(\cos x-2\sin x)}{\cos x-2\sin x}=-\frac{4}{5}x-\frac{7}{5}\ln|\cos x-2\sin x|+C.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;\xlongequal{\text{令 }t=x^{\frac{1}{6}}}\int\frac{t^3}{1-t^2}\cdot6t^5\mathrm{d}t=6\int\Bigl[-t^6-t^4-t^2-1+\frac{1}{2(1+t)}-\frac{1}{2(t-1)}\Bigr]\mathrm{d}t\\&amp;=-\frac{6}{7}t^7-\frac{6}{5}t^5-2t^3-6t+3\ln|1+t|-3\ln|t-1|+C\\&amp;=-\frac{6}{7}x^{\frac{7}{6}}-\frac{6}{5}x^{\frac{5}{6}}-2x^{\frac{1}{2}}-6x^{\frac{1}{6}}+3\ln\Bigl|\frac{1+x^{\frac{1}{6}}}{1-x^{\frac{1}{6}}}\Bigr|+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=\int\frac{\sqrt{1+\ln x}}{\ln x}\mathrm{d}\ln x\xlongequal{\text{令 }t=\ln x}\int\frac{\sqrt{1+t}}{t}\mathrm{d}t\xlongequal{\text{令 }u=\sqrt{1+t}}2\int\frac{u^2}{u^2-1}\mathrm{d}u=2\int\frac{u^2-1+1}{u^2-1}\mathrm{d}u\\&amp;=2u+2\int\frac{\mathrm{d}u}{u^2-1}=2u+\ln\Bigl|\frac{u-1}{u+1}\Bigr|+C=2\sqrt{1+\ln x}+\ln\Bigl|\frac{\sqrt{1+\ln x}-1}{\sqrt{1+\ln x}+1}\Bigr|+C.\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;\xlongequal{\text{令 }u=x^4}\frac{1}{4}\int\frac{u^2}{u^2+4u+5}\mathrm{d}u=\frac{1}{4}\int\Bigl[1-2\cdot\frac{2u+4}{u^2+4u+5}+3\cdot\frac{1}{(u+2)^2+1}\Bigr]\mathrm{d}u\\&amp;=\frac{1}{4}\bigl[u-2\ln(u^2+4u+5)+3\arctan(u+2)\bigr]+C\\&amp;=\frac{1}{4}\bigl[x^4-2\ln(x^8+4x^4+5)+3\arctan(x^4+2)\bigr]+C.\end{aligned}\]</div></div></div>
+
+
+
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">设 <span class="math">\(F(x)\)</span> 是 <span class="math">\(f(x)\)</span> 的一个原函数，<span class="math">\(F(1)=\frac{\sqrt{2}}{4}\pi\)</span>，若当 <span class="math">\(x&gt;0\)</span> 时，有 <span class="math">\(\dm{f(x)F(x)=\frac{\arctan\sqrt{x}}{\sqrt{x}(1+x)}}\)</span>，求 <span class="math">\(f(x)\)</span>.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 颇有考研风格，适合当考试题.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">注意到 <span class="math">\(\mathrm{d}F(x)=f(x)\mathrm{d}x\)</span>，并且已知等式的右侧可以积出来，所以两边积分，有</div>
+
+
+<div class="display-math">\[\int f(x)F(x)\mathrm{d}x=\int\frac{\arctan\sqrt{x}}{\sqrt{x}(1+x)}\mathrm{d}x,\]</div>
+<div class="display-math">\[\mathrm{LHS}=\int F(x)\mathrm{d}F(x)=F^2(x)-\int F(x)f(x)\mathrm{d}x\Rightarrow\int F(x)f(x)\mathrm{d}x=\frac{1}{2}F^2(x).\]</div>
+<div class="display-math">\[\mathrm{RHS}\xlongequal{\text{令 }t=\sqrt{x}}2\int\frac{\arctan t}{1+t^2}\mathrm{d}t\xlongequal{\text{令 }t=\tan u}2\int u\mathrm{d}u=u^2+C_1=\arctan^2\sqrt{x}+C_1.\]</div>
+<div class="para">所以 <span class="math">\(\dfrac{1}{2}F^2(x)=\arctan^2\sqrt{x}+C_1\Rightarrow F^2(x)=2\arctan^2\sqrt{x}+C\)</span>.</div>
+<div class="para">由 <span class="math">\(F(1)=\dfrac{\sqrt{2}}{4}\pi\)</span>，可以解得 <span class="math">\(C=0\)</span>. <span class="math">\(F^2(x)=2\arctan^2\sqrt{x}\Rightarrow F(x)=\sqrt{2}\arctan\sqrt{x}\)</span>.</div>
+<div class="para">故 <span class="math">\(f(x)=F&#x27;(x)=\dfrac{1}{\sqrt{2x}(1+x)}\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="exam-4"><header class="question"><a class="question-number" href="#exam-4" aria-label="链接到本题"><span class="math">\(^{*}\)</span>4</a><div class="question-text">设 <span class="math">\(y=y(x)\)</span> 是由 <span class="math">\(y^{2}(x-y)=x^{2}\)</span> 所确定的隐函数，求 <span class="math">\(\dm{\int\frac{1}{y^{2}}\,\mathrm{d}x}\)</span>.</div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 颇有竞赛风格.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para"><strong class="gsqmethodinline">法一：使用参数方程，转化为对参数 <span class="math">\(t\)</span> 的积分(计算量小，但不好想).</strong></div>
+
+<div class="para">小结论：若曲线 <span class="math">\(f(x,y)=0\)</span> 的自交点为 <span class="math">\((a,b)\)</span>，则可以作换元 <span class="math">\(y=t(x-a)+b\)</span>.</div>
+
+<div class="para">令 <span class="math">\(y=tx\)</span>，则我们可以用参数方程来表达该曲线，进而求解不定积分.</div>
+<div class="para">代入原始方程，得到曲线的参数方程为 <span class="math">\(\begin{cases}x=\frac{1}{t^2(1-t)}\\y=\frac{1}{t(1-t)}\end{cases}\)</span>. 所以 <span class="math">\(\mathrm{d}x=\dfrac{3t-2}{t^3(1-t)^2}\mathrm{d}t\)</span>.</div>
+<div class="display-math">\[\int\frac{1}{y^2}\mathrm{d}x=\int t^2(1-t)^2\cdot\frac{3t-2}{t^3(1-t)^2}\mathrm{d}t=\int\Bigl(3-\frac{2}{t}\Bigr)\mathrm{d}t=3t-2\ln|t|+C=\frac{3y}{x}-2\ln\Bigl|\frac{y}{x}\Bigr|+C.\]</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 顺便提一句，不知道大家还记不记得 <strong class="textbf">2024-2025</strong> 第一次管院高数月考的第 <strong class="textbf">22</strong> 题，实际上就需要作这个换元，但考虑到大家才入学，不给换元太绝情了，所以就设置了 2 问做铺垫.</div></div>
+<div class="method">法二：转化为极坐标方程(通法，但计算量大，仅提供一种思路)</div>
+<div class="para">参数方程的换元需要我们求出自交点，这种往往很难观察到，自交点的计算也稍为复杂，所以用极坐标是一种通法，最后我们只需要把积分化为对 <span class="math">\(\theta\)</span> 的积分即可. 下面只提供一种思路，就不计算了.</div>
+<div class="para">通过代换 <span class="math">\(x=r\cos\theta\)</span>，<span class="math">\(y=r\sin\theta\)</span>，我们可以从题干的直角坐标系下的曲线方程中解出</div>
+<div class="display-math left-disp">\[r=r(\theta)=\frac{\cos^2\theta}{\sin^2\theta(\cos\theta-\sin\theta)}.\]</div>
+<div class="para">进而就有 <span class="math">\(\begin{cases}x=r(\theta)\cos\theta,\\y=r(\theta)\sin\theta,\end{cases}\)</span> 所以 <span class="math">\(\mathrm{d}x=\bigl[r&#x27;(\theta)\cos\theta-r(\theta)\sin\theta\bigr]\,\mathrm{d}\theta\)</span>.</div>
+<div class="para">所以原积分化为</div>
+<div class="display-math left-disp">\[\begin{aligned}
+\int\frac{\mathrm{d}x}{y^2}
+&amp;=\int\frac{r&#x27;(\theta)\cos\theta-r(\theta)\sin\theta}{r^2(\theta)\sin^2\theta}\,\mathrm{d}\theta\\
+&amp;=-\int\frac{\cos\theta}{\sin^2\theta}\,\mathrm{d}\Bigl(\frac{1}{r(\theta)}\Bigr)-\int\frac{\mathrm{d}\theta}{r(\theta)\sin\theta}.
+\end{aligned}\]</div>
+<div class="para">第一项可以分部积分，</div>
+<div class="display-math left-disp">\[\begin{aligned}
+\int\frac{\cos\theta}{\sin^2\theta}\,\mathrm{d}\Bigl(\frac{1}{r(\theta)}\Bigr)
+&amp;=\frac{\cos\theta}{r(\theta)\sin^2\theta}+\int\frac{\sin^2\theta+2\cos^2\theta}{r(\theta)\sin^3\theta}\,\mathrm{d}\theta\\
+&amp;=\frac{\cos\theta-\sin\theta}{\cos\theta}+\int\frac{(\sin^2\theta+2\cos^2\theta)(\cos\theta-\sin\theta)}{\sin\theta\cos^2\theta}\,\mathrm{d}\theta.
+\end{aligned}\]</div>
+<div class="para">第二项正常算，</div>
+<div class="display-math left-disp">\[\int\frac{\mathrm{d}\theta}{r(\theta)\sin\theta}=\int\frac{\sin\theta(\cos\theta-\sin\theta)}{\cos^2\theta}\,\mathrm{d}\theta=\int(\tan\theta-\tan^2\theta)\,\mathrm{d}\theta.\]</div>
+<div class="para">解出原积分 <span class="math">\(\dm{\int\frac{\mathrm{d}x}{y^2}=f(\theta)}\)</span>，之后把式子里面的 <span class="math">\(\theta\)</span> 还原回 <span class="math">\(x,y\)</span> 就可以了.</div>
+
+</div></details></article><nav class="adjacent"><a href="xiti4-4.html">← 上一节</a><a href="xiti4-6.html">下一节 →</a></nav></div></main>
+  </div>
+<script src="../math.js" data-math-mode="reader"></script><script src="../dock.js"></script></body>
+</html>

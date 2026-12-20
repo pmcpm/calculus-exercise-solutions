@@ -977,3 +977,17 @@ td { padding: .52rem 1.05rem; border: 1px solid var(--rule); }
   .subflow, .display-math.sub-continuation { margin-left: .95em; }
   .book-paper mjx-container { font-size: 94% !important; }
 }
+
+.upright-label {font-style:normal;white-space:nowrap}
+/* The nine Riemann sums share the same column start and one overflow area. */
+#supp-33 .table-scroll:has(.circled) {container-type:inline-size;text-align:left}
+#supp-33 .table-inner:has(.circled) {min-width:100%;width:max-content}
+#supp-33 td:has(.circled) {text-align:left;vertical-align:middle;white-space:nowrap;padding:.8rem .68rem;text-indent:0}
+#supp-33 td .circled {margin-right:.45rem;vertical-align:middle}
+#supp-33 td .math {display:inline-block;vertical-align:middle;white-space:nowrap;max-width:none;overflow:visible}
+@container (max-width: 60rem) {
+ #supp-33 table:has(.circled),#supp-33 tbody:has(.circled),#supp-33 tr:has(.circled) {display:block;width:100%}
+ #supp-33 td:has(.circled){display:flex;align-items:center;gap:.24rem;min-height:4.9rem;padding:.62rem .4rem;border-bottom:0;font-size:.93em}
+ #supp-33 tr:last-child td:last-child{border-bottom:1px solid var(--rule)}
+ #supp-33 td .circled{flex:none;margin:0}
+}

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 9-2 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="../../../../reader.css">
+  <script defer src="reader.js"></script>
+<link rel="stylesheet" href="../reader-stage.css"><link rel="stylesheet" href="/calculus-exercise-solutions/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pdf-view/pdf-view.js?v=e94d60a381"></script></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter"><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter"><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter" open><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html" aria-current="page">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 9 章 曲线积分与曲面积分</p><h1>习题 9-2</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 2 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">本节学习第一型曲面积分的计算，使用的方法为<span class="gsqred">投影法</span>.</div></div></section>
+<div class="indentpara">我们以显式的积分曲面<span class="math">\(\Sigma:z=z(x,y)\)</span>为例说明第一型曲面积分<span class="math">\(\dm{\iint_\Sigma f(x,y,z)\mathrm{d}S}\)</span>的计算. 投影法的本质是通过计算曲面微元<span class="math">\(\mathrm{d}S\)</span>的形式，将第一型曲面积分化为二重积分，这里二重积分的积分域<span class="math">\(D_{xy}\)</span>就是积分曲面<span class="math">\(\Sigma\)</span>投影到<span class="math">\(xOy\)</span>的区域. 而对于<span class="math">\(\Sigma:z=z(x,y)\)</span>，我们的曲面微元的表达式为</div>
+<div class="display-math">\[\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\,\mathrm{d}x\mathrm{d}y\]</div>
+<div class="indentpara">不知道大家还记不记得上一章学到的曲面面积的计算，和那个有异曲同工之妙. 这样，我们就把第一型曲面积分化为了二重积分，即</div>
+<div class="display-math">\[\iint_\Sigma f(x,y,z)\mathrm{d}S=\iint_{D_{xy}}f(x,y,z(x,y))\sqrt{1+z_x^2+z_y^2}\,\mathrm{d}x\mathrm{d}y.\]</div>
+<div class="indentpara">那么对于其他形式的显式曲面方程，曲面微元的计算是类似的. 这里我们设积分曲面<span class="math">\(\Sigma\)</span>由显式方程<span class="math">\(x=x(y,z)\)</span>或者<span class="math">\(y=y(x,z)\)</span>给出，则</div>
+<div class="display-math">\[{\color{#166970}\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\,\mathrm{d}x\mathrm{d}y=\sqrt{1+y_x^2+y_z^2}\,\mathrm{d}z\mathrm{d}x=\sqrt{1+x_y^2+x_z^2}\,\mathrm{d}y\mathrm{d}z.}\]</div>
+<div class="indentpara">第一型曲面积分的对称性与前面我们所学的第一型曲线积分、重积分的对称性类似，大家可自行类比记忆.</div>
+
+<br>
+<aside class="conclusion" id="supp-79"><div class="conclusion-head"><h3>补充结论 79：第一型曲面积分的对称性</h3><a class="back-to-loc" href="conclusions.html#loc-79">返回目录</a></div><div class="conclusion-body">
+<div class="para">1. 若积分曲面<span class="math">\(\Sigma\)</span>关于<span class="math">\(xOy\)</span>面对称，设<span class="math">\(\Sigma_1\)</span>为<span class="math">\(\Sigma\)</span>关于<span class="math">\(xOy\)</span>面对称的上半部分，则</div>
+<div class="display-math">\[\iint_\Sigma f(x,y,z)\mathrm{d}S=\begin{cases}0,&amp;f(x,y,-z)=-f(x,y,z)\\ 2\iint_{\Sigma_1}f(x,y,z)\mathrm{d}S,&amp;f(x,y,-z)=f(x,y,z)\end{cases}\]</div>
+<div class="para">2. 若积分曲面<span class="math">\(\Sigma\)</span>关于<span class="math">\(xOz\)</span>面对称，设<span class="math">\(\Sigma_1\)</span>为<span class="math">\(\Sigma\)</span>关于<span class="math">\(xOz\)</span>面对称的另一半部分，则</div>
+<div class="display-math">\[\iint_\Sigma f(x,y,z)\mathrm{d}S=\begin{cases}0,&amp;f(x,-y,z)=-f(x,y,z)\\ 2\iint_{\Sigma_1}f(x,y,z)\mathrm{d}S,&amp;f(x,-y,z)=f(x,y,z)\end{cases}\]</div>
+<div class="para">3. 若积分曲面<span class="math">\(\Sigma\)</span>关于<span class="math">\(yOz\)</span>面对称，设<span class="math">\(\Sigma_1\)</span>为<span class="math">\(\Sigma\)</span>关于<span class="math">\(yOz\)</span>面对称的另一半部分，则</div>
+<div class="display-math">\[\iint_\Sigma f(x,y,z)\mathrm{d}S=\begin{cases}0,&amp;f(-x,y,z)=-f(x,y,z)\\ 2\iint_{\Sigma_1}f(x,y,z)\mathrm{d}S,&amp;f(-x,y,z)=f(x,y,z)\end{cases}\]</div>
+<div class="para">4. 若积分曲面<span class="math">\(\Sigma\)</span>的表达式关于<span class="math">\(x,y,z\)</span>轮换对称，则被积函数对称轮换不改变积分的值，即</div>
+<div class="display-math">\[\iint_\Sigma f(x,y,z)\mathrm{d}S=\iint_\Sigma f(y,z,x)\mathrm{d}S=\iint_\Sigma f(z,x,y)\mathrm{d}S\]</div>
+<div class="para">以上是计算第一型曲面积分时的常规方法，下面介绍一些竞赛中可能会用到的结论，各位同学可以按需查阅.</div>
+<div class="para">在研究重积分和第一型曲线积分时，我们都介绍了有关参数方程的计算方法. 例如二重积分的极坐标、三重积分的球坐标、第一型曲线积分的参数方程，那么有的同学就会好奇：“主播主播，那曲面积分有没有参数方程的计算法呢？”有的，当然包有的. 无论是对面积的第一型曲面积分，还是对坐标的第二型曲面积分，都有参数方程的计算法. 参数方程的好处就在于，只要积分曲面容易参数化，即使它难以解出显式方程，我们依然可以用参数化的方法来计算，这一点大家应该在极坐标和球坐标中体会过了.</div>
+<div class="para">那么曲面的参数方程和曲线的参数方程有所区别，<span class="gsqred">曲面的参数方程由 2 个参数组成</span>. 举个例子，我们熟悉的球坐标，固定<span class="math">\(r=1\)</span>，我们就可以得到单位球面含<span class="math">\(\varphi\)</span>，<span class="math">\(\theta\)</span>的参数方程：</div>
+<div class="display-math">\[\begin{cases}x=\cos\theta\sin\varphi\\ y=\sin\theta\sin\varphi,\quad 0\leqslant\varphi\leqslant\pi,\ 0\leqslant\theta\leqslant2\pi.\\ z=\cos\varphi\end{cases}\]</div>
+<div class="para">当然在实际应用中，我们不总是进行球面坐标换元，下面我们介绍更为一般的换元法.</div>
+</div></aside>
+<br>
+<aside class="conclusion" id="supp-80"><div class="conclusion-head"><h3>补充结论 80：利用参数方程计算第一型曲面积分</h3><a class="back-to-loc" href="conclusions.html#loc-80">返回目录</a></div><div class="conclusion-body">
+<div class="para">设<span class="math">\(\Sigma\)</span>为光滑曲面，由参数方程<span class="math">\(\dm{\begin{cases}x=x(u,v)\\ y=y(u,v)\\ z=z(u,v)\end{cases}}\)</span>，<span class="math">\((u,v)\in D\)</span>给出，<span class="math">\(x(u,v)\)</span>，<span class="math">\(y(u,v)\)</span>，<span class="math">\(z(u,v)\)</span>对<span class="math">\(u\)</span>，<span class="math">\(v\)</span>的偏导数在区域<span class="math">\(D\)</span>上连续，且<span class="math">\(\dm{\mathrm{rank}\left(\frac{\partial(x,y,z)}{\partial(u,v)}\right)=\mathrm{rank}\begin{pmatrix}x_u&amp;y_u&amp;z_u\\ x_v&amp;y_v&amp;z_v\end{pmatrix}=2}\)</span>，函数<span class="math">\(f(x,y,z)\)</span>在<span class="math">\(\Sigma\)</span>上连续，则<span class="math">\(f(x,y,z)\)</span>在<span class="math">\(\Sigma\)</span>上的第一型曲面积分存在，且</div>
+<div class="display-math">\[{\color{#166970}{\displaystyle \iint_\Sigma}\, f(x,y,z)\mathrm{d}S={\displaystyle \iint_D}\, f[x(u,v),y(u,v),z(u,v)]\sqrt{EG-F^2}\,\mathrm{d}u\mathrm{d}v.}\]</div>
+<div class="para">其中，<span class="math">\(E=x_u^2+y_u^2+z_u^2\)</span>，<span class="math">\(F=x_ux_v+y_uy_v+z_uz_v\)</span>，<span class="math">\(G=x_v^2+y_v^2+z_v^2\)</span>. <span class="math">\(E,F,G\)</span>称为曲面的 Gauss 系数. 令</div>
+<div class="display-math">\[A=\frac{\partial(y,z)}{\partial(u,v)}=\begin{vmatrix}y_u&amp;z_u\\ y_v&amp;z_v\end{vmatrix},\quad B=\frac{\partial(z,x)}{\partial(u,v)}=\begin{vmatrix}z_u&amp;x_u\\ z_v&amp;x_v\end{vmatrix},\quad C=\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}x_u&amp;y_u\\ x_v&amp;y_v\end{vmatrix},\]</div>
+<div class="para">在<span class="math">\(D\)</span>上，<span class="math">\(\dm{\mathrm{rank}\left(\frac{\partial(x,y,z)}{\partial(u,v)}\right)=2}\)</span>，<span class="math">\(A,B,C\)</span>不全为零，且有<span class="math">\(A^2+B^2+C^2=EG-F^2\)</span>.</div>
+<div class="para">因此，对第一型曲面积分进行一般变量代换，其面积微元的表达式为</div>
+<div class="display-math">\[{\color{#166970}\mathrm{d}S=\sqrt{EG-F^2}\,\mathrm{d}u\mathrm{d}v=\sqrt{A^2+B^2+C^2}\,\mathrm{d}u\mathrm{d}v=\begin{vmatrix}\mathbf{i}&amp;\mathbf{j}&amp;\mathbf{k}\\ x_u&amp;y_u&amp;z_u\\ x_v&amp;y_v&amp;z_v\end{vmatrix}\mathrm{d}u\mathrm{d}v.}\]</div>
+<div class="para">本定理不作证明，感兴趣的同学请自行检索证明过程.</div>
+
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">教材例 2.1</span>计算<span class="math">\(\dm{I=\iint_\Sigma\frac{\mathrm{d}S}{z}}\)</span>，其中<span class="math">\(\Sigma\)</span>是球面<span class="math">\(x^2+y^2+z^2=R^2\)</span>被平面<span class="math">\(z=h\)</span>（<span class="math">\(0&lt;h&lt;R\)</span>）所截的顶部（<span class="math">\(z\geqslant h\)</span>）.</div></div>
+<div class="para">教材的这道例题使用的是投影法，我们用参数方程来计算，显然这里使用球面坐标较妥.</div>
+<div class="para">球面的半径为<span class="math">\(R\)</span>，从而有球面的参数方程为<span class="math">\(\dm{\begin{cases}x=R\cos\theta\sin\varphi\\ y=R\sin\theta\sin\varphi\\ z=R\cos\varphi\end{cases}}\)</span>.</div>
+<div class="display-math">\[\begin{aligned}E&amp;=x_\theta^2+y_\theta^2+z_\theta^2=(-R\sin\theta\sin\varphi)^2+(R\cos\theta\sin\varphi)^2=R^2\sin^2\varphi\\ F&amp;=x_\theta x_\varphi+y_\theta y_\varphi+z_\theta z_\varphi=-R^2\cos\theta\sin\theta\cos\varphi\sin\varphi+R^2\cos\theta\sin\theta\cos\varphi\sin\varphi=0\\ G&amp;=x_\varphi^2+y_\varphi^2+z_\varphi^2=(R\cos\theta\cos\varphi)^2+(R\sin\theta\cos\varphi)^2+(-R\sin\varphi)^2=R^2\end{aligned}\]</div>
+<div class="para">从而得到球面坐标系的面积微元</div>
+<div class="display-math">\[{\color{#166970}\mathrm{d}S=\sqrt{EG-F^2}\,\mathrm{d}\varphi\mathrm{d}\theta=R^2\sin\varphi\,\mathrm{d}\varphi\mathrm{d}\theta}\]</div>
+<div class="para">这和我们的球坐标代换得到的微元表达式十分相似.</div>
+<div class="para">使用代入法，显然<span class="math">\(z=R\cos\varphi=h\Rightarrow\varphi\colon0\to\arccos\dfrac{h}{R}\)</span>；<span class="math">\(\theta\colon0\to2\pi\)</span>.</div>
+<div class="para">所以</div>
+<div class="display-math">\[I=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\arccos\frac{h}{R}}\frac{1}{R\cos\varphi}\cdot R^2\sin\varphi\,\mathrm{d}\varphi=2\pi R\int_0^{\arccos\frac{h}{R}}\tan\varphi\,\mathrm{d}\varphi=2\pi R\ln\frac{R}{h}.\]</div>
+
+<div class="example"><span class="question-number example-pill">例 02</span><div class="example-body"><span class="exam-tag">第十一届预赛 第 4 题</span>计算<span class="math">\(\dm{I=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\pi}{\mathrm{e}}^{(\cos\theta-\sin\theta)\sin\varphi}\sin\varphi\,\mathrm{d}\varphi.}\)</span></div></div>
+<div class="method">法 1：变量代换.</div>
+<div class="para">经过上一题对球面坐标代换面积微元的推导，相信你不难想到这题应该把球面坐标代换</div>
+<div class="display-math">\[\begin{cases}x=\cos\theta\sin\varphi\\ y=\sin\theta\sin\varphi,\quad \mathrm{d}S=\sin\varphi\,\mathrm{d}\varphi\mathrm{d}\theta\\ z=\cos\varphi\end{cases}\]</div>
+<div class="para">还原回直角坐标下的球面方程. 从而就有</div>
+<div class="display-math">\[I=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\pi}{\mathrm{e}}^{(\cos\theta-\sin\theta)\sin\varphi}\sin\varphi\,\mathrm{d}\varphi=\iint_{x^2+y^2+z^2=1}{\mathrm{e}}^{x-y}\,\mathrm{d}S.\]</div>
+<div class="para">接下来，我们用 2 种角度来计算这个第一型曲面积分.</div>
+<div class="method">法 1.1：微元法：使用球带的面积微元.</div>
+<div class="para">我们取这样的一系列平面<span class="math">\(P_t\)</span>：<span class="math">\(\dfrac{x-y}{\sqrt2}=t\)</span>（<span class="math">\(-1\leqslant t\leqslant1\)</span>），这样随着<span class="math">\(t\)</span>：<span class="math">\(-1\to1\)</span>，这个平面可以扫过球面的所有部分.</div>
+
+<div class="para">我们记平面<span class="math">\(P_t\)</span>，<span class="math">\(P_{t+\mathrm{d}t}\)</span>中间所夹的球带面积为<span class="math">\(\mathrm{d}S&#x27;\)</span>.</div>
+<div class="para">如下图所示，由于<span class="math">\(P_t\)</span>，<span class="math">\(P_{t+\mathrm{d}t}\)</span>的间隔足够地小，所以<span class="math">\(\mathrm{d}S&#x27;\)</span>可近似为矩形.</div>
+<div class="para">该矩形的长即为<span class="math">\(P_t\)</span>截球面所得到的球小圆周长<span class="math">\(2\pi r_t\)</span>.</div>
+<div class="para">由勾股定理可知，<span class="math">\(r_t=\sqrt{1-t^2}\)</span>，从而<span class="math">\(2\pi r_t=2\pi\sqrt{1-t^2}\)</span>.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p418_00_b7516caef1.svg" alt="图9-2-1 第十一届预赛 T4"><figcaption>图9-2-1 第十一届预赛 T4</figcaption></figure>
+
+<div class="para">矩形的宽可近似为粉红色的线段<span class="math">\(\mathrm{d}h\)</span>，通过几何关系可知，<span class="math">\(\sin\theta=\dfrac{\mathrm{d}t}{\mathrm{d}h}=r_t\Rightarrow\mathrm{d}h=\dfrac{\mathrm{d}t}{r_t}\)</span>. 从而</div>
+<div class="display-math">\[{\color{#166970}\mathrm{d}S&#x27;=2\pi r_t\cdot\mathrm{d}h=2\pi\,\mathrm{d}t}\]</div>
+<div class="para">这说明球带微元的面积只与<span class="math">\(\mathrm{d}t\)</span>有关.<span class="gsqgrayA">(回收一下总习题八最后一题留下的伏笔)</span></div>
+<div class="para">而<span class="math">\(\dfrac{x-y}{\sqrt2}=t\Rightarrow x-y=\sqrt2t\)</span>，这样原曲面积分就化为了</div>
+<div class="display-math">\[I=\iint_{x^2+y^2+z^2=1}{\mathrm{e}}^{x-y}\,\mathrm{d}S=\int_{-1\leqslant t\leqslant1}{\mathrm{e}}^{\sqrt2t}\,\mathrm{d}S&#x27;=\int_{-1}^{1}{\mathrm{e}}^{\sqrt2t}\cdot{\color{#166970}2\pi\,\mathrm{d}t}=\sqrt2\pi({\mathrm{e}}^{\sqrt2}-{\mathrm{e}}^{-\sqrt2}).\]</div>
+<div class="method">法 1.2：投影法 en 算. (需要用到一般变量代换)</div>
+<div class="para">遇到这个积分，我们可以先分上下半球这样处理：</div>
+<div class="display-math">\[I=\iint_{x^2+y^2+z^2=1}{\mathrm{e}}^{x-y}\,\mathrm{d}S=\left\{\iint_{z_1=\sqrt{1-x^2-y^2}}+\iint_{z_2=-\sqrt{1-x^2-y^2}}\right\}{\mathrm{e}}^{x-y}\,\mathrm{d}S\]</div>
+<div class="para">显然，<span class="math">\(\dm{\mathrm{d}S=\sqrt{1+\left(\frac{\partial z_i}{\partial x}\right)^2+\left(\frac{\partial z_i}{\partial y}\right)^2}\,\mathrm{d}x\mathrm{d}y=\frac{1}{\sqrt{1-x^2-y^2}}\,\mathrm{d}x\mathrm{d}y,\quad i=1,2.}\)</span></div>
+<div class="para">那么</div>
+<div class="display-math">\[I=\iint_{x^2+y^2\leqslant1}\frac{2{\mathrm{e}}^{x-y}}{\sqrt{1-x^2-y^2}}\,\mathrm{d}x\mathrm{d}y.\]</div>
+<div class="para">注意到被积函数的特点，作我们熟悉的变换<span class="math">\(\dm{\begin{cases}u=x+y\\ v=x-y\end{cases}}\)</span>，<span class="math">\(|J|=\dfrac12\)</span>，从而<span class="math">\(u^2+v^2\leqslant2\)</span>，则</div>
+<div class="display-math">\[\begin{aligned}I&amp;=\iint_{u^2+v^2\leqslant2}\frac{{\mathrm{e}}^v}{\sqrt{1-\frac12(u^2-v^2)}}\,\mathrm{d}u\mathrm{d}v=\sqrt2\int_{-\sqrt2}^{\sqrt2}{\mathrm{e}}^v\,\mathrm{d}v\int_{-\sqrt{2-v^2}}^{\sqrt{2-v^2}}\frac{1}{\sqrt{2-u^2-v^2}}\,\mathrm{d}u\\&amp;=\sqrt2\int_{-\sqrt2}^{\sqrt2}{\mathrm{e}}^v\arcsin\left(\frac{u}{\sqrt{2-v^2}}\right)\Big|_{-\sqrt{2-v^2}}^{\sqrt{2-v^2}}\mathrm{d}v=\sqrt2\pi\int_{-\sqrt2}^{\sqrt2}{\mathrm{e}}^v\,\mathrm{d}v=\sqrt2\pi\left({\mathrm{e}}^{\sqrt2}-{\mathrm{e}}^{-\sqrt2}\right).\end{aligned}\]</div>
+<div class="method">法 2：交换积分次序，使用修正 Bessel 函数. (分析性较强)</div>
+<div class="display-math">\[\begin{aligned}I&amp;=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\pi}{\mathrm{e}}^{\sqrt2\cos\left(\theta+\frac{\pi}{4}\right)\sin\varphi}\sin\varphi\,\mathrm{d}\varphi\xlongequal{\text{换序}}\int_0^{\pi}\sin\varphi\,\mathrm{d}\varphi\int_0^{2\pi}{\mathrm{e}}^{\sqrt2\cos\left(\theta+\frac{\pi}{4}\right)\sin\varphi}\,\mathrm{d}\theta\\&amp;\xlongequal{\text{令 }\alpha=\theta+\frac{\pi}{4}}\int_0^{\pi}\sin\varphi\,\mathrm{d}\varphi\int_0^{2\pi}{\mathrm{e}}^{\sqrt2\cos\alpha\sin\varphi}\,\mathrm{d}\alpha=2\pi\int_0^{\pi}I_0\left(\sqrt2\sin\varphi\right)\sin\varphi\,\mathrm{d}\varphi.\end{aligned}\]</div>
+<div class="para">这里<span class="math">\(I_0\)</span>为修正 Bessel 函数，其表达式为</div>
+<div class="display-math">\[{\color{#166970}I_0(z)={\displaystyle \sum_{n=0}^{\infty}}\,\frac{1}{(n!)^2}\left(\frac{z}{2}\right)^{2n}=\frac{1}{\pi}{\displaystyle \int_0^{\pi}}\,{\mathrm{e}}^{z\cos t}\,\mathrm{d}t.}\]</div>
+<div class="para">所以</div>
+<div class="display-math">\[\begin{aligned}I&amp;=2\pi\int_0^{\pi}I_0\left(\sqrt2\sin\varphi\right)\sin\varphi\,\mathrm{d}\varphi=2\pi\sum_{n=0}^{\infty}\frac{2^{-n}}{(n!)^2}\int_0^{\pi}\sin^{2n+1}\varphi\,\mathrm{d}\varphi=2\pi\sum_{n=0}^{\infty}\frac{2^{-n}}{(n!)^2}B\left(\frac12,n+1\right)\\&amp;=2\pi\sum_{n=0}^{\infty}\frac{2^{-n}}{(n!)^2}\frac{\sqrt{\pi}\Gamma(n+1)}{\Gamma\left(n+\frac32\right)}=2\pi\cdot\frac{2}{\sqrt2}\sum_{n=1}^{\infty}\frac{\left(\sqrt2\right)^{2n+1}}{(2n+1)!}=2\sqrt2\pi\sinh\sqrt2=\sqrt2\pi\left({\mathrm{e}}^{\sqrt2}-{\mathrm{e}}^{-\sqrt2}\right).\end{aligned}\]</div>
+</div></aside>
+<br>
+<aside class="conclusion" id="supp-81"><div class="conclusion-head"><h3>补充结论 81：曲面积分的 Poisson 公式</h3><a class="back-to-loc" href="conclusions.html#loc-81">返回目录</a></div><div class="conclusion-body">
+<div class="para">通过上面这道题目，我们实际上可以引出曲面积分的 Poisson 公式.</div>
+
+<div class="para">设单位球面<span class="math">\(S:x^2+y^2+z^2=1\)</span>，<span class="math">\(f\)</span>是连续函数，则满足：</div>
+<div class="display-math">\[{\color{#166970}{\displaystyle \iint_S}\, f(ax+by+cz)\mathrm{d}S=2\pi{\displaystyle \int_{-1}^{1}}\,f\left(u\sqrt{a^2+b^2+c^2}\right)\mathrm{d}u.}\]</div>
+
+<div class="para">这就是<a class="supp-ref" href="xiti9-2.html#supp-80">补充结论 80</a> 中例 02 的背景. 不知道你还记不记得习题 <span class="math">\(8-2T_{13}\)</span>，那道题实际上就是曲面积分 Poisson 公式在平面上的一个特殊情形. 本结论除了可以仿照法 1.1 的微元法证明，也可以采用下面的变量代换的方法证明. 我们待定矩阵<span class="math">\(A\)</span>，作变换</div>
+<div class="display-math">\[\begin{pmatrix}u\\ v\\ w\end{pmatrix}=A\begin{pmatrix}x\\ y\\ z\end{pmatrix}.\]</div>
+<div class="para">其中矩阵<span class="math">\(A\)</span>的第一行为<span class="math">\(\left(\dfrac{a}{\sqrt{a^2+b^2+c^2}},\dfrac{b}{\sqrt{a^2+b^2+c^2}},\dfrac{c}{\sqrt{a^2+b^2+c^2}}\right)\)</span>，这样就有<span class="math">\(u=\dfrac{ax+by+cz}{\sqrt{a^2+b^2+c^2}}\)</span>.</div>
+<div class="para">下面我们要取矩阵<span class="math">\(A\)</span>的合适的第二行和第三行，使得其满足：</div>
+
+<div class="para">(1) <span class="math">\(A\)</span> 是正交矩阵；</div>
+<div class="para">(2) <span class="math">\(S:x^2+y^2+z^2=1\)</span>变换为<span class="math">\(\Sigma:u^2+v^2+w^2=1\)</span>.</div>
+
+<div class="para">由于正交矩阵的行向量构成正交向量组，因此通过 Schmidt 正交化就可以得到矩阵<span class="math">\(A\)</span>.</div>
+<div class="para">(但实际上只需要说明矩阵<span class="math">\(A\)</span>的存在性即可，我们并不关心其具体形式)</div>
+<div class="para">根据正交变换曲面面积微元<span class="math">\(\mathrm{d}S\)</span>的不变性，有<span class="math">\(\mathrm{d}S=\mathrm{d}\Sigma\)</span>.</div>
+<div class="para">于是就有</div>
+<div class="display-math">\[\iint_S f(ax+by+cz)\mathrm{d}S=\iint_\Sigma f\left(u\sqrt{a^2+b^2+c^2}\right)\mathrm{d}\Sigma.\]</div>
+<div class="para">由<a class="supp-ref" href="xiti9-2.html#supp-80">补充结论 80</a>，记<span class="math">\(\overrightarrow{r_u}=\left\{\dfrac{\partial x}{\partial u},\dfrac{\partial y}{\partial u},\dfrac{\partial z}{\partial u}\right\}\)</span>，<span class="math">\(\overrightarrow{r_v}=\left\{\dfrac{\partial x}{\partial v},\dfrac{\partial y}{\partial v},\dfrac{\partial z}{\partial v}\right\}\)</span>，则我们有</div>
+<div class="display-math">\[\iint_\Sigma f\,\mathrm{d}\Sigma=\iint_D f\cdot\left|\vec{r}_u\times\vec{r}_v\right|\mathrm{d}u\mathrm{d}v.\]</div>
+<div class="para">特别地，对于投影在<span class="math">\(uOv\)</span>平面的特殊情况，</div>
+<div class="display-math">\[\left|\vec{r}_u\times\vec{r}_v\right|=\sqrt{EG-F^2}=\sqrt{1+\left(\frac{\partial w}{\partial u}\right)^2+\left(\frac{\partial w}{\partial v}\right)^2}.\]</div>
+<div class="para">进而</div>
+<div class="display-math">\[\begin{aligned}\iint_\Sigma f\left(u\sqrt{a^2+b^2+c^2}\right)\mathrm{d}\Sigma&amp;=2\iint_{u^2+v^2\leqslant1}f\left(u\sqrt{a^2+b^2+c^2}\right)\cdot\frac{1}{\sqrt{1-u^2-v^2}}\,\mathrm{d}u\mathrm{d}v\\&amp;=2\int_{-1}^{1}f\left(u\sqrt{a^2+b^2+c^2}\right)\mathrm{d}u\int_{-\sqrt{1-u^2}}^{\sqrt{1-u^2}}\frac{1}{\sqrt{1-u^2-v^2}}\,\mathrm{d}v\\&amp;=2\pi\int_{-1}^{1}f\left(u\sqrt{a^2+b^2+c^2}\right)\mathrm{d}u.\end{aligned}\]</div>
+<div class="para">故</div>
+<div class="display-math">\[{\color{#166970}{\displaystyle \iint_S}\, f(ax+by+cz)\mathrm{d}S={\displaystyle \iint_\Sigma}\, f\left(u\sqrt{a^2+b^2+c^2}\right)\mathrm{d}\Sigma=2\pi{\displaystyle \int_{-1}^{1}}\,f\left(u\sqrt{a^2+b^2+c^2}\right)\mathrm{d}u.}\]</div>
+<div class="para">实际上，对于二重积分、三重积分和曲线积分，我们还有类似的推论，这里不做证明.</div>
+<div class="display-math">\[\iint_{x^2+y^2\leqslant r^2}f(ax+by)g(x^2+y^2)\,\mathrm{d}\sigma=\iint_{x^2+y^2\leqslant r^2}f\left(\sqrt{a^2+b^2}y\right)g(x^2+y^2)\,\mathrm{d}\sigma\]</div>
+<div class="display-math">\[\oint_{x^2+y^2=r^2}f(ax+by)g(x^2+y^2)\,\mathrm{d}s=\oint_{x^2+y^2=r^2}f\left(\sqrt{a^2+b^2}y\right)g(x^2+y^2)\,\mathrm{d}s\]</div>
+<div class="display-math">\[\iiint_{x^2+y^2+z^2\leqslant r^2}f(ax+by+cz)g(x^2+y^2+z^2)\,\mathrm{d}v=\iiint_{x^2+y^2+z^2\leqslant r^2}f\left(\sqrt{a^2+b^2+c^2}z\right)g(x^2+y^2+z^2)\,\mathrm{d}v\]</div>
+<div class="para">上述推论的<span class="math">\(\mathrm{RHS}\)</span>有时可以像上面这道例题一样化为单变量定积分，具体问题具体分析.</div>
+</div></aside>
+<br>
+<aside class="conclusion" id="supp-82"><div class="conclusion-head"><h3>补充结论 82：广义 Wallis 公式</h3><a class="back-to-loc" href="conclusions.html#loc-82">返回目录</a></div><div class="conclusion-body">
+
+<div class="display-math">\[\int_0^{\frac{\pi}{2}}\sin^mx\cos^nx\,\mathrm{d}x=\frac12B\left(\frac{m+1}{2},\frac{n+1}{2}\right)=\begin{cases}\frac{(m-1)!!(n-1)!!}{(m+n)!!}\cdot\frac{\pi}{2},&amp;m,n\text{均为偶数}\\[2pt]\frac{(m-1)!!(n-1)!!}{(m+n)!!},&amp;\text{else}\end{cases}\]</div>
+
+<div class="para">该公式可以令 Beta 函数中的 <span class="math">\(t=\sin^2 x\)</span> 来证明，具体过程留给读者练习. 其中，<span class="math">\(B\)</span>为 Beta 函数，<span class="math">\(\Gamma\)</span>为 Gamma 函数.</div>
+<div class="display-math">\[B(p,q)=\int_0^1 t^{p-1}(1-t)^{q-1}\,\mathrm{d}t=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)},\quad\Gamma(s)=\int_0^{+\infty}t^{s-1}{\mathrm{e}}^{-t}\,\mathrm{d}t\ (t&gt;0).\]</div>
+</div></aside>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">计算下列第一型曲面积分.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{\Sigma}\left(z+2x+\frac{4}{3}y\right)\mathrm{d}S\)</span>，其中 <span class="math">\(\Sigma\)</span> 为平面 <span class="math">\(\frac{x}{2}+\frac{y}{3}+\frac{z}{4}=1\)</span> 在第 I 卦限中的部分；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{\Sigma}\frac{1}{(1+x+y)^{2}}\mathrm{d}S\)</span>，其中 <span class="math">\(\Sigma\)</span> 为四面体 <span class="math">\(x+y+z \le 1\)</span>，<span class="math">\(x \ge 0\)</span>，<span class="math">\(y \ge 0\)</span>，<span class="math">\(z \ge 0\)</span> 的边界；</div></div></li><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{\Sigma}(x+y+z)\mathrm{d}S\)</span>，其中 <span class="math">\(\Sigma\)</span> 为球面 <span class="math">\(x^{2}+y^{2}+z^{2}=a^{2}\)</span> 上 <span class="math">\(z \ge h\;(0&lt;h&lt;a)\)</span> 的部分；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{\Sigma}z\,\mathrm{d}S\)</span>，其中 <span class="math">\(\Sigma\)</span> 为螺旋面 <span class="math">\(x=r\cos\varphi\)</span>，<span class="math">\(y=r\sin\varphi\)</span>，<span class="math">\(z=\varphi\;(0 \le r \le a,0 \le \varphi \le 2\pi)\)</span> 的一部分；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content">计算 <span class="math">\(\displaystyle \iint_{\Sigma}(x^{2}+y^{2})\mathrm{d}S\)</span>，其中 <span class="math">\(\Sigma\)</span> 是锥面 <span class="math">\(z^{2}=3(x^{2}+y^{2})\)</span> 被平面 <span class="math">\(z=0\)</span> 和 <span class="math">\(z=3\)</span> 所截部分；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content">计算 <span class="math">\(\displaystyle \iint_{\Sigma}xyz\,\mathrm{d}S\)</span>，其中 <span class="math">\(\Sigma\)</span> 是由曲面 <span class="math">\(x=0\)</span>，<span class="math">\(y=0\)</span>，<span class="math">\(z=0\)</span> 及 <span class="math">\(x+y+z=1\)</span> 所围成的四面体的整个边界曲面；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s7" data-study-anchor="" class="sub-label">(7)</span><div class="sub-content">计算 <span class="math">\(\displaystyle \iint_{\Sigma}\frac{\mathrm{d}S}{\rho}\)</span>，其中 <span class="math">\(\Sigma\)</span> 是椭球表面，<span class="math">\(\rho\)</span> 为椭球中心到与椭球表面的元素 <span class="math">\(\mathrm{d}S\)</span> 相切的平面之间的距离；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s8" data-study-anchor="" class="sub-label">(8)</span><div class="sub-content">计算 <span class="math">\(\displaystyle I=\iint_{\Sigma}(xy+yz+zx)\mathrm{d}S\)</span>，其中 <span class="math">\(\Sigma\)</span> 为锥面 <span class="math">\(z=-\sqrt{x^{2}+y^{2}}\)</span> 被曲面 <span class="math">\(x^{2}+y^{2}=2ax\;(a&gt;0)\)</span> 所截得的部分；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s9" data-study-anchor="" class="sub-label">(9)</span><div class="sub-content">计算 <span class="math">\(\displaystyle I=\iint_{\Sigma}(x^{2}+y^{2}+z^{2})\mathrm{d}S\)</span>，其中 <span class="math">\(\Sigma\)</span> 为球面 <span class="math">\(x^{2}+y^{2}+z^{2}=2az\;(a&gt;0)\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s10" data-study-anchor="" class="sub-label">(10)</span><div class="sub-content">计算 <span class="math">\(\displaystyle \iint_{\Sigma}x^{2}\mathrm{d}S\)</span>，其中 <span class="math">\(\Sigma\)</span> 是圆柱面 <span class="math">\(x^{2}+y^{2}=a^{2}\)</span> 介于平面 <span class="math">\(z=0\)</span> 和 <span class="math">\(z=h\)</span> 之间的部分；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s11" data-study-anchor="" class="sub-label">(11)</span><div class="sub-content">计算 <span class="math">\(\displaystyle \iint_{\Sigma}(|x|+|y|)^{2}\mathrm{d}S\)</span>，其中 <span class="math">\(\Sigma\)</span> 是八面体 <span class="math">\(|x|+|y|+|z| \le 1\)</span> 的表面；</div></div></li><li><div class="sub"><span id="q-1-s12" data-study-anchor="" class="sub-label">(12)</span><div class="sub-content">计算 <span class="math">\(\displaystyle \iint_{\Sigma}(ax+by+cz+d)^{2}\mathrm{d}S\)</span>，其中 <span class="math">\(\Sigma\)</span> 是球面 <span class="math">\(x^{2}+y^{2}+z^{2}=R^{2}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">由于<span class="math">\(x,y,z\)</span>都满足平面的方程，所以直接代入积分曲面的方程到被积函数中可简化计算.</div></div>
+
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\iint_\Sigma4\left(\frac{x}{2}+\frac{y}{3}+\frac{z}{4}\right)\mathrm{d}S=4\iint_\Sigma\mathrm{d}S=4\iint_{D_{xy}}\sqrt{1+2^2+\left(\frac43\right)^2}\,\mathrm{d}x\mathrm{d}y=\frac{4\sqrt{61}}{3}\int_0^2\mathrm{d}x\int_0^{3\left(1-\frac{x}{2}\right)}\mathrm{d}y=4\sqrt{61}.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">积分域由 4 个面组成，需要分 4 个区域计算. 其中<span class="math">\(x+y+z=1\)</span>投影到<span class="math">\(xOy\)</span>来计算.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\iint_{D_{zx}}\frac{\mathrm{d}z\mathrm{d}x}{(1+x)^2}+\iint_{D_{yz}}\frac{\mathrm{d}y\mathrm{d}z}{(1+y)^2}+\iint_{D_{xy}}\frac{\mathrm{d}x\mathrm{d}y}{(1+x+y)^2}+\iint_{x+y+z=1}\frac{\sqrt3}{(1+x+y)^2}\,\mathrm{d}x\mathrm{d}y\]</div>
+<div class="para">由对称性，第一项和第二项是相等的，所以</div>
+<div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;=2\iint_{D_{zx}}\frac{\mathrm{d}z\mathrm{d}x}{(1+x)^2}+\iint_{D_{xy}}\frac{\mathrm{d}x\mathrm{d}y}{(1+x+y)^2}+\iint_{x+y+z=1}\frac{\sqrt3}{(1+x+y)^2}\,\mathrm{d}x\mathrm{d}y\\&amp;=2\int_0^1\mathrm{d}x\int_0^{1-x}\frac{\mathrm{d}z}{(1+x)^2}+\int_0^1\mathrm{d}x\int_0^{1-x}\frac{\mathrm{d}y}{(1+x+y)^2}+\int_0^1\mathrm{d}x\int_0^{1-x}\frac{\sqrt3}{(1+x+y)^2}\,\mathrm{d}y=(\sqrt3-1)\left(\ln2+\frac{\sqrt3}{2}\right).\end{aligned}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">拆成三项，因为积分域关于<span class="math">\(yOz\)</span>，<span class="math">\(xOz\)</span>对称，且被积函数关于<span class="math">\(x\)</span>，<span class="math">\(y\)</span>是奇函数，所以前两项的曲面积分为零，只需计算第三项即可. 投影到<span class="math">\(xOy\)</span>上用极坐标即可.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\iint_\Sigma z\,\mathrm{d}S=\iint_{D_{xy}}\sqrt{a^2-x^2-y^2}\sqrt{1+\frac{x^2+y^2}{a^2-x^2-y^2}}\,\mathrm{d}x\mathrm{d}y=\pi a(a^2-h^2).\]</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><span class="math">\(E=x_r^2+y_r^2+z_r^2=\cos^2\varphi+\sin^2\varphi=1\)</span>，<span class="math">\(G=x_\varphi^2+y_\varphi^2+z_\varphi^2=1+r^2\)</span>；</div></div>
+<div class="subflow">
+<div class="display-math">\[F=x_rx_\varphi+y_ry_\varphi+z_rz_\varphi=\cos\varphi(-r\sin\varphi)+\sin\varphi(r\cos\varphi)=0\,;\quad\mathrm{d}S=\sqrt{EG-F^2}\,\mathrm{d}r\mathrm{d}\varphi=\sqrt{1+r^2}\,\mathrm{d}r\mathrm{d}\varphi.\]</div>
+<div class="display-math">\[\mathrm{HS}=\int_0^{2\pi}\varphi\,\mathrm{d}\varphi\int_0^a\sqrt{1+r^2}\,\mathrm{d}r=\pi^2\left[a\sqrt{1+a^2}+\ln\left(\sqrt{1+a^2}+a\right)\right].\]</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\iint_D(x^2+y^2)\sqrt{1+\dfrac{9x^2}{3(x^2+y^2)}+\dfrac{9y^2}{3(x^2+y^2)}}\,\mathrm{d}x\mathrm{d}y=2\iint_D(x^2+y^2)\mathrm{d}x\mathrm{d}y\)</span></div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(\displaystyle =2\int_0^{2\pi}\mathrm{d}\theta\int_0^{\sqrt3}\rho^2\cdot\rho\,\mathrm{d}\rho=9\pi.\)</span></div>
+</div>
+<div class="sub sub-disp"><span class="sub-label">(6)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]
+\mathrm{HS}&amp;=0+\iint_{x+y+z=1}xyz\,\mathrm{d}S\\
+&amp;=\sqrt3\iint_{\substack{x,y\geqslant0\\x+y\leqslant1}}xy(1-x-y)\,\mathrm{d}x\mathrm{d}y\\
+&amp;=\sqrt3\int_0^1\mathrm{d}x\int_0^{1-x}xy(1-x-y)\,\mathrm{d}y\\
+&amp;=\dfrac{\sqrt3}{120}. 
+\end{aligned}\]</div></div></div>
+<div class="sub"><span class="sub-label">(7)</span><div class="sub-content">设椭球面方程为<span class="math">\(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1\)</span>，则曲面上任意一点<span class="math">\((x,y,z)\)</span>的单位外法向量为</div></div>
+<div class="subflow">
+<div class="para"><span class="math">\(\vec{n}=\dfrac{1}{\sqrt{\frac{x^2}{a^4}+\frac{y^2}{b^4}+\frac{z^2}{c^4}}}\left\{\dfrac{x}{a^2},\dfrac{y}{b^2},\dfrac{z}{c^2}\right\}\)</span>.</div>
+<div class="para">设该点处的向径为<span class="math">\(\vec{r}=\{x,y,z\}\)</span>. 由题，<span class="math">\(\rho\)</span>为原点到该点切平面的距离，即<span class="math">\(\rho=\dfrac{1}{|\vec{n}|}=\dfrac{1}{\sqrt{\frac{x^2}{a^4}+\frac{y^2}{b^4}+\frac{z^2}{c^4}}}\)</span>；而<span class="math">\(\cos\gamma=\dfrac{\frac{z}{c^2}}{\sqrt{\frac{x^2}{a^4}+\frac{y^2}{b^4}+\frac{z^2}{c^4}}}\)</span>，<span class="math">\(\mathrm{d}S=\dfrac{\mathrm{d}x\mathrm{d}y}{\cos\gamma}\)</span>，于是</div>
+<div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;=\iint_{\frac{x^2}{a^2}+\frac{y^2}{b^2}\leqslant1}\frac{c^2\left(\frac{x^2}{a^4}+\frac{y^2}{b^4}+\frac{z^2}{c^4}\right)}{|z|}\,\mathrm{d}x\mathrm{d}y=2\iint_{\frac{x^2}{a^2}+\frac{y^2}{b^2}\leqslant1}\frac{c\left(\frac{x^2}{a^4}+\frac{y^2}{b^4}\right)+\frac{1}{c}\left(1-\frac{x^2}{a^2}-\frac{y^2}{b^2}\right)}{\sqrt{1-\frac{x^2}{a^2}-\frac{y^2}{b^2}}}\,\mathrm{d}x\mathrm{d}y\\&amp;=2\int_0^{2\pi}\mathrm{d}\theta\int_0^1\frac{c}{\sqrt{1-\rho^2}}\left(\frac{\rho^2\cos^2\theta}{a^2}+\frac{\rho^2\sin^2\theta}{b^2}+\frac{1}{c}-\frac{\rho^2}{c}\right)ab\rho\,\mathrm{d}\rho=\frac{4\pi}{3}abc\left(\frac{1}{a^2}+\frac{1}{b^2}+\frac{1}{c^2}\right).\end{aligned}\]</div>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 这里用到了广义极坐标代换<span class="math">\(\dm{\begin{cases}x=a\rho\cos\theta\\ y=b\rho\sin\theta\end{cases}}\)</span>，<span class="math">\(J=ab\rho\)</span>.</div></div>
+</div>
+<div class="sub"><span class="sub-label">(8)</span><div class="sub-content">积分域关于<span class="math">\(xOz\)</span>对称，且<span class="math">\(xy\)</span>，<span class="math">\(yz\)</span>关于<span class="math">\(y\)</span>为奇函数，所以</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;=\iint_\Sigma zx\,\mathrm{d}S=\iint_{x^2+y^2\leqslant2ax}x\left(-\sqrt{x^2+y^2}\right)\sqrt{1+z_x^2+z_y^2}\,\mathrm{d}x\mathrm{d}y\\&amp;=-\sqrt2\iint_{x^2+y^2\leqslant2ax}x\sqrt{x^2+y^2}\,\mathrm{d}x\mathrm{d}y=-\sqrt2\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{2a\cos\theta}\rho^3\cos\theta\,\mathrm{d}\rho=-\frac{64\sqrt2}{15}a^4.\end{aligned}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(9)</span><div class="sub-content">代入积分曲面的方程，得到<span class="math">\(\dm{\mathrm{HS}=2a\iint_\Sigma z\,\mathrm{d}S}\)</span>.</div></div>
+<div class="subflow">
+<div class="method">法一：对称性.</div>
+<div class="para">上述积分如果投影到<span class="math">\(xOy\)</span> en 算计算量很大，但注意到<span class="math">\(\Sigma\)</span>关于<span class="math">\(z=a\)</span>对称，从而有<span class="math">\(\displaystyle \iint_\Sigma(z-a)\mathrm{d}S=0\)</span></div>
+<div class="para">进而</div>
+<div class="display-math">\[\iint_\Sigma(z-a)\mathrm{d}S=\iint_\Sigma z\,\mathrm{d}S-a\iint_\Sigma\mathrm{d}S=0\Rightarrow\iint_\Sigma z\,\mathrm{d}S=a\iint_\Sigma\mathrm{d}S=4\pi a^3.\]</div>
+<div class="para">故</div>
+<div class="display-math">\[\mathrm{HS}=2a\iint_\Sigma z\,\mathrm{d}S=8\pi a^4.\]</div>
+<div class="method">法二：利用形心.</div>
+<div class="para">另一方面，观察<span class="math">\(\displaystyle \iint_\Sigma z\,\mathrm{d}S\)</span>这个式子，容易联想到<span class="gsqred">形心</span>的计算公式. 而不难看出这个球体的形心就是球心，因此有<span class="math">\(\overline{z}=a\)</span>，从而<span class="math">\(\displaystyle \iint_\Sigma z\,\mathrm{d}S=\overline{z}\iint_\Sigma\mathrm{d}S=a\cdot4\pi a^2=4\pi a^3\)</span>. 故<span class="math">\(\displaystyle \mathrm{HS}=2a\iint_\Sigma z\,\mathrm{d}S=8\pi a^4\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(10)</span><div class="sub-content">因为积分域关于<span class="math">\(xOz\)</span>对称，且<span class="math">\(x^2\)</span>关于<span class="math">\(x\)</span>为偶函数，所以</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=2\iint_{\Sigma_1}x^2\,\mathrm{d}S,\quad\Sigma_1\colon y=\sqrt{a^2-x^2},\ 0\leqslant z\leqslant h.\]</div>
+<div class="para">进而，<span class="math">\(\mathrm{d}S=\sqrt{1+y_x^2+y_z^2}\,\mathrm{d}z\mathrm{d}x=\dfrac{a}{\sqrt{a^2-x^2}}\,\mathrm{d}z\mathrm{d}x\)</span>.</div>
+<div class="para">故</div>
+<div class="display-math">\[\mathrm{HS}=2\iint_{\Sigma_1}x^2\,\mathrm{d}S=2a\iint_D\frac{x^2}{\sqrt{a^2-x^2}}\,\mathrm{d}z\mathrm{d}x=2a\int_{-a}^a\frac{x^2}{\sqrt{a^2-x^2}}\,\mathrm{d}x\int_0^h\mathrm{d}z=\pi a^3h.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(11)</span><div class="sub-content">由对称轮换性，只需计算第一卦限的部分<span class="math">\(\Sigma_1\)</span>即可.</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;=8\iint_{\Sigma_1}(x^2+y^2)\mathrm{d}S=8\iint_{D_1}(x+y)^2\sqrt{1+z_x^2+z_y^2}\,\mathrm{d}x\mathrm{d}y=8\sqrt3\iint_{D_1}(x+y)^2\,\mathrm{d}x\mathrm{d}y\\&amp;=8\sqrt3\int_0^1\mathrm{d}x\int_0^{1-x}(x+y)^2\,\mathrm{d}y=2\sqrt3.\end{aligned}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(12)</span><div class="sub-content">被积函数展开，由于积分域的对称性，奇函数的项全为零，再用轮换性就可以简化计算.</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;=\iint_\Sigma(a^2x^2+b^2y^2+c^2z^2+d^2)\mathrm{d}S\\&amp;=\frac13\iint_\Sigma\left[a^2(x^2+y^2+z^2)+b^2(x^2+y^2+z^2)+c^2(x^2+y^2+z^2)+3d^2\right]\mathrm{d}S\\&amp;=\frac13\left[(a^2+b^2+c^2)R^2+3d^2\right]\iint_\Sigma\mathrm{d}S=\frac{4\pi R^4}{3}\left[(a^2+b^2+c^2)\right]+4\pi R^2d^2.\end{aligned}\]</div>
+
+</div>
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+
+<article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">设抛物面 <span class="math">\(z=\frac{1}{2}(x^{2}+y^{2})\;(0 \le z \le 1)\)</span> 的面密度为 <span class="math">\(\rho(x,y,z)=z\)</span>，试求其质量.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(\dfrac\pi{15}(12\sqrt3+2)\)</span>.</div>
+<div class="display-math">\[\mathrm{d}S=\sqrt{1+z_x^2+z_y^2}\,\mathrm{d}x\mathrm{d}y=\sqrt{1+x^2+y^2}\,\mathrm{d}x\mathrm{d}y.\]</div>
+
+<div class="display-math">\[\begin{aligned}m&amp;=\iint_\Sigma\rho(x,y)\mathrm{d}S=\iint_\Sigma z\,\mathrm{d}S=\frac12\iint_{x^2+y^2\leqslant2}(x^2+y^2)\sqrt{1+x^2+y^2}\,\mathrm{d}x\mathrm{d}y\\&amp;=\frac12\int_0^{2\pi}\mathrm{d}\theta\int_0^{\sqrt2}\rho^3\sqrt{1+\rho^2}\,\mathrm{d}\rho=\pi\int_0^{\sqrt2}\rho^3\sqrt{1+\rho^2}\,\mathrm{d}\rho\xlongequal{\text{令 }\rho=\tan t}\pi\int_0^{\arctan\sqrt2}(\sec t\cdot\tan t)^3\,\mathrm{d}t\\&amp;=\pi\int_0^{\arctan\sqrt2}\sec^2t(\sec^2t-1)\,\mathrm{d}\sec t=\pi\left(\frac{\sec^5t}{5}-\frac{\sec^3t}{3}\right)_0^{\arctan\sqrt2}=\frac{\pi}{15}\left(12\sqrt3+2\right).\end{aligned}\]</div>
+
+</div></details></article><nav class="adjacent"><a href="xiti9-1.html">← 上一节</a><a href="xiti9-3.html">下一节 →</a></nav></div></main>
+  </div>
+<script src="../math.js" data-math-mode="reader"></script><script src="../dock.js"></script></body>
+</html>

@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f8">
+  <title>习题 8-2 - 高等数学习题全解</title>
+  <link rel="stylesheet" href="../../../../reader.css">
+  <script defer src="reader.js"></script>
+<link rel="stylesheet" href="../reader-stage.css"><link rel="stylesheet" href="/calculus-exercise-solutions/pdf-view/pdf-view.css?v=e94d60a381"><script defer src="/calculus-exercise-solutions/pdf-view/pdf-view.js?v=e94d60a381"></script></head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="masthead">
+    <div class="top-inner">
+      <button class="menu-button" id="menu-button" aria-controls="sidebar" aria-expanded="false" type="button">目录</button>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">∫</span>高等数学习题全解</a>
+      <nav aria-label="阅读方式">
+        <a href="index.html">习题目录</a>
+        
+        <a class="version" href="https://github.com/pmcpm/calculus-exercise-solutions/releases/tag/v4.0.1" target="_blank" rel="noopener">v4.0.1</a>
+        <a class="github-link" href="https://github.com/pmcpm/calculus-exercise-solutions" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="章节目录"><h2>目录</h2><details class="nav-chapter nav-front"><summary><b>序</b>序言</summary><div><a href="preface-v2.html">第二版序</a><a href="preface-v1.html">序</a></div></details><details class="nav-chapter nav-conclusions"><summary><b>结</b>补充结论</summary><div class="nav-conclusions-list"><a class="nav-conclusions-all" href="conclusions.html">全部补充结论目录（93 条）</a><a href="xiti1-1.html#supp-1">补充结论 1：迭代函数的倒数代换</a><a href="xiti1-2.html#supp-2">补充结论 2：抓大头</a><a href="xiti1-2.html#supp-3">补充结论 3：带绝对值等于零的极限</a><a href="xiti1-2.html#supp-4">补充结论 4：Stolz定理</a><a href="xiti1-2.html#supp-5">补充结论 5：递推数列求极限的先猜后证法</a><a href="xiti1-4.html#supp-6">补充结论 6：高数常用的因式分解方法</a><a href="xiti1-5.html#supp-7">补充结论 7：常用的等价无穷小</a><a href="xiti1-5.html#supp-8">补充结论 8：和差化积</a><a href="xiti1-5.html#supp-9">补充结论 9：<span class="math">\(1^{\infty}\)</span> 型极限的统一公式</a><a href="xiti1-6.html#supp-10">补充结论 10：导数有界与一致连续</a><a href="xiti2-1.html#supp-11">补充结论 11：导数极限定理</a><a href="xiti2-1.html#supp-12">补充结论 12：Leibniz 公式的运用</a><a href="xiti2-5.html#supp-13">补充结论 13：<span class="math">\(f(x)=x^n|x|\)</span>的可导性</a><a href="xiti2-5.html#supp-14">补充结论 14：欧拉公式与棣莫弗公式</a><a href="zongxiti2.html#supp-15">补充结论 15：参数方程的二阶导数公式</a><a href="xiti3-1.html#supp-16">补充结论 16：Rolle 定理的辅助函数构造技巧</a><a href="xiti3-1.html#supp-17">补充结论 17：数列极限的压缩映射原理</a><a href="xiti3-1.html#supp-18">补充结论 18：递推数列的单调性与数列初态的关系</a><a href="xiti3-1.html#supp-19">补充结论 19：arctan 的和差角公式</a><a href="xiti3-1.html#supp-20">补充结论 20：常数 K 值法</a><a href="xiti3-3.html#supp-21">补充结论 21：高阶无穷小的运算规则</a><a href="xiti3-3.html#supp-22">补充结论 22：常见函数的 Maclaurin 级数</a><a href="xiti3-3.html#supp-23">补充结论 23：利用奇偶性简化 Taylor 展开</a><a href="xiti3-5.html#supp-24">补充结论 24：凹凸性的推广形式</a><a href="xiti3-5.html#supp-25">补充结论 25：凹凸性与一阶导的单调性</a><a href="xiti3-5.html#supp-26">补充结论 26：凹凸性与切线的关系</a><a href="xiti3-6.html#supp-27">补充结论 27：快速求渐近线的技巧</a><a href="xiti3-6.html#supp-28">补充结论 28：<span class="math">\((1+x)^{\frac1x}\)</span> 的 Maclaurin 展开</a><a href="xiti4-1.html#supp-29">补充结论 29：偶倍奇零</a><a href="xiti4-2.html#supp-30">补充结论 30：原函数与间断点的联系</a><a href="xiti4-3.html#supp-31">补充结论 31：定积分定义计算数列极限</a><a href="xiti4-3.html#supp-32">补充结论 32：定积分定义与极限“等价”</a><a href="xiti4-3.html#supp-33">补充结论 33：定积分定义计算极限的本质</a><a href="xiti4-3.html#supp-34">补充结论 34：变限积分阶的估计</a><a href="xiti4-4.html#supp-35">补充结论 35：常见函数的积分表</a><a href="xiti4-4.html#supp-36">补充结论 36：表格法计算不定积分</a><a href="xiti4-5.html#supp-37">补充结论 37：留数法求有理函数的待定系数</a><a href="xiti4-6.html#supp-38">补充结论 38：有用的周期性结论</a><a href="xiti4-6.html#supp-39">补充结论 39：周期函数的定积分</a><a href="xiti4-6.html#supp-40">补充结论 40：区间再现公式</a><a href="xiti4-6.html#supp-41">补充结论 41：达布介值定理</a><a href="xiti4-6.html#supp-42">补充结论 42：点火公式的统一记法与常用变形</a><a href="xiti4-7.html#supp-43">补充结论 43：极坐标图像绕极轴的旋转体体积</a><a href="xiti4-8.html#supp-44">补充结论 44：反常积分的审敛法技巧</a><a href="zongxiti4.html#supp-45">补充结论 45：Stirling 公式</a><a href="xiti5-2.html#supp-46">补充结论 46：Raabe 和 Bertrand 判别法</a><a href="xiti5-2.html#supp-47">补充结论 47：积分审敛法</a><a href="xiti5-3.html#supp-48">补充结论 48：Cauchy 乘积求解级数的和</a><a href="zongxiti5.html#supp-49">补充结论 49：用 Parseval 等式求 <span class="math">\(\sum_{n=1}^{\infty}\frac{1}{n^{4}}\)</span></a><a href="xiti6-1.html#supp-50">补充结论 50：向量的定比分点</a><a href="xiti6-3.html#supp-51">补充结论 51：三角形面积的行列式表达</a><a href="xiti6-3.html#supp-52">补充结论 52：<span class="math">\(n\)</span> 维 Cauchy 不等式</a><a href="xiti6-4.html#supp-53">补充结论 53：异面直线相交题目的一般方法</a><a href="xiti6-4.html#supp-54">补充结论 54：利用平面束方程求投影直线</a><a href="xiti6-5.html#supp-55">补充结论 55：用截痕法识别二次曲面</a><a href="xiti6-5.html#supp-56">补充结论 56：求任意旋转曲面方程的一般方法</a><a href="xiti6-5.html#supp-57">补充结论 57：直纹面方程的一般求解思路</a><a href="xiti6-5.html#supp-58">补充结论 58：一些特殊的柱面与锥面方程</a><a href="zongxiti6.html#supp-59">补充结论 59：异面直线的距离公式</a><a href="zongxiti6.html#supp-60">补充结论 60：空间中的点到直线的距离公式</a><a href="xiti7-2.html#supp-61">补充结论 61：使用极坐标换元计算二重极限</a><a href="xiti7-3.html#supp-62">补充结论 62：多元函数微分学概念辨析</a><a href="xiti7-3.html#supp-63">补充结论 63：全微分与线性主部</a><a href="xiti7-4.html#supp-64">补充结论 64：欧拉定理(<span class="math">\(k\)</span> 次齐次函数的性质)</a><a href="xiti7-5.html#supp-65">补充结论 65：Cramer 法则解线性方程组</a><a href="xiti7-7.html#supp-66">补充结论 66：曲线簇的包络线</a><a href="xiti8-2.html#supp-67">补充结论 67：二重积分的对称性</a><a href="xiti8-2.html#supp-68">补充结论 68：重积分的一般变量代换</a><a href="xiti8-2.html#supp-69">补充结论 69：极坐标的交换积分次序</a><a href="xiti8-2.html#supp-70">补充结论 70：Kantorovich 不等式</a><a href="xiti8-3.html#supp-71">补充结论 71：三重积分的对称性</a><a href="xiti8-4.html#supp-72">补充结论 72：重积分与线面积分应用总结</a><a href="xiti8-4.html#supp-73">补充结论 73：一般旋转体体积与表面积的计算</a><a href="xiti8-4.html#supp-74">补充结论 74：古尔丁定理</a><a href="xiti8-5.html#supp-75">补充结论 75：Arzela 控制收敛定理</a><a href="xiti8-5.html#supp-76">补充结论 76：Laplace 方法与分段估计</a><a href="xiti8-5.html#supp-77">补充结论 77：含参量变限积分求导法则</a><a href="xiti9-1.html#supp-78">补充结论 78：第一型曲线积分的对称性</a><a href="xiti9-2.html#supp-79">补充结论 79：第一型曲面积分的对称性</a><a href="xiti9-2.html#supp-80">补充结论 80：利用参数方程计算第一型曲面积分</a><a href="xiti9-2.html#supp-81">补充结论 81：曲面积分的 Poisson 公式</a><a href="xiti9-2.html#supp-82">补充结论 82：广义 Wallis 公式</a><a href="xiti9-3.html#supp-83">补充结论 83：第二型曲线积分的对称性</a><a href="xiti9-5.html#supp-84">补充结论 84：第二型曲面积分的对称性</a><a href="xiti9-5.html#supp-85">补充结论 85：第一、二型线面积分的关系</a><a href="xiti9-5.html#supp-86">补充结论 86：合一投影法(向量点积法)</a><a href="xiti9-5.html#supp-87">补充结论 87：椭球面的单位外法向量</a><a href="xiti9-5.html#supp-88">补充结论 88：利用参数方程计算第二型曲面积分</a><a href="zongxiti9.html#supp-89">补充结论 89：重积分的分部积分法</a><a href="zongxiti9.html#supp-90">补充结论 90：等值线/等值面法计算重积分</a><a href="xiti10-4.html#supp-91">补充结论 91：常见的积分因子</a><a href="xiti10-7.html#supp-92">补充结论 92：常系数线性微分方程的算子法</a><a href="zongxiti10.html#supp-93">补充结论 93：矩阵与行列式的求导法则</a></div></details><details class="nav-chapter"><summary><b>01</b>函数与极限</summary><div><a href="xiti1-1.html">习题 1-1</a><a href="xiti1-2.html">习题 1-2</a><a href="xiti1-3.html">习题 1-3</a><a href="xiti1-4.html">习题 1-4</a><a href="xiti1-5.html">习题 1-5</a><a href="xiti1-6.html">习题 1-6</a><a href="zongxiti1.html">总习题 一</a></div></details><details class="nav-chapter"><summary><b>02</b>导数与微分</summary><div><a href="xiti2-1.html">习题 2-1</a><a href="xiti2-2.html">习题 2-2</a><a href="xiti2-3.html">习题 2-3</a><a href="xiti2-4.html">习题 2-4</a><a href="xiti2-5.html">习题 2-5</a><a href="zongxiti2.html">总习题 二</a></div></details><details class="nav-chapter"><summary><b>03</b>微分中值定理与导数的应用</summary><div><a href="xiti3-1.html">习题 3-1</a><a href="xiti3-2.html">习题 3-2</a><a href="xiti3-3.html">习题 3-3</a><a href="xiti3-4.html">习题 3-4</a><a href="xiti3-5.html">习题 3-5</a><a href="xiti3-6.html">习题 3-6</a><a href="xiti3-7.html">习题 3-7</a><a href="zongxiti3.html">总习题 三</a></div></details><details class="nav-chapter"><summary><b>04</b>一元函数积分学及其应用</summary><div><a href="xiti4-1.html">习题 4-1</a><a href="xiti4-2.html">习题 4-2</a><a href="xiti4-3.html">习题 4-3</a><a href="xiti4-4.html">习题 4-4</a><a href="xiti4-5.html">习题 4-5</a><a href="xiti4-6.html">习题 4-6</a><a href="xiti4-7.html">习题 4-7</a><a href="xiti4-8.html">习题 4-8</a><a href="zongxiti4.html">总习题 四</a></div></details><details class="nav-chapter"><summary><b>05</b>无穷级数</summary><div><a href="xiti5-1.html">习题 5-1</a><a href="xiti5-2.html">习题 5-2</a><a href="xiti5-3.html">习题 5-3</a><a href="xiti5-4.html">习题 5-4</a><a href="xiti5-5.html">习题 5-5</a><a href="zongxiti5.html">总习题 五</a></div></details><details class="nav-chapter"><summary><b>06</b>向量代数与空间解析几何</summary><div><a href="xiti6-1.html">习题 6-1</a><a href="xiti6-2.html">习题 6-2</a><a href="xiti6-3.html">习题 6-3</a><a href="xiti6-4.html">习题 6-4</a><a href="xiti6-5.html">习题 6-5</a><a href="zongxiti6.html">总习题 六</a></div></details><details class="nav-chapter"><summary><b>07</b>多元函数微分学及其应用</summary><div><a href="xiti7-1.html">习题 7-1</a><a href="xiti7-2.html">习题 7-2</a><a href="xiti7-3.html">习题 7-3</a><a href="xiti7-4.html">习题 7-4</a><a href="xiti7-5.html">习题 7-5</a><a href="xiti7-6.html">习题 7-6</a><a href="xiti7-7.html">习题 7-7</a><a href="xiti7-8.html">习题 7-8</a><a href="xiti7-9.html">习题 *7-9</a><a href="zongxiti7.html">总习题 七</a></div></details><details class="nav-chapter" open><summary><b>08</b>重积分</summary><div><a href="xiti8-1.html">习题 8-1</a><a href="xiti8-2.html" aria-current="page">习题 8-2</a><a href="xiti8-3.html">习题 8-3</a><a href="xiti8-4.html">习题 8-4</a><a href="xiti8-5.html">习题 *8-5</a><a href="zongxiti8.html">总习题 八</a></div></details><details class="nav-chapter"><summary><b>09</b>曲线积分与曲面积分</summary><div><a href="xiti9-1.html">习题 9-1</a><a href="xiti9-2.html">习题 9-2</a><a href="xiti9-3.html">习题 9-3</a><a href="xiti9-4.html">习题 9-4</a><a href="xiti9-5.html">习题 9-5</a><a href="xiti9-6.html">习题 9-6</a><a href="xiti9-7.html">习题 9-7</a><a href="zongxiti9.html">总习题 九</a></div></details><details class="nav-chapter"><summary><b>10</b>常微分方程</summary><div><a href="xiti10-1.html">习题 10-1</a><a href="xiti10-2.html">习题 10-2</a><a href="xiti10-3.html">习题 10-3</a><a href="xiti10-4.html">习题 10-4</a><a href="xiti10-5.html">习题 10-5</a><a href="xiti10-6.html">习题 10-6</a><a href="xiti10-7.html">习题 10-7</a><a href="xiti10-8.html">习题 *10-8</a><a href="zongxiti10.html">总习题 十</a></div></details></nav>
+    </aside>
+    <main id="content" class="reading-page"><div class="book-paper"><div class="section-heading"><p class="section-chapter">第 8 章 重积分</p><h1>习题 8-2</h1><div class="section-rule" aria-hidden="true"></div><div class="section-tools"><span>共 19 道题</span><button id="toggle-solutions" type="button">展开全部解析</button></div></div>
+<section class="editor"><h2 class="editor-heading">编者注</h2><div class="editor-body"><div class="indentpara">本节内容是<span class="gsqred">重难点</span>，希望大家好好学习.</div></div></section>
+<div class="indentpara">这节介绍了<span class="gsqred">二重积分的几种计算方法，包括穿针法、极坐标代换法、一般变量代换法(快班要求)，以及交换积分次序的方法.</span></div>
+<div class="indentpara">拿到一个二重积分，确保可积的前提下，首先要观察<span class="gsqred">积分区域是否有对称性</span>，可考虑利用对称性以及轮换性进行初步的化简，减少计算量.</div>
+<div class="indentpara">其次，观察积分域是否有类似于<span class="math">\(x^2+y^2\)</span>的形式，如果有，则采用<span class="gsqred">极坐标代换</span>，不过值得注意的是需要<span class="gsqred">多乘一个<span class="math">\(\rho\)</span>(这个真的很容易漏掉)</span>；如果有类似于<span class="math">\(ax^2+by^2\)</span>的形式，考虑一般变量代换中的<span class="gsqred">广义极坐标代换</span>；如果<span class="gsqred">积分区域由交叉项、和项组成，但却等于常数，可考虑用一般变量代换</span>；如果上述条件都不满足，考虑用穿针法.</div>
+<div class="indentpara">使用穿针法时，建议将积分区域图像草图画出，划分好区域，注意穿的方向，简单来说，<span class="gsqred">到底是水平穿还是竖直穿积分域，取决于穿的过程中是否只会碰到2个显式方程. 否则就需要分块讨论.</span>以下面这个积分域<span class="math">\(D\)</span>举例，如果竖着穿，就会碰到3个显式方程，分别是<span class="math">\(y=0\)</span>、绿色方程、橙色方程；而如果横着穿，就只会碰到绿色方程和橙色方程2个显式方程，所以正确的穿法应该是水平穿. 显式方程，简单理解就是<span class="math">\(x\)</span>，<span class="math">\(y\)</span>必须一一对应，可以是<span class="math">\(y=f(x)\)</span>，也可以是<span class="math">\(x=g(y)\)</span>，实际上就是单射关系.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p361_00_55ec71ddbf.svg" alt="图8-2-1 编者注"><figcaption>图8-2-1 编者注</figcaption></figure>
+<div class="indentpara">使用极坐标代换时，注意参数<span class="math">\(\rho\)</span>，<span class="math">\(\theta\)</span>的取值范围，这里有一个确定参数范围的技巧，我个人称之为<span class="gsqred">“代入法”</span>，可以<span class="gsqred">将<span class="math">\(x=\rho\cos\theta\)</span>，<span class="math">\(y=\rho\sin\theta\)</span>代入直角坐标系下的方程，解出的<span class="math">\(\rho\)</span>，<span class="math">\(\theta\)</span>就是范围(需要注意利用<span class="math">\(\rho\geqslant0\)</span>和三角函数有界性这些隐藏的不等关系).</span></div>
+<div class="indentpara">使用一般变量代换时，记得乘以<span class="math">\(|J|\)</span>，以及 Jacobi 行列式的计算方法.</div>
+<div class="indentpara">若给定代换<span class="math">\(\begin{cases}x=x(u,v)\\y=y(u,v)\end{cases}\)</span>，则 Jacobi 行列式应为</div>
+<div class="display-math">\[J=\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}\frac{\partial x}{\partial u}&amp;\frac{\partial y}{\partial u}\\[3pt]\frac{\partial x}{\partial v}&amp;\frac{\partial y}{\partial v}\end{vmatrix}=\left[\frac{\partial(u,v)}{\partial(x,y)}\right]^{-1}\]</div>
+<div class="indentpara">编者第一次参加市赛时就把<span class="math">\(x,y\)</span>和<span class="math">\(u,v\)</span>弄反了，导致那道算二重积分的填空题的结果和答案差了<span class="math">\(|J|^2\)</span>倍，痛失几分，希望大家警钟长鸣，引以为戒. 因此，编者总结了一下<span class="gsqred">Jacobi 行列式的记忆技巧：老变量对新变量求导；若这么求导不方便，就用新变量对老变量求导的倒数.</span>那么对于上述代换，显然<span class="math">\(x,y\)</span>是老变量，应对新变量<span class="math">\(u,v\)</span>求导.</div>
+<div class="indentpara">此外，要注意积分次序，如果发现直接积不出来，就要交换积分次序. <span class="gsqred">交换积分次序的方法也很简单，只要画好积分区域，换一个方向穿针就可以了.</span>交换积分次序有时可以简化计算，当然也是考试的一个重要考点，需要大家掌握.</div>
+
+<br>
+<aside class="conclusion" id="supp-67"><div class="conclusion-head"><h3>补充结论 67：二重积分的对称性</h3><a class="back-to-loc" href="conclusions.html#loc-67">返回目录</a></div><div class="conclusion-body">
+<div class="para">值得注意的是，不是所有的积分域都能一眼看出对称性，<span class="gsqred">如果画不出来图，就只能从积分域不等式下手</span>. 例如二重积分<span class="math">\(\dm{I_1=\iint_{x^4+y^3\leqslant3y}(x^2+y^3+1)\mathrm{d}\sigma}\)</span>，积分域很难画出形状，但我们把<span class="math">\(x\)</span>换成<span class="math">\(-x\)</span>，积分域依然是<span class="math">\(x^4+y^3\leqslant3y\)</span>，所以积分域就关于<span class="math">\(y\)</span>轴对称.</div>
+<div class="para">1. 若积分域<span class="math">\(D\)</span>关于<span class="math">\(y\)</span>轴对称，即把积分域不等式中的<span class="math">\(x\)</span>换成<span class="math">\(-x\)</span>仍不变，那么</div>
+<div class="display-math">\[\iint_D f(x,y)\mathrm{d}\sigma=\begin{cases}0,&amp;f(-x,y)=-f(x,y)\\2{\displaystyle \iint_{D_1}}\,f(x,y)\mathrm{d}\sigma,&amp;f(-x,y)=f(x,y)\end{cases},\ \text{where }D_1=\{(x,y)|(x,y)\in D,\ x\geqslant0\}\]</div>
+<div class="para">2. 若积分域<span class="math">\(D\)</span>关于<span class="math">\(x\)</span>轴对称，即把积分域不等式中的<span class="math">\(y\)</span>换成<span class="math">\(-y\)</span>仍不变，那么</div>
+<div class="display-math">\[\iint_D f(x,y)\mathrm{d}\sigma=\begin{cases}0,&amp;f(x,-y)=-f(x,y)\\2{\displaystyle \iint_{D_1}}\,f(x,y)\mathrm{d}\sigma,&amp;f(x,-y)=f(x,y)\end{cases},\ \text{where }D_1=\{(x,y)|(x,y)\in D,\ y\geqslant0\}\]</div>
+<div class="para">[推论] 显然，若<span class="math">\(D\)</span>关于<span class="math">\(x,y\)</span>轴都对称，那么就是偶四倍奇零，其中偶四倍的积分域<span class="math">\(D_1\)</span>是<span class="math">\(D\)</span>在任意四个象限中的部分，一般取第一象限计算较为简单.</div>
+<div class="display-math">\[\iint_D f(x,y)\mathrm{d}\sigma=\begin{cases}0,&amp;f(\mp x,\pm y)=-f(x,y)\\4{\displaystyle \iint_{D_1}}\,f(x,y)\mathrm{d}\sigma,&amp;f(\mp x,\pm y)=f(x,y)\end{cases},\ \text{where }D_1=\{(x,y)|(x,y)\in D,\ x,y\geqslant0\}\]</div>
+<div class="para">3. 若积分域<span class="math">\(D\)</span>关于原点对称，即把积分域不等式中的<span class="math">\(x,y\)</span>都换为<span class="math">\(-x,-y\)</span>仍不变，那么</div>
+<div class="display-math">\[\iint_D f(x,y)\mathrm{d}\sigma=\begin{cases}0,&amp;f(-x,-y)=-f(x,y)\\2{\displaystyle \iint_{D_1}}\,f(x,y)\mathrm{d}\sigma,&amp;f(-x,-y)=f(x,y)\end{cases},\ \text{where }D_1=\{(x,y)|(x,y)\in D,\ x\geqslant0\}\]</div>
+<div class="para">简单理解就是，若积分域关于原点对称，被积函数同时关于<span class="math">\(x,y\)</span>具有奇偶性，则偶倍奇零.</div>
+<div class="para">4. 若积分域<span class="math">\(D\)</span>关于<span class="math">\(y=x\)</span>对称，即把积分域不等式中的<span class="math">\(x,y\)</span>互换仍不变，那么</div>
+<div class="display-math">\[\iint_D f(x,y)\mathrm{d}\sigma=\iint_D f(y,x)\mathrm{d}\sigma=\frac{1}{2}\left(\iint_D f(x,y)\mathrm{d}\sigma+\iint_D f(y,x)\mathrm{d}\sigma\right)\]</div>
+<div class="para">简单理解就是，若积分域关于<span class="math">\(y=x\)</span>对称，那么被积函数的<span class="math">\(x,y\)</span>可以互换.</div>
+<div class="para"><span class="gsqbblue">[推论]</span> 若积分域关于<span class="math">\(y=x\)</span>对称的同时，被积函数<span class="math">\(f(x,y)\)</span>也关于<span class="math">\(x,y\)</span>对称轮换，即<span class="math">\(f(x,y)=f(y,x)\)</span>那么</div>
+<div class="display-math">\[\iint_D f(x,y)\mathrm{d}\sigma=2\iint_{D_1}f(x,y)\mathrm{d}\sigma,\ \text{where }\begin{array}{l}D_1=\{(x,y)|(x,y)\in D,\ y\geqslant x\}\ \text{或者}\\ D_1=\{(x,y)|(x,y)\in D,\ y\leqslant x\}\end{array}\]</div>
+<div class="para">这里的<span class="math">\(D_1\)</span>就是<span class="math">\(D\)</span>关于<span class="math">\(y=x\)</span>对称的一半，至于取哪一半，当然是怎么方便计算怎么来.</div>
+</div></aside>
+<br>
+<aside class="conclusion" id="supp-68"><div class="conclusion-head"><h3>补充结论 68：重积分的一般变量代换</h3><a class="back-to-loc" href="conclusions.html#loc-68">返回目录</a></div><div class="conclusion-body">
+<div class="para">该部分虽然微积分讲台不要求掌握，只有快班会考，但编者觉得这个方法对于竞赛和考研都比较有用，所以建议所有学有余力的同学都掌握一下. 下面的变量代换都以二重积分为例，三重积分是类似的. 由于考试、竞赛、考研中的二重积分难题居多，所以三重积分这里不作举例，大家重点掌握二重积分的换元即可. 下面简单介绍一下二重积分换元法的原理，不感兴趣的同学可以直接跳过这部分，看例题怎么做就可以了.</div>
+<div class="para">在讲述原理之前，这里需要大家掌握一些矩阵和线性变换的基本知识，不过不用担心，有一个形象化的理解就可以了，不需要大家掌握太过理论性的内容，大家可以当作下饭视频看完<a href="https://www.bilibili.com/video/BV1ib411t7YR" target="_blank" rel="noopener">BV1ib411t7YR</a> 的 p4(03-矩阵与线性变换).</div>
+<div class="para">在清楚了矩阵对于空间变换的本质意义后，我们需要知道，为什么我们计算重积分时需要用到换元？这是因为重积分的积分域或者被积函数有时是不利于计算的. 我们通常喜欢的积分域是矩形域或圆心在原点的圆域，但总不能事事顺遂，因此我们需要借助换元法，通过换元将原本的积分域通过矩阵变换后，化归到我们熟悉的积分域中.</div>
+<div class="para">考虑整个空间的变换有些复杂，因此我们着手于面积微元<span class="math">\(\mathrm{d}\sigma\)</span>的变换. 在原本的积分空间(也就是直角坐标系)中，我们有<span class="math">\(\mathrm{d}\sigma=\mathrm{d}x\mathrm{d}y\)</span>，现在我们希望通过换元</div>
+<div class="display-math">\[\begin{cases}x=x(u,v)\\y=y(u,v)\end{cases}\]</div>
+<div class="para">将这个面积微元化为<span class="math">\(\mathrm{d}\sigma=?\mathrm{d}u\mathrm{d}v\)</span>.</div>
+<div class="para">为推导这个?的形式，方程组两边求全微分，得到</div>
+<div class="display-math">\[\begin{cases}\mathrm{d}x=\frac{\partial x}{\partial u}\mathrm{d}u+\frac{\partial x}{\partial v}\mathrm{d}v\\[3pt]\mathrm{d}y=\frac{\partial y}{\partial u}\mathrm{d}u+\frac{\partial y}{\partial v}\mathrm{d}v\end{cases}.\]</div>
+<div class="para">这个方程组可以改写为矩阵形式，即</div>
+<div class="display-math">\[\begin{pmatrix}\mathrm{d}x\\\mathrm{d}y\end{pmatrix}=\begin{pmatrix}\frac{\partial x}{\partial u}&amp;\frac{\partial x}{\partial v}\\[3pt]\frac{\partial y}{\partial u}&amp;\frac{\partial y}{\partial v}\end{pmatrix}\begin{pmatrix}\mathrm{d}u\\\mathrm{d}v\end{pmatrix}\]</div>
+<div class="para">这里<span class="math">\(\dm{\begin{pmatrix}\mathrm{d}x\\\mathrm{d}y\end{pmatrix}}\)</span>，<span class="math">\(\dm{\begin{pmatrix}\mathrm{d}u\\\mathrm{d}v\end{pmatrix}}\)</span>是两个列向量，我们关注的是它们的模<span class="math">\(\mathrm{d}x\mathrm{d}y\)</span>，<span class="math">\(\mathrm{d}u\mathrm{d}v\)</span>(因为面积微元取得足够小，此时<span class="math">\(\sqrt{(\mathrm{d}x)^2+(\mathrm{d}y)^2}\approx\mathrm{d}x\mathrm{d}y\)</span>)，然后矩阵方程两边取模，矩阵的“模”实际上对应的就是它的2-范数，所以我们就 有</div>
+<div class="display-math">\[\mathrm{d}x\mathrm{d}y=\begin{vmatrix}\frac{\partial x}{\partial u}&amp;\frac{\partial x}{\partial v}\\[3pt]\frac{\partial y}{\partial u}&amp;\frac{\partial y}{\partial v}\end{vmatrix}\mathrm{d}u\mathrm{d}v\]</div>
+<div class="para">这里我们记<span class="math">\(J=\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}\frac{\partial x}{\partial u}&amp;\frac{\partial x}{\partial v}\\[3pt]\frac{\partial y}{\partial u}&amp;\frac{\partial y}{\partial v}\end{vmatrix}\)</span>，该行列式称之为 Jacobi 行列式.</div>
+<div class="para">不要忘了，行列式的几何意义就是衡量变换前后的空间的基底所张成平行四边形面积的缩放倍数，但绝大多数情况下我们做的是非线性变换，所以差的“倍数”可能就不仅仅是“常数倍”了，一般是和新变量<span class="math">\(u,v\)</span>有关的“表达式”.</div>
+<div class="para">从整体的几何意义上理解，二重积分的换元实际上就是通过左乘一个变换矩阵(Jacobi)，将原来的空间映射成我们便于计算的空间. (包括但不限于将圆心挪到原点的平移操作、将平行四边形拉成矩形的剪切操作；将反比例函数扭成直线的非线性变换等等)</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p365_00_d6caace23e.svg" alt="图8-2-2 补充结论 68"><figcaption>图8-2-2 补充结论 68</figcaption></figure>
+<div class="para">现在，如果你回过头来看极坐标换元<span class="math">\(\begin{cases}x=r\cos\theta\\y=r\sin\theta\end{cases}\)</span>，你就会明白为什么换元时被积函数要乘以<span class="math">\(r\)</span>了，此时</div>
+<div class="display-math">\[J=\begin{vmatrix}\frac{\partial x}{\partial r}&amp;\frac{\partial y}{\partial r}\\[3pt]\frac{\partial x}{\partial\theta}&amp;\frac{\partial y}{\partial\theta}\end{vmatrix}=\begin{vmatrix}\cos\theta&amp;\sin\theta\\-r\sin\theta&amp;r\cos\theta\end{vmatrix}=r\]</div>
+<div class="para">这实际上就是你把直角坐标扭曲成极坐标所需要的“代价”.</div>
+<div class="para">当然，我们也可以自然地引入广义极坐标代换. 当遇到形如<span class="math">\(D:\frac{(x-m)^2}{a^2}+\frac{(y-n)^2}{b^2}\leqslant1\)</span>的椭圆积分域时，作换元<span class="math">\(\begin{cases}x=m+ar\cos\theta\\y=n+br\sin\theta\end{cases}\)</span>，此时</div>
+<div class="display-math">\[J=\begin{vmatrix}\frac{\partial x}{\partial r}&amp;\frac{\partial y}{\partial r}\\[3pt]\frac{\partial x}{\partial\theta}&amp;\frac{\partial y}{\partial\theta}\end{vmatrix}=\begin{vmatrix}a\cos\theta&amp;b\sin\theta\\-ar\sin\theta&amp;br\cos\theta\end{vmatrix}=abr\]</div>
+<div class="para">那么变换后的积分域就是<span class="math">\(D&#x27;=\{(r,\theta)|0\leqslant r\leqslant1,\ 0\leqslant\theta\leqslant2\pi\}\)</span>，<span class="math">\(\mathrm{d}\sigma=abr\mathrm{d}\theta\mathrm{d}r\)</span>.</div>
+<div class="para">不过，我们一般不直接进行广义极坐标代换，而是先通过其他一般变量代换将椭圆域变换为圆域后，再基于变换后的空间进行普通的极坐标代换.</div>
+<div class="para">接下来，我们以2个具体的例子来说明二重积分一般变量代换的使用方法.</div>
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">2009 考研数二/数三 第 19 题</span>设平面区域<span class="math">\(D=\{(x,y)|(x-1)^2+(y-1)^2\leqslant2,\ y\geqslant x\}\)</span>，计算<span class="math">\(\dm{\iint_D(x-y)\mathrm{d}x\mathrm{d}y}\)</span>.</div></div>
+<div class="para">积分域如下图的蓝色区域所示，易知该积分域的圆心不在原点，考虑平移变换<span class="math">\(\begin{cases}u=x-1\\v=y-1\end{cases}\)</span>.</div>
+<div class="para">这样就变换成了圆心在原点的圆：<span class="math">\(u^2+v^2\leqslant2\)</span>；此时<span class="math">\(y\geqslant x\Rightarrow v+1\geqslant u+1\Rightarrow v\geqslant u\)</span>.</div>
+
+<div class="para">从而变换后的积分域为<span class="math">\(D&#x27;=\{(u,v)|u^2+v^2\leqslant2,\ v\geqslant u\}\)</span>，如下图的橙色区域所示.</div>
+<div class="figure-pair"><figure><img loading="lazy" decoding="async" src="../../../../figures/p366_00_5d776fb58c.svg" alt="图8-2-3 补充结论 68"><figcaption>图8-2-3 补充结论 68</figcaption></figure><figure><img loading="lazy" decoding="async" src="../../../../figures/p366_01_63a018c43e.svg" alt="图8-2-4 补充结论 68"><figcaption>图8-2-4 补充结论 68</figcaption></figure></div>
+
+<div class="para">此时的 Jacobi 行列式为</div>
+<div class="display-math">\[|J|=\begin{vmatrix}\frac{\partial x}{\partial u}&amp;\frac{\partial y}{\partial u}\\[3pt]\frac{\partial x}{\partial v}&amp;\frac{\partial y}{\partial v}\end{vmatrix}=\begin{vmatrix}\frac{\partial u}{\partial x}&amp;\frac{\partial u}{\partial y}\\[3pt]\frac{\partial v}{\partial x}&amp;\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}1&amp;0\\0&amp;1\end{vmatrix}=1.\]</div>
+<div class="para">将圆心挪回原点后，再进行极坐标代换就方便了许多.</div>
+<div class="para">令<span class="math">\(u=r\cos\theta\)</span>，<span class="math">\(v=r\sin\theta\)</span>，于是<span class="math">\(D&#x27;_{r,\theta}=\left\{(r,\theta)\Big|0\leqslant r\leqslant\sqrt{2},\ \frac{\pi}{4}\leqslant\theta\leqslant\frac{5\pi}{4}\right\}\)</span></div>
+<div class="para">所以</div>
+<div class="display-math">\[\begin{aligned}\iint_D(x-y)\mathrm{d}x\mathrm{d}y&amp;=\iint_{D&#x27;}1\cdot(u-v)\mathrm{d}u\mathrm{d}v=\int_{\frac{\pi}{4}}^{\frac{5\pi}{4}}\mathrm{d}\theta\int_0^{\sqrt{2}}r\cdot r(\cos\theta-\sin\theta)\mathrm{d}r\\&amp;=\int_{\frac{\pi}{4}}^{\frac{5\pi}{4}}(\cos\theta-\sin\theta)\mathrm{d}\theta\int_0^{\sqrt{2}}r^2\mathrm{d}r=-\frac{8}{3}.\end{aligned}\]</div>
+<div class="example"><span class="question-number example-pill">例 02</span><div class="example-body"><span class="exam-tag">2018 考研数三 第 16 题</span>设平面区域<span class="math">\(D\)</span>由曲线<span class="math">\(y=\sqrt{3(1-x^2)}\)</span>与直线<span class="math">\(y=\sqrt{3}x\)</span>及<span class="math">\(y\)</span>轴围成，计算<span class="math">\(\dm{\iint_D x^2\mathrm{d}x\mathrm{d}y}\)</span>.</div></div>
+<div class="para"><span class="math">\(y=\sqrt{3(1-x^2)}\)</span>整理可得到<span class="math">\(x^2+\frac{y^2}{3}=1\)</span>，容易画出积分域的图像，如下图的蓝色区域所示.</div>
+<div class="para">注意到积分域和椭圆相关，考虑剪切变换<span class="math">\(\begin{cases}x=u\\y=\sqrt{3}v\end{cases}\)</span>，这样就可以把椭圆化为圆<span class="math">\(u^2+v^2=1\)</span>.</div>
+<div class="para">此时，直线<span class="math">\(y=\sqrt{3}x\)</span>变换后为<span class="math">\(y=\sqrt{3}v=\sqrt{3}x=\sqrt{3}u\Rightarrow u=v\)</span>；<span class="math">\(y\)</span>轴不变.</div>
+<div class="para">由此，我们可以绘制出变换后的积分域<span class="math">\(D&#x27;=\{(u,v)|u^2+v^2\leqslant1,\ v\geqslant u,\ u\geqslant0\}\)</span>，如橙色区域所示.</div>
+<div class="figure-pair"><figure><img loading="lazy" decoding="async" src="../../../../figures/p367_01_7ad0104c9f.svg" alt="图8-2-5 补充结论 68"><figcaption>图8-2-5 补充结论 68</figcaption></figure><figure><img loading="lazy" decoding="async" src="../../../../figures/p367_00_ba8fd048db.svg" alt="图8-2-6 补充结论 68"><figcaption>图8-2-6 补充结论 68</figcaption></figure></div>
+<div class="para">Jacobi 行列式为</div>
+<div class="display-math">\[|J|=\begin{vmatrix}\frac{\partial x}{\partial u}&amp;\frac{\partial y}{\partial u}\\[3pt]\frac{\partial x}{\partial v}&amp;\frac{\partial y}{\partial v}\end{vmatrix}=\begin{vmatrix}1&amp;0\\0&amp;\sqrt{3}\end{vmatrix}=\sqrt{3}.\]</div>
+<div class="para">此时再使用极坐标代换，令<span class="math">\(u=r\cos\theta\)</span>，<span class="math">\(v=r\sin\theta\)</span>，则<span class="math">\(D&#x27;_{r,\theta}=\left\{(r,\theta)\Big|0\leqslant r\leqslant1,\ \frac{\pi}{4}\leqslant\theta\leqslant\frac{\pi}{2}\right\}\)</span>.</div>
+<div class="display-math">\[\begin{aligned}\iint_D x^2\mathrm{d}x\mathrm{d}y&amp;=\iint_{D&#x27;}\sqrt{3}u\mathrm{d}u\mathrm{d}v=\sqrt{3}\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^1r(r\cos\theta)^2\mathrm{d}r\\&amp;=\sqrt{3}\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}\cos^2\theta\mathrm{d}\theta\int_0^1r^3\mathrm{d}r=\frac{\sqrt{3}}{8}\left(\frac{\pi}{4}-\frac{1}{2}\right).\end{aligned}\]</div>
+</div></aside>
+<h2 class="part-title" id="part-A"><span>(A)</span></h2>
+
+
+<article class="exercise" id="q-1"><header class="question"><a class="question-number" href="#q-1" aria-label="链接到本题">01</a><div class="question-text">计算下列二重积分.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-1-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}(x^{2}+y^{2})\mathrm{d}x\mathrm{d}y\)</span>，其中 <span class="math">\(D=\{(x,y)|\,|x|\le 1,|y|\le 1\}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}x\cos(x+y)\mathrm{d}x\mathrm{d}y\)</span>，其中 <span class="math">\(D\)</span> 是顶点分别为 <span class="math">\((0,0)\)</span>，<span class="math">\((\pi,0)\)</span>，<span class="math">\((\pi,\pi)\)</span> 的三角形闭区域；</div></div></li><li><div class="sub"><span id="q-1-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}x\mathrm{e}^{x^{2}+y}\mathrm{d}\sigma\)</span>，其中 <span class="math">\(D=\{(x,y)|0\le x\le 4, 1\le y\le 3\}\)</span>；</div></div></li><li><div class="sub"><span id="q-1-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}x^{2}y\sin(xy^{2})\mathrm{d}\sigma\)</span>，其中 <span class="math">\(D=\{(x,y)|0\le x\le \frac{\pi}{2}, 0\le y\le 2\}\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 要学会绘制简单的积分域图像草图.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">积分域<span class="math">\(D=[-1,1]\times[-1,1]\)</span>是中心在原点，边长为2的正方形区域，显然关于<span class="math">\(x,y\)</span>轴都对称，且被积函数也都关于<span class="math">\(x,y\)</span>是偶函数，可使用对称性结论.</div></div>
+
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=4\iint_{[0,1]^2}(x^2+y^2)\mathrm{d}x\mathrm{d}y=4\int_0^1\mathrm{d}x\int_0^1(x^2+y^2)\mathrm{d}y=4\int_0^1\left(x^2+\frac{1}{3}\right)\mathrm{d}x=4\left(\frac{x^3+x}{3}\right)_0^1=\frac{8}{3}.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">水平穿针和竖直穿针都是可以的，这里以竖直穿针为例.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\int_0^{\pi}x\mathrm{d}x\int_0^x\cos(x+y)\mathrm{d}y=\int_0^{\pi}(x\sin2x-x\sin x)\mathrm{d}x=\left(-\frac{x}{2}\cos2x+\frac{1}{4}\sin2x+x\cos x-\sin x\right)_0^{\pi}=-\frac{3}{2}\pi.\]</div>
+</div>
+<div class="sub sub-disp"><span class="sub-label">(3)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\int_0^4x\mathrm{d}x\int_1^3{\mathrm{e}}^{x^2+y}\mathrm{d}y=({\mathrm{e}}^2-1)\int_0^4x{\mathrm{e}}^{x^2+1}\mathrm{d}x=\frac{1}{2}({\mathrm{e}}^2-1)\int_0^4{\mathrm{e}}^{x^2+1}\mathrm{d}x^2=\frac{1}{2}({\mathrm{e}}^2-1)({\mathrm{e}}^{17}-{\mathrm{e}}).\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(4)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\int_0^{\frac{\pi}{2}}x^2\mathrm{d}x\int_0^2y\sin(xy^2)\mathrm{d}y=\frac{1}{2}\int_0^{\frac{\pi}{2}}x(1-\cos4x)\mathrm{d}x=\frac{\pi^2}{16}.\]</div></div></div>
+
+</div></details></article><article class="exercise" id="q-2"><header class="question"><a class="question-number" href="#q-2" aria-label="链接到本题">02</a><div class="question-text">画出积分区域，并计算下列二重积分.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-2-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}xy\mathrm{d}x\mathrm{d}y\)</span>，其中 <span class="math">\(D\)</span> 是由曲线 <span class="math">\(y=\sqrt{x}\)</span>，<span class="math">\(x+y=2\)</span> 和 <span class="math">\(y\)</span> 轴围成的闭区域；</div></div></li><li><div class="sub"><span id="q-2-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}x\sqrt{y}\mathrm{d}x\mathrm{d}y\)</span>，其中 <span class="math">\(D\)</span> 是由两条抛物线 <span class="math">\(y=\sqrt{x}, y=x^{2}\)</span> 围成的闭区域；</div></div></li><li><div class="sub"><span id="q-2-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}(x^{2}+y^{2}-y)\mathrm{d}\sigma\)</span>，其中 <span class="math">\(D\)</span> 是由 <span class="math">\(y=x\)</span>，<span class="math">\(y=\frac{x}{2}\)</span> 和 <span class="math">\(y=2\)</span> 围成的闭区域；</div></div></li><li><div class="sub"><span id="q-2-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}xy^{2}\mathrm{d}\sigma\)</span>，其中 <span class="math">\(D\)</span> 是由 <span class="math">\(x^{2}+y^{2}=4\)</span> 和 <span class="math">\(y\)</span> 轴围成的右半闭区域.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">先画出各题的积分区域，再确定积分次序和上下限.</div>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">建议从下往上穿，如果从左往右穿就需要分块.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\int_0^1x\mathrm{d}x\int_{\sqrt{x}}^{2-x}y\mathrm{d}y=\frac{1}{2}\int_0^1x(x^2-5x+4)\mathrm{d}x=\frac{7}{24}.\]</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p368_06_5fd810db9d-27-29-10-3.svg" alt="图8-2-7 第2题(1)"><figcaption>图8-2-7 第2题(1)</figcaption></figure>
+</div>
+
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">建议从左往右穿，先积<span class="math">\(x\)</span>，因为<span class="math">\(x\)</span>比较好积.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\int_0^1\sqrt{y}\mathrm{d}y\int_{y^2}^{\sqrt{y}}x\mathrm{d}x=\frac{1}{2}\int_0^1\sqrt{y}(y-y^4)\mathrm{d}y=\frac{6}{55}.\]</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p368_04_9bf142f53d-54-54-30-23.svg" alt="图8-2-8 第2题(2)"><figcaption>图8-2-8 第2题(2)</figcaption></figure>
+</div>
+
+
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">从左往右穿.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\int_0^2\mathrm{d}y\int_y^{2y}(x^2+y^2-y)\mathrm{d}x=\int_0^2\left(\frac{10y^3}{3}-y^2\right)\mathrm{d}y=\frac{32}{3}.\]</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p368_00_359616043d-37-32-0-8.svg" alt="图8-2-9 第2题(3)"><figcaption>图8-2-9 第2题(3)</figcaption></figure>
+</div>
+
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><strong class="gsqmethodinline">法一：积分区域是圆域，用极坐标.</strong></div></div>
+<div class="subflow">
+<div class="para">令<span class="math">\(x=\rho\cos\theta\)</span>，<span class="math">\(y=\rho\sin\theta\)</span>，则<span class="math">\(0\leqslant\rho\leqslant2\)</span>，<span class="math">\(-\frac{\pi}{2}\leqslant\theta\leqslant\frac{\pi}{2}\)</span>.</div>
+<div class="para">所以<span class="math">\(\mathrm{HS}=\dm{\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^2(\rho^3\cos\theta\sin^2\theta){\color{#166970}\rho}\mathrm{d}\rho=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\cos\theta\sin^2\theta\mathrm{d}\theta\int_0^2\rho^4\mathrm{d}\rho=\frac{64}{15}}\)</span>.</div>
+<div class="method">法二：如果这时候还没讲到极坐标，也可以从左向右穿.</div>
+<div class="display-math">\[\mathrm{HS}=\int_{-2}^2y^2\mathrm{d}y\int_0^{\sqrt{4-y^2}}x\mathrm{d}x=\frac{1}{2}\int_{-2}^2(4y^2-y^4)\mathrm{d}y=\frac{64}{15}.\]</div>
+<div class="method">法三：这时候你就要说了，我非要从下往上穿，也彳亍，就是有点累.</div>
+<div class="display-math">\[\mathrm{HS}=\int_0^2x\mathrm{d}x\int_{-\sqrt{4-x^2}}^{\sqrt{4-x^2}}y^2\mathrm{d}y=\frac{64}{15}.\]</div>
+
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p368_01_f4832963f9-59-21-13-3.svg" alt="图8-2-10 第2题(4)"><figcaption>图8-2-10 第2题(4)</figcaption></figure>
+</div>
+</div></details></article><article class="exercise" id="q-3"><header class="question"><a class="question-number" href="#q-3" aria-label="链接到本题">03</a><div class="question-text">设 <span class="math">\(f(x,y)\)</span> 连续，交换下列各二次积分的积分次序.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\int_{0}^{2}\mathrm{d}y\int_{y^{2}}^{2y}f(x,y)\mathrm{d}x}\)</span>；</div></div></li><li><div class="sub"><span id="q-3-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\int_{1}^{2}\mathrm{d}x\int_{2-x}^{\sqrt{2x-x^{2}}}f(x,y)\mathrm{d}y}\)</span>；</div></div></li><li><div class="sub"><span id="q-3-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\int_{1}^{\mathrm{e}}\mathrm{d}x\int_{0}^{\ln x}f(x,y)\mathrm{d}y}\)</span>；</div></div></li><li><div class="sub"><span id="q-3-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{\int_{0}^{\pi}\mathrm{d}x\int_{-\sin\frac{x}{2}}^{\sin x}f(x,y)\mathrm{d}y}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\dm{\int_{0}^{1}\mathrm{d}y\int_{0}^{y^{2}}f(x,y)\mathrm{d}x+\int_{1}^{2}\mathrm{d}y\int_{0}^{\sqrt{2-y}}f(x,y)\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-3-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\dm{\int_{-1}^{0}\mathrm{d}y\int_{y^{2}}^{1}f(x,y)\mathrm{d}x+\int_{0}^{1}\mathrm{d}y\int_{y}^{1}f(x,y)\mathrm{d}x}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">交换积分次序，首先画出积分域，再换一个方向穿就可以了.</div>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">从左往右穿改为从下往上穿.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\int_0^4\mathrm{d}x\int_{\frac{1}{2}x}^{\sqrt{x}}f(x,y)\mathrm{d}y.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">从下往上穿改为从左往右穿.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\int_0^1\mathrm{d}y\int_{2-y}^{\sqrt{1-y^2}+1}f(x,y)\mathrm{d}x.\]</div>
+</div>
+
+<div class="center"><figure><img loading="lazy" decoding="async" src="../../../../figures/p368_05_48eb73291b.svg" alt="图8-2-11 第3题(1)"><figcaption>图8-2-11 第3题(1)</figcaption></figure><span class="space"></span><figure><img loading="lazy" decoding="async" src="../../../../figures/p368_02_0a3e2bb3db.svg" alt="图8-2-12 第3题(2)"><figcaption>图8-2-12 第3题(2)</figcaption></figure></div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">从下往上穿改为从左往右穿.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\int_0^1\mathrm{d}y\int_{{\mathrm{e}}^y}^{{\mathrm{e}}}f(x,y)\mathrm{d}x.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">注意<span class="math">\(\arcsin\)</span>的值域为<span class="math">\(\left[-\frac{\pi}{2},\frac{\pi}{2}\right]\)</span>，因此在求反函数时，当<span class="math">\(x\in\left(\frac{\pi}{2},\pi\right)\)</span>时，对应部分应为<span class="math">\(x=\pi-\arcsin y\)</span>，并且这里交换积分次序必须分块进行.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}={\color{#A45B2A}{\displaystyle \int_{-1}^0}\,\mathrm{d}y{\displaystyle \int_{-2\arcsin y}^{\pi}}\,f(x,y)\mathrm{d}x}+{\color{#166970}{\displaystyle \int_0^1}\,\mathrm{d}y{\displaystyle \int_{\arcsin y}^{\pi-\arcsin y}}\,f(x,y)\mathrm{d}x}.\]</div>
+</div>
+
+<div class="center"><figure><img loading="lazy" decoding="async" src="../../../../figures/p368_03_55fc2b30d0.svg" alt="图8-2-13 第3题(3)"><figcaption>图8-2-13 第3题(3)</figcaption></figure><span class="space"></span><figure><img loading="lazy" decoding="async" src="../../../../figures/p369_00_54de48ebe3.svg" alt="图8-2-14 第3题(4)"><figcaption>图8-2-14 第3题(4)</figcaption></figure></div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content">从左往右穿改为从下往上穿.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\int_0^1\mathrm{d}x\int_{\sqrt{x}}^{2-x^2}f(x,y)\mathrm{d}y.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content">从左往右穿改为从下往上穿.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\int_0^1\mathrm{d}x\int_{-\sqrt{x}}^{x}f(x,y)\mathrm{d}y.\]</div>
+</div>
+
+<div class="center"><figure><img loading="lazy" decoding="async" src="../../../../figures/p369_02_1de8d77c5f.svg" alt="图8-2-15 第3题(5)"><figcaption>图8-2-15 第3题(5)</figcaption></figure><span class="space"></span><figure><img loading="lazy" decoding="async" src="../../../../figures/p369_01_8bfaac401c.svg" alt="图8-2-16 第3题(6)"><figcaption>图8-2-16 第3题(6)</figcaption></figure></div>
+
+</div></details></article><article class="exercise" id="q-4"><header class="question"><a class="question-number" href="#q-4" aria-label="链接到本题">04</a><div class="question-text">计算下列各二次积分（的和）.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\int_{0}^{\sqrt{\pi}}\mathrm{d}x\int_{x}^{\sqrt{\pi}}\sin(y^{2})\mathrm{d}y}\)</span>；</div></div></li><li><div class="sub"><span id="q-4-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\int_{2}^{4}\mathrm{d}y\int_{\frac{y}{2}}^{2}\mathrm{e}^{x^{2}-2x}\mathrm{d}x}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\int_{1}^{2}\mathrm{d}x\int_{\sqrt{x}}^{x}\sin\frac{\pi x}{2y}\mathrm{d}y+\int_{2}^{4}\mathrm{d}x\int_{\sqrt{x}}^{2}\sin\frac{\pi x}{2y}\mathrm{d}y}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-4-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{\int_{\frac{1}{4}}^{\frac{1}{2}}\mathrm{d}y\int_{\frac{1}{2}}^{\sqrt{y}}\mathrm{e}^{\frac{y}{x}}\mathrm{d}x+\int_{\frac{1}{2}}^{1}\mathrm{d}y\int_{y}^{\sqrt{y}}\mathrm{e}^{\frac{y}{x}}\mathrm{d}x}\)</span>.</div></div></li></ol>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 直接给累次积分要求计算的，通常要先交换积分次序，否则按照原本的积分次序是积不出来的.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub sub-disp"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\int_0^{\sqrt{\pi}}\sin y^2\mathrm{d}y\int_0^y\mathrm{d}x=\int_0^{\sqrt{\pi}}y\sin y^2\mathrm{d}y=\frac{1}{2}\int_0^{\sqrt{\pi}}\sin y^2\mathrm{d}y^2=\frac{1}{2}\cos y^2\Big|_{\sqrt{\pi}}^0=1.\]</div></div></div>
+
+
+<div class="subflow">
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p369_03_055eb8b00c-31-39-27-0.svg" alt="图8-2-17 第4题(1)"><figcaption>图8-2-17 第4题(1)</figcaption></figure>
+</div>
+
+
+<div class="sub sub-disp"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\int_1^2{\mathrm{e}}^{x^2-2x}\mathrm{d}x\int_2^{2x}\mathrm{d}y=\int_1^2(2x-2){\mathrm{e}}^{x^2-2x}\mathrm{d}x=\int_1^2{\mathrm{e}}^{x^2-2x}\mathrm{d}(x^2-2x)=1-{\mathrm{e}}^{-1}.\]</div></div></div>
+<div class="subflow">
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p369_04_a169316a32-36-22-8-3.svg" alt="图8-2-18 第4题(2)"><figcaption>图8-2-18 第4题(2)</figcaption></figure>
+</div>
+
+<div class="sub sub-disp"><span class="sub-label">(3)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\int_1^2\mathrm{d}y\int_y^{y^2}\sin\frac{\pi x}{2y}\mathrm{d}x=-\frac{2}{\pi}\int_1^2y\cos\frac{\pi y}{2}\mathrm{d}y=-\frac{2}{\pi}\left(\frac{2}{\pi}y\sin\frac{\pi y}{2}+\frac{4}{\pi}\cos\frac{\pi y}{2}\right)_1^2=\frac{4}{\pi^3}(\pi+2).\]</div></div></div>
+<div class="subflow">
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p370_01_370560e116-36-36-5-8.svg" alt="图8-2-19 第4题(3)"><figcaption>图8-2-19 第4题(3)</figcaption></figure>
+</div>
+
+<div class="sub sub-disp"><span class="sub-label">(4)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\int_{\frac{1}{2}}^1\mathrm{d}x\int_{x^2}^x{\mathrm{e}}^{\frac{y}{x}}\mathrm{d}y=\int_{\frac{1}{2}}^1({\mathrm{e}}x-x{\mathrm{e}}^x)\mathrm{d}x=\frac{3{\mathrm{e}}}{8}-\frac{\sqrt{{\mathrm{e}}}}{2}.\]</div></div></div>
+<div class="subflow">
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p370_02_b5e8f77cc3-34-26-10-0.svg" alt="图8-2-20 第4题(4)"><figcaption>图8-2-20 第4题(4)</figcaption></figure>
+</div>
+
+
+
+</div></details></article><article class="exercise" id="q-5"><header class="question"><a class="question-number" href="#q-5" aria-label="链接到本题">05</a><div class="question-text">如果二重积分 <span class="math">\(\displaystyle \iint_{D}f(x,y)\mathrm{d}x\mathrm{d}y\)</span> 的被积函数 <span class="math">\(f(x,y)\)</span> 是两个函数 <span class="math">\(f_{1}(x)\)</span> 及 <span class="math">\(f_{2}(y)\)</span> 的乘积，即 <span class="math">\(f(x,y)=f_{1}(x)\cdot f_{2}(y)\)</span>，积分区域 <span class="math">\(D=\{(x,y)|a\le x\le b, c\le y\le d\}\)</span>，证明这个二重积分等于两个单积分的乘积，即
+<div class="display-math">\[\iint_{D}f_{1}(x)\cdot f_{2}(y)\mathrm{d}x\mathrm{d}y=\left[\int_{a}^{b}f_{1}(x)\mathrm{d}x\right]\cdot\left[\int_{c}^{d}f_{2}(y)\mathrm{d}y\right]\mbox{.}\]</div></div></header>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 本题结论说明，如果二重积分的积分域为矩形域，且被积函数可分离出仅含<span class="math">\(x\)</span>和仅含<span class="math">\(y\)</span>的两部分，则该二重积分的计算可以对这两部分分别单独对该变量积分再相乘.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[\mathrm{LHS}=\int_a^b\left[\int_c^df_1(x)\cdot f_2(y)\mathrm{d}y\right]\mathrm{d}x=\int_a^bf_1(x)\left[\int_c^df_2(y)\mathrm{d}y\right]\mathrm{d}x=\int_a^bf_1(x)\mathrm{d}x\cdot\int_c^df_2(y)\mathrm{d}y=\mathrm{RHS}.\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-6"><header class="question"><a class="question-number" href="#q-6" aria-label="链接到本题">06</a><div class="question-text">利用二重积分计算下列立体的体积.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-6-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">求由平面 <span class="math">\(x=0\)</span>，<span class="math">\(y=0\)</span>，<span class="math">\(x=1\)</span>，<span class="math">\(y=1\)</span> 所围成的柱体被平面 <span class="math">\(z=0\)</span> 及 <span class="math">\(2x+3y+z=6\)</span> 截得的立体的体积；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-6-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content">求由平面 <span class="math">\(x=0, y=0, x+y=1\)</span> 所围成的柱体被平面 <span class="math">\(z=0\)</span> 及抛物面 <span class="math">\(x^{2}+y^{2}=6-z\)</span> 截得的立体的体积；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-6-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content">求由曲面 <span class="math">\(z=x^{2}+2y^{2}\)</span> 及 <span class="math">\(z=6-2x^{2}-y^{2}\)</span> 所围成的立体的体积.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub sub-disp"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[V=\iint_{[0,1]^2}(6-2x-3y)\mathrm{d}x\mathrm{d}y=\int_0^1\mathrm{d}x\int_0^1(6-2x-3y)\mathrm{d}y=\int_0^1\left(\frac{9}{2}-2x\right)\mathrm{d}x=\frac{7}{2}.\]</div></div></div>
+
+
+
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">在 <span class="math">\(xOy\)</span> 面上的投影为 <span class="math">\(D=\{(x,y)\mid x\geqslant0,\ y\geqslant0,\ x+y\leqslant1\}\)</span>.</div></div>
+<div class="subflow">
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p370_00_ca484a12d5.svg" alt="图8-2-21 第6题(2)"><figcaption>图8-2-21 第6题(2)</figcaption></figure>
+</div>
+
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}V&amp;=\iint_D(6-x^2-y^2)\mathrm{d}x\mathrm{d}y=\int_0^1\mathrm{d}x\int_0^{1-x}(6-x^2-y^2)\mathrm{d}y\\&amp;=\int_0^1\left[6(1-x)-x^2(1-x)-\frac{(1-x)^3}{3}\right]\mathrm{d}x=\frac{17}{6}.\end{aligned}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">先求交线所围成的区域，联立两个曲面消去<span class="math">\(z\)</span>，得到<span class="math">\(D:x^2+y^2\leqslant2\)</span>.</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}V&amp;=\iiint_\Omega\mathrm{d}x\mathrm{d}y\mathrm{d}z=\iint_D\mathrm{d}x\mathrm{d}y\int_{x^2+2y^2}^{6-2x^2-y^2}\mathrm{d}z=\iint_D[6-3(x^2+y^2)]\mathrm{d}x\mathrm{d}y\\&amp;=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\sqrt{2}}(6-3r^2)r\mathrm{d}r=6\pi.\end{aligned}\]</div>
+<div class="para">其中，<span class="math">\(\Omega\)</span>是两个曲面所围成的立体.</div>
+
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这是从三重积分的几何意义的角度来理解这道题，相对来说较为自然；当然，这里大家若没有学到三重积分的话，直接写<span class="math">\(V=\dm{\iint_D[6-3(x^2+y^2)]\mathrm{d}x\mathrm{d}y}\)</span>就可以，这与三重积分先一后二化简完是一致的.</div></div>
+</div>
+</div></details></article><article class="exercise" id="q-7"><header class="question"><a class="question-number" href="#q-7" aria-label="链接到本题">07</a><div class="question-text">画出积分区域，把积分 <span class="math">\(\displaystyle \iint_{D}f(x,y)\mathrm{d}x\mathrm{d}y\)</span> 表示为极坐标形式的二次积分，其中积分区域 <span class="math">\(D\)</span> 是</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{D=\{(x,y)|1\le x^{2}+y^{2}\le 4\}}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{D=\{(x,y)|0\le y\le 1-x, 0\le x\le 1\}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{D=\{(x,y)|x^{2}+y^{2}\le 2(x+y)\}}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{D=\{(x,y)|2x\le x^{2}+y^{2}\le 4\}}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-7-s5" data-study-anchor="" class="sub-label">(5)</span><div class="sub-content"><span class="math">\(\dm{D=\{(x,y)|x\le y\le \sqrt{3}x, 0\le x\le 2\}}\)</span>；</div></div></li><li><div class="sub"><span id="q-7-s6" data-study-anchor="" class="sub-label">(6)</span><div class="sub-content"><span class="math">\(\dm{D=\{(x,y)|0\le y\le x^{2}, 0\le x\le 1\}}\)</span>.</div></div></li></ol>
+
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 要学会用代入法求解极坐标代换中<span class="math">\(\rho\)</span>,<span class="math">\(\theta\)</span>的参数范围.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">根据各积分区域确定极角与极径的取值范围.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p371_00_0e706b796e.svg" alt="图8-2-22 第7题(1)"><figcaption>图8-2-22 第7题(1)</figcaption></figure>
+
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">圆环域，显然有<span class="math">\(1\leqslant r\leqslant2\)</span>，<span class="math">\(0\leqslant\theta\leqslant2\pi\)</span>.</div></div>
+<div class="subflow">
+<div class="para">所以<span class="math">\(\dm{\iint_Df(x,y)\mathrm{d}x\mathrm{d}y=\int_0^{2\pi}\mathrm{d}\theta\int_1^2f(r\cos\theta,r\sin\theta)r\mathrm{d}r}\)</span>.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p371_03_b374e1d09b.svg" alt="图8-2-23 第7题(2)"><figcaption>图8-2-23 第7题(2)</figcaption></figure>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">该三角形区域的边界是<span class="math">\(x,y\)</span>正半轴，因此有<span class="math">\(0\leqslant\theta\leqslant\frac{\pi}{2}\)</span>；</div></div>
+<div class="subflow">
+<div class="para">而<span class="math">\(0\leqslant y\leqslant1-x\)</span>，<span class="math">\(0\leqslant x\leqslant1\)</span>，所以<span class="math">\(r\sin\theta\leqslant1-r\cos\theta\)</span>，<span class="math">\(r\cos\theta\leqslant1\)</span></div>
+<div class="para">进而有<span class="math">\(r\leqslant\frac{1}{\cos\theta+\sin\theta}\)</span>，<span class="math">\(r\leqslant\frac{1}{\cos\theta}\)</span>，不等式组右边小中取小，则</div>
+<div class="display-math">\[r\leqslant\min\left\{\frac{1}{\cos\theta+\sin\theta},\frac{1}{\cos\theta}\right\}=\frac{1}{\cos\theta+\sin\theta}\]</div>
+<div class="para">这样就得到了<span class="math">\(r,\theta\)</span>的取值范围.</div>
+<div class="para">所以<span class="math">\(\dm{\iint_Df(x,y)\mathrm{d}x\mathrm{d}y=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{\frac{1}{\cos\theta+\sin\theta}}f(r\cos\theta,r\sin\theta)r\mathrm{d}r}\)</span>.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p371_01_c219eae891.svg" alt="图8-2-24 第7题(3)"><figcaption>图8-2-24 第7题(3)</figcaption></figure>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">整理得到<span class="math">\((x-1)^2+(y-1)^2\leqslant2\)</span>. 这个圆不与坐标轴相切，要注意<span class="math">\(\theta,r\)</span>的范围.</div></div>
+<div class="subflow">
+<div class="para">于是<span class="math">\(x^2+y^2\leqslant2(x+y)\Rightarrow r^2\leqslant2r(\cos\theta+\sin\theta)\Rightarrow0\leqslant r\leqslant2(\cos\theta+\sin\theta)\)</span>.</div>
+<div class="para">由<span class="math">\(r\geqslant0\)</span>可知需<span class="math">\(2(\cos\theta+\sin\theta)\geqslant0\)</span>，即<span class="math">\(\cos\theta+\sin\theta\geqslant0\)</span>，解得<span class="math">\(-\frac{\pi}{4}\leqslant\theta\leqslant\frac{3\pi}{4}\)</span>.</div>
+<div class="para">另外，不难注意到该圆与<span class="math">\(y=-x\)</span>相切，对应的两个边界角正好就是<span class="math">\(-\frac{\pi}{4}\)</span>，<span class="math">\(\frac{3\pi}{4}\)</span>.</div>
+<div class="para">故<span class="math">\(\dm{\iint_Df(x,y)\mathrm{d}x\mathrm{d}y=\int_{-\frac{\pi}{4}}^{\frac{3\pi}{4}}\mathrm{d}\theta\int_0^{2(\cos\theta+\sin\theta)}f(r\cos\theta,r\sin\theta)r\mathrm{d}r}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content"><strong class="gsqmethodinline">法一：积分域分块讨论</strong></div></div>
+<div class="subflow">
+<div class="para">对于<span class="math">\(D_1\)</span>，不难发现其与<span class="math">\(y\)</span>轴相切，所以有<span class="math">\(-\frac{\pi}{2}\leqslant\theta\leqslant\frac{\pi}{2}\)</span>；</div>
+<div class="para">而对于小圆<span class="math">\(x^2+y^2=2x\)</span>，有<span class="math">\(2r\cos\theta=r^2\Rightarrow r=2\cos\theta\)</span>，</div>
+<div class="para">由连续性可得到小圆半径的范围为<span class="math">\(0\leqslant r\leqslant2\cos\theta\)</span>.</div>
+<div class="para">又大圆<span class="math">\(x^2+y^2=4\)</span>的半径范围为<span class="math">\(0\leqslant r\leqslant2\)</span>，而<span class="math">\(D_1\)</span>区域位于小圆外部、大圆内部，应满足<span class="math">\(2\cos\theta\leqslant r\leqslant2\)</span>.</div>
+<div class="para">因此<span class="math">\(D_1=\left\{(r,\theta)\Big|2\cos\theta\leqslant r\leqslant2,\ -\frac{\pi}{2}\leqslant\theta\leqslant\frac{\pi}{2}\right\}\)</span>.</div>
+<div class="para">对于<span class="math">\(D_2\)</span>，也就是大圆的左半部分区域，显然有<span class="math">\(D_2=\left\{(r,\theta)\Big|0\leqslant r\leqslant2,\ \frac{\pi}{2}\leqslant\theta\leqslant\frac{3\pi}{2}\right\}\)</span>.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p371_02_040bbc41a9.svg" alt="图8-2-25 第7题(4)"><figcaption>图8-2-25 第7题(4)</figcaption></figure>
+<div class="display-math">\[\begin{aligned}\iint_Df(x,y)\mathrm{d}x\mathrm{d}y&amp;=\left\{\iint_{D_1}+\iint_{D_2}\right\}f(x,y)\mathrm{d}x\mathrm{d}y\\&amp;=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_{2\cos\theta}^2f(r\cos\theta,r\sin\theta)r\mathrm{d}r+\int_{\frac{\pi}{2}}^{\frac{3\pi}{2}}\mathrm{d}\theta\int_0^2f(r\cos\theta,r\sin\theta)r\mathrm{d}r.\end{aligned}\]</div>
+<div class="method">法二：大圆减小圆</div>
+<div class="para">也可以用<span class="math">\(f\)</span>在大圆区域上的积分减去在小圆区域上的积分，即</div>
+<div class="display-math">\[\int_0^{2\pi}\mathrm{d}\theta\int_0^2f(r\cos\theta,r\sin\theta)r\mathrm{d}r-\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{2\cos\theta}f(r\cos\theta,r\sin\theta)r\mathrm{d}r.\]</div>
+<div class="para">这样做也是正确的.</div>
+</div>
+<div class="sub"><span class="sub-label">(5)</span><div class="sub-content">积分域的边界直线为<span class="math">\(y=x\)</span>，<span class="math">\(y=\sqrt{3}x\)</span>，所以<span class="math">\(\frac{\pi}{4}\leqslant\theta\leqslant\frac{\pi}{3}\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para"><span class="math">\(0\leqslant x\leqslant2\Rightarrow0\leqslant r\cos\theta\leqslant2\Rightarrow0\leqslant r\leqslant2\sec\theta\)</span>.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p372_00_7753ea2c84.svg" alt="图8-2-26 第7题(5)"><figcaption>图8-2-26 第7题(5)</figcaption></figure>
+</div>
+
+<div class="subflow">
+<div class="para">所以<span class="math">\(\dm{\iint_Df(x,y)\mathrm{d}x\mathrm{d}y=\int_{\frac{\pi}{4}}^{\frac{\pi}{3}}\mathrm{d}\theta\int_0^{2\sec\theta}f(r\cos\theta,r\sin\theta)r\mathrm{d}r}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(6)</span><div class="sub-content">积分域包含<span class="math">\((1,1)\)</span>，极坐标<span class="math">\((r,\theta)\)</span>下对应坐标为<span class="math">\(\left(\sqrt{2},\frac{\pi}{4}\right)\)</span>，</div></div>
+
+<div class="subflow">
+<div class="para">所以由连续性可知，<span class="math">\(0\leqslant\theta\leqslant\frac{\pi}{4}\)</span>.</div>
+<div class="para">而<span class="math">\(0\leqslant y\leqslant x^2\)</span>，<span class="math">\(0\leqslant x\leqslant1\)</span>，所以</div>
+<div class="para"><span class="math">\(r\sin\theta\leqslant r^2\cos^2\theta\)</span>，<span class="math">\(r\cos\theta\leqslant1\Rightarrow\sec\theta\tan\theta\leqslant r\leqslant\sec\theta\)</span>.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p372_01_427a6543ba.svg" alt="图8-2-27 第7题(6)"><figcaption>图8-2-27 第7题(6)</figcaption></figure>
+</div>
+
+<div class="subflow">
+<div class="para">故<span class="math">\(\dm{\iint_Df(x,y)\mathrm{d}x\mathrm{d}y=\int_0^{\frac{\pi}{4}}\mathrm{d}\theta\int_{\sec\theta\tan\theta}^{\sec\theta}f(r\cos\theta,r\sin\theta)r\mathrm{d}r}\)</span>.</div>
+
+</div>
+
+
+</div></details></article><article class="exercise" id="q-8"><header class="question"><a class="question-number" href="#q-8" aria-label="链接到本题">08</a><div class="question-text">把下列积分化为极坐标形式，并计算积分值.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-8-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\dm{\int_{0}^{2}\mathrm{d}x\int_{0}^{\sqrt{2x-x^{2}}}(x^{2}+y^{2})\mathrm{d}y}\)</span>；</div></div></li><li><div class="sub"><span id="q-8-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\dm{\int_{0}^{a}\mathrm{d}x\int_{0}^{x}\sqrt{x^{2}+y^{2}}\mathrm{d}y}\)</span>；</div></div></li><li><div class="sub"><span id="q-8-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\dm{\int_{0}^{1}\mathrm{d}x\int_{x^{2}}^{x}(x^{2}+y^{2})^{-\frac{1}{2}}\mathrm{d}y}\)</span>；</div></div></li><li><div class="sub"><span id="q-8-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\dm{\int_{0}^{a}\mathrm{d}y\int_{0}^{\sqrt{a^{2}-y^{2}}}(x^{2}+y^{2})\mathrm{d}x}\)</span>.</div></div></li></ol>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">积分域是圆心在<span class="math">\((1,0)\)</span>，半径为1的上半圆域，所以<span class="math">\(0\leqslant\theta\leqslant\frac{\pi}{2}\)</span>；</div></div>
+
+<div class="subflow">
+<div class="para">而<span class="math">\(0\leqslant y\leqslant\sqrt{2x-x^2}\Rightarrow x^2+y^2\leqslant2x\)</span>，所以有<span class="math">\(r^2\leqslant2r\cos\theta\Rightarrow r\leqslant2\cos\theta\)</span>.</div>
+<div class="display-math">\[\mathrm{HS}=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{2\cos\theta}r^3\mathrm{d}r=4\int_0^{\frac{\pi}{2}}\cos^4\theta\mathrm{d}\theta=4\times\frac{3}{4}\times\frac{1}{2}\times\frac{\pi}{2}=\frac{3\pi}{4}.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">由累次积分可得，<span class="math">\(0\leqslant x\leqslant a\)</span>，<span class="math">\(0\leqslant y\leqslant x\)</span>，易知其为下三角区域，</div></div>
+<div class="subflow">
+<div class="para">边界直线为<span class="math">\(y=x\)</span>，<span class="math">\(y=0\)</span>，由连续性，有<span class="math">\(0\leqslant\theta\leqslant\frac{\pi}{4}\)</span>.</div>
+<div class="para">实际上，由<span class="math">\(y\leqslant x\Rightarrow r\sin\theta\leqslant r\cos\theta\)</span>，也可以通过代入法得到<span class="math">\(0\leqslant\theta\leqslant\frac{\pi}{4}\)</span>.</div>
+<div class="para">而<span class="math">\(0\leqslant x\leqslant a\)</span>，所以<span class="math">\(r\cos\theta\leqslant a\Rightarrow r\leqslant a\sec\theta\)</span>.</div>
+<div class="display-math">\[\mathrm{HS}=\int_0^{\frac{\pi}{4}}\mathrm{d}\theta\int_0^{a\sec\theta}r^2\mathrm{d}r=\frac{a^3}{3}\int_0^{\frac{\pi}{4}}\sec^3\theta\mathrm{d}\theta\xlongequal{\text{教材 4-4 例 4.50}}\frac{a^3}{6}\left[\sqrt{2}+\ln(\sqrt{2}+1)\right].\]</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content"><span class="math">\(y\leqslant x\Rightarrow r\sin\theta\leqslant r\cos\theta\Rightarrow0\leqslant\theta\leqslant\frac{\pi}{4}\)</span>；<span class="math">\(x^2\leqslant y\Rightarrow r^2\cos^2\theta\leqslant r\sin\theta\Rightarrow r\leqslant\tan\theta\sec\theta\)</span>.</div></div>
+<div class="subflow">
+<div class="display-math">\[\mathrm{HS}=\int_0^{\frac{\pi}{4}}\mathrm{d}\theta\int_0^{\tan\theta\sec\theta}\mathrm{d}r=\frac{a^3}{3}\int_0^{\frac{\pi}{4}}\tan\theta\sec\theta\mathrm{d}\theta=\sec\theta\Big|_0^{\frac{\pi}{4}}=\sqrt{2}-1.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">显然积分域为<span class="math">\(x^2+y^2\leqslant a^2\)</span>的第一象限部分，所以<span class="math">\(\mathrm{HS}=\dm{\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^ar^3\mathrm{d}r=\frac{\pi a^4}{8}}\)</span>.</div></div>
+
+
+</div></details></article><article class="exercise" id="q-9"><header class="question"><a class="question-number" href="#q-9" aria-label="链接到本题">09</a><div class="question-text">利用极坐标计算下列各题.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-9-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}\ln(1+x^{2}+y^{2})\mathrm{d}\sigma\)</span>，其中 <span class="math">\(D\)</span> 是由圆周 <span class="math">\(x^{2}+y^{2}=1\)</span> 及坐标轴所围成的在第一象限内的闭区域；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-9-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}\arctan\frac{y}{x}\mathrm{d}\sigma\)</span>，其中 <span class="math">\(D\)</span> 是由圆周 <span class="math">\(x^{2}+y^{2}=4\)</span>，<span class="math">\(x^{2}+y^{2}=1\)</span> 及直线 <span class="math">\(y=0\)</span>，<span class="math">\(y=x\)</span> 所围成的在第一象限内的闭区域；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-9-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}\frac{x+y}{x^{2}+y^{2}}\mathrm{d}\sigma\)</span>，其中 <span class="math">\(D\)</span> 是由 <span class="math">\(x^{2}+y^{2}\le 1\)</span> 和 <span class="math">\(x+y\ge 1\)</span> 围成的闭区域；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-9-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}\left(\frac{1-x^{2}-y^{2}}{1+x^{2}+y^{2}}\right)^{\frac{1}{2}}\mathrm{d}\sigma\)</span>，其中 <span class="math">\(D\)</span> 是由圆周 <span class="math">\(x^{2}+y^{2}=1\)</span> 及坐标轴所围成的在第一象限内的闭区域.</div></div></li></ol>
+<div class="callout notice"><div class="callout-para"><strong>注意</strong> 遇<span class="math">\(x^2+y^2\)</span>的形式，没告诉你也要想到用极坐标去做，参数范围的确定这里不再赘述.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub sub-disp"><span class="sub-label">(1)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^1\ln(1+r^2)r\mathrm{d}r=\frac{\pi}{4}(2\ln2-1).\]</div></div></div>
+
+<div class="sub sub-disp"><span class="sub-label">(2)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\int_0^{\frac{\pi}{4}}\mathrm{d}\theta\int_1^2\arctan(\tan\theta)r\mathrm{d}r=\int_0^{\frac{\pi}{4}}\theta\mathrm{d}\theta\int_1^2r\mathrm{d}r=\frac{3\pi^2}{64}.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(3)</span><div class="sub-content"><div class="display-math left-disp">\[\mathrm{HS}=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_{\frac{1}{\cos\theta+\sin\theta}}^1\frac{r(\cos\theta+\sin\theta)}{r^2}r\mathrm{d}r=\int_0^{\frac{\pi}{2}}(\cos\theta+\sin\theta-1)\mathrm{d}\theta=2-\frac{\pi}{2}.\]</div></div></div>
+<div class="sub sub-disp"><span class="sub-label">(4)</span><div class="sub-content"><div class="display-math left-disp">\[\begin{aligned}[t]\mathrm{HS}&amp;=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^1\sqrt{\frac{1-r^2}{1+r^2}}r\mathrm{d}r\xlongequal{\text{令 }t=r^2}\frac{1}{2}\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^1\frac{\sqrt{1-t^2}}{1+t}\mathrm{d}t\\&amp;\xlongequal{\text{令 }t=\sin m}\frac{1}{2}\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{\frac{\pi}{2}}(1-\sin m)\mathrm{d}m=\frac{1}{2}\left(\frac{\pi}{2}-1\right)\int_0^{\frac{\pi}{2}}\mathrm{d}\theta=\frac{\pi}{4}\left(\frac{\pi}{2}-1\right).\end{aligned}\]</div></div></div>
+<br>
+<aside class="conclusion" id="supp-69"><div class="conclusion-head"><h3>补充结论 69：极坐标的交换积分次序</h3><a class="back-to-loc" href="conclusions.html#loc-69">返回目录</a></div><div class="conclusion-body">
+<div class="para">教材和考试只涉及到直角坐标系下的交换积分次序，但二重积分的极坐标交换积分次序却少有涉及，以防未来考试或竞赛可能会出此类题型，这里作补充.</div>
+<div class="para">极坐标交换积分次序的关键就在于，由于积分结果与积分变量无关，所以<span class="gsqred">交换极坐标的积分次序时，只需要将<span class="math">\(r,\theta\)</span>换为<span class="math">\(x,y\)</span>，再使用直角坐标系的交换次序方法即可</span>. 不必非得把极坐标方程的图像画在直角坐标系中，可以直接在<span class="gsqred">正交</span>的极坐标系中绘制类似于直角坐标系的图像.</div>
+<div class="example"><span class="question-number example-pill">例 01</span><div class="example-body"><span class="exam-tag">极坐标交换积分次序</span>设<span class="math">\(D=\{(x,y)|x^2+y^2\geqslant y,\ x^2+y^2\leqslant1,\ x,y\geqslant0\}\)</span>，计算二重积分</div></div>
+<div class="display-math">\[\iint_D\frac{1}{\arcsin\sqrt{x^2+y^2}}\mathrm{d}x\mathrm{d}y.\]</div>
+<div class="para">不难画出积分域的图像如下图所示. 积分域包含<span class="math">\((0,0)\)</span>，<span class="math">\((0,1)\)</span>两点，</div>
+<div class="para">对应于极坐标系<span class="math">\((r,\theta)\)</span>下的坐标为<span class="math">\((0,0)\)</span>，<span class="math">\(\left(1,\frac{\pi}{2}\right)\)</span>，由连续性可知，<span class="math">\(0\leqslant\theta\leqslant\frac{\pi}{2}\)</span>.</div>
+<div class="para">而<span class="math">\(x^2+y^2\geqslant y\)</span>，所以<span class="math">\(r^2\geqslant r\sin\theta\Rightarrow r\geqslant\sin\theta\)</span>；又<span class="math">\(x^2+y^2\leqslant1\)</span>，所以<span class="math">\(r\leqslant1\)</span>.</div>
+<div class="para">因此，<span class="math">\(\sin\theta\leqslant r\leqslant1\)</span>. 所以</div>
+<div class="display-math">\[\iint_D\frac{1}{\arcsin\sqrt{x^2+y^2}}\mathrm{d}x\mathrm{d}y=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_{\sin\theta}^1\frac{r}{\arcsin r}\mathrm{d}r.\]</div>
+<div class="method">法一：交换积分次序.</div>
+<div class="para">注意到<span class="math">\(\displaystyle \int_{\sin\theta}^1\frac{r}{\arcsin r}\mathrm{d}r\)</span>直接积分比较困难，这里可以考虑交换<span class="math">\(\theta,r\)</span>的积分次序.</div>
+<div class="para">由于积分值与积分变量无关，所以</div>
+<div class="display-math">\[\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_{\sin\theta}^1\frac{r}{\arcsin r}\mathrm{d}r=\int_0^{\frac{\pi}{2}}\mathrm{d}x\int_{\sin x}^1\frac{y}{\arcsin y}\mathrm{d}y\]</div>
+<div class="para">在直角坐标系下交换这个积分次序较为简单，于是</div>
+
+<div class="display-math">\[\int_0^{\frac{\pi}{2}}\mathrm{d}x\int_{\sin x}^1\frac{y}{\arcsin y}\mathrm{d}y=\int_0^1\mathrm{d}y\int_0^{\arcsin y}\frac{y}{\arcsin y}\mathrm{d}x=\int_0^1y\mathrm{d}y=\frac{1}{2}.\]</div>
+<div class="figure-pair"><figure><img loading="lazy" decoding="async" src="../../../../figures/p374_00_015f4251e3.svg" alt="图8-2-28 补充结论 69"><figcaption>图8-2-28 补充结论 69</figcaption></figure><figure><img loading="lazy" decoding="async" src="../../../../figures/p374_01_be28f01cc9.svg" alt="图8-2-29 补充结论 69"><figcaption>图8-2-29 补充结论 69</figcaption></figure></div>
+
+<div class="para">左图是极坐标方程在直角坐标系中的图像，如果把极坐标系中弯曲的<span class="math">\(r\)</span>轴“拧直”成正交的<span class="math">\(r,\theta\)</span>轴(至于这个“拧直”映射的具体矩阵表达式是什么，我们并不关心)，图像就如右图所示，实际上也就相当于在直角坐标系中绘制了，为了方便大家理解，同时摆脱大家对<span class="math">\(r,\theta\)</span>就得是极坐标的刻板印象，才让大家换成<span class="math">\(x,y\)</span>变量.</div>
+<div class="method">法二：分部积分.</div>
+<div class="para">当然，对于<span class="math">\(\dm{\int_{\sin\theta}^1\frac{r}{\arcsin r}\mathrm{d}r}\)</span>这个积分，前面说的是“直接积分较为困难”，也没说并不能积出来，注意力好的同学应该不难发现可以<span class="gsqbblue">en 分部积分</span>去做：<span class="math">\(\dm{F(\theta):=\int_{\sin\theta}^1\frac{r}{\arcsin r}\mathrm{d}r}\)</span>，<span class="math">\(\dm{F&#x27;(\theta)=-\frac{\sin\theta\cos\theta}{\theta}}\)</span>，</div>
+<div class="display-math">\[I:=\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_{\sin\theta}^1\frac{r}{\arcsin r}\mathrm{d}r=\int_0^{\frac{\pi}{2}}F(\theta)\mathrm{d}\theta=\theta F(\theta)\Big|_0^{\frac{\pi}{2}}-\int_0^{\frac{\pi}{2}}\theta F&#x27;(\theta)\,\mathrm{d}\theta=\int_0^{\frac{\pi}{2}}\sin\theta\cos\theta\mathrm{d}\theta=\frac{1}{2}.\]</div>
+</div></aside>
+
+
+</div></details></article><article class="exercise" id="q-10"><header class="question"><a class="question-number" href="#q-10" aria-label="链接到本题">10</a><div class="question-text">利用极坐标计算下列立体 <span class="math">\(\Omega\)</span> 的体积.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-10-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\Omega\)</span> 由柱面 <span class="math">\(x^{2}+y^{2}=ax\)</span> 和曲面 <span class="math">\(z=x^{2}+y^{2}\)</span> 及 <span class="math">\(xOy\)</span> 坐标面围成；</div></div></li><li><div class="sub"><span id="q-10-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\Omega\)</span> 由锥面 <span class="math">\(z=\sqrt{x^{2}+y^{2}}\)</span> 和半球面 <span class="math">\(z=\sqrt{1-x^{2}-y^{2}}\)</span> 所围成.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 学完三重积分再回来看这个二重积分就自然得多了.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">由柱面<span class="math">\(x^2+y^2=ax\)</span>与抛物面<span class="math">\(z=x^2+y^2\)</span>的交线可得投影的积分域为<span class="math">\(D:x^2+y^2\leqslant ax\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para">显然<span class="math">\(r^2\leqslant ar\cos\theta\Rightarrow0\leqslant r\leqslant a\cos\theta\)</span>，<span class="math">\(-\frac{\pi}{2}\leqslant\theta\leqslant\frac{\pi}{2}\)</span>.</div>
+<div class="display-math">\[V=\iint_D(x^2+y^2)\mathrm{d}x\mathrm{d}y=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^{a\cos\theta}r^3\mathrm{d}r=\frac{a^4}{4}\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\cos^4\theta\mathrm{d}\theta=\frac{a^4}{2}\int_0^{\frac{\pi}{2}}\cos^4\theta\mathrm{d}\theta\xlongequal{\text{点火}}\frac{3\pi a^4}{32}.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">先求交线围成的闭区域，联立消去<span class="math">\(z\)</span>，得到<span class="math">\(D:x^2+y^2\leqslant\frac{1}{2}\)</span>. 显然<span class="math">\(0\leqslant r\leqslant\frac{\sqrt{2}}{2}\)</span>，<span class="math">\(0\leqslant\theta\leqslant2\pi\)</span>.</div></div>
+<div class="subflow">
+<div class="display-math">\[\begin{aligned}V&amp;=\iint_D\left(\sqrt{1-x^2-y^2}-\sqrt{x^2+y^2}\right)\mathrm{d}x\mathrm{d}y=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\frac{\sqrt{2}}{2}}\left(\sqrt{1-r^2}-r\right)r\mathrm{d}r\\&amp;=2\pi\left(\frac{1}{2}\int_0^{\frac{\sqrt{2}}{2}}\sqrt{1-r^2}\mathrm{d}r^2-\int_0^{\frac{\sqrt{2}}{2}}r^2\mathrm{d}r\right)=\frac{\pi}{3}(2-\sqrt{2}).\end{aligned}\]</div>
+</div>
+
+
+</div></details></article><article class="exercise" id="exam-11"><header class="question"><a class="question-number" href="#exam-11" aria-label="链接到本题"><span class="math">\(^{*}\)</span>11</a><div class="question-text">作适当变换，计算下列二重积分.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="exam-11-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}(x-y)^{2}\sin^{2}(x+y)\mathrm{d}x\mathrm{d}y\)</span>，其中 <span class="math">\(D\)</span> 是平行四边形闭区域，四个顶点是 <span class="math">\((\pi,0)\)</span>，<span class="math">\((2\pi,\pi)\)</span>，<span class="math">\((\pi,2\pi)\)</span> 和 <span class="math">\((0,\pi)\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="exam-11-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}\left(\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}\right)\mathrm{d}x\mathrm{d}y\)</span>，其中 <span class="math">\(D\)</span> 为椭圆域 <span class="math">\(\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}\le 1\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="exam-11-s3" data-study-anchor="" class="sub-label">(3)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}x^{2}y^{2}\mathrm{d}x\mathrm{d}y\)</span>，其中 <span class="math">\(D\)</span> 是由双曲线 <span class="math">\(xy=1\)</span>，<span class="math">\(xy=2\)</span> 和直线 <span class="math">\(y=x\)</span>，<span class="math">\(y=4x\)</span> 所围成的在第一象限内的闭区域；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="exam-11-s4" data-study-anchor="" class="sub-label">(4)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}\mathrm{e}^{\frac{y}{x+y}}\mathrm{d}x\mathrm{d}y\)</span>，其中 <span class="math">\(D\)</span> 是由 <span class="math">\(x\)</span> 轴，<span class="math">\(y\)</span> 轴和直线 <span class="math">\(x+y=1\)</span> 围成的闭区域.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 做一下这几道题熟悉一下变换的套路，也要熟悉变换后参数范围的求法.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">被积函数有<span class="math">\(x+y\)</span>，<span class="math">\(x-y\)</span>，经常会考虑这对<span class="gsqbblue">对偶式</span>的变换<span class="math">\(\begin{cases}u=x-y\\v=x+y\end{cases}\Rightarrow\begin{cases}x=\frac{u+v}{2}\\y=\frac{u-v}{2}\end{cases}\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para">所以<span class="math">\(|J|=\begin{vmatrix}\frac{\partial x}{\partial u}&amp;\frac{\partial y}{\partial u}\\[3pt]\frac{\partial x}{\partial v}&amp;\frac{\partial y}{\partial v}\end{vmatrix}=\begin{vmatrix}\frac{1}{2}&amp;\frac{1}{2}\\[3pt]\frac{1}{2}&amp;-\frac{1}{2}\end{vmatrix}=\frac{1}{2}\)</span>；从而<span class="math">\(D&#x27;=[-\pi,\pi]\times[\pi,3\pi]\)</span>.</div>
+<div class="display-math">\[\mathrm{HS}=\iint_{D&#x27;}\frac{1}{2}u^2\sin^2v\mathrm{d}u\mathrm{d}v=\frac{1}{2}\int_{-\pi}^{\pi}u^2\mathrm{d}u\int_{\pi}^{3\pi}\sin^2v\mathrm{d}v=\frac{\pi^4}{3}.\]</div>
+
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">前面推导过广义极坐标代换，令<span class="math">\(x=ar\cos\theta\)</span>，<span class="math">\(y=br\sin\theta\)</span>，<span class="math">\(|J|=abr\)</span>，从而<span class="math">\(D&#x27;:r\leqslant1\)</span>.</div></div>
+<div class="subflow">
+<div class="para">故</div>
+<div class="display-math">\[\mathrm{HS}=\iint_{D&#x27;}abr\cdot r^2\mathrm{d}r\mathrm{d}\theta=ab\int_0^{2\pi}\mathrm{d}\theta\int_0^1r^3\mathrm{d}r=\frac{ab\pi}{2}.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(3)</span><div class="sub-content">看到<span class="gsqbblue">反比例函数和正比例函数</span>，要想到这对常见的对偶式变换：<span class="math">\(\begin{cases}u=xy\\v=\frac{y}{x}\end{cases}\)</span>.</div></div>
+<div class="subflow">
+<div class="para">于是</div>
+<div class="display-math">\[|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&amp;\frac{\partial u}{\partial y}\\[3pt]\frac{\partial v}{\partial x}&amp;\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}y&amp;x\\[3pt]-\frac{y}{x^2}&amp;\frac{1}{x}\end{vmatrix}^{-1}=\frac{x}{2y}=\frac{1}{2v}.\]</div>
+<div class="para">进而<span class="math">\(xy=1\)</span>，<span class="math">\(xy=2\Rightarrow u=xy:1\to2\)</span>；<span class="math">\(y=x\)</span>，<span class="math">\(y=4x\Rightarrow v=\frac{y}{x}:1\to4\)</span>，</div>
+<div class="para">所以<span class="math">\(D&#x27;=[1,2]\times[1,4]\)</span>. 故<span class="math">\(\mathrm{HS}=\dm{\iint_{D&#x27;}\frac{u^2}{2v}\mathrm{d}u\mathrm{d}v=\frac{1}{2}\int_1^2u^2\mathrm{d}u\int_1^4\frac{1}{v}\mathrm{d}v=\frac{7\ln2}{3}}\)</span>.</div>
+</div>
+<div class="sub"><span class="sub-label">(4)</span><div class="sub-content">积分域有<span class="math">\(x+y\)</span>，被积函数有<span class="math">\(\frac{y}{x+y}\)</span>，可以简单粗暴地换元<span class="math">\(\begin{cases}u=x+y\\v=\frac{y}{x+y}\end{cases}\)</span>.</div></div>
+<div class="subflow">
+<div class="para">于是</div>
+<div class="display-math">\[|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&amp;\frac{\partial u}{\partial y}\\[3pt]\frac{\partial v}{\partial x}&amp;\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}1&amp;1\\[3pt]-\frac{y}{(x+y)^2}&amp;\frac{x}{(x+y)^2}\end{vmatrix}^{-1}=x+y=u.\]</div>
+<div class="para">积分域的表达式为<span class="math">\(\begin{cases}x+y\leqslant1\\x\geqslant0\\y\geqslant0\end{cases}\)</span>，而<span class="math">\(\begin{cases}u=x+y\\v=\frac{y}{x+y}\end{cases}\Rightarrow\begin{cases}x=u-uv\\y=uv\end{cases}\)</span>，</div>
+<div class="para">代入有<span class="math">\(\begin{cases}u\leqslant1\\u-uv\geqslant0\\uv\geqslant0\end{cases}\Rightarrow\begin{cases}0\leqslant u\leqslant1\\0\leqslant v\leqslant1\end{cases}\)</span>，这样就得到了<span class="math">\(D&#x27;=[0,1]\times[0,1]\)</span>.</div>
+<div class="para">所以<span class="math">\(\mathrm{HS}=\dm{\iint_{D&#x27;}u{\mathrm{e}}^v\mathrm{d}u\mathrm{d}v=\int_0^1u\mathrm{d}u\int_0^1{\mathrm{e}}^v\mathrm{d}v=\frac{{\mathrm{e}}-1}{2}}\)</span>.</div>
+
+</div>
+
+
+</div></details></article><article class="exercise" id="exam-12"><header class="question"><a class="question-number" href="#exam-12" aria-label="链接到本题"><span class="math">\(^{*}\)</span>12</a><div class="question-text">求下列平面区域 <span class="math">\(D\)</span> 的面积.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="exam-12-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(D\)</span> 是由曲线 <span class="math">\(y=x^{3}, y=4x^{3}, x=y^{3}, x=4y^{3}\)</span> 所围成的在第一象限内的闭区域；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="exam-12-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(D\)</span> 由椭圆 <span class="math">\((2x+3y+4)^{2}+(5x+6y+7)^{2}=9\)</span> 围成.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 不用管这些积分域长什么样，只管狠狠积之.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">平面内封闭区域<span class="math">\(D\)</span>的面积为<span class="math">\(S=\dm{\iint_D\mathrm{d}\sigma}\)</span>.</div>
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">积分域的直线方程可以显然分离出<span class="math">\(\frac{y}{x^3}\)</span>，<span class="math">\(\frac{x^3}{y}\)</span>，所以令<span class="math">\(\begin{cases}u=\frac{x^3}{y}\\v=\frac{y^3}{x}\end{cases}\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para">那么</div>
+<div class="display-math">\[|J|=\begin{vmatrix}\frac{\partial u}{\partial x}&amp;\frac{\partial u}{\partial y}\\[3pt]\frac{\partial v}{\partial x}&amp;\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}\frac{3x^2}{y}&amp;-\frac{x^3}{y^2}\\[3pt]-\frac{y^3}{x^2}&amp;\frac{3y^2}{x}\end{vmatrix}^{-1}=\frac{1}{8xy}=\frac{1}{8\sqrt{uv}}.\text{显然 }D&#x27;=\left[\frac{1}{4},1\right]^2.\]</div>
+<div class="para">故</div>
+<div class="display-math">\[S=\iint_D\mathrm{d}\sigma=\iint_{D&#x27;}\frac{1}{8\sqrt{uv}}\mathrm{d}u\mathrm{d}v=\frac{1}{8}\int_{\frac{1}{4}}^1\frac{1}{\sqrt{u}}\mathrm{d}u\int_{\frac{1}{4}}^1\frac{1}{\sqrt{v}}\mathrm{d}v=\frac{1}{8}.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">这显然是一个椭圆域，不难知道需要令<span class="math">\(\begin{cases}u=2x+3y+4\\v=5x+6y+7\end{cases}\)</span>，<span class="math">\(|J|=\frac{1}{3}\Rightarrow D&#x27;:u^2+v^2\leqslant9\)</span>.</div></div>
+<div class="subflow">
+<div class="para">故</div>
+<div class="display-math">\[S=\iint_D\mathrm{d}\sigma=\iint_{D&#x27;}\frac{1}{3}\mathrm{d}u\mathrm{d}v=\frac{1}{3}\int_0^{2\pi}\mathrm{d}\theta\int_0^3r\mathrm{d}r=3\pi.\]</div>
+</div>
+
+
+<div class="subflow">
+<div class="para">本题方法很多，可以通过二次型化归出标准的椭圆方程(这其实和本题方法有异曲同工之妙)；也可以通过Lagrange乘数法求出长短半轴(也许计算量爆炸)，再利用椭圆面积来求解. 本题丑陋の椭圆图像如下图所示.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p377_00_1c5f9eeb6f.svg" alt="图8-2-30 第12题(2)"><figcaption>图8-2-30 第12题(2)</figcaption></figure>
+</div>
+
+
+
+
+</div></details></article><article class="exercise" id="exam-13"><header class="question"><a class="question-number" href="#exam-13" aria-label="链接到本题"><span class="math">\(^{*}\)</span>13</a><div class="question-text">选取适当变换，证明下列等式.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="exam-13-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}f(x+y)\mathrm{d}x\mathrm{d}y=\int_{-1}^{1}f(u)\mathrm{d}u\)</span>，其中闭区域 <span class="math">\(D=\{(x,y)|\,|x|+|y|\le 1\}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="exam-13-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}f(ax+by+c)\mathrm{d}x\mathrm{d}y=2\int_{-1}^{1}\sqrt{1-u^{2}}f(u\sqrt{a^{2}+b^{2}}+c)\mathrm{d}u\)</span>，其中闭区域 <span class="math">\(D=\{(x,y)|x^{2}+y^{2}\le 1\}\)</span>，且 <span class="math">\(a^{2}+b^{2}\ne 0\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 本题或许是让大家大胆地尝试变量代换.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content">被积函数中含有<span class="math">\(x+y\)</span>，所以我们猜测另一个代换可以是它的对偶式，故令<span class="math">\(\begin{cases}u=x+y\\v=x-y\end{cases}\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para">那么<span class="math">\(|J|=\frac{1}{2}\)</span>. 我们把这个变换改写为矩阵方程形式，则有<span class="math">\(\begin{pmatrix}u\\v\end{pmatrix}=\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}\)</span>.</div>
+<div class="para">这个矩阵方程表示的意义是，通过左乘<span class="math">\(\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}\)</span>这个线性变换，把原坐标系<span class="math">\(\begin{pmatrix}x\\y\end{pmatrix}\)</span>的基底<span class="math">\(\mathbf{i}=\begin{pmatrix}1\\0\end{pmatrix}\)</span>，<span class="math">\(\mathbf{j}=\begin{pmatrix}0\\1\end{pmatrix}\)</span>变换到了<span class="math">\(\mathbf{i}&#x27;=\begin{pmatrix}1\\1\end{pmatrix}\)</span>，<span class="math">\(\mathbf{j}&#x27;=\begin{pmatrix}1\\-1\end{pmatrix}\)</span>，从而构成了新坐标系<span class="math">\(\begin{pmatrix}u\\v\end{pmatrix}\)</span>的基底.</div>
+</div>
+
+
+<div class="subflow">
+<div class="para">因此，这个矩阵的意义就是，将原坐标系的<span class="math">\(\mathbf{i}=\begin{pmatrix}1\\0\end{pmatrix}\)</span>逆时针旋转<span class="math">\(45^\circ\)</span>并拉长至原来的<span class="math">\(\sqrt{2}\)</span>倍；将原坐标系的<span class="math">\(\mathbf{j}=\begin{pmatrix}0\\1\end{pmatrix}\)</span>顺时针旋转<span class="math">\(135^\circ\)</span>并拉长至原来的<span class="math">\(\sqrt{2}\)</span>倍，如下图所示.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p377_01_4a461ee763.svg" alt="图8-2-31 第13题(1)"><figcaption>图8-2-31 第13题(1)</figcaption></figure>
+</div>
+
+<div class="subflow">
+<div class="para">所以变换后的<span class="math">\(D\)</span>在新的坐标系中就变为了规则的正方形域<span class="math">\(D&#x27;=[-1,1]\times[-1,1]\)</span>.</div>
+<div class="para">当然，这是从矩阵的几何意义来考虑，如果你并没学过线性代数，也可以通过纯代数方法来解决. 原积分域<span class="math">\(D\)</span></div>
+<div class="para">可改写为<span class="math">\(\begin{cases}x+y\leqslant1,&amp;x\geqslant0,\ y\geqslant0\\x-y\leqslant1,&amp;x\geqslant0,\ y\leqslant0\\-x+y\leqslant1,&amp;x\leqslant0,\ y\geqslant0\\-x-y\leqslant1,&amp;x\leqslant0,\ y\leqslant0\end{cases}\Rightarrow\begin{cases}-1\leqslant u=x+y\leqslant1\\-1\leqslant v=x-y\leqslant1\end{cases}\)</span>.</div>
+<div class="para">这样同样可以得到<span class="math">\(D&#x27;=[-1,1]\times[-1,1]\)</span>.</div>
+<div class="para">故</div>
+<div class="display-math">\[\mathrm{LHS}=\iint_{D&#x27;}\frac{1}{2}f(u)\mathrm{d}u\mathrm{d}v=\frac{1}{2}\int_{-1}^1f(u)\mathrm{d}u\int_{-1}^1\mathrm{d}v=\int_{-1}^1f(u)\mathrm{d}u=\mathrm{RHS}.\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">注意到待证结论的函数体中有<span class="math">\(ax+by+c\to u\sqrt{a^2+b^2}+c\)</span>，所以猜测<span class="math">\(u=\frac{ax+by}{\sqrt{a^2+b^2}}\)</span>，</div></div>
+<div class="subflow">
+<div class="para">这样可以刚好还原回去；那么与之对应的对偶式可尝试<span class="math">\(v=\frac{by-ax}{\sqrt{a^2+b^2}}\)</span>.</div>
+<div class="para">令</div>
+<div class="display-math">\[\begin{cases}u=\dfrac{ax+by}{\sqrt{a^2+b^2}}\\[5pt]v=\dfrac{bx-ay}{\sqrt{a^2+b^2}}\end{cases}\Rightarrow\begin{cases}x=\dfrac{au+bv}{\sqrt{a^2+b^2}}\\[5pt]y=\dfrac{bu-av}{\sqrt{a^2+b^2}}\end{cases}\text{，则 }|J|=\begin{vmatrix}\dfrac{a}{\sqrt{a^2+b^2}}&amp;\dfrac{b}{\sqrt{a^2+b^2}}\\[5pt]\dfrac{b}{\sqrt{a^2+b^2}}&amp;-\dfrac{a}{\sqrt{a^2+b^2}}\end{vmatrix}=1.\]</div>
+<div class="para">而<span class="math">\(x^2+y^2\leqslant1\Rightarrow u^2+v^2\leqslant1\)</span>，所以<span class="math">\(D&#x27;=\{(u,v)|u^2+v^2\leqslant1\}\)</span>.</div>
+<div class="para">故</div>
+<div class="display-math">\[\begin{aligned}\mathrm{LHS}&amp;=\iint_{D&#x27;}f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u\mathrm{d}v=\int_{-1}^1f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u\int_{-\sqrt{1-u^2}}^{\sqrt{1-u^2}}\mathrm{d}v\\&amp;=2\int_{-1}^1\sqrt{1-u^2}f\left(u\sqrt{a^2+b^2}+c\right)\mathrm{d}u=\mathrm{RHS}.\end{aligned}\]</div>
+<div class="para">现在我们来“马后炮”地看一下作的这个变换的几何意义.</div>
+<div class="para">还是先把变换改写为矩阵方程形式，则有<span class="math">\(\begin{pmatrix}u\\v\end{pmatrix}=\frac{1}{\sqrt{a^2+b^2}}\begin{pmatrix}a&amp;b\\b&amp;-a\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}\)</span>. 你发现了吗？脱了马甲，不难发现这道题所作的变换和(1)中的<span class="math">\(\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}\)</span>是大差不差的，基底旋转的方法完全一样，只不过把基底拉伸的长度改了一下，变成了<span class="math">\(\frac{a}{\sqrt{a^2+b^2}}\)</span>，<span class="math">\(\frac{b}{\sqrt{a^2+b^2}}\)</span>倍而已.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 所以说，(2)实际上是(1)的一般情形，在此类问题中，这个变换也是更为普适的方法. 值得注意的是，(1)的积分域可视为1-范数；(2)的积分域可视为2-范数，感兴趣的同学可以自行了解一下有关范数的知识.</div></div>
+
+</div>
+</div></details></article><h2 class="part-title" id="part-B"><span>(B)</span></h2>
+
+
+<article class="exercise" id="q-14"><header class="question"><a class="question-number" href="#q-14" aria-label="链接到本题">14</a><div class="question-text">设 <span class="math">\(D\)</span> 为圆域 <span class="math">\(x^{2}+y^{2}\le R^{2}\)</span>，计算 <span class="math">\(\displaystyle \iint_{D}\left(\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}\right)\mathrm{d}x\mathrm{d}y\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(\displaystyle\frac{(a^2+b^2)\pi R^4}{4a^2b^2}\)</span>.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 一眼鉴定为使用极坐标计算，不要因为表达式复杂就被吓到了.</div></div>
+<div class="display-math">\[\begin{aligned}[t]\mathrm{HS}&amp;=\int_0^{2\pi}\mathrm{d}\theta\int_0^Rr\left(\frac{r^2\cos^2\theta}{a^2}+\frac{r^2\sin^2\theta}{b^2}\right)\mathrm{d}r\\&amp;=\int_0^{2\pi}\left(\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2}\right)\mathrm{d}\theta\int_0^Rr^3\mathrm{d}r=\frac{R^4}{4}\int_0^{2\pi}\left(\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2}\right)\mathrm{d}\theta\end{aligned}\]</div>
+
+<div class="para">注意到<span class="math">\(\cos^2\theta\)</span>，<span class="math">\(\sin^2\theta\)</span>的周期都是<span class="math">\(\pi\)</span>，且为偶函数，结合<span class="math">\(\displaystyle \int_0^{\frac{\pi}{2}}f(\sin\theta)\mathrm{d}\theta=\int_0^{\frac{\pi}{2}}f(\cos\theta)\mathrm{d}\theta\)</span>，有</div>
+<div class="display-math">\[\begin{aligned}\int_0^{2\pi}\left(\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2}\right)\mathrm{d}\theta&amp;=2\int_0^{\pi}\left(\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2}\right)\mathrm{d}\theta=2\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\left(\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2}\right)\mathrm{d}\theta\\&amp;\xlongequal{\text{偶倍奇零}}4\int_0^{\frac{\pi}{2}}\left(\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2}\right)\mathrm{d}\theta=\frac{4(a^2+b^2)}{a^2b^2}\int_0^{\frac{\pi}{2}}\cos^2\theta\mathrm{d}\theta=\frac{(a^2+b^2)\pi}{a^2b^2}.\end{aligned}\]</div>
+<div class="para">故<span class="math">\(\mathrm{HS}=\frac{(a^2+b^2)\pi R^4}{4a^2b^2}\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-15"><header class="question"><a class="question-number" href="#q-15" aria-label="链接到本题">15</a><div class="question-text">设 <span class="math">\(f(x,y)\)</span> 连续，且 <span class="math">\(\displaystyle f(x,y)=xy+\iint_{D}f(u,v)\mathrm{d}u\mathrm{d}v\)</span>，其中 <span class="math">\(D\)</span> 是由 <span class="math">\(y=0\)</span>，<span class="math">\(y=x^{2}\)</span> 及 <span class="math">\(x=1\)</span> 所围成的区域，求连续函数 <span class="math">\(f(x,y)\)</span>.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(f(x,y)=xy+\dfrac18\)</span>.</div>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 二重积分的值是一个常数，上册时大家应该已经见过不少此类题型了.</div></div>
+<div class="para">设<span class="math">\(\displaystyle A=\iint_Df(u,v)\mathrm{d}u\mathrm{d}v\)</span>，等式两边在<span class="math">\(D\)</span>上积分，于是</div>
+
+<div class="display-math">\[\iint_Df(x,y)\mathrm{d}x\mathrm{d}y=\iint_Dxy\mathrm{d}x\mathrm{d}y+\iint_DA\mathrm{d}x\mathrm{d}y=\int_0^1x\mathrm{d}x\int_0^{x^2}y\mathrm{d}y+A\int_0^1\mathrm{d}x\int_0^{x^2}\mathrm{d}y=\frac{1}{12}+\frac{1}{3}A\]</div>
+<div class="para">由此得到方程</div>
+<div class="display-math">\[A=\frac{1}{12}+\frac{1}{3}A\Rightarrow A=\frac{1}{8}.\]</div>
+<div class="para">所以<span class="math">\(f(x,y)=xy+\frac{1}{8}\)</span>.</div>
+
+
+
+</div></details></article><article class="exercise" id="q-16"><header class="question"><a class="question-number" href="#q-16" aria-label="链接到本题">16</a><div class="question-text">利用对称性计算.</div></header>
+<ol class="part-grid"><li><div class="sub"><span id="q-16-s1" data-study-anchor="" class="sub-label">(1)</span><div class="sub-content">计算 <span class="math">\(\displaystyle \iint_{D}(x+y)^{2}\mathrm{d}\sigma\)</span>，其中 <span class="math">\(D\)</span> 为圆域 <span class="math">\(x^{2}+y^{2}\le a^{2}\)</span>；</div></div></li></ol>
+<ol class="part-grid"><li><div class="sub"><span id="q-16-s2" data-study-anchor="" class="sub-label">(2)</span><div class="sub-content"><span class="math">\(\displaystyle \iint_{D}\frac{\ln[(1+x^{2})^{y}(1+y^{2})^{x}]}{1+\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}}\mathrm{d}x\mathrm{d}y\)</span>，其中 <span class="math">\(D\)</span> 为椭圆域 <span class="math">\(\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}\le 1\)</span>.</div></div></li></ol>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 好题，值得一做，考察对称性.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body">
+<div class="sub"><span class="sub-label">(1)</span><div class="sub-content"><span class="math">\(\displaystyle \mathrm{HS}=\iint_D(x^2+2xy+y^2)\mathrm{d}x\mathrm{d}y\)</span>.</div></div>
+
+<div class="subflow">
+<div class="para">注意到积分域关于<span class="math">\(x\)</span>轴对称，且<span class="math">\(xy\)</span>是关于<span class="math">\(y\)</span>的奇函数，</div>
+<div class="para">所以<span class="math">\(\displaystyle \iint_Dxy\mathrm{d}x\mathrm{d}y=0\)</span>，从而<span class="math">\(\displaystyle \mathrm{HS}=\iint_D(x^2+y^2)\mathrm{d}x\mathrm{d}y\)</span>.</div>
+<div class="para">同理，积分域关于<span class="math">\(x,y\)</span>轴对称，且<span class="math">\(x^2+y^2\)</span>是关于<span class="math">\(y,x\)</span>的偶函数，所以</div>
+<div class="display-math">\[\mathrm{HS}=4\iint_{D_1}(x^2+y^2)\mathrm{d}x\mathrm{d}y=4\int_0^{\frac{\pi}{2}}\mathrm{d}\theta\int_0^ar^3\mathrm{d}r=\frac{\pi a^4}{2}.\quad \text{where }D_1=\{(x,y)|x^2+y^2\leqslant a^2,\ x,y\geqslant0\}\]</div>
+</div>
+<div class="sub"><span class="sub-label">(2)</span><div class="sub-content">积分域关于原点对称，且被积函数同时关于<span class="math">\(x,y\)</span>是奇函数，即<span class="math">\(f(-x,-y)+f(x,y)=0\)</span>，</div></div>
+<div class="subflow">
+<div class="para">所以该二重积分的值为零.</div>
+</div>
+
+
+</div></details></article><article class="exercise" id="q-17"><header class="question"><a class="question-number" href="#q-17" aria-label="链接到本题">17</a><div class="question-text"><span class="math">\(\displaystyle \iint_{D}(x+y)\mathrm{d}x\mathrm{d}y\)</span>，其中 <span class="math">\(D\)</span> 是由 <span class="math">\(y^{2}=2x\)</span>，<span class="math">\(x+y=4\)</span>，<span class="math">\(x+y=12\)</span> 所围成的闭区域.</div></header>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="answer"><span class="answer-pill">答案</span> <span class="math">\(\dfrac{8156}{15}\)</span>.</div>
+<div class="para">无论怎么穿都需要分块，既然要分块，那么竖直分割较为简单.</div>
+<figure><img loading="lazy" decoding="async" src="../../../../figures/p380_00_2973f67f35-25-34-0-15.svg" alt="图8-2-32 第17题"><figcaption>图8-2-32 第17题</figcaption></figure>
+
+<div class="method">法一：分块，使用直角坐标系计算.</div>
+<div class="display-math">\[\begin{aligned}\mathrm{HS}&amp;=\left\{\iint_{D_1}+\iint_{D_2}\right\}(x+y)\mathrm{d}x\mathrm{d}y\\&amp;=\int_2^8\mathrm{d}x\int_{4-x}^{\sqrt{2x}}(x+y)\mathrm{d}y+\int_8^{18}\mathrm{d}x\int_{-\sqrt{2x}}^{12-x}(x+y)\mathrm{d}y=543\frac{11}{15}.\end{aligned}\]</div>
+<div class="method">法二：一般变量代换.</div>
+<div class="para">作代换<span class="math">\(u=x+y\)</span>，<span class="math">\(v=y\)</span>，则变换后的积分域为<span class="math">\(4\leqslant u\leqslant12\)</span>，<span class="math">\(-1-\sqrt{2u+1}\leqslant v\leqslant-1+\sqrt{2u+1}\)</span>，且</div>
+<div class="display-math">\[J=\begin{vmatrix}\frac{\partial u}{\partial x}&amp;\frac{\partial u}{\partial y}\\[3pt]\frac{\partial v}{\partial x}&amp;\frac{\partial v}{\partial y}\end{vmatrix}^{-1}=\begin{vmatrix}1&amp;1\\0&amp;1\end{vmatrix}^{-1}=1.\]</div>
+<div class="para">于是</div>
+<div class="display-math">\[\mathrm{HS}=\int_4^{12}u\mathrm{d}u\int_{-1-\sqrt{2u+1}}^{-1+\sqrt{2u+1}}|J|\mathrm{d}v=\int_4^{12}2u\sqrt{2u+1}\mathrm{d}u\xlongequal{\text{令 }t=\sqrt{2u+1}}\int_3^5(t^2-1)t^2\mathrm{d}t=543\frac{11}{15}.\]</div>
+
+
+
+</div></details></article><article class="exercise" id="q-18"><header class="question"><a class="question-number" href="#q-18" aria-label="链接到本题">18</a><div class="question-text">设 <span class="math">\(f(x)\)</span> 是 <span class="math">\([a,b]\)</span> 上恒取正值的连续函数，试用二重积分证明
+<div class="display-math">\[\int_{a}^{b}f(x)\mathrm{d}x\int_{a}^{b}\frac{1}{f(x)}\mathrm{d}x\ge (b-a)^{2}\mbox{.}\]</div></div></header>
+<div class="callout editornote"><div class="callout-para"><strong>编者注</strong> 这个题可以拓展.</div></div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="display-math">\[\begin{aligned}[t]\mathrm{LHS}&amp;=\int_a^bf(x)\mathrm{d}x\int_a^b\frac{1}{f(y)}\mathrm{d}y=\iint_{[a,b]^2}\frac{f(x)}{f(y)}\mathrm{d}x\mathrm{d}y\xlongequal{\text{对称轮换性}}\frac{1}{2}\iint_{[a,b]^2}\left[\frac{f(x)}{f(y)}+\frac{f(y)}{f(x)}\right]\mathrm{d}x\mathrm{d}y\\&amp;\geqslant\frac{1}{2}\iint_{[a,b]^2}2\sqrt{\frac{f(x)}{f(y)}\cdot\frac{f(y)}{f(x)}}\mathrm{d}x\mathrm{d}y=\iint_{[a,b]^2}\mathrm{d}x\mathrm{d}y=(b-a)^2.\end{aligned}\]</div>
+
+<div class="para">实际上用积分形式的 Cauchy 不等式就可以解决了：</div>
+<div class="display-math">\[\int_a^b\left(\sqrt{f(x)}\right)^2\mathrm{d}x\cdot\int_a^b\frac{1}{\left(\sqrt{f(x)}\right)^2}\mathrm{d}x\geqslant\left(\int_a^b\sqrt{f(x)}\cdot\frac{1}{\sqrt{f(x)}}\mathrm{d}x\right)^2=(b-a)^2.\]</div>
+
+</div></details></article><article class="exercise" id="exam-19"><header class="question"><a class="question-number" href="#exam-19" aria-label="链接到本题">拓展·第十届预赛</a><div class="question-text"></div></header>
+<div class="para"> 设<span class="math">\(f\in C_{[0,1]}\)</span>，且<span class="math">\(\forall x\in[0,1]\)</span>，有<span class="math">\(0&lt;m\leqslant f(x)\leqslant M\)</span>. 证明：</div>
+<div class="display-math">\[1\leqslant\int_0^1f(x)\mathrm{d}x\cdot\int_0^1\frac{1}{f(x)}\mathrm{d}x\leqslant\frac{(m+M)^2}{4mM}.\]</div>
+<details class="solution"><summary><span class="solution-pill">解析</span></summary><div class="solution-body"><div class="para">对于<span class="math">\(\mathrm{LHS}\)</span>的不等式，很容易用 Cauchy 不等式或上题结论得到</div>
+<div class="display-math">\[\int_0^1f(x)\mathrm{d}x\cdot\int_0^1\frac{1}{f(x)}\mathrm{d}x=\int_0^1\left(\sqrt{f(x)}\right)^2\mathrm{d}x\cdot\int_0^1\frac{1}{\left(\sqrt{f(x)}\right)^2}\mathrm{d}x\geqslant\left(\int_0^1\sqrt{f(x)}\cdot\frac{1}{\sqrt{f(x)}}\mathrm{d}x\right)^2=1.\]</div>
+<div class="para">对于<span class="math">\(\mathrm{RHS}\)</span>的不等式，实际上是 Kantorovich 不等式.</div>
+<div class="para">要利用好<span class="math">\(0&lt;m\leqslant f(x)\leqslant M\)</span>这个条件，将其转化为等式乘积进而用均值不等式，可注意到</div>
+<div class="display-math">\[(f(x)-m)(f(x)-M)\leqslant0\]</div>
+<div class="para">两边除以<span class="math">\(f(x)\)</span>，得到</div>
+<div class="display-math">\[\left(1-\frac{m}{f(x)}\right)(f(x)-M)\leqslant0\Rightarrow f(x)+\frac{mM}{f(x)}\leqslant m+M\]</div>
+<div class="para">两边从0积到1，则有</div>
+<div class="display-math">\[\int_0^1f(x)\mathrm{d}x+\int_0^1\frac{mM}{f(x)}\mathrm{d}x\leqslant m+M\]</div>
+<div class="para">对于上式的<span class="math">\(\mathrm{LHS}\)</span>，由均值不等式，有</div>
+<div class="display-math">\[\int_0^1f(x)\mathrm{d}x+\int_0^1\frac{mM}{f(x)}\mathrm{d}x\geqslant2\sqrt{{\displaystyle \int_0^1}\,f(x)\mathrm{d}x\cdot{\displaystyle \int_0^1}\,\frac{mM}{f(x)}\mathrm{d}x}\]</div>
+<div class="para">整理得到</div>
+<div class="display-math">\[\int_0^1f(x)\mathrm{d}x\cdot\int_0^1\frac{1}{f(x)}\mathrm{d}x\leqslant\frac{1}{4mM}\left(\int_0^1f(x)\mathrm{d}x+\int_0^1\frac{mM}{f(x)}\mathrm{d}x\right)^2\leqslant\frac{(m+M)^2}{4mM}.\]</div>
+<div class="para">Q.E.D.</div>
+<div class="para">印象里这题快班的工科数学分析选讲课讲过.</div>
+
+<br>
+<aside class="conclusion" id="supp-70"><div class="conclusion-head"><h3>补充结论 70：Kantorovich 不等式</h3><a class="back-to-loc" href="conclusions.html#loc-70">返回目录</a></div><div class="conclusion-body">
+<div class="para">Kantorovich 不等式是一个在数值优化领域非常常见的不等式.</div>
+
+<div class="para">标量形式：设<span class="math">\(a_i,\lambda_i&gt;0\ (i=1,2,\cdots,n)\)</span>，且<span class="math">\(\displaystyle \sum\limits_{i=1}^na_i=1\)</span>，<span class="math">\(\lambda_1=\min\limits_i\lambda_i\)</span>，<span class="math">\(\lambda_n=\max\limits_i\lambda_i\)</span>，则</div>
+<div class="display-math">\[\left(\sum_{i=1}^n\lambda_ia_i\right)\left(\sum_{i=1}^n\lambda_i^{-1}a_i\right)\leqslant\frac{(\lambda_1+\lambda_n)^2}{4\lambda_1\lambda_n}.\]</div>
+<div class="para">矩阵形式：<span class="math">\(\forall x\in\mathbb{R}^n\)</span>，记<span class="math">\(\lambda_{\min}\)</span>，<span class="math">\(\lambda_{\max}\)</span>为正定实对称矩阵<span class="math">\(G\)</span>的最大特征值和最小特征值，则</div>
+<div class="display-math">\[\frac{(x^TGx)\left(x^TG^{-1}x\right)}{(x^Tx)^2}\leqslant\frac{(\lambda_{\max}+\lambda_{\min})^2}{4\lambda_{\max}\lambda_{\min}}.\]</div>
+<div class="para">积分形式：设<span class="math">\(f\in C_{[0,1]}\)</span>，且<span class="math">\(\forall x\in[0,1]\)</span>，有<span class="math">\(0&lt;m\leqslant f(x)\leqslant M\)</span>，则</div>
+<div class="display-math">\[\int_0^1f(x)\mathrm{d}x\cdot\int_0^1\frac{1}{f(x)}\mathrm{d}x\leqslant\frac{(m+M)^2}{4mM}.\]</div>
+
+<div class="para">积分形式上题已证明，下面我们用初等方法证明一下矩阵形式.</div>
+<div class="para">由于<span class="math">\(G\)</span>是实对称矩阵，所以存在正交矩阵<span class="math">\(U\)</span>，使得<span class="math">\(G=U^T\Lambda U\)</span>. 设<span class="math">\(y=Ux\)</span>，<span class="math">\(a_i=y_i^2\)</span>，于是</div>
+<div class="display-math">\[\frac{(x^TGx)\left(x^TG^{-1}x\right)}{(x^Tx)^2}=\frac{\left(x^TU^T\Lambda Ux\right)\left(x^TU^T\Lambda^{-1}Ux\right)}{\left(x^TU^TUx\right)^2}=\frac{\left(y^T\Lambda y\right)\left(y^T\Lambda^{-1}y\right)}{(y^Ty)^2}\]</div>
+<div class="para">而<span class="math">\(\displaystyle y^Ty=\sum\limits_{i=1}^ny_i^2\)</span>，<span class="math">\(\displaystyle y^T\Lambda y=\sum\limits_{i=1}^n\lambda_iy_i^2\)</span>，<span class="math">\(\displaystyle y^T\Lambda^{-1}y=\sum\limits_{i=1}^n\lambda_i^{-1}y_i^2\)</span>，进而</div>
+<div class="display-math">\[\frac{(x^TGx)\left(x^TG^{-1}x\right)}{(x^Tx)^2}=\frac{\left(y^T\Lambda y\right)\left(y^T\Lambda^{-1}y\right)}{(y^Ty)^2}=\frac{\left({\displaystyle \sum\limits_{i=1}^n}\,\lambda_iy_i^2\right)\left({\displaystyle \sum\limits_{i=1}^n}\,\lambda_i^{-1}y_i^2\right)}{\left({\displaystyle \sum\limits_{i=1}^n}\,y_i^2\right)^2}=\frac{\left({\displaystyle \sum\limits_{i=1}^n}\,\lambda_ia_i\right)\left({\displaystyle \sum\limits_{i=1}^n}\,\lambda_i^{-1}a_i\right)}{\left({\displaystyle \sum\limits_{i=1}^n}\,a_i\right)^2}\]</div>
+<div class="para">不妨记<span class="math">\(\displaystyle \sum\limits_{i=1}^na_i=1\)</span>，<span class="math">\(\lambda_1=\min\limits_i\lambda_i\)</span>，<span class="math">\(\lambda_n=\max\limits_i\lambda_i\)</span>，则若要证明原不等式，只需要证明</div>
+<div class="display-math">\[\left(\sum_{i=1}^n\lambda_ia_i\right)\left(\sum_{i=1}^n\lambda_i^{-1}a_i\right)\leqslant\frac{(\lambda_1+\lambda_n)^2}{4\lambda_1\lambda_n}\qquad\text{①}\]</div>
+<div class="para">仿照积分 Cauchy 不等式的证明，构造<span class="math">\(\displaystyle f(t)=\left(\sum\limits_{i=1}^n\lambda_i^{-1}a_i\right)t^2-\frac{\lambda_1+\lambda_n}{\sqrt{\lambda_1\lambda_n}}t+\sum\limits_{i=1}^n\lambda_ia_i\qquad\text{②}\)</span>.</div>
+<div class="para">注意到，若<span class="circled">2</span>的判别式<span class="math">\(\Delta\geqslant0\)</span>，则<span class="circled">1</span>成立. 那么下面我们证明<span class="math">\(f(t)=0\)</span>在<span class="math">\(t\in\mathbb{R}\)</span>上有解.</div>
+<div class="para">考察<span class="math">\(f\left(\sqrt{\lambda_1\lambda_n}\right)\)</span>，则有</div>
+<div class="display-math">\[\begin{aligned}f\left(\sqrt{\lambda_1\lambda_n}\right)&amp;=\lambda_1\lambda_n\sum_{i=1}^n\lambda_i^{-1}a_i-(\lambda_1+\lambda_n)+\sum_{i=1}^n\lambda_ia_i\\&amp;=\lambda_1\lambda_n\left(\lambda_1^{-1}a_1+\lambda_n^{-1}a_n+\sum_{i=2}^{n-1}\lambda_i^{-1}a_i\right)-(\lambda_1+\lambda_n)+\lambda_1a_1+\lambda_na_n+\sum_{i=2}^{n-1}\lambda_ia_i\\&amp;=\left(a_1+a_n-\sum_{i=2}^{n-1}a_i\right)(\lambda_1+\lambda_n)+\lambda_1\lambda_n\sum_{i=2}^{n-1}\lambda_i^{-1}a_i+\sum_{i=2}^{n-1}\lambda_ia_i\\&amp;=-(\lambda_1+\lambda_n)\sum_{i=2}^{n-1}a_i+\lambda_1\lambda_n\sum_{i=2}^{n-1}\lambda_i^{-1}a_i+\sum_{i=2}^{n-1}\lambda_ia_i\\&amp;=\sum_{i=2}^{n-1}\left[a_i\left(\lambda_1\lambda_n\lambda_i^{-1}+\lambda_i-\lambda_1-\lambda_n\right)\right]=\sum_{i=2}^{n-1}\left[a_i\lambda_i^{-1}(\lambda_i-\lambda_1)(\lambda_i-\lambda_n)\right]\end{aligned}\]</div>
+<div class="para">由于<span class="math">\(\lambda_1\leqslant\lambda_i\leqslant\lambda_n\)</span>，所以<span class="math">\((\lambda_i-\lambda_1)(\lambda_i-\lambda_n)\leqslant0\)</span>；且由于<span class="math">\(Q\)</span>是正定实对称矩阵，所以<span class="math">\(\lambda_i&gt;0\)</span>.</div>
+<div class="para">又<span class="math">\(a_i=y_i^2\geqslant0\)</span>，所以<span class="math">\(a_i\lambda_i^{-1}(\lambda_i-\lambda_1)(\lambda_i-\lambda_n)\leqslant0\)</span>，因此</div>
+<div class="display-math">\[f\left(\sqrt{\lambda_1\lambda_n}\right)=\sum_{i=2}^{n-1}\left[a_i\lambda_i^{-1}(\lambda_i-\lambda_1)(\lambda_i-\lambda_n)\right]\leqslant0\]</div>
+<div class="para">而<span class="math">\(\displaystyle f(0)=\sum\limits_{i=1}^n\lambda_ia_i&gt;0\)</span>，由零点定理可知<span class="math">\(f(t)=0\)</span>在<span class="math">\(t\in\mathbb{R}\)</span>上有解，从而<span class="math">\(\Delta\geqslant0\)</span>.</div>
+<div class="para">Q.E.D.</div>
+<div class="para">以上是初等证明方法，当然也有运筹优化证明的方法，这里受限于篇幅就不展开写了.</div>
+</div></aside>
+</div></details></article><nav class="adjacent"><a href="xiti8-1.html">← 上一节</a><a href="xiti8-3.html">下一节 →</a></nav></div></main>
+  </div>
+<script src="../math.js" data-math-mode="reader"></script><script src="../dock.js"></script></body>
+</html>

@@ -1,0 +1,11 @@
+.pages-connect,.pages-connect *{box-sizing:border-box}
+.pages-connect{width:min(390px,calc(100vw - 28px));max-height:90vh;max-height:90dvh;overflow:auto;border:1px solid #a9c7c3;border-radius:18px;background:#fffefb;color:#183d3a;padding:clamp(17px,5vw,27px);box-shadow:0 20px 65px #183d3a38}
+.pages-connect::backdrop{background:#142f306b}.pages-connect form{display:grid;gap:8px;margin:0}.pages-connect h2{font-size:1.24rem;color:#194e49;line-height:1.3;margin:0}
+.pages-connect .pc-kicker{color:#55766e;font-size:.74rem;letter-spacing:.08em}.pages-connect p,.pages-connect small{margin:0;line-height:1.62}.pages-connect p{font-size:.92rem}.pages-connect small,.pages-connect .pc-msg{font-size:.81rem}
+.pages-connect .pc-portal{margin:0 0 6px;color:#16675c;text-decoration:underline;text-underline-offset:3px;width:fit-content;font-weight:650}
+.pages-connect label{font-weight:650;font-size:.88rem}.pages-connect input{font:inherit;color:#183d3a;background:white;border:1px solid #97b8af;border-radius:8px;padding:9px 10px;width:100%}
+.pages-connect small{color:#586d64}.pages-connect .pc-msg{color:#854d23;min-height:1em}.pages-connect .pc-actions{display:flex;justify-content:flex-end;gap:8px}.pages-connect button,#pages-connection{cursor:pointer}
+.pages-connect button{font:inherit;color:#224b45;border:1px solid #b2c9c1;background:#fff;border-radius:8px;padding:6px 13px}
+.pages-connect .pc-submit{background:#17675d;border-color:#17675d;color:white}.pages-connect :focus-visible,#pages-connection:focus-visible{outline:2px solid #177075;outline-offset:2px}
+#pages-connection{font:inherit;font-size:12px;color:#236c60;background:transparent;border:0;border-radius:4px;padding:3px 5px;margin-inline-start:3px;white-space:nowrap}
+@media(max-width:440px){.pages-connect .pc-actions button{min-height:42px}.pages-connect input{font-size:16px}}
