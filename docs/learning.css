@@ -54,3 +54,5 @@ input[type=checkbox]{display:inline;width:auto;margin:0 .4rem 0 0;min-height:aut
 #transcripts .replied,#transcripts .asked{white-space:pre-wrap;max-width:100%;overflow-x:auto}
 #transcripts .replied{line-height:1.9;margin:14px 3px 20px}
 #transcripts button{font-size:14px;margin:0 0 16px}
+
+.actions a.next-chat{display:inline-block;padding:.58rem .85rem;border-radius:.5rem;text-decoration:none;font-weight:600}

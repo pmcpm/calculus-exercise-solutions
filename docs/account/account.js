@@ -12,6 +12,7 @@
   $('intro').textContent=(id?'':'登录后，')+'错题、掌握进度、选题篮和练习卷会自动同步。可以单独开启对话同步。';
   $('visitors').textContent=id?'可把未登录时的记录补进账号，已有内容会保留。':'未登录时的学习记录保存在这个浏览器中。';
   $('chats').hidden=!id;
+  $('ask').hidden=!!id||location.hash!=='#ask';
   if(!id){$('transcripts').replaceChildren();$('choices').replaceChildren();$('import').hidden=true;return}
   const a=await S.entries(),count=k=>Object.keys(a).filter(x=>x.startsWith(k+':')&&a[x]).length;
   if(S.id()!==id)return;

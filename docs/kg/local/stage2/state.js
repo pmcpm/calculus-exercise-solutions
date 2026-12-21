@@ -233,6 +233,7 @@
       window.dispatchEvent(new Event('study-scope-change'))
     },
     async exportLocal(){return {version:1,format:'calculus-study-portable',items:Object.fromEntries(Object.entries(await this.entries()).filter(([k,v])=>!k.startsWith('chat:')&&k!=='sync:chat'&&v!=null&&!(k.startsWith("weak:")&&v===false))) }},
+    chatSession:()=>current?.session,
     identity:()=>current?.id,
     async removed(k){return !!(await read(namespace(current)))[k]?.deleted},
     id:()=>current?.id?.slice(0,8),open,sync,connect,resolveConflict,

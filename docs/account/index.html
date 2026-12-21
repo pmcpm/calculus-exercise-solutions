@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>我的学习 · 高等数学习题全解</title>
-<link rel="stylesheet" href="../learning.css?v=learn5">
-<script defer src="../kg/local/stage2/state.js?v=learn5"></script><script defer src="../kg/local/stage2/math.js?v=oiint2"></script>
+<link rel="stylesheet" href="../learning.css?v=quota1">
+<script defer src="../kg/local/stage2/state.js?v=quota1"></script><script defer src="../kg/local/stage2/math.js?v=oiint2"></script>
 <script defer src="../kg/local/stage2/chat-archive.js"></script>
-<script defer src="account.js?v=learn5"></script>
+<script defer src="account.js?v=quota1"></script>
 </head><body>
 <header><div><a href="../"><b>∫</b>高等数学习题全解</a><a href="../">返回教材</a></div></header>
 <main><p class="tag" id="identity">本机学习</p>
 <h1>我的学习</h1>
+<p id="ask" hidden>已有学习码可直接登录。首次使用请用课程口令创建学习账号，保存好个人学习码。</p>
 <p id="intro">登录后，错题、掌握进度、选题篮和练习卷会自动同步。可以单独开启对话同步。</p>
 <div id="notice" role="status" aria-live="polite"></div>
 <div id="guest" class="grid">
@@ -22,6 +23,7 @@
 <p>换设备登录需要这串码。请单独保存，仅供自己使用。</p>
 <input id="mine" readonly aria-label="新学习码"><div class="actions"><button id="copy">复制学习码</button><button id="download">保存到文件</button><button class="primary" id="done">已保存，继续</button></div></section>
 <div id="profile" class="grid" hidden>
+<section><h2>教材问答</h2><p>每天最多提问 20 次，共可调用 AI 60 次。一次提问可能需要多次调用，手机和电脑共用额度。</p><div class="actions"><a class="primary next-chat" href="../kg/local/stage2/chat.html">继续提问</a></div></section>
 <section><h2>学习进度</h2><p id="summary"></p><div class="actions"><a class="go" href="../kg/local/stage2/exam.html">继续练习</a><a href="../kg/local/stage2/index.html">查找题目</a></div></section>
 <section><h2>账号与同步</h2><p>修改后自动保存。登录在当前标签页有效，最长 8 小时。</p>
 <div class="actions"><button id="now" class="primary">立即同步</button><button id="logout">退出登录</button></div>

@@ -82,6 +82,8 @@ async function cloudFetch(url,opts={}){
  if(!pagesReady()&&!await pagesConnect(opts.signal))return pagesReply(401,'access_cancel');
  let req;try{req=JSON.parse(opts.body)}catch{return pagesReply(400,'request_schema')}
  const envelope={browser:browserId,grant:pagesGrant,request:req};
+ const session=window.Study?.chatSession?.();
+ if(session)envelope.study_session=session;
  const cursor=new Headers(opts.headers||{}).get('Last-Event-Id');
  if(route==='stream'&&cursor!==null&&/^(0|[1-9]\d{0,7})$/.test(cursor))envelope.last_seq=Number(cursor);
  const r=await pagesPost(route,envelope,opts.signal);
@@ -102,6 +104,10 @@ function focusReceipt(x){
  try{const s=JSON.stringify(x);return s.length>2&&s.length<=65536?x:null}catch{return null}
 }
 const messages={
+ guest_quota:'游客的 5 次 AI 调用已用完，请在「我的学习」绑定账号后继续。',
+ study_session_expired:'学习账号登录已过期，请重新登录。',
+ account_calls:'今天的个人 AI 调用次数已用完，明天再来吧。',
+ budget_exhausted:'本期在线答疑额度已用完。',budget_busy:'当前答疑人数较多，请稍后再试。',
  access_denied:'请重新输入课程口令。',access_cancel:'已取消连接，问题仍在对话中。',pages_session_expired:'课堂连接到期了，请重新连接，再点重试。',
  disabled:'在线答疑尚未开启，仍可浏览教材。',missing_key:'在线答疑尚未配置。',
  provider_rate_limited:'在线答疑暂时繁忙，稍后可重试。',provider_route_missing:'在线答疑暂未连通，可继续浏览教材。',
@@ -110,7 +116,7 @@ const messages={
  request_schema:'与问答服务的接口版本不一致。',invalid_chat:'这次没有收到可用的正式回答。',
  invalid_history:'之前的回答已更新，刷新对话后可重试。',attempt_conflict:'这轮的请求已更新，请重新打开对话后重试。'
 };
-function err(body,fallback){const d=body?.detail||body?.error;const msg=d&&typeof d==='object'&&typeof d.code==='string'&&Object.hasOwn(messages,d.code)?messages[d.code]:fallback;return new Error(msg)}
+function err(body,fallback){const d=body?.detail||body?.error;const msg=d&&typeof d==='object'&&typeof d.code==='string'&&Object.hasOwn(messages,d.code)?messages[d.code]:fallback;return Object.assign(new Error(msg),{quota:d?.code==='guest_quota'||d?.code==='study_session_expired'?d.code:null})}
 async function json(path,opts,onBody){let res;
  try{res=await cloudFetch(path,{...opts,credentials:'same-origin',cache:'no-store',redirect:'error',headers:{Accept:'application/json',...(opts?.body?{'Content-Type':'application/json'}:{})}})}
  catch(e){if(e.name==='AbortError')throw e;throw new Error('暂未连到问答服务。')}
@@ -233,7 +239,7 @@ async function verify(ids,engine,localHref,signal){
  const c=readCitations(r.citations,localHref),raw=Array.isArray(r.body)?r.body:Array.isArray(r.paragraphs)?r.paragraphs:[];
  const rows=raw.slice(0,40).map(pair).map(p=>({...p,source_ids:p.source_ids.filter(i=>c.has(i))})).filter(p=>p.text);
  const markdown=typeof r.markdown==='string'?r.markdown.slice(0,60000):typeof r.body==='string'?r.body.slice(0,60000):'';
- return {status,note:clean(r.note,4500),markdown,paragraphs:rows,citations:[...c.values()],evidence_map:verifiedMap(r,c)};
+ return {status,quota:r.guest_exhausted===true?'guest_last':null,note:clean(r.note,4500),markdown,paragraphs:rows,citations:[...c.values()],evidence_map:verifiedMap(r,c)};
 }
 
 function normalise(r,question,mode,engine,localHref,early=false){
@@ -283,7 +289,7 @@ function normalise(r,question,mode,engine,localHref,early=false){
  const objectives=canGraph&&!caseEvidence?readObjectives(r,safe,c,engine,localHref):[],
   displayablePaths=paths.filter(p=>Array.isArray(p?.edges)&&p.edges.length&&(!caseEvidence||Array.isArray(p.nodes)&&p.nodes.some(k=>examples.has(k))));
  const answerMode=modern?(facts?'exam_frequency':clarify?'clarify':insuff?'insufficient':'graphrag'):r.mode;
- return {mode:answerMode,modern,completion:modern?r.completion:null,origin:modern?r.origin:null,llm_called:modern?r.llm_called===true:null,
+ return {mode:answerMode,modern,quota:r.budget_reason==='guest_quota'?'guest_quota':r.guest_exhausted===true?'guest_last':null,completion:modern?r.completion:null,origin:modern?r.origin:null,llm_called:modern?r.llm_called===true:null,
    tool_calls:modern&&Array.isArray(r.tool_calls)?r.tool_calls.slice(0,40):[],evidence_trace:modern&&r.evidence_trace&&typeof r.evidence_trace==='object'?r.evidence_trace:null,
    markdown,evidence_map:emap,verification_receipt:modern?verifyToken(r.verification_receipt):null,
    verification_attempt_id:modern&&typeof r.attempt_id==='string'?r.attempt_id:null,
