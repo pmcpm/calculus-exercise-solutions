@@ -40,7 +40,7 @@ function canonicalData(o){
 function fitEquation(formula,width){
  const math=formula.querySelector('mjx-math');
  if(!math)return;
- math.querySelector('br.knowledge-break')?.remove();
+ math.querySelectorAll('br.knowledge-break').forEach(br=>br.remove());
  const mark=math.querySelector('.knowledge-stop');
  if(mark){formula.after(mark.firstChild);mark.remove()}
  formula.classList.remove('knowledge-split','knowledge-scroll');
@@ -61,6 +61,21 @@ function fitEquation(formula,width){
    if(tail.length>1)tail.splitText(1);
    const end=node('span',null,'knowledge-stop');
    end.append(tail);math.append(end)
+  }
+ }
+ // A long sum on either side can need additional lines. Only split between
+ // top-level MathJax tokens, never inside a fraction, a subscript or a matrix.
+ if(equal&&math.offsetWidth>width*1.12){
+  for(const sign of math.querySelectorAll(':scope > mjx-mo > .mjx-c2B')){
+   const plus=sign.parentElement;
+   let end=plus;
+   while(end.nextElementSibling){
+    const next=end.nextElementSibling;
+    if(next.matches('br')||next.firstElementChild?.classList.contains('mjx-c2B'))break;
+    end=next
+   }
+   const right=end.getBoundingClientRect().right-math.getBoundingClientRect().left;
+   if(right>width-1)plus.before(node('br',null,'knowledge-break'))
   }
  }
  if(math.offsetWidth>width-1){
