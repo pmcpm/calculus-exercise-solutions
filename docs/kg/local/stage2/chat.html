@@ -20,7 +20,7 @@
   <div class="conversation-edit-actions"><button id="conversation-cancel" type="button">取消</button><button id="conversation-confirm" type="submit"></button></div>
  </form>
 </dialog>
-<script src="math.js"></script><script src="data.js"></script><script src="exam-links.js"></script><script src="query.js"></script><script src="chat-walk.js"></script><script src="chat-references.js?v=reading-order-2"></script><script src="chat-markdown.js?v=qa-agent-v2"></script><script src="chat-live.js?v=direct-048cd320ff4ef8d3"></script><script src="chat-conversations.js?v=chat-menu-v1"></script><script src="knowledge-content.js"></script><script src="knowledge-detail.js"></script><script>
+<script src="math.js"></script><script src="data.js"></script><script src="exam-links.js"></script><script src="query.js"></script><script src="chat-walk.js"></script><script src="chat-references.js?v=reading-order-2"></script><script src="chat-markdown.js?v=qa-agent-v2"></script><script src="chat-live.js?v=study3"></script><link rel="stylesheet" href="feedback.css"><script src="feedback.js"></script><script src="chat-conversations.js?v=chat-menu-v1"></script><script src="knowledge-content.js"></script><script src="knowledge-detail.js"></script><script>
 (()=>{
 'use strict';
 const km=window.KGMath,db=window.GSQDialogs,$=id=>document.getElementById(id),node=(tag,txt,cls)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x},btn=(label,fn,parent)=>{const b=node('button',label);b.type='button';b.onclick=fn;if(parent)parent.append(b);return b};
@@ -547,6 +547,7 @@ function drawTurn(t){const a=node('article',null,'turn');a.id='turn-'+t.turn_id;
   if(t.run?.state==='stopped'&&t.run.dispatched&&service?.replay)btn('继续等待',()=>run(t,true),actions);
   if(t.run?.state==='error'&&!t.answer&&!t.run.facts)btn('只查教材',()=>{t.run.error='';offline(t)},actions)
  }
+ window.attachRating?.(t,actions);
  reply.append(bubble,actions);a.append(reply);const old=turnEl(t.turn_id);if(old)old.replaceWith(a);else $('log').append(a);return a
 }
 function paintAll(){const log=$('log'),seen=new Set(turns().map(t=>'turn-'+t.turn_id));for(const c of [...log.children])if(!seen.has(c.id))c.remove();for(const t of turns())drawTurn(t);$('intro').hidden=!!turns().length}

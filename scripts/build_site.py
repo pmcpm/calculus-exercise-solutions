@@ -756,7 +756,23 @@ class Reader:
             document[0].get_pixmap(matrix=pymupdf.Matrix(0.66, 0.66), alpha=False).save(SITE / "cover.png")
 
 
-def build(pdf: Path) -> None:
+def reader_typography(name: str, html: str) -> str:
+    """Protect prose labels from the reader's automatic variable detection."""
+    if name in ("xiti3-3.html", "xiti4-7.html", "conclusions.html"):
+        html = re.sub(r'(?<=，)s\.t\.(?=\s*<span class="math">)',
+                      '<span class="kg-skip-math upright-label">s.t.</span>', html)
+        html = re.sub(r'<span class="gsqbblue">([ivx]+\.)</span>',
+                      r'<span class="gsqbblue kg-skip-math upright-label">\1</span>', html)
+    if name in ("xiti4-3.html","conclusions.html"):
+        # The last formula belongs in the same scrollable grid as the other eight.
+        html = re.sub(r'</tbody></table></div></div>\s*<div class="para">(<span class="circled">9</span> <span class="math">\\\(\\dm\{\\int_\{0\}\^\{1\}f\(x\).*?</span>)</div>',
+                      r'<tr><td colspan="2">\1</td></tr></tbody></table></div></div>', html)
+    return html
+
+
+def build(pdf: Path, *, local_study: bool = False) -> None:
+    global SITE
+    SITE = ROOT / ("kg/local/qa-agent-web/docs" if local_study else "docs")
     main = read(ROOT / "main.tex")
     parts = re.split(r"\\chapter\{([^}]+)\}", main)
     chapters = []
@@ -832,16 +848,28 @@ def build(pdf: Path) -> None:
             )
         return "".join(nav)
 
+    if not local_study:
+        import json
+        from stage2_reader_overlay import annotate
+        public_index = json.loads(read(SITE / "kg/local/stage2/questions.json"))
+
     def page(name: str, title: str, body: str, current: str = "", current_chapter: int = 0, main_class: str = "") -> None:
         values = {
             "TITLE": escape(title),
-            "BODY": body,
+            "BODY": reader_typography(name, body),
             "NAV": build_nav(current, current_chapter),
             "VERSION": escape(version),
             "RELEASE": escape(release),
             "MAINCLASS": main_class,
         }
-        write(SITE / name, re.sub(r"@@([A-Z]+)@@", lambda match: values[match[1]], template))
+        html = re.sub(r"@@([A-Z]+)@@", lambda match: values[match[1]], template)
+        if not local_study:
+            html = annotate(Path(name).stem, html, public_index, {}, original=True)
+            html = html.replace('data-study-base="../kg/local/stage2/"', 'data-study-base="kg/local/stage2/"')
+            html = html.replace("</head>", '<link rel="stylesheet" href="/calculus-exercise-solutions/pdf-view/pdf-view.css">'
+                 '<script defer src="/calculus-exercise-solutions/pdf-view/pdf-view.js"></script>'
+                 '<link rel="stylesheet" href="campus.css"><script defer src="campus.js"></script></head>')
+        write(SITE / name, html)
 
     # Build preface pages
     preface_v2_html = (
@@ -930,6 +958,10 @@ def build(pdf: Path) -> None:
         .replace("@@SUPPCOUNT@@", str(len(reader.conclusions)))
         .replace("@@CARDS@@", "".join(cards))
     )
+    if not local_study:
+        target = '<a class="front-card" href="conclusions.html">'
+        home_html = home_html.replace(target, '<a class="front-card" href="backup/"><b>存</b>'
+          '<span>本机学习记录备份<small>导出错题、进度与练习卷，换设备时再导入</small></span><i aria-hidden="true">→</i></a>' + target)
     page("index.html", "在线习题解析", home_html, main_class="home-page")
 
     reader.export_images(pdf)
@@ -937,6 +969,9 @@ def build(pdf: Path) -> None:
     if dest.resolve() != pdf.resolve():
         shutil.copy2(pdf, dest)
     write(SITE / ".nojekyll", "")
+    if local_study:
+        from stage2_reader_overlay import install
+        install(ROOT, SITE)
     print(f"{summary} | {reader.formulas} formulas | {len(reader.used)} figures")
     if reader.unknown:
         print("Other TeX commands:", dict(reader.unknown))
@@ -944,5 +979,18 @@ def build(pdf: Path) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pdf", type=Path)
-    build(parser.parse_args().pdf)
+    parser.add_argument("pdf", type=Path, nargs="?")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--local-study", action="store_true", help="生成教材阅读页时接入本地知识图谱问答")
+    mode.add_argument("--refresh-local-study", action="store_true", help="刷新 8768 本机问答副本，不重编 PDF")
+    args = parser.parse_args()
+    if args.refresh_local_study:
+        SITE = ROOT / "kg/local/qa-agent-web/docs"
+        if args.pdf is not None:
+            parser.error("--refresh-local-study 不接受 PDF 参数")
+        from stage2_reader_overlay import install
+        print(f"本机问答已接入 {install(ROOT, SITE)} 个教材阅读页")
+    elif args.pdf is None:
+        parser.error("请提供源 PDF，或使用 --refresh-local-study")
+    else:
+        build(args.pdf, local_study=args.local_study)

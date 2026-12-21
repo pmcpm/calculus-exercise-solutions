@@ -343,5 +343,12 @@ async function answer(input,ctx,engine,localHref,signal,supportsStream=false,onP
  if(supportsStream){const reply=await streamed(payload,input,ctx,engine,localHref,signal,onProgress);if(reply)return reply}
  const r=await json('/api/chat/answer',{method:'POST',signal,body:JSON.stringify(payload)},x=>receiveFocus(x,onProgress));try{return normalise(r,input,ctx.mode,engine,localHref)}catch(e){e.terminal=true;throw e}
 }
-window.KGChatLive={allowed,status,answer,normalise,focusReceipt,verify};
+async function rate(feedback){
+ if(!pagesReady()&&!await pagesConnect())return false;
+ const r=await fetch(pagesService+'/api/learn/feedback',{method:'POST',credentials:'omit',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({...feedback,browser:browserId,grant:pagesGrant})});
+ if(r.status===401){pagesForget();return false}
+ if(!r.ok||!(await r.json()).ok)throw Error();
+ return true
+}
+window.KGChatLive={rate,allowed,status,answer,normalise,focusReceipt,verify};
 })();

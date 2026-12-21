@@ -2,12 +2,8 @@
 (() => {
   'use strict';
   if (window.Study) return;
-  const remoteAvailable = false;
-  const memory = new Map();
-  let dbPromise, current = null, syncing = null, timer = null, message = '';
-  const authKey = 'study-stage2-session';
-  try { current = JSON.parse(localStorage.getItem(authKey) || 'null'); } catch (_) {}
-  if (!current || typeof current.username !== 'string' || typeof current.token !== 'string') current = null;
+  const memory=new Map();
+  let dbPromise,current=null,timer=null,syncing=null;
   function db() {
     if (!dbPromise) dbPromise = new Promise(resolve => {
       try {
@@ -41,126 +37,183 @@
       tx.onerror = tx.onabort = () => reject(tx.error || new Error('本地保存失败'));
     });
   }
-  const namespace = user => user ? 'user:' + user.username : 'guest';
-  function clean(items) {
-    const result = Object.create(null);
-    if (!items || typeof items !== 'object' || Array.isArray(items)) return result;
-    for (const [key, item] of Object.entries(items)) {
-      if (!item || typeof item !== 'object' || !Number.isFinite(item.updatedAt) || typeof item.deleted !== 'boolean') continue;
-      result[key] = { value: item.deleted ? null : item.value, updatedAt: item.updatedAt, deleted: item.deleted };
+  const sessionKey='calc.study.session3',base='https://pmcpm233-calculus-exercise-solutions.ms.show/api/';
+  const namespace=s=>s?'profile:'+s.id:'guest';
+  const encoder=new TextEncoder(),decoder=new TextDecoder();
+  function b64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)}
+  const binary=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+  const supported=k=>k==='basket'||/^(weak|mastery|paper):.{1,200}$/.test(k);
+  const select=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>supported(k)&&v&&Number.isFinite(v.updatedAt)&&typeof v.deleted==='boolean'));
+  function status(text,error=false){window.dispatchEvent(new CustomEvent('study-status',{detail:{text,error}}))}
+  try{current=JSON.parse(sessionStorage.getItem(sessionKey)||'null')}catch{}
+  if(!current?.session||!current?.key||!current?.id)current=null;
+  async function post(path,obj){
+    let res;
+    try{res=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',body:JSON.stringify(obj),signal:AbortSignal.timeout(20000)})}
+    catch{throw Error('暂时连不上云端，请稍后重试。')}
+    const data=await res.json().catch(()=>null);
+    if(!res.ok||!data||data.ErrorCode){
+      const msg=path==='pages/connect'?'课程口令有误，请重新输入。':path==='learn/login'?'学习码有误，请核对后重试。':'请重新登录，再同步本机记录。';
+      throw Object.assign(Error(({401:msg,409:'其他设备刚刚保存了记录，请再同步一次。',413:'记录较大，请先导出备份。',429:'操作较频繁，请稍后再试。'})[res.status]||'暂时无法同步，请稍后重试。'),{status:res.status})
+    }return data;
+  }
+  async function pack(key,obj){
+    const iv=crypto.getRandomValues(new Uint8Array(12)),k=await crypto.subtle.importKey('raw',binary(key),'AES-GCM',false,['encrypt']);
+    const raw=encoder.encode(JSON.stringify({version:1,items:obj}));
+    const enc=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,raw));
+    const out=new Uint8Array(12+enc.length);out.set(iv);out.set(enc,12);
+    const payload=b64(out);if(payload.length>240000)throw Error('记录较大，请先导出备份。');return payload
+  }
+  async function unpack(key,data){
+    try{const all=binary(data),k=await crypto.subtle.importKey('raw',binary(key),'AES-GCM',false,['decrypt']);
+      const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(0,12)},k,all.slice(12));
+      const obj=JSON.parse(decoder.decode(raw));if(obj.version!==1)throw Error();
+      return select(obj.items)
+    }catch{throw Error('学习码不完整，请重新粘贴。')}
+  }
+  function decode(code){
+    let bytes;try{bytes=binary(code.trim().replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/'))}catch{}
+    if(bytes?.length!==32)throw Error('请粘贴完整的个人学习码。');
+    return {secret:hex(bytes.slice(0,16)),key:b64(bytes.slice(16))}
+  }
+  async function course(code){
+    let browser=localStorage.getItem('calc-v2-client');
+    if(!/^[a-f0-9]{32}$/.test(browser||'')){browser=hex(crypto.getRandomValues(new Uint8Array(16)));localStorage.setItem('calc-v2-client',browser)}
+    const name='gsq.pages.grant.v1:root';
+    const old=JSON.parse(sessionStorage.getItem(name)||'null');
+    if(!code&&old?.browser===browser&&old.until>Date.now())return {browser,grant:old.value};
+    if(!code)throw Error('请输入老师提供的课程口令。');
+    const x=await post('pages/connect',{browser,code});
+    sessionStorage.setItem(name,JSON.stringify({browser,until:Date.now()+1000*x.ttl-3000,value:x.grant}));
+    return {browser,grant:x.grant};
+  }
+  async function connect(code,create=false,courseCode=''){
+    if(current)throw Error('请先退出当前账号。');
+    const {secret,key}=decode(code);
+    const auth=create?await course(courseCode):{};
+    const row=await post(create?'learn/new':'learn/login',{...auth,secret,...(create?{data:await pack(key,{})}:{})});
+    const items=await unpack(key,row.data);
+    const s={session:row.session,id:row.id,key};
+    sessionStorage.setItem(sessionKey,JSON.stringify(s));current=s;
+    await accept(s,items,row.rev);
+    await sync();
+    window.dispatchEvent(new Event('study-scope-change'))
+  }
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  // A dirty key carries the remote value it was based on. Concurrent changes stay
+  // pending until the student chooses which version to keep.
+  async function accept(s,items,rev,sent={}){
+    let changed=false;
+    await mutate(namespace(s),state=>{
+      for(const [k,v] of Object.entries(state)){
+        if(v?.dirty&&sent[k]&&same(v,sent[k]))delete state[k];
+        else if(v?.dirty&&sent[k])v.base=items[k]||null;
+      }
+      for(const [k,v] of Object.entries(items)){
+        if(!state[k]?.dirty&&!same(state[k],v)){state[k]=v;changed=true}
+      }
+      state._rev=rev
+    });
+    if(changed&&s===current)window.dispatchEvent(new Event('study-scope-change'))
+  }
+  function indicator(message,error){
+    if(location.pathname.includes('/account/'))return;
+    let el=document.getElementById('study-indicator');
+    if(!el){
+      const btn=document.getElementById('settings');if(!btn)return;
+      el=document.createElement('a');el.id='study-indicator';el.href='/calculus-exercise-solutions/account/';
+      el.style.cssText='font-size:13px;display:inline-block;margin:0 5px;line-height:1.5;max-width:14em';
+      btn.after(el)
     }
-    return result;
+    el.style.color=error?'#9d4829':'#32685f';
+    el.textContent=error?'待同步 · 查看详情':message;el.title=message;
+    if(error&&message.includes('重新登录'))el.textContent='登录已到期 · 重新登录'
   }
-  function merge(a, b) {
-    const result = clean(a);
-    for (const [key, item] of Object.entries(clean(b))) {
-      if (!Object.hasOwn(result, key) || item.updatedAt > result[key].updatedAt) result[key] = item;
-    }
-    return result;
-  }
-  async function api(path, options = {}, session = current) {
-    if (!remoteAvailable || !navigator.onLine) throw new Error('当前离线，本机数据已保留');
-    const headers = { 'Content-Type': 'application/json' };
-    if (session) headers.Authorization = 'Bearer ' + session.token;
-    const res = await fetch(path, { ...options, headers, cache: 'no-store' });
-    let data = {}; try { data = await res.json(); } catch (_) {}
-    if (!res.ok) { const err = new Error(res.status === 409 ? '同步冲突' : (data.error || `请求失败 (${res.status})`)); err.status = res.status; err.data = data; throw err; }
-    return data;
-  }
-  function schedule() {
-    if (!current || !remoteAvailable) return;
-    clearTimeout(timer); timer = setTimeout(() => sync().catch(() => {}), 1000);
-  }
-  async function sync() {
-    if (syncing) return syncing;
-    const session = current;
-    if (!session) throw new Error('请先登录');
-    syncing = (async () => {
-      let remote = await api('/api/state', {}, session);
-      for (let attempt = 0; attempt < 5; attempt++) {
-        const local = await read(namespace(session));
-        const items = merge(remote.items, local);
-        try {
-          const saved = await api('/api/state', { method: 'PUT', body: JSON.stringify({ revision: remote.revision, items }) }, session);
-          await mutate(namespace(session), state => { for (const [k, v] of Object.entries(merge(items, state))) Object.defineProperty(state, k, { value: v, enumerable: true, configurable: true, writable: true }); });
-          message = '同步成功';
-          // A write during the request is retained locally and sent on the next pass.
-          if (JSON.stringify(clean(await read(namespace(session)))) !== JSON.stringify(clean(items))) schedule();
-          return saved;
-        } catch (err) {
-          if (err.status !== 409) throw err;
-          remote = err.data;
+  window.addEventListener('study-status',e=>indicator(e.detail.text,e.detail.error));
+  let again=false;
+  function schedule(){if(!current)return;clearTimeout(timer);timer=setTimeout(()=>sync().catch(()=>{}),400)}
+  async function sync(){
+    if(syncing){again=true;return syncing}
+    const s=current;if(!s)return;
+    syncing=(async()=>{
+      for(let i=0;i<4&&s===current;i++){
+        const state=await read(namespace(s)),local=select(state);
+        const row=await post('learn/read',{session:s.session,rev:state._rev});
+        if(current!==s)return;
+        const cloud=row.data?await unpack(s.key,row.data):null;
+        const items=cloud||Object.fromEntries(Object.entries(local).filter(([k,v])=>!v.dirty));
+        const sent={};let conflicts=0;
+        for(const [k,v] of Object.entries(local)){
+          if(!v.dirty)continue;
+          if(cloud&&!same(v.base||null,cloud[k]||null)){conflicts++;continue}
+          items[k]={value:v.value,updatedAt:v.updatedAt,deleted:v.deleted};sent[k]=v
         }
+        if(conflicts){status('两台设备都改过同一项，请选择要保留的版本。',true);window.dispatchEvent(new Event('study-conflict'));throw Error('有记录需要选择版本。')}
+        let rev=row.rev;
+        if(Object.keys(sent).length){
+          try{rev=(await post('learn/save',{session:s.session,rev,data:await pack(s.key,items)})).rev}
+          catch(e){if(e.status===409)continue;throw e}
+        }
+        if(current!==s)return;
+        await accept(s,items,rev,sent);
+        status('已同步 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}));
+        return
       }
-      throw new Error('同步冲突次数过多，请重试');
-    })();
-    try { return await syncing; } catch (err) { message = err.message; throw err; } finally { syncing = null; }
+      throw Error('请稍后再同步一次。')
+    })().catch(e=>{
+      status(e.message,true);
+      if(e.status===401&&s===current){sessionStorage.removeItem(sessionKey);current=null;window.dispatchEvent(new Event('study-scope-change'))}
+      throw e
+    }).finally(()=>{syncing=null;if(again){again=false;schedule()}});
+    return syncing
   }
-  async function authenticate(path, username, password) {
-    const data = await api(path, { method: 'POST', body: JSON.stringify({ username, password }) }, null);
-    if (typeof data.token !== 'string' || typeof data.username !== 'string') throw new Error('服务器返回的登录信息无效');
-    const session = { token: data.token, username: data.username };
-    const guest = await read('guest');
-    await mutate(namespace(session), state => { for (const [k, v] of Object.entries(merge(state, guest))) Object.defineProperty(state, k, { value: v, enumerable: true, configurable: true, writable: true }); });
-    current = session;
-    try { localStorage.setItem(authKey, JSON.stringify(session)); } catch (_) {}
-    window.dispatchEvent(new Event('study-scope-change'));
-    try { await sync(); window.dispatchEvent(new Event('study-scope-change')); } catch (_) { /* Account data remains local. */ }
-  }
-  function el(tag, attrs = {}, text = '') {
-    const node = document.createElement(tag);
-    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
-    if (text) node.textContent = text;
-    return node;
-  }
-  function open() {
-    const existing = document.getElementById('study-settings'); if (existing) { existing.focus(); return; }
-    const shade = el('div', { id: 'study-settings', role: 'dialog', 'aria-modal': 'true', 'aria-label': '学习状态设置', tabindex: '-1' });
-    shade.style.cssText = 'position:fixed;inset:0;background:#0008;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box';
-    const box = el('div'); box.style.cssText = 'background:white;color:#172b2c;border-radius:12px;padding:22px;max-width:460px;width:100%;max-height:90vh;overflow:auto;font:15px/1.6 sans-serif;box-shadow:0 8px 40px #0004'; shade.append(box);
-    function draw() {
-      box.replaceChildren();
-      const heading = el('h2', {}, '学习状态'); heading.style.cssText = 'margin:0;color:#166970'; box.append(heading);
-      box.append(el('p', {}, current ? `当前账户：${current.username}` : '当前为本机游客'));
-      box.append(el('p', {}, '学习记录自动保存在此浏览器。登录后会合并本机游客记录，并在联网时自动同步；也可手动同步。导出文件可用于备份或迁移。删除记录会同步到其他设备。'));
-      if (!remoteAvailable) box.append(el('p', {}, '当前以本地文件打开，仅支持本机保存及导入导出。'));
-      const status = el('p', { role: 'status' }, message); box.append(status);
-      const buttons = el('div'); buttons.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px'; box.append(buttons);
-      function button(label, fn) { const b = el('button', { type: 'button' }, label); b.style.cssText = 'background:#166970;color:white;border:0;border-radius:5px;padding:8px 12px;cursor:pointer'; b.onclick = fn; buttons.append(b); return b; }
-      function report(err) { message = err.message || String(err); status.textContent = message; }
-      if (!current && remoteAvailable) {
-        const user = el('input', { placeholder: '用户名', autocomplete: 'username', 'aria-label': '用户名' });
-        const pass = el('input', { placeholder: '密码', type: 'password', autocomplete: 'current-password', 'aria-label': '密码' });
-        for (const input of [user, pass]) { input.style.cssText = 'display:block;box-sizing:border-box;width:100%;padding:8px;margin:8px 0;border:1px solid #aaa;border-radius:4px'; box.insertBefore(input, buttons); }
-        for (const [label, path] of [['登录','/api/login'],['注册','/api/register']]) button(label, async () => { if (!user.value || !pass.value) return report(new Error('请输入用户名和密码')); try { await authenticate(path, user.value, pass.value); draw(); } catch (err) { report(err); } });
+  async function resolveConflict(local){
+    const s=current,row=await post('learn/read',{session:s.session}),remote=await unpack(s.key,row.data);
+    await mutate(namespace(s),state=>{
+      for(const [k,v] of Object.entries(select(state))){
+        if(!v.dirty||same(v.base||null,remote[k]||null))continue;
+        if(local)v.base=remote[k]||null;else if(remote[k])state[k]=remote[k];else delete state[k]
       }
-      if (current) {
-        button('立即同步', async () => { try { await sync(); window.dispatchEvent(new Event('study-scope-change')); status.textContent = message; } catch (err) { report(err); } });
-        button('退出登录', () => { clearTimeout(timer); current = null; try { localStorage.removeItem(authKey); } catch (_) {} message = '已切换到本机游客'; window.dispatchEvent(new Event('study-scope-change')); draw(); });
-      }
-      button('导出备份', async () => { try { const items = await read(namespace(current)); const blob = new Blob([JSON.stringify({ version: 1, items }, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const link = el('a', { href: url, download: 'study-backup.json' }); link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); } catch (err) { report(err); } });
-      const upload = el('input', { type: 'file', accept: 'application/json,.json', 'aria-label': '选择备份文件' }); upload.hidden = true; box.append(upload);
-      button('导入备份', () => upload.click());
-      upload.onchange = async () => { try { const parsed = JSON.parse(await upload.files[0].text()); if (!parsed || !parsed.items || typeof parsed.items !== 'object' || Array.isArray(parsed.items)) throw new Error('备份格式无效'); const imported = clean(parsed.items); if (Object.keys(imported).length !== Object.keys(parsed.items).length) throw new Error('备份记录格式无效'); await mutate(namespace(current), state => { for (const [k, v] of Object.entries(merge(state, imported))) Object.defineProperty(state, k, { value: v, enumerable: true, configurable: true, writable: true }); }); schedule(); message = '已按时间合并导入'; window.dispatchEvent(new Event('study-scope-change')); status.textContent = message; } catch (err) { report(err); } finally { upload.value = ''; } };
-      button('关闭', () => shade.remove());
-    }
-    shade.addEventListener('keydown', event => { if (event.key === 'Escape') shade.remove(); });
-    shade.addEventListener('click', event => { if (event.target === shade) shade.remove(); });
-    draw(); document.body.append(shade); shade.focus();
+      delete state._rev;
+    });
+    await sync();window.dispatchEvent(new Event('study-scope-change'))
   }
-  window.Study = {
-    async get(key) { const state = await read(namespace(current)); const item = state[String(key)]; return item && !item.deleted ? item.value : undefined; },
-    async set(key, value) {
-      key = String(key); const session = current; const deleted = value === undefined;
-      if (!deleted) { const encoded = JSON.stringify(value); if (encoded === undefined) throw new TypeError('值必须可 JSON 序列化'); value = JSON.parse(encoded); }
-      await mutate(namespace(session), state => { const previous = state[key]; Object.defineProperty(state, key, { value: { value: deleted ? null : value, updatedAt: Math.max(Date.now(), (previous?.updatedAt || 0) + 1), deleted }, enumerable: true, configurable: true, writable: true }); });
-      if (session && current === session) schedule();
+  const open=()=>{location.href='/calculus-exercise-solutions/account/'};
+  window.Study={
+    async get(key){const x=(await read(namespace(current)))[key];return x&&!x.deleted?x.value:undefined},
+    async entries(prefix=''){return Object.fromEntries(Object.entries(select(await read(namespace(current)))).filter(([k,v])=>k.startsWith(prefix)&&!v.deleted).map(([k,v])=>[k,v.value]))},
+    async set(k,value){
+      if(!supported(k))throw Error('未知学习记录');
+      const s=current;
+      await mutate(namespace(s),state=>{
+        const old=state[k],deleted=value===undefined;
+        const v={value:deleted?null:structuredClone(value),deleted,updatedAt:Math.max(Date.now(),(old?.updatedAt||0)+1)};
+        if(s){v.dirty=true;v.base=old?.dirty?old.base:(old||null)}
+        state[k]=v;
+      });
+      schedule()
     },
-    async entries(prefix = "") { const state = await read(namespace(current)); const result = Object.create(null); for (const [key, item] of Object.entries(state)) if (key.startsWith(String(prefix)) && item && !item.deleted) result[key] = item.value; return result; },
-    open, sync
+    async importGuest(){
+      const s=current,g=select(await read('guest'));if(!s)return;
+      await mutate(namespace(s),x=>{for(const [k,v] of Object.entries(g))if(!x[k]&&!v.deleted)x[k]={...v,dirty:true,base:null}});
+      await sync()
+    },
+    async logout(){
+      const s=current;if(!s)return;
+      if(Object.values(select(await read(namespace(s)))).some(x=>x.dirty))await sync();
+      await post('learn/logout',{session:s.session});
+      current=null;sessionStorage.removeItem(sessionKey);
+      await mutate(namespace(s),x=>{for(const k of Object.keys(x))if(!x[k]?.dirty)delete x[k]});
+      window.dispatchEvent(new Event('study-scope-change'))
+    },
+    async exportLocal(){return {version:1,items:Object.fromEntries(Object.entries(await this.entries()).filter(([k,v])=>v!=null&&!(k.startsWith("weak:")&&v===false))) }},
+    id:()=>current?.id?.slice(0,8),open,sync,connect,resolveConflict,
+    generate:()=>b64(crypto.getRandomValues(new Uint8Array(32))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
   };
-  window.addEventListener('online', () => { if (current) schedule(); });
-  if (current && remoteAvailable) schedule();
+  window.addEventListener('online',schedule);
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
+  setInterval(()=>{if(!document.hidden)schedule()},45000);
+  if(current)schedule();
 })();
-
-

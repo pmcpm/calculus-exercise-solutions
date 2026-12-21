@@ -1,0 +1,12 @@
+.rating-dialog{width:min(390px,94vw);border:1px solid #cedfdd;background:white;color:#173936;border-radius:16px;padding:20px;box-shadow:0 12px 45px #05252124;font:15px/1.6 system-ui;max-height:90dvh}
+.rating-dialog::backdrop{background:#16393955}
+.rating-dialog strong{font-size:18px}
+.rating-dialog .ratings{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.rating-dialog .ratings label{display:flex;align-items:center;gap:.4rem;min-height:44px;padding:8px;border:1px solid #d1dfdf;border-radius:8px;cursor:pointer}
+.rating-dialog .ratings label:has(:checked){background:#e6f5f1;border-color:#237471}
+.rating-dialog input{width:16px;height:16px;accent-color:#1c6c65}
+.rating-dialog textarea{display:block;width:100%;min-height:82px;margin:5px 0;padding:8px;border-radius:8px;border:1px solid #b9ceca;font:inherit;resize:vertical}
+.rating-dialog small{color:#57716f}
+.rating-dialog footer{display:flex;gap:12px;justify-content:end}
+.rating-dialog button{border:1px solid #c5d8d2;padding:9px 14px;border-radius:8px;background:#fff;color:#175754;min-height:42px}
+.rating-dialog button[type=submit]{color:white;background:#126760}

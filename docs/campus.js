@@ -1,0 +1,21 @@
+(() => {
+ const nav=document.querySelector('.top-inner nav');
+ if(!nav||nav.querySelector('.fold'))return;
+ const learn=document.createElement('a');
+ learn.href='account/';learn.textContent='我的学习';learn.className='learn';
+ const fold=document.createElement('button');fold.type='button';fold.className='fold';
+ fold.setAttribute('aria-expanded','false');fold.setAttribute('aria-controls','reading-links');
+ fold.innerHTML='更多<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const group=document.createElement('div');group.id='reading-links';
+ const meta=document.createElement('div');meta.className='reader-meta';
+ const version=nav.querySelector('.version'),github=nav.querySelector('.github-link');
+ if(version)meta.append(version);if(github)meta.append(github);
+ group.append(...nav.querySelectorAll('a'),learn,meta);
+ nav.replaceChildren(fold,group);
+ const show=on=>fold.setAttribute('aria-expanded',String(on));
+ fold.addEventListener('click',()=>show(fold.getAttribute('aria-expanded')!=='true'));
+ document.addEventListener('click',e=>{if(!nav.contains(e.target)||e.target.closest('a'))show(false)},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fold.getAttribute('aria-expanded')==='true'){show(false);fold.focus()}});
+ nav.addEventListener('focusout',e=>{if(e.relatedTarget&&!nav.contains(e.relatedTarget))show(false)});
+ matchMedia('(max-width:740px)').addEventListener('change',()=>show(false));
+})();

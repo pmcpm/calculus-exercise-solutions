@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的学习 · 高等数学习题全解</title>
+<link rel="stylesheet" href="../learning.css">
+<script defer src="../kg/local/stage2/state.js?v=study3"></script><script defer src="account.js"></script>
+</head><body>
+<header><div><a href="../"><b>∫</b>高等数学习题全解</a><a href="../">返回教材</a></div></header>
+<main><p class="tag" id="identity">本机学习</p>
+<h1>我的学习</h1>
+<p id="intro">登录后，错题、掌握进度、选题篮和练习卷会自动同步。对话留在本机。</p>
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="guest" class="grid">
+<section><h2>已有学习码</h2><p>换设备时，用同一个学习码登录。</p>
+<form id="login"><label for="code">个人学习码</label><input id="code" type="password" autocomplete="off" placeholder="粘贴学习码" required>
+<button class="primary">登录并同步</button></form></section>
+<section><h2>第一次使用</h2><p>用老师提供的课程口令创建个人账号。</p>
+<form id="create"><label for="course">课程口令</label><input id="course" type="password" placeholder="输入课程口令" autocomplete="off" required>
+<button class="primary">创建学习账号</button></form></section></div>
+<section id="save" hidden><h2>保存你的学习码</h2>
+<p>换设备登录需要这串码。请单独保存，仅供自己使用。</p>
+<input id="mine" readonly aria-label="新学习码"><div class="actions"><button id="copy">复制学习码</button><button id="download">保存到文件</button><button class="primary" id="done">已保存，继续</button></div></section>
+<div id="profile" class="grid" hidden>
+<section><h2>学习进度</h2><p id="summary"></p><div class="actions"><a class="go" href="../kg/local/stage2/exam.html">继续练习</a><a href="../kg/local/stage2/index.html">查找题目</a></div></section>
+<section><h2>账号与同步</h2><p>修改后自动保存。登录在当前标签页有效，最长 8 小时。</p>
+<div class="actions"><button id="now" class="primary">立即同步</button><button id="logout">退出登录</button></div>
+<div class="card-note" id="conflict" hidden>两台设备修改了同一项。仅对冲突项选择保留的版本。<div class="actions"><button id="remote">保留云端</button><button id="local">保留本机</button></div></div>
+</section></div>
+<section><h2>本机记录</h2><p id="visitors">未登录时的学习记录保存在这个浏览器中。</p>
+<div class="actions"><button id="merge" hidden>将本机记录补入账号</button><button id="export" hidden>导出账号备份</button>
+<a href="../backup/">本机备份与导入 →</a></div></section>
+<p style="margin-top:24px"><a href="../">← 返回教材</a></p>
+</main></body></html>
