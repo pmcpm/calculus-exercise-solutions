@@ -5,6 +5,12 @@
 .knowledge-block{margin:.67rem 0 0;padding:.55rem 0 .2rem;border-top:1px solid var(--k-rule)}
 .knowledge-text{font-family:var(--serif,"Noto Serif CJK SC","Songti SC","SimSun",serif);white-space:pre-line;font-size:.94rem;line-height:1.72;overflow-wrap:anywhere;min-width:0}
 .knowledge-text .kg-formula-block,.knowledge-text mjx-container[display=true]{max-width:100%;overflow:auto;overscroll-behavior-inline:contain}
+.knowledge-text .kg-formula.knowledge-split{display:block;text-align:left;margin:.25em 0}
+.knowledge-text .knowledge-split mjx-math{line-height:0!important}
+.knowledge-text .knowledge-split .knowledge-break+*{margin-top:.65em!important}
+.knowledge-text .knowledge-stop{display:inline-block;line-height:1}
+.knowledge-text .kg-formula.knowledge-scroll{display:block;overflow-x:auto;overscroll-behavior-inline:contain}
+.knowledge-text mjx-assistive-mml{width:1px!important;height:1px!important}
 .knowledge-sources{display:flex;flex-wrap:wrap;gap:.25rem .32rem;align-items:center;margin:.37rem 0 0;min-width:0}
 .knowledge-ref{font-size:.74rem;line-height:1.35;padding:.24rem .42rem;border:1px solid var(--k-rule);border-radius:5px;max-width:100%;white-space:normal;overflow-wrap:anywhere;color:var(--k-accent);text-underline-offset:.16em;text-decoration:underline}
 .knowledge-ref:is(:hover,:focus-visible){background:var(--k-tint)}

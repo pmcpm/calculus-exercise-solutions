@@ -36,6 +36,58 @@ function canonicalData(o){
  const p=window.GSQKnowledgeData;
  return p&&p.graph_version===o.version&&p.nodes&&Object.hasOwn(p.nodes,o.id)&&p.nodes[o.id]?.id===o.id?p.nodes[o.id]:null;
 }
+// Keep the original TeX and accessible MathML. Break only the visual equation.
+function fitEquation(formula,width){
+ const math=formula.querySelector('mjx-math');
+ if(!math)return;
+ math.querySelector('br.knowledge-break')?.remove();
+ const mark=math.querySelector('.knowledge-stop');
+ if(mark){formula.after(mark.firstChild);mark.remove()}
+ formula.classList.remove('knowledge-split','knowledge-scroll');
+ if(math.classList.contains('knowledge-scaled')){
+  math.classList.remove('knowledge-scaled');
+  math.style.removeProperty('font-size')
+ }
+ const tail=formula.nextSibling;
+ const stop=tail?.nodeType===3&&/^[。；，]/.test(tail.data);
+ const padding=stop?parseFloat(getComputedStyle(formula).fontSize):0;
+ if(math.offsetWidth+padding<=width-1)return;
+ const equal=math.querySelector(':scope > mjx-mo > .mjx-c3D')?.parentElement;
+ if(equal){
+  equal.before(node('br',null,'knowledge-break'));
+  formula.classList.add('knowledge-split');
+  // A sentence-ending mark belongs with the last line, not the next paragraph.
+  if(stop){
+   if(tail.length>1)tail.splitText(1);
+   const end=node('span',null,'knowledge-stop');
+   end.append(tail);math.append(end)
+  }
+ }
+ if(math.offsetWidth>width-1){
+  math.classList.add('knowledge-scaled');
+  math.style.fontSize=Math.max(.86,(width-2)/math.offsetWidth)+'em';
+  if(math.offsetWidth>width)formula.classList.add('knowledge-scroll')
+ }
+}
+async function layoutEquations(section){
+ if(!window.KGMath)return;
+ await KGMath.queue(section);
+ if(document.fonts)await document.fonts.ready;
+ if(!section.isConnected)return;
+ for(const text of section.querySelectorAll('.knowledge-text')){
+  const equations=text.querySelectorAll('.kg-formula:not(.kg-formula-block)');
+  if(!equations.length)continue;
+  let lastWidth=0;
+  function layout(){
+   const width=text.clientWidth;
+   if(!width||width===lastWidth)return;
+   lastWidth=width;
+   equations.forEach(f=>fitEquation(f,width))
+  }
+  layout();
+  if(window.ResizeObserver)new ResizeObserver(layout).observe(text)
+ }
+}
 function render(host,o){
  if(!host||!o?.node||typeof o.id!=='string')return null;
  const packet=canonicalData(o),refs=anchors({...o,packet});
@@ -75,6 +127,7 @@ function render(host,o){
  const exams=window.GSQExamTopics?.render(o.id,!!o.original);if(exams)section.append(exams);
  if(o.compact)section.classList.add('knowledge-compact');
  host.replaceChildren(section);
+ layoutEquations(section);
  return section;
 }
 function viewport(plot,bar){
