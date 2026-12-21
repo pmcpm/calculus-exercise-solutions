@@ -131,10 +131,15 @@
     if(error&&message.includes('重新登录'))el.textContent='登录已到期 · 重新登录'
   }
   window.addEventListener('study-status',e=>indicator(e.detail.text,e.detail.error));
-  let again=false;
+  let queued=null;
   function schedule(){if(!current)return;clearTimeout(timer);timer=setTimeout(()=>sync().catch(()=>{}),400)}
   async function sync(){
-    if(syncing){again=true;return syncing}
+    if(syncing){
+      const pending=syncing;
+      if(!queued)queued=pending.then(()=>{queued=null;return sync()},error=>{queued=null;throw error});
+      return queued
+    }
+    clearTimeout(timer);
     const s=current;if(!s)return;
     syncing=(async()=>{
       for(let i=0;i<4&&s===current;i++){
@@ -165,7 +170,7 @@
       status(e.message,true);
       if(e.status===401&&s===current){sessionStorage.removeItem(sessionKey);current=null;window.dispatchEvent(new Event('study-scope-change'))}
       throw e
-    }).finally(()=>{syncing=null;if(again){again=false;schedule()}});
+    }).finally(()=>{syncing=null});
     return syncing
   }
   async function resolveConflict(local){
