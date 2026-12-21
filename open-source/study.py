@@ -69,6 +69,15 @@ class Study:
                     rows=db.execute("SELECT kind,mode,note FROM feedback WHERE day=? ORDER BY rowid DESC LIMIT 50",(day,)).fetchall()
                     d['feedback']=dict(total=n,good=g or 0,members=db.execute('select count(*) from profiles').fetchone()[0],latest=[dict(kind=k,mode=m,note=t) for k,m,t in rows])
             return d
+        if path in ('quality-list','quality-get','quality-delete'):
+            import quality_log
+            require(quality_log.store is not None,503)
+            if path=='quality-list':return quality_log.store.list(b)
+            require(isinstance(b,dict) and set(b)=={'id'},422)
+            if path=='quality-delete':return {'deleted':quality_log.store.delete(b['id'])}
+            row=quality_log.store.get(b['id'])
+            require(row is not None,404)
+            return row
         if path=='policy':return dict(revision=l.configure(b['revision'],b['policy']))
         if path=='reconcile':
             l.reconcile(b['revision'],b['id'],b['amount'])

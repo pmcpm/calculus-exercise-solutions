@@ -36,12 +36,12 @@ class Links:
             code='PG-'+secrets.token_urlsafe(20)
             self.codes[code]=(now+self.ttl_code,None)
             return code
-    def grant(self,browser):
+    def grant(self,browser,quality_notice=False):
         with self.lock:
             now=self.clock();self._prune(self.grants,now)
             if len(self.grants)>=self.capacity:deny(429,'provider_rate_limited')
             grant=secrets.token_urlsafe(32)
-            self.grants[grant]=(now+self.ttl_grant,browser)
+            self.grants[grant]=(now+self.ttl_grant,browser,quality_notice is True)
             return grant
     def exchange(self,code,browser):
         if not isinstance(code,str) or not re.fullmatch(r'PG-[A-Za-z0-9_-]{27}',code):deny(401,'access_denied')
@@ -61,6 +61,11 @@ class Links:
             if not row or row[1]!=browser:deny(401,'access_denied')
         # Separates old same-origin sessions from different front ends.
         return 'pages:'+browser
+    def notified(self,grant,browser):
+        self.identify(grant,browser)
+        with self.lock:
+            row=self.grants.get(grant)
+            return bool(row and len(row)==3 and row[2] is True)
     def revoke(self,grant,browser):
         self.identify(grant,browser)
         with self.lock:self.grants.pop(grant,None)
@@ -124,7 +129,8 @@ def install(app,*,original_auth,enabled,reserve,studio_origin=STUDIO_ORIGIN,page
         uid=obj.get('browser')
         if not isinstance(uid,str) or not BROWSER.fullmatch(uid):deny(401,'access_denied')
         if action=='connect':
-            if set(obj)!={'code','browser'}:deny(422,'request_schema')
+            if set(obj)-{'code','browser','quality_notice'} or not {'code','browser'}<=set(obj):deny(422,'request_schema')
+            if 'quality_notice' in obj and obj['quality_notice']!='quality-v1':deny(422,'request_schema')
             if not callable(check_course):deny(503,'disabled')
             # Shared class code is used by this one call only; never log, persist or echo.
             candidate=obj.pop('code')
@@ -133,7 +139,7 @@ def install(app,*,original_auth,enabled,reserve,studio_origin=STUDIO_ORIGIN,page
                 login_guard.verify(uid,candidate,check_course)
             finally:
                 candidate=None
-            return JSONResponse({'grant':links.grant(uid),'ttl':links.ttl_grant},headers=NO_STORE)
+            return JSONResponse({'grant':links.grant(uid,obj.get('quality_notice')=='quality-v1'),'ttl':links.ttl_grant},headers=NO_STORE)
         if action=='exchange':
             if set(obj)!={'code','browser'}:deny(422,'request_schema')
             return JSONResponse({'grant':links.exchange(obj.get('code'),uid),'ttl':links.ttl_grant},headers=NO_STORE)
@@ -142,6 +148,7 @@ def install(app,*,original_auth,enabled,reserve,studio_origin=STUDIO_ORIGIN,page
             return JSONResponse({'ok':True},headers=NO_STORE)
         if set(obj)-{'grant','browser','request','last_seq','study_session'}:deny(422,'request_schema')
         req.state.pages_course_id=links.identify(obj.get('grant'),uid)
+        req.state.quality_notice=links.notified(obj.get('grant'),uid)
         if 'study_session' in obj:
             # Use only the verified short-lived session, never an account ID from the client.
             study=app.state.study

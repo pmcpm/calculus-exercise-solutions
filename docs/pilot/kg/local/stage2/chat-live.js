@@ -20,12 +20,12 @@ function pagesForget(){pagesGrant='';pagesUntil=0;try{sessionStorage.removeItem(
 function pagesRemember(grant,ttl){
  if(typeof grant!=='string'||!pagesGrantRE.test(grant)||!Number.isInteger(ttl)||ttl<10||ttl>7200)return false;
  pagesGrant=grant;pagesUntil=Date.now()+ttl*1000-3000;
- try{sessionStorage.setItem(pagesGrantKey,JSON.stringify({browser:browserId,until:pagesUntil,value:grant}))}catch{}
+ try{sessionStorage.setItem(pagesGrantKey,JSON.stringify({browser:browserId,until:pagesUntil,value:grant,quality_notice:'quality-v1'}))}catch{}
  pagesPaint();return true
 }
 try{
  const x=JSON.parse(sessionStorage.getItem(pagesGrantKey)||'null');
- if(x&&x.browser===browserId&&typeof x.value==='string'&&pagesGrantRE.test(x.value)&&Number.isFinite(x.until)&&x.until>Date.now()&&x.until<Date.now()+7200*1000){pagesGrant=x.value;pagesUntil=x.until}
+ if(x&&x.quality_notice==='quality-v1'&&x.browser===browserId&&typeof x.value==='string'&&pagesGrantRE.test(x.value)&&Number.isFinite(x.until)&&x.until>Date.now()&&x.until<Date.now()+7200*1000){pagesGrant=x.value;pagesUntil=x.until}
  else if(x)pagesForget()
 }catch{pagesForget()}
 const pagesReply=(status,code)=>new Response(JSON.stringify({detail:{code}}),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
@@ -36,7 +36,7 @@ function pagesConnect(signal){
  if(signal?.aborted)return Promise.reject(new DOMException('Aborted','AbortError'));
  const d=document.createElement('dialog');d.className='pages-connect';d.id='pages-connect-dialog';d.setAttribute('aria-labelledby','pages-connect-title');
  // No link or form action. Never give the password field a name or let it reach a default submission.
- d.innerHTML='<form autocomplete="off" novalidate><span class="pc-kicker">教材问答</span><h2 id="pages-connect-title">连接课堂问答</h2><p>输入老师发给本班的课程口令，就能在这里继续问。</p><label for="pc-code">课程口令</label><input id="pc-code" type="password" maxlength="128" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="pc-note" required><small id="pc-note">请勿输入个人账号、GitHub 或魔搭账号的密码。本页不会保存课程口令。</small><div class="pc-msg" role="status" aria-live="polite"></div><div class="pc-actions"><button type="button" data-cancel>取消</button><button type="submit" class="pc-submit">连接</button></div></form>';
+ d.innerHTML='<form autocomplete="off" novalidate><span class="pc-kicker">教材问答</span><h2 id="pages-connect-title">连接课堂问答</h2><p>输入老师发给本班的课程口令，就能在这里继续问。</p><label for="pc-code">课程口令</label><input id="pc-code" type="password" maxlength="128" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="pc-note" required><small id="pc-note">请勿输入个人账号、GitHub 或魔搭账号的密码。本页不会保存课程口令。</small><small style="display:block;margin-top:5px;font-size:12px;line-height:1.45;color:inherit;opacity:.82">问答内容会用于质量改进（脱敏后由管理员查看，最多保存30天）。请勿填写个人敏感信息。</small><div class="pc-msg" role="status" aria-live="polite"></div><div class="pc-actions"><button type="button" data-cancel>取消</button><button type="submit" class="pc-submit">连接</button></div></form>';
  const form=d.querySelector('form'),input=d.querySelector('input'),msg=d.querySelector('.pc-msg'),submit=d.querySelector('.pc-submit');
  const ctrl=new AbortController();let sending=false,done=false;
  const job=new Promise((resolve,reject)=>{
@@ -53,7 +53,7 @@ function pagesConnect(signal){
    sending=true;submit.disabled=true;msg.textContent='正在连接课堂…';
    try{
     // JSON is made synchronously for this one request only. No retained code variable, logging, storage or retry.
-    let pending;try{pending=pagesPost('connect',{browser:browserId,code:input.value},ctrl.signal)}finally{input.value=''}
+    let pending;try{pending=pagesPost('connect',{browser:browserId,code:input.value,quality_notice:'quality-v1'},ctrl.signal)}finally{input.value=''}
     const r=await pending;if(done)return;
     if(!r.ok){msg.textContent=r.status===401?'课程口令不正确，请重新输入。':r.status===403?'当前页面不能连接课堂，请从教材正式入口打开。':r.status===429?'尝试次数较多，请稍后再试。':'暂时连不上课堂，请稍后重试。';return}
     const x=await r.json();if(done)return;

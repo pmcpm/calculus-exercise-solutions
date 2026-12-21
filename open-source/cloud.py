@@ -50,6 +50,8 @@ import usage_runtime as _p1
 from usage_admin import install as _p1_install_admin
 _p1_store=_p1.setup(STATE,LIMIT,is_durable=STATE.parent==Path('/mnt/workspace'))
 if _p1_store is not None and _p1.durable:_p1_store.classroom()
+import quality_log
+quality_log.setup(STATE,_p1_store if _p1.durable else None)
 Metered=_p1.metered(ApinebulaProvider,ProviderError)
 
 def _matches_shared_course(candidate):
@@ -67,6 +69,7 @@ def authorize(req:Request):
         raise HTTPException(429,{'code':'provider_rate_limited'})
     if ENABLED and not _matches_shared_course(unquote(req.headers.get('x-study-code',''))):
         raise HTTPException(401,{'code':'access_denied'})
+    req.state.quality_notice=bool(ENABLED and req.headers.get('x-quality-notice')=='quality-v1')
     return token
 
 from pages_link import authorized_browser, install as enable_pages

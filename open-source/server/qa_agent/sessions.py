@@ -160,6 +160,8 @@ class SessionRegistry:
                 raise
 
     def _run(self,key,a,q):
+        import quality_log
+        trace_id=quality_log.begin(q)
         event=None
         try:
             past=self.history.verify(q)
@@ -179,6 +181,7 @@ class SessionRegistry:
         except Exception:
             event={"event":"error","detail":{"code":"local_error","message":"本机没有完成这次问答。"}}
         finally:
+            quality_log.end(trace_id,event or {"event":"error","detail":{"code":"local_error"}})
             if self.journal and event:self.journal.record(q,event)
             self.maximum.release()
             a.job.emit(event or {"event":"error","detail":{"code":"local_error","message":"本机问答中断。"}})

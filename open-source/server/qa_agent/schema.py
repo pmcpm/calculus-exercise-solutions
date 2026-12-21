@@ -60,6 +60,7 @@ class QAAsk(BaseModel):
     history:list[dict]=Field(default_factory=list,max_length=6)
     request_kind:Literal["natural","location","statistics"]="natural"
     verify:bool=False
+    quality_opt_in:bool=Field(default=False,strict=True)
     debug_evidence:bool=False
     model_budget:int=Field(default=4,ge=0,le=4)
 

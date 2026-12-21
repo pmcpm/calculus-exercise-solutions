@@ -11,7 +11,7 @@ function unlock(){
  return new Promise(resolve=>{
   const d=document.createElement('dialog');
   d.style.cssText='color:#153f43;background:#fff;border:1px solid #abc8c8;border-radius:14px;padding:22px;width:min(82vw,310px);box-sizing:border-box';
-  d.innerHTML='<form method="dialog"><strong style="font-size:18px">开启智能问答</strong><p style="line-height:1.6;font-size:14px">请输入课程问答口令。问题与相关材料将交由模型处理，请勿填写个人信息。</p><input type="password" required maxlength="256" autocomplete="off" aria-label="课程问答口令" placeholder="课程问答口令" style="width:100%;padding:10px;box-sizing:border-box;border-radius:7px;border:1px solid #8cb5b5"><div style="display:flex;justify-content:flex-end;gap:12px;margin-top:16px"><button type="submit" formnovalidate value="cancel" style="background:none;border:0;color:#456">取消</button><button value="ok" style="background:#176c69;color:white;border:0;padding:8px 16px;border-radius:7px">继续</button></div></form>';
+  d.innerHTML='<form method="dialog"><strong style="font-size:18px">开启智能问答</strong><p style="line-height:1.6;font-size:14px">请输入课程问答口令。问题与相关材料将交由模型处理，请勿填写个人信息。</p><input type="password" required maxlength="256" autocomplete="off" aria-label="课程问答口令" placeholder="课程问答口令" style="width:100%;padding:10px;box-sizing:border-box;border-radius:7px;border:1px solid #8cb5b5"><small style="display:block;margin-top:5px;font-size:12px;line-height:1.45">问答内容会用于质量改进（脱敏后由管理员查看，最多保存30天）。请勿填写个人敏感信息。</small><div style="display:flex;justify-content:flex-end;gap:12px;margin-top:16px"><button type="submit" formnovalidate value="cancel" style="background:none;border:0;color:#456">取消</button><button value="ok" style="background:#176c69;color:white;border:0;padding:8px 16px;border-radius:7px">继续</button></div></form>';
   const input=d.querySelector('input');
   input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(input.value)d.close('ok')}});
   d.addEventListener('close',()=>{const value=d.returnValue==='ok'?input.value.trim():''; d.remove();resolve(value)},{once:true});
@@ -23,7 +23,7 @@ async function cloudFetch(url,opts){
   if(needCode&&!accessCode)accessCode=await unlock();
   if(needCode&&!accessCode)return new Response(JSON.stringify({detail:{code:'access_cancel'}}),{status:401});
   opts.headers['X-Study-Browser']=browserId;
-  if(accessCode)opts.headers['X-Study-Code']=encodeURIComponent(accessCode);
+  if(accessCode){opts.headers['X-Study-Code']=encodeURIComponent(accessCode);opts.headers['X-Quality-Notice']='quality-v1';}
  }
  const res=await fetch(url,opts);
  if(res.status===401){accessCode='';needCode=true}

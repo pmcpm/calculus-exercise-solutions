@@ -97,6 +97,8 @@ def create_app(*,authorize,root=ROOT,corpus=None,model=_UNSET,state_dir=_UNSET,l
                "selection_spans_supported":True,"selection_span_max_chars":SPAN_MAX,"selection_total_max_chars":SELECTION_MAX,
                "source_groups_supported":True,"explicit_body_supported":True,"exam_frequency_supported":True,
                "chapter_review_supported":True,"graph_review_supported":True,"active_requests":0}
+        import quality_log
+        response["quality_log_available"]=quality_log.store is not None
         if sessions.cache_info().currsize:response["active_requests"]=sessions().active_count()
         try:
             lib,gen,_=dependencies()
@@ -111,6 +113,8 @@ def create_app(*,authorize,root=ROOT,corpus=None,model=_UNSET,state_dir=_UNSET,l
 
     def begin(q,req):
         token=authorize(req)
+        # Only notice from the authenticated connection authorizes quality recording.
+        q.quality_opt_in=getattr(req.state,'quality_notice',False) is True
         from usage_runtime import bind
         bind(req,token,q)
         if q.conversation_id:

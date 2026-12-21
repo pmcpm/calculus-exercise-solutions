@@ -92,8 +92,8 @@
     const old=JSON.parse(sessionStorage.getItem(name)||'null');
     if(!code&&old?.browser===browser&&old.until>Date.now())return {browser,grant:old.value};
     if(!code)throw Error('请输入老师提供的课程口令。');
-    const x=await post('pages/connect',{browser,code});
-    sessionStorage.setItem(name,JSON.stringify({browser,until:Date.now()+1000*x.ttl-3000,value:x.grant}));
+    const x=await post('pages/connect',{browser,code,quality_notice:'quality-v1'});
+    sessionStorage.setItem(name,JSON.stringify({browser,until:Date.now()+1000*x.ttl-3000,value:x.grant,quality_notice:'quality-v1'}));
     return {browser,grant:x.grant};
   }
   async function connect(code,create=false,courseCode=''){
