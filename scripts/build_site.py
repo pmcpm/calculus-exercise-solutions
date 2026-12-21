@@ -866,8 +866,10 @@ def build(pdf: Path, *, local_study: bool = False) -> None:
         if not local_study:
             html = annotate(Path(name).stem, html, public_index, {}, original=True)
             html = html.replace('data-study-base="../kg/local/stage2/"', 'data-study-base="kg/local/stage2/"')
+            for asset in ("study-dock.css", "study-dock.js"):
+                html = html.replace(f'"{asset}"', f'"{asset}?v=learn5"')
             html = html.replace("</head>", '<link rel="stylesheet" href="/calculus-exercise-solutions/pdf-view/pdf-view.css">'
-                 '<script defer src="/calculus-exercise-solutions/pdf-view/pdf-view.js"></script>'
+                 '<script defer src="/calculus-exercise-solutions/pdf-view/pdf-view.js?v=learn5"></script>'
                  '<link rel="stylesheet" href="campus.css"><script defer src="campus.js"></script></head>')
         write(SITE / name, html)
 

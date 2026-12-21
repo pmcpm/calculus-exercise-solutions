@@ -10,3 +10,10 @@
 .rating-dialog footer{display:flex;gap:12px;justify-content:end}
 .rating-dialog button{border:1px solid #c5d8d2;padding:9px 14px;border-radius:8px;background:#fff;color:#175754;min-height:42px}
 .rating-dialog button[type=submit]{color:white;background:#126760}
+
+.chat-header nav a:last-child{margin-left:auto;font-weight:600}
+@media(max-width:720px){
+ .chat-header nav{display:flex;width:100%;gap:6px;justify-content:space-between;margin:0}
+ .chat-header nav a{white-space:nowrap;padding:4px 0;font-size:clamp(12px,3.4vw,14px)}
+ .chat-header nav a:last-child{margin-left:0}
+}

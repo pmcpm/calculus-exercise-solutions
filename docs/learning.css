@@ -35,3 +35,22 @@ label{font-size:.95rem;font-weight:600}
 input[type=checkbox]{display:inline;width:auto;margin:0 .4rem 0 0;min-height:auto}
 @media(max-width:680px){.grid{grid-template-columns:1fr;gap:14px;margin:18px 0}body{font-size:15px}header>div{font-size:14px;gap:6px}input,select{font-size:16px}header b{width:25px;height:26px}.actions{gap:8px}.go{padding:.58rem .72rem}}
 @media(max-width:365px){.line{gap:4px}header b{display:none}section{padding:14px}.go{padding:.6rem .52rem}}
+
+#chats{margin-bottom:18px;scroll-margin-top:14px}
+#chats h2{margin:0}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;padding:7px 0}
+.switch input{position:absolute;opacity:0;width:1px}
+.switch span{display:block;position:relative;width:41px;height:24px;border-radius:14px;background:#95a8a8}
+.switch span:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;background:white;border-radius:50%;transition:transform .15s ease}
+.switch input:checked+span{background:#106d6c}
+.switch input:checked+span:after{transform:translateX(17px)}
+.switch input:focus-visible+span{outline:3px solid #4eacab;outline-offset:3px}
+#choices label{display:block;margin:10px 0;overflow-wrap:anywhere}
+#transcripts{margin-top:15px;overflow-wrap:anywhere}
+#transcripts details{border-top:1px solid #deebe8}
+#transcripts summary{padding:14px 0;color:#14585b}
+#transcripts small{font-weight:400}
+#transcripts .asked{background:#edf6f3;color:#154b47;border-radius:10px;padding:12px 16px;font-weight:600}
+#transcripts .replied,#transcripts .asked{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+#transcripts .replied{line-height:1.9;margin:14px 3px 20px}
+#transcripts button{font-size:14px;margin:0 0 16px}

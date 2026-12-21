@@ -36,7 +36,7 @@ function pagesConnect(signal){
  if(signal?.aborted)return Promise.reject(new DOMException('Aborted','AbortError'));
  const d=document.createElement('dialog');d.className='pages-connect';d.id='pages-connect-dialog';d.setAttribute('aria-labelledby','pages-connect-title');
  // No link or form action. Never give the password field a name or let it reach a default submission.
- d.innerHTML='<form autocomplete="off" novalidate><span class="pc-kicker">教材问答</span><h2 id="pages-connect-title">连接课堂问答</h2><p>输入老师发给本班的课程口令，就能在这里继续问。</p><label for="pc-code">课程口令</label><input id="pc-code" type="password" maxlength="128" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="pc-note" required><small id="pc-note">请勿输入个人账号、GitHub 或魔搭账号的密码。本页不会保存课程口令。</small><div class="pc-msg" role="status" aria-live="polite"></div><div class="pc-actions"><button type="button" data-cancel>取消</button><button type="submit" class="pc-submit">连接</button></div></form>';
+ d.innerHTML='<form autocomplete="off" novalidate><span class="pc-kicker">教材问答</span><h2 id="pages-connect-title">连接课堂问答</h2><p>输入老师发给本班的课程口令，就能在这里继续问。</p><label for="pc-code">课程口令</label><input id="pc-code" type="password" maxlength="128" autocomplete="off" spellcheck="false" autocapitalize="none" required><div class="pc-msg" role="status" aria-live="polite"></div><div class="pc-actions"><button type="button" data-cancel>取消</button><button type="submit" class="pc-submit">连接</button></div></form>';
  const form=d.querySelector('form'),input=d.querySelector('input'),msg=d.querySelector('.pc-msg'),submit=d.querySelector('.pc-submit');
  const ctrl=new AbortController();let sending=false,done=false;
  const job=new Promise((resolve,reject)=>{

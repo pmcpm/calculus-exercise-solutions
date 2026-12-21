@@ -9,7 +9,7 @@ function dec(s){try{return decodeURIComponent(s||'')}catch{return ''}}
 function el(t,attrs={},s){const e=document.createElement(t);for(const [k,v] of Object.entries(attrs))if(v!=null)e.setAttribute(k,v);if(s)e.textContent=s;return e}
 function btn(s,fn,attrs={}){const e=el('button',{type:'button',...attrs},s);e.addEventListener('click',fn);return e}
 function a(s,href){return el('a',{href},s)}
-const style=original?new URL('study-dock.css',loc).href:url('reader-stage.css');
+const style=original?new URL('study-dock.css?v=learn5',loc).href:url('reader-stage.css?v=learn5');
 if(![...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.href===style))document.head.append(el('link',{rel:'stylesheet',href:style}));
 if(original)document.body.classList.add('kg-original-reader');
 const slug=loc.pathname.split('/').pop().replace(/\.html$/i,'');
@@ -31,6 +31,8 @@ heading.append(el('strong',{},'教材问答'));full.target='_blank';full.rel='no
 const quick=el('nav',{class:'kg-dock-quick','aria-label':'学习工具'});
 for(const [title,href]of [['教材',new URL('../../../index.html',base).href],['知识图谱',url('graph.html')],['自主组卷',url('exam.html')]]){const link=a(title,href);link.target='_blank';link.rel='noopener';link.title='在新标签打开，保留此处对话';quick.append(link)}
 const here=btn('引用链接中的题目',()=>{const id=currentID();if(id)open({id})},{title:'仅加入上下文，不会发送问题'});quick.append(here);
+const account=a('我的学习',new URL('../../../account/',base).href);
+account.className='kg-account';account.target='_top';quick.append(account);
 const grab=el('div',{id:'kg-dock-resizer',role:'separator',tabindex:'0','aria-orientation':'vertical','aria-label':'调整问答侧栏宽度','aria-controls':'kg-dock','aria-valuemin':330});
 const selBtn=btn('加入问答',()=>{const pick=selected;if(pick){open(pick);selected=null;selBtn.hidden=true}},{id:'kg-quote-selection','aria-label':'把选中文字加入问答'});selBtn.hidden=true;
 panel.append(grab,head,quick);document.body.append(toggle,selBtn,shade,panel);

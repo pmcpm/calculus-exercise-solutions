@@ -59,17 +59,27 @@
 body.drawer-open #kg-dock-toggle,body:has(dialog[open]) #kg-dock-toggle{visibility:hidden;pointer-events:none}
 @media(max-width:440px){#kg-dock-toggle{right:max(7px,env(safe-area-inset-right));min-width:46px;min-height:44px;padding:0 10px}}
 @media print{#kg-dock-toggle{display:none!important}}
-/* The callout occupies its own side gutter: never paint it over a line of the book. */
+/* Keep the reading column at its original width on touch screens. */
+@media(min-width:1200px) and (pointer:fine){
 body:has(> #kg-dock-toggle){--kg-bubble-rail:max(70px,calc(64px + env(safe-area-inset-right)))}
 body:has(> #kg-dock-toggle):not(.kg-study-open)> .shell{box-sizing:border-box;max-inline-size:min(1520px,calc(100% - var(--kg-bubble-rail)));margin-inline-end:max(var(--kg-bubble-rail),calc((100% - 1520px)/2));margin-inline-start:auto}
 @media(max-width:1500px){
  body:has(> #kg-dock-toggle):not(.kg-study-open)>:is(main,footer){box-sizing:border-box;max-inline-size:calc(100% - var(--kg-bubble-rail));margin-inline-end:var(--kg-bubble-rail);margin-inline-start:auto;min-inline-size:0}
 }
+}
 @media(max-width:720px){
- body:has(> #kg-dock-toggle){--kg-bubble-rail:max(63px,calc(60px + env(safe-area-inset-right)))}
  body:has(> #kg-dock-toggle) .shell,body:has(> #kg-dock-toggle) .shell>main{min-inline-size:0}
  body:has(> #kg-dock-toggle) .book-paper{min-inline-size:0;overflow-wrap:anywhere}
  body:has(> #kg-dock-toggle) .book-paper :is(.display-math,.table-wrap){min-inline-size:0;max-inline-size:100%;overflow-x:auto;overscroll-behavior-x:contain}
  body:has(> #kg-dock-toggle) .book-paper .math{display:inline-block;max-inline-size:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;overscroll-behavior-x:contain}
  body:has(> #kg-dock-toggle) .book-paper .math mjx-container{max-inline-size:none}
+}
+
+#kg-dock .kg-dock-quick .kg-account{margin-left:auto;font-weight:600}
+#kg-dock .kg-dock-quick{flex-wrap:wrap}
+#kg-dock .kg-dock-quick .kg-account{order:1}
+@media(max-width:490px){
+ #kg-dock .kg-dock-quick{padding:5px 12px;gap:3px 12px}
+ #kg-dock .kg-dock-quick a{padding:6px 0;white-space:nowrap;font-size:13px}
+ #kg-dock .kg-dock-quick button{margin-left:0;order:2}
 }

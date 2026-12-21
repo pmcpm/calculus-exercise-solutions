@@ -26,6 +26,10 @@
     if(!ref) return;
     e.preventDefault();
     e.stopImmediatePropagation();
+    if(ref.file.endsWith('/calculus-exercises-a4.pdf')){
+      host.location.assign(ref.file+'#page='+ref.page);
+      return;
+    }
     (host.openStudyPDF || window.openStudyPDF)(ref);
   }, true);
   const label = file => {

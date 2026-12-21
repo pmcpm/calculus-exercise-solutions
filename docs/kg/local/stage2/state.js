@@ -43,7 +43,7 @@
   function b64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)}
   const binary=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
-  const supported=k=>k==='basket'||/^(weak|mastery|paper):.{1,200}$/.test(k);
+  const supported=k=>k==='sync:chat'||/^chat:[a-zA-Z0-9_-]{8,100}$/.test(k)||k==='basket'||/^(weak|mastery|paper):.{1,200}$/.test(k);
   const select=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>supported(k)&&v&&Number.isFinite(v.updatedAt)&&typeof v.deleted==='boolean'));
   function status(text,error=false){window.dispatchEvent(new CustomEvent('study-status',{detail:{text,error}}))}
   try{current=JSON.parse(sessionStorage.getItem(sessionKey)||'null')}catch{}
@@ -55,22 +55,30 @@
     const data=await res.json().catch(()=>null);
     if(!res.ok||!data||data.ErrorCode){
       const msg=path==='pages/connect'?'课程口令有误，请重新输入。':path==='learn/login'?'学习码有误，请核对后重试。':'请重新登录，再同步本机记录。';
-      throw Object.assign(Error(({401:msg,409:'其他设备刚刚保存了记录，请再同步一次。',413:'记录较大，请先导出备份。',429:'操作较频繁，请稍后再试。'})[res.status]||'暂时无法同步，请稍后重试。'),{status:res.status})
+      throw Object.assign(Error(({401:msg,409:'其他设备刚刚保存了记录，请再同步一次。',413:'同步空间已满，请在我的学习中移除部分旧记录。',429:'操作较频繁，请稍后再试。'})[res.status]||'暂时无法同步，请稍后重试。'),{status:res.status})
     }return data;
   }
   async function pack(key,obj){
     const iv=crypto.getRandomValues(new Uint8Array(12)),k=await crypto.subtle.importKey('raw',binary(key),'AES-GCM',false,['encrypt']);
-    const raw=encoder.encode(JSON.stringify({version:1,items:obj}));
+    let raw=encoder.encode(JSON.stringify({version:1,items:obj}));
+    if(raw.length>8192&&globalThis.CompressionStream&&globalThis.DecompressionStream){
+      raw=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer())
+    }
     const enc=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,raw));
     const out=new Uint8Array(12+enc.length);out.set(iv);out.set(enc,12);
-    const payload=b64(out);if(payload.length>240000)throw Error('记录较大，请先导出备份。');return payload
+    const payload=b64(out);if(payload.length>240000)throw Error('同步空间已满，请在我的学习中移除部分旧记录。');return payload
   }
   async function unpack(key,data){
     try{const all=binary(data),k=await crypto.subtle.importKey('raw',binary(key),'AES-GCM',false,['decrypt']);
       const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(0,12)},k,all.slice(12));
-      const obj=JSON.parse(decoder.decode(raw));if(obj.version!==1)throw Error();
+      let bytes=new Uint8Array(raw);
+      if(bytes[0]===31&&bytes[1]===139){
+        if(!globalThis.DecompressionStream)throw Error('请升级浏览器后查看同步记录。');
+        bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+      }
+      const obj=JSON.parse(decoder.decode(bytes));if(obj.version!==1)throw Error();
       return select(obj.items)
-    }catch{throw Error('学习码不完整，请重新粘贴。')}
+    }catch(e){if(e.message.startsWith('请升级'))throw e;throw Error('学习码不完整，请重新粘贴。')}
   }
   function decode(code){
     let bytes;try{bytes=binary(code.trim().replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/'))}catch{}
@@ -189,8 +197,19 @@
     async get(key){const x=(await read(namespace(current)))[key];return x&&!x.deleted?x.value:undefined},
     async entries(prefix=''){return Object.fromEntries(Object.entries(select(await read(namespace(current)))).filter(([k,v])=>k.startsWith(prefix)&&!v.deleted).map(([k,v])=>[k,v.value]))},
     async set(k,value){
+      if((k.startsWith('chat:')||k==='sync:chat')&&!current)throw Error('请先登录学习账号。');
       if(!supported(k))throw Error('未知学习记录');
       const s=current;
+      if(k.startsWith('chat:')&&value!==undefined){
+        // Check capacity before making a chat dirty so an oversized transcript
+        // cannot block saving exercises or signing out.
+        const records=select(await read(namespace(s)));
+        const next=Object.fromEntries(Object.entries(records).map(([key,{value,updatedAt,deleted}])=>[key,{value,updatedAt,deleted}]));
+        next[k]={value,updatedAt:Date.now(),deleted:false};
+        const encoded=await pack(s.key,next);
+        if(encoded.length>224000)throw Error('同步空间快满了，请在我的学习中移除部分旧对话。');
+        if(s!==current)throw Error('请重新登录。')
+      }
       await mutate(namespace(s),state=>{
         const old=state[k],deleted=value===undefined;
         const v={value:deleted?null:structuredClone(value),deleted,updatedAt:Math.max(Date.now(),(old?.updatedAt||0)+1)};
@@ -201,7 +220,7 @@
     },
     async importGuest(){
       const s=current,g=select(await read('guest'));if(!s)return;
-      await mutate(namespace(s),x=>{for(const [k,v] of Object.entries(g))if(!x[k]&&!v.deleted)x[k]={...v,dirty:true,base:null}});
+      await mutate(namespace(s),x=>{for(const [k,v] of Object.entries(g))if(!k.startsWith('chat:')&&k!=='sync:chat'&&!x[k]&&!v.deleted)x[k]={...v,dirty:true,base:null}});
       await sync()
     },
     async logout(){
@@ -209,10 +228,13 @@
       if(Object.values(select(await read(namespace(s)))).some(x=>x.dirty))await sync();
       await post('learn/logout',{session:s.session});
       current=null;sessionStorage.removeItem(sessionKey);
+      // Keep unsynced conversations in this account's local namespace.
       await mutate(namespace(s),x=>{for(const k of Object.keys(x))if(!x[k]?.dirty)delete x[k]});
       window.dispatchEvent(new Event('study-scope-change'))
     },
-    async exportLocal(){return {version:1,items:Object.fromEntries(Object.entries(await this.entries()).filter(([k,v])=>v!=null&&!(k.startsWith("weak:")&&v===false))) }},
+    async exportLocal(){return {version:1,format:'calculus-study-portable',items:Object.fromEntries(Object.entries(await this.entries()).filter(([k,v])=>!k.startsWith('chat:')&&k!=='sync:chat'&&v!=null&&!(k.startsWith("weak:")&&v===false))) }},
+    identity:()=>current?.id,
+    async removed(k){return !!(await read(namespace(current)))[k]?.deleted},
     id:()=>current?.id?.slice(0,8),open,sync,connect,resolveConflict,
     generate:()=>b64(crypto.getRandomValues(new Uint8Array(32))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
   };

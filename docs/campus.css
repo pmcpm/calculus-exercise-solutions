@@ -26,3 +26,5 @@
  #reading-links .github-link svg{width:20px;height:20px}
 }
 @media(max-width:355px){.top-inner .brand-mark{display:none}.top-inner .brand{font-size:13px}.top-inner .menu-button,.top-inner .fold{padding:.38rem .46rem;font-size:13px}}
+
+@media(max-width:360px){.kg-original-reader .top-inner #reading-links .github-link{display:inline-flex}.kg-original-reader .top-inner #reading-links .version{display:inline-flex}}

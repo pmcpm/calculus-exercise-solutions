@@ -1,13 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>我的学习 · 高等数学习题全解</title>
-<link rel="stylesheet" href="../learning.css">
-<script defer src="../kg/local/stage2/state.js?v=study4"></script><script defer src="account.js"></script>
+<link rel="stylesheet" href="../learning.css?v=learn5">
+<script defer src="../kg/local/stage2/state.js?v=learn5"></script><script defer src="../kg/local/stage2/math.js"></script>
+<script defer src="../kg/local/stage2/chat-archive.js"></script>
+<script defer src="account.js?v=learn5"></script>
 </head><body>
 <header><div><a href="../"><b>∫</b>高等数学习题全解</a><a href="../">返回教材</a></div></header>
 <main><p class="tag" id="identity">本机学习</p>
 <h1>我的学习</h1>
-<p id="intro">登录后，错题、掌握进度、选题篮和练习卷会自动同步。对话留在本机。</p>
+<p id="intro">登录后，错题、掌握进度、选题篮和练习卷会自动同步。可以单独开启对话同步。</p>
 <div id="notice" role="status" aria-live="polite"></div>
 <div id="guest" class="grid">
 <section><h2>已有学习码</h2><p>换设备时，用同一个学习码登录。</p>
@@ -25,6 +27,13 @@
 <div class="actions"><button id="now" class="primary">立即同步</button><button id="logout">退出登录</button></div>
 <div class="card-note" id="conflict" hidden>两台设备修改了同一项。仅对冲突项选择保留的版本。<div class="actions"><button id="remote">保留云端</button><button id="local">保留本机</button></div></div>
 </section></div>
+<section id="chats" hidden>
+<div class="line"><h2>我的对话</h2><label class="switch"><input type="checkbox" id="sync-chat"><span></span>自动同步对话</label></div>
+<p id="cloud-info"></p><div class="actions"><a href="../kg/local/stage2/chat.html">打开教材问答 →</a>
+<button id="choose" type="button">选择本机旧对话</button></div>
+<div id="import" class="card-note" hidden><p>勾选要同步的对话</p><div id="choices"></div>
+<div class="actions"><button id="submit-import" class="primary">同步所选对话</button><button id="cancel-import">取消</button></div></div>
+<div id="transcripts"></div></section>
 <section><h2>本机记录</h2><p id="visitors">未登录时的学习记录保存在这个浏览器中。</p>
 <div class="actions"><button id="merge" hidden>将本机记录补入账号</button><button id="export" hidden>导出账号备份</button>
 <a href="../backup/">本机备份与导入 →</a></div></section>

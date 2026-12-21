@@ -1,7 +1,8 @@
 /* Browser-local conversation continuity and title/deletion metadata.
    Chat content keeps its existing storage key and version. Receipts are never edited here. */
 (()=>{'use strict';
-const KEY='gsq.study.chats.v4',LEGACY='stage2-book-chat.v3',NAME='gsq.study.chat-name.v1:',GONE='gsq.study.chat-deleted.v1:',LOCK='gsq.study.chat-io.v1:';
+const account=window.Study?.identity(),scope=account?'study.'+account+'.':'';
+const KEY=scope+'gsq.study.chats.v4',LEGACY=scope+'stage2-book-chat.v3',NAME=scope+'gsq.study.chat-name.v1:',GONE=scope+'gsq.study.chat-deleted.v1:',LOCK=scope+'gsq.study.chat-io.v1:';
 const REPLAY_MS=30*60*1000+5000, memoryDeleted=new Set(),memoryTitles=new Map(),localOps=new Set();
 const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);
 const validId=x=>typeof x==='string'&&/^[a-zA-Z\d_-]{8,100}$/.test(x);
