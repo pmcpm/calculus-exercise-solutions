@@ -103,6 +103,24 @@ const st=document.createElement('style');st.textContent='.kg-formula{display:inl
 const oiint=String.raw`\mathop{\mathrlap{\mathchoice
   {\mkern6mu\bigcirc}{\mkern5mu\scriptstyle\bigcirc}
   {\mkern5mu\scriptscriptstyle\bigcirc}{\mkern3mu\scriptscriptstyle\bigcirc}}\iint}\nolimits`;
+// Anchor the ellipse to the integral glyph, not the subscript or operator box.
+// The TeX strokes sit slightly right of the midpoint of the font's advance.
+st.textContent+=`
+mjx-c.kg-oiint{position:relative}
+mjx-c.kg-oiint::after{
+ content:"";position:absolute;left:52.8%;top:50%;transform:translate(-50%,-50%);
+ width:.78em;height:.43em;box-sizing:border-box;border:.045em solid currentColor;border-radius:50%
+}
+mjx-c.kg-oiint.TEX-S2::after{left:52%;width:1.12em;height:.62em}
+`;
+function fitSurfaceRing(root){
+ for(const integral of root.querySelectorAll('mjx-c.mjx-c222C')){
+  const ring=integral.parentElement.previousElementSibling?.querySelector('mjx-mpadded .mjx-c25EF');
+  if(!ring)continue;
+  ring.style.visibility='hidden';
+  integral.classList.add('kg-oiint')
+ }
+}
 const mods=['mathtools','color','unicode','textmacros'],config={loader:{load:mods.map(k=>'[tex]/'+k)},tex:{packages:{'[-]':['autoload','require','newcommand'],'[+]':mods},macros:{oiint,dm:['{\\displaystyle #1}',1],gsqangle:['\\overset{\\frown}{#1}',1],symbfit:['\\boldsymbol{#1}',1],gsqstop:'。',xlongequal:['\\mathrel{\\overset{#2}{\\underset{#1}{=}}}',2,''],gsqred:['{\\color{#166970}{#1}}',1],gsqblue:['{\\color{#166970}{#1}}',1],gsqgreen:['{\\color{#166970}{#1}}',1],gsqteal:['{\\color{#166970}{#1}}',1],gsqorange:['{\\color{#A45B2A}{#1}}',1],gsqpurple:['{\\color{#704096}{#1}}',1],gsqaccent:['{\\color{#166970}{#1}}',1],gsqrefnumcircle:['\\text{(#1)}',1]}},startup:{typeset:false}};
 let jaxPromise,running=null;const waiting=new Set(),memo=new Map();let styleSheet=null;
 function jax(){if(jaxPromise)return jaxPromise;return jaxPromise=(async()=>{
@@ -116,7 +134,7 @@ function failure(s){s.textContent='［公式见原文］';s.dataset.kgState='err
 async function pump(){let mj=null;try{mj=await jax()}catch{}
  while(waiting.size){const batch=[...waiting].slice(0,300);for(const s of batch){waiting.delete(s);if(!s.isConnected||s.dataset.kgState)continue;const source=s.dataset.kgTex,d=s.classList.contains('kg-formula-block'),key=(d?'D':'I')+source;
   if(!mj||!source){failure(s);continue}
-  try{let rendered=memo.get(key);if(!rendered){rendered=await mj.tex2chtmlPromise(source,{display:d});if(rendered.querySelector('mjx-merror,[data-mjx-error]'))throw new Error('TeX');if(memo.size>1800)memo.delete(memo.keys().next().value);memo.set(key,rendered)}
+  try{let rendered=memo.get(key);if(!rendered){rendered=await mj.tex2chtmlPromise(source,{display:d});if(rendered.querySelector('mjx-merror,[data-mjx-error]'))throw new Error('TeX');if(source.includes('\\oiint'))fitSurfaceRing(rendered);if(memo.size>1800)memo.delete(memo.keys().next().value);memo.set(key,rendered)}
    if(s.isConnected){s.replaceChildren(rendered.cloneNode(true));s.dataset.kgState='done'}
   }catch{failure(s)}
  }
