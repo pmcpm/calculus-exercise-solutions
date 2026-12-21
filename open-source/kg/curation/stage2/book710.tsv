@@ -1,0 +1,122 @@
+xiti9-1#q-1	C0901	M0902				
+xiti9-1#q-1-s1	C0901	M0902				
+xiti9-1#q-1-s2	C0901	M0902,M0903				
+xiti9-1#q-1-s3	C0901	M0902				
+xiti9-1#q-1-s4	C0901	M0902				
+xiti9-1#q-1-s5	C0901	M0902				
+xiti9-1#exam-2	C0901	M0902				
+xiti9-1#q-3	M0904	M0902				
+xiti9-1#q-4	C0901	M0903				
+xiti9-1#q-5	C0901	M0902				
+xiti9-1#q-6	C0901	M0902				
+xiti9-1#q-7	M0904	M0902				
+xiti9-1#q-8	C0901	M0902,M0903				
+xiti9-1#q-9	C0901	M0902				
+xiti9-2#q-1	C0905	M0906,M0907				
+xiti9-2#q-1-s1	C0905	M0906				
+xiti9-2#q-1-s2	C0905	M0906,M0907				
+xiti9-2#q-1-s3	C0905	M0906,M0907				
+xiti9-2#q-1-s4	C0905	M0906				
+xiti9-2#q-1-s5	C0905	M0906				
+xiti9-2#q-1-s6	C0905	M0906				
+xiti9-2#q-1-s7	C0905	M0906,M0922				
+xiti9-2#q-1-s8	C0905	M0906,M0907				
+xiti9-2#q-1-s9	C0905	M0907				
+xiti9-2#q-1-s10	C0905	M0906,M0907				
+xiti9-2#q-1-s11	C0905	M0906,M0907				
+xiti9-2#q-1-s12	C0905	M0907				
+xiti9-2#q-2	C0905	M0906				
+xiti9-3#q-1	C0910	M0911,M0912				
+xiti9-3#q-1-s1	C0910	M0911				
+xiti9-3#q-1-s2	C0910	M0911,M0912				
+xiti9-3#q-1-s3	C0910	M0912				
+xiti9-3#q-1-s4	C0910	M0911				
+xiti9-3#q-1-s5	C0910	M0911			C0926	
+xiti9-3#q-1-s6	C0910	M0912			C0913	
+xiti9-3#q-1-s7	C0910	M0911,M0912				
+xiti9-3#q-1-s8	C0910	M0911				
+xiti9-3#q-1-s9	C0910	M0911				
+xiti9-3#q-1-s10	C0910	M0911		P0931	C0913	
+xiti9-3#q-2	C0910	M0912			C0913	
+xiti9-3#q-3	C0910	M0911,M0912				
+xiti9-3#q-4	C0910	M0911				
+xiti9-3#q-5	C0910	M0911				
+xiti9-3#q-6	C0910	M0911				
+xiti9-4#q-1	C0913	M0914				
+xiti9-4#q-1-s1	C0913					
+xiti9-4#q-1-s2	C0913	M0914		P0932		
+xiti9-4#q-1-s3	C0913					
+xiti9-4#q-1-s4	C0913					
+xiti9-4#q-1-s5	C0913					
+xiti9-4#q-2	C0915	M0911				
+xiti9-4#q-3	C0915	M0911				
+xiti9-4#q-4	C0915	M1008				
+xiti9-4#q-5	C0913	M0914		P0932		
+xiti9-4#q-6	C0913	M0914		P0932		
+xiti9-4#q-7	C0913	M0917,M0914		P0942		
+xiti9-4#q-8	C0913	M0914		P0932		
+xiti9-4#q-9	C0913	M0917		P0942		
+xiti9-5#q-1	C0918	C0924,M0921				
+xiti9-5#q-1-s1	C0918					
+xiti9-5#q-1-s2	C0924	C0918				
+xiti9-5#q-1-s3	C0918	M0921				
+xiti9-5#q-1-s4	C0924	C0918				
+xiti9-5#q-1-s5	C0918	M0921				
+xiti9-5#q-1-s6	C0924	C0918				
+xiti9-5#q-1-s7	C0924	C0918				
+xiti9-5#q-1-s8	C0924	C0919,M0925				
+xiti9-5#q-1-s9	C0918	M0923				
+xiti9-5#q-2	C0919			P0934		
+xiti9-5#q-3	C0924	C0919,M0925				
+xiti9-6#q-1	C0924	C0812				
+xiti9-6#q-1-s1	C0924	C0812				
+xiti9-6#q-1-s2	C0924	M0925,C0812		P0934		
+xiti9-6#q-1-s3	C0924	M0925,C0812		P0934		
+xiti9-6#q-1-s4	C0924	M0925,C0812				
+xiti9-6#q-1-s5	C0924	M0925,C0812		P0934		
+xiti9-6#q-1-s6	C0924	C0812				
+xiti9-6#q-1-s7	C0924	C0812				
+xiti9-6#q-1-s8	C0924	M0925,C0812		P0934		
+xiti9-6#q-2	C0926	C0708				
+xiti9-6#q-2-s1	C0926	M0808,C0612,C0708				
+xiti9-6#q-2-s2	C0926	C0612,C0708				
+xiti9-6#q-2-s3	C0926	C0708				
+xiti9-6#q-2-s4	C0926	C0708,M0907				
+xiti9-6#q-2-s5	C0926	M0914,C0708				
+xiti9-6#q-2-s6	C0926	C0612,C0708				
+xiti9-6#q-3	C0924	M0925				
+xiti9-6#exam-4	C0924	M0925				
+xiti9-6#exam-4-s1	C0924					
+xiti9-6#exam-4-s2	C0924	M0925		P0936		
+xiti9-7#q-1	C0927,C0928	C0708				
+xiti9-7#q-2	C0927,C0928	C0711				
+xiti9-7#q-3	C0924,C0927					
+xiti9-7#q-3-s1	C0927	C0924				
+xiti9-7#q-3-s2	C0924	C0927				
+xiti9-7#exam-4	C0926,C0928					
+zongxiti9#q-1	C0901,C0910					
+zongxiti9#q-1-s1	C0901					
+zongxiti9#q-1-s2	C0901	M0902,M0903				
+zongxiti9#q-1-s3	C0901	M0902				
+zongxiti9#q-1-s4	C0901	M0902				
+zongxiti9#q-1-s5	C0913	M0914				
+zongxiti9#q-1-s6	C0913					
+zongxiti9#q-1-s7	C0910	M0911				
+zongxiti9#q-1-s8	C0910	M0911				
+zongxiti9#q-1-s9	C0926	C0708				
+zongxiti9#q-2	M0904	M0902				
+zongxiti9#q-3	C0910	M0911				
+zongxiti9#q-4	C0913					
+zongxiti9#q-5	C0901	M0902,M0903			C0905	
+zongxiti9#q-6	C0926	C0612,C0708				
+zongxiti9#q-7	C0918,C0905	C0924				
+zongxiti9#q-7-s1	C0924	M0925				
+zongxiti9#q-7-s2	C0905	M0906,M0808				
+zongxiti9#q-7-s3	C0924	M0925		P0936		
+zongxiti9#q-7-s4	C0905	M0906				
+zongxiti9#q-7-s5	C0924	M0925				
+zongxiti9#q-8	C0926					
+zongxiti9#q-8-s1	C0926	C0612,C0708				
+zongxiti9#q-8-s2	C0926	C0708				
+zongxiti9#q-9	C0913	C0919,C0711				
+zongxiti9#q-10	C0929	C0924,C0919				

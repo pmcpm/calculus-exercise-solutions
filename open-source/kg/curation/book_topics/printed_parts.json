@@ -1,0 +1,3308 @@
+{
+  "version": "book-section-topics-20261220.1",
+  "items": [
+    {
+      "parent_id": "xiti1-3#q-2",
+      "printed_part": "1",
+      "main": [
+        "C0102"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0102"
+      ],
+      "evidence": "L20“作出函数 f(x) 的图形”；L22“先根据分段表达式作图”；L25–27 为该小问图。作分段函数图，并非利用导数描图。",
+      "source_ref": {
+        "path": "tex/chapters/ch01/xiti1-3.tex",
+        "lines": [
+          19,
+          20
+        ],
+        "solution_lines": [
+          22,
+          27
+        ]
+      },
+      "source_path": "tex/chapters/ch01/xiti1-3.tex",
+      "question_lines": [
+        19,
+        20
+      ],
+      "solution_lines": [
+        22,
+        27
+      ],
+      "source_stem": "2设 \\(f(x)=\\displaystyle {\\begin{cases}\\dfrac{1}{2}x^{2},&x>0,\\\\x+1,&x\\leqslant 0.\\end{cases}}\\)\n(1)\n作出函数 \\(f(x)\\) 的图形；\n(2)\n根据函数图形写出 \\(f(0^{-})\\)，\\(f(0^{+})\\)；\n(3)\n极限 \\({\\displaystyle \\lim\\limits_{x\\to 0}}\\,f(x)\\) 存在吗？",
+      "source_solution": "先根据分段表达式作图，再从图上读出左右极限.\n(1)\n函数图像如下：\n[图：图1-3-2 第2题(1)]",
+      "href": "reader/xiti1-3.html#q-2",
+      "anchor_status": "parent_only",
+      "review": "ch01_03"
+    },
+    {
+      "parent_id": "xiti1-3#q-2",
+      "printed_part": "2",
+      "main": [
+        "C0116"
+      ],
+      "methods": [
+        "C0102"
+      ],
+      "verified_topic_ids": [
+        "C0116",
+        "C0102"
+      ],
+      "evidence": "L20“根据函数图形写出 f(0⁻)、f(0⁺)”；L30 分别读得 1 和 0。",
+      "source_ref": {
+        "path": "tex/chapters/ch01/xiti1-3.tex",
+        "lines": [
+          19,
+          20
+        ],
+        "solution_lines": [
+          30,
+          30
+        ]
+      },
+      "source_path": "tex/chapters/ch01/xiti1-3.tex",
+      "question_lines": [
+        19,
+        20
+      ],
+      "solution_lines": [
+        30,
+        30
+      ],
+      "source_stem": "2设 \\(f(x)=\\displaystyle {\\begin{cases}\\dfrac{1}{2}x^{2},&x>0,\\\\x+1,&x\\leqslant 0.\\end{cases}}\\)\n(1)\n作出函数 \\(f(x)\\) 的图形；\n(2)\n根据函数图形写出 \\(f(0^{-})\\)，\\(f(0^{+})\\)；\n(3)\n极限 \\({\\displaystyle \\lim\\limits_{x\\to 0}}\\,f(x)\\) 存在吗？",
+      "source_solution": "(2)\n考察左右极限. \\(f(0^-)=1,\\ f(0^+)=0\\);",
+      "href": "reader/xiti1-3.html#q-2",
+      "anchor_status": "parent_only",
+      "review": "ch01_03"
+    },
+    {
+      "parent_id": "xiti1-3#q-2",
+      "printed_part": "3",
+      "main": [
+        "C0116"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0116"
+      ],
+      "evidence": "L20“极限 … 存在吗？”；L31 以左右极限不等判定两侧极限不存在。",
+      "source_ref": {
+        "path": "tex/chapters/ch01/xiti1-3.tex",
+        "lines": [
+          19,
+          20
+        ],
+        "solution_lines": [
+          31,
+          31
+        ]
+      },
+      "source_path": "tex/chapters/ch01/xiti1-3.tex",
+      "question_lines": [
+        19,
+        20
+      ],
+      "solution_lines": [
+        31,
+        31
+      ],
+      "source_stem": "2设 \\(f(x)=\\displaystyle {\\begin{cases}\\dfrac{1}{2}x^{2},&x>0,\\\\x+1,&x\\leqslant 0.\\end{cases}}\\)\n(1)\n作出函数 \\(f(x)\\) 的图形；\n(2)\n根据函数图形写出 \\(f(0^{-})\\)，\\(f(0^{+})\\)；\n(3)\n极限 \\({\\displaystyle \\lim\\limits_{x\\to 0}}\\,f(x)\\) 存在吗？",
+      "source_solution": "(3)\n考察左右极限. \\(f(0^-)\\neq f(0^+)\\)，所以\\({\\displaystyle \\lim\\limits_{x\\to0}}\\,f(x)\\)不存在.",
+      "href": "reader/xiti1-3.html#q-2",
+      "anchor_status": "parent_only",
+      "review": "ch01_03"
+    },
+    {
+      "parent_id": "xiti4-2#q-3",
+      "printed_part": "1",
+      "main": [
+        "C0402"
+      ],
+      "methods": [
+        "M0403"
+      ],
+      "verified_topic_ids": [
+        "C0402",
+        "M0403"
+      ],
+      "source": "tex/chapters/ch04/xiti4-2.tex",
+      "question_lines": [
+        95,
+        95
+      ],
+      "solution_lines": [
+        100,
+        100
+      ],
+      "evidence": "同一区间积分值相同不推出函数相等：0 与 x 在 [−1,1] 的有号面积同为零。",
+      "href": "reader/xiti4-2.html#q-3",
+      "source_path": "tex/chapters/ch04/xiti4-2.tex",
+      "source_stem": "(1)\n如果 \\(\\displaystyle {\\int_{a}^{b}f(x)\\,\\mathrm{d}x=\\int_{a}^{b}g(x)\\,\\mathrm{d}x}\\)，那么 \\(f(x)\\) 与 \\(g(x)\\) 在 \\([a,b]\\) 上是否相等？",
+      "source_solution": "(1)\n不一定相等，例如 \\(\\displaystyle \\int_{-1}^{1}0\\mathrm{d}x=\\int_{-1}^{1}x\\mathrm{d}x=0\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-2#q-3",
+      "printed_part": "2",
+      "main": [
+        "C0401"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0401"
+      ],
+      "source": "tex/chapters/ch04/xiti4-2.tex",
+      "question_lines": [
+        96,
+        96
+      ],
+      "solution_lines": [
+        102,
+        102
+      ],
+      "evidence": "任意区间上的积分相等不推出逐点相等：把零函数在 0 一点的值改成 1。图谱暂无“有限点改值不改积分”独立节点，C0401 仅为上位主题。",
+      "href": "reader/xiti4-2.html#q-3",
+      "source_path": "tex/chapters/ch04/xiti4-2.tex",
+      "source_stem": "(2)\n如果在任意一个区间 \\([a,b]\\) 上都有 \\(\\displaystyle {\\int_{a}^{b}f(x)\\,\\mathrm{d}x=\\int_{a}^{b}g(x)\\,\\mathrm{d}x}\\)，那么 \\(f(x)\\) 是否恒等于 \\(g(x)\\)？",
+      "source_solution": "(2)\n否. 反例：\\(f(x)=0\\)，\\(g(x)=\\begin{cases}0,&x\\neq0\\\\ 1,&x=0\\end{cases}\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-2#q-3",
+      "printed_part": "3",
+      "main": [
+        "C0405"
+      ],
+      "methods": [
+        "C0129",
+        "C0404"
+      ],
+      "verified_topic_ids": [
+        "C0405",
+        "C0129",
+        "C0404"
+      ],
+      "source": "tex/chapters/ch04/xiti4-2.tex",
+      "question_lines": [
+        97,
+        97
+      ],
+      "solution_lines": [
+        103,
+        107
+      ],
+      "evidence": "连续时对差函数反证：借保号性在某个小区间有正的积分下界 2cδ。",
+      "href": "reader/xiti4-2.html#q-3",
+      "source_path": "tex/chapters/ch04/xiti4-2.tex",
+      "source_stem": "(3)\n如果 (2) 中的 \\(f(x)\\) 与 \\(g(x)\\) 都是连续函数，那么又有怎样的结论？",
+      "source_solution": "(3)\n是. 令 \\(h(x)=f(x)-g(x)\\)，则在任意区间 \\([a,b]\\) 上均有 \\(\\displaystyle {\\int_a^b h(x)\\,\\mathrm{d}x=0}\\). 以下用反证法证明 \\(h(x)\\equiv0\\).\n假设 \\(h\\) 不恒为零，则 \\(\\exists x_{0}\\in[a,b]\\)，\\(\\textup{s.t.}\\ h(x_{0})\\neq0\\). 由于 \\(h(x)\\) 连续，所以 \\(\\exists\\delta>0\\)，使得 \\(h(x)\\) 在 \\(U(x_{0},\\delta)\\) 内的符号与 \\(h(x_{0})\\) 相同(即 \\(h(x)>0\\) 或者 \\(h(x)<0\\)).\n不妨假设 \\(h(x)\\geqslant c>0\\)，根据积分的不等式性则有 \\(\\displaystyle \\int_{x_{0}-\\delta}^{x_{0}+\\delta}h(x)\\mathrm{d}x\\geqslant\\int_{x_{0}-\\delta}^{x_{0}+\\delta}c\\,\\mathrm{d}x=2c\\delta>0\\)，\n这与 \\(h\\) 在任意区间上的积分都为零矛盾，得证.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-3#q-18",
+      "printed_part": "1",
+      "main": [
+        "C0136",
+        "C0410"
+      ],
+      "methods": [
+        "C0319",
+        "C0407"
+      ],
+      "verified_topic_ids": [
+        "C0136",
+        "C0410",
+        "C0319",
+        "C0407"
+      ],
+      "source": "tex/chapters/ch04/xiti4-3.tex",
+      "question_lines": [
+        358,
+        359
+      ],
+      "solution_lines": [
+        362,
+        372
+      ],
+      "evidence": "由积分差构造 F，F′>0 保证根唯一，端点异号与零点定理保证存在；原解还用了积分型柯西不等式。",
+      "href": "reader/xiti4-3.html#q-18",
+      "source_path": "tex/chapters/ch04/xiti4-3.tex",
+      "source_stem": "(1)\n存在唯一的 \\(\\xi\\in(a,b)\\)，使得\n\\[\\int_{a}^{\\xi}f(x)\\,\\mathrm{d}x=\\int_{\\xi}^{b}\\frac{1}{f(x)}\\,\\mathrm{d}x\\mbox{；}\\]",
+      "source_solution": "(1)\n\\(\\displaystyle F(x)\\coloneqq \\int_{a}^{x}f(x)\\mathrm{d}x-\\int_{x}^{b}\\dfrac{1}{f(x)}\\mathrm{d}x\\)，\\(\\displaystyle F(a)=-\\int_{a}^{b}\\dfrac{1}{f(x)}\\mathrm{d}x\\)，\\(\\displaystyle F(b)=\\int_{a}^{b}f(x)\\mathrm{d}x\\)\n\\[F'(x)=f(x)+\\frac{1}{f(x)}\\geqslant2\\sqrt{f(x)\\cdot\\frac{1}{f(x)}}=2>0\\text{，}\\text{所以 }F(x)\\text{ 在 }[a,b]\\text{ 单调递增，}\\]\n所以 \\(F(x)\\) 在 \\([a,b]\\) 上至多有 1 根.\n\\[F(a)F(b)=-\\int_{a}^{b}\\frac{1}{f(x)}\\mathrm{d}x\\cdot\\int_{a}^{b}f(x)\\mathrm{d}x\\leqslant-\\left(\\int_{a}^{b}\\frac{1}{\\sqrt{f(x)}}\\cdot\\sqrt{f(x)}\\,\\mathrm{d}x\\right)^{2}=-(b-a)^{2}\\leqslant0\\]\n显然 \\(F(x)\\in C[a,b]\\)，由零点定理，\\(\\exists\\xi\\in[a,b]\\)，\\(\\textup{s.t.}\\ F(\\xi)=0\\).\n下面证明 \\(\\xi\\neq a\\)，\\(\\xi\\neq b\\).\n若 \\(\\xi=a\\)，则有 \\(\\displaystyle F(a)=-\\int_{a}^{b}\\dfrac{1}{f(x)}\\mathrm{d}x=0\\)，而 \\(f(x)>0\\)，所以必有 \\(\\displaystyle \\int_{a}^{b}\\dfrac{1}{f(x)}\\mathrm{d}x>0\\)，矛盾.\n对于 \\(\\xi=b\\) 的情形同理可证.\n综上，存在唯一的 \\(\\xi\\in(a,b)\\)，\\(\\displaystyle \\textup{s.t.}\\ \\int_{a}^{\\xi}f(x)\\mathrm{d}x=\\int_{\\xi}^{b}\\dfrac{1}{f(x)}\\mathrm{d}x\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-3#q-18",
+      "printed_part": "2",
+      "main": [
+        "C0410"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0410"
+      ],
+      "source": "tex/chapters/ch04/xiti4-3.tex",
+      "question_lines": [
+        360,
+        360
+      ],
+      "solution_lines": [
+        365,
+        365
+      ],
+      "evidence": "对两段积分求导得 f(x)+1/f(x)≥2；印刷上第(2)问引用第(1)的这行计算（另见374行）。",
+      "href": "reader/xiti4-3.html#q-18",
+      "source_path": "tex/chapters/ch04/xiti4-3.tex",
+      "source_stem": "(2)\n\\(\\displaystyle {\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\int_{a}^{x}f(t)\\,\\mathrm{d}t-\\int_{x}^{b}\\frac{1}{f(t)}\\,\\mathrm{d}t\\right)\\geqslant2}\\)，\\(x\\in[a,b]\\).",
+      "source_solution": "\\[F'(x)=f(x)+\\frac{1}{f(x)}\\geqslant2\\sqrt{f(x)\\cdot\\frac{1}{f(x)}}=2>0\\text{，}\\text{所以 }F(x)\\text{ 在 }[a,b]\\text{ 单调递增，}\\]",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-4#q-6",
+      "printed_part": "1",
+      "main": [
+        "C0408"
+      ],
+      "methods": [
+        "C0206"
+      ],
+      "verified_topic_ids": [
+        "C0408",
+        "C0206"
+      ],
+      "source": "tex/chapters/ch04/xiti4-4.tex",
+      "question_lines": [
+        183,
+        183
+      ],
+      "solution_lines": [
+        186,
+        189
+      ],
+      "evidence": "据 v=x′=3t² 取原函数，再以起点作位移原点，代 t=4。",
+      "href": "reader/xiti4-4.html#q-6",
+      "source_path": "tex/chapters/ch04/xiti4-4.tex",
+      "source_stem": "(1)\n在 4 s 后物体离出发点的距离是多少？\n(2)\n物体走完 512 m 需要多长时间？",
+      "source_solution": "(1)\n设位移方程 \\(x=x(t)\\)，\\(v(t)=\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=x'(t)=3t^{2}\\Rightarrow x(t)=t^{3}+x_{0}\\).\n物体是由静止开始运动的，所以 \\(x(0)=x_{0}=0\\)，\\(x(t)=t^{3}\\). 所以 \\(x(4)=64(\\mathrm{m})\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-4#q-6",
+      "printed_part": "2",
+      "main": [
+        "C0408"
+      ],
+      "methods": [
+        "C0206"
+      ],
+      "verified_topic_ids": [
+        "C0408",
+        "C0206"
+      ],
+      "source": "tex/chapters/ch04/xiti4-4.tex",
+      "question_lines": [
+        183,
+        183
+      ],
+      "solution_lines": [
+        191,
+        191
+      ],
+      "evidence": "沿用位移公式 x(t)=t³，令位移为 512 求时间。",
+      "href": "reader/xiti4-4.html#q-6",
+      "source_path": "tex/chapters/ch04/xiti4-4.tex",
+      "source_stem": "(1)\n在 4 s 后物体离出发点的距离是多少？\n(2)\n物体走完 512 m 需要多长时间？",
+      "source_solution": "(2)\n\\(x(t)=t^{3}=512\\Rightarrow t=8(\\mathrm{s})\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-6#q-6",
+      "printed_part": "1",
+      "main": [
+        "M0421"
+      ],
+      "methods": [
+        "M0424"
+      ],
+      "verified_topic_ids": [
+        "M0421",
+        "M0424"
+      ],
+      "source": "tex/chapters/ch04/xiti4-6.tex",
+      "question_lines": [
+        155,
+        155
+      ],
+      "solution_lines": [
+        157,
+        167
+      ],
+      "evidence": "证明区间反射公式；相邻补充结论40把 t=a+b−x 的变换写全。",
+      "href": "reader/xiti4-6.html#q-6",
+      "source_path": "tex/chapters/ch04/xiti4-6.tex",
+      "source_stem": "(1)\n\\(\\displaystyle {\\int_{a}^{b}f(x)\\,\\mathrm{d}x=\\int_{a}^{b}f(a+b-x)\\,\\mathrm{d}x}\\)；\n(2)\n\\(\\displaystyle {\\int_{0}^{a}x^{3}f(x^{2})\\,\\mathrm{d}x=\\frac{1}{2}\\int_{0}^{a^{2}}xf(x)\\,\\mathrm{d}x}\\)；\n(3)\n\\(\\displaystyle {\\int_{0}^{2\\pi}f(|\\cos x|)\\,\\mathrm{d}x=4\\int_{0}^{\\frac{\\pi}{2}}f(|\\cos x|)\\,\\mathrm{d}x}\\).",
+      "source_solution": "(1)\n此结论称为区间再现公式，很好用.\n补充结论 40：区间再现公式返回目录\n设 \\(f\\) 为连续函数，则\n\\[\\int_a^bf(x)\\mathrm{d}x=\\int_a^bf(a+b-x)\\mathrm{d}x=\\frac{1}{2}\\Bigl[\\int_a^bf(x)\\mathrm{d}x+\\int_a^bf(a+b-x)\\mathrm{d}x\\Bigr].\\]\n区间再现公式本质上就是换元法. 令 \\(t=a+b-x\\)，\\(\\mathrm{d}x=-\\mathrm{d}t\\)，\\(x=a\\)，\\(t=b\\)；\\(x=b\\)，\\(t=a\\).\n于是\n\\[\\int_a^bf(x)\\mathrm{d}x=-\\int_b^af(a+b-t)\\mathrm{d}t=\\int_a^bf(a+b-t)\\mathrm{d}t=\\int_a^bf(a+b-x)\\mathrm{d}x.\\]",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-6#q-6",
+      "printed_part": "2",
+      "main": [
+        "M0424"
+      ],
+      "methods": [
+        "M0415"
+      ],
+      "verified_topic_ids": [
+        "M0424",
+        "M0415"
+      ],
+      "source": "tex/chapters/ch04/xiti4-6.tex",
+      "question_lines": [
+        155,
+        155
+      ],
+      "solution_lines": [
+        169,
+        169
+      ],
+      "evidence": "写作 (1/2)x²f(x²)d(x²)，令 t=x²，积分上限变成 a²。",
+      "href": "reader/xiti4-6.html#q-6",
+      "source_path": "tex/chapters/ch04/xiti4-6.tex",
+      "source_stem": "(1)\n\\(\\displaystyle {\\int_{a}^{b}f(x)\\,\\mathrm{d}x=\\int_{a}^{b}f(a+b-x)\\,\\mathrm{d}x}\\)；\n(2)\n\\(\\displaystyle {\\int_{0}^{a}x^{3}f(x^{2})\\,\\mathrm{d}x=\\frac{1}{2}\\int_{0}^{a^{2}}xf(x)\\,\\mathrm{d}x}\\)；\n(3)\n\\(\\displaystyle {\\int_{0}^{2\\pi}f(|\\cos x|)\\,\\mathrm{d}x=4\\int_{0}^{\\frac{\\pi}{2}}f(|\\cos x|)\\,\\mathrm{d}x}\\).",
+      "source_solution": "(2)\n\\(\\displaystyle \\mathrm{HS}=\\dfrac{1}{2}\\int_0^ax^2f(x^2)\\mathrm{d}x^2\\xlongequal{\\text{令 }t=x^2}\\dfrac{1}{2}\\int_0^{a^2}tf(t)\\mathrm{d}t=\\dfrac{1}{2}\\int_0^{a^2}xf(x)\\mathrm{d}x.\\)",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-6#q-6",
+      "printed_part": "3",
+      "main": [
+        "M0420",
+        "M0403"
+      ],
+      "methods": [
+        "C0104"
+      ],
+      "verified_topic_ids": [
+        "M0420",
+        "M0403",
+        "C0104"
+      ],
+      "source": "tex/chapters/ch04/xiti4-6.tex",
+      "question_lines": [
+        155,
+        155
+      ],
+      "solution_lines": [
+        170,
+        170
+      ],
+      "evidence": "先用 f(|cos x|) 的周期 π，再依偶对称缩到 [0,π/2]，不属于上一小问的换元或第一问的区间再现。",
+      "href": "reader/xiti4-6.html#q-6",
+      "source_path": "tex/chapters/ch04/xiti4-6.tex",
+      "source_stem": "(1)\n\\(\\displaystyle {\\int_{a}^{b}f(x)\\,\\mathrm{d}x=\\int_{a}^{b}f(a+b-x)\\,\\mathrm{d}x}\\)；\n(2)\n\\(\\displaystyle {\\int_{0}^{a}x^{3}f(x^{2})\\,\\mathrm{d}x=\\frac{1}{2}\\int_{0}^{a^{2}}xf(x)\\,\\mathrm{d}x}\\)；\n(3)\n\\(\\displaystyle {\\int_{0}^{2\\pi}f(|\\cos x|)\\,\\mathrm{d}x=4\\int_{0}^{\\frac{\\pi}{2}}f(|\\cos x|)\\,\\mathrm{d}x}\\).",
+      "source_solution": "(3)\n容易知道 \\(f(|\\cos x|)\\) 的周期为 \\(\\pi\\)，从而 \\(\\displaystyle {\\mathrm{HS}=2\\int_0^{\\pi}f(|\\cos x|)\\mathrm{d}x=2\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}f(|\\cos x|)\\mathrm{d}x\\xlongequal{\\text{偶倍奇零}}4\\int_0^{\\frac{\\pi}{2}}f(\\cos x)\\mathrm{d}x}\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-6#q-16",
+      "printed_part": "1",
+      "main": [
+        "C0103"
+      ],
+      "methods": [
+        "M0424"
+      ],
+      "verified_topic_ids": [
+        "C0103",
+        "M0424"
+      ],
+      "source": "tex/chapters/ch04/xiti4-6.tex",
+      "question_lines": [
+        340,
+        340
+      ],
+      "solution_lines": [
+        344,
+        344
+      ],
+      "evidence": "算 F(−x) 时设 u=−t 并利用 f 为偶函数，得到 F(−x)=F(x)。",
+      "href": "reader/xiti4-6.html#q-16",
+      "source_path": "tex/chapters/ch04/xiti4-6.tex",
+      "source_stem": "(1)\n若 \\(f(x)\\) 为偶函数，则 \\(F(x)\\) 也为偶函数；\n(2)\n若 \\(f(x)\\) 为单调不减函数，则 \\(F(x)\\) 单调不增.",
+      "source_solution": "(1)\n\\[\\begin{aligned}[t]F(-x)&=-x\\int_0^{-x}f(t)\\mathrm{d}t-\\int_0^{-x}2tf(t)\\mathrm{d}t\\\\&\\xlongequal{\\text{令 }u=-t}x\\int_0^xf(-u)\\mathrm{d}u-\\int_0^x2uf(-u)\\mathrm{d}u\\\\&=x\\int_0^xf(u)\\mathrm{d}u-\\int_0^x2uf(u)\\mathrm{d}u=F(x).\\end{aligned}\\]",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-6#q-16",
+      "printed_part": "2",
+      "main": [
+        "C0410",
+        "C0319"
+      ],
+      "methods": [
+        "M0411",
+        "C0406"
+      ],
+      "verified_topic_ids": [
+        "C0410",
+        "C0319",
+        "M0411",
+        "C0406"
+      ],
+      "source": "tex/chapters/ch04/xiti4-6.tex",
+      "question_lines": [
+        340,
+        340
+      ],
+      "solution_lines": [
+        345,
+        347
+      ],
+      "evidence": "拆出参数 x，再对 F 求导并把积分写为 xf(ξ)，判断 F 的单调性；负半轴的不等式方向需另说明。",
+      "href": "reader/xiti4-6.html#q-16",
+      "source_path": "tex/chapters/ch04/xiti4-6.tex",
+      "source_stem": "(1)\n若 \\(f(x)\\) 为偶函数，则 \\(F(x)\\) 也为偶函数；\n(2)\n若 \\(f(x)\\) 为单调不减函数，则 \\(F(x)\\) 单调不增.",
+      "source_solution": "(2)\n\\(\\displaystyle F'(x)=\\int_0^xf(t)\\mathrm{d}t+xf(x)-2xf(x)=\\int_0^xf(t)\\mathrm{d}t-xf(x)\\xlongequal{\\xi\\in[0,x]}x[f(\\xi)-f(x)]\\).\n由于 \\(f(x)\\) 是单调不减的，所以 \\(f(\\xi)\\leqslant f(x)\\)，故 \\(F'(x)\\leqslant0\\)，即 \\(F(x)\\) 是单调不增的.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-7#q-12",
+      "printed_part": "1",
+      "main": [
+        "M0431"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "M0431"
+      ],
+      "source": "tex/chapters/ch04/xiti4-7.tex",
+      "question_lines": [
+        322,
+        322
+      ],
+      "solution_lines": [
+        326,
+        330
+      ],
+      "evidence": "变力做功主题；原解取重力势能差并代入 GMm/R²=mg，没有另写积分求值。",
+      "href": "reader/xiti4-7.html#q-12",
+      "source_path": "tex/chapters/ch04/xiti4-7.tex",
+      "source_stem": "12(1) 证明：缓慢将质量为 \\(m\\) 的物体从地球表面升高到离地面 \\(h\\) 处，外力所做的功为 \\(\\displaystyle {W=\\frac{mgRh}{R+h}}\\)，其中 \\(g\\) 为地面上的重力加速度，\\(R\\) 为地球的半径；",
+      "source_solution": "(1)\n缓慢提升时，外力所做的功等于重力势能的增量，\\(W=\\Delta E_G=\\dfrac{GMm}{R}-\\dfrac{GMm}{R+h}=GMm\\Bigl(\\dfrac{1}{R}-\\dfrac{1}{R+h}\\Bigr).\\)\n现在消去地球质量 \\(M\\)，我们有 \\(\\dfrac{GMm}{R^2}=mg\\Rightarrow M=\\dfrac{mgR^2}{Gm}\\)，代入上式则有\n\\[W=G\\cdot\\frac{mgR^2}{Gm}\\cdot m\\Bigl(\\frac{1}{R}-\\frac{1}{R+h}\\Bigr)=\\frac{mgRh}{R+h}.\\]",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-7#q-12",
+      "printed_part": "2",
+      "main": [
+        "M0431"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "M0431"
+      ],
+      "source": "tex/chapters/ch04/xiti4-7.tex",
+      "question_lines": [
+        323,
+        323
+      ],
+      "solution_lines": [
+        332,
+        332
+      ],
+      "evidence": "沿用上一问的做功公式代入卫星质量和起止高度；勿把这问算作实际使用某个积分技巧。",
+      "href": "reader/xiti4-7.html#q-12",
+      "source_path": "tex/chapters/ch04/xiti4-7.tex",
+      "source_stem": "(2)\n一颗人造地球卫星的质量为 173 kg，在高于地面 630 km 处进入轨道，问把这颗卫星从地面送到 630 km 的高空处，克服地球引力要做多少功？其中 \\(g\\) 取 \\(9.8\\) m/s\\(^{2}\\)，地球半径 \\(R=6\\,370\\) km.",
+      "source_solution": "(2)\n\\(W=\\dfrac{mgRh}{R+h}=\\dfrac{173\\times9.8\\times6370\\times10^3\\times630\\times10^3}{6370\\times10^3+630\\times10^3}\\approx9.72\\times10^8(J).\\)",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-7#q-14",
+      "printed_part": "1",
+      "main": [
+        "M0431"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "M0431"
+      ],
+      "source": "tex/chapters/ch04/xiti4-7.tex",
+      "question_lines": [
+        344,
+        344
+      ],
+      "solution_lines": [
+        347,
+        351
+      ],
+      "evidence": "底边在水面时用 s=b−bx/a 写微元 dF=ρgx s dx 后积分。",
+      "href": "reader/xiti4-7.html#q-14",
+      "source_path": "tex/chapters/ch04/xiti4-7.tex",
+      "source_stem": "(1)\n若底与水面相齐，顶点在下，求薄板承受的静水总压力；",
+      "source_solution": "(1)\n如图建立坐标系. 由相似关系，有 \\(\\dfrac{s}{b}=\\dfrac{a-x}{a}\\Rightarrow s=b-\\dfrac{b}{a}x\\).\n压力微元 \\(\\mathrm{d}F=p\\,\\mathrm{d}S=\\rho gx\\cdot s\\,\\mathrm{d}x=\\rho gx\\Bigl(b-\\dfrac{b}{a}x\\Bigr)\\mathrm{d}x\\).\n于是 \\(\\displaystyle F=\\rho g\\int_0^a\\Bigl(bx-\\dfrac{b}{a}x^2\\Bigr)\\mathrm{d}x=\\dfrac{1}{6}\\rho ga^2b\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-7#q-14",
+      "printed_part": "2",
+      "main": [
+        "M0431"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "M0431"
+      ],
+      "source": "tex/chapters/ch04/xiti4-7.tex",
+      "question_lines": [
+        345,
+        345
+      ],
+      "solution_lines": [
+        353,
+        356
+      ],
+      "evidence": "顶点在水面时用 s=bx/a 建模，微元与上一问的条带宽不同。",
+      "href": "reader/xiti4-7.html#q-14",
+      "source_path": "tex/chapters/ch04/xiti4-7.tex",
+      "source_stem": "(2)\n若顶点与水面相齐，底在水下，且与水面平行，求薄板承受的静水总压力.",
+      "source_solution": "(2)\n同上题建系，由相似关系，有 \\(\\dfrac{s}{b}=\\dfrac{x}{a}\\Rightarrow s=\\dfrac{b}{a}x\\).\n压力微元 \\(\\mathrm{d}F=p\\,\\mathrm{d}S=\\rho gx\\cdot s\\,\\mathrm{d}x=\\dfrac{b}{a}\\rho gx^2\\mathrm{d}x\\).\n于是 \\(\\displaystyle F=\\dfrac{b}{a}\\rho g\\int_0^ax^2\\mathrm{d}x=\\dfrac{1}{3}\\rho ga^2b\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-7#exam-22",
+      "printed_part": "1",
+      "main": [
+        "M0431"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "M0431"
+      ],
+      "source": "tex/chapters/ch04/xiti4-7.tex",
+      "question_lines": [
+        442,
+        442
+      ],
+      "solution_lines": [
+        446,
+        454
+      ],
+      "evidence": "逐击以深度积分 kx 写做功，用相邻击打做功比求第三次深度。",
+      "href": "reader/xiti4-7.html#exam-22",
+      "source_path": "tex/chapters/ch04/xiti4-7.tex",
+      "source_stem": "(1)\n汽锤击打桩 3 次后，可将桩打进地下多深？",
+      "source_solution": "(1)\n记第 \\(j\\) 次击打后桩的深度为 \\(x_j\\)，这一击中汽锤做功为 \\(W_j\\)，其中 \\(j=1,2,3,\\ldots\\).\n由题意，当桩被打进地下 \\(x\\) m 时，土层对桩的阻力为 \\(kx\\)，\n\\[W_1=\\int_0^{x_1}kx\\mathrm{d}x=\\frac{k}{2}x_1^2=\\frac{k}{2}a^2\\,,\\ W_2=\\int_{x_1}^{x_2}kx\\mathrm{d}x=\\frac{k}{2}\\bigl(x_2^2-a^2\\bigr).\\]\n又 \\(W_2=rW_1\\)，所以 \\(x_2^2-a^2=ra^2\\Rightarrow x_2^2=(r+1)a^2\\).\n进而\n\\[W_3=\\int_{x_2}^{x_3}kx\\mathrm{d}x=\\frac{k}{2}\\bigl(x_3^2-x_2^2\\bigr)=\\frac{k}{2}\\bigl[x_3^2-(r+1)a^2\\bigr].\\]\n又 \\(W_3=rW_2=r^2W_1\\)，所以 \\(x_3^2-(r+1)a^2=r^2a^2\\Rightarrow x_3=\\sqrt{1+r+r^2}a\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti4-7#exam-22",
+      "printed_part": "2",
+      "main": [
+        "M0113"
+      ],
+      "methods": [
+        "C0504"
+      ],
+      "verified_topic_ids": [
+        "M0113",
+        "C0504"
+      ],
+      "source": "tex/chapters/ch04/xiti4-7.tex",
+      "question_lines": [
+        443,
+        443
+      ],
+      "solution_lines": [
+        456,
+        456
+      ],
+      "evidence": "由归纳得到 x_n²=a²∑rʲ，求等比和并取 n→∞；不应把根式里有限等比求和漏掉。",
+      "href": "reader/xiti4-7.html#exam-22",
+      "source_path": "tex/chapters/ch04/xiti4-7.tex",
+      "source_stem": "(2)\n若击打次数不限，汽锤至多能将桩打进地下多深？",
+      "source_solution": "(2)\n由归纳法易得，\\(x_n=\\sqrt{{\\displaystyle \\sum\\limits_{j=0}^{n-1}}\\,r^j}a=\\sqrt{\\dfrac{1-r^{n}}{1-r}}a\\)，所以 \\({\\displaystyle \\lim\\limits_{n\\to\\infty}}\\,x_n={\\displaystyle \\lim\\limits_{n\\to\\infty}}\\,\\sqrt{\\dfrac{1-r^{n}}{1-r}}a=\\sqrt{\\dfrac{1}{1-r}}a\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti5-2#q-7",
+      "printed_part": "1",
+      "main": [
+        "C0513"
+      ],
+      "methods": [
+        "C0502"
+      ],
+      "verified_topic_ids": [
+        "C0513",
+        "C0502"
+      ],
+      "source": "tex/chapters/ch05/xiti5-2.tex",
+      "question_lines": [
+        196,
+        196
+      ],
+      "solution_lines": [
+        199,
+        207
+      ],
+      "evidence": "用正负部分与 aₙ、|aₙ| 的线性关系，两向证明绝对收敛等价于正负部均收敛。",
+      "href": "reader/xiti5-2.html#q-7",
+      "source_path": "tex/chapters/ch05/xiti5-2.tex",
+      "source_stem": "(1)\n\\(\\displaystyle {\\sum\\limits_{n=1}^{\\infty}a_{n}}\\) 绝对收敛的充要条件是其正部与负部同时收敛；",
+      "source_solution": "(1)\n先证必要性.\n\\[\\sum_{n=1}^{\\infty}a_{n}^{+}=\\sum_{n=1}^{\\infty}\\frac{|a_{n}|+a_{n}}{2}=\\frac{1}{2}\\left(\\sum_{n=1}^{\\infty}a_{n}+\\sum_{n=1}^{\\infty}|a_{n}|\\right);\\quad\\sum_{n=1}^{\\infty}a_{n}^{-}=\\sum_{n=1}^{\\infty}\\frac{|a_{n}|-a_{n}}{2}=\\frac{1}{2}\\left(\\sum_{n=1}^{\\infty}|a_{n}|-\\sum_{n=1}^{\\infty}a_{n}\\right).\\]\n由于 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}}\\) 绝对收敛，所以级数 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}}\\) 与 \\(\\displaystyle {\\sum_{n=1}^{\\infty}|a_{n}|}\\) 收敛，故 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}^{+}}\\) 和 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}^{-}}\\) 同时收敛.\n再证充分性.\n\\[\\sum_{n=1}^{\\infty}a_{n}^{+}=\\sum_{n=1}^{\\infty}\\frac{|a_{n}|+a_{n}}{2}=\\frac{1}{2}\\left(\\sum_{n=1}^{\\infty}a_{n}+\\sum_{n=1}^{\\infty}|a_{n}|\\right);\\quad\\sum_{n=1}^{\\infty}a_{n}^{-}=\\sum_{n=1}^{\\infty}\\frac{|a_{n}|-a_{n}}{2}=\\frac{1}{2}\\left(\\sum_{n=1}^{\\infty}|a_{n}|-\\sum_{n=1}^{\\infty}a_{n}\\right).\\]\n所以 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}=\\sum_{n=1}^{\\infty}a_{n}^{+}-\\sum_{n=1}^{\\infty}a_{n}^{-}}\\)，\\(\\displaystyle {\\sum_{n=1}^{\\infty}|a_{n}|=\\sum_{n=1}^{\\infty}a_{n}^{+}+\\sum_{n=1}^{\\infty}a_{n}^{-}}\\).\n又由于级数 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}^{+}}\\) 与 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}^{-}}\\) 同时收敛，故级数 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}}\\) 与 \\(\\displaystyle {\\sum_{n=1}^{\\infty}|a_{n}|}\\) 收敛，级数 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}}\\) 绝对收敛.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti5-2#q-7",
+      "printed_part": "2",
+      "main": [
+        "C0513"
+      ],
+      "methods": [
+        "C0502"
+      ],
+      "verified_topic_ids": [
+        "C0513",
+        "C0502"
+      ],
+      "source": "tex/chapters/ch05/xiti5-2.tex",
+      "question_lines": [
+        197,
+        197
+      ],
+      "solution_lines": [
+        209,
+        218
+      ],
+      "evidence": "在原级数收敛的前提下，用正负部分的线性关系证明条件收敛当且仅当两部分都发散。",
+      "href": "reader/xiti5-2.html#q-7",
+      "source_path": "tex/chapters/ch05/xiti5-2.tex",
+      "source_stem": "(2)\n\\(\\displaystyle {\\sum\\limits_{n=1}^{\\infty}a_{n}}\\) 条件收敛的充要条件是其正部与负部同时发散.",
+      "source_solution": "(2)\n先证必要性.\n由于 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}}\\) 条件收敛，故级数 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}}\\) 收敛，级数 \\(\\displaystyle {\\sum_{n=1}^{\\infty}|a_{n}|}\\) 发散.\n\\[\\sum_{n=1}^{\\infty}a_{n}^{+}=\\sum_{n=1}^{\\infty}\\frac{|a_{n}|+a_{n}}{2}=\\frac{1}{2}\\left(\\sum_{n=1}^{\\infty}a_{n}+\\sum_{n=1}^{\\infty}|a_{n}|\\right);\\quad\\sum_{n=1}^{\\infty}a_{n}^{-}=\\sum_{n=1}^{\\infty}\\frac{|a_{n}|-a_{n}}{2}=\\frac{1}{2}\\left(\\sum_{n=1}^{\\infty}|a_{n}|-\\sum_{n=1}^{\\infty}a_{n}\\right).\\]\n故 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}^{+}}\\) 和 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}^{-}}\\) 同时发散. (发散 + 收敛 = 发散)\n再证充分性.\n\\[\\begin{aligned}\\sum_{n=1}^{\\infty}a_{n}^{+}&=\\sum_{n=1}^{\\infty}\\frac{|a_{n}|+a_{n}}{2}=\\frac{1}{2}\\left(\\sum_{n=1}^{\\infty}a_{n}+\\sum_{n=1}^{\\infty}|a_{n}|\\right)\\quad\\sum_{n=1}^{\\infty}a_{n}^{-}=\\sum_{n=1}^{\\infty}\\frac{|a_{n}|-a_{n}}{2}=\\frac{1}{2}\\left(\\sum_{n=1}^{\\infty}|a_{n}|-\\sum_{n=1}^{\\infty}a_{n}\\right)\\end{aligned}\\]\n由于 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}^{+}}\\) 和 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}^{-}}\\) 同时发散，\\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}}\\) 收敛，\n若 \\(\\displaystyle {\\sum_{n=1}^{\\infty}|a_{n}|}\\) 收敛，则 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}^{+}=\\frac{1}{2}\\left(\\sum_{n=1}^{\\infty}a_{n}+\\sum_{n=1}^{\\infty}|a_{n}|\\right)}\\) 收敛，与 \\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}^{+}}\\) 发散相悖. 故 \\(\\displaystyle {\\sum_{n=1}^{\\infty}|a_{n}|}\\) 发散.\n综上，\\(\\displaystyle {\\sum_{n=1}^{\\infty}a_{n}}\\) 条件收敛.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti5-5#q-6",
+      "printed_part": "1",
+      "main": [
+        "C0524"
+      ],
+      "methods": [
+        "C0104",
+        "M0424"
+      ],
+      "verified_topic_ids": [
+        "C0524",
+        "C0104",
+        "M0424"
+      ],
+      "source": "tex/chapters/ch05/xiti5-5.tex",
+      "question_lines": [
+        150,
+        150
+      ],
+      "solution_lines": [
+        156,
+        161
+      ],
+      "evidence": "半周期平移后函数反号，把两个半周期平移到同一区间，使偶次傅里叶系数相消。",
+      "href": "reader/xiti5-5.html#q-6",
+      "source_path": "tex/chapters/ch05/xiti5-5.tex",
+      "source_stem": "(1)\n如果 \\(f(x-\\pi)=-f(x)\\)，那么 \\(f(x)\\) 的傅里叶系数 \\(a_{0}=0\\)，\\(a_{2k}=0\\)，\\(b_{2k}=0\\ (k=1,2,\\cdots)\\)；\n(2)\n如果 \\(f(x-\\pi)=f(x)\\)，那么 \\(f(x)\\) 的傅里叶系数 \\(a_{2k+1}=0\\)，\\(b_{2k+1}=0\\ (k=0,1,2,\\cdots)\\).",
+      "source_solution": "(1)\n由于 \\(f(x-\\pi)=-f(x)\\)，且周期函数 \\(f(x)\\) 以 \\(2\\pi\\) 为周期，所以\n\\(f(x-\\pi)=-f(x)=f(x+\\pi)\\)，\\(f(x+\\pi)=f(x-\\pi)\\)\n\\[\\begin{aligned}a_{2n}&=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi}f(x)\\cos(2nx)\\mathrm{d}x=\\frac{1}{\\pi}\\left[\\int_{-\\pi}^{0}f(x)\\cos(2nx)\\mathrm{d}x+\\int_{0}^{\\pi}f(x)\\cos(2nx)\\mathrm{d}x\\right]\\\\&=\\frac{1}{\\pi}\\left[-\\int_{-\\pi}^{0}f(x+\\pi)\\cos(2nx+2n\\pi)\\mathrm{d}(x+\\pi)+\\int_{0}^{\\pi}f(x)\\cos(2nx)\\mathrm{d}x\\right]\\\\&=\\frac{1}{\\pi}\\left[-\\int_{0}^{\\pi}f(t)\\cos(2nt)\\mathrm{d}t+\\int_{0}^{\\pi}f(x)\\cos(2nx)\\mathrm{d}x\\right]=0\\ (n=0,1,2,\\ldots)\\end{aligned}\\]\n\\[\\begin{aligned}b_{2n}&=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi}f(x)\\sin(2nx)\\mathrm{d}x=\\frac{1}{\\pi}\\left[\\int_{-\\pi}^{0}f(x)\\sin(2nx)\\mathrm{d}x+\\int_{0}^{\\pi}f(x)\\sin(2nx)\\mathrm{d}x\\right]\\\\&=\\frac{1}{\\pi}\\left[-\\int_{-\\pi}^{0}f(x+\\pi)\\sin(2nx+2n\\pi)\\mathrm{d}(x+\\pi)+\\int_{0}^{\\pi}f(x)\\sin(2nx)\\mathrm{d}x\\right]\\\\&=\\frac{1}{\\pi}\\left[-\\int_{0}^{\\pi}f(t)\\sin(2nt)\\mathrm{d}t+\\int_{0}^{\\pi}f(x)\\sin(2nx)\\mathrm{d}x\\right]=0\\ (n=1,2,3,\\ldots)\\end{aligned}\\]\n证毕.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti5-5#q-6",
+      "printed_part": "2",
+      "main": [
+        "C0524"
+      ],
+      "methods": [
+        "C0104",
+        "M0424"
+      ],
+      "verified_topic_ids": [
+        "C0524",
+        "C0104",
+        "M0424"
+      ],
+      "source": "tex/chapters/ch05/xiti5-5.tex",
+      "question_lines": [
+        150,
+        150
+      ],
+      "solution_lines": [
+        163,
+        167
+      ],
+      "evidence": "平移 π 后函数不变，用积分变量平移和奇次三角项变号消去奇次系数。",
+      "href": "reader/xiti5-5.html#q-6",
+      "source_path": "tex/chapters/ch05/xiti5-5.tex",
+      "source_stem": "(1)\n如果 \\(f(x-\\pi)=-f(x)\\)，那么 \\(f(x)\\) 的傅里叶系数 \\(a_{0}=0\\)，\\(a_{2k}=0\\)，\\(b_{2k}=0\\ (k=1,2,\\cdots)\\)；\n(2)\n如果 \\(f(x-\\pi)=f(x)\\)，那么 \\(f(x)\\) 的傅里叶系数 \\(a_{2k+1}=0\\)，\\(b_{2k+1}=0\\ (k=0,1,2,\\cdots)\\).",
+      "source_solution": "(2)\n由于 \\(f(x-\\pi)=f(x)\\)，且周期函数 \\(f(x)\\) 以 \\(2\\pi\\) 为周期，所以\n\\(f(x-\\pi)=f(x)=f(x+\\pi)\\)，\\(f(x+\\pi)=f(x-\\pi)\\)，周期函数 \\(f(x)\\) 以 \\(\\pi\\) 为周期.\n\\[\\begin{aligned}a_{2n+1}&=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi}f(x)\\cos[(2n+1)x]\\mathrm{d}x\\\\&=\\frac{1}{\\pi}\\left[\\int_{-\\pi}^{0}f(x)\\cos[(2n+1)x]\\mathrm{d}x+\\int_{0}^{\\pi}f(x)\\cos[(2n+1)x]\\mathrm{d}x\\right]\\\\&=\\frac{1}{\\pi}\\left[-\\int_{-\\pi}^{0}f(x+\\pi)\\cos[(2n+1)(x+\\pi)]\\mathrm{d}(x+\\pi)+\\int_{0}^{\\pi}f(x)\\cos[(2n+1)x]\\mathrm{d}x\\right]\\\\&=\\frac{1}{\\pi}\\left[-\\int_{0}^{\\pi}f(t)\\cos[(2n+1)t]\\mathrm{d}t+\\int_{0}^{\\pi}f(x)\\cos[(2n+1)x]\\mathrm{d}x\\right]=0\\ (n=0,1,2,\\ldots)\\end{aligned}\\]\n\\[\\begin{aligned}b_{2n+1}&=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi}f(x)\\sin[(2n+1)x]\\mathrm{d}x\\\\&=\\frac{1}{\\pi}\\left[\\int_{-\\pi}^{0}f(x)\\sin[(2n+1)x]\\mathrm{d}x+\\int_{0}^{\\pi}f(x)\\sin[(2n+1)x]\\mathrm{d}x\\right]\\\\&=\\frac{1}{\\pi}\\left[-\\int_{-\\pi}^{0}f(x+\\pi)\\sin[(2n+1)(x+\\pi)]\\mathrm{d}(x+\\pi)+\\int_{0}^{\\pi}f(x)\\sin[(2n+1)x]\\mathrm{d}x\\right]\\\\&=\\frac{1}{\\pi}\\left[-\\int_{0}^{\\pi}f(t)\\sin[(2n+1)t]\\mathrm{d}t+\\int_{0}^{\\pi}f(x)\\sin[(2n+1)x]\\mathrm{d}x\\right]=0\\ (n=0,1,2,\\ldots)\\end{aligned}\\]",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti6-2#q-5",
+      "printed_part": "1",
+      "main": [
+        "C0605"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0605"
+      ],
+      "source": "tex/chapters/ch06/xiti6-2.tex",
+      "question_lines": [
+        57,
+        57
+      ],
+      "solution_lines": [
+        58,
+        59
+      ],
+      "evidence": "关于原点对称，三个分量全部反号。",
+      "href": "reader/xiti6-2.html#q-5",
+      "source_path": "tex/chapters/ch06/xiti6-2.tex",
+      "source_stem": "5求出点 \\(A(3,-2,1)\\) 关于 (1) 原点；(2) 各坐标轴；(3) 各坐标面对称的对称点的坐标.",
+      "source_solution": "答案 (1) \\((-3,2,-1)\\)；(2) 关于 \\(x,y,z\\) 轴依次为 \\((3,2,-1)\\)、\\((-3,-2,-1)\\)、\\((-3,2,1)\\)；(3) 关于 \\(xOy,yOz,xOz\\) 面依次为 \\((3,-2,-1)\\)、\\((-3,-2,1)\\)、\\((3,2,1)\\).\n解析 关于谁对称，谁对应的坐标分量不变，其余的分量变为相反数；关于原点对称，则所有分量都取相反数.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti6-2#q-5",
+      "printed_part": "2",
+      "main": [
+        "C0605"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0605"
+      ],
+      "source": "tex/chapters/ch06/xiti6-2.tex",
+      "question_lines": [
+        57,
+        57
+      ],
+      "solution_lines": [
+        58,
+        59
+      ],
+      "evidence": "分别关于 x、y、z 轴对称，保留对应轴分量，其余反号。",
+      "href": "reader/xiti6-2.html#q-5",
+      "source_path": "tex/chapters/ch06/xiti6-2.tex",
+      "source_stem": "5求出点 \\(A(3,-2,1)\\) 关于 (1) 原点；(2) 各坐标轴；(3) 各坐标面对称的对称点的坐标.",
+      "source_solution": "答案 (1) \\((-3,2,-1)\\)；(2) 关于 \\(x,y,z\\) 轴依次为 \\((3,2,-1)\\)、\\((-3,-2,-1)\\)、\\((-3,2,1)\\)；(3) 关于 \\(xOy,yOz,xOz\\) 面依次为 \\((3,-2,-1)\\)、\\((-3,-2,1)\\)、\\((3,2,1)\\).\n解析 关于谁对称，谁对应的坐标分量不变，其余的分量变为相反数；关于原点对称，则所有分量都取相反数.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti6-2#q-5",
+      "printed_part": "3",
+      "main": [
+        "C0605"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0605"
+      ],
+      "source": "tex/chapters/ch06/xiti6-2.tex",
+      "question_lines": [
+        57,
+        57
+      ],
+      "solution_lines": [
+        58,
+        59
+      ],
+      "evidence": "分别关于三个坐标面对称，只把垂直该面的坐标分量反号。",
+      "href": "reader/xiti6-2.html#q-5",
+      "source_path": "tex/chapters/ch06/xiti6-2.tex",
+      "source_stem": "5求出点 \\(A(3,-2,1)\\) 关于 (1) 原点；(2) 各坐标轴；(3) 各坐标面对称的对称点的坐标.",
+      "source_solution": "答案 (1) \\((-3,2,-1)\\)；(2) 关于 \\(x,y,z\\) 轴依次为 \\((3,2,-1)\\)、\\((-3,-2,-1)\\)、\\((-3,2,1)\\)；(3) 关于 \\(xOy,yOz,xOz\\) 面依次为 \\((3,-2,-1)\\)、\\((-3,-2,1)\\)、\\((3,2,1)\\).\n解析 关于谁对称，谁对应的坐标分量不变，其余的分量变为相反数；关于原点对称，则所有分量都取相反数.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti6-3#q-3",
+      "printed_part": "1",
+      "main": [
+        "C0607"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0607"
+      ],
+      "source": "tex/chapters/ch06/xiti6-3.tex",
+      "question_lines": [
+        89,
+        89
+      ],
+      "solution_lines": [
+        94,
+        94
+      ],
+      "evidence": "两向量数量积，提出数乘再按分量求和。",
+      "href": "reader/xiti6-3.html#q-3",
+      "source_path": "tex/chapters/ch06/xiti6-3.tex",
+      "source_stem": "(1)\n\\((2\\boldsymbol{a})\\cdot(3\\boldsymbol{b})\\)；\n(2)\n\\((2\\boldsymbol{a})\\times(3\\boldsymbol{b})\\)；",
+      "source_solution": "(1)\n\\((2\\vec a)\\cdot(3\\vec b)=6\\vec a\\cdot\\vec b=6[1\\times(-1)+(-1)\\times2+2\\times1]=-6\\);",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti6-3#q-3",
+      "printed_part": "2",
+      "main": [
+        "C0609"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0609"
+      ],
+      "source": "tex/chapters/ch06/xiti6-3.tex",
+      "question_lines": [
+        89,
+        89
+      ],
+      "solution_lines": [
+        96,
+        96
+      ],
+      "evidence": "两向量向量积，提出系数后按行列式算。",
+      "href": "reader/xiti6-3.html#q-3",
+      "source_path": "tex/chapters/ch06/xiti6-3.tex",
+      "source_stem": "(1)\n\\((2\\boldsymbol{a})\\cdot(3\\boldsymbol{b})\\)；\n(2)\n\\((2\\boldsymbol{a})\\times(3\\boldsymbol{b})\\)；",
+      "source_solution": "(2)\n\\((2\\vec a)\\times(3\\vec b)=6\\vec a\\times\\vec b=6\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\1&-1&2\\\\-1&2&1\\end{vmatrix}=\\{-30,-18,6\\}\\);",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti6-3#q-3",
+      "printed_part": "3",
+      "main": [
+        "C0607"
+      ],
+      "methods": [
+        "C0602"
+      ],
+      "verified_topic_ids": [
+        "C0607",
+        "C0602"
+      ],
+      "source": "tex/chapters/ch06/xiti6-3.tex",
+      "question_lines": [
+        90,
+        90
+      ],
+      "solution_lines": [
+        97,
+        97
+      ],
+      "evidence": "数量积对加法分配并按分量求值。",
+      "href": "reader/xiti6-3.html#q-3",
+      "source_path": "tex/chapters/ch06/xiti6-3.tex",
+      "source_stem": "(3)\n\\((\\boldsymbol{a}-\\boldsymbol{b})\\cdot(\\boldsymbol{a}+2\\boldsymbol{c})\\)；\n(4)\n\\((\\boldsymbol{a}-\\boldsymbol{b})\\times(\\boldsymbol{a}+2\\boldsymbol{b})\\)；",
+      "source_solution": "(3)\n\\((\\vec a-\\vec b)\\cdot(\\vec a+2\\vec c)=|\\vec a|^2+2\\vec a\\cdot\\vec c-\\vec a\\cdot\\vec b-2\\vec b\\cdot\\vec c=-15\\);",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti6-3#q-3",
+      "printed_part": "4",
+      "main": [
+        "C0609"
+      ],
+      "methods": [
+        "C0602"
+      ],
+      "verified_topic_ids": [
+        "C0609",
+        "C0602"
+      ],
+      "source": "tex/chapters/ch06/xiti6-3.tex",
+      "question_lines": [
+        90,
+        90
+      ],
+      "solution_lines": [
+        98,
+        98
+      ],
+      "evidence": "叉积按分配律展开，用反交换与自叉积为零。",
+      "href": "reader/xiti6-3.html#q-3",
+      "source_path": "tex/chapters/ch06/xiti6-3.tex",
+      "source_stem": "(3)\n\\((\\boldsymbol{a}-\\boldsymbol{b})\\cdot(\\boldsymbol{a}+2\\boldsymbol{c})\\)；\n(4)\n\\((\\boldsymbol{a}-\\boldsymbol{b})\\times(\\boldsymbol{a}+2\\boldsymbol{b})\\)；",
+      "source_solution": "(4)\n\\((\\vec a-\\vec b)\\times(\\vec a+2\\vec b)=\\vec a\\times\\vec a+2\\vec a\\times\\vec b-\\vec b\\times\\vec a-2\\vec b\\times\\vec b=3\\vec a\\times\\vec b=\\{-15,-9,3\\}\\)",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti6-3#q-3",
+      "printed_part": "5",
+      "main": [
+        "C0610"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0610"
+      ],
+      "source": "tex/chapters/ch06/xiti6-3.tex",
+      "question_lines": [
+        91,
+        91
+      ],
+      "solution_lines": [
+        99,
+        99
+      ],
+      "evidence": "先叉后点，原解明确写成混合积行列式。",
+      "href": "reader/xiti6-3.html#q-3",
+      "source_path": "tex/chapters/ch06/xiti6-3.tex",
+      "source_stem": "(5)\n\\((\\boldsymbol{a}\\times(2\\boldsymbol{b}))\\cdot\\boldsymbol{c}\\).",
+      "source_solution": "(5)\n\\(\\vec a\\times(2\\vec b)\\cdot\\vec c=2\\left[\\vec a,\\vec b,\\vec c\\right]=2\\begin{vmatrix}1&-1&2\\\\-1&2&1\\\\-3&1&-2\\end{vmatrix}=20\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti6-3#q-6",
+      "printed_part": "1",
+      "main": [
+        "M0608"
+      ],
+      "methods": [
+        "C0607"
+      ],
+      "verified_topic_ids": [
+        "M0608",
+        "C0607"
+      ],
+      "source": "tex/chapters/ch06/xiti6-3.tex",
+      "question_lines": [
+        122,
+        122
+      ],
+      "solution_lines": [
+        125,
+        125
+      ],
+      "evidence": "求 b 沿 a 的投影，用 a·b/|a|。",
+      "href": "reader/xiti6-3.html#q-6",
+      "source_path": "tex/chapters/ch06/xiti6-3.tex",
+      "source_stem": "(1)\n\\(\\mathrm{Prj}_{\\boldsymbol{a}}\\,\\boldsymbol{b}\\)；\n(2)\n\\(\\mathrm{Prj}_{\\boldsymbol{b}}\\,\\boldsymbol{a}\\)；\n(3)\n\\((\\overparen{\\boldsymbol{a},\\boldsymbol{b}})\\).",
+      "source_solution": "(1)\n\\(\\mathrm{Prj}_{\\vec a}\\vec b=\\dfrac{\\vec a\\cdot\\vec b}{|\\vec a|}=\\dfrac{3}{\\sqrt{14}}\\);",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti6-3#q-6",
+      "printed_part": "2",
+      "main": [
+        "M0608"
+      ],
+      "methods": [
+        "C0607"
+      ],
+      "verified_topic_ids": [
+        "M0608",
+        "C0607"
+      ],
+      "source": "tex/chapters/ch06/xiti6-3.tex",
+      "question_lines": [
+        122,
+        122
+      ],
+      "solution_lines": [
+        127,
+        127
+      ],
+      "evidence": "求 a 沿 b 的投影，分母换成 |b|。",
+      "href": "reader/xiti6-3.html#q-6",
+      "source_path": "tex/chapters/ch06/xiti6-3.tex",
+      "source_stem": "(1)\n\\(\\mathrm{Prj}_{\\boldsymbol{a}}\\,\\boldsymbol{b}\\)；\n(2)\n\\(\\mathrm{Prj}_{\\boldsymbol{b}}\\,\\boldsymbol{a}\\)；\n(3)\n\\((\\overparen{\\boldsymbol{a},\\boldsymbol{b}})\\).",
+      "source_solution": "(2)\n\\(\\mathrm{Prj}_{\\vec b}\\vec a=\\dfrac{\\vec a\\cdot\\vec b}{|\\vec b|}=\\dfrac{3}{\\sqrt{6}}\\);",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti6-3#q-6",
+      "printed_part": "3",
+      "main": [
+        "C0607"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0607"
+      ],
+      "source": "tex/chapters/ch06/xiti6-3.tex",
+      "question_lines": [
+        122,
+        122
+      ],
+      "solution_lines": [
+        128,
+        128
+      ],
+      "evidence": "求两向量夹角，用点积除二者模的乘积再取 arccos；不要求正交投影。",
+      "href": "reader/xiti6-3.html#q-6",
+      "source_path": "tex/chapters/ch06/xiti6-3.tex",
+      "source_stem": "(1)\n\\(\\mathrm{Prj}_{\\boldsymbol{a}}\\,\\boldsymbol{b}\\)；\n(2)\n\\(\\mathrm{Prj}_{\\boldsymbol{b}}\\,\\boldsymbol{a}\\)；\n(3)\n\\((\\overparen{\\boldsymbol{a},\\boldsymbol{b}})\\).",
+      "source_solution": "(3)\n\\(\\left(\\overparen{\\vec a,\\vec b}\\right)=\\arccos\\dfrac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}=\\arccos\\dfrac{3}{2\\sqrt{21}}\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti6-3#q-7",
+      "printed_part": "1",
+      "main": [
+        "C0609"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0609"
+      ],
+      "source": "tex/chapters/ch06/xiti6-3.tex",
+      "question_lines": [
+        132,
+        132
+      ],
+      "solution_lines": [
+        134,
+        134
+      ],
+      "evidence": "三角形面积等于两边叉积模的一半。",
+      "href": "reader/xiti6-3.html#q-7",
+      "source_path": "tex/chapters/ch06/xiti6-3.tex",
+      "source_stem": "(1)\n\\(\\triangle MAB\\) 的面积；\n(2)\n以 \\(\\overrightarrow{MA}\\)，\\(\\overrightarrow{MB}\\) 为邻边的平行四边形的面积；\n(3)\n同时垂直于 \\(\\overrightarrow{MA}\\)，\\(\\overrightarrow{MB}\\) 的单位向量 \\(\\boldsymbol{a}\\).",
+      "source_solution": "(1)\n\\(\\overrightarrow{MA}=\\{-3,1,2\\}\\), \\(\\overrightarrow{MB}=\\{0,-1,3\\}\\), \\(S_{\\triangle MAB}=\\dfrac{1}{2}\\left|\\overrightarrow{MA}\\times\\overrightarrow{MB}\\right|=\\dfrac{\\sqrt{115}}{2}\\);",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti6-3#q-7",
+      "printed_part": "2",
+      "main": [
+        "C0609"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0609"
+      ],
+      "source": "tex/chapters/ch06/xiti6-3.tex",
+      "question_lines": [
+        132,
+        132
+      ],
+      "solution_lines": [
+        136,
+        136
+      ],
+      "evidence": "平行四边形面积是两邻边叉积的模。",
+      "href": "reader/xiti6-3.html#q-7",
+      "source_path": "tex/chapters/ch06/xiti6-3.tex",
+      "source_stem": "(1)\n\\(\\triangle MAB\\) 的面积；\n(2)\n以 \\(\\overrightarrow{MA}\\)，\\(\\overrightarrow{MB}\\) 为邻边的平行四边形的面积；\n(3)\n同时垂直于 \\(\\overrightarrow{MA}\\)，\\(\\overrightarrow{MB}\\) 的单位向量 \\(\\boldsymbol{a}\\).",
+      "source_solution": "(2)\n\\(S=\\left|\\overrightarrow{MA}\\times\\overrightarrow{MB}\\right|=\\sqrt{115}\\);",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti6-3#q-7",
+      "printed_part": "3",
+      "main": [
+        "C0609"
+      ],
+      "methods": [
+        "C0601"
+      ],
+      "verified_topic_ids": [
+        "C0609",
+        "C0601"
+      ],
+      "source": "tex/chapters/ch06/xiti6-3.tex",
+      "question_lines": [
+        132,
+        132
+      ],
+      "solution_lines": [
+        137,
+        137
+      ],
+      "evidence": "叉积给同时垂直两边的方向，再单位化并保留正、负方向。",
+      "href": "reader/xiti6-3.html#q-7",
+      "source_path": "tex/chapters/ch06/xiti6-3.tex",
+      "source_stem": "(1)\n\\(\\triangle MAB\\) 的面积；\n(2)\n以 \\(\\overrightarrow{MA}\\)，\\(\\overrightarrow{MB}\\) 为邻边的平行四边形的面积；\n(3)\n同时垂直于 \\(\\overrightarrow{MA}\\)，\\(\\overrightarrow{MB}\\) 的单位向量 \\(\\boldsymbol{a}\\).",
+      "source_solution": "(3)\n\\(\\vec\\alpha=\\pm\\dfrac{\\overrightarrow{MA}\\times\\overrightarrow{MB}}{\\left|\\overrightarrow{MA}\\times\\overrightarrow{MB}\\right|}=\\pm\\dfrac{1}{\\sqrt{115}}\\langle5,9,3\\rangle\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti4#q-4",
+      "printed_part": "1",
+      "main": [
+        "C0410"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0410"
+      ],
+      "source": "tex/chapters/ch04/zongxiti4.tex",
+      "question_lines": [
+        87,
+        87
+      ],
+      "solution_lines": [
+        89,
+        89
+      ],
+      "evidence": "由变上限积分求导，将 F′ 写成 f+1/f，再用算术–几何均值不等式得下界2。",
+      "href": "reader/zongxiti4.html#q-4",
+      "source_path": "tex/chapters/ch04/zongxiti4.tex",
+      "source_stem": "(1)\n\\(F'(x)\\geqslant2\\)；\n(2)\n方程 \\(F(x)=0\\) 在区间 \\((a,b)\\) 内有且仅有一个根.",
+      "source_solution": "(1)\n\\(F'(x)=f(x)+\\dfrac{1}{f(x)}\\geqslant2\\sqrt{f(x)\\cdot\\dfrac{1}{f(x)}}=2.\\)",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti4#q-4",
+      "printed_part": "2",
+      "main": [
+        "C0136"
+      ],
+      "methods": [
+        "C0319",
+        "C0407"
+      ],
+      "verified_topic_ids": [
+        "C0136",
+        "C0319",
+        "C0407"
+      ],
+      "source": "tex/chapters/ch04/zongxiti4.tex",
+      "question_lines": [
+        87,
+        87
+      ],
+      "solution_lines": [
+        91,
+        96
+      ],
+      "evidence": "据导数知严格单调；以积分型柯西不等式说明端点异号，再用零点定理。",
+      "href": "reader/zongxiti4.html#q-4",
+      "source_path": "tex/chapters/ch04/zongxiti4.tex",
+      "source_stem": "(1)\n\\(F'(x)\\geqslant2\\)；\n(2)\n方程 \\(F(x)=0\\) 在区间 \\((a,b)\\) 内有且仅有一个根.",
+      "source_solution": "(2)\n由 (1)，\\(F(x)\\) 在 \\([a,b]\\) 上单调递增，又 \\(F(x)\\in C[a,b]\\)，所以 \\(F(x)\\) 在 \\([a,b]\\) 上至多有 1 个零点. 而\n\\[F(a)=\\int_b^a\\frac{\\mathrm{d}t}{f(t)}=-\\int_a^b\\frac{\\mathrm{d}t}{f(t)}\\,,\\ F(b)=\\int_a^bf(t)\\mathrm{d}t,\\]\n由 Cauchy 不等式，\n\\[F(a)F(b)=-\\int_a^b\\frac{\\mathrm{d}t}{f(t)}\\cdot\\int_a^bf(t)\\mathrm{d}t\\leqslant-\\Bigl(\\int_a^b1\\,\\mathrm{d}t\\Bigr)^2=-(b-a)^2<0,\\]\n由零点定理即可得证.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti4#q-18",
+      "printed_part": "1",
+      "main": [
+        "M0431"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "M0431"
+      ],
+      "source": "tex/chapters/ch04/zongxiti4.tex",
+      "question_lines": [
+        249,
+        249
+      ],
+      "solution_lines": [
+        252,
+        258
+      ],
+      "evidence": "密度依赖极径，取薄圆环，dS=2πρ dρ，累加求质量。",
+      "href": "reader/zongxiti4.html#q-18",
+      "source_path": "tex/chapters/ch04/zongxiti4.tex",
+      "source_stem": "18设有半径为 \\(R\\) 的圆盘，密度 \\(\\mu\\) 分别为：(1) \\(\\mu=2\\rho\\) (\\(\\rho\\) 为极径)；(2) \\(\\mu=\\theta\\) (\\(\\theta\\) 为极角)，求圆盘的质量.",
+      "source_solution": "(1)\n\\[\\begin{aligned}[t]\n\\Delta S&=\\pi(\\rho+\\Delta\\rho)^2-\\pi\\rho^2\n=2\\pi\\rho\\Delta\\rho+\\pi(\\Delta\\rho)^2\n\\quad\\Rightarrow\\quad \\mathrm{d}S=2\\pi\\rho\\,\\mathrm{d}\\rho,\\\\\nm&=\\int_0^R\\mu\\cdot2\\pi\\rho\\,\\mathrm{d}\\rho\n=4\\pi\\int_0^R\\rho^2\\,\\mathrm{d}\\rho=\\frac{4}{3}\\pi R^3.\n\\end{aligned}\\]",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti4#q-18",
+      "printed_part": "2",
+      "main": [
+        "M0431"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "M0431"
+      ],
+      "source": "tex/chapters/ch04/zongxiti4.tex",
+      "question_lines": [
+        249,
+        249
+      ],
+      "solution_lines": [
+        260,
+        268
+      ],
+      "evidence": "密度依赖极角，取薄扇形条，dS=R²dθ/2，求质量。",
+      "href": "reader/zongxiti4.html#q-18",
+      "source_path": "tex/chapters/ch04/zongxiti4.tex",
+      "source_stem": "18设有半径为 \\(R\\) 的圆盘，密度 \\(\\mu\\) 分别为：(1) \\(\\mu=2\\rho\\) (\\(\\rho\\) 为极径)；(2) \\(\\mu=\\theta\\) (\\(\\theta\\) 为极角)，求圆盘的质量.",
+      "source_solution": "(2)\n极角 \\(\\theta\\) 对应的是半径为 \\(R\\) 的扇形，故\n\\[\\begin{aligned}\n\\Delta S&=\\frac12(\\theta+\\Delta\\theta)R^2-\\frac12\\theta R^2\n=\\frac12R^2\\Delta\\theta\n\\quad\\Rightarrow\\quad\\mathrm{d}S=\\frac12R^2\\,\\mathrm{d}\\theta,\\\\\nm&=\\int_0^{2\\pi}\\mu\\cdot\\frac12R^2\\,\\mathrm{d}\\theta\n=\\frac{R^2}{2}\\int_0^{2\\pi}\\theta\\,\\mathrm{d}\\theta=\\pi^2R^2.\n\\end{aligned}\\]",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti4#q-22",
+      "printed_part": "1",
+      "main": [
+        "M0420"
+      ],
+      "methods": [
+        "C0404"
+      ],
+      "verified_topic_ids": [
+        "M0420",
+        "C0404"
+      ],
+      "source": "tex/chapters/ch04/zongxiti4.tex",
+      "question_lines": [
+        323,
+        323
+      ],
+      "solution_lines": [
+        325,
+        331
+      ],
+      "evidence": "用 |cos t| 的非负性和周期性，把 S(x) 夹在相邻两个整周期积分之间。",
+      "href": "reader/zongxiti4.html#q-22",
+      "source_path": "tex/chapters/ch04/zongxiti4.tex",
+      "source_stem": "(1)\n当 \\(n\\) 为正整数，且 \\(n\\pi\\leqslant x<(n+1)\\pi\\) 时，证明：\\(2n\\leqslant S(x)<2(n+1)\\)；\n(2)\n求 \\(\\displaystyle {\\lim_{x\\to+\\infty}\\frac{S(x)}{x}}\\).",
+      "source_solution": "(1)\n因为 \\(|\\cos x|\\geqslant0\\)，所以 \\(\\displaystyle \\int_0^{n\\pi}|\\cos x|\\mathrm{d}x\\leqslant S(x)\\leqslant\\int_0^{(n+1)\\pi}|\\cos x|\\mathrm{d}x\\)，由周期性，于是\n\\[\\mathrm{LHS}=n\\int_0^{\\pi}|\\cos x|\\mathrm{d}x=n\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}|\\cos x|\\mathrm{d}x=2n\\int_0^{\\frac{\\pi}{2}}\\cos x\\mathrm{d}x=2n;\\]\n\\[\\mathrm{RHS}=(n+1)\\int_0^{\\pi}|\\cos x|\\mathrm{d}x=(n+1)\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}|\\cos x|\\mathrm{d}x=2(n+1)\\int_0^{\\frac{\\pi}{2}}\\cos x\\mathrm{d}x=2(n+1).\\]\n当 \\(x<(n+1)\\pi\\) 时，区间 \\([x,(n+1)\\pi]\\) 上 \\(|\\cos t|\\) 的积分严格为正，故 \\(2n\\leqslant S(x)<2(n+1)\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti4#q-22",
+      "printed_part": "2",
+      "main": [
+        "C0111"
+      ],
+      "methods": [
+        "M0420"
+      ],
+      "verified_topic_ids": [
+        "C0111",
+        "M0420"
+      ],
+      "source": "tex/chapters/ch04/zongxiti4.tex",
+      "question_lines": [
+        323,
+        323
+      ],
+      "solution_lines": [
+        332,
+        332
+      ],
+      "evidence": "把上一问上下界除以 x，用夹逼准则求 S(x)/x 的极限。",
+      "href": "reader/zongxiti4.html#q-22",
+      "source_path": "tex/chapters/ch04/zongxiti4.tex",
+      "source_stem": "(1)\n当 \\(n\\) 为正整数，且 \\(n\\pi\\leqslant x<(n+1)\\pi\\) 时，证明：\\(2n\\leqslant S(x)<2(n+1)\\)；\n(2)\n求 \\(\\displaystyle {\\lim_{x\\to+\\infty}\\frac{S(x)}{x}}\\).",
+      "source_solution": "(2)\n\\(n\\pi\\leqslant x\\leqslant(n+1)\\pi\\) 时，有 \\(\\dfrac{2n}{(n+1)\\pi}\\leqslant\\dfrac{S(x)}{x}\\leqslant\\dfrac{2(n+1)}{n\\pi}\\)，由夹逼准则易知 \\({\\displaystyle \\lim\\limits_{x\\to+\\infty}}\\,\\dfrac{S(x)}{x}=\\dfrac{2}{\\pi}\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti4#q-27",
+      "printed_part": "1",
+      "main": [
+        "C0136",
+        "C0301"
+      ],
+      "methods": [
+        "C0410"
+      ],
+      "verified_topic_ids": [
+        "C0136",
+        "C0301",
+        "C0410"
+      ],
+      "source": "tex/chapters/ch04/zongxiti4.tex",
+      "question_lines": [
+        395,
+        395
+      ],
+      "solution_lines": [
+        398,
+        403
+      ],
+      "evidence": "用面积相等构造 F；端点异号用零点定理，f(1)=0 的情形另构造 G 用罗尔定理。",
+      "href": "reader/zongxiti4.html#q-27",
+      "source_path": "tex/chapters/ch04/zongxiti4.tex",
+      "source_stem": "(1)\n试证：存在 \\(x_{0}\\in(0,1)\\)，使得在区间 \\([0,x_{0}]\\) 上以 \\(f(x_{0})\\) 为高的矩形面积，等于在区间 \\([x_{0},1]\\) 上以 \\(y=f(x)\\) 为曲边的曲边梯形面积；",
+      "source_solution": "(1)\n等价于证明存在 \\(x_0\\in(0,1)\\)，使得 \\(x_0f(x_0)=\\displaystyle\\int_{x_0}^1f(t)\\,\\mathrm{d}t\\). 构造辅助函数 \\(F(x)=xf(x)-\\displaystyle\\int_x^1f(t)\\,\\mathrm{d}t\\).\n当 \\(f(1)>0\\) 时，由连续性和非负性，\\(F(0)=-\\displaystyle\\int_0^1 f(t)\\,\\mathrm{d}t<0\\)，而 \\(F(1)=f(1)>0\\)，由零点定理即可得证.\n当 \\(f(1)=0\\) 时，两端不能直接用零点定理. 这里再构造 \\(G(x)=x\\displaystyle\\int_x^1f(t)\\,\\mathrm{d}t\\). 它在 \\([0,1]\\) 上连续，在 \\((0,1)\\) 内可导，且 \\(G(0)=G(1)=0\\). 由 Rolle 定理，存在 \\(x_0\\in(0,1)\\)，使得 \\(G'(x_0)=-F(x_0)=0\\)，这就是所求的点.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti4#q-27",
+      "printed_part": "2",
+      "main": [
+        "C0319"
+      ],
+      "methods": [
+        "C0410"
+      ],
+      "verified_topic_ids": [
+        "C0319",
+        "C0410"
+      ],
+      "source": "tex/chapters/ch04/zongxiti4.tex",
+      "question_lines": [
+        396,
+        396
+      ],
+      "solution_lines": [
+        404,
+        404
+      ],
+      "evidence": "对构造的 F 求导得 xf′(x)+2f(x)>0，以严格单调证明已知根唯一。",
+      "href": "reader/zongxiti4.html#q-27",
+      "source_path": "tex/chapters/ch04/zongxiti4.tex",
+      "source_stem": "(2)\n又设 \\(f(x)\\) 在区间 \\((0,1)\\) 内可导，且 \\(f'(x)>-\\dfrac{2f(x)}{x}\\)，证明：(1) 中的 \\(x_{0}\\) 是唯一的.",
+      "source_solution": "(2)\n考察 (1) 中构造的 \\(F\\)，求导得 \\(F'(x)=xf'(x)+2f(x)\\). 将题设不等式乘以 \\(x>0\\)，可知 \\(F'(x)>0\\). 所以 \\(F\\) 在 \\((0,1)\\) 上严格单调递增，至多有一个零点. 结合 (1)，\\(x_0\\) 是唯一的.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti4#q-28",
+      "printed_part": "1",
+      "main": [
+        "C0315",
+        "C0314"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0315",
+        "C0314"
+      ],
+      "source": "tex/chapters/ch04/zongxiti4.tex",
+      "question_lines": [
+        409,
+        409
+      ],
+      "solution_lines": [
+        412,
+        412
+      ],
+      "evidence": "在 0 点写一阶麦克劳林公式，保留拉格朗日余项。",
+      "href": "reader/zongxiti4.html#q-28",
+      "source_path": "tex/chapters/ch04/zongxiti4.tex",
+      "source_stem": "(1)\n写出 \\(f(x)\\) 的拉格朗日型余项的一阶麦克劳林公式；",
+      "source_solution": "(1)\n\\(f(x)=f(0)+f'(0)x+\\dfrac{f''(\\xi)}{2}x^2=f'(0)x+\\dfrac{f''(\\xi)}{2}x^2\\)，\\(\\xi\\) 介于 \\(0,x\\) 之间.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti4#q-28",
+      "printed_part": "2",
+      "main": [
+        "M0318"
+      ],
+      "methods": [
+        "C0314",
+        "C0404",
+        "M0403",
+        "C0137"
+      ],
+      "verified_topic_ids": [
+        "M0318",
+        "C0314",
+        "C0404",
+        "M0403",
+        "C0137"
+      ],
+      "source": "tex/chapters/ch04/zongxiti4.tex",
+      "question_lines": [
+        410,
+        410
+      ],
+      "solution_lines": [
+        414,
+        422
+      ],
+      "evidence": "法一以二阶导的最大最小值估余项，对称积分消去奇项再用介值性；法二另对变限积分展开，所以不把法二专有技术硬算成法一。",
+      "href": "reader/zongxiti4.html#q-28",
+      "source_path": "tex/chapters/ch04/zongxiti4.tex",
+      "source_stem": "(2)\n证明：在 \\([-a,a]\\) 上至少存在一点 \\(\\eta\\)，使得 \\(\\displaystyle {a^{3}f''(\\eta)=3\\int_{-a}^{a}f(x)\\,\\mathrm{d}x}\\).",
+      "source_solution": "(2)\n法一：对余项估计\n设 \\(m\\)、\\(M\\) 分别为 \\(f''\\) 在 \\([-a,a]\\) 上的最小值、最大值. 由 (1) 式，逐点有\n\\[\\frac{m}{2}x^2\\leqslant f(x)-f'(0)x\\leqslant\\frac{M}{2}x^2.\\]\n在 \\([-a,a]\\) 上积分，奇函数 \\(f'(0)x\\) 的积分为零，故 \\(\\displaystyle m\\leqslant\\frac{3}{a^3}\\int_{-a}^a f(x)\\,\\mathrm{d}x\\leqslant M\\). 由 \\(f''\\) 的连续性，存在 \\(\\eta\\in[-a,a]\\) 使中间量等于 \\(f''(\\eta)\\).\n法二：对变限积分展开\n令 \\(\\displaystyle F(x)=\\int_{-x}^x f(t)\\,\\mathrm{d}t\\). 由 \\(f(0)=0\\)，有 \\(F(0)=F'(0)=F''(0)=0\\)，且 \\(F^{(3)}(x)=f''(x)+f''(-x)\\). 在 \\(0\\) 处对 \\(F\\) 作含拉格朗日余项的二阶展开，得\n\\[F(a)=\\frac{a^3}{6}\\bigl[f''(\\xi)+f''(-\\xi)\\bigr],\\qquad 0<\\xi<a.\\]\n由介值定理，方括号内两项的平均值等于某个 \\(f''(\\eta)\\)，其中 \\(\\eta\\in[-a,a]\\)，结论随即成立.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti4#q-29",
+      "printed_part": "1",
+      "main": [
+        "M1024"
+      ],
+      "methods": [
+        "C0410",
+        "C1007"
+      ],
+      "verified_topic_ids": [
+        "M1024",
+        "C0410",
+        "C1007"
+      ],
+      "source": "tex/chapters/ch04/zongxiti4.tex",
+      "question_lines": [
+        429,
+        429
+      ],
+      "solution_lines": [
+        433,
+        440
+      ],
+      "evidence": "乘 x+1 后求导消去变限积分，置 z=f′ 化为一阶线性微分方程，以初值定常数。",
+      "href": "reader/zongxiti4.html#q-29",
+      "source_path": "tex/chapters/ch04/zongxiti4.tex",
+      "source_stem": "(1)\n求导数 \\(f'(x)\\)；",
+      "source_solution": "(1)\n由于 \\(\\displaystyle f'(x)=\\dfrac{1}{x+1}\\int_0^xf(t)\\mathrm{d}t-f(x)\\)，RHS 可导，进而 LHS 的 \\(f'(x)\\) 可导.\n等式两边乘 \\((x+1)\\)，得到 \\(\\displaystyle (x+1)f'(x)+(x+1)f(x)-\\int_0^xf(t)\\mathrm{d}t=0\\).\n如果不乘直接求导，会导致变限积分导不掉. 现在两边再对 \\(x\\) 求导，有\n\\((x+1)f''(x)+(x+2)f'(x)=0\\)，令 \\(z=f'(x)\\)，则 \\(z'+\\dfrac{x+2}{x+1}z=0\\)，\n这是一阶线性微分方程，通解为 \\(z=C{\\mathrm{e}}^{-{\\displaystyle \\int_0^x}\\,\\frac{x+2}{x+1}\\mathrm{d}x}=\\dfrac{C{\\mathrm{e}}^{-x}}{x+1}\\)\n由 \\(f(0)=1\\)，\\(f'(0)+f(0)=0\\) 可知 \\(f'(0)=-1\\Rightarrow C=-1\\). 所以 \\(f'(x)=-\\dfrac{{\\mathrm{e}}^{-x}}{x+1}\\)",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti4#q-29",
+      "printed_part": "2",
+      "main": [
+        "M0321",
+        "C0319"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "M0321",
+        "C0319"
+      ],
+      "source": "tex/chapters/ch04/zongxiti4.tex",
+      "question_lines": [
+        430,
+        430
+      ],
+      "solution_lines": [
+        442,
+        446
+      ],
+      "evidence": "用 f′<0 取上界；构造 f−e^(−x)，利用导数非负求下界。",
+      "href": "reader/zongxiti4.html#q-29",
+      "source_path": "tex/chapters/ch04/zongxiti4.tex",
+      "source_stem": "(2)\n证明：当 \\(x\\geqslant0\\) 时，不等式 \\(\\mathrm{e}^{-x}\\leqslant f(x)\\leqslant1\\) 成立.",
+      "source_solution": "(2)\n\\[f'(x)=-\\dfrac{{\\mathrm{e}}^{-x}}{x+1}<0.\\]\n所以 \\(f(x)\\) 在 \\(x\\geqslant0\\) 单调递减，于是有 \\(f(x)\\leqslant f(0)=1\\)；\n对于左侧，构造 \\(F(x)\\coloneqq f(x)-{\\mathrm{e}}^{-x}\\)，\\(F'(x)=\\dfrac{x{\\mathrm{e}}^{-x}}{x+1}\\)，\n易知 \\(F(x)\\) 在 \\(x\\geqslant0\\) 上单调递增，于是 \\(F(x)\\geqslant F(0)=0\\). 得证.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti5#q-9",
+      "printed_part": "1",
+      "main": [
+        "C0112"
+      ],
+      "methods": [
+        "M0113"
+      ],
+      "verified_topic_ids": [
+        "C0112",
+        "M0113"
+      ],
+      "source": "tex/chapters/ch05/zongxiti5.tex",
+      "question_lines": [
+        226,
+        226
+      ],
+      "solution_lines": [
+        230,
+        234
+      ],
+      "evidence": "由初值和递推式证明单调递减且有下界 1，再以递推式求极限。",
+      "href": "reader/zongxiti5.html#q-9",
+      "source_path": "tex/chapters/ch05/zongxiti5.tex",
+      "source_stem": "(1)\n\\(\\displaystyle {\\lim\\limits_{n\\to\\infty}a_{n}}\\) 存在；\n(2)\n级数 \\(\\displaystyle {\\sum\\limits_{n=1}^{\\infty}\\left(\\frac{a_{n}}{a_{n+1}}-1\\right)}\\) 收敛.",
+      "source_solution": "(1)\n由于 \\(a_{1}=2>1\\)，则 \\(\\displaystyle {a_{n+1}=\\frac{1}{2}\\left(a_{n}+\\frac{1}{a_{n}}\\right)\\geqslant1}(n=1,2,3,\\ldots)\\)，即 \\(a_{n}\\geqslant1\\).\n由于 \\(\\displaystyle {a_{n+1}-a_{n}=\\frac{1}{2}\\left(\\frac{1}{a_{n}}-a_{n}\\right)=\\frac{1-a_{n}^{2}}{2a_{n}}\\leqslant0}\\)，所以数列 \\(\\{a_{n}\\}\\) 单调递减有下界，\n因此 \\(\\displaystyle {\\lim_{n\\to\\infty}a_{n}}\\) 存在，且 \\(\\displaystyle {A=\\lim_{n\\to\\infty}a_{n+1}=\\lim_{n\\to\\infty}\\frac{1}{2}\\left(a_{n}+\\frac{1}{a_{n}}\\right)=\\frac{1}{2}\\left(A+\\frac{1}{A}\\right)}\\)，故 \\(\\displaystyle {A=\\lim_{n\\to\\infty}a_{n}=1}\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti5#q-9",
+      "printed_part": "2",
+      "main": [
+        "C0501"
+      ],
+      "methods": [
+        "C0112",
+        "M0505"
+      ],
+      "verified_topic_ids": [
+        "C0501",
+        "C0112",
+        "M0505"
+      ],
+      "source": "tex/chapters/ch05/zongxiti5.tex",
+      "question_lines": [
+        226,
+        226
+      ],
+      "solution_lines": [
+        235,
+        238
+      ],
+      "evidence": "用差 aₙ−aₙ₊₁ 的望远镜和控制部分和，验证部分和单调有界。",
+      "href": "reader/zongxiti5.html#q-9",
+      "source_path": "tex/chapters/ch05/zongxiti5.tex",
+      "source_stem": "(1)\n\\(\\displaystyle {\\lim\\limits_{n\\to\\infty}a_{n}}\\) 存在；\n(2)\n级数 \\(\\displaystyle {\\sum\\limits_{n=1}^{\\infty}\\left(\\frac{a_{n}}{a_{n+1}}-1\\right)}\\) 收敛.",
+      "source_solution": "(2)\n\\[0\\leqslant\\sum_{n=1}^{N}\\left(\\frac{a_n}{a_{n+1}}-1\\right)\n=\\sum_{n=1}^{N}\\frac{a_n-a_{n+1}}{a_{n+1}}\n\\leqslant\\sum_{n=1}^{N}(a_n-a_{n+1})=2-a_{N+1}\\leqslant1.\\]\n部分和单调递增且有上界，故级数收敛.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti5#q-10",
+      "printed_part": "1",
+      "main": [
+        "C0524"
+      ],
+      "methods": [
+        "M0417",
+        "M0403"
+      ],
+      "verified_topic_ids": [
+        "C0524",
+        "M0417",
+        "M0403"
+      ],
+      "source": "tex/chapters/ch05/zongxiti5.tex",
+      "question_lines": [
+        242,
+        242
+      ],
+      "solution_lines": [
+        245,
+        251
+      ],
+      "evidence": "对指定的偶二次函数算傅里叶系数，相应余弦积分分部两次，正弦系数依奇性为零。",
+      "href": "reader/zongxiti5.html#q-10",
+      "source_path": "tex/chapters/ch05/zongxiti5.tex",
+      "source_stem": "(1)\n\\(\\displaystyle {\\sum\\limits_{n=1}^{\\infty}(-1)^{n-1}\\frac{\\cos nx}{n^{2}}}=\\dfrac{\\pi^{2}-3x^{2}}{12}\\)，\\(-\\pi\\leqslant x\\leqslant\\pi\\)；",
+      "source_solution": "(1)\n对 \\(f(x)=\\frac{\\pi^{2}-3x^{2}}{12}\\)，\\(x\\in[-\\pi,\\pi]\\) 进行延拓，周期为 \\(2\\pi\\)，展开为傅里叶级数，则\n\\[\\begin{aligned}a_{n}&=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi}\\frac{\\pi^{2}-3x^{2}}{12}\\cos nx\\,\\mathrm{d}x=\\frac{1}{n\\pi}\\int_{-\\pi}^{\\pi}\\frac{\\pi^{2}-3x^{2}}{12}\\mathrm{d}(\\sin nx)=\\frac{1}{n\\pi}\\int_{-\\pi}^{\\pi}\\frac{x}{2}\\sin nx\\,\\mathrm{d}x\\\\&=-\\frac{1}{n^{2}\\pi}\\int_{-\\pi}^{\\pi}\\frac{x}{2}\\mathrm{d}(\\cos nx)=-\\frac{1}{n^{2}\\pi}\\left[\\frac{x}{2}\\cos(nx)\\Big|_{-\\pi}^{\\pi}-\\frac{1}{2}\\int_{-\\pi}^{\\pi}\\cos nx\\,\\mathrm{d}x\\right]=\\frac{(-1)^{n-1}}{n^{2}}\\end{aligned}\\]\n\\(\\displaystyle a_{0}=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi}\\frac{\\pi^{2}-3x^{2}}{12}\\mathrm{d}x=0\\)；\\(\\displaystyle b_{n}=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi}\\frac{\\pi^{2}-3x^{2}}{12}\\sin nx\\,\\mathrm{d}x=0\\)(奇函数)\n故 \\(f(x)=\\displaystyle {\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}}{n^{2}}\\cos nx=\\frac{\\pi^{2}-3x^{2}}{12}}\\)，\\(x\\in[-\\pi,\\pi]\\)，证毕.",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "zongxiti5#q-10",
+      "printed_part": "2",
+      "main": [
+        "C0524"
+      ],
+      "methods": [
+        "C0104"
+      ],
+      "verified_topic_ids": [
+        "C0524",
+        "C0104"
+      ],
+      "source": "tex/chapters/ch05/zongxiti5.tex",
+      "question_lines": [
+        243,
+        243
+      ],
+      "solution_lines": [
+        252,
+        258
+      ],
+      "evidence": "在第一问恒等式中代入 x−π，用 cos(n(x−π))=(−1)ⁿ cos(nx)；另解重新计算系数。",
+      "href": "reader/zongxiti5.html#q-10",
+      "source_path": "tex/chapters/ch05/zongxiti5.tex",
+      "source_stem": "(2)\n\\(\\displaystyle {\\sum\\limits_{n=1}^{\\infty}\\frac{\\cos(nx)}{n^{2}}}=\\dfrac{3x^{2}-6\\pi x+2\\pi^{2}}{12}\\)，\\(0\\leqslant x\\leqslant 2\\pi\\).",
+      "source_solution": "(2)\n在 (1) 中代入 \\(x-\\pi\\)，由 \\(\\cos[n(x-\\pi)]=(-1)^n\\cos(nx)\\)，直接得到所求恒等式.\n也可单独计算傅里叶系数. 对 \\(f(x)=\\frac{3x^{2}-6\\pi x+2\\pi^{2}}{12}\\)，\\(x\\in[0,2\\pi]\\) 进行偶延拓，周期为 \\(4\\pi\\)，展开为余弦级数，则\n\\[\\begin{aligned}a_{n}&=\\frac{2}{2\\pi}\\int_{0}^{2\\pi}\\frac{3x^{2}-6\\pi x+2\\pi^{2}}{12}\\cos\\frac{n}{2}x\\,\\mathrm{d}x=\\frac{2}{n\\pi}\\int_{0}^{2\\pi}\\frac{3x^{2}-6\\pi x+2\\pi^{2}}{12}\\mathrm{d}\\left(\\sin\\frac{n}{2}x\\right)\\\\&=-\\frac{1}{n\\pi}\\int_{0}^{2\\pi}(x-\\pi)\\sin\\frac{n}{2}x\\,\\mathrm{d}x=\\frac{2}{n^{2}\\pi}\\int_{0}^{2\\pi}(x-\\pi)\\mathrm{d}\\left(\\cos\\frac{n}{2}x\\right)\\\\&=\\frac{2}{n^{2}\\pi}\\left[(x-\\pi)\\cos\\frac{n}{2}x\\Big|_{0}^{2\\pi}-\\int_{0}^{2\\pi}\\cos\\frac{n}{2}x\\,\\mathrm{d}x\\right]=\\frac{2}{n^{2}}\\left[(-1)^{n}+1\\right]\\end{aligned}\\]\n\\[a_{2n}=\\frac{2}{4n^{2}}\\left[(-1)^{2n}+1\\right]=\\frac{1}{n^{2}}\\,;\\quad a_{2n-1}=\\frac{2}{(2n-1)^{2}}\\left[(-1)^{2n-1}+1\\right]=0\\]\n\\[a_{0}=\\frac{2}{2\\pi}\\int_{0}^{2\\pi}\\frac{3x^{2}-6\\pi x+2\\pi^{2}}{12}\\mathrm{d}x=\\frac{1}{\\pi}\\left[\\frac{x^{3}-3\\pi x^{2}+2\\pi^{2}x}{12}\\bigg|_{0}^{2\\pi}\\right]=0\\]\n故 \\(f(x)=\\frac{3x^{2}-6\\pi x+2\\pi^{2}}{12}=\\displaystyle {\\sum_{n=1}^{\\infty}\\frac{\\cos nx}{n^{2}}}\\).",
+      "anchor_status": "parent_only",
+      "review": "ch04_06"
+    },
+    {
+      "parent_id": "xiti7-3#q-17",
+      "printed_part": "(1)",
+      "verified_topic_ids": [
+        "C0708",
+        "C0704",
+        "M0706",
+        "M0705"
+      ],
+      "main": [
+        "C0708",
+        "C0704"
+      ],
+      "methods": [
+        "M0706",
+        "M0705"
+      ],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/xiti7-3.tex",
+        "stem_line": 309,
+        "solution_lines": [
+          311,
+          315
+        ]
+      },
+      "evidence": "分别用定义求两个偏导；写成 2cosθ sinθ，不同方向极限不同，证明不连续。",
+      "source_path": "tex/chapters/ch07/xiti7-3.tex",
+      "question_lines": 309,
+      "solution_lines": [
+        311,
+        315
+      ],
+      "source_stem": "(1)\n证明：\\(f(x,y)\\) 在点 \\((0,0)\\) 处可偏导，但不连续；\n(2)\n问 \\(f(x,y)\\) 在点 \\((0,0)\\) 处是否可微.",
+      "source_solution": "(1)\n\\(\\displaystyle {f_x(0,0)=\\lim_{x\\to0}\\frac{f(x,0)-f(0,0)}{x}=\\lim_{x\\to0}\\frac{\\frac{2x\\cdot0}{x^2+0^2}}{x}=0;\\ f_y(0,0)=\\lim_{y\\to0}\\frac{f(0,y)-f(0,0)}{y}=\\lim_{x\\to0}\\frac{\\frac{2\\cdot0\\cdot y}{0^2+y^2}}{y}=0}\\).\n从而 \\(f\\) 在 \\((0,0)\\) 处偏导数存在.\n\\(\\displaystyle {\\lim_{(x,y)\\to(0,0)}f(x,y)=\\lim_{r\\to0^+}\\frac{2r^2\\cos\\theta\\sin\\theta}{r^2}=2\\cos\\theta\\sin\\theta}\\) 不存在，所以 \\(f\\) 在 \\((0,0)\\) 处不连续.",
+      "href": "reader/xiti7-3.html#q-17",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "xiti7-3#q-17",
+      "printed_part": "(2)",
+      "verified_topic_ids": [
+        "M0730",
+        "M0706"
+      ],
+      "main": [
+        "M0730"
+      ],
+      "methods": [
+        "M0706"
+      ],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/xiti7-3.tex",
+        "stem_line": 309,
+        "solution_lines": [
+          317,
+          319
+        ]
+      },
+      "evidence": "用可微定义的余项商，转到极坐标，看不同方向的行为，判定不可微。",
+      "source_path": "tex/chapters/ch07/xiti7-3.tex",
+      "question_lines": 309,
+      "solution_lines": [
+        317,
+        319
+      ],
+      "source_stem": "(1)\n证明：\\(f(x,y)\\) 在点 \\((0,0)\\) 处可偏导，但不连续；\n(2)\n问 \\(f(x,y)\\) 在点 \\((0,0)\\) 处是否可微.",
+      "source_solution": "(2)\n\\(\\displaystyle {\\begin{aligned}[t]\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)-f(0,0)-f_x(0,0)x-f_y(0,0)y}{\\sqrt{x^2+y^2}}&=\\lim_{(x,y)\\to(0,0)}\\frac{2xy}{(x^2+y^2)^{\\frac32}}\\\\&=\\lim_{r\\to0^+}\\frac{2r^2\\cos\\theta\\sin\\theta}{r^3}=2\\lim_{r\\to0^+}\\frac{\\cos\\theta\\sin\\theta}{r}.\\end{aligned}}\\)\n上述极限不存在，因此 \\(f\\) 在 \\((0,0)\\) 处不可微.",
+      "href": "reader/xiti7-3.html#q-17",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "xiti7-4#q-12",
+      "printed_part": "(1)",
+      "verified_topic_ids": [
+        "M0712",
+        "C0711"
+      ],
+      "main": [
+        "M0712",
+        "C0711"
+      ],
+      "methods": [],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/xiti7-4.tex",
+        "stem_line": 95,
+        "solution_lines": [
+          97,
+          101
+        ]
+      },
+      "evidence": "对 z=f(xy²,x²y) 应用多元链式法则，计算二阶偏导和混合偏导。",
+      "source_path": "tex/chapters/ch07/xiti7-4.tex",
+      "question_lines": 95,
+      "solution_lines": [
+        97,
+        101
+      ],
+      "source_stem": "(1)\n\\(z=f(xy^{2},x^{2}y)\\)；\n(2)\n\\(z=f(\\sin x,\\cos y,\\mathrm{e}^{x+y})\\).",
+      "source_solution": "(1)\n\\(\\displaystyle {\\frac{\\partial z}{\\partial x}=y^2f_1'+2xyf_2'}\\)，\\(\\displaystyle {\\frac{\\partial z}{\\partial y}=2xyf_1'+x^2f_2'}\\)，\n\\[\\begin{aligned}\\frac{\\partial^2 z}{\\partial x^2}&=y^2(y^2f_{11}''+2xyf_{12}'')+2yf_2'+2xy(y^2f_{21}''+2xyf_{22}'')=y^4f_{11}''+4xy^3f_{12}''+4x^2y^2f_{22}''+2yf_2'\\\\\\frac{\\partial^2 z}{\\partial x\\partial y}&=2yf_1'+y^2(2xyf_{11}''+x^2f_{12}'')+2xf_2'+2xy(2xyf_{21}''+x^2f_{22}'')\\\\&=2xy^3f_{11}''+5x^2y^2f_{12}''+2x^3yf_{22}''+2xf_2'+2yf_1'.\\end{aligned}\\]",
+      "href": "reader/xiti7-4.html#q-12",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "xiti7-4#q-12",
+      "printed_part": "(2)",
+      "verified_topic_ids": [
+        "M0712",
+        "C0711"
+      ],
+      "main": [
+        "M0712",
+        "C0711"
+      ],
+      "methods": [],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/xiti7-4.tex",
+        "stem_line": 95,
+        "solution_lines": [
+          102,
+          106
+        ]
+      },
+      "evidence": "对 z=f(sin x,cos y,e^{x+y}) 逐层求导计算二阶偏导，与上一问使用不同中间变量。",
+      "source_path": "tex/chapters/ch07/xiti7-4.tex",
+      "question_lines": 95,
+      "solution_lines": [
+        102,
+        106
+      ],
+      "source_stem": "(1)\n\\(z=f(xy^{2},x^{2}y)\\)；\n(2)\n\\(z=f(\\sin x,\\cos y,\\mathrm{e}^{x+y})\\).",
+      "source_solution": "(2)\n\\(\\displaystyle {\\frac{\\partial z}{\\partial x}=\\cos xf_1'+{\\mathrm{e}}^{x+y}f_3'}\\)，\\(\\displaystyle {\\frac{\\partial z}{\\partial y}=-\\sin yf_2'+{\\mathrm{e}}^{x+y}f_3'}\\)，\n\\[\\begin{aligned}\\frac{\\partial^2 z}{\\partial x^2}&=-\\sin xf_1'+\\cos x(\\cos xf_{11}''+{\\mathrm{e}}^{x+y}f_{13}'')+{\\mathrm{e}}^{x+y}(f_3'+\\cos xf_{31}''+{\\mathrm{e}}^{x+y}f_{33}'')\\\\&=-\\sin xf_1'+\\cos^2xf_{11}''+{\\mathrm{e}}^{x+y}(2\\cos xf_{13}''+f_3'+{\\mathrm{e}}^{x+y}f_{33}''),\\end{aligned}\\]\n\\[\\begin{aligned}\\frac{\\partial^2 z}{\\partial x\\partial y}&=\\cos x(-\\sin yf_{12}''+{\\mathrm{e}}^{x+y}f_{13}'')+{\\mathrm{e}}^{x+y}f_3'+{\\mathrm{e}}^{x+y}(-\\sin yf_{32}''+{\\mathrm{e}}^{x+y}f_{33}'')\\\\&={\\mathrm{e}}^{x+y}f_3'-\\cos x\\sin yf_{12}''+{\\mathrm{e}}^{x+y}\\cos xf_{13}''-{\\mathrm{e}}^{x+y}\\sin yf_{23}''+{\\mathrm{e}}^{2(x+y)}f_{33}'',\\end{aligned}\\]\n\\[\\begin{aligned}\\frac{\\partial^2 z}{\\partial y^2}&=-\\cos yf_2'-\\sin y(-\\sin yf_{22}''+{\\mathrm{e}}^{x+y}f_{23}'')+{\\mathrm{e}}^{x+y}f_3'+{\\mathrm{e}}^{x+y}(-\\sin yf_{32}''+{\\mathrm{e}}^{x+y}f_{33}'')\\\\&=-\\cos yf_2'+{\\mathrm{e}}^{x+y}f_3'+\\sin^2yf_{22}''-2{\\mathrm{e}}^{x+y}\\sin yf_{23}''+{\\mathrm{e}}^{2(x+y)}f_{33}''.\\end{aligned}\\]",
+      "href": "reader/xiti7-4.html#q-12",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "xiti7-6#q-3",
+      "printed_part": "(1)",
+      "verified_topic_ids": [
+        "C0718",
+        "C0719",
+        "C0607"
+      ],
+      "main": [
+        "C0718",
+        "C0719"
+      ],
+      "methods": [
+        "C0607"
+      ],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/xiti7-6.tex",
+        "stem_line": 35,
+        "solution_lines": [
+          38,
+          41
+        ]
+      },
+      "evidence": "原题问最大方向，从 ∇z·e 得 α=π/4 时方向导数最大。",
+      "source_path": "tex/chapters/ch07/xiti7-6.tex",
+      "question_lines": 35,
+      "solution_lines": [
+        38,
+        41
+      ],
+      "source_stem": "3求函数 \\(z=x^{2}-xy+y^{2}\\) 在点 \\(P_{0}(1,1)\\) 沿与 \\(x\\) 轴正向夹角为 \\(\\alpha\\) 的 \\(\\boldsymbol{l}\\) 方向的方向导数，试问在怎样的方向上此方向导数: (1) 有最大值; (2) 有最小值; (3) 等于 0.",
+      "source_solution": "解析 由方向余弦的性质，即\\(\\cos^2\\alpha+\\cos^2\\beta=1\\)，则\\(\\cos\\beta=\\sqrt{1-\\cos^2\\alpha}=\\sin\\alpha\\)，\n而\\(\\nabla z(P_0)=\\{1,1\\}\\)，所以\\(\\left.\\displaystyle {\\frac{\\partial z}{\\partial l}}\\right|_{P_0}=\\nabla z(P_0)\\cdot\\{\\cos\\alpha,\\sin\\alpha\\}=\\cos\\alpha+\\sin\\alpha=\\sqrt2\\sin\\left(\\alpha+\\dfrac{\\pi}{4}\\right)\\).\n显然\\(\\alpha=\\dfrac{\\pi}{4}\\)时\\(\\left.\\displaystyle {\\frac{\\partial z}{\\partial l}}\\right|_{P_0}\\)取得最大值\\(\\sqrt2\\)；\\(\\alpha=\\dfrac{5\\pi}{4}\\)时\\(\\left.\\displaystyle {\\frac{\\partial z}{\\partial l}}\\right|_{P_0}\\)取得极小值\\(-\\sqrt2\\)；",
+      "href": "reader/xiti7-6.html#q-3",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "xiti7-6#q-3",
+      "printed_part": "(2)",
+      "verified_topic_ids": [
+        "C0718",
+        "C0719",
+        "C0607"
+      ],
+      "main": [
+        "C0718",
+        "C0719"
+      ],
+      "methods": [
+        "C0607"
+      ],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/xiti7-6.tex",
+        "stem_line": 35,
+        "solution_lines": [
+          38,
+          41
+        ]
+      },
+      "evidence": "原题问最小方向，α=5π/4 时沿负梯度方向变化最快。",
+      "source_path": "tex/chapters/ch07/xiti7-6.tex",
+      "question_lines": 35,
+      "solution_lines": [
+        38,
+        41
+      ],
+      "source_stem": "3求函数 \\(z=x^{2}-xy+y^{2}\\) 在点 \\(P_{0}(1,1)\\) 沿与 \\(x\\) 轴正向夹角为 \\(\\alpha\\) 的 \\(\\boldsymbol{l}\\) 方向的方向导数，试问在怎样的方向上此方向导数: (1) 有最大值; (2) 有最小值; (3) 等于 0.",
+      "source_solution": "解析 由方向余弦的性质，即\\(\\cos^2\\alpha+\\cos^2\\beta=1\\)，则\\(\\cos\\beta=\\sqrt{1-\\cos^2\\alpha}=\\sin\\alpha\\)，\n而\\(\\nabla z(P_0)=\\{1,1\\}\\)，所以\\(\\left.\\displaystyle {\\frac{\\partial z}{\\partial l}}\\right|_{P_0}=\\nabla z(P_0)\\cdot\\{\\cos\\alpha,\\sin\\alpha\\}=\\cos\\alpha+\\sin\\alpha=\\sqrt2\\sin\\left(\\alpha+\\dfrac{\\pi}{4}\\right)\\).\n显然\\(\\alpha=\\dfrac{\\pi}{4}\\)时\\(\\left.\\displaystyle {\\frac{\\partial z}{\\partial l}}\\right|_{P_0}\\)取得最大值\\(\\sqrt2\\)；\\(\\alpha=\\dfrac{5\\pi}{4}\\)时\\(\\left.\\displaystyle {\\frac{\\partial z}{\\partial l}}\\right|_{P_0}\\)取得极小值\\(-\\sqrt2\\)；",
+      "href": "reader/xiti7-6.html#q-3",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "xiti7-6#q-3",
+      "printed_part": "(3)",
+      "verified_topic_ids": [
+        "C0718",
+        "C0719",
+        "C0607"
+      ],
+      "main": [
+        "C0718",
+        "C0719"
+      ],
+      "methods": [
+        "C0607"
+      ],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/xiti7-6.tex",
+        "stem_line": 35,
+        "solution_lines": [
+          38,
+          42
+        ]
+      },
+      "evidence": "原题问方向导数为零的方向，求 cosα+sinα=0 的两根。",
+      "source_path": "tex/chapters/ch07/xiti7-6.tex",
+      "question_lines": 35,
+      "solution_lines": [
+        38,
+        42
+      ],
+      "source_stem": "3求函数 \\(z=x^{2}-xy+y^{2}\\) 在点 \\(P_{0}(1,1)\\) 沿与 \\(x\\) 轴正向夹角为 \\(\\alpha\\) 的 \\(\\boldsymbol{l}\\) 方向的方向导数，试问在怎样的方向上此方向导数: (1) 有最大值; (2) 有最小值; (3) 等于 0.",
+      "source_solution": "解析 由方向余弦的性质，即\\(\\cos^2\\alpha+\\cos^2\\beta=1\\)，则\\(\\cos\\beta=\\sqrt{1-\\cos^2\\alpha}=\\sin\\alpha\\)，\n而\\(\\nabla z(P_0)=\\{1,1\\}\\)，所以\\(\\left.\\displaystyle {\\frac{\\partial z}{\\partial l}}\\right|_{P_0}=\\nabla z(P_0)\\cdot\\{\\cos\\alpha,\\sin\\alpha\\}=\\cos\\alpha+\\sin\\alpha=\\sqrt2\\sin\\left(\\alpha+\\dfrac{\\pi}{4}\\right)\\).\n显然\\(\\alpha=\\dfrac{\\pi}{4}\\)时\\(\\left.\\displaystyle {\\frac{\\partial z}{\\partial l}}\\right|_{P_0}\\)取得最大值\\(\\sqrt2\\)；\\(\\alpha=\\dfrac{5\\pi}{4}\\)时\\(\\left.\\displaystyle {\\frac{\\partial z}{\\partial l}}\\right|_{P_0}\\)取得极小值\\(-\\sqrt2\\)；\n当\\(\\alpha+\\dfrac{\\pi}{4}=2k\\pi\\vee\\alpha+\\dfrac{\\pi}{4}=\\pi+2k\\pi\\)，即\\(\\alpha=\\dfrac{3\\pi}{4}\\vee\\alpha=\\dfrac{7\\pi}{4}\\)时\\(\\left.\\displaystyle {\\frac{\\partial z}{\\partial l}}\\right|_{P_0}=0\\).",
+      "href": "reader/xiti7-6.html#q-3",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "xiti7-6#q-12",
+      "printed_part": "(1)",
+      "verified_topic_ids": [
+        "C0719",
+        "C0708",
+        "C0211"
+      ],
+      "main": [
+        "C0719"
+      ],
+      "methods": [
+        "C0708",
+        "C0211"
+      ],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/xiti7-6.tex",
+        "stem_line": 139,
+        "solution_lines": [
+          141,
+          141
+        ]
+      },
+      "evidence": "由梯度的各个偏导分量证明线性组合的梯度等于梯度的线性组合。",
+      "source_path": "tex/chapters/ch07/xiti7-6.tex",
+      "question_lines": 139,
+      "solution_lines": [
+        141,
+        141
+      ],
+      "source_stem": "(1)\n\\(\\mathbf{grad}\\,(\\alpha u+\\beta v)=\\alpha\\mathbf{grad}\\,u+\\beta\\mathbf{grad}\\,v\\)（\\(\\alpha,\\beta\\) 为常数）；\n(2)\n\\(\\mathbf{grad}\\,(uv)=u\\mathbf{grad}\\,v+v\\mathbf{grad}\\,u\\)；\n(3)\n\\(\\mathbf{grad}\\,F(u)=F^{\\prime}(u)\\mathbf{grad}\\,u\\).",
+      "source_solution": "(1)\n\\(\\begin{aligned}[t]\\mathbf{grad}(\\alpha u+\\beta v)&=\\frac{\\partial}{\\partial x}(\\alpha u+\\beta v)\\mathbf{i}+\\frac{\\partial}{\\partial y}(\\alpha u+\\beta v)\\mathbf{j}+\\frac{\\partial}{\\partial z}(\\alpha u+\\beta v)\\mathbf{k}\\\\&=\\alpha\\left(\\frac{\\partial u}{\\partial x}\\mathbf{i}+\\frac{\\partial u}{\\partial y}\\mathbf{j}+\\frac{\\partial u}{\\partial z}\\mathbf{k}\\right)+\\beta\\left(\\frac{\\partial v}{\\partial x}\\mathbf{i}+\\frac{\\partial v}{\\partial y}\\mathbf{j}+\\frac{\\partial v}{\\partial z}\\mathbf{k}\\right)\\\\&=\\alpha\\mathbf{grad}\\,u+\\beta\\mathbf{grad}\\,v.\\end{aligned}\\)",
+      "href": "reader/xiti7-6.html#q-12",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "xiti7-6#q-12",
+      "printed_part": "(2)",
+      "verified_topic_ids": [
+        "C0719",
+        "C0708",
+        "C0211"
+      ],
+      "main": [
+        "C0719"
+      ],
+      "methods": [
+        "C0708",
+        "C0211"
+      ],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/xiti7-6.tex",
+        "stem_line": 139,
+        "solution_lines": [
+          143,
+          143
+        ]
+      },
+      "evidence": "逐个偏导使用乘积法则，得到 grad(uv)=u grad v+v grad u。",
+      "source_path": "tex/chapters/ch07/xiti7-6.tex",
+      "question_lines": 139,
+      "solution_lines": [
+        143,
+        143
+      ],
+      "source_stem": "(1)\n\\(\\mathbf{grad}\\,(\\alpha u+\\beta v)=\\alpha\\mathbf{grad}\\,u+\\beta\\mathbf{grad}\\,v\\)（\\(\\alpha,\\beta\\) 为常数）；\n(2)\n\\(\\mathbf{grad}\\,(uv)=u\\mathbf{grad}\\,v+v\\mathbf{grad}\\,u\\)；\n(3)\n\\(\\mathbf{grad}\\,F(u)=F^{\\prime}(u)\\mathbf{grad}\\,u\\).",
+      "source_solution": "(2)\n\\(\\begin{aligned}[t]\\mathbf{grad}(uv)&=\\frac{\\partial}{\\partial x}(uv)\\mathbf{i}+\\frac{\\partial}{\\partial y}(uv)\\mathbf{j}+\\frac{\\partial}{\\partial z}(uv)\\mathbf{k}\\\\&=\\left(\\frac{\\partial u}{\\partial x}v+u\\frac{\\partial v}{\\partial x}\\right)\\mathbf{i}+\\left(\\frac{\\partial u}{\\partial y}v+u\\frac{\\partial v}{\\partial y}\\right)\\mathbf{j}+\\left(\\frac{\\partial u}{\\partial z}v+u\\frac{\\partial v}{\\partial z}\\right)\\mathbf{k}\\\\&=v\\left(\\frac{\\partial u}{\\partial x}\\mathbf{i}+\\frac{\\partial u}{\\partial y}\\mathbf{j}+\\frac{\\partial u}{\\partial z}\\mathbf{k}\\right)+u\\left(\\frac{\\partial v}{\\partial x}\\mathbf{i}+\\frac{\\partial v}{\\partial y}\\mathbf{j}+\\frac{\\partial v}{\\partial z}\\mathbf{k}\\right)=v\\mathbf{grad}\\,u+u\\mathbf{grad}\\,v.\\end{aligned}\\)",
+      "href": "reader/xiti7-6.html#q-12",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "xiti7-6#q-12",
+      "printed_part": "(3)",
+      "verified_topic_ids": [
+        "C0719",
+        "M0712"
+      ],
+      "main": [
+        "C0719"
+      ],
+      "methods": [
+        "M0712"
+      ],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/xiti7-6.tex",
+        "stem_line": 139,
+        "solution_lines": [
+          144,
+          144
+        ]
+      },
+      "evidence": "通过 F(u) 的复合求导得到 grad F(u)=F′(u)grad u。",
+      "source_path": "tex/chapters/ch07/xiti7-6.tex",
+      "question_lines": 139,
+      "solution_lines": [
+        144,
+        144
+      ],
+      "source_stem": "(1)\n\\(\\mathbf{grad}\\,(\\alpha u+\\beta v)=\\alpha\\mathbf{grad}\\,u+\\beta\\mathbf{grad}\\,v\\)（\\(\\alpha,\\beta\\) 为常数）；\n(2)\n\\(\\mathbf{grad}\\,(uv)=u\\mathbf{grad}\\,v+v\\mathbf{grad}\\,u\\)；\n(3)\n\\(\\mathbf{grad}\\,F(u)=F^{\\prime}(u)\\mathbf{grad}\\,u\\).",
+      "source_solution": "(3)\n\\(\\begin{aligned}[t]\\mathbf{grad}\\,F(u)&=\\frac{\\partial}{\\partial x}F(u)\\mathbf{i}+\\frac{\\partial}{\\partial y}F(u)\\mathbf{j}+\\frac{\\partial}{\\partial z}F(u)\\mathbf{k}=\\frac{\\partial F}{\\partial u}\\cdot\\frac{\\partial u}{\\partial x}\\mathbf{i}+\\frac{\\partial F}{\\partial u}\\cdot\\frac{\\partial u}{\\partial y}\\mathbf{j}+\\frac{\\partial F}{\\partial u}\\cdot\\frac{\\partial u}{\\partial z}\\mathbf{k}\\\\&=F'(u)\\left(\\frac{\\partial u}{\\partial x}\\mathbf{i}+\\frac{\\partial u}{\\partial y}\\mathbf{j}+\\frac{\\partial u}{\\partial z}\\mathbf{k}\\right)=F'(u)\\mathbf{grad}\\,u.\\end{aligned}\\)",
+      "href": "reader/xiti7-6.html#q-12",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "xiti8-5#q-6-s2",
+      "printed_part": "(i)",
+      "verified_topic_ids": [
+        "C0827"
+      ],
+      "main": [
+        "C0827"
+      ],
+      "methods": [],
+      "level": 2,
+      "source_ref": {
+        "path": "tex/chapters/ch08/xiti8-5.tex",
+        "stem_line": 189,
+        "solution_lines": [
+          200,
+          203
+        ]
+      },
+      "evidence": "参数在有界区间，以可积高斯尾作与参数无关的控制，证明一致收敛。",
+      "source_path": "tex/chapters/ch08/xiti8-5.tex",
+      "question_lines": 189,
+      "solution_lines": [
+        200,
+        203
+      ],
+      "source_stem": "(1)\n\\(\\displaystyle \\int_{0}^{+\\infty}\\frac{\\cos xy}{\\sqrt{x}}\\mathrm{d}x\\), \\(y\\ge y_{0}>0\\)；\n(2)\n\\(\\displaystyle \\int_{-\\infty}^{+\\infty}\\mathrm{e}^{-(x-\\alpha)^{2}}\\mathrm{d}x\\), (i) \\(a<\\alpha<b\\), (ii) \\(-\\infty<\\alpha<+\\infty\\)；\n(3)\n\\(\\displaystyle \\int_{0}^{+\\infty}\\mathrm{e}^{-\\alpha x}\\sin x\\,\\mathrm{d}x\\), (i) \\(\\alpha\\ge \\alpha_{0}>0\\), (ii) \\(\\alpha>0\\).",
+      "source_solution": "(2)\ni. 当\\(a<\\alpha<b\\)，取\\(A>0\\)，使\\((a,b)\\subset[-A,A]\\)，则\\(\\forall|x|\\geqslant A\\)，\\(\\left|{\\mathrm{e}}^{-(x-\\alpha)^2}\\right|\\leqslant {\\mathrm{e}}^{-(|x|-A)^2}\\)，\n而\\(\\displaystyle \\int_{-\\infty}^{-A}{\\mathrm{e}}^{-(|x|-A)^2}\\mathrm{d}x\\)与\\(\\displaystyle \\int_A^{+\\infty}{\\mathrm{e}}^{-(|x|-A)^2}\\mathrm{d}x\\)收敛，由 Weierstrass 判别法可知，反常积分\n\\(\\displaystyle \\int_{-\\infty}^0{\\mathrm{e}}^{-(x-\\alpha)^2}\\mathrm{d}x\\)，\\(\\displaystyle \\int_0^{+\\infty}{\\mathrm{e}}^{-(x-\\alpha)^2}\\mathrm{d}x\\)在\\(\\alpha\\in(a,b)\\)上一致收敛. 所以原积分在\\(\\alpha\\in(a,b)\\)上一致收敛.",
+      "href": "reader/xiti8-5.html#q-6-s2",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "xiti8-5#q-6-s2",
+      "printed_part": "(ii)",
+      "verified_topic_ids": [
+        "C0827"
+      ],
+      "main": [
+        "C0827"
+      ],
+      "methods": [],
+      "level": 2,
+      "source_ref": {
+        "path": "tex/chapters/ch08/xiti8-5.tex",
+        "stem_line": 189,
+        "solution_lines": [
+          204,
+          209
+        ]
+      },
+      "evidence": "参数取遍实数，令参数跟随尾积分区间平移，用一致柯西准则否定。",
+      "source_path": "tex/chapters/ch08/xiti8-5.tex",
+      "question_lines": 189,
+      "solution_lines": [
+        204,
+        209
+      ],
+      "source_stem": "(1)\n\\(\\displaystyle \\int_{0}^{+\\infty}\\frac{\\cos xy}{\\sqrt{x}}\\mathrm{d}x\\), \\(y\\ge y_{0}>0\\)；\n(2)\n\\(\\displaystyle \\int_{-\\infty}^{+\\infty}\\mathrm{e}^{-(x-\\alpha)^{2}}\\mathrm{d}x\\), (i) \\(a<\\alpha<b\\), (ii) \\(-\\infty<\\alpha<+\\infty\\)；\n(3)\n\\(\\displaystyle \\int_{0}^{+\\infty}\\mathrm{e}^{-\\alpha x}\\sin x\\,\\mathrm{d}x\\), (i) \\(\\alpha\\ge \\alpha_{0}>0\\), (ii) \\(\\alpha>0\\).",
+      "source_solution": "ii. 当\\(-\\infty<\\alpha<+\\infty\\)，对于\\(\\displaystyle \\int_0^{+\\infty}{\\mathrm{e}}^{-(x-\\alpha)^2}\\mathrm{d}x\\)，取\\(\\varepsilon_0=\\frac{1}{{\\mathrm{e}}}>0\\)，\\(\\forall A_0>0\\)取\\(A'=n>A_0\\)，\n\\(A''=n+1\\)，\\(\\alpha=\\alpha_n=n\\)，则当\\(n\\)充分大时，\n\\[\\left|\\int_{A'}^{A''}{\\mathrm{e}}^{-(x-\\alpha)^2}\\mathrm{d}x\\right|=\\int_n^{n+1}{\\mathrm{e}}^{-(x-\\alpha)^2}\\mathrm{d}x=\\int_0^1{\\mathrm{e}}^{-x^2}\\mathrm{d}x>\\frac{1}{{\\mathrm{e}}}=\\varepsilon_0\\]\n由 Cauchy 收敛准则，\\(\\displaystyle \\int_0^{+\\infty}{\\mathrm{e}}^{-(x-\\alpha)^2}\\mathrm{d}x\\)在\\(\\alpha\\in(-\\infty,+\\infty)\\)上不一致收敛.\n同理，\\(\\displaystyle \\int_{-\\infty}^0{\\mathrm{e}}^{-(x-\\alpha)^2}\\mathrm{d}x\\)在\\(\\alpha\\in(-\\infty,+\\infty)\\)上也不一致收敛.\n所以原积分在\\(\\alpha\\in(-\\infty,+\\infty)\\)上不一致收敛.",
+      "href": "reader/xiti8-5.html#q-6-s2",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "xiti8-5#q-6-s3",
+      "printed_part": "(i)",
+      "verified_topic_ids": [
+        "C0827"
+      ],
+      "main": [
+        "C0827"
+      ],
+      "methods": [],
+      "level": 2,
+      "source_ref": {
+        "path": "tex/chapters/ch08/xiti8-5.tex",
+        "stem_line": 189,
+        "solution_lines": [
+          211,
+          213
+        ]
+      },
+      "evidence": "参数有正下界，指数函数给出共同的可积上界，得到一致收敛。",
+      "source_path": "tex/chapters/ch08/xiti8-5.tex",
+      "question_lines": 189,
+      "solution_lines": [
+        211,
+        213
+      ],
+      "source_stem": "(1)\n\\(\\displaystyle \\int_{0}^{+\\infty}\\frac{\\cos xy}{\\sqrt{x}}\\mathrm{d}x\\), \\(y\\ge y_{0}>0\\)；\n(2)\n\\(\\displaystyle \\int_{-\\infty}^{+\\infty}\\mathrm{e}^{-(x-\\alpha)^{2}}\\mathrm{d}x\\), (i) \\(a<\\alpha<b\\), (ii) \\(-\\infty<\\alpha<+\\infty\\)；\n(3)\n\\(\\displaystyle \\int_{0}^{+\\infty}\\mathrm{e}^{-\\alpha x}\\sin x\\,\\mathrm{d}x\\), (i) \\(\\alpha\\ge \\alpha_{0}>0\\), (ii) \\(\\alpha>0\\).",
+      "source_solution": "(3)\ni. 当\\(\\alpha\\geqslant\\alpha_0>0\\)，\\(|{\\mathrm{e}}^{-\\alpha x}\\sin x|\\leqslant {\\mathrm{e}}^{-\\alpha_0x}\\ (x\\geqslant0)\\)，而\\(\\displaystyle \\int_0^{+\\infty}{\\mathrm{e}}^{-\\alpha_0x}\\mathrm{d}x\\)收敛，由 Weierstrass 判别法，\n可知\\(\\displaystyle \\int_0^{+\\infty}{\\mathrm{e}}^{-\\alpha x}\\sin x\\mathrm{d}x\\)在\\(\\alpha\\in[\\alpha_0,+\\infty)\\)上一致收敛.",
+      "href": "reader/xiti8-5.html#q-6-s3",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "xiti8-5#q-6-s3",
+      "printed_part": "(ii)",
+      "verified_topic_ids": [
+        "C0827"
+      ],
+      "main": [
+        "C0827"
+      ],
+      "methods": [],
+      "level": 2,
+      "source_ref": {
+        "path": "tex/chapters/ch08/xiti8-5.tex",
+        "stem_line": 189,
+        "solution_lines": [
+          214,
+          215
+        ]
+      },
+      "evidence": "仅有 α>0，取趋于零的参数及随动的积分区间，违反一致柯西准则。",
+      "source_path": "tex/chapters/ch08/xiti8-5.tex",
+      "question_lines": 189,
+      "solution_lines": [
+        214,
+        215
+      ],
+      "source_stem": "(1)\n\\(\\displaystyle \\int_{0}^{+\\infty}\\frac{\\cos xy}{\\sqrt{x}}\\mathrm{d}x\\), \\(y\\ge y_{0}>0\\)；\n(2)\n\\(\\displaystyle \\int_{-\\infty}^{+\\infty}\\mathrm{e}^{-(x-\\alpha)^{2}}\\mathrm{d}x\\), (i) \\(a<\\alpha<b\\), (ii) \\(-\\infty<\\alpha<+\\infty\\)；\n(3)\n\\(\\displaystyle \\int_{0}^{+\\infty}\\mathrm{e}^{-\\alpha x}\\sin x\\,\\mathrm{d}x\\), (i) \\(\\alpha\\ge \\alpha_{0}>0\\), (ii) \\(\\alpha>0\\).",
+      "source_solution": "ii. 当\\(\\alpha>0\\)，取\\(\\varepsilon_0=2{\\mathrm{e}}^{-\\pi}\\)，\\(\\forall A>0\\)，取\\(A'=n\\pi\\)，\\(A''=(n+1)\\pi\\)，\\(\\alpha=\\alpha_n=\\frac{1}{n+1}\\)，则当\\(n\\)充分大时，\\(\\displaystyle \\left|\\int_{n\\pi}^{(n+1)\\pi}{\\mathrm{e}}^{-\\alpha_nx}\\sin x\\mathrm{d}x\\right|\\geqslant2{\\mathrm{e}}^{-\\pi}=\\varepsilon_0\\)，\n由 Cauchy 收敛准则，原积分在\\(\\alpha\\in(0,+\\infty)\\)上不一致收敛.",
+      "href": "reader/xiti8-5.html#q-6-s3",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "zongxiti7#q-9",
+      "printed_part": "1",
+      "main": [
+        "C0719"
+      ],
+      "methods": [
+        "C0603"
+      ],
+      "verified_topic_ids": [
+        "C0719",
+        "C0603"
+      ],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/zongxiti7.tex",
+        "stem_line": 75,
+        "solution_lines": [
+          76,
+          78
+        ]
+      },
+      "evidence": "梯度平行于 z 轴，令梯度前两个分量为零。",
+      "source_path": "tex/chapters/ch07/zongxiti7.tex",
+      "question_lines": 75,
+      "solution_lines": [
+        76,
+        78
+      ],
+      "source_stem": "(1)\n平行于 \\(z\\) 轴；\n(2)\n垂直于 \\(z\\) 轴；\n(3)\n等于 \\(0\\).",
+      "source_solution": "解析\n\\[\\textcolor{black}{\\nabla u=3\\left\\{x^2-yz,y^2-xz,z^2-xy\\right\\}.}\\]\n(1)\n由题意，有\\(\\begin{cases}x^2-yz=0\\\\y^2-xz=0\\end{cases}\\Rightarrow x=y=0\\)（即\\(z\\)轴）；",
+      "href": "reader/zongxiti7.html#q-9",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "zongxiti7#q-9",
+      "printed_part": "2",
+      "main": [
+        "C0719"
+      ],
+      "methods": [
+        "C0607"
+      ],
+      "verified_topic_ids": [
+        "C0719",
+        "C0607"
+      ],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/zongxiti7.tex",
+        "stem_line": 75,
+        "solution_lines": [
+          76,
+          79
+        ]
+      },
+      "evidence": "梯度垂直于 z 轴，用与 k 的数量积为零。",
+      "source_path": "tex/chapters/ch07/zongxiti7.tex",
+      "question_lines": 75,
+      "solution_lines": [
+        76,
+        79
+      ],
+      "source_stem": "(1)\n平行于 \\(z\\) 轴；\n(2)\n垂直于 \\(z\\) 轴；\n(3)\n等于 \\(0\\).",
+      "source_solution": "解析\n\\[\\textcolor{black}{\\nabla u=3\\left\\{x^2-yz,y^2-xz,z^2-xy\\right\\}.}\\]\n(1)\n由题意，有\\(\\begin{cases}x^2-yz=0\\\\y^2-xz=0\\end{cases}\\Rightarrow x=y=0\\)（即\\(z\\)轴）；\n(2)\n由题意，有\\(\\nabla u\\cdot\\vec{k}=0\\Rightarrow z^2-xy=0\\)；",
+      "href": "reader/zongxiti7.html#q-9",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "zongxiti7#q-9",
+      "printed_part": "3",
+      "main": [
+        "C0719"
+      ],
+      "methods": [
+        "C0708"
+      ],
+      "verified_topic_ids": [
+        "C0719",
+        "C0708"
+      ],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/zongxiti7.tex",
+        "stem_line": 75,
+        "solution_lines": [
+          76,
+          80
+        ]
+      },
+      "evidence": "三个偏导同时为零，解得梯度为零的点。",
+      "source_path": "tex/chapters/ch07/zongxiti7.tex",
+      "question_lines": 75,
+      "solution_lines": [
+        76,
+        80
+      ],
+      "source_stem": "(1)\n平行于 \\(z\\) 轴；\n(2)\n垂直于 \\(z\\) 轴；\n(3)\n等于 \\(0\\).",
+      "source_solution": "解析\n\\[\\textcolor{black}{\\nabla u=3\\left\\{x^2-yz,y^2-xz,z^2-xy\\right\\}.}\\]\n(1)\n由题意，有\\(\\begin{cases}x^2-yz=0\\\\y^2-xz=0\\end{cases}\\Rightarrow x=y=0\\)（即\\(z\\)轴）；\n(2)\n由题意，有\\(\\nabla u\\cdot\\vec{k}=0\\Rightarrow z^2-xy=0\\)；\n(3)\n由题意，有\\(\\begin{cases}x^2-yz=0\\\\y^2-xz=0\\\\z^2-xy=0\\end{cases}\\Rightarrow x=y=z\\).",
+      "href": "reader/zongxiti7.html#q-9",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "zongxiti7#q-13",
+      "printed_part": "1",
+      "main": [
+        "C0719",
+        "C0718"
+      ],
+      "methods": [],
+      "verified_topic_ids": [
+        "C0719",
+        "C0718"
+      ],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/zongxiti7.tex",
+        "stem_line": 141,
+        "solution_lines": [
+          144,
+          149
+        ]
+      },
+      "evidence": "沿梯度方向方向导数最大，以梯度模表示 g。",
+      "source_path": "tex/chapters/ch07/zongxiti7.tex",
+      "question_lines": 141,
+      "solution_lines": [
+        144,
+        149
+      ],
+      "source_stem": "(1)\n设 \\(M(x_{0},y_{0})\\) 为区域 \\(D\\) 上一点，问 \\(h(x,y)\\) 在该点沿平面上什么方向的方向导数最大？若记此方向导数的最大值为 \\(g(x_{0},y_{0})\\)，试写出 \\(g(x_{0},y_{0})\\) 的表达式；",
+      "source_solution": "(1)\n由梯度的几何意义知，\\(h(x,y)\\)在点\\(M(x_0,y_0)\\)处沿梯度\n\\[\\nabla h(x_0,y_0)=\\{y_0-2x_0,x_0-2y_0\\}\\]\n方向的方向导数最大，方向导数的最大值为该梯度的模，所以\n\\[g(x_0,y_0)=\\|\\nabla h(x_0,y_0)\\|=\\sqrt{5x_0^2+5y_0^2-8x_0y_0}\\]",
+      "href": "reader/zongxiti7.html#q-13",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "zongxiti7#q-13",
+      "printed_part": "2",
+      "main": [
+        "M0726"
+      ],
+      "methods": [
+        "C0719"
+      ],
+      "verified_topic_ids": [
+        "M0726",
+        "C0719"
+      ],
+      "level": 1,
+      "source_ref": {
+        "path": "tex/chapters/ch07/zongxiti7.tex",
+        "stem_line": 142,
+        "solution_lines": [
+          151,
+          161
+        ]
+      },
+      "evidence": "对 g² 的椭圆等式约束建立乘数方程，比较四个候选点找坡度最大的上山点。",
+      "source_path": "tex/chapters/ch07/zongxiti7.tex",
+      "question_lines": 142,
+      "solution_lines": [
+        151,
+        161
+      ],
+      "source_stem": "(2)\n现欲利用此小山开展攀岩活动，为此需要在山脚寻找一上山坡度最大的点作为攀登的起点，也就是说，要在 \\(D\\) 的边界线 \\(x^{2}+y^{2}-xy=75\\) 上找出使 (1) 中的 \\(g(x,y)\\) 达到最大值的点，试确定攀登起点的位置.",
+      "source_solution": "(2)\n令\\(f(x,y)=g^2(x,y)=5x^2+5y^2-8xy\\)，则问题等价于下面的优化问题：\n\\[\\begin{aligned}\\phantom{=}&\\max\\ f(x,y)\\\\&\\ \\mathrm{s.t.}\\quad x^2+y^2-xy=75\\end{aligned}\\]\n于是\\(L(x,y,\\lambda):=5x^2+5y^2-8xy+\\lambda(x^2+y^2-xy-75)\\)\n进而\n\\[\\begin{cases}10x-8y+\\lambda(2x-y)=0\\quad①\\\\10y-8x+\\lambda(2y-x)=0\\quad②\\\\x^2+y^2-xy=75\\quad③\\end{cases}\\]\n\\(①+②\\Rightarrow(x+y)(2+\\lambda)=0\\Rightarrow x=-y\\vee\\lambda=-2\\).\n当\\(x=-y\\)时，由3可得到\\((x,y)=(\\pm5,\\mp5)\\)；\n当\\(\\lambda=-2\\)时，由1可得到\\(y=x\\)，再由3得到\\((x,y)=\\left(\\pm5\\sqrt3,\\pm5\\sqrt3\\right)\\).\n于是得到4个可疑极值点\\(M_{1,2}=(\\pm5,\\mp5)\\)，\\(M_{3,4}\\left(\\pm5\\sqrt3,\\pm5\\sqrt3\\right)\\).\n代入计算得到\\(f(M_{1,2})=450>f(M_{3,4})=150\\)，所以攀登起点可选择\\(M_1\\)或\\(M_2\\).",
+      "href": "reader/zongxiti7.html#q-13",
+      "anchor_status": "parent_only",
+      "review": "ch07_08"
+    },
+    {
+      "parent_id": "xiti9-3#q-5",
+      "printed_part": "1",
+      "verified_topic_ids": [
+        "C0910",
+        "M0911"
+      ],
+      "evidence": "把螺线按 t 从 0 到 2π 参数化，计算力场沿有向弧所作的功。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/xiti9-3.tex",
+        "stem_lines": [
+          142,
+          142
+        ],
+        "solution_lines": [
+          144,
+          147
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/xiti9-3.tex",
+      "question_lines": [
+        142,
+        142
+      ],
+      "solution_lines": [
+        144,
+        147
+      ],
+      "source_stem": "(1)\n质点沿螺线 \\(x=a\\cos t\\)，\\(y=a\\sin t\\)，\\(z=\\frac{c}{2\\pi}t\\) 从点 \\(A(a,0,0)\\) 移动到点 \\(B(a,0,c)\\) 时 \\(\\boldsymbol{F}\\) 所做的功；\n(2)\n质点沿直线段 \\(AB\\) 由 \\(A\\) 到 \\(B\\) 时 \\(\\boldsymbol{F}\\) 所做的功.",
+      "source_solution": "(1)\n起点对应于\\(t=0\\)，终点对应于\\(t=2\\pi\\)，则\n\\[\\begin{aligned}W&=\\int_{A\\to B}y\\,\\mathrm{d}x-x\\,\\mathrm{d}y+(x+y+z)\\mathrm{d}z=\\int_0^{2\\pi}\\left[a\\sin t(-a\\sin t)-a\\cos t\\cdot a\\cos t+\\left(a\\cos t+a\\sin t+\\frac{c}{2\\pi}t\\right)\\cdot\\frac{c}{2\\pi}\\right]\\mathrm{d}t\\\\&=\\int_0^{2\\pi}\\left[-a^2+\\frac{c}{2\\pi}\\left(a\\cos t+a\\sin t+\\frac{c}{2\\pi}t\\right)\\right]\\mathrm{d}t=-2\\pi a^2+\\frac{c^2}{2}.\\end{aligned}\\]",
+      "href": "reader/xiti9-3.html#q-5",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti9-3#q-5",
+      "printed_part": "2",
+      "verified_topic_ids": [
+        "C0910",
+        "M0911"
+      ],
+      "evidence": "将直线段 AB 参数化为 x=a、y=0、z=ct，按 t=0 到 1 积分算功。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/xiti9-3.tex",
+        "stem_lines": [
+          142,
+          142
+        ],
+        "solution_lines": [
+          149,
+          149
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/xiti9-3.tex",
+      "question_lines": [
+        142,
+        142
+      ],
+      "solution_lines": [
+        149,
+        149
+      ],
+      "source_stem": "(1)\n质点沿螺线 \\(x=a\\cos t\\)，\\(y=a\\sin t\\)，\\(z=\\frac{c}{2\\pi}t\\) 从点 \\(A(a,0,0)\\) 移动到点 \\(B(a,0,c)\\) 时 \\(\\boldsymbol{F}\\) 所做的功；\n(2)\n质点沿直线段 \\(AB\\) 由 \\(A\\) 到 \\(B\\) 时 \\(\\boldsymbol{F}\\) 所做的功.",
+      "source_solution": "(2)\n\\(L:\\displaystyle {\\begin{cases}x=a\\\\ y=0\\\\ z=ct\\end{cases}}\\)，\\(t:0\\to1\\). \\(\\displaystyle W=\\int_{A\\to B}y\\,\\mathrm{d}x-x\\,\\mathrm{d}y+(x+y+z)\\mathrm{d}z=\\int_0^1(a+ct)c\\,\\mathrm{d}t=ac+\\dfrac{c^2}{2}\\).",
+      "href": "reader/xiti9-3.html#q-5",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti9-5#q-2",
+      "printed_part": "1",
+      "verified_topic_ids": [
+        "C0918",
+        "C0919",
+        "C0905"
+      ],
+      "evidence": "按指定上侧取平面单位法向量，将通量写成 F·n 对面积的积分。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/xiti9-5.tex",
+        "stem_lines": [
+          144,
+          144
+        ],
+        "solution_lines": [
+          148,
+          148
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/xiti9-5.tex",
+      "question_lines": [
+        144,
+        144
+      ],
+      "solution_lines": [
+        148,
+        148
+      ],
+      "source_stem": "(1)\n\\(\\Sigma\\) 是平面 \\(3x+2y+2\\sqrt{3}z=6\\) 在第一卦限的部分的上侧；\n(2)\n\\(\\Sigma\\) 是抛物面 \\(z=8-(x^{2}+y^{2})\\) 在 \\(xOy\\) 面上方部分的上侧.",
+      "source_solution": "(1)\n\\(\\vec{n}=\\{\\cos\\alpha,\\cos\\beta,\\cos\\gamma\\}=\\dfrac15\\left\\{3,2,2\\sqrt3\\right\\}\\). \\(\\displaystyle \\mathrm{HS}=\\iint_\\Sigma\\vec{F}\\,\\mathrm{d}\\vec{S}=\\iint_\\Sigma\\vec{F}\\cdot\\vec{n}\\,\\mathrm{d}S=\\dfrac15\\iint_\\Sigma\\left(3P+2Q+2\\sqrt3R\\right)\\mathrm{d}S\\).",
+      "href": "reader/xiti9-5.html#q-2",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti9-5#q-2",
+      "printed_part": "2",
+      "verified_topic_ids": [
+        "C0918",
+        "C0919",
+        "C0905"
+      ],
+      "evidence": "先求抛物面的方向余弦，再按上侧修正符号，把第二型曲面积分化为第一型。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/xiti9-5.tex",
+        "stem_lines": [
+          144,
+          144
+        ],
+        "solution_lines": [
+          149,
+          154
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/xiti9-5.tex",
+      "question_lines": [
+        144,
+        144
+      ],
+      "solution_lines": [
+        149,
+        154
+      ],
+      "source_stem": "(1)\n\\(\\Sigma\\) 是平面 \\(3x+2y+2\\sqrt{3}z=6\\) 在第一卦限的部分的上侧；\n(2)\n\\(\\Sigma\\) 是抛物面 \\(z=8-(x^{2}+y^{2})\\) 在 \\(xOy\\) 面上方部分的上侧.",
+      "source_solution": "(2)\n先求方向余弦.\n\\[\\begin{cases}\\cos\\alpha=\\frac{-2x}{\\sqrt{1+z_x^2+z_y^2}}=\\frac{-2x}{\\sqrt{1+4x^2+4y^2}}\\\\[2pt]\\cos\\beta=\\frac{-2y}{\\sqrt{1+z_x^2+z_y^2}}=\\frac{-2y}{\\sqrt{1+4x^2+4y^2}}\\\\[2pt]\\cos\\gamma=\\frac{-1}{\\sqrt{1+z_x^2+z_y^2}}=\\frac{-1}{\\sqrt{1+4x^2+4y^2}}\\end{cases}\\]\n由于\\(\\Sigma\\)取上侧(正方向)，所以需要\\(\\cos\\gamma>0\\)，因此本题的方向余弦应取负号.\n所以\n\\[\\mathrm{HS}=\\iint_\\Sigma\\vec{F}\\,\\mathrm{d}\\vec{S}=-\\iint_\\Sigma\\vec{F}\\cdot\\vec{n}\\,\\mathrm{d}S=\\iint_\\Sigma\\frac{2xP+2yQ+R}{\\sqrt{1+4x^2+4y^2}}\\,\\mathrm{d}S.\\]",
+      "href": "reader/xiti9-5.html#q-2",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti9-7#q-1",
+      "printed_part": "1",
+      "verified_topic_ids": [
+        "C0927"
+      ],
+      "evidence": "按分量证明散度对和可加。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/xiti9-7.tex",
+        "stem_lines": [
+          12,
+          12
+        ],
+        "solution_lines": [
+          13,
+          14
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/xiti9-7.tex",
+      "question_lines": [
+        12,
+        12
+      ],
+      "solution_lines": [
+        13,
+        14
+      ],
+      "source_stem": "(1)\n\\(\\displaystyle {\\mathrm{div}(\\boldsymbol{F}+\\boldsymbol{G})=\\mathrm{div}\\boldsymbol{F}+\\mathrm{div}\\boldsymbol{G}}\\)；\n(2)\n\\(\\displaystyle {\\mathrm{div}(U\\boldsymbol{F})=U\\mathrm{div}\\boldsymbol{F}+\\boldsymbol{F}\\,\\mathrm{grad}\\,U}\\)；\n(3)\n\\(\\displaystyle {\\mathrm{rot}(\\boldsymbol{F}+\\boldsymbol{G})=\\mathrm{rot}\\boldsymbol{F}+\\mathrm{rot}\\boldsymbol{G}}\\)；\n(4)\n\\(\\displaystyle {\\mathrm{rot}(U\\boldsymbol{F})=U\\mathrm{rot}\\boldsymbol{F}+\\mathrm{grad}\\,U\\times \\boldsymbol{F}}\\).",
+      "source_solution": "解析 设\\(\\boldsymbol{F}=\\{x_1,y_1,z_1\\}\\)，\\(\\boldsymbol{G}=(x_2,y_2,z_2)\\)，\\(U=f(x,y,z)\\).\n(1)\n\\[\\begin{aligned}[t]\\operatorname{div}(\\boldsymbol{F}+\\boldsymbol{G})&=\\operatorname{div}(x_1+x_2,y_1+y_2,z_1+z_2)\\\\&=\\frac{\\partial}{\\partial x}(x_1+x_2)+\\frac{\\partial}{\\partial y}(y_1+y_2)+\\frac{\\partial}{\\partial z}(z_1+z_2)\\\\&=\\left(\\frac{\\partial x_1}{\\partial x}+\\frac{\\partial y_1}{\\partial y}+\\frac{\\partial z_1}{\\partial z}\\right)+\\left(\\frac{\\partial x_2}{\\partial x}+\\frac{\\partial y_2}{\\partial y}+\\frac{\\partial z_2}{\\partial z}\\right)=\\operatorname{div}\\boldsymbol{F}+\\operatorname{div}\\boldsymbol{G}.\\end{aligned}\\]",
+      "href": "reader/xiti9-7.html#q-1",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti9-7#q-1",
+      "printed_part": "2",
+      "verified_topic_ids": [
+        "C0927"
+      ],
+      "evidence": "展开 div(UF) 并识别梯度项。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/xiti9-7.tex",
+        "stem_lines": [
+          12,
+          12
+        ],
+        "solution_lines": [
+          16,
+          16
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/xiti9-7.tex",
+      "question_lines": [
+        12,
+        12
+      ],
+      "solution_lines": [
+        16,
+        16
+      ],
+      "source_stem": "(1)\n\\(\\displaystyle {\\mathrm{div}(\\boldsymbol{F}+\\boldsymbol{G})=\\mathrm{div}\\boldsymbol{F}+\\mathrm{div}\\boldsymbol{G}}\\)；\n(2)\n\\(\\displaystyle {\\mathrm{div}(U\\boldsymbol{F})=U\\mathrm{div}\\boldsymbol{F}+\\boldsymbol{F}\\,\\mathrm{grad}\\,U}\\)；\n(3)\n\\(\\displaystyle {\\mathrm{rot}(\\boldsymbol{F}+\\boldsymbol{G})=\\mathrm{rot}\\boldsymbol{F}+\\mathrm{rot}\\boldsymbol{G}}\\)；\n(4)\n\\(\\displaystyle {\\mathrm{rot}(U\\boldsymbol{F})=U\\mathrm{rot}\\boldsymbol{F}+\\mathrm{grad}\\,U\\times \\boldsymbol{F}}\\).",
+      "source_solution": "(2)\n\\[\\begin{aligned}[t]\\operatorname{div}(U\\boldsymbol{F})&=\\frac{\\partial}{\\partial x}\\left[f(x,y,z)\\cdot x_1\\right]+\\frac{\\partial}{\\partial y}\\left[f(x,y,z)\\cdot y_1\\right]+\\frac{\\partial}{\\partial z}\\left[f(x,y,z)\\cdot z_1\\right]\\\\&=x_1\\frac{\\partial f}{\\partial x}+\\frac{\\partial x_1}{\\partial x}f(x,y,z)+y_1\\frac{\\partial f}{\\partial y}+\\frac{\\partial y_1}{\\partial y}f(x,y,z)+z_1\\frac{\\partial f}{\\partial z}+\\frac{\\partial z_1}{\\partial z}f(x,y,z)\\\\&=f(x,y,z)\\left(\\frac{\\partial x_1}{\\partial x}+\\frac{\\partial y_1}{\\partial y}+\\frac{\\partial z_1}{\\partial z}\\right)+x_1\\frac{\\partial f}{\\partial x}+y_1\\frac{\\partial f}{\\partial y}+z_1\\frac{\\partial f}{\\partial z}=U\\operatorname{div}\\boldsymbol{F}+\\boldsymbol{F}\\operatorname{grad}U.\\end{aligned}\\]",
+      "href": "reader/xiti9-7.html#q-1",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti9-7#q-1",
+      "printed_part": "3",
+      "verified_topic_ids": [
+        "C0928"
+      ],
+      "evidence": "用旋度的行列式表达证明对和可加。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/xiti9-7.tex",
+        "stem_lines": [
+          12,
+          12
+        ],
+        "solution_lines": [
+          17,
+          19
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/xiti9-7.tex",
+      "question_lines": [
+        12,
+        12
+      ],
+      "solution_lines": [
+        17,
+        19
+      ],
+      "source_stem": "(1)\n\\(\\displaystyle {\\mathrm{div}(\\boldsymbol{F}+\\boldsymbol{G})=\\mathrm{div}\\boldsymbol{F}+\\mathrm{div}\\boldsymbol{G}}\\)；\n(2)\n\\(\\displaystyle {\\mathrm{div}(U\\boldsymbol{F})=U\\mathrm{div}\\boldsymbol{F}+\\boldsymbol{F}\\,\\mathrm{grad}\\,U}\\)；\n(3)\n\\(\\displaystyle {\\mathrm{rot}(\\boldsymbol{F}+\\boldsymbol{G})=\\mathrm{rot}\\boldsymbol{F}+\\mathrm{rot}\\boldsymbol{G}}\\)；\n(4)\n\\(\\displaystyle {\\mathrm{rot}(U\\boldsymbol{F})=U\\mathrm{rot}\\boldsymbol{F}+\\mathrm{grad}\\,U\\times \\boldsymbol{F}}\\).",
+      "source_solution": "(3)\n\\[\\begin{aligned}[t]\\operatorname{rot}(\\boldsymbol{F}+\\boldsymbol{G})&=\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\ \\frac{\\partial}{\\partial x}&\\frac{\\partial}{\\partial y}&\\frac{\\partial}{\\partial z}\\\\ x_1+x_2&y_1+y_2&z_1+z_2\\end{vmatrix}=\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\ \\frac{\\partial}{\\partial x}&\\frac{\\partial}{\\partial y}&\\frac{\\partial}{\\partial z}\\\\ x_1&y_1&z_1\\end{vmatrix}+\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\ \\frac{\\partial}{\\partial x}&\\frac{\\partial}{\\partial y}&\\frac{\\partial}{\\partial z}\\\\ x_2&y_2&z_2\\end{vmatrix}\\\\&=\\operatorname{rot}\\boldsymbol{F}+\\operatorname{rot}\\boldsymbol{G}.\\end{aligned}\\]\n注意 这里用到了行列式的性质：\\(\\begin{vmatrix}a_{11}&a_{12}\\\\ a_{21}+b&a_{22}+c\\end{vmatrix}=\\begin{vmatrix}a_{11}&a_{12}\\\\ a_{21}&a_{22}\\end{vmatrix}+\\begin{vmatrix}a_{11}&a_{12}\\\\ b&c\\end{vmatrix}\\).",
+      "href": "reader/xiti9-7.html#q-1",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti9-7#q-1",
+      "printed_part": "4",
+      "verified_topic_ids": [
+        "C0928",
+        "C0927"
+      ],
+      "evidence": "按三个分量求 rot(UF)，同时出现梯度叉乘。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/xiti9-7.tex",
+        "stem_lines": [
+          12,
+          12
+        ],
+        "solution_lines": [
+          21,
+          27
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/xiti9-7.tex",
+      "question_lines": [
+        12,
+        12
+      ],
+      "solution_lines": [
+        21,
+        27
+      ],
+      "source_stem": "(1)\n\\(\\displaystyle {\\mathrm{div}(\\boldsymbol{F}+\\boldsymbol{G})=\\mathrm{div}\\boldsymbol{F}+\\mathrm{div}\\boldsymbol{G}}\\)；\n(2)\n\\(\\displaystyle {\\mathrm{div}(U\\boldsymbol{F})=U\\mathrm{div}\\boldsymbol{F}+\\boldsymbol{F}\\,\\mathrm{grad}\\,U}\\)；\n(3)\n\\(\\displaystyle {\\mathrm{rot}(\\boldsymbol{F}+\\boldsymbol{G})=\\mathrm{rot}\\boldsymbol{F}+\\mathrm{rot}\\boldsymbol{G}}\\)；\n(4)\n\\(\\displaystyle {\\mathrm{rot}(U\\boldsymbol{F})=U\\mathrm{rot}\\boldsymbol{F}+\\mathrm{grad}\\,U\\times \\boldsymbol{F}}\\).",
+      "source_solution": "(4)\n\\[\\begin{aligned}[t]\n\\operatorname{rot}_x(U\\boldsymbol{F})&=U\\left(\\frac{\\partial z_1}{\\partial y}-\\frac{\\partial y_1}{\\partial z}\\right)+z_1\\frac{\\partial f}{\\partial y}-y_1\\frac{\\partial f}{\\partial z}\\\\\n&=U\\operatorname{rot}_x\\boldsymbol{F}+(\\operatorname{grad}U\\times\\boldsymbol{F})_x.\n\\end{aligned}\\]\n同理，\\(\\operatorname{rot}_y(U\\boldsymbol{F})=U\\operatorname{rot}_y\\boldsymbol{F}+(\\operatorname{grad}U\\times\\boldsymbol{F})_y\\)，\\(\\operatorname{rot}_z(U\\boldsymbol{F})=U\\operatorname{rot}_z\\boldsymbol{F}+(\\operatorname{grad}U\\times\\boldsymbol{F})_z\\).\n故\\(\\operatorname{rot}(U\\boldsymbol{F})=U\\operatorname{rot}\\boldsymbol{F}+\\operatorname{grad}U\\times\\boldsymbol{F}\\).",
+      "href": "reader/xiti9-7.html#q-1",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti9-7#q-2",
+      "printed_part": "1",
+      "verified_topic_ids": [
+        "C0927"
+      ],
+      "evidence": "计算 div(grad U)。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/xiti9-7.tex",
+        "stem_lines": [
+          33,
+          33
+        ],
+        "solution_lines": [
+          35,
+          35
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/xiti9-7.tex",
+      "question_lines": [
+        33,
+        33
+      ],
+      "solution_lines": [
+        35,
+        35
+      ],
+      "source_stem": "(1)\n\\(\\displaystyle {\\mathrm{div}(\\mathrm{grad}\\,U)}\\)；\n(2)\n\\(\\displaystyle {\\mathrm{div}(U\\mathrm{grad}\\,U)}\\)；\n(3)\n\\(\\displaystyle {\\mathrm{rot}(\\mathrm{grad}\\,U)}\\)；\n(4)\n\\(\\displaystyle {\\mathrm{div}(\\mathrm{rot}\\,\\boldsymbol{F})}\\).",
+      "source_solution": "(1)\n\\(\\operatorname{div}(\\operatorname{grad}U)=\\nabla\\cdot(\\nabla U)=\\nabla^2U=\\Delta U\\).",
+      "href": "reader/xiti9-7.html#q-2",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti9-7#q-2",
+      "printed_part": "2",
+      "verified_topic_ids": [
+        "C0927"
+      ],
+      "evidence": "计算 div(U grad U)。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/xiti9-7.tex",
+        "stem_lines": [
+          33,
+          33
+        ],
+        "solution_lines": [
+          37,
+          37
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/xiti9-7.tex",
+      "question_lines": [
+        33,
+        33
+      ],
+      "solution_lines": [
+        37,
+        37
+      ],
+      "source_stem": "(1)\n\\(\\displaystyle {\\mathrm{div}(\\mathrm{grad}\\,U)}\\)；\n(2)\n\\(\\displaystyle {\\mathrm{div}(U\\mathrm{grad}\\,U)}\\)；\n(3)\n\\(\\displaystyle {\\mathrm{rot}(\\mathrm{grad}\\,U)}\\)；\n(4)\n\\(\\displaystyle {\\mathrm{div}(\\mathrm{rot}\\,\\boldsymbol{F})}\\).",
+      "source_solution": "(2)\n\\(\\operatorname{div}(U\\operatorname{grad}U)=U\\operatorname{div}(\\operatorname{grad}U)+\\operatorname{grad}U\\cdot\\operatorname{grad}U=U\\cdot\\nabla\\cdot(\\nabla U)+(\\nabla U)^2=U\\Delta U+(\\nabla U)^2\\).",
+      "href": "reader/xiti9-7.html#q-2",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti9-7#q-2",
+      "printed_part": "3",
+      "verified_topic_ids": [
+        "C0927",
+        "C0928"
+      ],
+      "evidence": "计算 rot(grad U)。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/xiti9-7.tex",
+        "stem_lines": [
+          33,
+          33
+        ],
+        "solution_lines": [
+          38,
+          38
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/xiti9-7.tex",
+      "question_lines": [
+        33,
+        33
+      ],
+      "solution_lines": [
+        38,
+        38
+      ],
+      "source_stem": "(1)\n\\(\\displaystyle {\\mathrm{div}(\\mathrm{grad}\\,U)}\\)；\n(2)\n\\(\\displaystyle {\\mathrm{div}(U\\mathrm{grad}\\,U)}\\)；\n(3)\n\\(\\displaystyle {\\mathrm{rot}(\\mathrm{grad}\\,U)}\\)；\n(4)\n\\(\\displaystyle {\\mathrm{div}(\\mathrm{rot}\\,\\boldsymbol{F})}\\).",
+      "source_solution": "(3)\n\\(\\operatorname{rot}(\\operatorname{grad}U)=\\nabla\\times(\\nabla U)=\\vec{0}\\).",
+      "href": "reader/xiti9-7.html#q-2",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti9-7#q-2",
+      "printed_part": "4",
+      "verified_topic_ids": [
+        "C0927",
+        "C0928"
+      ],
+      "evidence": "计算 div(rot F)。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/xiti9-7.tex",
+        "stem_lines": [
+          33,
+          33
+        ],
+        "solution_lines": [
+          39,
+          39
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/xiti9-7.tex",
+      "question_lines": [
+        33,
+        33
+      ],
+      "solution_lines": [
+        39,
+        39
+      ],
+      "source_stem": "(1)\n\\(\\displaystyle {\\mathrm{div}(\\mathrm{grad}\\,U)}\\)；\n(2)\n\\(\\displaystyle {\\mathrm{div}(U\\mathrm{grad}\\,U)}\\)；\n(3)\n\\(\\displaystyle {\\mathrm{rot}(\\mathrm{grad}\\,U)}\\)；\n(4)\n\\(\\displaystyle {\\mathrm{div}(\\mathrm{rot}\\,\\boldsymbol{F})}\\).",
+      "source_solution": "(4)\n\\(\\operatorname{div}(\\operatorname{rot}\\boldsymbol{F})=\\nabla\\cdot(\\nabla\\times\\boldsymbol{F})=0\\).",
+      "href": "reader/xiti9-7.html#q-2",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti10-5#q-4",
+      "printed_part": "1",
+      "verified_topic_ids": [
+        "C1002"
+      ],
+      "evidence": "代入 P=−xQ，并验证 y=x 为解；未降阶。",
+      "source_ref": {
+        "path": "tex/chapters/ch10/xiti10-5.tex",
+        "stem_lines": [
+          100,
+          100
+        ],
+        "solution_lines": [
+          102,
+          102
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch10/xiti10-5.tex",
+      "question_lines": [
+        100,
+        100
+      ],
+      "solution_lines": [
+        102,
+        102
+      ],
+      "source_stem": "(1)\n若 \\(P(x)=-xQ(x)\\)，则 \\(y=x\\) 为方程的解；\n(2)\n若存在常数 \\(a\\) 使得 \\(a^{2}+aP(x)+Q(x)\\equiv 0\\)，则方程有解 \\(y=\\mathrm{e}^{ax}\\).",
+      "source_solution": "(1)\n将\\(P(x)=-xQ(x)\\)代入原方程，得到\\(y''-xQ(x)y'+Q(x)y=0\\)，容易验证\\(y=x\\)为它的解.",
+      "href": "reader/xiti10-5.html#q-4",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti10-5#q-4",
+      "printed_part": "2",
+      "verified_topic_ids": [
+        "C1002"
+      ],
+      "evidence": "把 y=exp(ax) 代入方程，利用 a²+aP+Q 恒为零验证；未降阶。",
+      "source_ref": {
+        "path": "tex/chapters/ch10/xiti10-5.tex",
+        "stem_lines": [
+          100,
+          100
+        ],
+        "solution_lines": [
+          104,
+          104
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch10/xiti10-5.tex",
+      "question_lines": [
+        100,
+        100
+      ],
+      "solution_lines": [
+        104,
+        104
+      ],
+      "source_stem": "(1)\n若 \\(P(x)=-xQ(x)\\)，则 \\(y=x\\) 为方程的解；\n(2)\n若存在常数 \\(a\\) 使得 \\(a^{2}+aP(x)+Q(x)\\equiv 0\\)，则方程有解 \\(y=\\mathrm{e}^{ax}\\).",
+      "source_solution": "(2)\n将\\(y={\\mathrm{e}}^{ax}\\)代入原方程，得到\\({\\mathrm{e}}^{ax}[a^2+aP(x)+Q(x)]=0\\)，所以方程有解\\(y={\\mathrm{e}}^{ax}\\).",
+      "href": "reader/xiti10-5.html#q-4",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti10-7#q-7",
+      "printed_part": "1",
+      "verified_topic_ids": [
+        "M1003",
+        "C1002",
+        "C1019"
+      ],
+      "evidence": "无摩擦时由牛顿定律建模，给出通解后代初值；未展示算子运算。",
+      "source_ref": {
+        "path": "tex/chapters/ch10/xiti10-7.tex",
+        "stem_lines": [
+          253,
+          253
+        ],
+        "solution_lines": [
+          260,
+          267
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch10/xiti10-7.tex",
+      "question_lines": [
+        253,
+        253
+      ],
+      "solution_lines": [
+        260,
+        267
+      ],
+      "source_stem": "(1)\n若不计钉子对链条产生的摩擦力；\n(2)\n若摩擦力为 \\(1\\,\\mathrm{m}\\) 长链条所受重力.",
+      "source_solution": "(1)\n若不计摩擦力，则运动过程中链条所受力的大小为\\([x-(20-x)]\\rho g\\)，由牛顿第二定律，有\n\\[20\\rho\\ddot x=[x-(20-x)]\\rho g\\Rightarrow\\ddot x-\\dfrac{g}{10}x=-g.\\]\n容易解得\n\\[x(t)=C_1{\\mathrm{e}}^{\\sqrt{\\frac{g}{10}}t}+C_2{\\mathrm{e}}^{-\\sqrt{\\frac{g}{10}}t}+10.\\]\n由初值\\(x(0)=12\\)，\\(\\dot x(0)=0\\)，可解得\n\\[x(t)=2\\cosh\\sqrt{\\dfrac{g}{10}}t+10.\\]\n令\\(x=20\\)，解得\\(t=\\sqrt{\\dfrac{10}{g}}\\operatorname{arccosh}5\\,(\\mathrm{s})\\).",
+      "href": "reader/xiti10-7.html#q-7",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti10-7#q-7",
+      "printed_part": "2",
+      "verified_topic_ids": [
+        "M1003",
+        "C1002",
+        "C1019"
+      ],
+      "evidence": "以一米链重为摩擦力建模，代入初值确定带常数项的特解；未展示算子运算。",
+      "source_ref": {
+        "path": "tex/chapters/ch10/xiti10-7.tex",
+        "stem_lines": [
+          253,
+          253
+        ],
+        "solution_lines": [
+          274,
+          279
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch10/xiti10-7.tex",
+      "question_lines": [
+        253,
+        253
+      ],
+      "solution_lines": [
+        274,
+        279
+      ],
+      "source_stem": "(1)\n若不计钉子对链条产生的摩擦力；\n(2)\n若摩擦力为 \\(1\\,\\mathrm{m}\\) 长链条所受重力.",
+      "source_solution": "(2)\n摩擦力为\\(1\\,\\mathrm{m}\\)长的链条所受重力大小，即\\(\\rho g\\)，则运动过程中链条受力大小为\\([x-(20-x)]\\rho g-\\rho g\\)，由牛顿第二定律，有\n\\[20\\rho\\ddot x=[x-(20-x)]\\rho g-\\rho g\\Rightarrow\\ddot x-\\dfrac{g}{10}x=-\\dfrac{21}{20}g.\\]\n由初值\\(x(0)=12\\)，\\(\\dot x(0)=0\\)，容易解得特解\n\\[x(t)=\\dfrac{3}{2}\\cosh\\sqrt{\\dfrac{g}{10}}t+\\dfrac{21}{2}.\\]\n令\\(x=20\\)，解得\\(t=\\sqrt{\\dfrac{10}{g}}\\operatorname{arccosh}\\dfrac{19}{3}\\,(\\mathrm{s})\\).",
+      "href": "reader/xiti10-7.html#q-7",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti10-8#q-2",
+      "printed_part": "1",
+      "verified_topic_ids": [
+        "M1025",
+        "M0518",
+        "C1002"
+      ],
+      "evidence": "逐项求导、比较系数得二步递推，初值定 a₀=0、a₁=1。",
+      "source_ref": {
+        "path": "tex/chapters/ch10/xiti10-8.tex",
+        "stem_lines": [
+          56,
+          56
+        ],
+        "solution_lines": [
+          58,
+          66
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch10/xiti10-8.tex",
+      "question_lines": [
+        56,
+        56
+      ],
+      "solution_lines": [
+        58,
+        66
+      ],
+      "source_stem": "(1)\n\\(y''+xy'+y=0\\)，\\(y(0)=0\\)，\\(y'(0)=1\\)；\n(2)\n\\(y''-xy=0\\)，\\(y(0)=1\\)，\\(y'(0)=0\\)；\n(3)\n\\(y''+x^{2}y=0\\)，\\(y(0)=0\\)，\\(y'(0)=1\\).",
+      "source_solution": "(1)\n设\\(\\displaystyle y=\\sum\\limits_{n=0}^{\\infty}a_nx^n\\)，\\(\\displaystyle y'=\\sum\\limits_{n=1}^{\\infty}na_nx^{n-1}\\)，\\(\\displaystyle y''=\\sum\\limits_{n=2}^{\\infty}n(n-1)a_nx^{n-2}\\)，代入原方程，得到\n\\[\\sum_{k=0}^{\\infty}[(k+2)(k+1)a_{k+2}+ka_k+a_k]x^k=0,\\]\n比较恒等式两端的系数，可以得到\n\\[a_{k+2}=-\\dfrac{a_k}{k+2}.\\]\n由初值可得到，\\(a_0=0\\)，\\(a_1=1\\).\n所以\n\\[y=\\sum_{m=0}^{\\infty}\\dfrac{(-1)^m}{(2m+1)!!}x^{2m+1}={\\mathrm{e}}^{-\\frac{x^2}{2}}\\sqrt{\\dfrac{\\pi}{2}}\\operatorname{erfi}\\left(\\dfrac{x}{\\sqrt2}\\right).\\]",
+      "href": "reader/xiti10-8.html#q-2",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti10-8#q-2",
+      "printed_part": "2",
+      "verified_topic_ids": [
+        "M1025",
+        "M0518",
+        "C1002"
+      ],
+      "evidence": "比较幂级数系数得三步递推，初值定 a₀=1、a₁=0。",
+      "source_ref": {
+        "path": "tex/chapters/ch10/xiti10-8.tex",
+        "stem_lines": [
+          56,
+          56
+        ],
+        "solution_lines": [
+          68,
+          75
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch10/xiti10-8.tex",
+      "question_lines": [
+        56,
+        56
+      ],
+      "solution_lines": [
+        68,
+        75
+      ],
+      "source_stem": "(1)\n\\(y''+xy'+y=0\\)，\\(y(0)=0\\)，\\(y'(0)=1\\)；\n(2)\n\\(y''-xy=0\\)，\\(y(0)=1\\)，\\(y'(0)=0\\)；\n(3)\n\\(y''+x^{2}y=0\\)，\\(y(0)=0\\)，\\(y'(0)=1\\).",
+      "source_solution": "(2)\n设\\(\\displaystyle y=\\sum\\limits_{n=0}^{\\infty}a_nx^n\\)，\\(\\displaystyle y'=\\sum\\limits_{n=1}^{\\infty}na_nx^{n-1}\\)，\\(\\displaystyle y''=\\sum\\limits_{n=2}^{\\infty}n(n-1)a_nx^{n-2}\\)，代入原方程，得到\n\\[2a_2+\\sum_{k=1}^{\\infty}\\left[(k+2)(k+1)a_{k+2}-a_{k-1}\\right]x^k=0,\\]\n比较恒等式两端的系数，可以得到\n\\[a_2=0,\\ a_{k+2}=\\dfrac{a_{k-1}}{(k+2)(k+1)}.\\ (k\\geqslant1)\\]\n由初值可得到，\\(a_0=1\\)，\\(a_1=0\\).\n所以\n\\[y=\\sum_{k=0}^{\\infty}\\dfrac{x^{3k}}{{\\displaystyle \\prod\\limits_{m=1}^{k}}\\,(3m-1)3m}=\\dfrac{\\sqrt[3]{x^{\\frac{3}{2}}}\\operatorname{I}_{-\\frac{1}{3}}\\left(\\dfrac{2x^{\\frac{3}{2}}}{3}\\right)\\Gamma\\left(\\dfrac{2}{3}\\right)}{\\sqrt[3]{3}}.\\]",
+      "href": "reader/xiti10-8.html#q-2",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti10-8#q-2",
+      "printed_part": "3",
+      "verified_topic_ids": [
+        "M1025",
+        "M0518",
+        "C1002"
+      ],
+      "evidence": "比较幂级数系数得四步递推，初值定 a₀=0、a₁=1。",
+      "source_ref": {
+        "path": "tex/chapters/ch10/xiti10-8.tex",
+        "stem_lines": [
+          56,
+          56
+        ],
+        "solution_lines": [
+          77,
+          84
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch10/xiti10-8.tex",
+      "question_lines": [
+        56,
+        56
+      ],
+      "solution_lines": [
+        77,
+        84
+      ],
+      "source_stem": "(1)\n\\(y''+xy'+y=0\\)，\\(y(0)=0\\)，\\(y'(0)=1\\)；\n(2)\n\\(y''-xy=0\\)，\\(y(0)=1\\)，\\(y'(0)=0\\)；\n(3)\n\\(y''+x^{2}y=0\\)，\\(y(0)=0\\)，\\(y'(0)=1\\).",
+      "source_solution": "(3)\n设\\(\\displaystyle y=\\sum\\limits_{n=0}^{\\infty}a_nx^n\\)，\\(\\displaystyle y'=\\sum\\limits_{n=1}^{\\infty}na_nx^{n-1}\\)，\\(\\displaystyle y''=\\sum\\limits_{n=2}^{\\infty}n(n-1)a_nx^{n-2}\\)，代入原方程，得到\n\\[2a_2+6a_3x+\\sum_{k=2}^{\\infty}[(k+2)(k+1)a_{k+2}+a_{k-2}]x^k=0,\\]\n比较恒等式两端的系数，可以得到\n\\[a_2=0,\\ a_3=0,\\ a_{k+2}=-\\dfrac{a_{k-2}}{(k+2)(k+1)}.\\ (k\\geqslant2)\\]\n由初值可得到，\\(a_0=0\\)，\\(a_1=1\\).\n所以\n\\[y=\\sum_{m=0}^{\\infty}\\dfrac{(-1)^mx^{4m+1}}{{\\displaystyle \\prod\\limits_{k=1}^{m}}\\,4k(4k+1)}=\\dfrac{4\\sqrt2x\\operatorname{J}_{\\frac{1}{4}}\\left(\\dfrac{x^2}{2}\\right)\\Gamma\\left(\\dfrac{5}{4}\\right)^2}{\\sqrt[4]{x^2}\\Gamma\\left(\\dfrac{1}{4}\\right)}.\\]",
+      "href": "reader/xiti10-8.html#q-2",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "zongxiti9#q-4",
+      "printed_part": "1",
+      "verified_topic_ids": [
+        "C0913",
+        "M0804"
+      ],
+      "evidence": "矩形域上直接用格林公式后按直角坐标计算二重积分。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/zongxiti9.tex",
+        "stem_lines": [
+          78,
+          78
+        ],
+        "solution_lines": [
+          81,
+          85
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/zongxiti9.tex",
+      "question_lines": [
+        78,
+        78
+      ],
+      "solution_lines": [
+        81,
+        85
+      ],
+      "source_stem": "(1)\n设 \\(C\\) 为矩形 \\(1\\le x\\le 4\\)，\\(0\\le y\\le 2\\) 的边界，取正向；\n(2)\n\\(C\\) 为圆周 \\(x^{2}+y^{2}=a^{2}\\) 的正向.",
+      "source_solution": "(1)\nGreen 内无奇点，可放心使用 Green 公式.\n\\[\\frac{\\partial Q}{\\partial x}=\\frac{1+\\frac{x}{\\sqrt{x^2+y^2}}}{x+\\sqrt{x^2+y^2}}=y^2+\\frac{y}{\\sqrt{x^2+y^2}},\\quad\\frac{\\partial P}{\\partial y}=\\frac{y}{\\sqrt{x^2+y^2}},\\quad\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}=y^2.\\]\n\\[\\mathrm{HS}=\\iint_Dy^2\\,\\mathrm{d}x\\mathrm{d}y=\\int_1^4\\mathrm{d}x\\int_0^2y^2\\,\\mathrm{d}y=8.\\]",
+      "href": "reader/zongxiti9.html#q-4",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "zongxiti9#q-4",
+      "printed_part": "2",
+      "verified_topic_ids": [
+        "C0913",
+        "M0912",
+        "M0807",
+        "M0808"
+      ],
+      "evidence": "先代入圆周方程、再用格林公式及对称性，最后在圆盘作极坐标积分。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/zongxiti9.tex",
+        "stem_lines": [
+          78,
+          78
+        ],
+        "solution_lines": [
+          87,
+          89
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/zongxiti9.tex",
+      "question_lines": [
+        78,
+        78
+      ],
+      "solution_lines": [
+        87,
+        89
+      ],
+      "source_stem": "(1)\n设 \\(C\\) 为矩形 \\(1\\le x\\le 4\\)，\\(0\\le y\\le 2\\) 的边界，取正向；\n(2)\n\\(C\\) 为圆周 \\(x^{2}+y^{2}=a^{2}\\) 的正向.",
+      "source_solution": "(2)\n在\\((0,0)\\)处偏导数不连续，需要先代入积分曲线的方程避免奇点问题.\n\\[\\begin{aligned}\\mathrm{HS}&=\\oint_C\\sqrt{a^2+1}\\,\\mathrm{d}x+y\\left[xy+\\ln\\left(x+\\sqrt{a^2+1}\\right)\\right]\\mathrm{d}y\\xlongequal{\\text{对称性}}\\oint_Cxy^2\\,\\mathrm{d}y\\\\&\\xlongequal{\\text{Green}}\\iint_{x^2+y^2\\leqslant a^2}y^2\\,\\mathrm{d}x\\mathrm{d}y=\\frac12\\iint_{x^2+y^2\\leqslant a^2}(x^2+y^2)\\mathrm{d}x\\mathrm{d}y=\\frac12\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^ar^3\\,\\mathrm{d}r=\\frac{a^4}{4}\\pi.\\end{aligned}\\]",
+      "href": "reader/zongxiti9.html#q-4",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "zongxiti9#q-10",
+      "printed_part": "1",
+      "verified_topic_ids": [
+        "C0929",
+        "C0924",
+        "C0919"
+      ],
+      "evidence": "展开法向导数，将面积元换为有向面积投影，再由高斯公式推空间格林第一公式。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/zongxiti9.tex",
+        "stem_lines": [
+          235,
+          235
+        ],
+        "solution_lines": [
+          239,
+          246
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/zongxiti9.tex",
+      "question_lines": [
+        235,
+        235
+      ],
+      "solution_lines": [
+        239,
+        246
+      ],
+      "source_stem": "(1)\n\\(\\displaystyle {\\iiint_{G}V\\Delta U\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z=\\iint_{\\Sigma}V\\frac{\\partial U}{\\partial n}\\mathrm{d}S-\\iiint_{G}(\\mathrm{grad}\\,U\\cdot\\mathrm{grad}\\,V)\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z}\\)；",
+      "source_solution": "(1)\n设\\(\\Sigma\\)在点\\((x,y,z)\\)处的外法向量的单位余弦为\\(\\cos\\alpha\\)，\\(\\cos\\beta\\)，\\(\\cos\\gamma\\)，于是\n\\[\\frac{\\partial U}{\\partial\\boldsymbol{n}}=\\frac{\\partial U}{\\partial x}\\cos\\alpha+\\frac{\\partial U}{\\partial y}\\cos\\beta+\\frac{\\partial U}{\\partial z}\\cos\\gamma\\]\n那么\n\\[\\begin{aligned}\\iint_\\Sigma V\\frac{\\partial U}{\\partial\\boldsymbol{n}}\\,\\mathrm{d}S&=\\iint_\\Sigma V\\left(\\frac{\\partial U}{\\partial x}\\cos\\alpha+\\frac{\\partial U}{\\partial y}\\cos\\beta+\\frac{\\partial U}{\\partial z}\\cos\\gamma\\right)\\mathrm{d}S\\\\&=\\iint_\\Sigma V\\frac{\\partial U}{\\partial x}\\,\\mathrm{d}y\\mathrm{d}z+V\\frac{\\partial U}{\\partial y}\\,\\mathrm{d}z\\mathrm{d}x+V\\frac{\\partial U}{\\partial z}\\,\\mathrm{d}x\\mathrm{d}y\\\\&=\\iiint_G\\left[\\frac{\\partial}{\\partial x}\\left(V\\frac{\\partial U}{\\partial x}\\right)+\\frac{\\partial}{\\partial y}\\left(V\\frac{\\partial U}{\\partial y}\\right)+\\frac{\\partial}{\\partial z}\\left(V\\frac{\\partial U}{\\partial z}\\right)\\right]\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z\\\\&=\\iiint_GV\\Delta U\\,\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z+\\iiint_G\\left(\\frac{\\partial V}{\\partial x}\\cdot\\frac{\\partial U}{\\partial x}+\\frac{\\partial V}{\\partial y}\\cdot\\frac{\\partial U}{\\partial y}+\\frac{\\partial V}{\\partial z}\\cdot\\frac{\\partial U}{\\partial z}\\right)\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z\\\\&=\\iiint_GV\\Delta U\\,\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z+\\iiint_G(\\nabla U\\cdot\\nabla V)\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z\\end{aligned}\\]\n即\n\\[\\iiint_GV\\Delta U\\,\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z=\\iint_\\Sigma V\\frac{\\partial U}{\\partial\\boldsymbol{n}}\\,\\mathrm{d}S-\\iiint_G(\\nabla U\\cdot\\nabla V)\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z.\\]",
+      "href": "reader/zongxiti9.html#q-10",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "zongxiti9#q-10",
+      "printed_part": "2",
+      "verified_topic_ids": [
+        "C0929"
+      ],
+      "evidence": "交换第一公式中两函数并相减得到空间格林第二公式。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/zongxiti9.tex",
+        "stem_lines": [
+          236,
+          236
+        ],
+        "solution_lines": [
+          248,
+          254
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/zongxiti9.tex",
+      "question_lines": [
+        236,
+        236
+      ],
+      "solution_lines": [
+        248,
+        254
+      ],
+      "source_stem": "(2)\n\\(\\displaystyle {\\iiint_{G}(V\\Delta U-U\\Delta V)\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z=\\iint_{\\Sigma}\\left(V\\frac{\\partial U}{\\partial n}-U\\frac{\\partial V}{\\partial n}\\right)\\mathrm{d}S}\\).",
+      "source_solution": "(2)\n由 Green 第一公式，有\n\\[\\iiint_GV\\Delta U\\,\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z=\\iint_\\Sigma V\\frac{\\partial U}{\\partial\\boldsymbol{n}}\\,\\mathrm{d}S-\\iiint_G(\\nabla U\\cdot\\nabla V)\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z\\]\n互换\\(U,V\\)，得到\n\\[\\iiint_GU\\Delta V\\,\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z=\\iint_\\Sigma U\\frac{\\partial V}{\\partial\\boldsymbol{n}}\\,\\mathrm{d}S-\\iiint_G(\\nabla V\\cdot\\nabla U)\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z\\]\n两式相减，得到\n\\[\\iiint_G(V\\Delta U-U\\Delta V)\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z=\\iint_\\Sigma\\left(V\\frac{\\partial U}{\\partial\\boldsymbol{n}}-U\\frac{\\partial V}{\\partial\\boldsymbol{n}}\\right)\\mathrm{d}S.\\]",
+      "href": "reader/zongxiti9.html#q-10",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "zongxiti10#exam-3",
+      "printed_part": "1",
+      "verified_topic_ids": [
+        "M1020",
+        "M1021",
+        "C1019"
+      ],
+      "evidence": "k 非零时取特征根 ±ki，按变系数求解新函数，再求出特解。",
+      "source_ref": {
+        "path": "tex/chapters/ch10/zongxiti10.tex",
+        "stem_lines": [
+          106,
+          107
+        ],
+        "solution_lines": [
+          114,
+          123
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch10/zongxiti10.tex",
+      "question_lines": [
+        106,
+        107
+      ],
+      "solution_lines": [
+        114,
+        123
+      ],
+      "source_stem": "(1)\n当 \\(k\\ne 0\\) 时，能够选取常数 \\(C_{1},C_{2}\\)，使得\n\\[\\varphi(x)=C_{1}\\cos kx+\\frac{C_{2}}{k}\\sin kx+\\frac{1}{k}\\int_{0}^{x}\\sin k(x-s)\\cdot f(s)\\mathrm{d}s,\\qquad 0\\le x<+\\infty\\mbox{；}\\]",
+      "source_solution": "(1)\n当\\(k\\neq0\\)时，有特征根\\(r_{1,2}=\\pm ki\\)，利用常数变易法，此时齐次通解为\\(y_p(x)=C_1(x)\\cos kx+C_2(x)\\sin kx\\).\n则该通解满足方程组\n\\[\\begin{cases}C_1'(x)\\cos kx+C_2'(x)\\sin kx=0\\\\-kC_1'(x)\\sin kx+kC_2'(x)\\cos kx=f(x)\\end{cases}\\]\n解得\n\\[C_1'(x)=-\\dfrac{1}{k}f(x)\\sin kx,\\ C_2'(x)=\\dfrac{1}{k}f(x)\\cos kx.\\]\n分别积分，得到\n\\[C_1(x)=-\\dfrac{1}{k}\\int_0^xf(s)\\sin ks\\,\\mathrm{d}s,\\ C_2(x)=\\dfrac{1}{k}\\int_0^xf(s)\\cos ks\\,\\mathrm{d}s.\\]\n上式代入非齐次方程，并进行和差化积，从而得到\n\\[\\varphi(x)=C_1\\cos kx+\\dfrac{C_2}{k}\\sin kx+\\dfrac{1}{k}\\int_0^xf(s)\\sin k(x-s)\\mathrm{d}s.\\]",
+      "href": "reader/zongxiti10.html#exam-3",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "zongxiti10#exam-3",
+      "printed_part": "2",
+      "verified_topic_ids": [
+        "M1020",
+        "C1019"
+      ],
+      "evidence": "k=0 时由常数变易法积分两未知系数，得到含核 (x−s) 的特解。",
+      "source_ref": {
+        "path": "tex/chapters/ch10/zongxiti10.tex",
+        "stem_lines": [
+          108,
+          110
+        ],
+        "solution_lines": [
+          125,
+          133
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch10/zongxiti10.tex",
+      "question_lines": [
+        108,
+        110
+      ],
+      "solution_lines": [
+        125,
+        133
+      ],
+      "source_stem": "(2)\n当 \\(k=0\\) 时，方程的通解可以表示为\n\\[y=C_{1}+C_{2}x+\\int_{0}^{x}(x-s)f(s)\\mathrm{d}s\\quad(0\\le x<+\\infty)\\mbox{，}\\]\n其中 \\(C_{1},C_{2}\\) 为任意常数.",
+      "source_solution": "(2)\n当\\(k=0\\)时，同理由常数变易法易知，齐次通解为\\(y_h(x)=C_1(x)+xC_2(x)\\)，并满足方程组\n\\[\\begin{cases}C_1'(x)+xC_2'(x)=0\\\\C_2'(x)=f(x)\\end{cases}\\]\n积分之，得到\n\\[C_1(x)=-\\int_0^xsf(s)\\mathrm{d}s,\\ C_2(x)=\\int_0^xf(s)\\mathrm{d}s.\\]\n上式代入非齐次方程，容易得到特解\n\\[y_p(x)=\\int_0^x(x-s)f(s)\\mathrm{d}s.\\]\n选取常数\\(C_1\\)，\\(C_2\\)，那么非齐次方程的通解为\n\\[y=C_1+C_2x+\\int_0^x(x-s)f(s)\\mathrm{d}s.\\]",
+      "href": "reader/zongxiti10.html#exam-3",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "zongxiti10#exam-5",
+      "printed_part": "1",
+      "verified_topic_ids": [
+        "C1017",
+        "M1026"
+      ],
+      "evidence": "展开 W′+a₁W=0，用已知解消去项，验证第二函数为解的充要性。",
+      "source_ref": {
+        "path": "tex/chapters/ch10/zongxiti10.tex",
+        "stem_lines": [
+          193,
+          193
+        ],
+        "solution_lines": [
+          198,
+          198
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch10/zongxiti10.tex",
+      "question_lines": [
+        193,
+        193
+      ],
+      "solution_lines": [
+        198,
+        198
+      ],
+      "source_stem": "(1)\n\\(y_{2}(x)\\) 为方程解的充分必要条件是 \\(\\displaystyle {W'[y_{1},y_{2}]+a_{1}W[y_{1},y_{2}]=0}\\)；",
+      "source_solution": "(1)\n\\[\\begin{aligned}[t]&W'[y_1,y_2]+a_1W[y_1,y_2]=0\\\\&\\Leftrightarrow y_1y_2''-y_1''y_2+a_1y_1y_2'-a_1y_1'y_2=0\\\\&\\Leftrightarrow y_1y_2''-y_1''y_2+a_1y_1y_2'-a_1y_1'y_2+a_2y_1y_2-a_2y_1y_2=0\\\\&\\Leftrightarrow y_1(y_2''+a_1y_2'+a_2y_2)=0\\\\&\\Leftrightarrow y_2''+a_1y_2'+a_2y_2=0\\ (y_1\\neq0).\\end{aligned}\\]",
+      "href": "reader/zongxiti10.html#exam-5",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "zongxiti10#exam-5",
+      "printed_part": "2",
+      "verified_topic_ids": [
+        "M1016",
+        "C1017"
+      ],
+      "evidence": "由刘维尔公式求出 y₂/y₁ 的导数，积分得第二个独立解，构成基本解组。",
+      "source_ref": {
+        "path": "tex/chapters/ch10/zongxiti10.tex",
+        "stem_lines": [
+          194,
+          196
+        ],
+        "solution_lines": [
+          200,
+          207
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch10/zongxiti10.tex",
+      "question_lines": [
+        194,
+        196
+      ],
+      "solution_lines": [
+        200,
+        207
+      ],
+      "source_stem": "(2)\n方程的通解可以表示为\n\\[y=y_{1}\\left[C_{1}\\int\\frac{1}{y_{1}^{2}}\\exp\\left(-\\int_{x_{0}}^{x}a_{1}(s)\\mathrm{d}s\\right)\\mathrm{d}x+C_{2}\\right]\\mbox{，}\\]\n其中 \\(C_{1},C_{2}\\) 为任意常数，\\(x_{0},x\\in[a,b]\\).",
+      "source_solution": "(2)\n由本节\\(T_4\\)的刘维尔公式可得，\n\\[\\begin{vmatrix}y_1&y_2\\\\y_1'&y_2'\\end{vmatrix}=W(x_0)\\exp\\left\\{-\\int_{x_0}^xa_1(s)\\mathrm{d}s\\right\\}\\Rightarrow y_1y_2'-y_1'y_2=W(x_0)\\exp\\left\\{-\\int_{x_0}^xa_1(s)\\mathrm{d}s\\right\\}.\\]\n上式两边乘以\\(\\dfrac{1}{y_1^2}\\)，得到\\(\\displaystyle \\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\dfrac{y_2}{y_1}\\right)=\\dfrac{W(x_0)}{y_1^2}\\exp\\left\\{-\\int_{x_0}^xa_1(s)\\mathrm{d}s\\right\\}\\)，于是\n\\[\\dfrac{y_2}{y_1}=C_1\\int\\dfrac{1}{y_1^2}\\exp\\left\\{-\\int_{x_0}^xa_1(s)\\mathrm{d}s\\right\\}\\mathrm{d}x+C_2\\Rightarrow y_2=\\left[C_1\\int\\dfrac{1}{y_1^2}\\exp\\left\\{-\\int_{x_0}^xa_1(s)\\mathrm{d}s\\right\\}\\mathrm{d}x+C_2\\right]y_1.\\]\n取\\(C_1=1\\)，\\(C_2=0\\)，得到\\(\\displaystyle y_2=y_1\\int\\dfrac{1}{y_1^2}\\exp\\left\\{-\\int_{x_0}^xa_1(s)\\mathrm{d}s\\right\\}\\mathrm{d}x\\).\n此时\\(\\displaystyle W(x)=\\begin{vmatrix}y_1&y_2\\\\y_1'&y_2'\\end{vmatrix}=\\exp\\left\\{-\\int_{x_0}^xa_1(s)\\mathrm{d}s\\right\\}\\neq0\\)，因此方程的通解为\n\\[y=y_1\\left[C_1\\int\\dfrac{1}{y_1^2}\\exp\\left\\{-\\int_{x_0}^xa_1(s)\\mathrm{d}s\\right\\}\\mathrm{d}x+C_2\\right].\\]",
+      "href": "reader/zongxiti10.html#exam-5",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti9-6#q-1-s4",
+      "printed_part": "i",
+      "verified_topic_ids": [
+        "C0924",
+        "C0918",
+        "C0812"
+      ],
+      "evidence": "立方体的六个面已经围成闭曲面，直接用高斯公式在 [0,a]³ 作三重积分，不需补面。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/xiti9-6.tex",
+        "stem_lines": [
+          17,
+          17
+        ],
+        "solution_lines": [
+          38,
+          38
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/xiti9-6.tex",
+      "question_lines": [
+        17,
+        17
+      ],
+      "solution_lines": [
+        38,
+        38
+      ],
+      "source_stem": "(4)\n\\(\\displaystyle \\iint_{\\Sigma} (x^{3}-yz)\\,\\mathrm{d}y\\,\\mathrm{d}z-2x^{2}y\\,\\mathrm{d}z\\,\\mathrm{d}x+z\\,\\mathrm{d}x\\,\\mathrm{d}y\\)，其中 \\(\\Sigma\\) 为 (i) \\(x=a\\)，\\(y=a\\)，\\(z=a\\)（\\(a>0\\)）及三个坐标平面围成的立体外侧；(ii) \\(x^{2}+y^{2}=R^{2}\\)，\\(0\\le z\\le 1\\) 外侧；",
+      "source_solution": "(4)\ni. \\(\\displaystyle \\mathrm{HS}=\\iiint_{[0,a]^3}(3x^2-2x^2+1)\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z=\\int_0^a\\mathrm{d}x\\int_0^a\\mathrm{d}y\\int_0^a(x^2+1)\\mathrm{d}z=\\dfrac{a^5}{3}+a^3\\).",
+      "href": "reader/xiti9-6.html#q-1-s4",
+      "review": "ch09_10"
+    },
+    {
+      "parent_id": "xiti9-6#q-1-s4",
+      "printed_part": "ii",
+      "verified_topic_ids": [
+        "C0924",
+        "C0918",
+        "M0925",
+        "M0815"
+      ],
+      "evidence": "所给是圆柱侧面；补上 z=0、z=1 的两个圆盘，用高斯公式和柱面坐标，再减去两个底的通量。",
+      "source_ref": {
+        "path": "tex/chapters/ch09/xiti9-6.tex",
+        "stem_lines": [
+          17,
+          17
+        ],
+        "solution_lines": [
+          40,
+          45
+        ]
+      },
+      "anchor_status": "parent_only",
+      "source_path": "tex/chapters/ch09/xiti9-6.tex",
+      "question_lines": [
+        17,
+        17
+      ],
+      "solution_lines": [
+        40,
+        45
+      ],
+      "source_stem": "(4)\n\\(\\displaystyle \\iint_{\\Sigma} (x^{3}-yz)\\,\\mathrm{d}y\\,\\mathrm{d}z-2x^{2}y\\,\\mathrm{d}z\\,\\mathrm{d}x+z\\,\\mathrm{d}x\\,\\mathrm{d}y\\)，其中 \\(\\Sigma\\) 为 (i) \\(x=a\\)，\\(y=a\\)，\\(z=a\\)（\\(a>0\\)）及三个坐标平面围成的立体外侧；(ii) \\(x^{2}+y^{2}=R^{2}\\)，\\(0\\le z\\le 1\\) 外侧；",
+      "source_solution": "ii. 设\\(\\Omega=\\left\\{(x,y,z)\\mid x^2+y^2\\leqslant R^2,\\ 0\\leqslant z\\leqslant1\\right\\}\\). 补面：\\(\\Sigma_1:\\displaystyle {\\begin{cases}z=0\\\\ x^2+y^2\\leqslant R^2\\end{cases}}\\)取下侧，\\(\\Sigma_2:\\displaystyle {\\begin{cases}z=1\\\\ x^2+y^2\\leqslant R^2\\end{cases}}\\)取上侧.\n\\[\\iint_{\\Sigma+\\Sigma_1+\\Sigma_2}=\\iiint_\\Omega(x^2+1)\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z=\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^R\\rho\\,\\mathrm{d}\\rho\\int_0^1(\\rho^2\\cos^2\\theta+1)\\mathrm{d}z=\\frac{\\pi R^4}{4}+\\pi R^2;\\]\n\\[\\iint_{\\Sigma_1}=\\iint_{\\Sigma_1}0\\,\\mathrm{d}x\\mathrm{d}y=0\\,;\\qquad\\iint_{\\Sigma_2}=\\iint_{\\Sigma_2}\\mathrm{d}x\\mathrm{d}y=\\iint_{x^2+y^2\\leqslant R^2}\\mathrm{d}\\sigma=\\pi R^2.\\]\n所以\n\\[\\mathrm{HS}=\\iint_{\\Sigma+\\Sigma_1+\\Sigma_2}-\\iint_{\\Sigma_1}-\\iint_{\\Sigma_2}=\\frac{\\pi R^4}{4}.\\]\n注意 本题的(ii)答案有误. \\(x^2+y^2=R^2\\)，\\(0\\leqslant z\\leqslant1\\)代表的是空心圆柱面，其外侧是不包含圆柱上下底面的，因此用 Gauss 公式需要补面；而\\(x^2+y^2\\leqslant R^2\\)，\\(0\\leqslant z\\leqslant1\\)代表的是实心圆柱，是包含上下底面的，此时使用 Gauss 公式不需要补面，答案就是教材给的\\(\\dfrac{\\pi R^4}{4}+\\pi R^2\\).",
+      "href": "reader/xiti9-6.html#q-1-s4",
+      "review": "ch09_10"
+    }
+  ]
+}

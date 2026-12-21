@@ -158,3 +158,4 @@ python -m http.server --directory docs 8080
 
 - [系统架构与运行方式](documentation/architecture-and-operations.md) — GitHub Pages 与魔搭后端分离架构、NDJSON 流式时序、模型接入层、客户端零知识加密与构建指引
 - [知识图谱、数据建设与 Agent + RAG 设计](documentation/kg-data-and-agent-design.md) — LaTeX 数据解析、四类知识角色与真题考频口径、6 个只读工具、混合检索落点与 4 组真实问答案例
+- [公开前后端源码与教材知识图谱数据](open-source/README.md) — 公开源码快照、脱敏配置、教材数据与离线复现验证；不新增发布原始真题或运行数据。

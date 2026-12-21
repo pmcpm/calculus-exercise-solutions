@@ -1,0 +1,217 @@
+xiti3-1#q-1	C0301					
+xiti3-1#q-2	C0302					
+xiti3-1#q-3	C0303					
+xiti3-1#q-4	M0309	C0212				
+xiti3-1#q-5	M0309	C0212				
+xiti3-1#q-6	C0301					
+xiti3-1#exam-7	C0320,C0325	C0301				
+xiti3-1#q-7	C0302					
+xiti3-1#q-7-s1	C0302					
+xiti3-1#q-7-s2	C0302				M0332,C0319	法一用拉格朗日中值定理；法二用反正切差角公式化归，再由导数符号估计绝对值。
+xiti3-1#q-7-s3	C0302					
+xiti3-1#q-8	C0303					
+xiti3-1#q-9	C0302					
+xiti3-1#q-10	M0304	C0301				
+xiti3-1#q-11	M0304	C0301				
+xiti3-1#q-12	M0306	M0322,C0301				
+xiti3-1#q-13	M0304	C0301				
+xiti3-1#q-14	C0302	C0205			C0301,C0136	
+xiti3-1#q-15	M0322	C0301				
+xiti3-1#q-16	C0303				M0305	
+xiti3-1#q-17	C0301	C0137				
+xiti3-1#q-18	M0306					
+xiti3-1#q-19	C0303	C0220				
+xiti3-1#q-20	M0309	C0211				
+xiti3-1#q-21	C0303	C0302				
+xiti3-2#q-1	C0310,M0311					
+xiti3-2#q-1-s1	C0310					
+xiti3-2#q-1-s2	C0310					
+xiti3-2#q-1-s3	C0310					
+xiti3-2#q-1-s4	C0310					
+xiti3-2#q-1-s5	C0310					
+xiti3-2#q-1-s6	C0310				C0313,C0302	
+xiti3-2#q-1-s7	C0310				M0125	
+xiti3-2#q-1-s8	C0310	M0125				法一先以 x³ 替换 sin³x 再用洛必达法则；法二直接以 x³/3 替换 x−arctan x。两法均用等价无穷小。
+xiti3-2#q-1-s9	C0310				M0125	
+xiti3-2#q-1-s10	C0310	M0311			M0125	
+xiti3-2#q-1-s11	C0310	M0311,M0125			C0313	
+xiti3-2#q-1-s12	M0128	C0310				
+xiti3-2#q-1-s13	M0128	C0310				
+xiti3-2#q-1-s14	M0128	C0310				
+xiti3-2#q-2	C0310					
+xiti3-2#q-2-s1	C0310	C0133,M0125				
+xiti3-2#q-2-s2	C0310	M0114				
+xiti3-2#q-3	C0310	C0201				
+xiti3-2#exam-4	C0310	C0201				辨析洛必达法则的适用条件，不能把题中的错误步骤当成有效计算。
+xiti3-2#exam-5	C0310	C0201			C0313	辨析洛必达法则的适用条件，不能把题中的错误步骤当成有效计算。
+xiti3-2#q-4	C0310	C0220				
+xiti3-2#q-5	C0129	C0310,M0128				
+xiti3-2#q-6	C0310,M0311					
+xiti3-2#q-6-s1	C0310	M0311,C0111,C0302				
+xiti3-2#q-6-s2	C0302	C0111,C0315,M0122				原解用拉格朗日中值定理处理根式差，夹逼中间点，再用 ln(1+x) 在零点的展开。原解没有使用洛必达法则。
+xiti3-2#q-6-s3	M0128	C0310			M0125	
+xiti3-2#q-6-s4	M0114	C0116				
+xiti3-2#q-6-s5	C0119	M0125			C0310	先借助归并原则转为函数极限，才能讨论是否可用洛必达法则。
+xiti3-2#q-6-s6	M0128	C0310,C0111,C0302				
+xiti3-2#q-6-s7	M0128	C0310,M0125				
+xiti3-2#q-6-s8	M0128	C0310,M0114				
+xiti3-2#q-7	C0129	C0310,M0311				
+xiti3-3#q-1	C0312					
+xiti3-3#q-2	C0315	C0312				
+xiti3-3#q-3	C0312	C0315				
+xiti3-3#q-4	C0312					
+xiti3-3#q-5	C0313	C0315				
+xiti3-3#q-6	C0314	C0315,C0221				
+xiti3-3#q-7	C0314	C0315				
+xiti3-3#q-8	C0313	C0315				
+xiti3-3#q-9	C0314	C0315				
+xiti3-3#q-9-s1	C0314	C0315				
+xiti3-3#q-9-s2	C0314	C0315				
+xiti3-3#q-10	C0314	C0315				
+xiti3-3#q-11	C0314	C0312				
+xiti3-3#q-11-s1	C0314	C0312				
+xiti3-3#q-11-s2	C0314	C0312				
+xiti3-3#q-11-s3	C0314	C0312				
+xiti3-3#q-12	M0316	C0313,C0315				
+xiti3-3#q-12-s1	M0316	C0313,C0315				
+xiti3-3#q-12-s2	M0316	C0313,C0315				
+xiti3-3#q-12-s3	M0316	C0313,C0315				
+xiti3-3#q-12-s4	M0316	C0313,C0315,M0125				
+xiti3-3#q-13	C0313	C0312				
+xiti3-3#q-14	M0318	C0314				
+xiti3-3#q-15	M0318	C0314			C0137	
+xiti3-3#exam-16	M0306	C0301,M0304,C0136				
+xiti3-3#q-16	C0315	M0316				
+xiti3-3#q-17	C0315	M0316				
+xiti3-3#q-18	C0315	C0314				
+xiti3-3#q-19	C0315	C0313				
+xiti3-3#q-20	M0316	C0124,C0315				
+xiti3-4#q-1	C0320,C0319					
+xiti3-4#q-1-s1	C0320					
+xiti3-4#q-1-s2	C0320					
+xiti3-4#q-1-s3	C0320	C0117			M0125	
+xiti3-4#q-1-s4	C0320	C0117				
+xiti3-4#q-1-s5	C0319	C0211				
+xiti3-4#q-1-s6	C0320					
+xiti3-4#q-1-s7	C0320	C0319				
+xiti3-4#q-2	C0319					
+xiti3-4#q-2-s1	C0319					
+xiti3-4#q-2-s2	C0319	C0211				
+xiti3-4#q-2-s3	C0319	C0211				
+xiti3-4#q-2-s4	C0319	C0102				
+xiti3-4#q-2-s5	C0319	C0211				
+xiti3-4#q-2-s6	C0319	C0211				
+xiti3-4#q-2-s7	C0319	C0211				
+xiti3-4#q-2-s8	C0319	C0211				
+xiti3-4#q-3	C0320	C0333,C0319				
+xiti3-4#q-3-s1	C0320	C0333,C0319				
+xiti3-4#q-3-s2	C0320	C0333,C0319				
+xiti3-4#q-3-s3	C0320	C0333,C0319				
+xiti3-4#q-3-s4	C0320	C0333,C0319				
+xiti3-4#q-3-s5	C0320	C0333,C0319				
+xiti3-4#q-3-s6	C0320	C0333,C0319				
+xiti3-4#q-4	M0321	C0319				
+xiti3-4#q-4-s1	M0321	C0319				
+xiti3-4#q-4-s2	M0321	C0319				
+xiti3-4#q-4-s3	M0321	C0319				
+xiti3-4#q-4-s4	M0321	C0319				
+xiti3-4#q-4-s5	M0321	C0319				
+xiti3-4#q-4-s6	M0321	C0319				
+xiti3-4#q-5	M0323	C0319,C0320				
+xiti3-4#q-5-s1	M0323	C0319,C0320				
+xiti3-4#q-5-s2	M0323	C0319,C0320				
+xiti3-4#q-5-s3	M0323	C0319,C0320				
+xiti3-4#q-5-s4	M0323	C0319,C0320				
+xiti3-4#q-6	M0322	C0319,C0136				
+xiti3-4#q-7	M0322	C0319,C0136				
+xiti3-4#q-8	M0322	C0319				
+xiti3-4#q-9	M0322	C0319,C0136				
+xiti3-4#q-10	M0323	C0319				
+xiti3-4#q-11	C0320	C0333,C0319				
+xiti3-4#q-12	M0323	C0319				
+xiti3-4#q-13	M0323	C0205,M0215				
+xiti3-4#q-14	M0323	C0319				
+xiti3-4#q-15	M0323	C0319				
+xiti3-4#q-16	M0323	C0319				
+xiti3-4#q-17	C0320	C0333				
+xiti3-4#q-18	C0320	C0333,C0102				
+xiti3-4#q-19	M0321	C0319				
+xiti3-4#q-20	C0320	C0319,C0129,C0133				
+xiti3-4#q-21	C0334				M0321	
+xiti3-4#q-22	M0321	C0319				
+xiti3-5#q-1	C0324,C0325					
+xiti3-5#q-1-s1	C0324	C0319				
+xiti3-5#q-1-s2	C0325	C0324				
+xiti3-5#q-1-s3	C0324	C0117				
+xiti3-5#q-1-s4	C0333	C0117				
+xiti3-5#q-2	C0324	C0325,C0220				
+xiti3-5#q-2-s1	C0324	C0325,C0220				
+xiti3-5#q-2-s2	C0324	C0325,C0220				
+xiti3-5#q-2-s3	C0324	C0325,C0220				
+xiti3-5#q-2-s4	C0324	C0325,C0220				
+xiti3-5#q-2-s5	C0324	C0325,C0220				
+xiti3-5#q-2-s6	C0324	C0325,C0220				
+xiti3-5#q-3	C0325	C0220				
+xiti3-5#q-4	C0324	M0222,M0217				
+xiti3-5#q-5	C0324	C0220				
+xiti3-5#q-6	C0325	C0205,C0220				
+xiti3-5#q-7	C0324					
+xiti3-5#q-7-s1	C0324					
+xiti3-5#q-7-s2	C0324					
+xiti3-5#q-7-s3	C0324					
+xiti3-5#q-8	C0324	C0325,C0220				
+xiti3-5#q-9	C0324	C0325,C0220				
+xiti3-5#q-10	C0325	C0324				
+xiti3-6#q-1	C0326	C0116,M0122				
+xiti3-6#q-2	C0326	C0116,M0114				
+xiti3-6#q-3	C0326	C0116				
+xiti3-6#q-4	M0328	C0319,C0324,C0326				
+xiti3-6#q-5	M0328	C0319,C0324				
+xiti3-6#q-6	M0328	C0319,C0324				
+xiti3-6#q-7	M0328	C0319,C0324,C0326				
+xiti3-6#q-8	M0328	C0319,C0104				
+xiti3-7#q-1	C0329	C0220				
+xiti3-7#q-2	C0329	M0323				
+xiti3-7#q-3	C0329	M0215,C0220				
+xiti3-7#q-4	C0329	M0215,C0220				
+xiti3-7#q-5	C0329	C0330,M0217,M0222				
+xiti3-7#q-6	C0329	M0218				
+xiti3-7#q-7	C0329	M0218				
+xiti3-7#q-8	C0329	C0220				
+xiti3-7#exam-9	C0331	C0329				
+xiti3-7#exam-10	C0331	C0329				
+xiti3-7#q-11	C0329	M0323				
+xiti3-7#q-12	C0329	C0220				
+zongxiti3#q-1	C0302					
+zongxiti3#q-2	M0309	C0212				
+zongxiti3#q-3	M0321					
+zongxiti3#q-4	M0304	C0301,C0211				
+zongxiti3#q-5	M0304	C0301				
+zongxiti3#q-6	M0322	C0301				
+zongxiti3#q-7	C0303					
+zongxiti3#q-8	C0310,M0316					
+zongxiti3#q-8-s1	M0316	C0315				
+zongxiti3#q-8-s2	M0316	C0315				
+zongxiti3#q-8-s3	C0310	M0311				
+zongxiti3#q-8-s4	M0316	C0315				
+zongxiti3#q-8-s5	M0128	C0310				
+zongxiti3#q-8-s6	M0128	C0310				
+zongxiti3#q-8-s7	M0128	C0310,C0119				
+zongxiti3#q-8-s8	C0310	M0311				
+zongxiti3#q-9	M0317	C0315				
+zongxiti3#q-10	M0323	C0205				
+zongxiti3#q-11	M0214	C0202				
+zongxiti3#q-12	C0319					
+zongxiti3#q-12-s1	C0319					
+zongxiti3#q-12-s2	C0319					
+zongxiti3#q-13	C0320	C0333				
+zongxiti3#q-13-s1	C0320	M0216,C0319				
+zongxiti3#q-13-s2	C0320	C0333,C0319				
+zongxiti3#q-14	M0323	C0319				
+zongxiti3#q-15	C0138	C0135				
+zongxiti3#q-16	M0321	C0319				
+zongxiti3#q-17	M0323	C0320				
+zongxiti3#q-18	C0320	C0325,C0333				
+zongxiti3#q-19	C0324	C0326				
+zongxiti3#q-20	C0329	M0323				
+zongxiti3#q-21	C0302	C0105				

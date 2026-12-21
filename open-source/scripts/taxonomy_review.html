@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高等数学 · 知识体系审阅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203735;background:#f4f6f3;font:14px/1.7 "Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #d3dfdb;background:white;border-radius:7px;padding:7px 12px;min-width:0}button,select{cursor:pointer}button:hover,a:hover{background:#edf7f4}button:disabled{opacity:.45;cursor:default}a{color:#076867;text-decoration:underline;text-underline-offset:4px}h1,h2,h3,p{margin:0}h1{font:600 24px/1.5 "SimSun",serif;letter-spacing:1px}h2{font-size:21px;line-height:1.55;margin:10px 0}h3{font-size:15px}header{background:#124e4d;color:white}header>div,main{max-width:1550px;margin:auto;padding:20px 3vw}.flex,header>div,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row,header>div{justify-content:space-between}header p{font-size:12px;color:#cce4df}header button{background:#255c5b;border-color:#688f89}header button:hover{background:#39716b}header .export{background:#ffe8b7;color:#322f23;border-color:transparent}header .export:hover{background:#ffdc8e}
+nav{display:flex;overflow:auto;border-bottom:1px solid #d0ddda}nav button{white-space:nowrap;padding:12px 15px;background:none;border:none;border-bottom:3px solid transparent;border-radius:0}nav .on{color:#116967;border-color:currentColor;font-weight:bold}small,.muted{font-size:12px;color:#647a76}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}input{flex:1;min-width:185px}select{max-width:230px}.layout{display:grid;grid-template-columns: minmax(310px,34%) 1fr;gap:18px}.panel{border:1px solid #dce5df;background:white;border-radius:12px;overflow:hidden}aside{max-height:calc(100vh - 266px);min-height:461px;overflow:auto;scrollbar-width:thin}.listtop{background:#eef3ef;position:sticky;top:0;padding:10px 15px}.item{display:block;width:100%;border-radius:0;text-align:left;border:0;border-bottom:1px solid #eaf0ed;padding:11px 16px;overflow-wrap:anywhere}.item.sel{background:#e4f3f0;box-shadow:inset 4px 0 #136d69}.item b{display:block;line-height:1.5;margin-top:2px;font-weight:500}.pill{display:inline-block;font-size:12px;background:#e8f4ef;color:#126965;padding:2px 9px;border-radius:5px}.warm{background:#fcf2de;color:#895018}.active{background:#176865!important;color:white;border-color:transparent}article{padding:22px 26px;min-width:0;overflow-wrap:anywhere}article p{margin:7px 0}article .big{font-size:16px;line-height:1.9}.block{background:#f3f7f6;padding:13px 16px;margin:13px 0;border-radius:8px}.call{border-left:3px solid #c48939;background:#fdf7ed;color:#694922;padding:10px 15px;margin:11px 0}.call strong{margin-right:10px}blockquote{margin:12px 0;color:#4a625f;white-space:pre-line;font-size:13px;padding-left:14px;border-left:2px solid #9bbfb8}.chip{color:#155f5a;border-color:#cedfda;padding:3px 8px;font-size:13px}details{padding:8px 0}summary{cursor:pointer;color:#175d5a}textarea{width:100%;height:65px;resize:vertical;margin:10px 0 4px}.review{border-top:1px solid #e2ebe8;margin-top:16px;padding-top:14px}progress{width:110px;height:8px;accent-color:#166970}.tag{font-size:12px;color:#8a5a21}footer{padding:13px 0;color:#526965;font-size:12px}.hint{color:#ffe8b7}.empty{padding:26px}ol{padding-left:20px}#detail:focus{outline:none}
+@media(max-width:850px){.layout{display:block}aside{min-height:auto;max-height:206px;margin-bottom:12px}article{padding:16px}select{max-width:47%}main{padding:10px}nav button{padding:9px}.filters{margin:8px 0}header>div{padding:14px}h1{font-size:21px}h2{font-size:18px}.row{gap:6px}} 
+.entry{padding:10px 3px;border-bottom:1px solid #e4ebe7}.entry details{padding:3px 0}.call .chip{margin-bottom:3px}.call{white-space:normal}nav button{padding:10px 9px}.panel a{display:inline-block;margin:1px 5px}article .block p{margin:9px 0}#detail .chip{max-width:100%;text-align:left}@media(max-width:850px){nav{width:100%}}
+</style>
+<header><div><div><h1>高等数学 · 知识体系审阅</h1><p>全书 10 章　/　75 节　 ·　第三轮草案　·　已载入首轮 306 项　·　844 个真题卷次　 ·　2026.12.18</p></div>
+<div class="flex"><span id="saved" class="hint"></span><button id="load">导入二轮意见</button><input hidden type=file accept=".json" id="file"><button class="export" id="save">导出二轮意见 ↓</button></div></div></header>
+<main><div class="row"><nav id="tabs"></nav><div class="flex"><small id="progress"></small><progress id="meter"></progress></div></div>
+<div class="filters"><input type="search" id="q" placeholder="查词条、别名、原题 ID 或编号"><select id="chapter" aria-label="章节"></select><select id="kind" aria-label="分类"></select><select id="state" aria-label="审阅状态"></select><button id="clear">清除筛选</button></div>
+<div class="layout"><aside class="panel" id="list"></aside><article class="panel" id="detail" tabindex="-1"></article></div>
+<footer>本地审阅　·　标记暂存于当前浏览器，建议每次结束前导出二轮 JSON。换浏览器或移动文件后可导入续审。原题链接打开教材阅读页，证据按大题或补充结论定位。<details><summary>查看统计与审阅说明</summary>核心词条包含概念、定理和方法。易错点来自编者注、注意和解析，补充结论沿用原编号。审阅建议来自你的意见，延伸核查由整理者补充。其余依据分为直接引用、作者提示和解法推断。作者提示可能只点明后章方法，配对的例题由整理者选取。真题题数沿用原标签，不能按候选词拆分或累加。全部真题按原题 ID 去重。复现题折叠展示并保留各次考试的跳转。首轮意见已内置，导入、导出仅针对二轮。导入仅合并有记录的项目，冲突时以当前浏览器记录为准。没有提交或上传功能。</details></footer></main>
+<script>
+const D=/*DATA*/;
+const $=x=>document.getElementById(x), esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),T=D.terms, titles={Concept:'概念与定理',Method:'解题方法',Pitfall:'易错点'}, keys=['意见落实','核心词表','跨章主题','跨章联系','易错点','补充结论','真题映射','章内联系','复现题组'], states=['未审','通过','需修改','暂缓'];
+const priority=Object.fromEntries(['ai_midterm:T11','C0121','M0902','C0515','C0330','R022',...Object.keys(D.marks)].filter(k=>D.marks[k]?.action).map(k=>[k,D.marks[k].action]));
+const all=[],dict=Object.create(null),fmt=n=>'第 '+n+' 章',link=r=>'<a target="_blank" rel="noopener" href="../../../docs/'+esc(D.refs[r].href)+'">'+esc(D.refs[r].title)+' ↗</a>',chips=ids=>'<div class="flex">'+[...new Set(ids)].map(id=>'<button class="chip" data-go="'+esc(id)+'">'+esc(dict[id].title)+'</button>').join('')+'</div>';
+function add(t,tab,title,kind,chs,r=[]){let x={...t,tab,title,kind,chs:[...new Set(chs)],r};x.text=[x.id,title,kind,JSON.stringify(t),JSON.stringify(D.marks[t.id]||{}),...(D.index[t.id]||[]),...r,...r.map(k=>D.refs[k].title+' '+D.sections[D.refs[k].section])].join(' ').toLowerCase();all.push(x);dict[t.id]=x}
+for(let t of Object.values(T))add(t,t.type=='Pitfall'?4:1,t.name,titles[t.type],[t.chapter],t.evidence)
+for(let t of D.themes){let e=D.edges.filter(a=>a.theme==t.id);add(t,2,t.name,'跨章思想',e.flatMap(a=>[T[a.source].chapter,T[a.target].chapter]))}
+for(let t of D.edges)add(t,3,T[t.source].name+' → '+T[t.target].name,t.basis,[T[t.source].chapter,T[t.target].chapter],[t.source_ref,t.target_ref,...(t.extra_refs||[])])
+for(let t of D.intra)add(t,7,T[t.source].name+' → '+T[t.target].name,t.basis,[T[t.source].chapter],[t.source_ref,t.target_ref,...(t.extra_refs||[])])
+for(let t of D.conclusions)add(t,5,t.name,'补充结论',[t.chapter],[t.id])
+for(let t of D.exam)add(t,6,t.name,D.groups[t.collection],[t.chapter])
+D.repeats.forEach((ids,i)=>{let chs=ids.flatMap(k=>D.byq[k].terms.map(t=>T[t].chapter));add({id:'G'+String(i+1).padStart(2,'0'),ids},8,ids.map(k=>D.groups[D.byq[k].collection]+' '+D.byq[k].year+' 第'+D.byq[k].number+'题').join(' / '),'同题复现',chs)})
+let tab=0, pool=[],current='', mark={}, key='gsq-taxonomy-review-20261218-v3', hist=[];
+try{mark=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+const status=id=>mark[id]?.status||'未审';
+function persist(){try{localStorage.setItem(key,JSON.stringify(mark));$('saved').textContent='已暂存'}catch{$('saved').textContent='请导出保存'}counts()}
+function counts(){let n=all.filter(x=>status(x.id)!=='未审').length;$('meter').max=all.length;$('meter').value=n;$('progress').textContent='本轮标记 '+n+' / '+all.length}
+function opts(k,labels){$(k).innerHTML=labels.map((x,i)=>'<option value="'+(i?esc(x):'')+'">'+esc(x)+'</option>').join('')}
+opts('chapter',['全部章节',...Object.entries(D.chap).map(([n,t])=>fmt(n)+' · '+t)]);opts('state',['全部状态',...states,'有意见'])
+function start(i,id){tab=i;$('tabs').innerHTML=keys.map((e,j)=>'<button class="'+(i==j?'on':'')+'" data-tab="'+j+'">'+e+' '+(j?all.filter(x=>x.tab===j).length:Object.keys(priority).length)+'</button>').join('');
+$('q').value=$('state').value=$('chapter').value='';opts('kind',['全部类型',...new Set(all.filter(x=>x.tab==tab||(!tab&&priority[x.id])).map(x=>x.kind))]);$('kind').hidden=[2,4,5].includes(i);filter(id)}
+function filter(id){let a=tab?all.filter(x=>x.tab==tab):Object.keys(priority).map(x=>dict[x]);let c=$('chapter').selectedIndex,s=$('state').value,k=$('kind').value,q=$('q').value.trim().toLowerCase();
+if(q&&!tab)a=all;
+pool=a.filter(x=>(!c||x.chs.includes(c))&&(!k||k==x.kind)&&(!s||(s=='有意见'?mark[x.id]?.note:status(x.id)==s))&&(!q||x.text.includes(q)||x.text.replaceAll(' ','').includes(q.replaceAll(' ',''))));
+current=pool.some(x=>x.id==id)?id:pool[0]?.id;list();render();$('list').scrollTop=0;reveal()}
+function list(){let y=$('list').scrollTop;$('list').innerHTML='<div class="listtop row"><b>'+(tab?keys[tab]:$('q').value?'全书检索':'首轮意见对照')+'</b><small>'+pool.length+' 项</small></div>'+pool.map(x=>'<button class="item '+(x.id==current?'sel':'')+'" data-pick="'+x.id+'"><span class="row"><small>'+esc(x.kind)+'　'+x.chs.join(x.tab===3?' → ':'、')+' 章</small><span class="tag">'+(status(x.id)=='未审'?'':status(x.id))+(mark[x.id]?.note?' ✎':'')+'</span></span><b>'+esc(x.title)+'</b></button>').join('');$('list').scrollTop=y}
+function reveal(){let node=document.querySelector('.sel'),l=$('list');if(node){let a=node.getBoundingClientRect(),b=l.getBoundingClientRect();if(a.bottom>b.bottom||a.top<b.top+48)l.scrollTop+=a.top-b.top-65}}
+function pick(id){current=id;list();render();reveal()}
+function jump(id){hist.push([tab,current]);start(dict[id].tab,id);$('detail').scrollIntoView({block:'nearest'})}
+function source(k){let r=D.refs[k];return '<div>'+link(k)+'　<small>'+esc(D.sections[r.section])+'</small></div>'}
+function expand(name,ids){return ids.length?'<details><summary>'+name+' · '+ids.length+'</summary>'+chips(ids)+'</details>':''}
+const Q=D.byq, edges=[...D.edges,...D.intra], prev=id=>D.marks[id]
+function qlink(id){
+ let q=Q[id],prefix=D.groups[q.collection]+' '+q.year+' '+id.split('#')[1]
+ return '<a target="_blank" rel="noopener" href="../study/'+q.collection+'.pdf#page='+q.page+'">'+esc(prefix)+' · p.'+q.page+' ↗</a>'+(q.competition?' <small>合考</small>':'')+(q.edition?' <small>校订</small>':'')
+}
+function qlist(ids,open=false){
+ if(!ids?.length)return ''
+ let groups=new Map()
+ for(let id of new Set(ids)){
+   let q=Q[id]
+   if(!groups.has(q.group))groups.set(q.group,[])
+   groups.get(q.group).push(id)
+ }
+ let h='<details '+(open?'open':'')+'><summary>逐题关联　'+groups.size+' 组 / '+new Set(ids).size+' 个卷次题号</summary>'
+ for(let qs of groups.values()){
+   let q=Q[qs[0]]
+   h+='<div class="entry">'+qs.map(qlink).join('<br>')+(qs.length>1?' <span class="pill">同题复现</span>':'')
+   if(q.reason)h+='<p>'+esc(q.reason)+'</p><b>另解涉及</b>'+chips(q.alternative_terms)
+   if(q.checks)h+='<p><b>'+q.title+'　答案 '+q.answer+'</b></p>'+q.checks.map(([o,s,ts])=>'<p><b>'+o+'　</b>'+esc(s)+'</p>'+chips(ts)).join('')
+   let rep=D.repeats.findIndex(g=>g.includes(qs[0]))
+   if(rep>=0&&dict[current].tab!==8)h+='<p><small>查看全部复现卷次　</small>'+label('G'+String(rep+1).padStart(2,'0'))+'</p>'
+   for(let alt of qs.slice(1)){let z=Q[alt];if(z.checks)h+='<p><b>'+z.title+'　答案 '+z.answer+'</b></p>'+z.checks.map(([o,s,ts])=>'<p><b>'+o+'　</b>'+esc(s)+'</p>'+chips(ts)).join('')}
+   h+='<details><summary>查看本题词条与原考点</summary>'+qs.map(k=>'<small>'+esc(k)+'</small>'+chips([...Q[k].terms,...Q[k].topics])).join('')+'</details></div>'
+ }
+ return h+'</details>'
+}
+function label(id){return '<button class="chip" data-go="'+esc(id)+'">'+esc(dict[id].title)+'</button>'}
+function noteBox(x){
+ let m=prev(x.id)
+ if(!m)return ''
+ if(!m.action)return '<span class="pill">首轮 · '+esc(m.status)+'</span>'
+ let ids=m.refs.filter(k=>k!==x.id&&dict[k])
+ return '<div class="call"><b>首轮原意见 · '+esc(m.status)+'</b><p>'+esc(m.note)+'</p><b>本轮处理</b><p>'+esc(m.action)+'</p>'+chips(ids)+m.refs.filter(k=>D.refs[k]&&!dict[k]).map(source).join('')+'</div>'
+}
+function render(){
+ let x=dict[current],el=$('detail');counts()
+ if(!x){el.innerHTML='<p class="empty">没有符合条件的条目。请清除筛选或更换关键词。</p>';return}
+ let i=pool.indexOf(x),h='<div class="row"><div class="flex">'+(hist.length?'<button id="back">← 返回</button>':'')+'<span class="pill">'+x.kind+'</span><small>'+esc(x.id)+'</small></div><small>'+(i+1)+' / '+pool.length+'</small></div><h2>'+esc(x.title)+'</h2>'+noteBox(x)
+ if(x.tab==3||x.tab==7){
+  h+=chips([x.theme])+'<div class="block"><b>'+x.relation+'</b>'+[...new Set(x.r)].map(source).join('')+'</div><p class="big">'+esc(x.explanation)+'</p><p><b>适用边界　</b>'+esc(x.condition)+'</p>'+(x.source_note?'<blockquote>'+esc(x.source_note.replaceAll('$','').replaceAll('\\varphi','φ'))+'</blockquote>':'')+chips([x.source,x.target])
+ }else if(x.tab==2){
+  h+='<p class="big">'+esc(x.question)+'</p>'
+  for(let [z,ls] of [['跨章联系',D.edges],['章内联系',D.intra]]){
+   let a=ls.filter(t=>t.theme===x.id)
+   if(a.length)h+='<div class="block"><b>'+z+'</b>'+a.map(t=>'<p><span class="pill">'+t.basis+'</span> '+label(t.id)+'</p>').join('')+'</div>'
+  }
+ }else if(x.tab==8){
+  h+='<p>本组按同一数学任务归并。各卷的题型、编号、选项顺序或答案字母可能不同，原卷考频分别保留。</p>'+qlist(x.ids,true)
+ }else if(x.tab==6){
+  h+='<p class="muted">'+x.kind+'　·　原考点 '+x.original_count+' 题，常规卷 '+x.regular_count+' 题。点题号打开 PDF，复现题保留各卷入口。</p><div class="block">'+chips(x.targets)+'</div><p>'+esc(x.rationale)+'</p>'+expand('关联易错点',x.warnings)+expand('逐题标出的其他词条',x.question_term_ids.filter(t=>!x.targets.includes(t)))+qlist([...x.featured_ids,...x.exam_q_ids],true)
+ }else{
+  if(x.scope)h+='<p class="big">'+esc(x.scope)+'</p>'
+  if(x.aliases?.length)h+='<p><b>别名与检索词　</b>'+esc(x.aliases.join('、'))+'</p>'
+  h+='<div class="block"><b>'+fmt(x.chapter)+' · '+D.chap[x.chapter]+'</b>'+x.r.map(source).join('')+'</div>'
+  if(x.related_examples)h+='<p>关联例题与结论</p>'+x.related_examples.map(r=>'<a target="_blank" href="../../../docs/'+esc(D.refs[r].href)+'">'+esc(D.refs[r].title)+'</a>　').join('')
+  if(x.related_terms)h+=expand('延伸应用',x.related_terms)
+  if(x.terms||x.warns_about)h+=chips(x.terms||x.warns_about)
+  let list=edges.filter(z=>[z.source,z.target,z.source_ref,z.target_ref].includes(x.id))
+  let cases=(D.index[x.id]||[]).filter(k=>Q[k].checks)
+  
+  if(list.length)h+='<div class="block"><b>知识联系 · '+list.length+'</b>'+list.map(z=>'<p><small>'+z.basis+' / '+z.relation+'</small> '+label(z.id)+'</p>').join('')+'</div>'
+  h+=expand('关联易错点',Object.values(T).filter(z=>z.warns_about?.includes(x.id)).map(z=>z.id))+expand('补充结论',D.conclusions.filter(z=>z.terms.includes(x.id)).map(z=>z.id))
+  h+=qlist([...(cases||[]),...(D.index[x.id]||[])],!!cases.length)
+  h+=expand('相关原考点',D.exam.filter(z=>z.targets.includes(x.id)||z.warnings.includes(x.id)||(D.index[x.id]||[]).some(k=>Q[k].topics.includes(z.id))).map(z=>z.id))
+ }
+ h+='<div class="review"><div class="row"><div class="flex">'+states.map(s=>'<button class="'+(s==status(x.id)?'active':'')+'" data-set="'+s+'">'+s+'</button>').join('')+'</div><small>二轮标记独立保存</small></div><textarea id="note" placeholder="本轮修改意见…">'+esc(mark[x.id]?.note)+'</textarea><div class="row"><button data-move="-1" '+(i==0?'disabled':'')+'>← 上一项</button><button class="active" data-move="1" '+(i+1>=pool.length?'disabled':'')+'>下一项 →</button></div></div>';el.innerHTML=h
+ $('note').oninput=e=>{record(status(x.id),e.target.value);list()}
+}
+function record(s,n){if(s=='未审'&&!n)delete mark[current];else mark[current]={status:s,note:n};persist()}
+document.onclick=e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;
+if(d.tab){hist=[];start(+d.tab)}else if(d.pick){pick(d.pick);if(innerWidth<851)$('detail').scrollIntoView({block:'start'})}else if(d.go)jump(d.go);else if(d.set){record(d.set,$('note').value);list();render()}else if(d.move){let id=pool[pool.findIndex(x=>x.id==current)+(+d.move)].id;if($('state').value)filter(id);else pick(id);$('detail').scrollIntoView({block:'nearest'})}else if(b.id=='back')start(...hist.pop())}
+for(let name of ['q','kind','state','chapter'])$(name).oninput=()=>filter();
+$('clear').onclick=()=>start(tab);$('load').onclick=()=>$('file').click();
+$('save').onclick=()=>{let a=document.createElement('a');let rows=all.filter(x=>mark[x.id]).map(x=>({id:x.id,title:x.title,...mark[x.id]}));a.href=URL.createObjectURL(new Blob([JSON.stringify({version:key,entries:rows},null,2)],{type:'application/json'}));a.download='高数知识体系_三轮意见.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('file').onchange=async e=>{try{let j=JSON.parse(await e.target.files[0].text());if(j.version!=key||!Array.isArray(j.entries)||!j.entries.every(r=>dict[r.id]&&r.title===dict[r.id].title&&states.includes(r.status)&&typeof r.note=='string'))throw Error();let n=0;for(let r of j.entries)if(!mark[r.id]){mark[r.id]={status:r.status,note:r.note};n++}persist();filter(current);$('saved').textContent='已导入 '+n+' 条'}catch{alert('文件无效，或与本版条目不匹配。')}e.target.value=''};let initial=decodeURIComponent(location.hash.substring(1));if(initial==='M0527')initial='C0524';if(dict[initial])start(dict[initial].tab,initial);else start(0)
+</script></html>

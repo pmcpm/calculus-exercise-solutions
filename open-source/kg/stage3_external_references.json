@@ -1,0 +1,13 @@
+[
+  {
+    "id": "external:nist-dlmf:1.4.E24",
+    "title": "书外参考 · NIST DLMF 公式 1.4.24",
+    "href": "https://dlmf.nist.gov/1.4.E24",
+    "kind": "external_reference",
+    "subject": "柯西主值",
+    "conditions": ["柯西主值", "Cauchy principal value", "反常积分.*对称", "对称.*反常积分", "积分.*主值", "主值.*积分"],
+    "note": "书内材料可核对通常反常积分的判定；没有查到柯西主值的定义。主值是书外概念，单列时以 NIST 的定义为依据。",
+    "text": "内点奇点为 \\(c\\in(a,b)\\) 时，以同一正数 \\(\\varepsilon\\) 删去 \\((c-\\varepsilon,c+\\varepsilon)\\)，取两段积分和的极限 \\(\\lim_{\\varepsilon\\to0^+}[\\int_a^{c-\\varepsilon}f(x)\\mathrm{d}x+\\int_{c+\\varepsilon}^b f(x)\\mathrm{d}x]\\)。若此极限存在，就是柯西主值。普通反常积分另要求两侧的单侧极限各自收敛。"
+  }
+]
+

@@ -1,0 +1,175 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高等数学 · 知识图谱</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--ink:#172e3b;--sub:#5f7280;--line:#dde5e9;--teal:#00796d;--pale:#e6f5f1;color:var(--ink);font:14px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif;background:white}
+button,input,select{font:inherit;color:inherit;border:0;background:transparent}button,select,a{cursor:pointer}button{text-align:left}button:hover,a:hover{color:var(--teal)}:focus-visible{outline:2px solid #199988;outline-offset:-2px}
+a{text-decoration:none;color:#116e89}h1,h2,h3,p{margin:0}h1{font-size:19px}h2{font-size:20px;line-height:1.48}h3{font-size:14px}small,.muted{color:var(--sub);font-size:12px}
+header,nav,.row,.bar,.legend{display:flex;align-items:center;gap:10px}header{height:66px;padding:0 22px;border-bottom:1px solid var(--line);gap:15px}
+.logo{width:34px;height:34px;background:#133c43;color:#fff;display:grid;place-items:center;border-radius:10px;font:italic bold 23px Georgia}
+nav{padding:4px;background:#f0f4f6;border-radius:10px;margin-left:auto;gap:2px}nav button{padding:5px 16px;border-radius:7px;font-weight:600}
+nav .active{color:var(--teal);background:white;box-shadow:0 1px 4px #102c371a}main{display:grid;grid-template-columns:clamp(212px,18vw,286px) minmax(0,1fr) clamp(270px,22vw,365px);height:calc(100dvh - 66px)}
+aside{min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--line)}.filters{padding:16px 13px 8px;display:grid;gap:9px}
+input,select,.btn{border:1px solid #d6e0e5;border-radius:7px;background:white;padding:7px 9px;min-width:0;font-size:13px}
+input,select{width:100%}select{padding-right:0}#types{width:87px;flex-shrink:0}.row{justify-content:space-between}.scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#ccd9dd transparent}
+#list{padding:0 8px 8px}.item{display:flex;align-items:baseline;gap:8px;padding:8px 9px;width:100%;border-radius:7px;font-size:13px;line-height:1.55}
+.item:hover,.linkrow:hover,.btn:hover{background:#f1f7f8}.item b{font-weight:400;flex:1}.item.on{color:#006656;background:var(--pale)}.item.on b{font-weight:700}
+i{display:inline-block;width:8px;height:8px;background:var(--color);border-radius:50%;flex-shrink:0}.C{--color:#168879}.M{--color:#4872be}.P{--color:#ce6a33}.s{--color:#9361b6}
+#space{display:flex;flex-direction:column;min-width:0;min-height:0;background:#f7f9fb}#space>.bar{padding:13px 16px 10px;flex-wrap:wrap}
+#space .btn{padding:5px 10px}.bar strong{font-size:15px}#scope{width:112px;margin-left:auto;padding:5px}
+.btn:disabled{opacity:.4;cursor:default}.legend{padding:0 16px 10px;gap:13px;color:var(--sub);font-size:12px;flex-wrap:wrap}.legend i{margin-right:5px}
+#plot{position:relative;flex:1;min-height:280px;margin:0 13px;border:1px solid #e1e8ed;border-radius:13px;background:radial-gradient(#dce4e9 .8px,transparent 1px) 0 0/18px 18px,#fff;overflow:hidden}
+#plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid #d6e1e7;border-radius:10px;padding:7px 10px;line-height:1.38;box-shadow:0 2px 4px #18384508;font-size:clamp(12px,.96vw,15px);overflow-wrap:anywhere}
+.node:hover,.node.hot{border-color:var(--color);box-shadow:0 0 0 2px color-mix(in srgb,var(--color) 15%,transparent);color:var(--ink)}
+.node small{font-size:11px;display:flex;gap:6px;align-items:center;margin-bottom:4px;white-space:nowrap}
+.node strong{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.node.focus{background:#153f48;color:white;border-color:#153f48;padding:16px 12px;font-size:clamp(14px,1.24vw,19px);text-align:center;box-shadow:0 5px 18px #0d324221}
+.focus small{color:#b8dcd7;justify-content:center}.focus strong{-webkit-line-clamp:5}.focus em{font-size:11px;color:#add5d1;display:block;font-style:normal;margin-top:8px}
+.pager{position:absolute;display:flex;align-items:center;gap:5px;top:8px;color:var(--sub);font-size:12px;justify-content:center}
+.pager button{border-radius:4px;border:1px solid var(--line);background:white;padding:0 7px;font-weight:bold}
+#read{background:#fff;border:1px solid var(--line);border-radius:11px;margin:11px 13px 14px;padding:11px 15px;min-height:106px;max-height:23vh;overflow:auto;font-size:13px;line-height:1.7;scrollbar-width:thin}
+#read b{color:var(--teal)}#read .row{margin-bottom:4px}#read a{font-size:12px;margin-right:10px}#read strong{font-size:13px}#read .jump{font-size:12px;color:#087c70;padding:0}
+#info{border-left:1px solid var(--line);padding:20px 18px 30px;overflow-wrap:anywhere}
+#info .code{font:12px Consolas,monospace;color:var(--sub)}#info h2{margin:8px 0 10px}#info p{font-size:14px;line-height:1.85}
+#info .sub{font-size:12px;margin-top:10px;color:var(--sub)}.part{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.part h3{margin-bottom:8px}.pill{color:var(--teal);background:var(--pale);border-radius:5px;font-size:12px;padding:3px 8px}
+.linkrow{display:block;padding:4px 0;font-size:13px;width:100%;line-height:1.6}.linkrow i{margin-right:7px}.warn{font-size:13px;background:#fff5eb;padding:8px 10px;border-radius:7px;margin-top:6px;color:#884316;width:100%}
+details{margin-top:8px}summary{cursor:pointer;color:#286575;font-size:13px}#info .note{font-size:12px;background:#f1f7f6;border-radius:7px;margin:3px 0 9px;padding:8px}
+#info .part a:after{content:" ↗";font-size:11px}.faint{opacity:.48}.ch strong{font-size:13px}
+.ch.hot{background:#ddf5ef;border:1px solid #158676}.ch small{color:var(--teal)}.bar .ttl{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:50%}
+#list .empty{padding:16px 8px}.onlywide{margin-left:auto}
+@media(max-height:720px){#plot{min-height:300px}.node{padding:5px 8px}.legend{padding-bottom:6px}#read{min-height:84px;margin-top:8px;margin-bottom:8px}.filters{padding-top:10px}#space>.bar{padding:8px 13px}header{height:54px}main{height:calc(100dvh - 54px)}}
+@media(max-width:1160px){main{grid-template-columns:205px minmax(0,1fr) 253px}#info{padding:15px 12px}.onlywide{display:none}.node{padding:5px 7px}.filters{padding:10px}.row{gap:5px}.node small{font-size:10px}}
+@media(max-width:990px){main{grid-template-columns:207px minmax(0,1fr);height:auto}aside,#space{height:max(590px,calc(100dvh - 66px))}#info{grid-column:1/-1;padding:20px;border-top:1px solid var(--line)}header small{display:none}header{padding:0 12px}}
+@media(max-width:740px){main{display:flex;flex-direction:column}aside{height:auto}#list{display:flex;max-height:100px;flex-wrap:wrap}.item{width:50%}.filters{grid-template-columns:1fr 1fr;gap:5px}.filters .muted{grid-column:1/-1}.node{font-size:12px}.node small{white-space:normal}.node.focus{padding:8px;font-size:13px}.logo,header a,.focus em{display:none}h1{font-size:16px}header{gap:4px}nav button{padding:4px 7px;font-size:12px}#space{height:720px}#space .bar{gap:5px}#scope{width:85px}.bar .ttl{max-width:40%;font-size:13px}#plot{margin:0 5px}.legend{gap:8px}#read{margin:8px 5px}.pager{font-size:10px}.pager button{padding:0 4px}.ch strong{font-size:11px}.ch small{font-size:10px}.ch{padding:5px}#types{width:66px}}
+#read{height:clamp(116px,15vh,152px);flex-shrink:0}.node strong{text-wrap:balance}.focus strong{display:block}.node.focus{line-height:1.5}.node:not(.focus) strong{-webkit-line-clamp:3}.node small{line-height:1.3}.node.ch strong{-webkit-line-clamp:2}#read b{flex-shrink:0}
+@media(max-width:740px){#read{height:145px;max-height:none}.node:not(.focus):not(.ch) strong{-webkit-line-clamp:5}.node.focus{padding:7px 4px}.node small{gap:3px}.node{padding:5px}.node.ch small{font-size:9px}.node.ch{padding:5px 2px}.pager{gap:3px}}
+@media(max-height:650px) and (min-width:991px){main{min-height:550px}#read{height:100px}}
+</style></head><body>
+<header><div class="logo">∫</div><h1>高等数学 · 知识图谱</h1><small id="stat"></small><nav><button id="local">知识点</button><button id="book">全书脉络</button></nav><a href="审阅.html" target="_blank">审阅页 ↗</a></header>
+<main>
+<aside><div class="filters"><input id="search" placeholder="搜索知识点、别名、题号…" aria-label="搜索" autocomplete="off"><div class="row"><select id="chapter" aria-label="章节"><option value="">全部章节</option></select><select id="types" aria-label="类型"><option value="">全部类型</option><option value="C">概念定理</option><option value="M">解题方法</option><option value="P">易错点</option><option value="s">补充结论</option></select></div><div class="row muted"><span id="count"></span><button id="reset">清除筛选</button></div></div><div class="scroll" id="list"></div></aside>
+<section id="space"><div class="bar"><button id="back" class="btn">← 返回</button><strong id="title" class="ttl"></strong><select id="scope" aria-label="联系类型"><option value="">全部联系</option><option>章内联系</option><option>跨章联系</option><option>前置依赖</option><option>适用方法</option><option>易错警示</option><option>补充结论</option></select></div>
+<div class="legend" id="legend"></div><div id="plot"></div><div id="read" aria-live="polite"></div></section>
+<section class="scroll" id="info"></section></main>
+<script>
+'use strict';
+const {N,E,R,Q,I,C,H}=/*GRAPH*/;
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),type={C:'概念与定理',M:'方法',P:'易错点',s:'补充结论'},fmt=n=>String(n).padStart(2,'0'),num=k=>N[k].c,chs=Object.keys(C).map(Number),adj={},pairs={},lookup={},keys=Object.keys(N).sort((a,b)=>num(a)-num(b)||'CMPs'.indexOf(a[0])-'CMPs'.indexOf(b[0])||parseInt(a.slice(a[0]=='s'?5:1))-parseInt(b.slice(b[0]=='s'?5:1)));
+const mh=s=>window.KGMath?.html(s)??esc(s);
+const norm=s=>s.toLowerCase().replace(/[\s·_\-#]/g,''),dot=k=>`<i class="${k[0]}"></i>`,label=k=>k[0]=='s'?'补充结论 '+k.slice(5):k,short=s=>s.includes('复用')?'跨章复用':s.includes('类比')?'类比延伸':s;
+for(let k of keys){let t=N[k];adj[k]=[[],[]];lookup[k]=norm([k,label(k),t.n,...t.a,...[...t.r,...t.x].flatMap(x=>[x,R[x][0]]),...(I[k]||[]).flatMap(q=>[q,Q[q][0]])].join(' '))}
+const core=e=>!['易错警示','补充结论'].includes(e[2]);
+for(let [i,e] of E.entries()){adj[e[0]][1].push(i);adj[e[1]][0].push(i);let a=num(e[0]),b=num(e[1]);if(core(e)&&a!=b)(pairs[a+'-'+b]??=[]).push(i)}
+const total=E.filter(core).length,bookCount=Object.values(pairs).flat().length;
+$('stat').textContent=`10 章　·　${keys.length} 个节点　·　${total} 条知识点联系`;
+$('chapter').innerHTML+=chs.map(c=>`<option value="${c}">${fmt(c)}　${C[c]}</option>`).join('');
+const ref=r=>`<a target="_blank" href="../../../docs/${esc(R[r][1])}">${mh(R[r][0])}</a>`;
+const go=(k,txt='',cl='linkrow')=>`<button class="${cl}" data-go="${k}">${dot(k)}${mh(txt||N[k].n)}</button>`;
+let current='M0721',mode='local',chosen=0,stack=[],pages=[0,0],matches=[],sel=-1,visible=[],capacity=5;
+function filter(){
+ const words=$('search').value.trim().split(/\s+/).map(norm),ch=$('chapter').value,t=$('types').value;
+ matches=keys.filter(k=>(!ch||ch==num(k))&&(!t||k[0]==t)&&words.every(w=>lookup[k].includes(w)));
+ if(words[0])matches.sort((a,b)=>Number(norm(N[b].n).includes(words[0]))-Number(norm(N[a].n).includes(words[0])));
+ $('count').textContent=matches.length+' 个节点';$('list').innerHTML=matches.map(k=>`<button class="item ${k==current&&mode=='local'?'on':''}" data-go="${k}">${dot(k)}<b>${mh(N[k].n)}</b><small>${fmt(num(k))}</small></button>`).join('')||'<div class="empty muted">未找到匹配项，可清除筛选再试。</div>';$('list').scrollTop=0
+}
+function mark(){
+ let el=$('list');el.querySelector('.on')?.classList.remove('on');if(mode!='local')return;
+ let b=el.querySelector('[data-go="'+current+'"]');if(!b)return;b.classList.add('on');
+ let dy=b.getBoundingClientRect().top-el.getBoundingClientRect().top;if(dy<0||dy+b.offsetHeight>el.clientHeight)el.scrollTop+=dy-el.clientHeight/2
+}
+function info(){
+ let t=N[current],pit=adj[current][1].map(i=>E[i][1]).filter(k=>k[0]=='P'),groups=new Map;
+ for(let q of I[current]||[]){let g=Q[q][2];if(!groups.has(g))groups.set(g,[]);groups.get(g).push(q)}
+ let part=(s,h)=>h?`<div class="part"><h3>${s}</h3>${h}</div>`:'';
+ let rows=Array.from(groups.values()).sort((a,b)=>Number(!!Q[b[0]][4])-Number(!!Q[a[0]][4])).map(v=>v.map(q=>{let [s,u,g,alt,why]=Q[q];return `<a class="linkrow" target="_blank" href="../study/${u}">${mh(s)}${alt.includes(current)?' · 另解':''}</a>${why?'<p class="note">'+mh(why)+'</p>':''}`}).join('')).join('');
+ $('info').innerHTML=`<div class="row"><span class="pill">${type[current[0]]}</span><span class="code">${label(current)}</span></div><h2>${mh(t.n)}</h2><p>${mh(t.d)}</p><p class="sub">第 ${t.c} 章 · ${C[t.c]}</p>${t.a.length&&current[0]!='s'?'<p class="sub">也可搜　'+mh(t.a.join('、'))+'</p>':''}${part('易错提醒',pit.map(k=>go(k,N[k].n,'warn')).join(''))}${part('教材出处',t.r.map(r=>`<div>${ref(r)}</div>`).join(''))}${part('关联例题与结论',t.x.map(r=>`<div>${ref(r)}</div>`).join(''))}${part('真题 · '+groups.size+' 组',rows)}<div class="part"><a href="审阅.html#${current}" target="_blank">在审阅页核对本条</a></div>`;$('info').scrollTop=0
+}
+function explain(i){
+ if(i===sel)return;sel=i;const e=E[i];
+ $('plot').querySelectorAll('[data-e]').forEach(el=>{let on=+el.dataset.e===i;el.classList.toggle('hot',on);if(el.tagName=='path'){el.style.strokeWidth=on?2.6:1.5;el.style.opacity=on?1:.64}});
+ if(!e){$('read').innerHTML='此筛选下没有直接联系。<button class="btn" id="unfilter">查看全部联系</button>';return}
+ let [a,b,r,why,guard,id,u,v,h]=e;
+ $('read').innerHTML=`<div class="row"><strong>${mh(N[a].n)} → ${mh(N[b].n)}</strong><b>${short(r)}</b></div>${mh(why)} ${mh(guard)}<div>${[...new Set([u,v])].map(ref).join(' ')}<small>${h?H[h]:''}</small></div>`;$('read').scrollTop=0
+}
+function localPlot(){
+ const w=$('plot').clientWidth,h=$('plot').clientHeight,f=$('scope').value;
+ const tiny=w<475,nw=w*(tiny?.293:.296),cw=w*(tiny?.258:.257),pad=w*.018,cy=(h+30)/2;
+ capacity=Math.max(2,Math.min(7,Math.floor((h-36)/(tiny?120:w<700?98:100))));
+ let paths='',nodes='';visible=[];
+ const card=(k,x,y,width,cl,html,attr='')=>`<button class="node ${k[0]} ${cl}" style="left:${x}px;top:${y}px;width:${width}px" title="${esc(N[k].n)}" data-go="${k}" ${attr}>${html}</button>`;
+ let n=0;
+ for(let side of [0,1]){
+ let ids=adj[current][side].filter(i=>{let [a,b,r]=E[i];return !f||(f=='章内联系'?num(a)==num(b):f=='跨章联系'?num(a)!=num(b):r==f)});
+ n+=ids.length;
+ let count=Math.ceil(ids.length/capacity);pages[side]=Math.min(pages[side],Math.max(0,count-1));
+ let start=pages[side]*capacity,view=ids.slice(start,start+capacity),x=side?w-pad-nw/2:pad+nw/2;
+ nodes+=`<div class="pager" style="left:${x-nw/2}px;width:${nw}px">${side?'指向':'来自'} ${ids.length}${count>1?`<button data-page="${side}" data-dir="-1">‹</button>${pages[side]+1}/${count}<button data-page="${side}" data-dir="1">›</button>`:''}</div>`;
+ view.forEach((i,j)=>{
+ let e=E[i],k=e[side],y=cy+(j-(view.length-1)/2)*Math.min((h-38)/view.length,123),rel=short(e[2]);
+ let x1=side?w/2+cw/2:pad+nw,x2=side?w-pad-nw:w/2-cw/2,xm=(x1+x2)/2;
+ let y1=side?cy:y,y2=side?y:cy,style=e[2]=='前置依赖'?'#21897e':e[2]=='易错警示'?'#cf753f':e[2]=='补充结论'?'#9c73b9':'#7194bb';
+ let d=`M ${x1} ${y1} C ${xm} ${y1} ${xm} ${y2} ${x2-5} ${y2}`;
+ paths+=`<path d="${d}" stroke="${style}" fill="none" data-e="${i}" marker-end="url(#arrow)" ${e[2].includes('类比')?'stroke-dasharray="5 3"':''}/><path d="${d}" stroke="transparent" fill="none" stroke-width="13" data-hit="${i}"/>`;
+ nodes+=card(k,x,y,nw,'',`<small>${dot(k)}${fmt(num(k))} · ${rel}</small><strong>${mh(N[k].n)}</strong>`,`data-e="${i}"`);visible.push(i)
+ })
+ }
+ nodes+=card(current,w/2,cy,cw,'focus',`<small>${label(current)}</small><strong>${mh(N[current].n)}</strong><em>第 ${num(current)} 章　·　${n} 条联系</em>`);
+ $('plot').innerHTML=`<svg><defs><marker id="arrow" viewBox="0 0 8 8" refX="2" refY="4" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#77949f"/></marker></defs>${paths}</svg>${nodes}`;
+ let keep=visible.includes(sel)?sel:visible[0];sel=-2;explain(keep);
+}
+function bookPlot(){
+ let w=$('plot').clientWidth,h=$('plot').clientHeight,pt={},nw=w<500?w*.34:Math.min(w*.31,208),items='',paths='',rows=[];
+ for(let c of chs){
+ let x=c<=5?nw/2+10:w-nw/2-10,y=((c-1)%5+.5)*h/5;
+ pt[c]=[x,y];let n=keys.filter(k=>num(k)==c&&'CM'.includes(k[0])).length;
+ items+=`<button data-ch="${c}" class="node C ch ${chosen==c?'hot':''}" style="left:${x}px;top:${y}px;width:${nw}px"><small>${fmt(c)}　·　${n} 个知识点</small><strong>${C[c]}</strong></button>`;
+ }
+ let sum=0;
+ for(let [ab,ids] of Object.entries(pairs).sort((a,b)=>b[1].length-a[1].length)){
+ let [a,b]=ab.split('-').map(Number),[x,y]=pt[a],[u,v]=pt[b],same=x==u,side=a<=5?1:-1,dx=side*nw/2;
+ let x1=x+dx,x2=same?u+dx:u-dx,c1=same?x1+side*(26+Math.min(w*.055,44)*Math.abs(a-b)):w*.48,c2=same?c1:w*.52;
+ let on=!chosen||a==chosen||b==chosen;
+ paths+=`<path d="M${x1} ${y}C${c1} ${y} ${c2} ${v} ${x2} ${v}" stroke="${on?'#188d81':'#b5c4d2'}" stroke-width="${1+Math.sqrt(ids.length)*.85}" opacity="${on?(chosen?.72:.42):.2}" fill="none"/>`;
+ if(on){sum+=ids.length;rows.push(`<details><summary>第 ${a} 章 → 第 ${b} 章　${ids.length} 条</summary>${ids.map(i=>{let [a,b]=E[i];return `<button class="linkrow" data-edge="${i}">${mh(N[a].n)} → ${mh(N[b].n)}</button>`}).join('')}</details>`)}
+ }
+ $('plot').innerHTML=`<svg>${paths}</svg>${items}`;
+ $('read').innerHTML=`<b>${chosen?'第 '+chosen+' 章 · '+C[chosen]:'全书 · 10 章'}</b>　${sum} 条跨章联系<p>点击章节突出它与其他章的联系。线越粗，关联的知识点对越多。展开章节对可跳到具体连线。</p>${chosen?'<button class="jump" data-ch="0">查看全书</button>':''}`;
+ $('info').innerHTML=`<span class="pill">章节之间</span><h2>${chosen?C[chosen]:'全书脉络'}</h2><p class="sub">仅统计概念、定理和方法之间的联系。章内联系可在知识点视图查看。</p>${chosen?'<button class="btn" data-start="'+chosen+'">浏览本章知识点 →</button>':''}<div class="part"><h3>跨章联系 · ${sum}</h3>${rows.join('')}</div>`;$('info').scrollTop=0
+}
+function render(){
+ $('local').className=mode=='local'?'active':'';$('book').className=mode=='book'?'active':'';$('scope').hidden=mode=='book';$('back').disabled=!stack.length;
+ $('title').textContent=mode=='local'?'第 '+num(current)+' 章 · '+C[num(current)]:'章节之间的联系';
+ $('legend').innerHTML=mode=='local'?Object.entries(type).map(([k,v])=>`<span>${dot(k)}${v}</span>`).join('')+'<span class="onlywide">悬停看联系 · 点击换中心</span>':'第 1–5 章　与　第 6–10 章　·　点击章节筛选';
+ if(mode=='local'){localPlot();info()}else bookPlot();mark()
+}
+function save(){stack.push([current,mode,chosen,pages.slice(),$('scope').value,sel,$('chapter').value,$('search').value,$('types').value]);if(stack.length>100)stack.shift()}
+function route(k,e=-1){
+ if(k==='M0527')k='C0524';if(!Object.hasOwn(N,k))return;
+ current=k;mode='local';pages=[0,0];$('scope').value='';sel=e;
+ if(e>=0){let side=E[e][0]==k?1:0;pages[side]=Math.floor(adj[k][side].indexOf(e)/capacity)}
+ if($('chapter').value&&+$('chapter').value!=num(k)||$('types').value&&$('types').value!=k[0]||!matches.includes(k)){clearFilters()}
+ history.replaceState(null,'','#'+k);render()
+}
+function clearFilters(c=''){$('chapter').value=c;$('types').value=$('search').value='';filter()}
+$('back').onclick=()=>{if(!stack.length)return;[current,mode,chosen,pages,$('scope').value,sel,$('chapter').value,$('search').value,$('types').value]=stack.pop();filter();history.replaceState(null,'','#'+current);render()};
+$('local').onclick=()=>{if(mode!='local'){save();route(current)}};
+$('book').onclick=()=>{if(mode!='book'){save();mode='book';chosen=0;clearFilters();render()}};
+$('search').oninput=filter;$('chapter').onchange=$('types').onchange=filter;
+$('search').onkeydown=e=>{if(e.key=='Enter'&&matches.length){save();route(matches[0])}};
+$('reset').onclick=()=>{clearFilters();mark()};
+$('scope').onchange=()=>{pages=[0,0];localPlot()};
+function inspect(e){let t=e.target.closest('[data-e],[data-hit]');if(t)explain(+(t.dataset.e??t.dataset.hit))}
+$('plot').onmouseover=inspect;$('plot').onfocusin=inspect;
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;let d=b.dataset;
+ if(d.go){if(mode=='local'&&d.go==current){$('info').scrollTop=0;return}save();route(d.go)}
+ if(d.ch!==undefined){save();chosen=chosen==+d.ch?0:+d.ch;clearFilters(chosen||'');render()}
+ if(d.start){save();clearFilters(d.start);route(matches[0])}
+ if(d.edge){save();route(E[d.edge][0],+d.edge)}
+ if(d.page){let s=+d.page,n=Math.ceil(adj[current][s].filter(i=>{let [a,b,r]=E[i],v=$('scope').value;return !v||(v=='章内联系'?num(a)==num(b):v=='跨章联系'?num(a)!=num(b):v==r)}).length/capacity);pages[s]=(pages[s]+n+(+d.dir))%n;sel=-1;localPlot()}
+ if(b.id=='unfilter'){$('scope').value='';pages=[0,0];localPlot()}
+});
+let timer;window.onresize=()=>{clearTimeout(timer);timer=setTimeout(()=>mode=='local'?localPlot():bookPlot(),110)};
+filter();let start=location.hash.slice(1);route(Object.hasOwn(N,start)||start=='M0527'?start:current);
+window.onhashchange=()=>route(location.hash.slice(1));
+</script></body></html>

@@ -1,0 +1,169 @@
+xiti5-1#q-1	C0501,C0502,C0504					
+xiti5-1#q-1-s1	C0504					
+xiti5-1#q-1-s2	C0502					
+xiti5-1#q-1-s3	C0503					
+xiti5-1#q-1-s4	C0503					
+xiti5-1#q-2	C0501					
+xiti5-1#q-2-s1	C0501					
+xiti5-1#q-2-s2	C0501					
+xiti5-1#q-2-s3	C0501					
+xiti5-1#q-3	C0501,C0504					
+xiti5-1#q-4	C0501,M0505,C0503					
+xiti5-1#q-4-s1	M0505					
+xiti5-1#q-4-s2	M0505					
+xiti5-1#q-4-s3	C0504					
+xiti5-1#q-4-s4	C0503					
+xiti5-1#q-4-s5	C0503	M0125				
+xiti5-1#q-4-s6	C0501,C0504					
+xiti5-1#q-5	C0501,C0110					
+xiti5-1#q-6	C0501,M0505					
+xiti5-2#q-1	M0507					
+xiti5-2#q-1-s1	M0507					
+xiti5-2#q-1-s2	M0507					
+xiti5-2#q-1-s3	M0507					
+xiti5-2#q-1-s4	M0507					
+xiti5-2#q-1-s5	M0507					
+xiti5-2#q-1-s6	M0507					
+xiti5-2#q-1-s7	M0507					
+xiti5-2#q-1-s8	M0507					
+xiti5-2#q-2	M0508					
+xiti5-2#q-2-s1	M0508					
+xiti5-2#q-2-s2	M0508					
+xiti5-2#q-2-s3	M0508					
+xiti5-2#q-2-s4	M0508					
+xiti5-2#q-2-s5	M0508					
+xiti5-2#q-2-s6	M0508					
+xiti5-2#q-3	M0509					
+xiti5-2#q-3-s1	M0509					
+xiti5-2#q-3-s2	M0509					
+xiti5-2#q-3-s3	M0509					
+xiti5-2#q-3-s4	M0509					
+xiti5-2#q-3-s5	M0509					
+xiti5-2#q-4	M0507,M0508,M0509					
+xiti5-2#q-4-s1	M0507	C0506				
+xiti5-2#q-4-s2	M0509					
+xiti5-2#q-4-s3	M0508					
+xiti5-2#q-4-s4	M0509					
+xiti5-2#q-4-s5	M0508					
+xiti5-2#q-5	C0513	M0512,M0507				
+xiti5-2#q-5-s1	C0513	M0512,C0506				
+xiti5-2#q-5-s2	C0513	M0508,M0512				
+xiti5-2#q-5-s3	C0513	M0512,M0507,M0125,C0506				
+xiti5-2#q-5-s4	C0513	M0507,M0125,C0506				
+xiti5-2#q-5-s5	C0513	M0507,M0512				
+xiti5-2#q-5-s6	C0513	M0508				
+xiti5-2#q-6	M0507					
+xiti5-2#q-7	C0513,C0502					
+xiti5-3#q-1	M0517	C0515				
+xiti5-3#q-1-s1	M0517	M0508,M0507,M0512,C0515				
+xiti5-3#q-1-s2	M0517	M0508,C0515				
+xiti5-3#q-1-s3	M0517	M0509,C0515				
+xiti5-3#q-1-s4	M0517	M0508,C0515				
+xiti5-3#q-1-s5	M0517	M0508,C0506,M0512,C0515				
+xiti5-3#q-1-s6	M0517	M0509,C0515				
+xiti5-3#q-1-s7	M0517	M0508,M0512,C0515				
+xiti5-3#q-2	C0514,M0518,C0504					
+xiti5-3#q-2-s1	C0514	C0504				
+xiti5-3#q-2-s2	C0514	M0518				
+xiti5-3#q-2-s3	C0514	M0518				
+xiti5-3#q-2-s4	C0514	M0518,M0512				
+xiti5-3#q-2-s5	C0514	M0518				
+xiti5-3#q-2-s6	C0514	C0504				
+xiti5-3#q-3	C0514,M0507,M0508					
+xiti5-3#q-3-s1	C0514	M0508				
+xiti5-3#q-3-s2	C0514	M0507				
+xiti5-3#q-4	M0518	M0522				
+xiti5-3#q-5	M0520	M0518				
+xiti5-3#q-5-s1	M0520	M0518				
+xiti5-3#q-5-s2	M0520	M0518				
+xiti5-3#q-5-s3	M0520	M0518				
+xiti5-3#q-5-s4	M0520	M0518				
+xiti5-4#q-1	M0522					
+xiti5-4#q-1-s1	M0522	C0315				
+xiti5-4#q-1-s2	M0522					
+xiti5-4#q-1-s3	M0522					
+xiti5-4#q-1-s4	M0522	C0515				
+xiti5-4#q-1-s5	M0522					
+xiti5-4#q-1-s6	M0522					
+xiti5-4#q-1-s7	M0522					
+xiti5-4#q-1-s8	M0522					
+xiti5-4#q-2	M0522					
+xiti5-4#q-2-s1	M0522	C0515				
+xiti5-4#q-2-s2	M0522					
+xiti5-4#q-2-s3	M0522					
+xiti5-4#q-2-s4	M0522					
+xiti5-4#q-2-s5	M0522					
+xiti5-4#q-2-s6	M0522					
+xiti5-4#q-3	M0523					
+xiti5-4#q-3-s1	M0523					
+xiti5-4#q-3-s2	M0523					
+xiti5-4#q-3-s3	M0523					
+xiti5-4#q-3-s4	M0523					
+xiti5-4#q-4	M0523	M0518				
+xiti5-4#q-4-s1	M0523	M0518				
+xiti5-4#q-4-s2	M0523	M0518				
+xiti5-4#q-5	M0522					
+xiti5-5#q-1	C0525					
+xiti5-5#q-2	C0524					
+xiti5-5#q-2-s1	C0524					
+xiti5-5#q-2-s2	C0524	C0525				
+xiti5-5#q-2-s3	C0524					
+xiti5-5#q-2-s4	C0524					
+xiti5-5#q-3	C0524,C0525					
+xiti5-5#q-4	C0524					
+xiti5-5#q-4-s1	C0524	M0422				
+xiti5-5#q-4-s2	C0524					
+xiti5-5#q-5	M0526,C0524					
+xiti5-5#q-5-s1	M0526,C0524					
+xiti5-5#q-5-s2	M0526,C0524					
+xiti5-5#q-5-s3	M0526,C0524					
+xiti5-5#q-5-s4	M0526,C0524					
+xiti5-5#q-6	C0524					
+xiti5-5#q-7	M0526,C0524					
+xiti5-5#q-8	M0526,C0524	C0525				
+xiti5-5#q-9	C0524	M0417				
+zongxiti5#q-1	C0513,C0516,C0503					
+zongxiti5#q-1-s1	C0501,C0506					
+zongxiti5#q-1-s2	C0513					
+zongxiti5#q-1-s3	C0513,M0512					
+zongxiti5#q-1-s4	C0513,M0512					
+zongxiti5#q-1-s5	C0513,C0503					
+zongxiti5#q-1-s6	C0513,M0507					
+zongxiti5#q-1-s7	C0516					
+zongxiti5#q-1-s8	C0514,M0522					
+zongxiti5#q-2	M0507,M0508					
+zongxiti5#q-2-s1	M0507					
+zongxiti5#q-2-s2	M0507	M0508				
+zongxiti5#q-2-s3	M0507					
+zongxiti5#q-2-s4	M0507					
+zongxiti5#q-2-s5	M0508,C0506					
+zongxiti5#q-2-s6	M0507					
+zongxiti5#q-3	C0513,M0507,M0512					
+zongxiti5#q-3-s1	C0513,M0507					
+zongxiti5#q-3-s2	C0503					
+zongxiti5#q-3-s3	C0513,M0507					
+zongxiti5#q-3-s4	C0513,M0507	C0437				
+zongxiti5#q-3-s5	C0513,M0512					
+zongxiti5#q-3-s6	C0513,M0512					
+zongxiti5#q-4	M0517	C0515				
+zongxiti5#q-4-s1	M0517	M0508,C0515				
+zongxiti5#q-4-s2	M0517	M0509,C0515				
+zongxiti5#q-4-s3	M0517	M0508,C0515				
+zongxiti5#q-4-s4	M0517	M0508,C0515				
+zongxiti5#q-5	C0514	M0518				
+zongxiti5#q-5-s1	C0514	M0518				
+zongxiti5#q-5-s2	C0514	M0518				
+zongxiti5#q-5-s3	C0514	M0518				
+zongxiti5#q-5-s4	C0514	M0518				
+zongxiti5#q-6	M0522					
+zongxiti5#q-6-s1	M0522					
+zongxiti5#q-6-s2	M0522					
+zongxiti5#q-6-s3	M0522					
+zongxiti5#q-7	M0520	M0518				
+zongxiti5#q-7-s1	M0520	M0518				
+zongxiti5#q-7-s2	M0520	M0518				
+zongxiti5#q-7-s3	M0520	M0518				
+zongxiti5#q-8	M0512,C0503	C0112				
+zongxiti5#q-9	C0112,C0501					
+zongxiti5#q-10	C0524,C0525					
+zongxiti5#q-11	M0526,C0524	C0525				

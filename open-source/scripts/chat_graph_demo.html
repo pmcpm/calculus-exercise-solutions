@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>高等数学 · 回答子图交互样例</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183338;background:#f5f6f3;font:14px/1.7 "Microsoft YaHei UI","PingFang SC",sans-serif;--g:#166970;--b:#dce6e3;--mut:#5d7176}
+button,a,select{font:inherit;color:var(--g);cursor:pointer;text-decoration:none}button,select{border:1px solid var(--b);background:#fff;padding:4px 9px;border-radius:7px}
+button:hover,a:hover{background:#e6f3ef}button:disabled{opacity:.42;cursor:default}button.on{background:var(--g);color:white;border-color:var(--g)}button:focus-visible{outline:2px solid #b97914}
+header,.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{background:white;border-bottom:1px solid var(--b);padding:12px 3vw;gap:16px}header b{font-size:17px}small,.sub{color:var(--mut);font-size:12px}
+header small{margin-left:auto}main{display:grid;grid-template-columns:minmax(360px,1fr) clamp(500px,41vw,650px);height:calc(100dvh - 60px)}
+article,aside{overflow:auto;scrollbar-width:thin}article{padding:clamp(30px,5vw,82px) 6vw}article h1{font:700 clamp(22px,2.2vw,36px)/1.5 "SimSun",serif;margin:16px 0 28px}article p{line-height:2;font-size:16px}article h3{margin-top:35px;border-top:1px solid #d5dfdf;padding-top:20px;color:var(--g)}
+.formula{background:white;padding:22px 10px;text-align:center;border-radius:9px;font:italic 20px/1.7 Cambria,"Times New Roman",serif}article a{display:inline-block;margin-top:16px}article .num{font:italic 20px Georgia;color:var(--g);margin-right:14px}
+aside{padding:17px 20px;background:#fff;border-left:1px solid var(--b)}aside h2{font-size:16px;margin:0}aside .row{justify-content:space-between}
+.ask{background:#e6f2ef;border-radius:14px 14px 2px 14px;padding:9px 15px;width:fit-content;max-width:96%;margin:14px 0 14px auto}
+.reply{margin:4px 0 14px;line-height:1.8}.tag{background:#edf6f4;color:var(--g);padding:2px 7px;border-radius:5px;font-size:12px}
+#card{border:1px solid var(--b);border-radius:13px;overflow:hidden;background:white}#card.big{position:fixed;inset:4vh 8vw;z-index:10;overflow:auto;box-shadow:0 0 0 150vmax #122c3680}
+.top{padding:10px 12px 7px}#card button,#card select{font-size:12px}#tools{padding:0 12px 8px;font-size:12px;gap:5px}
+#plot{position:relative;height:300px;background:radial-gradient(#dbe6e5 .75px,transparent 1px) 0 0/16px 16px,#f8faf9;border-block:1px solid #edf2f1}
+.big #plot{height:clamp(325px,52vh,570px)}svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#plot button{position:absolute;transform:translate(-50%,-50%);width:30%;max-width:236px;height:54px;padding:3px 5px;line-height:1.28;background:#fff;color:#1b4143;border:1.3px solid #85b7b2;box-shadow:0 2px 4px #08344409;overflow-wrap:anywhere}
+#plot .root{color:white;background:var(--g);width:58%;height:46px;font-size:14px;font-weight:bold}#plot .also{border-style:dashed;border-color:#7d8eac;color:#4e5c81}#plot .new{border-color:#c29251;border-style:dotted;border-width:2px}
+#plot .dim{opacity:.19}#plot button.lit{border-color:#008873;box-shadow:0 0 0 2px #88cebd;color:#06493e;background:#e4f6f1}#plot path.lit{stroke:#008873;stroke-width:2.7}#plot button.root.lit{background:#166970;color:white}
+#plot text{font-size:10.5px;fill:#425f61;stroke:#f8faf9;stroke-width:4px;paint-order:stroke}#plot text.lit{fill:#006456;font-weight:bold}
+#legend{font-size:11px;padding:7px 12px;color:#48636c;display:flex;gap:13px;flex-wrap:wrap}#legend span:before{display:inline-block;width:17px;border-top:2px solid #31867c;content:"";margin:0 5px 3px 0}#legend span:nth-child(2):before{border-top:2px dashed #7d8eac}#legend span:nth-child(3):before{border-top:2px dotted #b17b3b}
+#detail{min-height:88px;padding:10px 13px;border-top:1px solid var(--b);font-size:13px}#detail b{color:var(--g)}#detail a{font-size:12px;text-decoration:underline;text-underline-offset:3px}#tip{margin-top:10px}.big #detail{font-size:15px}aside .tag{white-space:nowrap}
+@media(max-width:880px){main{display:flex;flex-direction:column;height:auto}article{padding:20px 5vw}aside{order:-1;border:0;padding:12px}header{gap:5px}header small{margin-left:0}#card.big{inset:1vh 2vw}article p{font-size:14px}}
+@media(max-width:490px){header b{font-size:15px}header button{font-size:12px}#plot{height:352px}#plot button{height:70px;font-size:11px;padding:3px}#plot .root{height:54px;font-size:12px}#legend{gap:7px;padding:6px}#card .top{font-size:13px}#tools{padding:0 7px 8px}#tools button{padding:4px 6px}}
+</style>
+<header><b>高等数学　/　习题全解</b><nav><button data-case="0">斯托克斯公式</button><button data-case="1">泰勒余项</button></nav><small>交互样例 · 两条预设回答 · 离线浏览</small></header>
+<main><article id="book"></article><aside>
+<div class="row"><h2>学习助手</h2><a id="source" target="_blank"></a></div>
+<div class="ask" id="ask"></div><span class="tag">书内溯源</span><p class="reply" id="answer"></p>
+<section id="card"><div class="row top"><b id="title"></b><nav><button id="big">放大</button><button id="fold">收起</button></nav></div>
+<div id="body"><nav id="tools"><select aria-label="跳数" id="hop"><option value="2">2 跳</option><option value="1">1 跳</option></select><button id="back">上一步</button><button id="home">回到回答</button><button id="more">更多分支</button><span class="sub" id="count"></span></nav>
+<div id="plot"></div><div id="legend"><span>回答引用</span><span>同时召回</span><span>自主探索</span></div>
+<div id="detail"></div></div></section>
+<div class="sub" id="tip">悬停或聚焦节点可查看整条路径。点击节点继续探索，触屏轻点一次锁定，再点一次进入。</div></aside></main>
+<script>
+'use strict';
+const {nodes:N,edges:E,refs:R,examples:X}=/*SNAPSHOT*/;
+const $=id=>document.getElementById(id),safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),pair=(a,b)=>[a,b].sort().join('/'),links={},near={};
+for(let [a,b,r,w,c,id] of E){links[pair(a,b)]={a,b,r,w,c,id};(near[a]??=[]).push(b);(near[b]??=[]).push(a)}
+const short=r=>r.includes('复用')?'跨章复用':r.includes('类比')?'类比延伸':r;
+let sample,historySteps=[],state,paths=[],locked='',touch=false;
+const start=()=>({focus:null,hop:2,page:0});
+function choose(n){
+ sample=X[n];document.querySelectorAll('[data-case]').forEach(el=>el.classList.toggle('on',Number(el.dataset.case)==n));
+ $('book').innerHTML=`<small>${sample.chapter}</small><h1>${sample.title}</h1><p>${sample.prompt}</p><div class="formula">${sample.formula}</div><h3>解题思路</h3>${sample.steps.map((t,i)=>`<p><span class="num">0${i+1}</span>${t}</p>`).join('')}<a target="_blank" href="../../../docs/${R[sample.ref][1]}">查看教材原题和完整解析 ↗</a>`;
+ $('ask').textContent=sample.ask;$('answer').textContent=sample.answer;$('source').textContent=sample.title+' ↗';$('source').href='../../../docs/'+R[sample.ref][1];$('book').scrollTop=0;document.querySelector('aside').scrollTop=0;
+ state=start();historySteps=[];$('body').hidden=false;$('fold').textContent='收起';draw()
+}
+function step(change){historySteps.push({...state});Object.assign(state,change);draw()}
+function draw(){
+ locked='';if($('body').hidden)return;
+ const {focus,hop,page}=state,root=focus||sample.paths[0][0],neighbors=near[root],orig=new Set(sample.paths.flat()),used=new Set(sample.paths.slice(0,sample.cited).flat());
+ const sourceEdges=new Set(),allEdges=new Set();
+ sample.paths.forEach((p,i)=>p.slice(1).forEach((k,j)=>{let sig=pair(k,p[j]);allEdges.add(sig);if(i<sample.cited)sourceEdges.add(sig)}));
+ let active=neighbors.slice(page*3,page*3+3);
+ if(!focus)paths=sample.paths.map(p=>p.slice(0,hop+1));
+ else{
+  let seen=new Set([root,...neighbors]);
+  paths=active.map(k=>{let next=near[k].find(t=>!seen.has(t));if(hop==2&&next){seen.add(next);return [root,k,next]}return [root,k]})
+ }
+ $('title').textContent=focus?'探索相关知识':'本次回答的知识图谱';$('back').disabled=!historySteps.length;$('home').disabled=!historySteps.length&&!focus&&hop==2;
+ $('more').hidden=!focus||neighbors.length<=3;$('more').textContent='换一组 '+(page+1)+'/'+Math.ceil(neighbors.length/3);$('hop').value=hop;
+ const plot=$('plot'),w=plot.clientWidth,height=plot.clientHeight,small=w<460,half=small?35:27;
+ const layers=[...new Set(paths.flat())],place={},pathsByEdge=new Set(),content=[],svg=[];
+ $('count').textContent=layers.length+' 个节点';
+ const depth=Math.max(...paths.map(p=>p.length))-1;
+ for(let j=0;j<=depth;j++){
+  const level=[...new Set(paths.map(p=>p[j]).filter(Boolean))];
+  level.forEach((k,i)=>{let x=(i+.5)*w/level.length,y=depth==1?(j?.75:.23)*height:j==0?(small?37:33):j==1?height*.494:height-half-11;
+    let cls=used.has(k)?'':orig.has(k)?'also':'new';
+    place[k]={x,y,r:j?half:small?27:23};
+    content.push(`<button data-k="${k}" class="${cls} ${j?'':'root'}" title="${safe(N[k].n)}" style="left:${x}px;top:${y}px">${safe(N[k].n)}</button>`)
+  })
+ }
+ for(let p of paths)for(let i=1;i<p.length;i++){
+  let a=p[i-1],b=p[i],sig=pair(a,b);if(pathsByEdge.has(sig))continue;pathsByEdge.add(sig);
+  let from=place[a],to=place[b],x=from.x,y=from.y+from.r+4,u=to.x,v=to.y-to.r-4,mid=(y+v)/2,edge=links[sig],forward=edge.a==a;
+  let kind=sourceEdges.has(sig)?0:allEdges.has(sig)?1:2,color=['#358d81','#7d8eac','#b17b3b'][kind],dash=['','5 3','2 3'][kind];
+  let curve=forward?`M${x} ${y} C${x} ${mid} ${u} ${mid} ${u} ${v}`:`M${u} ${v} C${u} ${mid} ${x} ${mid} ${x} ${y}`;
+  svg.push(`<path data-p="${sig}" d="${curve}" marker-end="url(#tiparrow)" fill="none" stroke="${color}" stroke-width="1.8" stroke-dasharray="${dash}"/><text data-p="${sig}" x="${x*.32+u*.68}" y="${mid+5}" text-anchor="middle">${short(edge.r)}</text>`)
+ }
+ plot.innerHTML=`<svg><defs><marker id="tiparrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#42776e"/></marker></defs>${svg.join('')}</svg>${content.join('')}`;
+ highlight('')
+}
+function highlight(k){
+ const subset=paths.filter(p=>p.includes(k)),nodes=new Set(subset.flat()),edges=new Set();
+ for(let p of subset)for(let i=1;i<p.length;i++)edges.add(pair(p[i-1],p[i]));
+ for(let el of $('plot').querySelectorAll('[data-k],[data-p]')){let on=nodes.has(el.dataset.k)||edges.has(el.dataset.p);el.classList.toggle('lit',!!k&&on);el.classList.toggle('dim',!!k&&!on)}
+ let id=k||paths[0][0],t=N[id],r=t.r[0],text=k?(' · '+new Set(subset.map(p=>p.join('/'))).size+' 条路径'):'';
+ $('detail').innerHTML=`<div class="row"><b>${safe(t.n)}${text}</b><a target="_blank" href="知识图谱.html#${id}">在全图中查看 ↗</a></div>${safe(t.d)} <a target="_blank" href="../../../docs/${R[r][1]}">${safe(R[r][0])} ↗</a>`
+}
+const plot=$('plot');
+plot.onpointerover=e=>{if(!locked&&e.pointerType!='touch'&&e.target.dataset.k)highlight(e.target.dataset.k)};
+plot.onpointerout=e=>{if(!locked&&e.pointerType!='touch'&&e.target.dataset.k)highlight('')};
+plot.onfocusin=e=>{if(!locked)highlight(e.target.dataset.k||'')};plot.onfocusout=()=>{if(!locked)highlight('')};
+plot.onpointerdown=e=>touch=e.pointerType=='touch';
+plot.onclick=e=>{let k=e.target.dataset.k;if(!k){locked='';highlight('');return}if(touch&&locked!=k){locked=k;highlight(k);return}
+ touch=false;step({focus:k,page:0})};
+$('back').onclick=()=>{state=historySteps.pop()||start();draw()};
+$('home').onclick=()=>{state=start();historySteps=[];draw()};
+$('hop').onchange=e=>step({hop:+e.target.value});
+$('more').onclick=()=>step({page:(state.page+1)%Math.ceil(near[state.focus].length/3)});
+$('big').onclick=()=>{let big=$('card').classList.toggle('big');$('big').textContent=big?'还原':'放大';$('body').hidden=false;$('fold').textContent='收起';draw()};
+$('fold').onclick=()=>{if($('card').classList.contains('big'))$('big').click();$('body').hidden=!$('body').hidden;$('fold').textContent=$('body').hidden?'展开':'收起';draw()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){locked='';highlight('');if($('card').classList.contains('big'))$('big').click()}});
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>choose(+b.dataset.case));
+let handle;window.onresize=()=>{clearTimeout(handle);handle=setTimeout(draw,80)};
+choose(0);
+</script></html>

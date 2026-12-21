@@ -1,0 +1,20 @@
+{
+  "supplements": 93,
+  "section_openings_with_text": 55,
+  "blocks": 502,
+  "roles": {
+    "conclusion": 223,
+    "stem": 53,
+    "solution": 50,
+    "editor_note": 123,
+    "notice": 25,
+    "answer": 5,
+    "method": 11,
+    "alternative": 12
+  },
+  "source_formulas": 2729,
+  "source_semantic_macros": 1701,
+  "labelled_examples": 53,
+  "passed": true,
+  "errors": []
+}

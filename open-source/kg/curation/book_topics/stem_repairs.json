@@ -1,0 +1,20 @@
+{
+  "version": "book-section-topics-20261220.1",
+  "items": [
+    {
+      "id": "xiti1-1#q-13-s2",
+      "stem_tex": "若函数 $f(x)$ 满足\n\\[af(x)+bf\\left(\\dfrac{1}{x}\\right)=\\dfrac{c}{x},\\quad x\\neq 0,\\ |a|\\neq |b|,\\]\n则 $f(x)$ 为奇函数。",
+      "source_ref": {
+        "path": "tex/chapters/ch01/xiti1-1.tex",
+        "line_start": 172,
+        "line_end": 174,
+        "lines": [
+          172,
+          174
+        ]
+      },
+      "review": "ch01_03",
+      "baseline_stem_sha256": "2f10575e084d676d852e657f9e7e2292bf48aa880c1767b69a4b593f1c147cb7"
+    }
+  ]
+}

@@ -1,0 +1,2698 @@
+schema_version: '2.1'
+status: draft
+corpus_sha256: eda31438eb21a4d52db80bae5fb18a9322f8152545478f19a5e9a8613e42b8b9
+orientation: 按前章到后章排列。类比不表示必要依赖。
+edges:
+- id: R001
+  theme: H01
+  source: C0109
+  target: M0307
+  relation: 前章铺垫 → 后章复用
+  basis: 直接引用
+  source_ref: supp-3
+  target_ref: supp-17
+  explanation: 先把与极限的距离估成几何递减量，再用绝对误差趋零推出原数列收敛。
+  condition: 须有统一小于 1 的压缩常数，单凭相邻项之差趋零不够。
+- id: R002
+  theme: H01
+  source: C0109
+  target: C0501
+  relation: 前置依赖
+  basis: 解法推断
+  source_ref: xiti1-2#q-18
+  target_ref: xiti5-1#q-3
+  explanation: 前题将前 n 项之和看成数列并控制尾差，后题直接由部分和求和、由相邻差恢复通项。
+  condition: 数列极限在这里取的是部分和的极限，通项趋零只给必要条件。
+- id: R003
+  theme: H01
+  source: M0435
+  target: M0511
+  relation: 前章铺垫 → 后章复用
+  basis: 直接引用
+  source_ref: supp-44
+  target_ref: supp-47
+  explanation: 把半无限区间分段，令每段的积分为级数的一项，把反常积分审敛转为正项级数审敛。
+  condition: 分段等价用到非负性。用端点函数值进一步比较时还需相应的单调条件。
+- id: R004
+  theme: H01
+  source: C0111
+  target: M0413
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: xiti1-2#q-6
+  target_ref: supp-31
+  explanation: 同样面对项数随 n 增长的和式，前题用两端夹逼，后者教人提取步长、辨认采样点。
+  condition: 先检查能否得到固定区间上的可积函数，不必把前题硬套成黎曼和。
+- id: R005
+  theme: H01
+  source: C0132
+  target: C0302
+  relation: 跨章类比与延伸
+  basis: 作者提示
+  source_ref: supp-10
+  target_ref: xiti3-1#q-7
+  explanation: 补充结论先借用后文的拉格朗日中值定理。学到正弦差估计时，可回头解释为什么导数界对所有点对都有效。
+  condition: 导数有界是一致连续的充分条件，逆向推断不成立。
+  source_note: 本法要用到第三章的拉格朗日中值定理与导数，属于本章之后的拓展工具；对判断“不一致连续”仍需像第20、21题那样直接构造反例（取 $x_n,y_n$ 使 $\vert x_n-y_n\vert\to0$ 而函数值之差不为 $0$）。
+- id: R006
+  theme: H01
+  source: C0406
+  target: C0828
+  relation: 跨章类比与延伸
+  basis: 直接引用
+  source_ref: xiti4-6#q-8
+  target_ref: supp-75
+  explanation: 补充结论用控制收敛重做第（1）小题。原解用夹逼或积分中值定理，换一种看法是把逐点极限移入积分号。
+  condition: 在 x=1 处极限为 1/2，其他点为零。这个单点不改变积分值，换序还须核实一致有界及可积性。
+  source_note: 补充结论 75 的例 1 重新计算习题 4-6 第 8(1) 题。
+- id: R007
+  theme: H02
+  source: M0125
+  target: C0313
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: supp-7
+  target_ref: supp-21
+  explanation: 先用等价关系确定主项，再用小 o 记号跟踪余项，判断相加后是否还达到了所需精度。
+  condition: 同阶不等于等价，首项抵消后须重算。
+- id: R008
+  theme: H02
+  source: M0125
+  target: M0435
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: xiti1-5#q-9
+  target_ref: supp-44
+  explanation: 把局部等价代换用于瑕点或无穷远附近，选择幂函数作比较对象。
+  condition: 极限比较判敛须核对最终符号与比值，等价不表示两个积分值相等。
+- id: R009
+  theme: H02
+  source: C0313
+  target: M0412
+  relation: 前章铺垫 → 后章复用
+  basis: 直接引用
+  source_ref: supp-21
+  target_ref: supp-34
+  explanation: 将被积函数写成主项与高阶余项，在趋零的积分区间上估计余项，再代入上限的等价式。
+  condition: 核对趋近方向与局部可积性，不能只把上限代入被积函数。
+- id: R010
+  theme: H02
+  source: M0125
+  target: M0507
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: xiti1-5#q-9
+  target_ref: xiti5-2#q-1
+  explanation: 将变量趋零时的主项比较迁移到 n 趋向无穷，用正项通项的比值选择比较级数。
+  condition: 两项之比趋向有限正数才可直接互推敛散。
+- id: R011
+  theme: H03
+  source: C0116
+  target: M0705
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: xiti1-3#q-2
+  target_ref: xiti7-2#q-2
+  explanation: 一元分段函数用左右极限不同否定极限存在，二元函数可选两条极限不同的路径。
+  condition: 一元左右极限相同足够，二元即使沿所有直线相同也可能没有极限。
+- id: R012
+  theme: H03
+  source: C0203
+  target: C0710
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: xiti2-1#q-5
+  target_ref: supp-62
+  explanation: 一元先分开检验连续和可导，多元再分别检验连续、偏导存在和可微，逐个辨析逆命题。
+  condition: 多元偏导存在不推出可微，也不保证连续。
+- id: R013
+  theme: H03
+  source: C0116
+  target: C0525
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: xiti1-3#q-2
+  target_ref: xiti5-5#q-1
+  explanation: 在分段点拆开左右极限，转到周期延拓后用两侧极限的平均求傅里叶级数的和。
+  condition: 先检查收敛定理的条件。周期端点要从另一端接续，不能只代函数值。
+- id: R014
+  theme: H04
+  source: M0209
+  target: C0314
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: xiti2-2#q-3
+  target_ref: xiti3-3#q-11
+  explanation: 从微分估算函数增量，推进到保留三阶项并用余项估计近似误差。
+  condition: 写出近似值与证明误差上界是两件事。
+- id: R015
+  theme: H04
+  source: C0201
+  target: M0316
+  relation: 前章铺垫 → 后章复用
+  basis: 作者提示
+  source_ref: xiti2-1#q-10
+  target_ref: xiti3-3#q-12
+  explanation: 前题的编者注推荐学完泰勒公式后重做。展开内层三角函数找到首项，外层只用已知的一阶可导性。
+  condition: 不要给只知一点可导的外层函数补设高阶导数。
+  source_note: 本题做法很多，个人推荐后面学了 Taylor 展开后用法二。
+- id: R016
+  theme: H04
+  source: C0208
+  target: C0709
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: xiti2-2#q-2
+  target_ref: supp-63
+  explanation: 从增量与微分之差入手，将一元线性主部推广为对两个增量的线性函数。
+  condition: 误差须相对于位移长度为高阶无穷小，不能只沿坐标轴检验。
+- id: R017
+  theme: H04
+  source: C0312
+  target: C0729
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: xiti3-3#q-1
+  target_ref: xiti7-9#q-1
+  explanation: 把多项式改写成相对展开点的增量幂，二元情形还会出现两个增量的混合项。
+  condition: 按总次数分组，并保留交叉项。
+- id: R018
+  theme: H04
+  source: C0315
+  target: M0522
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: supp-22
+  target_ref: xiti5-4#q-1
+  explanation: 从常用麦克劳林展开出发，通过代入或线性组合求函数的幂级数表示。
+  condition: 有限阶展开不能直接推出无穷和，另查收敛区间及端点。
+- id: R019
+  theme: H05
+  source: C0212
+  target: M0712
+  relation: 前置依赖
+  basis: 解法推断
+  source_ref: xiti2-3#q-2
+  target_ref: xiti7-4#q-1
+  explanation: 一元复合函数沿内外层逐次相乘，多元复合函数要把通向同一变量的各路径贡献相加。
+  condition: 逐一标清中间变量，偏导时固定其余自变量。
+- id: R020
+  theme: H05
+  source: M0215
+  target: M0716
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: xiti2-4#q-1
+  target_ref: xiti7-5#q-1
+  explanation: 在隐式等式两侧求微分，按未知导数收集同类项，对照隐函数求导公式。
+  condition: 用偏导比值前须检查分母不为零。
+- id: R021
+  theme: H05
+  source: C0212
+  target: C0410
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: xiti2-3#q-2
+  target_ref: xiti4-6#q-1
+  explanation: 把变上限积分看成积分上限与原函数的复合，求导时再乘上限的导数。
+  condition: 若被积函数也含外部参数，还会有积分号内的贡献。
+- id: R022
+  theme: H05
+  source: M0411
+  target: M0825
+  relation: 跨章类比与延伸
+  basis: 作者提示
+  source_ref: xiti4-6#q-12
+  target_ref: supp-77
+  explanation: 拓展思路。原题 x≠0 时先令 u=xt，化成变上限积分。x=0 另用导数定义中的分式。若增强光滑性，也可在积分号内对参数求导。
+  condition: 一组充分条件为被积函数 F(x,t) 及其参数偏导 Fₓ 在包含积分范围的闭矩形上连续，上下限是可导函数且值在该范围内。求导须加上限项、减下限项。这里固定限下若 f 为 C¹，可积 t f′(xt) 得导数。原题只给连续性及零点极限，不能直接套用。
+  source_note: 另：本题的 $\varphi(x)$ 属于含参变量的积分，也可以用含参变量积分的求导法则，这个下册快班的工科数学分析会讲。
+- id: R023
+  theme: H06
+  source: M0304
+  target: C0406
+  relation: 前章铺垫 → 后章复用
+  basis: 直接引用
+  source_ref: supp-16
+  target_ref: zongxiti4#q-26
+  explanation: 按待证式构造辅助函数，再由积分条件寻找等值点，最后用罗尔定理得到所需零点。
+  condition: 构造完须落实两个不同等值点，并核查可导区间。
+- id: R024
+  theme: H06
+  source: M0304
+  target: M1009
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: supp-16
+  target_ref: xiti10-3#q-1
+  explanation: 罗尔型证明中把导数与原函数的线性组合凑成乘积导数，解一阶线性方程时也可乘以指数因子。
+  condition: 前者找某一点，后者要求区间上的恒等式并保留积分常数。
+- id: R025
+  theme: H06
+  source: C0915
+  target: C1007
+  relation: 前章铺垫 → 后章复用
+  basis: 作者提示
+  source_ref: xiti9-4#q-4
+  target_ref: xiti10-3#q-1
+  explanation: 由路径无关可得一阶线性方程 f′+f=−eˣ。乘以 eˣ 后可继续求函数，和后一节的线性方程同法。
+  condition: 原题只要求关系式，继续求解属于延伸，未给初值时保留任意常数。
+  source_note: '如果大家没学到微分方程，那么算到这里就可以了。
+
+    等到大家后面学习了常系数微分方程后可以解出$f$的表达式。 但鉴于快班同学晚上的选修课就常会有此类曲线积分与路径无关与微分方程的综合题，并且反正后面也会学到，这里先给出此类微分方程解的公式：'
+- id: R026
+  theme: H07
+  source: M0323
+  target: M0727
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: xiti3-4#q-5
+  target_ref: xiti7-8#q-4
+  explanation: 闭区间最值要比较端点与内部候选。三角形区域的边界可按边化为一元最值，顶点对应端点。
+  condition: 还要检查区域内部，沿边求导不能代替内部检验。
+- id: R027
+  theme: H07
+  source: C0619
+  target: M0726
+  relation: 跨章类比与延伸
+  basis: 作者提示
+  source_ref: zongxiti6#q-16
+  target_ref: xiti7-8#q-12
+  explanation: 前题编者注建议把平面束最远问题改写为双约束极值。后题在椭球面与平面的交线上优化距离平方。
+  condition: 两题的未知量分别是平面参数和空间点，约束方程不能照抄。
+  source_note: 在你第七章学完 Lagrange 乘子法后，其实也可以当成一个 2 重约束的条件极值去做。
+- id: R028
+  theme: H07
+  source: C0324
+  target: C0439
+  relation: 前章铺垫 → 后章复用
+  basis: 直接引用
+  source_ref: supp-24
+  target_ref: zongxiti4#exam-23
+  explanation: 从两点加权不等式推广到有限加权平均，再借积分和得到积分形式的估计。
+  condition: 以弦与函数图像的不等号方向为准，避免不同教材凹凸命名相反。
+- id: R029
+  theme: H08
+  source: M0403
+  target: M0807
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: supp-29
+  target_ref: supp-67
+  explanation: 把对称区间上奇函数抵消、偶函数加倍的做法移到关于坐标轴对称的区域。
+  condition: 只有积分域在反射下保持不变，才可把对应点配对。
+- id: R030
+  theme: H08
+  source: C0605
+  target: M0817
+  relation: 前章铺垫 → 后章复用
+  basis: 作者提示
+  source_ref: xiti6-2#q-5
+  target_ref: supp-71
+  explanation: 编者注把点的对称变换指向积分域判断。绕 x 轴对称时 y、z 同时变号，用它核查空间区域与被积式。
+  condition: 关于轴对称和关于坐标面对称的变号数不同。
+  source_note: '这在后续判断积分域的对称性时还会用到。
+
+    例如，对于点 $(m,n,p)$，关于 $x$ 轴对称，则坐标 $x$ 分量不变，其余的 $y,z$ 分量变为相反数，因此该点关于 $x$ 轴对称的坐标为 $(m,-n,-p)$；若考察关于 $yOz$ 面对称，则坐标的 $y,z$ 分量不变，其余的 $x$ 分量变为相反数，因此该点关于 $yOz$ 面对称的坐标为 $(-m,n,p)$。'
+- id: R031
+  theme: H08
+  source: M0807
+  target: M0903
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: supp-67
+  target_ref: supp-78
+  explanation: 将平面区域换成对称曲线，反射保持弧长，仍可按成对点的函数值配对。
+  condition: 弧长元没有方向，结论不可直接移到对坐标的曲线积分。
+- id: R032
+  theme: H08
+  source: M0817
+  target: M0912
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: supp-71
+  target_ref: supp-83
+  explanation: 从空间积分中的反射出发，对比有向曲线积分中的换向和坐标微分变号。
+  condition: 先注明曲线的走向，反射后的参数方向和微分都要单独检查。
+- id: R033
+  theme: H09
+  source: M0424
+  target: M0810
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: xiti4-6#q-10
+  target_ref: supp-68
+  explanation: 一维换元时一起调整积分限和微分，多维换元时一起变换区域与面积因子。
+  condition: 有向的一维上下限与多维面积不能混用，后者取雅可比行列式绝对值。
+- id: R034
+  theme: H09
+  source: M0440
+  target: M0805
+  relation: 前章铺垫 → 后章复用
+  basis: 作者提示
+  source_ref: zongxiti4#q-3
+  target_ref: xiti8-2#q-3
+  explanation: 把前题的累次积分画成三角形区域，交换次序后先积分常量，内层区间长度就是权因子。
+  condition: 先以 x 非负画图，x 为负时重排两重有向积分限。后题提供换序训练。
+  source_note: 这题等大家下册学了二重积分的交换积分次序证起来就简单多了。
+- id: R035
+  theme: H09
+  source: C0624
+  target: M0813
+  relation: 前章铺垫 → 后章复用
+  basis: 作者提示
+  source_ref: xiti6-5#q-10
+  target_ref: xiti8-3#q-1
+  explanation: 画出几张曲面围成的立体，再沿固定方向穿针，投影确定外层区域，交点确定内层上下限。
+  condition: 消元所得交线要回代，投影域还要依上下表面的相对位置分块。
+  source_note: 其实让你画这些图形的目的就是为了以后算三重积分知道投影怎么投，如何穿针。
+- id: R036
+  theme: H09
+  source: M0808
+  target: C0905
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: xiti8-2#q-8
+  target_ref: xiti9-2#q-1
+  explanation: 曲面积分投影后要计算二重积分，若投影域适合极坐标，可继续用平面极坐标换元。
+  condition: 曲面面积因子和极坐标的径向因子来源不同，两个都要保留。
+- id: R037
+  theme: H10
+  source: M0429
+  target: M0904
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: xiti4-7#q-9
+  target_ref: xiti9-1#q-7
+  explanation: 先由参数方程求弧长微元。前题累加长度，后题再乘随位置变化的线密度得到弧质量。
+  condition: 空间曲线速度的模需包括三个坐标的导数。
+- id: R038
+  theme: H10
+  source: C0820
+  target: M0904
+  relation: 前章铺垫 → 后章复用
+  basis: 直接引用
+  source_ref: supp-72
+  target_ref: xiti9-1#q-7
+  explanation: 把补充结论表内的质量微元用于具体空间曲线，沿参数区间积分。
+  condition: 线密度配弧长元，不能换成面积元。
+- id: R039
+  theme: H10
+  source: M0427
+  target: M0823
+  relation: 跨章类比与延伸
+  basis: 作者提示
+  source_ref: xiti4-7#q-3
+  target_ref: supp-73
+  explanation: 圆盘法按轴向切片。也可在母区域上对点到轴的距离作二重积分，再乘 2π，适用于任意直线轴。
+  condition: 本结论的直接用法要求旋转轴不穿过待旋转的区域，注意重叠计数。
+  source_note: 需要记忆，下册算重积分和曲面积分会用到。
+- id: R040
+  theme: H10
+  source: M0823
+  target: C0901
+  relation: 前章铺垫 → 后章复用
+  basis: 直接引用
+  source_ref: supp-73
+  target_ref: xiti9-1#q-9
+  explanation: 把平面曲线绕斜直线形成的曲面拆成窄带，周长乘弧长微元再积分。
+  condition: 旋转的是母线，使用弧长元。若求区域旋转体的体积才配面积元。
+- id: R041
+  theme: H10
+  source: M0819
+  target: C0905
+  relation: 跨章类比与延伸
+  basis: 作者提示
+  source_ref: zongxiti8#q-13
+  target_ref: xiti9-2#q-1
+  explanation: 前题计算球带面积，后文的第一型曲面积分能统一解释，即对常数 1 作面积积分。
+  condition: 投影有多层时要分片，跨过赤道的球带不能只用一个半球的表示。
+  source_note: 本题实际上很有意思，但其中的本质原理我们在第九章曲面积分再介绍。
+- id: R042
+  theme: H11
+  source: C0609
+  target: M0720
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: xiti6-3#q-3
+  target_ref: xiti7-7#q-2
+  explanation: 两曲面在交点的梯度都垂直于交线切向量，可用叉积构造共同垂直方向。
+  condition: 仅当两梯度线性无关时，叉积才能直接确定切向量。
+- id: R043
+  theme: H11
+  source: C0606
+  target: C0718
+  relation: 前置依赖
+  basis: 解法推断
+  source_ref: xiti6-2#q-7
+  target_ref: xiti7-6#q-1
+  explanation: 由给定方向向量求单位向量，再与梯度作数量积得到该方向的变化率。
+  condition: 函数在该点可微时用梯度公式，非单位方向不能直接代入。
+- id: R044
+  theme: H11
+  source: C0606
+  target: C0919
+  relation: 前章铺垫 → 后章复用
+  basis: 作者提示
+  source_ref: xiti6-2#q-7
+  target_ref: supp-85
+  explanation: 从方向余弦表示单位向量的分量，推进到用单位法向量各分量表示有向面积微元。
+  condition: 先定曲面哪一侧为正，再求方向余弦。
+  source_note: 因此实际上用高中向量所学的夹角公式就可以计算方向余弦，但还是建议大家掌握上述方法，因为后续计算曲面积分还会用到。
+- id: R045
+  theme: H11
+  source: C0719
+  target: M0922
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: xiti7-6#q-1
+  target_ref: supp-87
+  explanation: 把椭球面写成等值面，用隐式函数的梯度求法向量，归一化后取外向。
+  condition: 写成相反符号的隐式方程时，梯度方向也随之反转。
+- id: R046
+  theme: H12
+  source: C0409
+  target: M0916
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: xiti4-3#q-5
+  target_ref: xiti9-4#q-2
+  explanation: 一元定积分用原函数在两端的差，路径无关的曲线积分可用多元函数的原函数在终点与起点的差。
+  condition: 先检查定义域和路径无关条件。偏导相等在有孔域上未必足够。
+- id: R047
+  theme: H12
+  source: C0709
+  target: M1012
+  relation: 前章铺垫 → 后章复用
+  basis: 作者提示
+  source_ref: xiti7-3#q-2
+  target_ref: xiti10-4#q-1
+  explanation: 在全微分辨认题中尝试把两项配成一个微分，到了全微分方程就反求原函数并令它等于常数。
+  condition: 对一个变量积分后要补另一个变量的未知函数，再用另一项确定。
+  source_note: 建议多培养注意力，因为后续学全微分方程需要你能够瞪出来此类形式，不然你就得用积分因子去算。
+- id: R048
+  theme: H12
+  source: C0915
+  target: C1011
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: xiti9-4#q-2
+  target_ref: xiti10-4#q-1
+  explanation: 两题都要判断微分形式是否恰当，前者计算原函数在两端的差，后者写出多元函数的原函数的等值线。
+  condition: 局部原函数与整个定义域上单值多元函数的原函数的存在要区分。
+- id: R049
+  theme: H13
+  source: C0409
+  target: C0913
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: xiti4-3#q-5
+  target_ref: xiti9-4#q-1
+  explanation: 一维区间上的导数积分变成端点差，格林公式把平面区域上的偏导之差转到有向边界。
+  condition: 只作结构类比。平面边界取正向，内边界与外边界绕向相反。
+- id: R050
+  theme: H13
+  source: M0804
+  target: C0913
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: xiti8-2#q-1
+  target_ref: xiti9-4#q-1
+  explanation: 格林公式将闭曲线积分化到所围区域，接下来按区域形状列二重积分。
+  condition: 核查边界闭合、分段光滑及P、Q 在区域内的一阶偏导连续性。
+- id: R051
+  theme: H13
+  source: M0813
+  target: C0924
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: xiti8-3#q-1
+  target_ref: xiti9-6#q-1
+  explanation: 用高斯公式把闭曲面外侧的积分化为 Pₓ+Qᵧ+R_z 的三重积分，再按前章方法列限。
+  condition: 曲面未封闭时先补面并扣除补面上的积分，内向要变号。
+- id: R052
+  theme: H13
+  source: M0417
+  target: C0929
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: supp-36
+  target_ref: supp-89
+  explanation: 一元分部积分将导数从一个因子移到另一个因子，多维情形将端点乘积换成边界积分。
+  condition: 前题讲不定积分的操作，类比时先恢复定积分的端点项，再处理外法向分量。
+- id: R053
+  theme: H14
+  source: C0314
+  target: C0521
+  relation: 跨章类比与延伸
+  basis: 解法推断
+  source_ref: xiti3-3#q-7
+  target_ref: xiti5-4#q-1
+  explanation: 先用有限阶多项式与余项表示函数，再追问余项何时趋零，得到无穷级数表示。
+  condition: 任意有限阶可展开不意味着函数等于其泰勒级数。
+- id: R054
+  theme: H14
+  source: M0518
+  target: M1025
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: xiti5-3#q-2
+  target_ref: xiti10-8#q-1
+  explanation: 求和函数时对幂级数逐项求导或积分。解微分方程时先逐项求导，再统一幂次比较系数。
+  condition: 逐项运算在收敛半径内使用，移项换指标时单独处理低阶项。
+- id: R055
+  theme: H14
+  source: M0522
+  target: M1025
+  relation: 前章铺垫 → 后章复用
+  basis: 解法推断
+  source_ref: xiti5-4#q-1
+  target_ref: xiti10-8#q-2
+  explanation: 前题由已知函数构造展开，后题反过来由初始值确定首项系数，用方程决定其余系数。
+  condition: 形式递推之后，还应核对解的收敛范围以及初值。
+- id: L010
+  theme: H01
+  source: C0109
+  target: M0413
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti1-2#q-2
+  target_ref: xiti4-3#q-16
+  explanation: 和式项数随 n 增长时可提取步长，用定积分计算数列极限。
+  condition: 检查采样点、分割和可积性。
+- id: L011
+  theme: H01
+  source: C0112
+  target: M0308
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti1-2#q-8
+  target_ref: supp-18
+  explanation: 由初值和递推函数的单调性判断数列方向，再找界证收敛。
+  condition: 递推函数递减时可分奇偶子列。
+- id: L012
+  theme: H01
+  source: M0113
+  target: M0307
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti1-2#q-8
+  target_ref: supp-17
+  explanation: 把递推项到不动点的距离压缩到几何上界。
+  condition: 逐点变小还须能控制统一收缩率。
+- id: L014
+  theme: H03
+  source: C0116
+  target: C0202
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti1-3#q-3
+  target_ref: xiti2-1#q-5
+  explanation: 令 h→0⁻ 和 h→0⁺，分别求 [f(a+h)−f(a)]/h 的极限。
+  condition: 两边都为有限值且相等才有通常的双侧导数。
+- id: L015
+  theme: H03
+  source: C0116
+  target: C0204
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti1-3#q-3
+  target_ref: supp-11
+  explanation: 导数极限定理可分侧应用，由一侧导函数极限推出相应单侧导数。
+  condition: 要检查端点连续性和一侧邻域可导性。
+- id: L016
+  theme: H03
+  source: C0116
+  target: C0718
+  relation: 跨章类比与延伸
+  basis: 审阅建议
+  source_ref: xiti1-3#q-3
+  target_ref: xiti7-6#q-1
+  explanation: 方向导数把沿射线的变化化为单侧参数极限。
+  condition: 按本书取步长趋于零的正侧，换反向须换单位向量。
+- id: L017
+  theme: H03
+  source: C0129
+  target: C0704
+  relation: 跨章类比与延伸
+  basis: 审阅建议
+  source_ref: xiti1-6#q-5
+  target_ref: xiti7-2#q-5
+  explanation: 点处连续都要求极限等于该点函数值。
+  condition: 二元极限须对所有趋近方式成立。
+- id: L018
+  theme: H03
+  source: C0130
+  target: C0408
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti1-6#q-4
+  target_ref: supp-30
+  explanation: 先判间断点类型，再按补充结论 30 判断能否在邻域内存在原函数。
+  condition: 导数可间断，但不能跳过中间值，不能把所有间断都判成无原函数。
+- id: L019
+  theme: H02
+  source: M0126
+  target: M0441
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: supp-8
+  target_ref: xiti4-4#q-4
+  explanation: 三角和差化积与积化和差互逆，求极限时为约因子，积分时常用来降幂或拆项。
+  condition: 同一恒等式可以反向使用。
+- id: L020
+  theme: H05
+  source: C0213
+  target: M0713
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti2-3#q-3
+  target_ref: xiti7-4#q-6
+  explanation: 一阶微分形式不变性从一元复合函数推广到多变量替换。
+  condition: 高阶微分一般还有中间变量的高阶项。
+- id: L023
+  theme: H05
+  source: M0215
+  target: M0717
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti2-4#q-2
+  target_ref: xiti7-5#q-15
+  explanation: 一个隐式方程的微分推广到联立微分方程组求各偏导。
+  condition: 隐函数组的标准解法要求相应雅可比行列式非零。
+- id: L024
+  theme: H06
+  source: M0304
+  target: C1007
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: supp-16
+  target_ref: xiti10-3#q-1
+  explanation: 先减一阶非齐次方程的一个特解，再乘积分因子。补充结论 16 的第二种构造即用此法。
+  condition: 构造辅助函数只要求在某点取值，求通解要在区间上成立。
+- id: L025
+  theme: H06
+  source: M0304
+  target: M1023
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: supp-16
+  target_ref: supp-92
+  explanation: 常系数二阶表达式可按 (D+α)(D+β) 分解，补充结论 16 还点明可用结论 92 找特解。
+  condition: 以实函数使用罗尔定理时，不能直接拿复因子作实辅助函数。
+  source_note: 补充结论 16 明确提示可参考补充结论 92 的算子法。
+- id: L029
+  theme: H02
+  source: C0310
+  target: M0412
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti3-2#q-1
+  target_ref: supp-34
+  explanation: 补充结论 34 先记上限为 u，再对积分与幂函数的比值用洛必达法则。
+  condition: 先取 u→0⁺，无须额外假设原上限函数可导。
+- id: L030
+  theme: H02
+  source: C0310
+  target: C0410
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti3-2#q-1
+  target_ref: xiti4-3#q-1
+  explanation: 变限积分参与未定式时，求导要代入端点并乘端点导数。
+  condition: 原比值必须满足洛必达法则的条件。
+- id: L036
+  theme: H02
+  source: C0124
+  target: C0313
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti1-5#q-7
+  target_ref: xiti3-3#q-5
+  explanation: 以无穷小的阶比较泰勒多项式截断后的误差。
+  condition: 等价式只控制主项，不能直接当成更高阶展开。
+- id: L037
+  theme: H02
+  source: C0124
+  target: M0412
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti1-5#q-7
+  target_ref: xiti4-3#q-1
+  explanation: 被积函数阶数为 n，上限阶数为 m，积分的阶为 m(n+1)。
+  condition: 按补充结论 34 的单侧条件，要求 n>−1 且主项系数非零。
+- id: L038
+  theme: H04
+  source: C0312
+  target: M0412
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti3-3#q-1
+  target_ref: xiti4-3#q-1
+  explanation: 将被积函数在零点展开，逐项积分后比较变上限积分的首项。
+  condition: 对余项也须积分估计。仅用等价主项时不必假定高阶光滑。
+- id: L040
+  theme: H07
+  source: C0320
+  target: C0724
+  relation: 跨章类比与延伸
+  basis: 审阅建议
+  source_ref: xiti3-4#q-1
+  target_ref: xiti7-8#q-1
+  explanation: 可微内点取得局部极值时，一元导数为零推广到多元梯度为零。
+  condition: 驻点本身不保证极值，边界点另查。
+- id: L041
+  theme: H07
+  source: M0323
+  target: C0724
+  relation: 跨章类比与延伸
+  basis: 审阅建议
+  source_ref: xiti3-4#q-5
+  target_ref: xiti7-8#q-1
+  explanation: 把一元最值问题中的内部候选推广到无约束多元函数。
+  condition: 局部极值与全局最值仍须区分。
+- id: L042
+  theme: H07
+  source: M0323
+  target: M0726
+  relation: 跨章类比与延伸
+  basis: 审阅建议
+  source_ref: xiti3-4#q-5
+  target_ref: xiti7-8#q-6
+  explanation: 一元消元优化可与约束梯度法对照，简单约束时两法可交叉验证。
+  condition: 检查约束奇点与边界。
+- id: L043
+  theme: H04
+  source: C0312
+  target: M0725
+  relation: 跨章类比与延伸
+  basis: 审阅建议
+  source_ref: xiti3-3#q-1
+  target_ref: xiti7-8#q-1
+  explanation: 一元二阶项控制局部形态，多元则由二阶型控制。
+  condition: 驻点的二阶型半正定或半负定时可能无法判定。
+- id: L045
+  theme: H10
+  source: C0330
+  target: M0429
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti3-7#q-5
+  target_ref: xiti4-7#q-8
+  explanation: 把曲线速度的模乘参数微分作为弧长元，再沿区间累加。
+  condition: 分段参数化时避免重复计长。
+- id: L046
+  theme: H10
+  source: C0330
+  target: M0427
+  relation: 跨章类比与延伸
+  basis: 审阅建议
+  source_ref: xiti3-7#q-5
+  target_ref: xiti4-7#q-6
+  explanation: 弧微分与圆盘厚度要对照。投影到轴上的增量才是垂直圆盘的厚度。
+  condition: 弧长为 s、轴向坐标为 u 时，厚度为 du/ds 的绝对值乘 ds，分段避免重叠。
+- id: L047
+  theme: H10
+  source: C0330
+  target: C0901
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti3-7#q-5
+  target_ref: xiti9-1#q-1
+  explanation: 第一型曲线积分对弧长元加权，权为 1 即弧长。
+  condition: 弧长元不随方向变号。
+- id: L048
+  theme: H10
+  source: C0330
+  target: C0820
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti3-7#q-5
+  target_ref: supp-72
+  explanation: 曲线质量微元为线密度乘弧长元，与面密度、体密度情形对照。
+  condition: 不同维度的密度和微元须配套。
+- id: L049
+  theme: H10
+  source: C0406
+  target: C0803
+  relation: 跨章类比与延伸
+  basis: 审阅建议
+  source_ref: xiti4-2#q-7
+  target_ref: xiti8-1#q-6
+  explanation: 把区间上的积分平均值推广到平面区域。
+  condition: 连续函数在紧致连通且面积正的区域上能取到平均值。
+- id: L050
+  theme: H10
+  source: C0406
+  target: C0931
+  relation: 跨章类比与延伸
+  basis: 审阅建议
+  source_ref: xiti4-2#q-7
+  target_ref: xiti9-1#q-1
+  explanation: 用弧长或面积作为正的积分权重，得到第一型线、面积分平均值。
+  condition: 连通性保证取到平均值，方向分量变号时不可照搬。
+- id: L051
+  theme: H12
+  source: C0409
+  target: C0915
+  relation: 跨章类比与延伸
+  basis: 审阅建议
+  source_ref: xiti4-3#q-5
+  target_ref: xiti9-4#q-2
+  explanation: 多元函数的原函数在两端的差与一元牛顿—莱布尼茨公式相同，沿途的全微分积分只依赖端点。
+  condition: 先有多元函数的原函数或证明路径无关。
+- id: L052
+  theme: H09
+  source: C0410
+  target: M0805
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti4-3#q-15
+  target_ref: xiti8-2#q-3
+  explanation: 积分限随参数变化的多层积分可先换序，把参数从内层提到外层再求导。
+  condition: 先恢复区域，若积分限逆向须同时处理符号。
+- id: L054
+  theme: H03
+  source: C0131
+  target: C0438
+  relation: 跨章类比与延伸
+  basis: 审阅建议
+  source_ref: xiti1-6#q-6
+  target_ref: supp-41
+  explanation: 连续函数与导数都具有介值性，达布定理把这一性质推广到可能不连续的导函数。
+  condition: 介值性不能反推连续。
+- id: L055
+  theme: H10
+  source: M0425
+  target: M0804
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti4-7#q-1
+  target_ref: xiti8-2#q-1
+  explanation: 将面积写为区域上 1 的二重积分，先沿纵向积分得到上减下。
+  condition: 上下边界变化时分块。
+- id: L056
+  theme: H10
+  source: M0426
+  target: M0808
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti4-7#q-1
+  target_ref: xiti8-2#q-7
+  explanation: 以极坐标对 1 作二重积分，径向积分后出现半径平方差的一半。
+  condition: 角域与径向范围要避免重叠。
+- id: L058
+  theme: H10
+  source: M0428
+  target: M0823
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti4-7#q-4
+  target_ref: supp-73
+  explanation: 对母区域的点到轴距离作二重积分，先沿平行于轴的方向积分即为柱壳法。
+  condition: 轴穿过区域时须先检查重复覆盖。
+- id: L059
+  theme: H10
+  source: M0429
+  target: C0901
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti4-7#q-8
+  target_ref: xiti9-1#q-1
+  explanation: 平面曲线弧长是第一型曲线积分取常数 1 的情形。
+  condition: 曲线分段光滑，弧段不重计。
+- id: L060
+  theme: H10
+  source: M0432
+  target: M0823
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: supp-43
+  target_ref: supp-73
+  explanation: 绕极轴时以极坐标表示母区域，点到轴的距离取纵坐标绝对值，面积元另含极径。
+  condition: 母区域在轴一侧或先分解成不重叠部分。
+- id: L067
+  theme: H14
+  source: C0408
+  target: M0518
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti4-3#q-4
+  target_ref: xiti5-3#q-4
+  explanation: 幂级数逐项积分可以从中心积起，借该点的函数值确定原函数常数。
+  condition: 不定积分常数不可遗漏。
+- id: L068
+  theme: H14
+  source: C0312
+  target: C0521
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti3-3#q-1
+  target_ref: xiti5-4#q-2
+  explanation: 把有限阶泰勒多项式看成形式泰勒级数的部分和。
+  condition: 要等于原函数，还须余项趋零。
+- id: L069
+  theme: H14
+  source: M0317
+  target: C0521
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti3-3#q-16
+  target_ref: xiti5-4#q-2
+  explanation: 当函数可展开成幂级数时，读出第 n 项系数即可得到中心处高阶导数。
+  condition: 注意平移后的幂次和阶乘。
+- id: L070
+  theme: H08
+  source: C0605
+  target: M0807
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti6-2#q-5
+  target_ref: xiti8-2#q-16
+  explanation: 将点反射后代回平面区域的不等式，检验区域是否不变。
+  condition: 关于坐标轴和关于原点的变号方式不同。
+- id: L071
+  theme: H08
+  source: C0605
+  target: M0903
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti6-2#q-5
+  target_ref: xiti9-1#q-4
+  explanation: 同时检验曲线方程与弧段范围在对称变换下是否保持不变。
+  condition: 只看整条曲线方程可能忽略截取区间。
+- id: L072
+  theme: H08
+  source: C0605
+  target: M0907
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti6-2#q-5
+  target_ref: supp-79
+  explanation: 检验反射后的点是否仍落在所给曲面片，再看被积函数的奇偶性。
+  condition: 若是有向面积元还需考虑法向。
+- id: L073
+  theme: H11
+  source: C0606
+  target: M0721
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti6-2#q-6
+  target_ref: xiti7-7#q-6
+  explanation: 切平面的法向量单位化后，其分量就是方向余弦。
+  condition: 在确定取向前有两个相反的单位法向量。
+- id: L074
+  theme: H11
+  source: C0606
+  target: C0926
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti6-2#q-6
+  target_ref: xiti9-6#q-2
+  explanation: 把 (Rᵧ−Q_z, P_z−Rₓ, Qₓ−Pᵧ) 与单位法向量点乘再积分。
+  condition: 方向须与给定边界走向符合右手规则。
+- id: L075
+  theme: H11
+  source: C0612
+  target: C0926
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti6-4#q-1
+  target_ref: xiti9-6#q-2
+  explanation: 边界位于平面时可选平面片，直接从平面方程读法向量再定向。
+  condition: 所换曲面须在各函数有连续一阶偏导的区域内。
+- id: L076
+  theme: H07
+  source: C0407
+  target: C0611
+  relation: 跨章类比与延伸
+  basis: 审阅建议
+  source_ref: xiti4-2#q-4
+  target_ref: xiti6-3#q-16
+  explanation: 两种柯西不等式分别以积分和有限求和定义内积，均可考察非负平方的二次式。
+  condition: 积分形式的等号条件按几乎处处线性相关理解。
+- id: L077
+  theme: H10
+  source: M0626
+  target: M0823
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti6-5#q-4
+  target_ref: supp-73
+  explanation: 先确定母线和旋转轴，再把母线各点到轴的距离乘弧长元求旋转面积。
+  condition: 方程确定几何对象，面积积分另须控制覆盖次数。
+- id: L078
+  theme: H03
+  source: C0111
+  target: M0707
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti1-2#q-6
+  target_ref: xiti7-2#q-6
+  explanation: 以到极限点的距离控制误差，用一元夹逼思想证明二重极限。
+  condition: 上界应不依赖所选趋近方向。
+- id: L079
+  theme: H05
+  source: C0201
+  target: C0708
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti2-1#q-1
+  target_ref: xiti7-3#q-1
+  explanation: 固定其他变量后，偏导数就是一个一元截面函数的导数。
+  condition: 分段点要检验 [f(a+h,b)−f(a,b)]/h 的极限。
+- id: L082
+  theme: H12
+  source: C0709
+  target: C0915
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti7-3#q-7
+  target_ref: xiti9-4#q-2
+  explanation: 若微分形式是单值函数的全微分，沿路径积分即为多元函数的原函数的端点差。
+  condition: 只验局部交叉偏导相等还要核查区域。
+- id: L084
+  theme: H09
+  source: C0310
+  target: M0805
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti3-2#q-1
+  target_ref: xiti8-2#q-3
+  explanation: 多层变限积分极限可先换序简化内层，再用洛必达法则。可对照习题 4-3 第 15 题。
+  condition: 换序前核查区域，求导前逐次核查未定式。
+  extra_refs:
+  - xiti4-3#q-15
+- id: L087
+  theme: H09
+  source: M0814
+  target: M0930
+  relation: 跨章类比与延伸
+  basis: 审阅建议
+  source_ref: xiti8-3#q-3
+  target_ref: supp-90
+  explanation: 截面法按坐标高度分层，等值面法推广到按函数值分层。
+  condition: 一般分层须计入梯度模的倒数，临界层须另行分析。
+- id: L090
+  theme: H11
+  source: C0627
+  target: M0902
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti6-5#q-5-s4
+  target_ref: xiti9-1#exam-2
+  explanation: 交线投影是单位圆，取 x=cos t、y=sin t、z=1+3cos²t，在 0 到 2π 上走一周。第一型积分乘速度的模。
+  condition: 原题用于构造参数式，积分是迁移应用。
+- id: L091
+  theme: H11
+  source: C0627
+  target: M0911
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti6-5#q-5-s4
+  target_ref: xiti9-3#q-1
+  explanation: 同一条交线的参数式分别求导，得到 dx、dy、dz 后代入第二型曲线积分。
+  condition: 按指定走向选取积分限，反向时积分变号。
+- id: L092
+  theme: H10
+  source: M0422
+  target: C0909
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: supp-42
+  target_ref: supp-82
+  explanation: 点火公式是广义正弦余弦幂积分一侧指数为零时的情形。
+  condition: 双阶乘形式限非负整数，贝塔函数表示允许两指数分别大于 −1。
+- id: L093
+  theme: H11
+  source: C0606
+  target: M0922
+  relation: 前章铺垫 → 后章复用
+  basis: 审阅建议
+  source_ref: xiti6-2#q-6
+  target_ref: xiti9-5#q-1
+  explanation: 椭球面的外法向单位化后即可读出三个方向余弦。
+  condition: 核对梯度是否指向指定外侧。
+- id: L100
+  theme: H05
+  source: C0107
+  target: C0212
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-1#q-2
+  target_ref: xiti2-3#q-4
+  explanation: 先分清内外层再逐层求导。
+  condition: 外层导数在内层函数值处计算。
+- id: L101
+  theme: H05
+  source: C0121
+  target: M0712
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-4#q-2
+  target_ref: xiti7-4#q-2
+  explanation: 沿复合关系逐层分析变量依赖，先确认中间变量的变化范围。
+  condition: 能取复合极限不自动保证复合函数可导。
+- id: L102
+  theme: H06
+  source: C0211
+  target: M0417
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-3#q-1
+  target_ref: xiti4-4#q-8
+  explanation: 把乘积导数逐项积分并移项得到分部积分公式。
+  condition: 定积分时须保留边界项。
+- id: L103
+  theme: H05
+  source: C0212
+  target: M0415
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-3#q-4
+  target_ref: xiti4-4#q-7
+  explanation: 凑微分是链式法则的逆用。
+  condition: 微分中遗漏内层导数会改变积分。
+- id: L106
+  theme: H02
+  source: C0124
+  target: M0316
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-5#q-7
+  target_ref: xiti3-3#q-12
+  explanation: 要求指定阶数时让低阶系数消失，并确认目标阶非零。
+  condition: 只消去低阶项不能保证恰为指定阶。
+- id: L108
+  theme: H04
+  source: C0220
+  target: M0317
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-5#q-1
+  target_ref: xiti3-3#q-16
+  explanation: 用给定阶数锁定泰勒式中相应幂次，避免重复求导。
+  condition: 先有该阶可导性或可展开性。
+- id: L109
+  theme: H04
+  source: C0314
+  target: M0523
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti3-3#q-6
+  target_ref: xiti5-4#q-3
+  explanation: 用泰勒余项给幂级数截断近似提供误差界。
+  condition: 须有区间内的高阶导数界，交错情形还可另选判据。
+- id: L113
+  theme: H08
+  source: C0103
+  target: C0524
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-1#q-5
+  target_ref: xiti5-5#q-2
+  explanation: 奇偶性使相应正弦或余弦系数为零。
+  condition: 积分区间须关于原点对称或先平移。
+- id: L114
+  theme: H08
+  source: M0403
+  target: C0524
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-1#q-8
+  target_ref: xiti5-5#q-2
+  explanation: 对称区间上把偶函数积分加倍，奇函数积分消去。
+  condition: 判断的是函数与基函数之积的奇偶性。
+- id: L115
+  theme: H08
+  source: M0420
+  target: C0524
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-6#q-5
+  target_ref: xiti5-5#q-2
+  explanation: 周期积分与起点无关，允许选择更方便的一周期来算傅里叶系数。
+  condition: 被积乘积须具有相同周期。
+- id: L116
+  theme: H07
+  source: C0319
+  target: M0511
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti3-4#q-2
+  target_ref: supp-47
+  explanation: 正项级数与反常积分用矩形估计比较时，利用单调性确定上下界。
+  condition: 常用积分判别法要求最终非负且单调递减。
+- id: L117
+  theme: H10
+  source: M0430
+  target: M0814
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-7#q-5
+  target_ref: xiti8-3#q-3
+  explanation: 已知平行截面面积时的一元累加推广为先在截面上作二重积分。
+  condition: 一般密度不能只乘截面积。
+- id: L118
+  theme: H10
+  source: C0434
+  target: C0827
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-8#q-1
+  target_ref: xiti8-5#q-5
+  explanation: 奇点依赖参数时，把普通瑕积分的尾段控制推广到一致控制。
+  condition: 逐个参数收敛不代表一致收敛。
+- id: L119
+  theme: H11
+  source: C0607
+  target: C0718
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti6-3#q-1
+  target_ref: xiti7-6#q-1
+  explanation: 可微时方向导数是梯度在单位方向上的数量投影。
+  condition: 方向向量先单位化。
+- id: L120
+  theme: H11
+  source: C0609
+  target: M0906
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti6-3#q-7
+  target_ref: supp-80
+  explanation: 参数曲面的两个切向量作叉积，取模得到面积伸缩因子。
+  condition: 参数化须正则，并检查覆盖次数。
+- id: L121
+  theme: H11
+  source: C0609
+  target: M0923
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti6-3#q-7
+  target_ref: xiti9-5#q-1
+  explanation: 同一个叉积保留方向后可表示有向面积向量。
+  condition: 叉积次序与曲面定向一致。
+- id: L122
+  theme: H11
+  source: C0610
+  target: M0810
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti6-3#q-11
+  target_ref: xiti8-2#exam-11
+  explanation: 三维雅可比可看成三个切向量的混合积，绝对值度量体积伸缩。
+  condition: 作普通体积分时取绝对值。
+- id: L123
+  theme: H11
+  source: M0628
+  target: M0813
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti6-5#q-6
+  target_ref: xiti8-3#q-1
+  explanation: 先求边界交线的投影，再判断哪一侧存在满足上下界的实点。
+  condition: 消元的必要条件须回代检验。
+- id: L124
+  theme: H11
+  source: M0628
+  target: M0921
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti6-5#q-6
+  target_ref: supp-86
+  explanation: 合一投影法要先定投影域，再把被积式和微元写成同一平面的坐标。
+  condition: 多层曲面需分片定向。
+- id: L125
+  theme: H11
+  source: M0721
+  target: M0921
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-7#q-6
+  target_ref: supp-86
+  explanation: 曲面的法向量决定投影后各积分项的符号和比例。
+  condition: 取向改变时整体变号。
+- id: L126
+  theme: H11
+  source: C0719
+  target: C0927
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-6#q-5
+  target_ref: xiti9-7#q-1
+  explanation: 多元函数的梯度可写成 (uₓ,uᵧ,u_z)。
+  condition: 梯度是向量，散度为标量。
+- id: L127
+  theme: H12
+  source: C0711
+  target: C0915
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-3#q-9
+  target_ref: xiti9-4#q-2
+  explanation: 多元函数的原函数二阶偏导连续时，混合偏导相等推出微分形式的兼容条件。
+  condition: 反过来构造全局多元函数的原函数须检查区域。
+- id: L132
+  theme: H08
+  source: M0817
+  target: M0907
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: supp-71
+  target_ref: supp-79
+  explanation: 反射与坐标轮换在球面等曲面上也可用于简化面积分。
+  condition: 需要曲面片和面积元一同保持不变。
+- id: L133
+  theme: H13
+  source: M0807
+  target: C0913
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti8-2#q-16
+  target_ref: xiti9-4#q-1
+  explanation: 先用格林公式化为二重积分，再按区域对称性消项。
+  condition: 判断偏导之差的奇偶性。
+- id: L134
+  theme: H13
+  source: M0817
+  target: C0924
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: supp-71
+  target_ref: xiti9-6#q-1
+  explanation: 用高斯公式后可按 Pₓ+Qᵧ+R_z 的奇偶性简化。
+  condition: 先处理不闭合曲面与区域内奇点。
+- id: L140
+  theme: H12
+  source: M0916
+  target: M1012
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti9-4#q-2
+  target_ref: xiti10-4#q-1
+  explanation: 求多元函数的原函数的积分和补项过程可直接迁移到全微分方程。
+  condition: 一边得到端点差，另一边令多元函数的原函数为常数。
+- id: L144
+  theme: H06
+  source: C0410
+  target: M1024
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-3#q-6
+  target_ref: xiti10-7#q-4
+  explanation: 对含未知函数的变限积分方程求导得到微分方程。
+  condition: 将解代回原积分方程验证初始条件。
+- id: L145
+  theme: H06
+  source: M0215
+  target: M1004
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-4#q-2
+  target_ref: xiti10-2#q-1
+  explanation: 分离变量积分所得隐式关系可用隐式求导回代。
+  condition: 除去的常值解须另查。
+- id: L146
+  theme: H14
+  source: C0221
+  target: M1025
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: supp-12
+  target_ref: xiti10-8#q-1
+  explanation: 对含乘积的方程反复求导可递推中心处各阶导数，与幂级数比较系数对照。
+  condition: 需有相应阶的光滑性，形式递推不单独保证收敛。
+- id: L148
+  theme: H01
+  source: C0109
+  target: M0508
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-2#q-2
+  target_ref: xiti5-2#q-2
+  explanation: 比值审敛把通项的相邻比转为数列极限。
+  condition: 比值极限为 1 时不能据此判定。
+- id: L149
+  theme: H01
+  source: C0109
+  target: M0509
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-2#q-2
+  target_ref: xiti5-2#q-3
+  explanation: 根值审敛考察通项绝对值的 n 次根的极限。
+  condition: 极限等于 1 时另选方法。
+- id: L150
+  theme: H01
+  source: C0109
+  target: M0517
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-2#q-2
+  target_ref: xiti5-3#q-1
+  explanation: 对幂级数系数构造比值或根值数列，借极限求半径。
+  condition: 比值不存在或系数有零项时考虑根值上极限。
+- id: L151
+  theme: H08
+  source: C0605
+  target: M0912
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti6-2#q-2
+  target_ref: supp-83
+  explanation: 检查曲线反射对称后，再比较反射后走向和坐标微分。
+  condition: 第二型积分不能照搬第一型奇偶规则。
+- id: L152
+  theme: H08
+  source: C0605
+  target: M0920
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti6-2#q-2
+  target_ref: supp-84
+  explanation: 先验证曲面与投影域对称，再看反射后指定侧和各积分项。
+  condition: 正负须结合向量分量与法向量。
+- id: L172
+  theme: H02
+  source: C0134
+  target: C0313
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-5#q-6
+  target_ref: supp-21
+  explanation: 加减乘除时先把等价关系写成含小 o 的等式。
+  condition: 相消时重新核算余项阶数。
+- id: L184
+  theme: H03
+  source: C0130
+  target: C0326
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-6#q-4
+  target_ref: xiti3-6#q-1
+  explanation: 若 x→a 的某一侧有 f(x)→±∞，则 x=a 是垂直渐近线。
+  condition: ''
+- id: L185
+  theme: H03
+  source: C0123
+  target: C0326
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-5#q-5
+  target_ref: xiti3-6#q-1
+  explanation: 若 x→a 的某一侧有 f(x)→±∞，则 x=a 是垂直渐近线。
+  condition: ''
+- id: L189
+  theme: H03
+  source: C0129
+  target: C0204
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-6#q-5
+  target_ref: supp-11
+  explanation: 在 a 点求出 f′(a) 后，再判断 f′(x) 的极限是否等于 f′(a)。
+  condition: 可导不能保证导函数连续。
+- id: L190
+  theme: H03
+  source: C0129
+  target: M0214
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-6#q-5
+  target_ref: xiti2-3#q-8
+  explanation: 在 a 点求出 f′(a) 后，再判断 f′(x) 的极限是否等于 f′(a)。
+  condition: 可导不能保证导函数连续。
+- id: L191
+  theme: H03
+  source: C0102
+  target: M0214
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-1#q-3
+  target_ref: xiti2-3#q-8
+  explanation: 分段点两边要分别用相应的表达式。
+  condition: ''
+- id: L192
+  theme: H05
+  source: C0116
+  target: C0201
+  relation: 前置依赖
+  basis: 延伸核查
+  source_ref: xiti1-3#q-3
+  target_ref: xiti2-1#q-1
+  explanation: 令 h 从两侧趋于零，计算 [f(a+h)−f(a)]/h 的极限。
+  condition: ''
+- id: L217
+  theme: H05
+  source: C0106
+  target: C0223
+  relation: 前置依赖
+  basis: 延伸核查
+  source_ref: xiti1-1#q-7
+  target_ref: xiti2-3#q-3
+  explanation: 先确定反函数存在的区间，再交换自变量与因变量。
+  condition: 求倒数时原导数非零。
+- id: L220
+  theme: H10
+  source: M0217
+  target: C0330
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-4#q-4
+  target_ref: xiti3-7#q-5
+  explanation: 写出 dx 和 dy，再算 ds=√(dx²+dy²)。
+  condition: ''
+- id: L221
+  theme: H10
+  source: M0218
+  target: C0330
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-4#q-7
+  target_ref: xiti3-7#q-5
+  explanation: 写出 dx 和 dy，再算 ds=√(dx²+dy²)。
+  condition: ''
+- id: L222
+  theme: H10
+  source: M0217
+  target: C0901
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-4#q-4
+  target_ref: xiti9-1#q-1
+  explanation: 沿 x(t)、y(t) 求微分。第一型用速度的模，第二型按走向代入 dx、dy。
+  condition: ''
+- id: L223
+  theme: H10
+  source: M0217
+  target: M0902
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-4#q-4
+  target_ref: xiti9-1#exam-2
+  explanation: 沿 x(t)、y(t) 求微分。第一型用速度的模，第二型按走向代入 dx、dy。
+  condition: ''
+- id: L224
+  theme: H10
+  source: M0217
+  target: C0910
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-4#q-4
+  target_ref: xiti9-3#q-1
+  explanation: 沿 x(t)、y(t) 求微分。第一型用速度的模，第二型按走向代入 dx、dy。
+  condition: ''
+- id: L225
+  theme: H10
+  source: M0217
+  target: M0911
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-4#q-4
+  target_ref: xiti9-3#q-1
+  explanation: 沿 x(t)、y(t) 求微分。第一型用速度的模，第二型按走向代入 dx、dy。
+  condition: ''
+- id: L226
+  theme: H05
+  source: M0215
+  target: C0709
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-4#q-2
+  target_ref: xiti7-3#q-7
+  explanation: 对 F(x,y)=0 两边取全微分，得到 Fₓ dx+Fᵧ dy=0，因此 dy/dx=−Fₓ/Fᵧ。
+  condition: F 有连续一阶偏导且 Fᵧ≠0。
+- id: L227
+  theme: H05
+  source: M0217
+  target: C0709
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-4#q-4
+  target_ref: xiti7-3#q-7
+  explanation: 可把变量关系写成等式再取全微分。如 x=x(t)，y=y(t)，消去 dt 后可求 dy/dx。
+  condition: 除去的导数须非零，极坐标令 t=θ。
+- id: L228
+  theme: H05
+  source: M0218
+  target: C0709
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-4#q-7
+  target_ref: xiti7-3#q-7
+  explanation: 令 x=ρ cos θ，y=ρ sin θ。写出 dx、dy 后代入 dρ=ρ′(θ)dθ，再求 dy/dx。
+  condition: dx/dθ≠0。
+- id: L229
+  theme: H05
+  source: C0223
+  target: C0709
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-3#q-3
+  target_ref: xiti7-3#q-7
+  explanation: 若 y=f(x)，则 dy=f′(x)dx。交换自变量和因变量，得到 dx/dy=1/f′(x)。
+  condition: 局部反函数存在且 f′(x)≠0。
+- id: L230
+  theme: H05
+  source: C0224
+  target: C0709
+  relation: 跨章类比与延伸
+  basis: 延伸核查
+  source_ref: xiti2-5#q-3
+  target_ref: xiti7-3#q-7
+  explanation: 高阶微分可从一阶微分继续计算。
+  condition: 若 x=x(t)，则 d²y=f″(x)(dx)²+f′(x)d²x，不能漏项。
+- id: L231
+  theme: H05
+  source: C0115
+  target: C0310
+  relation: 跨章类比与延伸
+  basis: 延伸核查
+  source_ref: supp-4
+  target_ref: xiti3-2#q-1
+  explanation: 斯托尔茨定理比较相邻两项的变化，洛必达法则比较两个导数。
+  condition: 数列和函数的适用条件分别核实。
+- id: L232
+  theme: H06
+  source: C0201
+  target: C0301
+  relation: 前置依赖
+  basis: 延伸核查
+  source_ref: xiti2-1#q-1
+  target_ref: xiti3-1#q-1
+  explanation: 闭区间连续、开区间可导且端点等值时，内部有导数为零的点。
+  condition: ''
+- id: L233
+  theme: H06
+  source: C0129
+  target: C0301
+  relation: 前置依赖
+  basis: 延伸核查
+  source_ref: xiti1-6#q-5
+  target_ref: xiti3-1#q-1
+  explanation: 闭区间连续、开区间可导且端点等值时，内部有导数为零的点。
+  condition: ''
+- id: L239
+  theme: H04
+  source: C0220
+  target: C0312
+  relation: 前置依赖
+  basis: 延伸核查
+  source_ref: xiti2-5#q-1
+  target_ref: xiti3-3#q-1
+  explanation: 用 f 的各阶导数在展开点的值计算系数。
+  condition: ''
+- id: L244
+  theme: H04
+  source: M0125
+  target: C0312
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: supp-7
+  target_ref: xiti3-3#q-1
+  explanation: 常用等价无穷小对应零点展开的首个非零项。
+  condition: 高阶项相消时不能只留等价式。
+- id: L245
+  theme: H04
+  source: M0125
+  target: C0315
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: supp-7
+  target_ref: xiti3-3#q-18
+  explanation: 常用等价无穷小对应零点展开的首个非零项。
+  condition: 高阶项相消时不能只留等价式。
+- id: L248
+  theme: H04
+  source: C0137
+  target: M0318
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: zongxiti1#q-9
+  target_ref: xiti3-3#q-15
+  explanation: 习题 3-3 第 15 题在 1/2 处展开后，两个 f″ 值的平均数为 2。总习题 4 第 28 题法二也用介值定理把 f″(ξ) 和 f″(−ξ) 的平均值写成 f″(η)。
+  condition: 须验证介值性，不能直接把两个余项中的点当成同一点。
+  extra_refs:
+  - zongxiti4#q-28
+  - xiti1-6#q-9
+- id: L249
+  theme: H04
+  source: M0318
+  target: C0404
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti3-3#q-14
+  target_ref: xiti4-6#q-15
+  explanation: 先估计函数值的误差，再在两边积分。AI 2023–2024 期末第 19 题中，∫₀¹ x(1−x)/2 dx=1/12。
+  condition: 泰勒展开是另一种证明，卷面解析用拉格朗日中值定理。
+- id: L250
+  theme: H07
+  source: C0135
+  target: C0319
+  relation: 前置依赖
+  basis: 延伸核查
+  source_ref: xiti1-1#q-11
+  target_ref: xiti3-4#q-2
+  explanation: 比较任意两点的函数值是单调性的定义，求导是判别办法。
+  condition: ''
+- id: L252
+  theme: H07
+  source: C0136
+  target: C0319
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-6#q-6
+  target_ref: xiti3-4#q-2
+  explanation: 先用连续性和端点异号证明有根，再用严格单调性证明唯一。
+  condition: ''
+- id: L253
+  theme: H07
+  source: C0136
+  target: M0322
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-6#q-6
+  target_ref: xiti3-4#q-6
+  explanation: 先用连续性和端点异号证明有根，再用严格单调性证明唯一。
+  condition: ''
+- id: L271
+  theme: H10
+  source: M0328
+  target: M0425
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti3-6#q-4
+  target_ref: xiti4-7#q-1
+  explanation: 先画出曲线，找交点和分段位置，再决定积分范围。
+  condition: 第二型还须按指定方向排列参数上下限。
+- id: L272
+  theme: H10
+  source: M0328
+  target: M0426
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti3-6#q-4
+  target_ref: xiti4-7#q-1
+  explanation: 先画出曲线，找交点和分段位置，再决定积分范围。
+  condition: 第二型还须按指定方向排列参数上下限。
+- id: L273
+  theme: H10
+  source: M0328
+  target: C0901
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti3-6#q-4
+  target_ref: xiti9-1#q-1
+  explanation: 先画出曲线，找交点和分段位置，再决定积分范围。
+  condition: 第二型还须按指定方向排列参数上下限。
+- id: L274
+  theme: H10
+  source: M0328
+  target: C0910
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti3-6#q-4
+  target_ref: xiti9-3#q-1
+  explanation: 先画出曲线，找交点和分段位置，再决定积分范围。
+  condition: 第二型还须按指定方向排列参数上下限。
+- id: L275
+  theme: H10
+  source: M0328
+  target: M0902
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti3-6#q-4
+  target_ref: xiti9-1#exam-2
+  explanation: 先画出曲线，找交点和分段位置，再决定积分范围。
+  condition: 第二型还须按指定方向排列参数上下限。
+- id: L276
+  theme: H10
+  source: M0328
+  target: M0911
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti3-6#q-4
+  target_ref: xiti9-3#q-1
+  explanation: 先画出曲线，找交点和分段位置，再决定积分范围。
+  condition: 第二型还须按指定方向排列参数上下限。
+- id: L280
+  theme: H06
+  source: M0126
+  target: M0332
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: supp-8
+  target_ref: supp-19
+  explanation: 三角函数的和差公式能把反正切之和转化为一个角。
+  condition: 反正切取值范围决定是否补 π。
+- id: L286
+  theme: H08
+  source: C0103
+  target: M0403
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-1#q-5
+  target_ref: xiti4-1#q-8
+  explanation: 对称区间上奇函数积分为零，偶函数积分可取半区间再加倍。
+  condition: ''
+- id: L287
+  theme: H08
+  source: C0104
+  target: M0420
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-1#q-13
+  target_ref: xiti4-6#q-5
+  explanation: 按整周期与余段分开积分。
+  condition: ''
+- id: L290
+  theme: H10
+  source: C0302
+  target: C0406
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti3-1#q-2
+  target_ref: xiti4-2#q-7
+  explanation: 对变上限积分 F 用拉格朗日中值定理，中值点必在开区间内。
+  condition: ''
+- id: L293
+  theme: H10
+  source: C0137
+  target: C0442
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: zongxiti1#q-9
+  target_ref: xiti4-6#q-8
+  explanation: 将离散正权平均推广到连续加权平均。
+  condition: 权的积分非零时才可作除法。
+- id: L321
+  theme: H02
+  source: C0116
+  target: C0433
+  relation: 前置依赖
+  basis: 延伸核查
+  source_ref: xiti1-3#q-3
+  target_ref: xiti4-8#q-1
+  explanation: 将无穷上限或瑕点处的积分写成极限分别判断。
+  condition: ''
+- id: L322
+  theme: H02
+  source: C0116
+  target: C0434
+  relation: 前置依赖
+  basis: 延伸核查
+  source_ref: xiti1-3#q-3
+  target_ref: xiti4-8#q-1
+  explanation: 将无穷上限或瑕点处的积分写成极限分别判断。
+  condition: ''
+- id: L324
+  theme: H02
+  source: C0437
+  target: M0507
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: supp-45
+  target_ref: xiti5-2#q-1
+  explanation: 级数通项含 n! 时先用 n!∼√(2πn)(n/e)ⁿ，再比较或取 n 次方根。
+  condition: ''
+- id: L325
+  theme: H02
+  source: C0437
+  target: M0509
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: supp-45
+  target_ref: xiti5-2#q-3
+  explanation: 级数通项含 n! 时先用 n!∼√(2πn)(n/e)ⁿ，再比较或取 n 次方根。
+  condition: ''
+- id: L326
+  theme: H02
+  source: C0437
+  target: C0501
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: supp-45
+  target_ref: xiti5-1#q-3
+  explanation: 级数通项含 n! 时先用 n!∼√(2πn)(n/e)ⁿ，再比较或取 n 次方根。
+  condition: ''
+- id: L327
+  theme: H03
+  source: C0201
+  target: C0438
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-1#q-1
+  target_ref: supp-41
+  explanation: 导函数即使不连续，也具有介值性。
+  condition: ''
+- id: L340
+  theme: H02
+  source: M0114
+  target: M0507
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-2#q-10
+  target_ref: xiti5-2#q-1
+  explanation: 取通项主项找同阶的正项级数，再求两者之比的极限。
+  condition: 比值为 0 或 ∞ 时不能直接断定同敛散。
+- id: L341
+  theme: H02
+  source: C0124
+  target: M0507
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-5#q-7
+  target_ref: xiti5-2#q-1
+  explanation: 取通项主项找同阶的正项级数，再求两者之比的极限。
+  condition: 比值为 0 或 ∞ 时不能直接断定同敛散。
+- id: L342
+  theme: H02
+  source: C0134
+  target: M0507
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-5#q-6
+  target_ref: xiti5-2#q-1
+  explanation: 取通项主项找同阶的正项级数，再求两者之比的极限。
+  condition: 比值为 0 或 ∞ 时不能直接断定同敛散。
+- id: L363
+  theme: H08
+  source: C0409
+  target: C0524
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-3#q-5
+  target_ref: xiti5-5#q-2
+  explanation: 按周期分段积分，遇到多项式乘正弦、余弦可分部积分，三角函数乘积可化为和差。
+  condition: ''
+- id: L364
+  theme: H08
+  source: M0417
+  target: C0524
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-4#q-8
+  target_ref: xiti5-5#q-2
+  explanation: 按周期分段积分，遇到多项式乘正弦、余弦可分部积分，三角函数乘积可化为和差。
+  condition: ''
+- id: L365
+  theme: H08
+  source: M0423
+  target: C0524
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-6#q-2
+  target_ref: xiti5-5#q-2
+  explanation: 按周期分段积分，遇到多项式乘正弦、余弦可分部积分，三角函数乘积可化为和差。
+  condition: ''
+- id: L366
+  theme: H08
+  source: M0441
+  target: C0524
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-4#q-4
+  target_ref: xiti5-5#q-2
+  explanation: 按周期分段积分，遇到多项式乘正弦、余弦可分部积分，三角函数乘积可化为和差。
+  condition: ''
+- id: L370
+  theme: H08
+  source: C0103
+  target: M0526
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-1#q-5
+  target_ref: xiti5-5#q-5
+  explanation: 奇延拓只留正弦项，偶延拓只留常数项和余弦项。
+  condition: ''
+- id: L371
+  theme: H02
+  source: C0116
+  target: C0601
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-3#q-3
+  target_ref: zongxiti6#q-12
+  explanation: 总习题 6 第 12 题将模的差有理化，分子展开后约去 x，再令 x→0。
+  condition: ''
+- id: L372
+  theme: H02
+  source: M0122
+  target: C0601
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-4#q-3
+  target_ref: zongxiti6#q-12
+  explanation: 总习题 6 第 12 题将模的差有理化，分子展开后约去 x，再令 x→0。
+  condition: ''
+- id: L373
+  theme: H02
+  source: M0122
+  target: C0607
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-4#q-3
+  target_ref: zongxiti6#q-12
+  explanation: 利用 a·b=‖a‖‖b‖cos(π/3) 展开平方差，极限为 1/2。
+  condition: ''
+- id: L423
+  theme: H03
+  source: C0101
+  target: C0702
+  relation: 跨章类比与延伸
+  basis: 延伸核查
+  source_ref: xiti1-1#q-1
+  target_ref: xiti7-1#q-6
+  explanation: 一元的取值区间推广到平面或空间区域。
+  condition: ''
+- id: L426
+  theme: H03
+  source: C0116
+  target: C0703
+  relation: 跨章类比与延伸
+  basis: 延伸核查
+  source_ref: xiti1-3#q-3
+  target_ref: xiti7-2#q-1
+  explanation: 一元的左右趋近推广到平面内任意趋近方式。
+  condition: ''
+- id: L433
+  theme: H04
+  source: C0208
+  target: C0710
+  relation: 跨章类比与延伸
+  basis: 延伸核查
+  source_ref: xiti2-2#q-2
+  target_ref: xiti7-3#q-15
+  explanation: 把一元的线性近似推广到两个增量，余项要与点的距离作比较。
+  condition: ''
+- id: L434
+  theme: H04
+  source: C0208
+  target: M0730
+  relation: 跨章类比与延伸
+  basis: 延伸核查
+  source_ref: xiti2-2#q-2
+  target_ref: xiti7-3#q-15
+  explanation: 把一元的线性近似推广到两个增量，余项要与点的距离作比较。
+  condition: ''
+- id: L442
+  theme: H04
+  source: C0220
+  target: C0711
+  relation: 跨章类比与延伸
+  basis: 延伸核查
+  source_ref: xiti2-5#q-1
+  target_ref: xiti7-3#q-9
+  explanation: 多元高阶导数还须记录各次对哪个变量求导。
+  condition: ''
+- id: L464
+  theme: H11
+  source: C0205
+  target: M0720
+  relation: 跨章类比与延伸
+  basis: 延伸核查
+  source_ref: xiti2-1#q-4
+  target_ref: xiti7-7#q-1
+  explanation: 平面曲线的切线与法线推广到空间，用切向量或法向量确定方程。
+  condition: ''
+- id: L465
+  theme: H11
+  source: C0205
+  target: M0721
+  relation: 跨章类比与延伸
+  basis: 延伸核查
+  source_ref: xiti2-1#q-4
+  target_ref: xiti7-7#q-6
+  explanation: 平面曲线的切线与法线推广到空间，用切向量或法向量确定方程。
+  condition: ''
+- id: L466
+  theme: H11
+  source: C0613
+  target: M0720
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti6-4#q-7
+  target_ref: xiti7-7#q-1
+  explanation: 曲线的切线用切向量作方向，曲面的法线用法向量作方向，再代入直线点向式。
+  condition: ''
+- id: L467
+  theme: H11
+  source: C0613
+  target: M0721
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti6-4#q-7
+  target_ref: xiti7-7#q-6
+  explanation: 曲线的切线用切向量作方向，曲面的法线用法向量作方向，再代入直线点向式。
+  condition: ''
+- id: L468
+  theme: H11
+  source: C0612
+  target: M0720
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti6-4#q-1
+  target_ref: xiti7-7#q-1
+  explanation: 曲线切向量可作法平面法向，曲面梯度可作切平面法向。
+  condition: 所用向量不能为零。
+- id: L469
+  theme: H11
+  source: C0612
+  target: M0721
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti6-4#q-1
+  target_ref: xiti7-7#q-6
+  explanation: 曲线切向量可作法平面法向，曲面梯度可作切平面法向。
+  condition: 所用向量不能为零。
+- id: L473
+  theme: H11
+  source: C0619
+  target: M0722
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti6-4#q-6
+  target_ref: xiti7-7#q-14
+  explanation: 用过交线的平面束表示候选平面，再加相切条件。
+  condition: ''
+- id: L480
+  theme: H07
+  source: C0131
+  target: M0727
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-6#q-6
+  target_ref: xiti7-8#q-4
+  explanation: 闭区间最值定理推广到有界闭区域，连续函数一定取得最大值和最小值。
+  condition: ''
+- id: L481
+  theme: H07
+  source: M0328
+  target: M0727
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti3-6#q-4
+  target_ref: xiti7-8#q-4
+  explanation: 先画边界，确定各段范围、交点和角点。
+  condition: ''
+- id: L484
+  theme: H07
+  source: C0601
+  target: M0728
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti6-2#q-7
+  target_ref: xiti7-8#q-10
+  explanation: 将距离写成坐标差平方和的平方根，最小化平方可去掉根号。
+  condition: ''
+- id: L486
+  theme: H10
+  source: C0401
+  target: C0801
+  relation: 跨章类比与延伸
+  basis: 延伸核查
+  source_ref: xiti4-1#q-4
+  target_ref: xiti8-1#q-2
+  explanation: 把小区间长度换成面积或体积，取分割求和的极限。
+  condition: ''
+- id: L487
+  theme: H10
+  source: C0401
+  target: C0812
+  relation: 跨章类比与延伸
+  basis: 延伸核查
+  source_ref: xiti4-1#q-4
+  target_ref: xiti8-3#q-8
+  explanation: 把小区间长度换成面积或体积，取分割求和的极限。
+  condition: ''
+- id: L502
+  theme: H09
+  source: C0708
+  target: M0810
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-3#q-1
+  target_ref: xiti8-2#exam-11
+  explanation: 变量代换要用各个偏导组成雅可比行列式。
+  condition: 面积和体积微元取行列式绝对值。
+- id: L514
+  theme: H10
+  source: M0721
+  target: M0819
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-7#q-6
+  target_ref: xiti8-4#q-1
+  explanation: 曲面 z=f(x,y) 的面积微元为 √(1+fₓ²+fᵧ²) dx dy。
+  condition: ''
+- id: L517
+  theme: H01
+  source: C0407
+  target: C0811
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-2#q-4
+  target_ref: xiti8-2#exam-19
+  explanation: 正函数与其倒数的积分估计可与柯西不等式对照。
+  condition: 核实正的上下界。
+- id: L518
+  theme: H05
+  source: C0708
+  target: M0825
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-3#q-1
+  target_ref: xiti8-5#q-1
+  explanation: 积分号内对参数求偏导，上下限分别按复合函数求导。
+  condition: ''
+- id: L519
+  theme: H05
+  source: M0712
+  target: M0825
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-4#q-2
+  target_ref: xiti8-5#q-1
+  explanation: 积分号内对参数求偏导，上下限分别按复合函数求导。
+  condition: ''
+- id: L521
+  theme: H01
+  source: C0433
+  target: C0827
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-8#q-1
+  target_ref: xiti8-5#q-5
+  explanation: 对参数统一估计无穷远处的尾积分。
+  condition: ''
+- id: L523
+  theme: H04
+  source: C0312
+  target: M0829
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti3-3#q-1
+  target_ref: supp-76
+  explanation: 在主要贡献点附近展开，在其余区间估计积分上界。
+  condition: ''
+- id: L524
+  theme: H04
+  source: C0404
+  target: M0829
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-2#q-1
+  target_ref: supp-76
+  explanation: 在主要贡献点附近展开，在其余区间估计积分上界。
+  condition: ''
+- id: L532
+  theme: H10
+  source: C0801
+  target: M0906
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti8-1#q-2
+  target_ref: supp-80
+  explanation: 用两个参数描述曲面后，在参数平面上作二重积分。
+  condition: ''
+- id: L533
+  theme: H10
+  source: C0801
+  target: C0905
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti8-1#q-2
+  target_ref: xiti9-2#q-1
+  explanation: 用两个参数描述曲面后，在参数平面上作二重积分。
+  condition: ''
+- id: L534
+  theme: H10
+  source: M0429
+  target: M0902
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-7#q-8
+  target_ref: xiti9-1#exam-2
+  explanation: 参数化后 ds 等于速度的模乘参数微分。
+  condition: ''
+- id: L545
+  theme: H13
+  source: C0708
+  target: C0913
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-3#q-1
+  target_ref: xiti9-4#q-1
+  explanation: 分别对 P、Q、R 求偏导，代入公式后再按区域积分。
+  condition: ''
+- id: L546
+  theme: H13
+  source: C0708
+  target: C0924
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-3#q-1
+  target_ref: xiti9-6#q-1
+  explanation: 分别对 P、Q、R 求偏导，代入公式后再按区域积分。
+  condition: ''
+- id: L547
+  theme: H13
+  source: C0708
+  target: C0926
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-3#q-1
+  target_ref: xiti9-6#q-2
+  explanation: 分别对 P、Q、R 求偏导，代入公式后再按区域积分。
+  condition: ''
+- id: L548
+  theme: H13
+  source: C0801
+  target: C0913
+  relation: 前置依赖
+  basis: 延伸核查
+  source_ref: xiti8-1#q-2
+  target_ref: xiti9-4#q-1
+  explanation: 格林公式右边在平面区域上积分 Qₓ−Pᵧ。
+  condition: ''
+- id: L552
+  theme: H12
+  source: C0709
+  target: M0916
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-3#q-7
+  target_ref: xiti9-4#q-2
+  explanation: 比较 du=uₓ dx+uᵧ dy 与 P dx+Q dy，分别求出两项系数。
+  condition: ''
+- id: L553
+  theme: H12
+  source: C0708
+  target: M0916
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-3#q-1
+  target_ref: xiti9-4#q-2
+  explanation: 比较 du=uₓ dx+uᵧ dy 与 P dx+Q dy，分别求出两项系数。
+  condition: ''
+- id: L563
+  theme: H11
+  source: M0721
+  target: C0926
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-7#q-6
+  target_ref: xiti9-6#q-2
+  explanation: 从曲面方程求法向量，再按边界走向选正负。
+  condition: ''
+- id: L564
+  theme: H13
+  source: C0812
+  target: C0924
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti8-3#q-8
+  target_ref: xiti9-6#q-1
+  explanation: 高斯公式右端是三重积分，先确定闭曲面围成的空间区域。
+  condition: ''
+- id: L567
+  theme: H05
+  source: C0708
+  target: C0927
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-3#q-1
+  target_ref: xiti9-7#q-1
+  explanation: 对各分量求指定坐标的偏导，再按公式相加或相减。
+  condition: ''
+- id: L568
+  theme: H05
+  source: C0708
+  target: C0928
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-3#q-1
+  target_ref: xiti9-7#q-2
+  explanation: 对各分量求指定坐标的偏导，再按公式相加或相减。
+  condition: ''
+- id: L569
+  theme: H05
+  source: C0220
+  target: C1001
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-5#q-1
+  target_ref: xiti10-1#q-1
+  explanation: 方程中最高阶导数的阶数决定微分方程的阶数。
+  condition: ''
+- id: L572
+  theme: H05
+  source: C0206
+  target: M1003
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-1#q-7
+  target_ref: xiti10-1#q-3
+  explanation: 把瞬时变化率写成导数，根据题设列等式。
+  condition: ''
+- id: L573
+  theme: H12
+  source: C0408
+  target: M1004
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-3#q-4
+  target_ref: xiti10-2#q-1
+  explanation: 分离变量或整理为一个微分后，积分并保留任意常数。
+  condition: ''
+- id: L574
+  theme: H12
+  source: C0408
+  target: M1008
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-3#q-4
+  target_ref: xiti10-3#q-1
+  explanation: 分离变量或整理为一个微分后，积分并保留任意常数。
+  condition: ''
+- id: L575
+  theme: H12
+  source: C0408
+  target: M1009
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-3#q-4
+  target_ref: xiti10-3#q-1
+  explanation: 分离变量或整理为一个微分后，积分并保留任意常数。
+  condition: ''
+- id: L576
+  theme: H12
+  source: C0408
+  target: M1012
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti4-3#q-4
+  target_ref: xiti10-4#q-1
+  explanation: 分离变量或整理为一个微分后，积分并保留任意常数。
+  condition: ''
+- id: L579
+  theme: H05
+  source: C0211
+  target: M1005
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-3#q-1
+  target_ref: xiti10-2#q-4
+  explanation: 对乘积求导，把未知函数的导数和已知因子分开。
+  condition: ''
+- id: L580
+  theme: H05
+  source: C0211
+  target: M1008
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-3#q-1
+  target_ref: xiti10-3#q-1
+  explanation: 对乘积求导，把未知函数的导数和已知因子分开。
+  condition: ''
+- id: L581
+  theme: H05
+  source: C0211
+  target: M1009
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-3#q-1
+  target_ref: xiti10-3#q-1
+  explanation: 对乘积求导，把未知函数的导数和已知因子分开。
+  condition: ''
+- id: L582
+  theme: H05
+  source: C0211
+  target: M1016
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-3#q-1
+  target_ref: zongxiti10#exam-5
+  explanation: 对乘积求导，把未知函数的导数和已知因子分开。
+  condition: ''
+- id: L583
+  theme: H05
+  source: C0212
+  target: M1010
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-3#q-4
+  target_ref: zongxiti10#q-1
+  explanation: 用链式法则逐项处理变量的复合关系。
+  condition: ''
+- id: L584
+  theme: H05
+  source: C0212
+  target: M1015
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-3#q-4
+  target_ref: xiti10-5#q-1
+  explanation: 用链式法则逐项处理变量的复合关系。
+  condition: ''
+- id: L585
+  theme: H05
+  source: C0212
+  target: M1026
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-3#q-4
+  target_ref: supp-93
+  explanation: 矩阵或行列式中有复合函数时，逐个元素用链式法则。
+  condition: ''
+- id: L586
+  theme: H12
+  source: C0709
+  target: C1011
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-3#q-7
+  target_ref: xiti10-4#q-1
+  explanation: 检查能否把左端直接写成 du。
+  condition: ''
+- id: L589
+  theme: H12
+  source: M0916
+  target: C1011
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti9-4#q-2
+  target_ref: xiti10-4#q-1
+  explanation: 从 uₓ=P、uᵧ=Q 求多元函数的原函数，再令 u=C。
+  condition: ''
+- id: L604
+  theme: H11
+  source: C0606
+  target: C0918
+  relation: 前置依赖
+  basis: 延伸核查
+  source_ref: xiti6-2#q-6
+  target_ref: xiti9-5#q-1
+  explanation: 选定曲面的一侧，用单位法向量的三个方向余弦分别确定 dy dz、dz dx、dx dy 的符号。
+  condition: ''
+- id: L606
+  theme: H11
+  source: M0721
+  target: C0918
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-7#q-6
+  target_ref: xiti9-5#q-1
+  explanation: 对 F(x,y,z)=0 先求梯度，再按指定侧选单位法向量。
+  condition: 梯度须非零。
+- id: L608
+  theme: H07
+  source: C0135
+  target: C0324
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-1#q-11
+  target_ref: xiti3-5#q-5
+  explanation: 凹凸性可通过比较不同区间上割线斜率的大小来判断。
+  condition: 需要单调的是割线斜率，函数值本身未必单调。
+- id: L609
+  theme: H05
+  source: M0217
+  target: M0720
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-4#q-4
+  target_ref: xiti7-7#q-1
+  explanation: 将平面参数曲线的切向量 (x′,y′) 扩展成 (x′,y′,z′)，用作空间切线的方向。
+  condition: 导向量不能为零。
+- id: L610
+  theme: H02
+  source: M0125
+  target: M0316
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-5#q-9
+  target_ref: xiti3-3#q-12
+  explanation: 先用等价无穷小估计分母阶数，再确定分子需要展开到哪一项。
+  condition: 若分母有抵消，先核实首个非零项。
+- id: L611
+  theme: H02
+  source: M0122
+  target: M0316
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti1-4#q-3
+  target_ref: xiti3-3#q-12
+  explanation: 先通分或有理化，再看分子、分母需要展开到哪一阶。
+  condition: ''
+- id: L612
+  theme: H05
+  source: C0223
+  target: M0716
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti2-3#q-3
+  target_ref: xiti7-5#q-8
+  explanation: 将 y=f⁻¹(x) 改写为 x=f(y)，由 dx=f′(y)dy 得 dy/dx=1/f′(y)。
+  condition: 须存在反函数且 f′(y)≠0。
+- id: L614
+  theme: H05
+  source: C0709
+  target: M0825
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti7-3#q-7
+  target_ref: xiti8-5#q-1
+  explanation: 把积分上下限与被积函数看作参数的函数，分别计算它们随参数的变化。
+  condition: 先核对积分号下求导条件。
+- id: L615
+  theme: H06
+  source: C0137
+  target: C0301
+  relation: 前章铺垫 → 后章复用
+  basis: 直接引用
+  source_ref: zongxiti1#q-9
+  target_ref: xiti3-1#q-17
+  explanation: 用总习题 1 第 9 题的平均值思路，在 [0,2] 内找到 x₀ 使 f(x₀)=1=f(3)，再对 [x₀,3] 用罗尔定理。
+  condition: 只需 x₀<3，不必预先要求 x₀ 是 (0,2) 的内点。
+- id: L616
+  theme: H04
+  source: C0137
+  target: C0410
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: zongxiti1#q-9
+  target_ref: zongxiti4#q-28
+  explanation: 令 F(x)=∫[−x,x] f(t) dt，三次求导得 F‴(x)=f″(x)+f″(−x)。泰勒余项中的两项可用平均值结论合并。
+  condition: 本题 f″ 在闭区间连续。
+- id: L617
+  theme: H04
+  source: M0318
+  target: C0410
+  relation: 前章铺垫 → 后章复用
+  basis: 延伸核查
+  source_ref: xiti3-3#q-15
+  target_ref: zongxiti4#q-28
+  explanation: 对 F 作带拉格朗日余项的二阶麦克劳林展开，再由介值定理取到两个二阶导数值的平均数。
+  condition: 先确认 F(0)=F′(0)=F″(0)=0。

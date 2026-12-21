@@ -1,0 +1,170 @@
+xiti2-1#q-1	C0201					
+xiti2-1#q-1-s1	C0201					
+xiti2-1#q-1-s2	C0201					
+xiti2-1#q-1-s3	C0201					
+xiti2-1#q-1-s4	C0201					
+xiti2-1#q-1-s5	C0201					
+xiti2-1#q-2	C0201	C0210				
+xiti2-1#q-2-s1	C0201	M0126				
+xiti2-1#q-2-s2	C0201	M0122				
+xiti2-1#q-3	C0201	C0210				
+xiti2-1#q-3-s1	C0201	C0210				
+xiti2-1#q-3-s2	C0201	C0210				
+xiti2-1#q-3-s3	C0201	C0210				
+xiti2-1#q-3-s4	C0201	C0210				
+xiti2-1#q-4	C0201,C0205					
+xiti2-1#q-4-s1	C0205	C0201				
+xiti2-1#q-4-s2	C0201	C0111				
+xiti2-1#q-4-s3	C0201	C0111				
+xiti2-1#q-4-s4	M0207	C0201				
+xiti2-1#q-4-s5	C0201	C0107				
+xiti2-1#q-5	M0214	C0202				
+xiti2-1#q-5-s1	C0202	C0201				
+xiti2-1#q-5-s2	M0214	C0133				
+xiti2-1#q-5-s3	M0214	C0202				
+xiti2-1#q-5-s4	M0214	C0202				
+xiti2-1#q-6	C0201					
+xiti2-1#q-6-s1	C0201	C0103				
+xiti2-1#q-6-s2	C0201	C0103				
+xiti2-1#q-6-s3	C0201	C0104				
+xiti2-1#q-7	C0206	C0201				
+xiti2-1#q-8	C0201	C0104				
+xiti2-1#q-9	M0207	C0201				
+xiti2-1#q-10	C0201	M0125			C0313	
+xiti2-1#q-11	C0201	C0133				
+xiti2-1#q-12	M0214	C0202				
+xiti2-2#q-1	C0208	C0210				
+xiti2-2#q-1-s1	C0208	C0210				
+xiti2-2#q-1-s2	C0208	C0210				
+xiti2-2#q-1-s3	C0208	C0210				
+xiti2-2#q-1-s4	C0208	C0210				
+xiti2-2#q-1-s5	C0208	C0210				
+xiti2-2#q-1-s6	C0208	C0210				
+xiti2-2#q-2	C0208					
+xiti2-2#q-2-s1	C0208					
+xiti2-2#q-2-s2	C0208					
+xiti2-2#q-2-s3	C0208	C0202				
+xiti2-2#q-3	M0209	C0208				
+xiti2-2#q-3-s1	M0209	C0208				
+xiti2-2#q-3-s2	M0209	C0208				
+xiti2-2#q-3-s3	M0209	C0208				
+xiti2-2#q-3-s4	M0209	C0208				
+xiti2-3#q-1	C0211,C0212					
+xiti2-3#q-1-s1	C0211	C0210				
+xiti2-3#q-1-s2	C0212	C0210				
+xiti2-3#q-1-s3	C0205	C0210				
+xiti2-3#q-1-s4	M0216	C0208				
+xiti2-3#q-1-s5	C0212					
+xiti2-3#q-1-s6	C0212	C0127				
+xiti2-3#q-2	C0211,C0212	C0208				
+xiti2-3#q-2-s1	C0211	C0210				
+xiti2-3#q-2-s2	C0211	C0210				
+xiti2-3#q-2-s3	C0211	C0210				
+xiti2-3#q-2-s4	C0211	C0212				
+xiti2-3#q-2-s5	C0211	C0212				
+xiti2-3#q-2-s6	C0212	C0210				
+xiti2-3#q-2-s7	C0211	C0212				
+xiti2-3#q-2-s8	C0211	C0210				
+xiti2-3#q-2-s9	C0212	C0210				
+xiti2-3#q-2-s10	C0212	C0210				
+xiti2-3#q-2-s11	C0212	C0210				
+xiti2-3#q-2-s12	C0212	C0211				
+xiti2-3#q-3	C0213	C0212				
+xiti2-3#q-3-s1	C0213	C0212				
+xiti2-3#q-3-s2	C0213	C0211				
+xiti2-3#q-3-s3	C0213	C0212				
+xiti2-3#q-3-s4	C0213	C0223				
+xiti2-3#q-3-s5	C0213	C0211				
+xiti2-3#q-3-s6	C0213	C0212				
+xiti2-3#q-4	C0212					
+xiti2-3#q-4-s1	C0212					
+xiti2-3#q-4-s2	C0212	C0210				
+xiti2-3#q-4-s3	C0212	C0210				
+xiti2-3#q-4-s4	C0212	C0211				
+xiti2-3#q-5	C0212	C0211				
+xiti2-3#q-6	C0212	C0127				
+xiti2-3#q-7	M0214	C0202				
+xiti2-3#q-8	M0214	C0204,C0201				
+xiti2-3#q-9	M0214	C0129,C0202				
+xiti2-3#q-10	M0214	C0129,C0202				
+xiti2-4#q-1	M0215,M0217					
+xiti2-4#q-1-s1	M0215					
+xiti2-4#q-1-s2	M0215	C0205				
+xiti2-4#q-1-s3	M0217	C0205				
+xiti2-4#q-1-s4	M0215	C0212				
+xiti2-4#q-1-s5	M0215	C0212				
+xiti2-4#q-1-s6	M0215	C0212				
+xiti2-4#q-2	M0215					
+xiti2-4#q-2-s1	M0215	C0211				
+xiti2-4#q-2-s2	M0215	C0212				
+xiti2-4#q-2-s3	M0215	C0211,C0212				
+xiti2-4#q-2-s4	M0215	M0216				
+xiti2-4#q-3	M0216	C0212				
+xiti2-4#q-3-s1	M0216	C0212				
+xiti2-4#q-3-s2	M0216	C0212				
+xiti2-4#q-3-s3	M0216	C0212				
+xiti2-4#q-3-s4	M0216	C0212				
+xiti2-4#q-3-s5	M0216	C0212				
+xiti2-4#q-3-s6	M0216	C0212				
+xiti2-4#q-4	M0217	C0212				
+xiti2-4#q-4-s1	M0217	C0212				
+xiti2-4#q-4-s2	M0217	C0212				
+xiti2-4#q-5	C0205	M0215				
+xiti2-4#q-5-s1	C0205	M0215				
+xiti2-4#q-5-s2	C0205	M0215				
+xiti2-4#q-6	M0217	C0211				
+xiti2-4#q-7	M0218	M0217,C0205				
+xiti2-4#q-8	M0219	C0212				
+xiti2-5#q-1	C0220					
+xiti2-5#q-1-s1	C0220	C0212				
+xiti2-5#q-1-s2	C0220	M0215				
+xiti2-5#q-2	C0220,M0222					
+xiti2-5#q-2-s1	C0220	M0215				
+xiti2-5#q-2-s2	C0220	M0215,C0212				
+xiti2-5#q-2-s3	C0220	M0215,C0212				
+xiti2-5#q-2-s4	M0222	M0217				
+xiti2-5#q-2-s5	M0222	M0217				
+xiti2-5#q-2-s6	C0221	C0220				
+xiti2-5#q-3	C0224	C0212				
+xiti2-5#q-3-s1	C0224	C0212				
+xiti2-5#q-3-s2	C0224	C0212				
+xiti2-5#q-4	C0220					
+xiti2-5#q-4-s1	C0220	C0211				
+xiti2-5#q-4-s2	C0220	C0210				
+xiti2-5#q-4-s3	C0220	C0211				
+xiti2-5#q-4-s4	C0220	C0211				
+xiti2-5#q-5	C0220					
+xiti2-5#q-5-s1	C0220	C0212				
+xiti2-5#q-5-s2	M0222	M0217				
+xiti2-5#q-5-s3	C0223	C0220				
+xiti2-5#q-6	M0214	C0220,C0202				
+xiti2-5#q-7	C0220	C0201,M0214				
+xiti2-5#q-8	C0220	C0211			supp-14	原解用归纳法，另解见补充结论 14 的欧拉公式。
+zongxiti2#q-1	M0214	C0129				
+zongxiti2#q-1-s1	M0214	C0202				
+zongxiti2#q-1-s2	M0214	C0202				
+zongxiti2#q-1-s3	M0214	C0133				
+zongxiti2#q-1-s4	M0214	C0133				
+zongxiti2#q-2	C0212	C0208				
+zongxiti2#q-2-s1	C0212	C0211				
+zongxiti2#q-2-s2	C0212					
+zongxiti2#q-2-s3	M0216	C0212				
+zongxiti2#q-2-s4	C0212	C0211				
+zongxiti2#q-2-s5	C0212					
+zongxiti2#q-2-s6	M0214	C0202				
+zongxiti2#q-3	C0220	C0211,C0212				
+zongxiti2#q-3-s1	C0220	C0211,C0212				
+zongxiti2#q-3-s2	C0220	C0211,C0212				
+zongxiti2#q-4	C0220					
+zongxiti2#q-4-s1	C0220	C0211				
+zongxiti2#q-4-s2	C0220	C0210				
+zongxiti2#q-5	M0215	C0220				
+zongxiti2#q-5-s1	M0215	C0220				
+zongxiti2#q-5-s2	M0215	C0220				
+zongxiti2#q-5-s3	C0220	C0212,C0211				
+zongxiti2#q-5-s4	C0220	C0212,C0211				
+zongxiti2#q-6	M0222	M0217				
+zongxiti2#q-6-s1	M0222	M0217				
+zongxiti2#q-6-s2	M0222	M0217				
+zongxiti2#q-7	C0201					
+zongxiti2#q-8	C0201	C0212				

@@ -1,0 +1,186 @@
+xiti10-1#q-1	C1001					
+xiti10-1#q-1-s1	C1001					
+xiti10-1#q-1-s2	C1001					
+xiti10-1#q-1-s3	C1001					
+xiti10-1#q-1-s4	C1001					
+xiti10-1#q-1-s5	C1001					
+xiti10-1#q-1-s6	C1001					
+xiti10-1#q-2	C1002					
+xiti10-1#q-2-s1	C1002					
+xiti10-1#q-2-s2	C1002					
+xiti10-1#q-2-s3	C1002					
+xiti10-1#q-2-s4	C1002					
+xiti10-1#q-2-s5	C1002					
+xiti10-1#q-3	M1003					
+xiti10-1#q-3-s1	M1003					
+xiti10-1#q-3-s2	M1003					
+xiti10-1#q-3-s3	M1003					
+xiti10-1#q-3-s4	M1003					
+xiti10-1#q-3-s5	M1003					
+xiti10-1#q-4	M1003	M1004,C1002				
+xiti10-2#q-1	M1004					
+xiti10-2#q-1-s1	M1004					
+xiti10-2#q-1-s2	M1004					
+xiti10-2#q-1-s3	M1004					
+xiti10-2#q-1-s4	M1004					
+xiti10-2#q-1-s5	M1004					
+xiti10-2#q-1-s6	M1004					
+xiti10-2#q-1-s7	M1004			P1028		
+xiti10-2#q-1-s8	C1011	M1012				
+xiti10-2#q-1-s9	M1004					
+xiti10-2#q-1-s10	M1004			P1028		
+xiti10-2#q-2	M1004	C1002				
+xiti10-2#q-2-s1	M1004	C1002				
+xiti10-2#q-2-s2	M1004	C1002				
+xiti10-2#q-2-s3	M1004	C1002		P1027		
+xiti10-2#q-2-s4	M1004	C1002				
+xiti10-2#q-2-s5	M1004	C1002				
+xiti10-2#q-2-s6	M1004	C1002				
+xiti10-2#q-2-s7	M1004	C1002				
+xiti10-2#q-3	M1003	M1004,C1002				
+xiti10-2#q-4	M1005	M1004				
+xiti10-2#q-4-s1	M1005	M1004				
+xiti10-2#q-4-s2	M1005	M1004				
+xiti10-2#q-4-s3	M1004					
+xiti10-2#q-4-s4	M1005	M1004				
+xiti10-2#q-4-s5	M1005	M1004				
+xiti10-2#q-4-s6	M1005	M1004				
+xiti10-2#q-4-s7	M1005	M1004				
+xiti10-2#q-4-s8	M1006	M1004				
+xiti10-2#q-5	M1005	M1004,C1002				
+xiti10-2#q-5-s1	M1005	M1004,C1002				
+xiti10-2#q-5-s2	M1005	M1004,C1002				
+xiti10-2#q-5-s3	M1005	M1004,C1002				
+xiti10-2#q-5-s4	M1005	M1004,C1002				
+xiti10-2#q-5-s5	M1004	C1002				
+xiti10-2#q-6	M1003	M1005,M1004				
+xiti10-2#q-7	M1006	M1004				
+xiti10-2#q-7-s1	M1006	M1004				
+xiti10-2#q-7-s2	M1006	M1004				
+xiti10-3#q-1	C1007	M1009,M1010				
+xiti10-3#q-1-s1	C1007	M1009				
+xiti10-3#q-1-s2	C1007	M1009				
+xiti10-3#q-1-s3	C1007	M1009				
+xiti10-3#q-1-s4	M1010	C1007,M1009				
+xiti10-3#q-1-s5	C1007	M1009				
+xiti10-3#q-1-s6	M1010	C1007,M1009				
+xiti10-3#q-1-s7	M1010	C1007,M1009				
+xiti10-3#q-1-s8	C1007	M1009				
+xiti10-3#q-1-s9	M1010	C1007,M1009				
+xiti10-3#q-1-s10	M1010	C1007,M1009				
+xiti10-3#q-1-s11	C1007	M1009				
+xiti10-3#q-1-s12	M1027	M1010,C1007				
+xiti10-3#q-2	C1007	M1009,C1002				
+xiti10-3#q-2-s1	C1007	M1009,C1002				
+xiti10-3#q-2-s2	C1007	M1009,C1002				
+xiti10-3#q-2-s3	C1007	M1009,C1002				
+xiti10-3#q-2-s4	C1007	M1009,C1002				
+xiti10-3#q-2-s5	M1010	C1007,C1002				
+xiti10-3#q-2-s6	M1010	C1007,C1002				
+xiti10-3#q-3	C1007	C1018				
+xiti10-3#q-4	M1003	C1007,M1009				
+xiti10-4#q-1	C1011	M1012				
+xiti10-4#q-1-s1	C1011	M1012				
+xiti10-4#q-1-s2	C1011	M1012				
+xiti10-4#q-1-s3	C1011	M1012				
+xiti10-4#q-1-s4	C1011					
+xiti10-4#q-1-s5	C1011	M1012				
+xiti10-4#q-1-s6	C1011					
+xiti10-4#q-1-s7	C1011	M1012				
+xiti10-4#q-1-s8	C1011	M1012				
+xiti10-4#q-2	C1011	M1012,M1013				
+xiti10-4#q-2-s1	C1011	M1012				
+xiti10-4#q-2-s2	M1013	M1012,C1011				
+xiti10-4#q-2-s3	M1013	M1012,C1011				
+xiti10-4#q-2-s4	M1013	M1012,C1011				
+xiti10-4#q-2-s5	M1013	M1012,C1011				
+xiti10-4#q-2-s6	C1011	M1012				
+xiti10-4#q-2-s7	M1013	M1012,C1011				
+xiti10-4#q-3	M1013	M1005				
+xiti10-4#q-4	M1013	M1006				
+xiti10-4#q-5	M1013	C1011				
+xiti10-5#q-1	M1014,M1015					
+xiti10-5#q-1-s1	M1015	M1004				
+xiti10-5#q-1-s2	M1015	M1010,C1007				
+xiti10-5#q-1-s3	M1014	C1007				
+xiti10-5#q-1-s4	M1014	M1004				
+xiti10-5#q-1-s5	M1015	M1004				
+xiti10-5#q-1-s6	M1015	M1004				
+xiti10-5#q-1-s7	M1014	C1007				
+xiti10-5#q-2	M1015,M1014	C1002				
+xiti10-5#q-2-s1	M1015	M1004		P1029		
+xiti10-5#q-2-s2	M1015	M1004		P1029		
+xiti10-5#q-2-s3	M1015	M1004		P1029		
+xiti10-5#q-2-s4	M1015	M1004				
+xiti10-5#q-2-s5	M1014	M1004				
+xiti10-5#q-3	M1003	M1014,M1004				
+xiti10-5#q-4	C1002					
+xiti10-6#q-1	C1017					
+xiti10-6#q-1-s1	C1017					
+xiti10-6#q-1-s2	C1017					
+xiti10-6#q-1-s3	C1017					
+xiti10-6#q-1-s4	C1017					
+xiti10-6#q-1-s5	C1017					
+xiti10-6#q-1-s6	C1017					
+xiti10-6#q-2	C1017					
+xiti10-6#q-3	C1018					
+xiti10-6#exam-4	M1020	M1021,C1019				
+xiti10-6#q-5	C1017					
+xiti10-7#q-1	M1021					
+xiti10-7#q-1-s1	M1021					
+xiti10-7#q-1-s2	M1021					
+xiti10-7#q-1-s3	M1021					
+xiti10-7#q-1-s4	M1021					
+xiti10-7#q-1-s5	M1021					
+xiti10-7#q-1-s6	M1021					
+xiti10-7#q-2	C1019	M1021,M1023				
+xiti10-7#q-2-s1	C1019	M1021,M1023				
+xiti10-7#q-2-s2	C1019	M1021,M1023				
+xiti10-7#q-2-s3	C1019	M1021,M1023				
+xiti10-7#q-2-s4	C1019	M1021,M1023				
+xiti10-7#q-2-s5	C1019	M1021,M1023				
+xiti10-7#q-2-s6	C1019	M1021,M1023				
+xiti10-7#q-2-s7	C1019	M1021,M1023				
+xiti10-7#q-2-s8	C1019	M1021,M1023				
+xiti10-7#q-2-s9	C1019	M1021,M1023				
+xiti10-7#q-3	C1002	M1021,M1023				
+xiti10-7#q-3-s1	C1002	M1021				
+xiti10-7#q-3-s2	C1002	M1021				
+xiti10-7#q-3-s3	C1002	M1021,M1023				
+xiti10-7#q-3-s4	C1002	M1021,M1023				
+xiti10-7#q-3-s5	C1002	M1021,M1023				
+xiti10-7#q-3-s6	C1002	M1021,M1023				
+xiti10-7#q-3-s7	C1002	M1021,M1023				
+xiti10-7#q-3-s8	C1002	M1021,M1023				
+xiti10-7#q-3-s9	C1002	M1021,M1023				
+xiti10-7#q-4	M1024	M1021,M1023		P1031		
+xiti10-7#q-5	M1024	M1021,M1023		P1031		
+xiti10-7#q-6	M1003	M1021,M1023				
+xiti10-7#q-7	M1003	M1021,M1023				
+xiti10-8#q-1	M1025					
+xiti10-8#q-1-s1	M1025					
+xiti10-8#q-1-s2	M1025					
+xiti10-8#q-1-s3	M1025					
+xiti10-8#q-1-s4	M1025					
+xiti10-8#q-1-s5	M1025					
+xiti10-8#q-2	M1025	C1002				
+zongxiti10#q-1	C1007,C1011,C1019					
+zongxiti10#q-1-s1	C1007	M1009				
+zongxiti10#q-1-s2	M1005	M1004				
+zongxiti10#q-1-s3	M1005	M1004				
+zongxiti10#q-1-s4	M1015	C1007,M1009				
+zongxiti10#q-1-s5	C1019	M1021,M1023				
+zongxiti10#q-1-s6	M1013	M1012				
+zongxiti10#q-1-s7	M1013	M1012				
+zongxiti10#q-1-s8	M1010	M1006,C1007				
+zongxiti10#q-1-s9	M1006	M1004				
+zongxiti10#q-1-s10	C1019	M1021,M1023				
+zongxiti10#q-2	C1002					
+zongxiti10#q-2-s1	C1002	M1021,M1023				
+zongxiti10#q-2-s2	C1002	M1021,M1023				
+zongxiti10#q-2-s3	C1002	M1021,M1023				
+zongxiti10#q-2-s4	M1014	C1007,M1009				
+zongxiti10#q-2-s5	M1014	C1007,C1002				
+zongxiti10#exam-3	M1020	M1021		P1032		
+zongxiti10#exam-4	M1026	C1017,C1007				
+zongxiti10#exam-5	M1016	C1017,C1007				

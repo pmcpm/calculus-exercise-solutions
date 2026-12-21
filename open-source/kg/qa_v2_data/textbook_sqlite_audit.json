@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "sqlite_verified": true,
+  "row_source_blocks": 5611,
+  "persisted_source_ids": 5611,
+  "exact_exercises_opened": 2101,
+  "worked_solutions_present": 2083,
+  "true_original_absence": 18,
+  "hint_no_solution_leak": 2101,
+  "legacy_rows_on_covered_sources": 0,
+  "legacy_residual": [],
+  "errors": []
+}
